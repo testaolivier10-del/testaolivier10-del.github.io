@@ -1,0 +1,81 @@
+<p>Double the amount of a reactant. Does the reaction go twice as fast? Sometimes. It may also go four times as fast, or no faster at all. The balanced equation cannot tell you. You have to measure it.</p>
+
+<h2>The rate law</h2>
+
+<p>For most reactions the results fit an equation of this form:</p>
+
+<p>$$\text{rate} = k[\text{A}]^m[\text{B}]^n$$</p>
+
+<p>This is the <b>rate law</b>. The number <i>k</i> is the <b>rate constant</b>. The powers <i>m</i> and <i>n</i> are the <b>orders</b>. We say that the reaction is "<i>m</i> order in A". The <b>overall order</b> is <i>m</i> + <i>n</i>.</p>
+
+<figure id="fig-aws-initial-rates-orders" data-fig="rate-laws-initial-rates-orders"><figcaption>At the start all three have the same rate. Triple [A] and they are far apart.</figcaption></figure>
+
+<table class="compare">
+<thead><tr><th>Order in A</th><th>[A] doubles</th><th>[A] triples</th></tr></thead>
+<tbody>
+<tr><th>0</th><td>rate stays the same</td><td>rate stays the same</td></tr>
+<tr><th>1</th><td>rate × 2</td><td>rate × 3</td></tr>
+<tr><th>2</th><td>rate × 4</td><td>rate × 9</td></tr>
+<tr><th>1/2</th><td>rate × 1.41</td><td>rate × 1.73</td></tr>
+<tr><th>−1</th><td>rate × 1/2</td><td>rate × 1/3</td></tr>
+</tbody>
+</table>
+
+<p>A zero order reactant is still used up. It just does not set the pace, like shoppers in a long line when only one register is open.</p>
+
+<h2>The method of initial rates</h2>
+
+<p>Run the reaction several times. Change one starting concentration at a time and measure the rate at the very start.</p>
+
+<div class="worked">
+<p><b>Worked problem: three trials.</b> A dye D is destroyed by a chemical C in water. Find the rate law and <i>k</i>.</p>
+<p><b>1. Data.</b> Trial 1: [D] = 0.010 M, [C] = 0.050 M, rate 2.0 × 10<sup>−5</sup> M/s. Trial 2: [D] = 0.030 M, [C] = 0.050 M, rate 6.0 × 10<sup>−5</sup> M/s. Trial 3: [D] = 0.010 M, [C] = 0.100 M, rate 8.0 × 10<sup>−5</sup> M/s.</p>
+<p><b>2. Order in D.</b> Trials 1 and 2 differ only in D. [D] is 3 times as large and the rate is 3 times as large: 3<sup>1</sup> = 3, so first order.</p>
+<p><b>3. Order in C.</b> Trials 1 and 3 differ only in C. [C] is 2 times as large and the rate is 4 times as large: 2<sup>2</sup> = 4, so second order.</p>
+<p><b>4. Rate law.</b> rate = <i>k</i>[D][C]<sup>2</sup>, third order overall.</p>
+<p><b>5. Rate constant.</b> $k = \frac{2.0 \times 10^{-5}}{0.010 \times (0.050)^{2}} = 0.80$ M<sup>−2</sup> s<sup>−1</sup></p>
+<p><b>6. Check.</b> Trial 2: $0.80 \times 0.030 \times (0.050)^{2} = 6.0 \times 10^{-5}$. It matches.</p>
+</div>
+
+<p>If the numbers are not neat, use logs: order = $\frac{\log(\text{factor in rate})}{\log(\text{factor in concentration})}$.</p>
+
+<h2>When two things change at once</h2>
+
+<p>Sometimes no pair of trials keeps a reactant fixed. Find the order you can. Then take its effect out and look at what is left.</p>
+
+<div class="worked">
+<p><b>Worked problem: taking out a known effect.</b> From trial 1 to trial 4, [D] doubles, [C] triples and the rate goes from 2.0 × 10<sup>−5</sup> to 3.6 × 10<sup>−4</sup> M/s. You know that D is first order. What is the order in C?</p>
+<p><b>1. Total factor.</b> $\frac{3.6 \times 10^{-4}}{2.0 \times 10^{-5}} = 18$</p>
+<p><b>2. Part due to D.</b> 2<sup>1</sup> = 2</p>
+<p><b>3. What is left.</b> $\frac{18}{2} = 9$ = 3<sup>2</sup>, so C is second order.</p>
+</div>
+
+<h2>Units of the rate constant</h2>
+
+<p>A rate is in M/s. The units of <i>k</i> have to make that work, so they depend on the overall order:</p>
+
+<table class="compare">
+<thead><tr><th>Overall order</th><th>Rate law, for example</th><th>Units of <i>k</i></th></tr></thead>
+<tbody>
+<tr><th>0</th><td>rate = <i>k</i></td><td>M s<sup>−1</sup></td></tr>
+<tr><th>1</th><td>rate = <i>k</i>[A]</td><td>s<sup>−1</sup></td></tr>
+<tr><th>2</th><td>rate = <i>k</i>[A][B]</td><td>M<sup>−1</sup> s<sup>−1</sup></td></tr>
+<tr><th>3</th><td>rate = <i>k</i>[A]<sup>2</sup>[B]</td><td>M<sup>−2</sup> s<sup>−1</sup></td></tr>
+</tbody>
+</table>
+
+<p>The units are a useful clue. If a table gives <i>k</i> in M<sup>−1</sup> s<sup>−1</sup>, the reaction is second order overall.</p>
+
+<h2>What changes <i>k</i>?</h2>
+
+<p>Not the concentrations. They change the rate, and <i>k</i> stays put. A new temperature or a catalyst gives a new <i>k</i>. So always give the temperature with a rate constant.</p>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Taking orders from the coefficients.</b> Use data.</li>
+<li><b>Writing the factor as the order.</b> If the rate goes up 9 times when [A] triples, the order is 2, not 9.</li>
+<li><b>Comparing trials in which two concentrations change</b>, without taking one effect out.</li>
+<li><b>Forgetting the powers</b> when you solve for <i>k</i>.</li>
+<li><b>Mixing up rate and rate constant.</b> The rate falls as the reactants run out. The constant does not.</li>
+</ul>

@@ -1,0 +1,56 @@
+<p>Myoglobin needs 81 times more oxygen to go from 10% to 90% full. Hemoglobin needs only about five times more. That is why it can load and unload over the small difference in pressure between your lungs and your tissues. This topic puts a number on that steepness and asks where it comes from.</p>
+
+<h2>Sites that affect each other</h2>
+<p>If a protein has several sites and each ignores the others, the curve is the simple hyperbola, however many sites there are. <b>Cooperativity</b> means that binding at one site changes the others. When the change makes the next ligand bind more tightly, it is positive, and the curve turns into an S.</p>
+<p>A protein whose sites affect each other through a change of shape is called <b>allosteric</b>, from Greek words for "other" and "shape".</p>
+
+<h2>The Hill equation</h2>
+<p>The <b>Hill equation</b> adds one exponent to the equation you know:</p>
+<p>$$\theta = \frac{L^n}{L^n + L_{50}^n}$$</p>
+<p>L<sub>50</sub> is the ligand that fills half of the sites. For a gas it is <i>P</i><sub>50</sub>. The exponent, written <i>n</i><sub>H</sub>, is the <b>Hill coefficient</b>.</p>
+<table class="compare">
+<thead><tr><th>Hill coefficient</th><th>Meaning</th><th>10% to 90% takes</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Independent sites</td><td>81 times more ligand</td></tr>
+<tr><th>2</th><td>Positive cooperativity</td><td>9 times more</td></tr>
+<tr><th>2.8 (hemoglobin)</th><td>Strong positive cooperativity</td><td>4.8 times more</td></tr>
+<tr><th>4</th><td>The limit for four sites</td><td>3 times more</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: use the Hill equation.</b> Hemoglobin has <i>P</i><sub>50</sub> = 26 mmHg and <i>n</i><sub>H</sub> = 2.8. How full is it at 45 mmHg?</p>
+<p><b>1. Take the ratio first.</b> $\frac{45}{26} = 1.73$.</p>
+<p><b>2. Raise it to the power.</b> $1.73^{2.8} = 4.65$. This is the number of full sites for each empty one.</p>
+<p><b>3. Turn it into a share.</b> $\frac{4.65}{5.65} = 0.82$, so 82%.</p>
+</div>
+<p>The coefficient is not a count of sites. It would reach 4 in hemoglobin only if each molecule were completely empty or completely full. Real molecules pass through stages with one, two and three oxygens, so the value is lower.</p>
+
+<h2>The Hill plot</h2>
+<p>Rearrange the equation and take logs, and it becomes a straight line:</p>
+<p>$$\log \frac{\theta}{1 - \theta} = n \log L - n \log L_{50}$$</p>
+<p>So plot log(θ/(1 − θ)) against log L. The slope is the Hill coefficient. The line crosses zero where θ is one half.</p>
+<div class="worked">
+<p><b>Worked problem: read a Hill plot.</b> A protein is 20% full at 5.0 µM ligand and 80% full at 20 µM. What are its Hill coefficient and its half point?</p>
+<p><b>1. The two y values.</b> $\log\frac{0.20}{0.80} = -0.60$ and $\log\frac{0.80}{0.20} = 0.60$.</p>
+<p><b>2. The two x values.</b> log 5.0 = 0.70 and log 20 = 1.30.</p>
+<p><b>3. Slope.</b> $\frac{0.60 - (-0.60)}{1.30 - 0.70} = 2.0$.</p>
+<p><b>4. Half point.</b> Zero lies midway, at log L = 1.00, so L<sub>50</sub> = 10 µM.</p>
+</div>
+<figure id="fig-hill" data-fig="cooperativity-hill"><figcaption>Computed with the concerted model. The first oxygen meets T and the last one meets R. In between the curve climbs with a slope near 3.</figcaption></figure>
+<p>For hemoglobin the line is straight only near the middle. At very low oxygen, molecules are in T and pick up a first oxygen with no help, so the slope is 1. At very high oxygen, they are in R and only one site is left, so the slope is 1 again. The gap between the two outer lines shows how much tighter R binds than T.</p>
+
+<h2>Two models of the switch</h2>
+<figure id="fig-models" data-fig="cooperativity-models"><figcaption>Thicker arrows mark the favored direction. Without oxygen T wins. With oxygen bound the balance moves toward R.</figcaption></figure>
+<ul>
+<li><b>The concerted model</b> (Monod, Wyman and Changeux, 1965). The four subunits are all T or all R. Both forms exist without any oxygen, but T is far more common. Oxygen binds R better, and each one that binds shifts the balance toward R.</li>
+<li><b>The sequential model</b> (Koshland, Némethy and Filmer, 1966). Each subunit changes shape when it binds, and its neighbors feel the change. Mixed molecules exist.</li>
+</ul>
+<p>Hemoglobin mostly behaves as the concerted model says. The sequential model can explain something the simple concerted model cannot: negative cooperativity, where one ligand makes the next bind more weakly.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading <i>n</i><sub>H</sub> as the number of sites.</b> The number of sites is the upper limit.</li>
+<li><b>Thinking that several sites mean cooperativity.</b> The sites must affect each other.</li>
+<li><b>Forgetting the exponent on L<sub>50</sub>.</b> Both terms are raised to the power.</li>
+<li><b>Seeing an S on a log axis.</b> Even a simple hyperbola looks like an S when the ligand is on a log scale. Check the axis, or ask how much ligand takes you from 10% to 90%.</li>
+</ul>

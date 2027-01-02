@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "differentiation-stem-cells-s1": {
+   "kind": "quantitative",
+   "title": "New nuclei for newt eggs",
+   "text": "A lab removes the nucleus from newt eggs. It puts in a nucleus from a cell of a newt embryo or larva and counts how many eggs grow into swimming larvae.",
+   "invented": true,
+   "table": {
+    "caption": "Eggs with a new nucleus (invented data for practice)",
+    "cols": [
+     "Nucleus taken from",
+     "Eggs treated",
+     "Swimming larvae"
+    ],
+    "rows": [
+     [
+      "Early embryo",
+      "150",
+      "90"
+     ],
+     [
+      "Late embryo",
+      "200",
+      "30"
+     ],
+     [
+      "Gut of a larva",
+      "400",
+      "8"
+     ]
+    ]
+   }
+  },
+  "differentiation-stem-cells-s2": {
+   "kind": "quantitative",
+   "title": "Moving cells of a salamander embryo",
+   "text": "In a salamander embryo a lab moves a small patch of cells from the area that becomes skin to the area that becomes brain. It does this at two ages. As a control, some patches are put into a dish by themselves.",
+   "invented": true,
+   "table": {
+    "caption": "Fate of the moved patches (invented data for practice)",
+    "cols": [
+     "Age of the embryo",
+     "Patch moved to the brain area becomes",
+     "Patch alone in a dish becomes"
+    ],
+    "rows": [
+     [
+      "Early",
+      "brain",
+      "a ball of simple skin-like cells"
+     ],
+     [
+      "One day later",
+      "skin",
+      "skin"
+     ]
+    ]
+   }
+  },
+  "differentiation-stem-cells-s3": {
+   "kind": "quantitative",
+   "title": "A workshop in the gut wall",
+   "text": "The lining of the gut is replaced every few days. New cells come from small pits. In a model pit there are 6 stem cells. Each divides once a day into one stem cell and one worker. Each worker divides 4 more times, and then its descendants differentiate.",
+   "invented": true,
+   "table": {
+    "caption": "A model pit (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Stem cells in a pit",
+      "6"
+     ],
+     [
+      "Divisions of each stem cell per day",
+      "1"
+     ],
+     [
+      "Further divisions of each worker",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-differentiation-stem-cells-1",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the two abilities that make a cell a stem cell?",
+   "options": [
+    "It renews itself, and it gives rise to special cells",
+    "It moves through the body, and it kills foreign cells",
+    "It has extra chromosomes, and it divides without a limit",
+    "It holds the full set of genes, and other cells of the body do not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both are needed. A cell that only made special cells would soon be used up.",
+    "options": [
+     "Right: the first is called self-renewal, and the second is differentiation.",
+     "Some blood cells do this. Stem cells are defined in another way.",
+     "Stem cells have the usual set of chromosomes.",
+     "Nearly all body cells hold all genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-2",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the eggs with a nucleus from a late embryo grew into larvae?",
+   "stimulus": "differentiation-stem-cells-s1",
+   "why": {
+    "correct": "30 ÷ 200 = 15%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is a count. Divide it by the 200 eggs treated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-3",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more often did nuclei from early embryos succeed than nuclei from the gut?",
+   "stimulus": "differentiation-stem-cells-s1",
+   "why": {
+    "correct": "90 ÷ 150 = 60%, and 8 ÷ 400 = 2%. 60 ÷ 2 = 30 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        90,
+        150
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        8,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        8
+       ]
+      },
+      "why": "The groups have different sizes. Compare the percentages."
+     },
+     {
+      "value": 58,
+      "why": "That is the difference in percent points. Divide to get “how many times”."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-4",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Eight larvae came from gut nuclei. What do they show?",
+   "stimulus": "differentiation-stem-cells-s1",
+   "options": [
+    "Gut cells lose the genes that they do not need",
+    "Gut cells turn back into eggs when they are moved",
+    "A gut nucleus has the genes for a whole animal",
+    "A gut nucleus works better than one from an embryo"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "John Gurdon did experiments of this kind with frogs around 1960. They showed that cells become different without losing genes.",
+    "options": [
+     "Then no complete larva could grow from a gut nucleus.",
+     "Just the nucleus was moved. The egg supplied the rest.",
+     "Right: a few successes are enough to show it. The DNA is all there.",
+     "It worked far less often, 2% against 60%."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-5",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do nuclei from older cells succeed less often?",
+   "stimulus": "differentiation-stem-cells-s1",
+   "options": [
+    "They have fewer chromosomes than nuclei from embryos",
+    "They carry marks that keep many genes packed away",
+    "They are too large to fit into an egg of a newt",
+    "They no longer have the genes for the early steps"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Methyl groups on DNA and packed chromatin hold a cell to its job. They can be undone, but not easily.",
+    "options": [
+     "Both have a full diploid set.",
+     "Right: the egg has to remove these marks quickly, and it often fails.",
+     "An egg is far larger than a nucleus.",
+     "The successes show that the genes are there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-6",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to the patch cells during that day?",
+   "stimulus": "differentiation-stem-cells-s2",
+   "options": [
+    "They lost the genes for making brain",
+    "They were killed by the move to a new place",
+    "They became stem cells that can form any tissue",
+    "They were determined: their future was settled"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Determination comes before differentiation. You cannot see it under a microscope, but a transplant reveals it.",
+    "options": [
+     "Cells become different without losing genes.",
+     "The patches lived and became skin.",
+     "They became less flexible, not more.",
+     "Right: at first the new surroundings decided. A day later the cells went their own way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-7",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What made the early patch become brain?",
+   "stimulus": "differentiation-stem-cells-s2",
+   "options": [
+    "Signals from the cells around it",
+    "A change in the order of bases in its DNA",
+    "The mixing of its cytoplasm with that of the egg",
+    "The loss of its cells and their replacement by others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same cells had two possible futures. The place decided.",
+    "options": [
+     "Right: this is induction. Neighbors release signals that turn on certain genes.",
+     "The change is in which genes are used.",
+     "The patch was moved within an embryo of many cells.",
+     "The question is about what the patch itself became."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-8",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An early patch is placed in the brain area, but a substance blocks the receptors on its cells. What is the most likely result?",
+   "stimulus": "differentiation-stem-cells-s2",
+   "options": [
+    "It becomes brain sooner than usual",
+    "It becomes brain, as in the table",
+    "It becomes skin-like, as it does in a dish",
+    "It becomes a complete second embryo"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Signals matter only to cells that can receive them (from Cell signals and receptors).",
+    "options": [
+     "The signal cannot be received, so it cannot speed anything up.",
+     "That needs the signal from the neighbors.",
+     "Right: without the signal the cells do what they do when they are alone.",
+     "Nothing in the data suggests it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-9",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of differentiated cells that one pit makes each day. Then give the number.",
+   "stimulus": "differentiation-stem-cells-s3",
+   "why": {
+    "correct": "Each worker gives 2<sup>4</sup> = 16 cells. 6 workers a day × 16 = 96."
+   },
+   "setup": {
+    "answer": "6 * 1 * 2^4",
+    "mistakes": [
+     {
+      "expr": "6 * 1 * 4",
+      "why": "Four divisions double the number four times: 2 × 2 × 2 × 2 = 16."
+     },
+     {
+      "expr": "6 * 1 * 2^5",
+      "why": "The first division gives one worker, not two. The other cell stays a stem cell."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6,
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-10",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By mistake, both daughters of each stem cell stay stem cells from now on. How many stem cells will the pit have after 5 days?",
+   "stimulus": "differentiation-stem-cells-s3",
+   "why": {
+    "correct": "The number doubles each day: 6 × 2<sup>5</sup> = 6 × 32 = 192."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "unit": "stem cells",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "The number doubles each day. It does not grow by 6 each day."
+     },
+     {
+      "value": 6,
+      "why": "That holds when one daughter of each division leaves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-11",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last result tell you about stem cells in a healthy body?",
+   "stimulus": "differentiation-stem-cells-s3",
+   "options": [
+    "They should stop dividing for good once the body is grown",
+    "The balance of staying and leaving has to be controlled",
+    "They have to be replaced from other parts of the body",
+    "They need a new mutation for each division"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Signals from neighboring cells tell gut stem cells to stay as they are. Many colon cancers begin when this control is lost.",
+    "options": [
+     "Then the gut lining could not be replaced.",
+     "Right: too many that stay leads to a growing mass, and too many that leave uses the pool up.",
+     "They renew themselves in the pit.",
+     "Mutations are accidents. Division does not need them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-12",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Muscle cells and nerve cells of one person have the same genes. Why do they look and work so differently?",
+   "options": [
+    "They have different versions of the genetic code",
+    "They have different sets of chromosomes in the nucleus",
+    "They use different sets of their genes",
+    "They read the same genes from opposite strands"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some genes are used in nearly all cells, for example those for glycolysis. Others are used in just one or a few cell types.",
+    "options": [
+     "The code is the same in all of the cells.",
+     "Both have the same 46.",
+     "Right: each makes the proteins for its own job, because it has its own mix of transcription factors.",
+     "The promoter sets the strand, and it is the same in both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-13",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1987 researchers put one active gene, <i>MyoD</i>, into cells from connective tissue. The cells turned into muscle cells. What kind of protein does this gene most likely code for?",
+   "options": [
+    "An enzyme that breaks down connective tissue",
+    "A transcription factor that turns on other genes",
+    "A fiber protein that pulls when a muscle shortens",
+    "A receptor that lets the cells feel a hormone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such a gene is called a master regulatory gene. It also keeps itself on, so the cell stays what it is.",
+    "options": [
+     "Breaking down the surroundings would not turn on muscle genes.",
+     "Right: it switches on many muscle genes, among them more genes for transcription factors.",
+     "That is one product of the program. It does not start the program.",
+     "Without a hormone it would have no effect."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-14",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match the words with the cells.",
+   "why": {
+    "correct": "Toti means whole, pluri means several, and multi means many. The order from most to least is toti, pluri, multi."
+   },
+   "specific": {
+    "frame": "A fertilized egg is ___. Cells inside an early embryo are ___. Blood stem cells of an adult are ___.",
+    "slots": {
+     "a": {
+      "label": "Fertilized egg",
+      "options": [
+       "totipotent",
+       "multipotent",
+       "differentiated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It can form all cells of the body and the supporting parts too.",
+       "2": "It has not taken on a special job."
+      }
+     },
+     "b": {
+      "label": "Embryo cells",
+      "options": [
+       "pluripotent",
+       "totipotent",
+       "multipotent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They can form all body cells but no longer the whole supporting tissue.",
+       "2": "They can form far more than one group of cells."
+      }
+     },
+     "c": {
+      "label": "Blood stem cells",
+      "options": [
+       "multipotent",
+       "pluripotent",
+       "totipotent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They normally form blood cells, not nerve or skin cells.",
+       "2": "That is the fertilized egg."
+      }
+     }
+    },
+    "model": "A fertilized egg is totipotent. Cells inside an early embryo are pluripotent. Blood stem cells of an adult are multipotent."
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-15",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about induced pluripotent stem cells are right? Select all that apply.",
+   "options": [
+    "They can be made from the cells of a grown person",
+    "They are taken from an embryo a few days old",
+    "They have more genes than the cells that they came from",
+    "They can match the patient whose cells were used"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Shinya Yamanaka and Kazutoshi Takahashi made the first ones from mouse cells in 2006, with four genes for transcription factors.",
+    "options": [
+     "Right: skin or blood cells are often used.",
+     "Not right: those are embryonic stem cells.",
+     "Not right: a few genes are switched on. The set of genes is the same.",
+     "Right: that makes rejection less likely."
+    ]
+   }
+  },
+  {
+   "id": "gbi-differentiation-stem-cells-16",
+   "unit": "gene-regulation",
+   "topic": "differentiation-stem-cells",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mother of an insect puts a certain mRNA at one end of the egg. After the first divisions some cells have it and others do not. What follows from this? Select all that apply.",
+   "options": [
+    "The cells will have different genes from then on",
+    "The cells can turn on different genes without a signal from outside",
+    "The cells without the mRNA will die within a few hours",
+    "The cells will share the mRNA evenly after more divisions"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This is a cytoplasmic determinant. Unequal cytoplasm is one way to make cells different, and signals between cells are the other.",
+    "options": [
+     "Not right: each cell gets a full copy of the DNA.",
+     "Right: the protein from this mRNA, often a transcription factor, is in some cells and not in others.",
+     "Not right: they follow another path.",
+     "Not right: cells divide what they have. They do not pass it to all others."
+    ]
+   }
+  }
+ ]
+}

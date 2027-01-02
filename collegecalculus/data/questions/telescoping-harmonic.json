@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "telescoping-harmonic-s1": {
+   "kind": "quantitative",
+   "title": "How often is there a new record?",
+   "text": "A weather station notes the highest wind speed of each year. Suppose that the years are independent and that the climate does not change. Then year $n$ sets a new record with the chance $\\frac{1}{n}$. So in $n$ years you can expect $H_n = 1 + \\frac{1}{2} + \\dots + \\frac{1}{n}$ records. The first year counts as one.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "Expected number of records",
+    "cols": [
+     "Years $n$",
+     "10",
+     "50",
+     "100",
+     "200",
+     "1,000"
+    ],
+    "rows": [
+     [
+      "$H_n$",
+      "2.929",
+      "4.499",
+      "5.187",
+      "5.878",
+      "7.485"
+     ]
+    ]
+   }
+  },
+  "telescoping-harmonic-s2": {
+   "kind": "quantitative",
+   "title": "Series made of differences",
+   "text": "In each of these series you can write the term as a difference.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Series made of differences",
+    "cols": [
+     "Name",
+     "Series"
+    ],
+    "rows": [
+     [
+      "U",
+      "$\\sum_{n=1}^{\\infty} \\frac{4}{(2n - 1)(2n + 1)}$"
+     ],
+     [
+      "V",
+      "$\\sum_{n=1}^{\\infty} \\left(\\arctan(n + 1) - \\arctan n\\right)$"
+     ],
+     [
+      "W",
+      "$\\sum_{n=1}^{\\infty} \\ln\\frac{n + 2}{n + 1}$"
+     ],
+     [
+      "X",
+      "$\\sum_{n=1}^{\\infty} \\left(e^{1/n} - e^{1/(n + 1)}\\right)$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-telescoping-harmonic-1",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many records can you expect in the first 4 years? You may type a fraction.",
+   "stimulus": "telescoping-harmonic-s1",
+   "why": {
+    "correct": "$1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} = \\frac{25}{12} \\approx 2.08$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partialSum",
+     "args": [
+      "1/n",
+      1,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the chance of a record in year 4 alone."
+     },
+     {
+      "value": 1.0833,
+      "why": "The first year counts too. It adds 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-2",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many new records can you expect in the years 51 to 100?",
+   "stimulus": "telescoping-harmonic-s1",
+   "why": {
+    "correct": "$H_{100} - H_{50} = 5.187 - 4.499 = 0.688$. In 50 years you expect less than one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5.187,
+      4.499
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 5.187,
+      "why": "That counts all records from year 1 on."
+     },
+     {
+      "value": 0.5,
+      "why": "All these terms are larger than $\\frac{1}{100}$, except the last. So 50 of them give more than 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-3",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the smallest number of years for which you can expect more than 3 records?",
+   "stimulus": "telescoping-harmonic-s1",
+   "why": {
+    "correct": "$H_{10} = 2.929$, and $H_{11} = 2.929 + \\frac{1}{11} \\approx 3.020$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "$H_{10}$ is still below 3."
+     },
+     {
+      "value": 3,
+      "why": "Later years bring a record less and less often. $H_3$ is about 1.83."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-4",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the divergence of the harmonic series say about records in this model?",
+   "stimulus": "telescoping-harmonic-s1",
+   "options": [
+    "The expected number passes each level, if you wait long enough",
+    "At some time records stop",
+    "Records come more and more often",
+    "The expected number settles at about 7.5, as the table suggests"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slow growth without bound is still growth without bound.",
+    "options": [
+     "Right: it grows without bound, but terribly slowly.",
+     "The chance $\\frac{1}{n}$ is small, but it is never 0, and the sum has no ceiling.",
+     "They get rarer: the chance falls from year to year.",
+     "The table ends at 1,000. The partial sums have no limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-5",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula for the sum $S_N$ of the first $N$ terms of series U.",
+   "stimulus": "telescoping-harmonic-s2",
+   "why": {
+    "correct": "$\\frac{4}{(2n - 1)(2n + 1)} = \\frac{2}{2n - 1} - \\frac{2}{2n + 1}$. Everything between the first and the last piece cancels: $S_N = 2 - \\frac{2}{2N + 1} = \\frac{4N}{2N + 1}$."
+   },
+   "expr": {
+    "answer": "4N/(2N+1)",
+    "lhs": "S_N =",
+    "vars": [
+     "N"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "1-1/(2N+1)",
+      "why": "The two partial fractions have the top 2, not 1."
+     },
+     {
+      "expr": "2",
+      "why": "That is the limit. For a finite $N$ the last piece is still there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-6",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact sum of series V.",
+   "stimulus": "telescoping-harmonic-s2",
+   "why": {
+    "correct": "$S_N = \\arctan(N + 1) - \\arctan 1 \\to \\frac{\\pi}{2} - \\frac{\\pi}{4} = \\frac{\\pi}{4}$."
+   },
+   "expr": {
+    "answer": "pi/4",
+    "mistakes": [
+     {
+      "expr": "pi/2",
+      "why": "The first term leaves $-\\arctan 1 = -\\frac{\\pi}{4}$."
+     },
+     {
+      "expr": "-pi/4",
+      "why": "The arctangent of a large number goes to $\\frac{\\pi}{2}$, not to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-7",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true of series W?",
+   "stimulus": "telescoping-harmonic-s2",
+   "options": [
+    "It converges to 0, since $\\ln\\frac{n + 2}{n + 1} \\to 0$",
+    "It converges to $-\\ln 2$, the part that is left over at the start",
+    "It is not a telescoping series, because a logarithm has no partial fractions",
+    "It telescopes, and still it diverges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Telescoping gives you a formula for the partial sums. Whether they have a limit is the next question.",
+    "options": [
+     "That is the limit of the terms, not of the partial sums.",
+     "The other end is left over too, and it grows.",
+     "$\\ln\\frac{n + 2}{n + 1} = \\ln(n + 2) - \\ln(n + 1)$ is a difference.",
+     "Right: $S_N = \\ln(N + 2) - \\ln 2$, and this grows without bound."
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-8",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact sum of series X.",
+   "stimulus": "telescoping-harmonic-s2",
+   "why": {
+    "correct": "$S_N = e^1 - e^{1/(N + 1)} \\to e - e^0 = e - 1 \\approx 1.72$."
+   },
+   "expr": {
+    "answer": "e-1",
+    "mistakes": [
+     {
+      "expr": "e",
+      "why": "$e^{1/(N+1)}$ goes to $e^0 = 1$, not to 0."
+     },
+     {
+      "expr": "1",
+      "why": "The first piece is $e^{1/1} = e$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-9",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about the harmonic series is right?",
+   "options": [
+    "Its terms go to 0, so it converges",
+    "It diverges, because its terms do not go to 0",
+    "Its terms go to 0, and it diverges",
+    "It converges to $\\frac{1}{1 - 1/2} = 2$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Terms that go to 0 are needed for convergence, but they are not enough.",
+    "options": [
+     "The first part is true. The second does not follow.",
+     "$\\frac{1}{n}$ does go to 0.",
+     "Right: it is the most famous series of this kind.",
+     "That is the sum of $1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$, a geometric series."
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-10",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sum_{n=1}^{\\infty} \\frac{1}{n^2 + 5n + 6}$. You may type a fraction.",
+   "why": {
+    "correct": "$\\frac{1}{(n + 2)(n + 3)} = \\frac{1}{n + 2} - \\frac{1}{n + 3}$. So $S_N = \\frac{1}{3} - \\frac{1}{N + 3} \\to \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "For $n = 1$ the first piece is $\\frac{1}{3}$, not $\\frac{1}{2}$."
+     },
+     {
+      "value": 0.083333,
+      "why": "That is only the first term."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-11",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\sum_{n=1}^{\\infty} \\frac{3}{n(n + 3)}$. You may type a fraction.",
+   "why": {
+    "correct": "The term is $\\frac{1}{n} - \\frac{1}{n + 3}$. A piece meets its partner three terms later, so three pieces are left at the start: $1 + \\frac{1}{2} + \\frac{1}{3} = \\frac{11}{6}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The gap is 3, so not only the first piece stays."
+     },
+     {
+      "value": 1.5,
+      "why": "Write out four terms: $\\frac{1}{3}$ has no partner either."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-12",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "$\\frac{2n + 1}{n^2(n + 1)^2}$ is a difference of two fractions with squares. Find the sum of the first $N$ terms, starting at $n = 1$.",
+   "why": {
+    "correct": "$\\frac{1}{n^2} - \\frac{1}{(n + 1)^2} = \\frac{(n + 1)^2 - n^2}{n^2(n + 1)^2} = \\frac{2n + 1}{n^2(n + 1)^2}$. So $S_N = 1 - \\frac{1}{(N + 1)^2}$."
+   },
+   "expr": {
+    "answer": "1-1/(N+1)^2",
+    "lhs": "S_N =",
+    "vars": [
+     "N"
+    ],
+    "domain": [
+     1,
+     7
+    ],
+    "mistakes": [
+     {
+      "expr": "1-1/(N+1)",
+      "why": "The pieces are $\\frac{1}{n^2}$ and $\\frac{1}{(n + 1)^2}$, with squares."
+     },
+     {
+      "expr": "1-1/N^2",
+      "why": "The last term is $\\frac{1}{N^2} - \\frac{1}{(N + 1)^2}$. Its second part is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-13",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With doubling blocks, the sum of the first $2^k$ terms of the harmonic series is at least $1 + \\frac{k}{2}$. What is the smallest $k$ for which this guarantees a sum of at least 10?",
+   "why": {
+    "correct": "$1 + \\frac{k}{2} \\ge 10$ gives $k \\ge 18$. That is $2^{18} = 262{,}144$ terms. (In fact 12,367 terms are enough. The estimate is rough, but it proves that you get there.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "The first term already gives 1, so only 9 is left for the blocks."
+     },
+     {
+      "value": 9,
+      "why": "Each block is worth $\\frac{1}{2}$, so you need two for each step of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-14",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Show that the harmonic series diverges.",
+   "why": {
+    "correct": "Twice as many terms, each at least half as large: the block keeps its size."
+   },
+   "specific": {
+    "frame": "Look at the eight terms from 1/9 to 1/16. Each of them is at least ___. So together they are at least ___. The next block has 16 terms and again gives ___. There are infinitely many such blocks, so the partial sums have no ceiling.",
+    "slots": {
+     "a": {
+      "label": "Smallest term",
+      "options": [
+       "1/16",
+       "1/9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1/9 is the largest of them. For a lower bound you need the smallest."
+      }
+     },
+     "b": {
+      "label": "Block",
+      "options": [
+       "8/16 = 1/2",
+       "8/9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Not each term is as large as 1/9."
+      }
+     },
+     "c": {
+      "label": "Next block",
+      "options": [
+       "at least 1/2",
+       "at least 1/4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "16 terms of at least 1/32 give 16/32."
+      }
+     }
+    },
+    "model": "Each of the eight terms is at least 1/16. So together they are at least 8/16 = 1/2. The next block has 16 terms and again gives at least 1/2. There are infinitely many such blocks, so the partial sums have no ceiling."
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-15",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student writes $\\sum \\left(\\frac{1}{n} - \\frac{1}{n + 1}\\right) = \\sum \\frac{1}{n} - \\sum \\frac{1}{n + 1}$ and concludes that the series diverges, since both parts do. What is wrong?",
+   "options": [
+    "The two series on the right converge",
+    "You may split a series only into convergent parts",
+    "The minus sign has to be a plus sign",
+    "Nothing: the series on the left does diverge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The rule for sums and differences begins with \"if both series converge\".",
+    "options": [
+     "Both are harmonic, one without its first term. They diverge.",
+     "Right: the left side telescopes to 1. The right side is infinity minus infinity, which means nothing.",
+     "The signs are fine. The step itself is not allowed here.",
+     "Its partial sums are $1 - \\frac{1}{N + 1}$, with the limit 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-16",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What about $\\sum_{n=1}^{\\infty} \\frac{1}{1000n}$?",
+   "options": [
+    "It diverges",
+    "It converges, since its terms are very small",
+    "It converges to $\\frac{1}{1000}$ of the harmonic sum",
+    "It is undecided, since the first million terms add up to less than 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A constant factor other than 0 does not change convergence.",
+    "options": [
+     "Right: a thousandth of something without a ceiling has no ceiling either.",
+     "Small terms are not enough. The partial sums are $\\frac{H_n}{1000}$, and $H_n$ has no ceiling.",
+     "The harmonic series has no sum.",
+     "A slow start says nothing about the end."
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-17",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For large $n$, $H_n \\approx \\ln n + 0.577$. About how large is the sum of the first million terms of the harmonic series? Round to one decimal.",
+   "why": {
+    "correct": "$\\ln 10^6 + 0.577 = 13.816 + 0.577 \\approx 14.4$. A million terms, and the sum is only 14.4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        1000000.0
+       ]
+      },
+      0.577
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 13.8,
+      "why": "You left out the 0.577."
+     },
+     {
+      "value": 6.577,
+      "why": "That uses the logarithm with base 10. The formula has the natural logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-18",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A series has the terms $b_n - b_{n+1}$. For which $b_n$ does it converge? Select all that apply.",
+   "options": [
+    "$b_n = \\frac{1}{\\sqrt{n}}$",
+    "$b_n = \\ln n$",
+    "$b_n = (-1)^n$",
+    "$b_n = \\frac{3n}{n + 1}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "$S_N = b_1 - b_{N+1}$. So the series converges exactly when $b_n$ has a limit.",
+    "options": [
+     "Right: $S_N = 1 - \\frac{1}{\\sqrt{N + 1}} \\to 1$.",
+     "$S_N = 0 - \\ln(N + 1)$ goes to $-\\infty$.",
+     "$S_N = -1 - (-1)^{N+1}$ jumps between $-2$ and 0.",
+     "Right: $b_n \\to 3$, so $S_N = \\frac{3}{2} - b_{N+1} \\to -\\frac{3}{2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-telescoping-harmonic-19",
+   "unit": "sequences-series",
+   "topic": "telescoping-harmonic",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from the fact that the harmonic series diverges? Select all that apply.",
+   "options": [
+    "Its partial sums reach 100 within the first million terms",
+    "$\\frac{1}{101} + \\frac{1}{102} + \\frac{1}{103} + \\dots$ diverges too",
+    "$\\sum \\frac{1}{2^n}$ diverges too",
+    "Each series with terms that go to 0 diverges"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The tail decides, and the tail of a divergent series diverges.",
+    "options": [
+     "They only reach about 14.4 there.",
+     "Right: dropping 100 terms does not change divergence.",
+     "That is geometric with the ratio $\\frac{1}{2}$, and it converges.",
+     "$\\sum \\frac{1}{2^n}$ is a counterexample."
+    ]
+   }
+  }
+ ]
+}

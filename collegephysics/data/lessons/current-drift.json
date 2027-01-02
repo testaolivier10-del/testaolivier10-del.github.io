@@ -1,0 +1,71 @@
+{
+ "topic": "current-drift",
+ "hook": "Flip a switch, and the lamp lights before you can blink. The electrons that light it were already inside the lamp, and they crawl along more slowly than the minute hand of a clock. Both facts are true, and this topic puts them together.",
+ "prereq": [
+  {
+   "q": "How many electrons make up 1 C of charge?",
+   "options": [
+    "About 6 × 10<sup>18</sup>",
+    "About 6 × 10<sup>23</sup>",
+    "About 1.6 × 10<sup>19</sup>"
+   ],
+   "correct": 0,
+   "why": "1/(1.60 × 10<sup>−19</sup>) = 6.25 × 10<sup>18</sup>.",
+   "review": "charge-conductors"
+  },
+  {
+   "q": "Water flows from a wide pipe into a narrow one. What happens to its speed?",
+   "options": [
+    "It goes up",
+    "It goes down",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The same volume has to pass each second. Charge in a wire obeys the same rule.",
+   "review": "continuity-flow"
+  }
+ ],
+ "figure": {
+  "figure": "current-drift-electron",
+  "caption": "Fast zigzag motion, slow drift. The current points the other way."
+ },
+ "chain": [
+  {
+   "cause": "A battery puts a potential difference across a wire",
+   "effect": "there is an electric field inside the wire"
+  },
+  {
+   "cause": "The field pushes on the free electrons",
+   "effect": "they gain a slow drift on top of their random motion"
+  },
+  {
+   "cause": "Charge passes each point of the wire",
+   "effect": "there is a current, <i>I</i> = Δ<i>Q</i>/Δ<i>t</i>"
+  },
+  {
+   "cause": "The wire gets narrower",
+   "effect": "the drift is faster, and the current is the same"
+  }
+ ],
+ "ideas": [
+  "$I = \\frac{\\Delta Q}{\\Delta t}$, in amperes: 1 A = 1 C/s.",
+  "Conventional current points the way positive charge would go, from high to low potential outside the battery.",
+  "$I = nqAv$, with <i>n</i> the number of free carriers in each m³ and <i>v</i> the drift speed.",
+  "A current is not used up. It is the same all along a path with no branches."
+ ],
+ "misconception": {
+  "wrong": "A lamp uses up current, so less comes out than goes in.",
+  "right": "The same current comes out. The charge leaves with less energy, not with less charge."
+ },
+ "check": [
+  "cph-current-drift-1",
+  "cph-current-drift-2",
+  "cph-current-drift-3",
+  "cph-current-drift-4",
+  "cph-current-drift-7",
+  "cph-current-drift-9",
+  "cph-current-drift-11",
+  "cph-current-drift-15"
+ ],
+ "summary": "Electric current is the charge that passes a point each second. It points the way positive charge would move, opposite to the electrons. Electrons drift very slowly, but the field that pushes them is set up almost at once all around the circuit. Along one path the current is the same everywhere."
+}

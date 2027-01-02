@@ -1,0 +1,208 @@
+{
+ "id": "frq-fluids-water-pill",
+ "type": "problem",
+ "points": 9,
+ "title": "Two weeks on a new water pill",
+ "units": [
+  "fluid-acid-base"
+ ],
+ "topics": [
+  "diuretics-kidney-disease",
+  "long-term-blood-pressure",
+  "potassium-balance",
+  "sodium-raas"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A thiazide, day by day",
+  "invented": true,
+  "text": "An invented adult with hypertension eats 150 mmol of sodium every day. On day 1 the person starts a thiazide. Nearly all sodium leaves in the urine. Plasma sodium stays at 140 mmol/L.",
+  "table": {
+   "caption": "Two weeks with a thiazide (invented data for practice)",
+   "cols": [
+    "Day",
+    "Sodium in urine (mmol)",
+    "Body weight (kg)",
+    "Mean arterial pressure (mmHg)",
+    "Plasma K<sup>+</sup> (mmol/L)",
+    "Renin (times the start)"
+   ],
+   "rows": [
+    [
+     "0",
+     "150",
+     "82.0",
+     "118",
+     "4.3",
+     "1.0"
+    ],
+    [
+     "1",
+     "280",
+     "81.1",
+     "115",
+     "4.1",
+     "1.6"
+    ],
+    [
+     "2",
+     "225",
+     "80.5",
+     "112",
+     "3.9",
+     "2.2"
+    ],
+    [
+     "3",
+     "185",
+     "80.3",
+     "111",
+     "3.7",
+     "2.6"
+    ],
+    [
+     "14",
+     "150",
+     "80.2",
+     "107",
+     "3.4",
+     "2.7"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Where in the nephron does the drug act, and why does more water leave although it acts on salt?",
+   "rubric": [
+    {
+     "point": "It blocks the sodium-chloride carrier in the distal tubule.",
+     "accept": [
+      "Na-Cl carrier, distal tubule"
+     ]
+    },
+    {
+     "point": "Sodium that stays in the tubule holds water there.",
+     "accept": [
+      "water stays with the salt by osmosis"
+     ]
+    }
+   ],
+   "sample": "A thiazide blocks the sodium-chloride carrier of the distal tubule. The salt that is not taken back stays in the tubule as solute, and it holds water there. So more salt and more water leave together."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How much sodium did the body lose in days 1 to 3, and what volume of extracellular fluid goes with it? Compare with the scale.",
+   "rubric": [
+    {
+     "point": "(280 − 150) + (225 − 150) + (185 − 150) = 130 + 75 + 35 = 240 mmol.",
+     "accept": [
+      "240 mmol"
+     ]
+    },
+    {
+     "point": "240/140 = 1.7 L, which matches the 1.7 kg lost by day 3.",
+     "accept": [
+      "1.7 L"
+     ]
+    }
+   ],
+   "sample": "Each day the loss is urine sodium minus the 150 mmol eaten: 130 + 75 + 35 = 240 mmol. At 140 mmol/L this is 240/140 = 1.7 L of extracellular fluid. The weight fell from 82.0 to 80.3 kg, which is 1.7 kg. The two agree.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           280,
+           225,
+           185
+          ]
+         },
+         450
+        ]
+       },
+       140
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         690,
+         140
+        ]
+       },
+       "why": "Subtract the sodium that was eaten on the three days."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "On day 14 the person still takes the drug, but urine sodium is 150 mmol again. Explain why.",
+   "rubric": [
+    {
+     "point": "The smaller volume raised renin, angiotensin II and aldosterone, and a lower pressure cuts pressure natriuresis.",
+     "accept": [
+      "RAAS is active",
+      "other segments take back more"
+     ]
+    },
+    {
+     "point": "Other segments take back more, so output equals intake again, at a smaller volume.",
+     "accept": [
+      "a new steady state"
+     ]
+    }
+   ],
+   "sample": "The drug still blocks its carrier. But the smaller volume and the lower pressure have raised renin (2.7 times), and with it angiotensin II and aldosterone. The proximal tubule and the collecting duct take back more sodium. Output equals intake again. It is a new steady state, with about 1.8 L less fluid."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Why does plasma potassium fall? Predict what happens to potassium and to blood pressure if an ACE inhibitor is added.",
+   "rubric": [
+    {
+     "point": "More sodium and more flow reach the principal cells while aldosterone is high, so more potassium is secreted.",
+     "accept": [
+      "both raise potassium secretion"
+     ]
+    },
+    {
+     "point": "With the ACE inhibitor aldosterone falls, so less potassium is lost and its plasma level rises.",
+     "accept": [
+      "potassium goes back up"
+     ]
+    },
+    {
+     "point": "Pressure falls further, because the renin system can no longer hold it up.",
+     "accept": [
+      "the two drugs help each other"
+     ]
+    }
+   ],
+   "sample": "The drug acts before the principal cells. More sodium and fluid reach them, and aldosterone is high, so they secrete more potassium. An ACE inhibitor lowers angiotensin II and aldosterone. Less potassium is lost, and its plasma level climbs. The renin system was holding the pressure up against the drug. Without it, pressure falls further."
+  }
+ ]
+}

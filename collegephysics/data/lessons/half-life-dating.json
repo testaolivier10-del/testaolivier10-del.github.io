@@ -1,0 +1,67 @@
+{
+ "topic": "half-life-dating",
+ "hook": "In 1991 hikers in the Alps found a man in the ice. The police thought of a lost climber. Then labs measured the carbon-14 in his body: a little more than half was left. He had died more than 5000 years ago.",
+ "prereq": [
+  {
+   "q": "A capacitor loses half its voltage in 2 s. How much of the first voltage is left after 6 s?",
+   "options": [
+    "One eighth",
+    "One sixth",
+    "None"
+   ],
+   "correct": 0,
+   "why": "Three halvings. Nuclei follow the same exponential law.",
+   "review": "rc-circuits"
+  },
+  {
+   "q": "What happens to the mass number in beta minus decay?",
+   "options": [
+    "It stays the same",
+    "It falls by 1",
+    "It falls by 4"
+   ],
+   "correct": 0,
+   "why": "Carbon-14 becomes nitrogen-14 in this way.",
+   "review": "radioactive-decay"
+  }
+ ],
+ "figure": {
+  "figure": "half-life-dating-boxes",
+  "caption": "Each step takes the same time and halves what is left."
+ },
+ "chain": [
+  {
+   "cause": "Each nucleus has a fixed chance to decay in the next second",
+   "effect": "the number of decays is proportional to the number of nuclei that are left"
+  },
+  {
+   "cause": "Fewer nuclei are left",
+   "effect": "fewer decay: the activity falls by half in each half-life"
+  },
+  {
+   "cause": "You know the half-life and the share that is left",
+   "effect": "you can work out how much time has passed"
+  }
+ ],
+ "ideas": [
+  "<b>Nuclei left:</b> $N = N_0\\left(\\frac{1}{2}\\right)^{t/T_{1/2}} = N_0e^{-\\lambda t}$.",
+  "<b>Decay constant:</b> $\\lambda = \\frac{\\ln 2}{T_{1/2}}$.",
+  "<b>Activity:</b> $R = \\lambda N$, in becquerels: decays per second. It falls with the same half-life.",
+  "<b>Age:</b> $t = T_{1/2}\\frac{\\ln(N_0/N)}{\\ln 2}$."
+ ],
+ "misconception": {
+  "wrong": "After two half-lives everything has decayed.",
+  "right": "After two half-lives a quarter is left, after ten about a thousandth. The number halves again and again."
+ },
+ "check": [
+  "cph-half-life-dating-1",
+  "cph-half-life-dating-2",
+  "cph-half-life-dating-3",
+  "cph-half-life-dating-6",
+  "cph-half-life-dating-7",
+  "cph-half-life-dating-10",
+  "cph-half-life-dating-14",
+  "cph-half-life-dating-17"
+ ],
+ "summary": "Radioactive decay is chance for one nucleus and law for many. In each half-life half of what is left decays. The activity is the number of decays per second. It is proportional to the number of nuclei and to the decay constant. Turned around, the law is a clock: the share that is left tells the age."
+}

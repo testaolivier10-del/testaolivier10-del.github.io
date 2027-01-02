@@ -1,0 +1,72 @@
+{
+ "topic": "central-dogma-code",
+ "hook": "Some pet shops sell zebrafish that glow bright red under a blue lamp. No zebrafish in nature does. The color is a protein, and the gene for it came from a relative of corals. The fish has never met a coral, yet it reads the coral’s gene without a mistake. How can that be?",
+ "prereq": [
+  {
+   "q": "What does a ribosome build?",
+   "options": [
+    "Polypeptides, from amino acids",
+    "DNA, from nucleotides",
+    "Starch, from sugars"
+   ],
+   "correct": 0,
+   "why": "Ribosomes link amino acids into polypeptides.",
+   "review": "prokaryotic-eukaryotic"
+  },
+  {
+   "q": "Which base in RNA pairs with A in DNA?",
+   "options": [
+    "U",
+    "T",
+    "G"
+   ],
+   "correct": 0,
+   "why": "RNA has U where DNA has T.",
+   "review": "nucleic-acids-intro"
+  }
+ ],
+ "figure": {
+  "figure": "central-dogma-code-flow",
+  "caption": "Blue: DNA. Red: mRNA. Green: the growing chain of amino acids."
+ },
+ "chain": [
+  {
+   "cause": "A gene is copied into mRNA",
+   "effect": "the order of its bases leaves the DNA as a working copy"
+  },
+  {
+   "cause": "A ribosome finds the start codon in the mRNA",
+   "effect": "the reading frame is set"
+  },
+  {
+   "cause": "The ribosome reads one codon after another",
+   "effect": "each codon adds one amino acid to the chain"
+  },
+  {
+   "cause": "A stop codon comes up",
+   "effect": "the finished polypeptide is released"
+  }
+ ],
+ "ideas": [
+  "<b>Transcription:</b> DNA to RNA. <b>Translation:</b> RNA to polypeptide.",
+  "A <b>codon</b> is three bases of mRNA. There are 4 × 4 × 4 = 64.",
+  "<b>AUG</b> starts and also means methionine. <b>UAA, UAG, UGA</b> stop.",
+  "Bases needed = 3 × (amino acids + 1), counted from start codon through stop codon.",
+  "Read from 5′ to 3′, and begin at the first AUG, not at the first base."
+ ],
+ "misconception": {
+  "wrong": "A gene turns into a protein.",
+  "right": "The gene stays where it is. It is copied into mRNA, and ribosomes read that copy. One gene can be copied many times."
+ },
+ "check": [
+  "gbi-central-dogma-code-1",
+  "gbi-central-dogma-code-6",
+  "gbi-central-dogma-code-7",
+  "gbi-central-dogma-code-9",
+  "gbi-central-dogma-code-10",
+  "gbi-central-dogma-code-13",
+  "gbi-central-dogma-code-15",
+  "gbi-central-dogma-code-16"
+ ],
+ "summary": "Information flows from DNA to RNA to protein. Transcription copies a gene into mRNA, and ribosomes translate the mRNA into a polypeptide. They read it in codons, three bases at a time, from a start codon to a stop codon. The code has 64 codons for 20 amino acids, so many amino acids have several. Nearly all living things share it."
+}

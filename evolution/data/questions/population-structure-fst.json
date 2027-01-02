@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "population-structure-fst-s1": {
+   "kind": "quantitative",
+   "title": "Seahorses in two bays",
+   "text": "A gene with two alleles was typed in seahorses from two bays. Take the bays as equal in size and assume random mating within each one.",
+   "invented": true,
+   "table": {
+    "caption": "Allele frequencies (invented data for practice)",
+    "cols": [
+     "Bay",
+     "Frequency of allele 1"
+    ],
+    "rows": [
+     [
+      "North",
+      "0.90"
+     ],
+     [
+      "South",
+      "0.50"
+     ]
+    ]
+   }
+  },
+  "population-structure-fst-s2": {
+   "kind": "quantitative",
+   "title": "Snails along a river",
+   "text": "River snails were sampled in pairs of sites. A dam 40 years old lies between sites 3 and 4.",
+   "invented": true,
+   "table": {
+    "caption": "Differences between sites (invented data for practice)",
+    "cols": [
+     "Pair of sites",
+     "Distance along the river (km)",
+     "F<sub>ST</sub>"
+    ],
+    "rows": [
+     [
+      "1 and 2",
+      "5",
+      "0.02"
+     ],
+     [
+      "2 and 3",
+      "22",
+      "0.05"
+     ],
+     [
+      "3 and 4",
+      "8",
+      "0.17"
+     ],
+     [
+      "1 and 3",
+      "27",
+      "0.06"
+     ],
+     [
+      "1 and 5",
+      "120",
+      "0.21"
+     ]
+    ]
+   }
+  },
+  "population-structure-fst-s3": {
+   "kind": "quantitative",
+   "title": "Meadows cut off by plowing",
+   "text": "Plowing cut a grassland into small meadows. A flightless cricket lives in them, and no cricket crosses the fields. Each meadow holds an effective size of 60, with one generation per year. With no gene flow, $F_{ST}$ among the meadows is $1 - (1 - \\frac{1}{2N_e})^t$ after $t$ generations.",
+   "invented": true,
+   "table": {
+    "caption": "Expected difference among meadows (invented data for practice)",
+    "cols": [
+     "Time since plowing",
+     "Expected F<sub>ST</sub>"
+    ],
+    "rows": [
+     [
+      "10 years",
+      "0.08"
+     ],
+     [
+      "50 years",
+      "?"
+     ],
+     [
+      "200 years",
+      "0.81"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-population-structure-fst-1",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an F<sub>ST</sub> of 0.12 between two lakes mean?",
+   "options": [
+    "12% of the fish in each lake are migrants from the other lake",
+    "12% of the variation lies between the lakes",
+    "12% of the genes differ between the fish of the two lakes",
+    "12% of the fish in the two lakes are heterozygous"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$F_{ST} = \\frac{H_T - H_S}{H_T}$.",
+    "options": [
+     "It is not a migration rate, although gene flow lowers it.",
+     "Right: the other 88% is found within each lake.",
+     "It compares allele frequencies. It does not count genes.",
+     "Heterozygosity goes into it, but the result is a share of variation."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-2",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $H_S$, the average expected heterozygosity within the bays?",
+   "stimulus": "population-structure-fst-s1",
+   "why": {
+    "correct": "North: $2 \\times 0.9 \\times 0.1 = 0.18$. South: $2 \\times 0.5 \\times 0.5 = 0.50$. The average is 0.34."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.9,
+         0.1
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.5,
+         0.5
+        ]
+       }
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.68,
+      "why": "Take the average of the two values, not their sum."
+     },
+     {
+      "value": 0.42,
+      "why": "That is $H_T$, from the average allele frequency. First find $2pq$ in each bay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-3",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $H_T$, the heterozygosity expected if the two bays were one randomly mating population?",
+   "stimulus": "population-structure-fst-s1",
+   "why": {
+    "correct": "The average frequency is $\\frac{0.90 + 0.50}{2} = 0.70$. $H_T = 2 \\times 0.70 \\times 0.30 = 0.42$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.7,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.34,
+      "why": "That is $H_S$. Here average the allele frequencies first, then use $2pq$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-4",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $F_{ST}$?",
+   "stimulus": "population-structure-fst-s1",
+   "why": {
+    "correct": "$\\frac{0.42 - 0.34}{0.42} = 0.19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fst",
+     "args": [
+      0.42,
+      0.34
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.08,
+      "why": "Divide the difference by $H_T$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.08,
+        0.34
+       ]
+      },
+      "why": "Divide by $H_T$, not by $H_S$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-5",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student lumps equal samples from both bays and tests for Hardy-Weinberg. What will the test show?",
+   "stimulus": "population-structure-fst-s1",
+   "options": [
+    "Fewer heterozygotes than expected",
+    "More heterozygotes than expected",
+    "A good fit, since both bays mate at random",
+    "Three alleles, since the bays differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the Wahlund effect. It can be taken for inbreeding.",
+    "options": [
+     "Right: 0.34 are found and 0.42 are expected, though mating is random in each bay.",
+     "Lumping lowers the share of heterozygotes below $2pq$.",
+     "Each bay fits alone. The mixture does not.",
+     "Lumping changes no alleles."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-6",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leave out the pair with the dam. What pattern is left?",
+   "stimulus": "population-structure-fst-s2",
+   "options": [
+    "A bottleneck at site 1",
+    "The Wahlund effect at each site",
+    "Isolation by distance",
+    "Selection for local conditions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most snails breed near their birthplace, so alleles travel step by step.",
+    "options": [
+     "That would lower variation at site 1. The table shows no such data.",
+     "That concerns lumped samples.",
+     "Right: the value rises steadily from 5 km to 120 km.",
+     "Possible for some genes, but a smooth rise with distance needs no selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-7",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which evidence points to the dam as a barrier to gene flow?",
+   "stimulus": "population-structure-fst-s2",
+   "options": [
+    "Sites 1 and 5 have the highest value in the table",
+    "Sites 3 and 4 differ too much for 8 km",
+    "Sites 1 and 2 have the lowest value in the table",
+    "The dam was built before the snails were sampled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the pair with what the trend predicts for its distance.",
+    "options": [
+     "They are 120 km apart, so a high value is expected.",
+     "Right: at 8 km the other pairs suggest about 0.02 or 0.03, but 0.17 was found.",
+     "They are close to each other. This says nothing on the dam.",
+     "That makes an effect possible. It does not show one."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-8",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the island model, $F_{ST} = \\frac{1}{4N_e m + 1}$. What number of migrants per generation, $N_e m$, does the value for sites 2 and 3 suggest?",
+   "stimulus": "population-structure-fst-s2",
+   "why": {
+    "correct": "$N_e m = \\frac{1}{4}(\\frac{1}{0.05} - 1) = \\frac{19}{4} = 4.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nmFromFst",
+     "args": [
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "Divide by 4 at the end."
+     },
+     {
+      "value": 5,
+      "why": "Subtract 1 from $\\frac{1}{F_{ST}}$ before you divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-9",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should you not turn the value across the dam into a number of migrants with this formula?",
+   "stimulus": "population-structure-fst-s2",
+   "options": [
+    "The formula holds for values below 0.10 and not above it",
+    "Snails are not diploid, so the factor of 4 is wrong",
+    "The number of migrants is at least 1 in any river",
+    "Forty years may be too short for a steady state"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After a barrier appears, the value keeps rising for a long time. Today's value mixes past and present gene flow.",
+    "options": [
+     "It has no such limit.",
+     "Most river snails are diploid, and nothing here says otherwise.",
+     "It can be. Zero is possible too.",
+     "Right: the formula assumes a balance of drift and gene flow, and that takes many generations."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-10",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What value do you expect after 50 years?",
+   "stimulus": "population-structure-fst-s3",
+   "why": {
+    "correct": "$1 - (1 - \\frac{1}{120})^{50} = 1 - 0.658 = 0.34$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            120
+           ]
+          }
+         ]
+        },
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            120
+           ]
+          }
+         ]
+        },
+        50
+       ]
+      },
+      "why": "That is the share of heterozygosity left within the meadows. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "div",
+             "args": [
+              1,
+              60
+             ]
+            }
+           ]
+          },
+          50
+         ]
+        }
+       ]
+      },
+      "why": "Each meadow holds $2N_e = 120$ gene copies, not 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-11",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would the values change if the meadows were twice as large, with an effective size of 120?",
+   "stimulus": "population-structure-fst-s3",
+   "options": [
+    "They would rise about twice as fast",
+    "They would stay at zero from the start",
+    "They would rise about half as fast",
+    "They would rise at the same speed as before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without gene flow, time measured in units of $2N_e$ decides.",
+    "options": [
+     "Large populations drift less.",
+     "There is still drift in 120 crickets.",
+     "Right: drift is half as strong, so the meadows drift apart more slowly.",
+     "Size sets the speed of drift."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-12",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Planners want to keep the long-term value at 0.10 by linking the meadows with strips of grass. How many crickets per meadow and generation have to come in, by the island model?",
+   "stimulus": "population-structure-fst-s3",
+   "why": {
+    "correct": "$\\frac{1}{4}(\\frac{1}{0.10} - 1) = \\frac{9}{4} = 2.25$. Two or three breeding newcomers per generation are enough, whatever the size of the meadow."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nmFromFst",
+     "args": [
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Divide by 4 as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.25,
+        60
+       ]
+      },
+      "why": "That is the migration rate $m$. The question asks for the number of crickets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-13",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two lizard populations were compared at 5,000 genes. Nearly all genes have values near 0.04. At one gene, which affects color, the value is 0.71. What is the best explanation?",
+   "options": [
+    "Selection for different colors in the two places",
+    "A barrier that has cut off gene flow for a long time",
+    "A bottleneck in one of the two populations",
+    "Gene flow that is higher at this gene than at others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rest of the genome shows what drift and gene flow do. The odd gene stands out against it.",
+    "options": [
+     "Right: drift and gene flow act on all genes alike, so one gene that stands out needs its own cause.",
+     "That would raise the values at all genes.",
+     "That too would act on the whole genome.",
+     "Gene flow lowers the value."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-14",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By the island model, what value of $F_{ST}$ do you expect if one migrant breeds in each population every fourth generation, so that $N_e m = 0.25$?",
+   "why": {
+    "correct": "$\\frac{1}{4 \\times 0.25 + 1} = \\frac{1}{2} = 0.5$. Without steady contact, half of the variation ends up between populations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.25
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the value for one migrant in each generation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-15",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two populations share no allele at all at a gene. Each has 10 alleles of equal frequency. What is $F_{ST}$?",
+   "options": [
+    "Exactly 1, since nothing is shared",
+    "About 0.50, since half of the alleles are in each",
+    "Exactly 0, since both have ten alleles",
+    "About 0.05"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With very variable genes, a low value does not prove that populations are alike. Compare studies that use the same kind of marker.",
+    "options": [
+     "It is 1 if each population has a single allele. Here most variation is inside the populations.",
+     "It compares heterozygosities, not numbers of alleles.",
+     "The alleles are different ones, so the total is more variable.",
+     "Right: $H_S = 0.90$ and $H_T = 1 - 20 \\times 0.05^2 = 0.95$, so $\\frac{0.05}{0.95} = 0.053$."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-16",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise $F_{ST}$ among populations over time? Select all that apply.",
+   "options": [
+    "A smaller effective size of each population",
+    "A higher rate of exchange between them",
+    "A new barrier that stops all exchange",
+    "A larger sample of individuals from each"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Drift pulls populations apart and gene flow holds them together.",
+    "options": [
+     "Right: stronger drift moves them apart faster.",
+     "Gene flow makes them alike.",
+     "Right: drift is no longer undone.",
+     "That makes the estimate more exact. It does not change the true value."
+    ]
+   }
+  },
+  {
+   "id": "evo-population-structure-fst-17",
+   "unit": "drift-gene-flow",
+   "topic": "population-structure-fst",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Three populations of equal size have 0.10, 0.40 and 0.70 for an allele. Find $F_{ST}$.",
+   "why": {
+    "correct": "$H_S = \\frac{0.18 + 0.48 + 0.42}{3} = 0.36$. The mean frequency is 0.40, so $H_T = 0.48$. $\\frac{0.48 - 0.36}{0.48} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fst",
+     "args": [
+      0.48,
+      {
+       "fn": "mean",
+       "args": [
+        [
+         0.18,
+         0.48,
+         0.42
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.12,
+      "why": "Divide the difference by $H_T$."
+     },
+     {
+      "value": 0.75,
+      "why": "That is $\\frac{H_S}{H_T}$. Subtract it from 1."
+     }
+    ]
+   }
+  }
+ ]
+}

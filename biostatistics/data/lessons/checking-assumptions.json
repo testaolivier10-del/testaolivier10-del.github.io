@@ -1,0 +1,71 @@
+{
+ "topic": "checking-assumptions",
+ "hook": "You ran the test and got p = 0.03. Your professor asks one question: \"Did you look at the data first?\" A single typing error, or ten fish that share a tank, can make that p-value worthless.",
+ "prereq": [
+  {
+   "q": "What does the central limit theorem say?",
+   "options": [
+    "Means of large samples vary like a normal curve",
+    "Large samples have a normal shape",
+    "Large populations are normal"
+   ],
+   "correct": 0,
+   "why": "It is about sample means, whatever the shape of the population.",
+   "review": "central-limit"
+  },
+  {
+   "q": "What is pseudoreplication?",
+   "options": [
+    "Treating measurements that share a treatment unit as independent",
+    "Repeating a study in another lab",
+    "Using too few treatments"
+   ],
+   "correct": 0,
+   "why": "It makes the sample size look larger than it is.",
+   "review": "randomization-replication"
+  }
+ ],
+ "figure": {
+  "figure": "checking-quantile-plots",
+  "caption": "Compare the points with the line. Small wiggles are fine. Bends and strays are not."
+ },
+ "chain": [
+  {
+   "cause": "Each formula for a p-value is built on assumptions",
+   "effect": "the p-value is right only if they roughly hold"
+  },
+  {
+   "cause": "Mild skew is smoothed out in the mean",
+   "effect": "the t-test still works well"
+  },
+  {
+   "cause": "A strong outlier or strong skew in a small sample is not smoothed out",
+   "effect": "the p-value can be off"
+  },
+  {
+   "cause": "Dependent values make the standard error far too small",
+   "effect": "false alarms multiply, and more data do not help"
+  }
+ ],
+ "ideas": [
+  "Check in this order: independence, outliers, spread, shape.",
+  "Independence comes from the design. No plot or test of the values can prove it.",
+  "Plot each group. A normal quantile plot should be close to a line.",
+  "A normality test misses problems in small samples and flags harmless ones in large samples."
+ ],
+ "misconception": {
+  "wrong": "First run a normality test. If p is above 0.05, the assumptions are met.",
+  "right": "The test covers one assumption, and not the most important one. In small samples a large p-value often means just that there were too few data to see the skew."
+ },
+ "check": [
+  "bst-checking-assumptions-1",
+  "bst-checking-assumptions-2",
+  "bst-checking-assumptions-4",
+  "bst-checking-assumptions-5",
+  "bst-checking-assumptions-7",
+  "bst-checking-assumptions-9",
+  "bst-checking-assumptions-12",
+  "bst-checking-assumptions-15"
+ ],
+ "summary": "Before you trust a t-test, ask whether the units are independent, look for outliers, compare the spreads and look at the shape of each group. Means forgive mild skew, more so in large samples. They do not forgive dependence. If a result hangs on one value, say so."
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "sampling-methods",
+ "hook": "A biologist walks through a forest and picks 30 trees \"at random\". Later it turns out that 26 of them stand near the trail, and hardly any are small. Nobody cheated. People are just very bad at being random.",
+ "prereq": [
+  {
+   "q": "A sample is drawn from the list of one clinic. Whom can it speak for?",
+   "options": [
+    "The patients on that list",
+    "All patients in the country",
+    "The staff of the clinic"
+   ],
+   "correct": 0,
+   "why": "A sample speaks for the group that could be drawn.",
+   "review": "populations-parameters"
+  },
+  {
+   "q": "In a table of chart reviews, one row is one chart. What is the chart?",
+   "options": [
+    "The observational unit",
+    "A variable",
+    "A parameter"
+   ],
+   "correct": 0,
+   "why": "One row stands for one unit.",
+   "review": "variable-types"
+  }
+ ],
+ "figure": {
+  "figure": "sampling-four-plans",
+  "caption": "Plan 1 is a simple random sample, plan 2 is systematic, plan 3 is stratified and plan 4 is a cluster sample."
+ },
+ "chain": [
+  {
+   "cause": "A person picks units by eye or by ease",
+   "effect": "some kinds of units get in more than others"
+  },
+  {
+   "cause": "A chance device picks from a list",
+   "effect": "no preference can push the sample one way"
+  },
+  {
+   "cause": "Groups that matter are split off first (strata)",
+   "effect": "each of them is sure to be in the sample"
+  },
+  {
+   "cause": "Whole natural groups are drawn (clusters)",
+   "effect": "the work gets easier, but neighbors are alike and add less information"
+  }
+ ],
+ "ideas": [
+  "Random means chosen by a chance device from a frame. \"No plan\" is not random.",
+  "<b>Stratified:</b> some from every group. <b>Cluster:</b> everyone from some groups.",
+  "<b>Systematic:</b> a random start, then every <i>k</i>-th unit. Watch for patterns that repeat with the same step.",
+  "Good strata are alike inside and differ from each other. Good clusters are each a small copy of the whole population."
+ ],
+ "misconception": {
+  "wrong": "We drew four villages at random and tested every child, so this is a stratified sample by village.",
+  "right": "It is a cluster sample. A stratified sample would take some children from every village."
+ },
+ "check": [
+  "bst-sampling-methods-1",
+  "bst-sampling-methods-2",
+  "bst-sampling-methods-3",
+  "bst-sampling-methods-6",
+  "bst-sampling-methods-7",
+  "bst-sampling-methods-10",
+  "bst-sampling-methods-14",
+  "bst-sampling-methods-15"
+ ],
+ "summary": "Draw samples with a chance device from a sampling frame. A simple random sample gives every group of <i>n</i> units the same chance. A stratified sample takes some units from every group, a cluster sample takes every unit from some groups, a systematic sample takes every <i>k</i>-th unit, and a multistage sample works in steps. A convenience sample leaves chance out, so it cannot be trusted to represent the population."
+}

@@ -500,7 +500,7 @@
       '<p class="ssx-ref-p"><button type="button" class="tk2-how ssx-ref-how">Show me how</button></p>' +
       '<h3 class="ssx-ref-vh">What varies by program</h3><ul class="ssx-ref-notes"></ul>' +
       '<div class="ssx-ref-more"></div>' +
-      '<p class="ssx-ref-s">Patient figure rendered from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © 2008 Life Science Integrated Database Center, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. A study aid, not a substitute for practice with your instructor. For exam study only. Follow your local protocols and medical direction.</p>';
+      '<p class="ssx-ref-s">The people are rendered from the MakeHuman model (CC0). A study aid, not a substitute for practice with your instructor. For exam study only. Follow your local protocols and medical direction.</p>';
     ref.querySelector('.ssx-ref-how').addEventListener('click', function(){ if(studio){ if(studio.kit2 && studio.kit2.mode() !== 'explore') studio.kit2.go('explore'); if(studio.close) studio.close(); } setTimeout(startTour, 60); });
     ref.querySelector('.ssx-ref-test').addEventListener('click', function(){ if(studio && studio.kit2){ if(studio.close) studio.close(); studio.kit2.go('quiz'); } });
     function refNotes(){ ref.querySelector('.ssx-ref-vh').textContent = 'What varies by program: ' + NAME[St.key]; ref.querySelector('.ssx-ref-notes').innerHTML = def().notes.map(function(n){ return '<li>' + n + '</li>'; }).join(''); }

@@ -1,0 +1,66 @@
+<p>A gardener wants to keep slugs off the lettuce. She builds a strip of crushed eggshell, a strip of gravel and a strip of copper tape. She times 12 slugs, 4 on each barrier, assigned at random. The mean crossing times are 6, 8 and 13 minutes (invented data). Do the barriers differ, or did copper just get the slow slugs?</p>
+<p>A two-sample t-test handles two groups. Here there are three. This chapter is about <b>analysis of variance</b>, or ANOVA, which compares any number of means in one test. It is called <b>one-way</b> ANOVA when a single factor, such as the barrier, defines the groups.</p>
+
+<h2>Why not run several t-tests?</h2>
+<p>You could test each pair: eggshell against gravel, eggshell against copper, gravel against copper. The trouble is the false alarms. Each test at α = 0.05 has a 5% risk of a Type I error when its null hypothesis is true. Three tests give three chances to be fooled. If they were independent, the risk of at least one false alarm would be $1 - 0.95^3 = 0.14$. With ten groups there are 45 pairs, and a false alarm is more likely than not.</p>
+<p>ANOVA asks one question, once:</p>
+<ul>
+<li>$H_0$: all the population means are equal, $\mu_1 = \mu_2 = \mu_3$.</li>
+<li>$H_A$: at least one population mean differs from another.</li>
+</ul>
+<p>The alternative does not say that <i>all</i> the means differ. One odd group is enough.</p>
+
+<h2>Means are judged against scatter</h2>
+<figure id="fig-same" data-fig="anova-idea-same-means"><figcaption>Two versions of the slug study. The group means are the same. The scatter inside the groups is not.</figcaption></figure>
+<p>In the top panel, slugs on the same barrier take about the same time. Gaps of several minutes between the means stand out. In the bottom panel, slugs on the same barrier differ by 10 minutes or more. With scatter like that, four slugs could easily give means of 6, 8 and 13 by luck.</p>
+<p>So there are two kinds of variation to look at:</p>
+<ul>
+<li><b>Variation within groups:</b> how far the values lie from the mean of their own group. The barrier is the same for all of them, so this shows ordinary differences between slugs.</li>
+<li><b>Variation between groups:</b> how far the group means lie from the <b>grand mean</b>, the mean of all the values. This contains chance, plus the effect of the barrier if there is one.</li>
+</ul>
+
+<h2>Two estimates of one variance</h2>
+<p>Here is the clever part. Suppose that the null hypothesis is true and all groups have the same spread. Then the data give two separate estimates of the same thing, the variance $\sigma^2$ of a single slug.</p>
+<p><b>From inside the groups.</b> Average the group variances. This is the pooled variance from the two-sample t-test, now with more than two groups. (With unequal group sizes it is a weighted average.)</p>
+<p><b>From the group means.</b> A mean of <i>n</i> values has variance $\frac{\sigma^2}{n}$. That is the standard error, squared. So <i>n</i> times the variance of the means estimates $\sigma^2$ too, as long as nothing but chance separates the means.</p>
+<p>Divide the second estimate by the first and you have the <b>F ratio</b>:</p>
+<p>$$F = \frac{\text{variance estimated from the group means}}{\text{variance estimated inside the groups}}$$</p>
+<p>If the null hypothesis is true, top and bottom estimate the same variance and F lands near 1. If the population means differ, the top grows and the bottom does not. That is why a test about <i>means</i> is named after <i>variance</i>.</p>
+
+<div class="worked">
+<p><b>Worked problem: the slugs.</b> The times are eggshell 4, 6, 7, 7; gravel 7, 8, 8, 9; copper 11, 12, 14, 15 minutes. Find F.</p>
+<p><b>1. Group means.</b> 6, 8 and 13. The grand mean is $\frac{6 + 8 + 13}{3} = 9$.</p>
+<p><b>2. Inside the groups.</b> The sums of squares are 6, 2 and 10. Divide each by $4 - 1 = 3$ to get the variances 2.00, 0.67 and 3.33. Their average is 2.00.</p>
+<p><b>3. From the means.</b> The variance of the means is $\frac{(6 - 9)^2 + (8 - 9)^2 + (13 - 9)^2}{3 - 1} = \frac{26}{2} = 13$. Times 4 slugs: 52.</p>
+<p><b>4. Ratio.</b> $F = \frac{52}{2.00} = 26$.</p>
+<p><b>5. Reading.</b> The means are far more spread out than the scatter among slugs can explain. Chance alone is a poor explanation, so at least one barrier probably has a different mean.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: the same means, more scatter.</b> In the bottom panel the times are 1, 4, 8, 11; 2, 6, 10, 14; and 6, 11, 15, 20. Find F again.</p>
+<p><b>1. From the means.</b> They are still 6, 8 and 13, so the top is still 52.</p>
+<p><b>2. Inside the groups.</b> The sums of squares are 58, 80 and 106. The variances are 19.3, 26.7 and 35.3, and their average is 27.1.</p>
+<p><b>3. Ratio.</b> $F = \frac{52}{27.1} = 1.9$.</p>
+<p><b>4. Reading.</b> Chance produces a ratio like this quite often (p = 0.20). The study does not show that the barriers differ. It does not show that they are equal either: with such variable slugs, 12 are too few to tell.</p>
+</div>
+
+<h2>What makes F large?</h2>
+<table class="compare">
+<thead><tr><th>Change</th><th>Top of F</th><th>Bottom of F</th><th>F</th></tr></thead>
+<tbody>
+<tr><th>Population means farther apart</th><td>larger</td><td>same</td><td>larger</td></tr>
+<tr><th>More scatter inside groups</th><td>a little larger, from chance</td><td>larger</td><td>smaller, if the means really differ</td></tr>
+<tr><th>More units in each group</th><td>larger, if the means really differ</td><td>about the same</td><td>larger, if the means really differ</td></tr>
+<tr><th>New units, such as seconds for minutes</th><td colspan="2">both change by the same factor</td><td>same</td></tr>
+</tbody>
+</table>
+<p>So a large F is not the same as a large effect. A tiny difference gives a large F when the groups are big enough. The next topic turns F into a p-value.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that ANOVA compares the spreads of the groups.</b> Its question is about means. It even assumes that the spreads are about equal.</li>
+<li><b>Expecting F = 0 when nothing is going on.</b> Sample means always differ a little. With no effect, F is near 1.</li>
+<li><b>Forgetting the group size.</b> The top is <i>n</i> times the variance of the means.</li>
+<li><b>Using the scatter of all the values together</b> as the bottom. That includes the gaps between groups. Measure each value from its own group mean.</li>
+<li><b>Reading a small p-value as "every group is different".</b> It says that at least one mean differs from another.</li>
+</ul>

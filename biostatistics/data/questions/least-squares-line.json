@@ -1,0 +1,747 @@
+{
+ "stimuli": {
+  "least-squares-line-s1": {
+   "kind": "quantitative",
+   "title": "Wool after the shears",
+   "text": "After shearing, a farmer measures the wool of one group of sheep every two weeks. Each value is one randomly chosen sheep. The mean time is 6 weeks and the mean length is 16 mm.",
+   "invented": true,
+   "table": {
+    "caption": "Wool length after shearing (invented data for practice)",
+    "cols": [
+     "Weeks since shearing",
+     "2",
+     "4",
+     "6",
+     "8",
+     "10"
+    ],
+    "rows": [
+     [
+      "Wool length (mm)",
+      "5",
+      "12",
+      "15",
+      "22",
+      "26"
+     ]
+    ]
+   }
+  },
+  "least-squares-line-s2": {
+   "kind": "quantitative",
+   "title": "Kidneys and body height",
+   "text": "In a scan study of 50 adults, body height has a mean of 168 cm and a standard deviation of 9 cm. Kidney length has a mean of 110 mm and a standard deviation of 8 mm. The correlation is 0.50.",
+   "invented": true,
+   "table": {
+    "caption": "Summary of 50 adults; <i>r</i> = 0.50 (invented data for practice)",
+    "cols": [
+     "Variable",
+     "Mean",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Height, <i>x</i>",
+      "168 cm",
+      "9 cm"
+     ],
+     [
+      "Kidney length, <i>y</i>",
+      "110 mm",
+      "8 mm"
+     ]
+    ]
+   }
+  },
+  "least-squares-line-s3": {
+   "kind": "quantitative",
+   "title": "Antlers and age",
+   "text": "A biologist measures the antler spread of 36 bull moose from 2 to 8 years old.",
+   "invented": true,
+   "table": {
+    "caption": "Regression output; response: antler spread in cm (invented data for practice)",
+    "cols": [
+     "Term",
+     "Estimate"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "48.0"
+     ],
+     [
+      "Age (years)",
+      "11.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-least-squares-line-1",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The squared deviations of the weeks add up to 40. The deviations of the lengths are −11, −4, −1, 6 and 10. Write the setup for the slope of the least-squares line, then give its value.",
+   "stimulus": "least-squares-line-s1",
+   "why": {
+    "correct": "The products are 44, 8, 0, 12 and 40, which add up to 104. So $b = \\frac{104}{40} = 2.6$ mm per week."
+   },
+   "setup": {
+    "answer": "((-4)*(-11) + (-2)*(-4) + 0*(-1) + 2*6 + 4*10) / 40",
+    "mistakes": [
+     {
+      "expr": "40 / ((-4)*(-11) + (-2)*(-4) + 0*(-1) + 2*6 + 4*10)",
+      "why": "The squared deviations of <i>x</i> belong in the bottom."
+     },
+     {
+      "expr": "((-4)*(-11) + (-2)*(-4) + 0*(-1) + 2*6 + 4*10) / 274",
+      "why": "274 is the sum for the lengths. The slope uses the sum for the weeks."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "regress",
+      "args": [
+       [
+        2,
+        4,
+        6,
+        8,
+        10
+       ],
+       [
+        5,
+        12,
+        15,
+        22,
+        26
+       ]
+      ],
+      "pick": "b"
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-least-squares-line-2",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the intercept of the line.",
+   "stimulus": "least-squares-line-s1",
+   "why": {
+    "correct": "$a = \\bar{y} - b\\bar{x} = 16 - 2.6 \\times 6 = 0.4$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "regress",
+     "args": [
+      [
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      [
+       5,
+       12,
+       15,
+       22,
+       26
+      ]
+     ],
+     "pick": "a"
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        16,
+        15.6
+       ]
+      },
+      "why": "Subtract: the line has to come down from the mean to week 0."
+     },
+     {
+      "value": 5,
+      "why": "That is the length at 2 weeks, not at 0 weeks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-3",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the residual of the sheep measured at 8 weeks?",
+   "stimulus": "least-squares-line-s1",
+   "why": {
+    "correct": "The line predicts $0.4 + 2.6 \\times 8 = 21.2$ mm. The residual is $22 - 21.2 = 0.8$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      22,
+      {
+       "fn": "predict",
+       "args": [
+        [
+         2,
+         4,
+         6,
+         8,
+         10
+        ],
+        [
+         5,
+         12,
+         15,
+         22,
+         26
+        ],
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": -0.8,
+      "why": "Take observed minus predicted, not the other way around."
+     },
+     {
+      "value": 21.2,
+      "why": "That is the predicted value. Subtract it from the observed one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-4",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the slope of 2.6 mean?",
+   "stimulus": "least-squares-line-s1",
+   "options": [
+    "Each sheep grows 2.6 mm of wool in a week",
+    "The wool is 2.6 mm long on average",
+    "Predicted length rises 2.6 mm per week",
+    "For each extra millimeter, 2.6 weeks pass"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always give the slope with both units: mm per week.",
+    "options": [
+     "The line describes the average pattern, not each animal.",
+     "The mean length is 16 mm. The slope is a rate.",
+     "Right: change in the predicted <i>y</i> for one more unit of <i>x</i>.",
+     "That turns the axes around."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-5",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the slope of the line that predicts kidney length from height, then give its value.",
+   "stimulus": "least-squares-line-s2",
+   "why": {
+    "correct": "$b = r\\frac{s_y}{s_x} = 0.50 \\times \\frac{8}{9} = 0.44$ mm per cm."
+   },
+   "setup": {
+    "answer": "0.50 * 8 / 9",
+    "mistakes": [
+     {
+      "expr": "0.50 * 9 / 8",
+      "why": "The spread of the response goes on top."
+     },
+     {
+      "expr": "0.50 * 110 / 168",
+      "why": "Use the standard deviations, not the means."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    },
+    "units": [
+     "mm",
+     "cm"
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-6",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kidney length does the line predict for a person of 186 cm?",
+   "stimulus": "least-squares-line-s2",
+   "why": {
+    "correct": "186 cm is 18 cm above the mean, so the prediction is $110 + 0.444 \\times 18 = 118$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      110,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4,
+          9
+         ]
+        },
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        110,
+        16
+       ]
+      },
+      "why": "186 cm is 2 standard deviations above the mean. The prediction goes up by just <i>r</i> × 2 = 1 standard deviation."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4,
+          9
+         ]
+        },
+        186
+       ]
+      },
+      "why": "Add the intercept, or start from the mean point (168, 110)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-7",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person is 2 standard deviations taller than average. The prediction is 1 standard deviation above the average kidney. Which idea explains this?",
+   "stimulus": "least-squares-line-s2",
+   "options": [
+    "Regression to the mean",
+    "The central limit theorem for means",
+    "Restricted range",
+    "Pseudoreplication"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is where regression got its name.",
+    "options": [
+     "Right: with <i>r</i> = 0.50, expect half as many standard deviations.",
+     "That is about means of samples.",
+     "All heights were included.",
+     "Each adult was measured once."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-8",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What antler spread does the line predict for a moose of 5 years?",
+   "stimulus": "least-squares-line-s3",
+   "why": {
+    "correct": "$\\hat{y} = 48.0 + 11.0 \\times 5 = 103$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      48,
+      55
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "Add the intercept of 48."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        59,
+        5
+       ]
+      },
+      "why": "Multiply just the slope by the age, then add the intercept."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-9",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two moose are 3 and 6 years old. How much larger is the predicted spread of the older one?",
+   "stimulus": "least-squares-line-s3",
+   "why": {
+    "correct": "The intercept cancels: $11.0 \\times 3 = 33$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      11,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 81,
+      "why": "That is the prediction at 3 years. The question asks for the difference."
+     },
+     {
+      "value": 11,
+      "why": "That is the difference for one year. There are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-10",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the intercept of 48 cm tell you?",
+   "stimulus": "least-squares-line-s3",
+   "options": [
+    "A newborn moose has antlers of 48 cm",
+    "The smallest antlers in the study were 48 cm wide",
+    "Antlers in this population are 48 cm wide or more",
+    "Not much, since no moose was near age 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An intercept has a meaning only when <i>x</i> = 0 makes sense and lies near the data.",
+    "options": [
+     "The line knows nothing about newborns. The youngest moose was 2.",
+     "The intercept is not a data value.",
+     "It is not a lower limit. Single moose can lie below the line.",
+     "Right: it sets the height of the line, but age 0 is outside the data."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-11",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which quantity does the least-squares line make as small as possible?",
+   "options": [
+    "The sum of the residuals",
+    "The sum of the squared residuals",
+    "The number of points that are not on the line",
+    "The sum of the shortest distances from the points to the line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Residuals are vertical, and they are squared before they are added.",
+    "options": [
+     "That sum is 0 for the least-squares line, and for many poor lines too.",
+     "Right: that is what the name says.",
+     "A line through two points could win that game and miss the rest.",
+     "Residuals are measured straight up and down, along the <i>y</i>-axis."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-12",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A line predicts egg mass from hen mass: slope 3.0 g per kg. The mean hen mass is 2.0 kg and the mean egg mass is 58 g. What egg mass is predicted for a hen of 2.0 kg?",
+   "why": {
+    "correct": "The least-squares line always passes through the point of the two means. So the prediction at the mean of <i>x</i> is the mean of <i>y</i>, 58 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      58,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is slope times mass. The intercept is missing."
+     },
+     {
+      "value": 64,
+      "why": "The 58 g belong to a hen of 2.0 kg already. There is nothing to add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-13",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The slope for predicting mass (kg) from length (cm) is 0.20 kg per cm. Now length is recorded in millimeters. What is the slope?",
+   "options": [
+    "0.020 kg per mm",
+    "2.0 kg per mm",
+    "0.20 kg per mm",
+    "It is unknown without the data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Unlike <i>r</i>, the slope has units.",
+    "options": [
+     "Right: a millimeter is a tenth of a centimeter, so the change is a tenth.",
+     "One millimeter more cannot add ten times what a centimeter adds.",
+     "<i>r</i> does not change with units. The slope does.",
+     "The change of units is all you need."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-14",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 30 lakes, a line predicts fish length (cm) from temperature (°C). The mean temperature is 14 °C, the mean length is 26 cm and the slope is −0.5 cm per °C. Find the intercept.",
+   "why": {
+    "correct": "$a = \\bar{y} - b\\bar{x} = 26 - (-0.5)(14) = 26 + 7 = 33$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      26,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "Minus a negative number makes a plus."
+     },
+     {
+      "value": 26,
+      "why": "That is the mean length. The line has this height at 14 °C, not at 0 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-15",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student fits a line to predict <i>y</i> from <i>x</i>, and another one to predict <i>x</i> from <i>y</i>. The points do not lie exactly on a line. What is true? Select all that apply.",
+   "options": [
+    "The two lines pass through the same point of means",
+    "The two lines are the same line, solved for another letter",
+    "The two lines are different",
+    "The correlation differs between the two directions"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Decide which variable you want to predict. That one is <i>y</i>.",
+    "options": [
+     "Right: each least-squares line does.",
+     "They would be the same if <i>r</i> were 1 or −1.",
+     "Right: one makes vertical gaps small, the other horizontal gaps.",
+     "<i>r</i> does not care about the direction."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-16",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question calls for a regression line and not just for a correlation?",
+   "options": [
+    "Do tall adults tend to have long feet?",
+    "Is there a linear pattern between rain and mushroom counts?",
+    "How many more eggs does a trout lay for each extra 100 g of mass?",
+    "Do two raters give the same score?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Correlation: how close to a line. Regression: which line.",
+    "options": [
+     "Direction and strength are enough here.",
+     "A correlation answers this.",
+     "Right: “how much more for each” is a slope.",
+     "That is a question of agreement."
+    ]
+   }
+  },
+  {
+   "id": "bst-least-squares-line-17",
+   "unit": "linear-regression",
+   "topic": "least-squares-line",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 80 nursing homes, the line that predicts falls per month from the number of night nurses has a slope of −1.2. Complete the interpretation.",
+   "why": {
+    "correct": "Say “predicted” or “on average”, give the units, and keep cause out of it unless the design allows it."
+   },
+   "specific": {
+    "frame": "For each additional night nurse, the ___ number of falls per month is ___. This ___ that hiring a nurse would prevent falls.",
+    "slots": {
+     "a": {
+      "label": "Which number",
+      "options": [
+       "predicted",
+       "exact"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Single homes scatter around the line."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "1.2 lower",
+       "1.2 higher",
+       "1.2 times lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is negative.",
+       "2": "A slope is a difference, not a ratio."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "does not show",
+       "shows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The homes were observed. Homes with more staff may differ in other ways."
+      }
+     }
+    },
+    "model": "For each additional night nurse, the predicted number of falls per month is 1.2 lower. This does not show that hiring a nurse would prevent falls."
+   }
+  }
+ ]
+}

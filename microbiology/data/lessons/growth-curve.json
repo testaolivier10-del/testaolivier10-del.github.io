@@ -1,0 +1,71 @@
+{
+ "topic": "growth-curve",
+ "hook": "Put a few bacteria in a flask of warm broth and nothing seems to happen. Hours later the broth is thick with cells. A few days later most of them are dead. The same four acts play out in every closed flask.",
+ "prereq": [
+  {
+   "q": "What does a complex medium such as rich broth supply?",
+   "options": [
+    "Ready-made building blocks",
+    "Only glucose and salts",
+    "Oxygen"
+   ],
+   "correct": 0,
+   "why": "Extracts bring amino acids and vitamins. Cells that lose them must learn to make their own, and that takes time.",
+   "review": "culture-media"
+  },
+  {
+   "q": "A cell ferments and the pH falls below its limit. What happens?",
+   "options": [
+    "It stops growing",
+    "It grows faster",
+    "It turns to photosynthesis"
+   ],
+   "correct": 0,
+   "why": "Waste can end growth as surely as hunger can.",
+   "review": "growth-requirements"
+  }
+ ],
+ "figure": {
+  "figure": "growth-curve-phases",
+  "caption": "The green line counts living cells. The dashed line adds the dead ones."
+ },
+ "chain": [
+  {
+   "cause": "Cells enter a new medium",
+   "effect": "they make the enzymes they need, and the number stays flat: lag phase"
+  },
+  {
+   "cause": "They are ready, and food is plentiful",
+   "effect": "every cell doubles again and again at a steady rate: log phase"
+  },
+  {
+   "cause": "Food runs short or waste builds up",
+   "effect": "new cells and dying cells balance, or division stops: stationary phase"
+  },
+  {
+   "cause": "Nothing changes for the better",
+   "effect": "more cells die than form: death phase"
+  }
+ ],
+ "ideas": [
+  "The scale is a log scale. Steady doubling gives a straight line.",
+  "Lag gets longer with old cells, damaged cells or a poorer medium.",
+  "Compare cultures and test drugs in log phase, when all cells are growing alike.",
+  "A chemostat feeds a culture and drains it at the same rate, so it stays in steady growth."
+ ],
+ "misconception": {
+  "wrong": "In lag phase the cells are asleep.",
+  "right": "They are active. They copy DNA, make proteins and grow in size, and soon they divide."
+ },
+ "check": [
+  "mbi-growth-curve-1",
+  "mbi-growth-curve-2",
+  "mbi-growth-curve-3",
+  "mbi-growth-curve-6",
+  "mbi-growth-curve-11",
+  "mbi-growth-curve-14",
+  "mbi-growth-curve-15",
+  "mbi-growth-curve-17"
+ ],
+ "summary": "In a closed flask the number of living cells goes through four phases. It is flat in lag phase, while cells adjust. It climbs steadily in log phase. It levels off in stationary phase, when food runs short or waste builds up. It falls in death phase. Count living cells and all cells separately, because dead cells can stay whole for days."
+}

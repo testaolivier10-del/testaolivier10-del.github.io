@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "sliding-filament-crossbridge-s1": {
+   "kind": "quantitative",
+   "title": "One sarcomere at three lengths",
+   "text": "A muscle fiber is photographed under a microscope at three lengths. Thin filaments are 1.0 µm long on each side.",
+   "invented": true,
+   "table": {
+    "caption": "Bands of one sarcomere (invented data for practice)",
+    "cols": [
+     "Sarcomere (µm)",
+     "A band (µm)",
+     "I band (µm)",
+     "H zone (µm)"
+    ],
+    "rows": [
+     [
+      "3.0",
+      "1.6",
+      "1.4",
+      "1.0"
+     ],
+     [
+      "2.6",
+      "1.6",
+      "1.0",
+      "0.6"
+     ],
+     [
+      "2.2",
+      "1.6",
+      "0.6",
+      "?"
+     ]
+    ]
+   }
+  },
+  "sliding-filament-crossbridge-s2": {
+   "kind": "quantitative",
+   "title": "Two muscles of the same volume",
+   "text": "Both muscles have sarcomeres of 2.5 µm. When they shorten without a load, each sarcomere shortens at 10 µm per second. The fibers run from end to end.",
+   "invented": true,
+   "table": {
+    "caption": "Shape of two muscles (invented data for practice)",
+    "cols": [
+     "Muscle",
+     "Fiber length (mm)",
+     "Area across the fibers (cm²)"
+    ],
+    "rows": [
+     [
+      "Muscle S",
+      "40",
+      "9"
+     ],
+     [
+      "Muscle L",
+      "120",
+      "3"
+     ]
+    ]
+   }
+  },
+  "sliding-filament-crossbridge-s3": {
+   "kind": "quantitative",
+   "title": "A muscle without its membrane",
+   "text": "The membrane of muscle fibers is removed with a detergent, so that a scientist can choose what surrounds the filaments. The fibers are held at a constant length.",
+   "invented": true,
+   "table": {
+    "caption": "Four baths (invented data for practice)",
+    "cols": [
+     "Bath",
+     "Ca<sup>2+</sup>",
+     "ATP",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "Very low",
+      "Present",
+      "Soft, no force"
+     ],
+     [
+      "2",
+      "High",
+      "Present",
+      "Force"
+     ],
+     [
+      "3",
+      "High",
+      "None",
+      "Stiff, holds force without using energy"
+     ],
+     [
+      "4",
+      "High",
+      "A form that binds but cannot be split",
+      "Soft, no force"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-sliding-filament-crossbridge-1",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the width of the H zone at a sarcomere length of 2.2 µm?",
+   "stimulus": "sliding-filament-crossbridge-s1",
+   "why": {
+    "correct": "Two thin filaments of 1.0 µm reach in from the ends. 2.2 − 2 × 1.0 = 0.2 µm is left without them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the I band, where there is no thick filament. The H zone has no thin filament."
+     },
+     {
+      "value": 1.2,
+      "why": "A thin filament reaches in from both ends. Subtract two of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-2",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observation in the table supports sliding best?",
+   "stimulus": "sliding-filament-crossbridge-s1",
+   "options": [
+    "The I band gets narrower",
+    "The A band stays at 1.6 µm",
+    "The sarcomere gets shorter",
+    "The I band is wider than the H zone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hugh Huxley with Jean Hanson, and Andrew Huxley with Rolf Niedergerke, reported this in 1954.",
+    "options": [
+     "It would also get narrower if thin filaments shrank.",
+     "Right: the thick filaments keep their length. With thin filaments of a fixed 1.0 µm, only sliding is left.",
+     "Any model of contraction says so.",
+     "That follows from the two filament lengths and says nothing about movement."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-3",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the overlap of thick and thin filaments on one side of the sarcomere at a length of 2.6 µm. Then give the number in µm.",
+   "stimulus": "sliding-filament-crossbridge-s1",
+   "why": {
+    "correct": "The A band holds the overlap on both sides plus the H zone. (1.6 − 0.6)/2 = 0.5 µm on each side."
+   },
+   "setup": {
+    "answer": "(1.6 - 0.6) / 2",
+    "mistakes": [
+     {
+      "expr": "1.6 - 0.6",
+      "why": "That is the overlap of both sides together. Divide by 2."
+     },
+     {
+      "expr": "(1.6 - 1.0) / 2",
+      "why": "The H zone at this length is 0.6 µm. The I band is 1.0 µm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1.6,
+         0.6
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-4",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage has the sarcomere shortened from 3.0 to 2.2 µm?",
+   "stimulus": "sliding-filament-crossbridge-s1",
+   "why": {
+    "correct": "0.8/3.0 = 0.27, or 27%. Every sarcomere does this, so the whole fiber gets 27% shorter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.8,
+          2.2
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the length at the start, 3.0 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-5",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many sarcomeres lie end to end in a fiber of muscle S?",
+   "stimulus": "sliding-filament-crossbridge-s2",
+   "why": {
+    "correct": "40 mm is 40,000 µm. 40,000/2.5 = 16,000 sarcomeres."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40000,
+      2.5
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Change millimeters into micrometers first: 40 mm = 40,000 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-6",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast does muscle L shorten without a load, in mm per second?",
+   "stimulus": "sliding-filament-crossbridge-s2",
+   "why": {
+    "correct": "48,000 sarcomeres in a row each shorten by 10 µm per second. Together that is 480,000 µm/s, or 480 mm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          120000,
+          2.5
+         ]
+        },
+        10
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mm/s",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 0.01,
+      "why": "That is one sarcomere. All 48,000 in the row shorten at the same time, and their movements add up."
+     },
+     {
+      "value": 160,
+      "why": "That is muscle S with its 16,000 sarcomeres."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-7",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement compares the largest forces of the two muscles?",
+   "stimulus": "sliding-filament-crossbridge-s2",
+   "options": [
+    "Muscle L is 3 times stronger, because its fibers are 3 times longer",
+    "Both are equally strong, because they have the same volume",
+    "Muscle L is stronger, because it is faster",
+    "Muscle S is 3 times stronger, because it has 3 times the area"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long and thin is built for speed and range. Short and thick is built for force.",
+    "options": [
+     "Sarcomeres in a row pull on one another. They add movement, not force.",
+     "Volume decides the work they can do. Force goes with area.",
+     "Speed comes from sarcomeres in a row and force from fibers side by side.",
+     "Right: more filaments side by side means more heads pulling together."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-8",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "If skeletal muscle can pull with 25 N for each cm² across its fibers, what is the largest force of muscle S, in newtons?",
+   "stimulus": "sliding-filament-crossbridge-s2",
+   "why": {
+    "correct": "25 N/cm² × 9 cm² = 225 N. The length of the fibers plays no part."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is muscle L, with an area of 3 cm²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-9",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What state are most myosin heads in in bath 3?",
+   "stimulus": "sliding-filament-crossbridge-s3",
+   "options": [
+    "Detached, with ATP bound",
+    "Detached and cocked",
+    "Attached and unable to let go",
+    "Attached, pulling and letting go in turn"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same happens in the body some hours after death, when ATP runs out.",
+    "options": [
+     "There is no ATP in this bath.",
+     "Cocking uses the energy of ATP.",
+     "Right: a head lets go when a new ATP binds. This is rigor.",
+     "Then the fiber would need energy, and the table says that it uses none."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-10",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bath 4 follows bath 3. What does the change in stiffness show?",
+   "stimulus": "sliding-filament-crossbridge-s3",
+   "options": [
+    "Binding of ATP is enough to release the head",
+    "Splitting of ATP is what releases the head",
+    "Ca<sup>2+</sup> is what releases the head",
+    "The heads pull without ATP"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Binding releases the head. Splitting cocks it for the next stroke.",
+    "options": [
+     "Right: this form is never split, yet the fiber goes soft.",
+     "It cannot be split here, and the heads let go all the same.",
+     "Ca<sup>2+</sup> is high in both baths.",
+     "No force is seen in bath 4."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-11",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to a fiber that goes from bath 2 to bath 1?",
+   "stimulus": "sliding-filament-crossbridge-s3",
+   "options": [
+    "It stays stiff, as in rigor",
+    "It relaxes, because actin is covered again",
+    "It pulls harder, as ATP is no longer competing with Ca<sup>2+</sup>",
+    "It shortens until the H zone is gone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Relaxing takes two things: ATP to let go, and low Ca<sup>2+</sup> to stay off.",
+    "options": [
+     "ATP is present, so the heads can let go.",
+     "Right: without Ca<sup>2+</sup> the control proteins cover the binding places on actin. Heads that let go cannot attach again.",
+     "They bind to different proteins and do not compete.",
+     "It is held at a constant length, and it stops pulling."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-12",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What marks the two ends of a sarcomere?",
+   "options": [
+    "Z discs",
+    "M lines",
+    "A bands",
+    "H zones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From Z to Z is one unit.",
+    "options": [
+     "Right: the thin filaments are anchored there, and the next sarcomere begins.",
+     "There is one of these, in the middle.",
+     "That is the dark stretch with the thick filaments.",
+     "That is the part of the A band without thin filaments."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-13",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A thin slice is cut straight across a myofibril, like a slice of sausage. Under the microscope it shows thin filaments and no thick ones. Where was the cut?",
+   "options": [
+    "In the H zone",
+    "Where the filaments overlap",
+    "In the I band",
+    "At the M line"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each region has its own pattern in cross section, and that is another way to check the model.",
+    "options": [
+     "There a slice shows thick filaments and no thin ones.",
+     "A slice there shows both kinds, each thick one ringed by thin ones.",
+     "Right: the I band holds thin filaments alone.",
+     "That is the middle of the thick filaments."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-14",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One head pulls with a force of 3.0 pN over 9.0 nm. ATP provides about 90 pN·nm for each split. What percentage becomes work?",
+   "why": {
+    "correct": "Work is force × distance: 3.0 × 9.0 = 27 pN·nm. 27/90 = 0.30, or 30%. The rest becomes heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        27,
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the force by the distance first to get the work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-15",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about ATP in the cross-bridge cycle are right? Select all that apply.",
+   "options": [
+    "Its binding makes the head let go of actin",
+    "It is split at the moment of the power stroke",
+    "Its energy is stored in the cocked head",
+    "It is needed for contraction but not for relaxation"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One ATP, one cycle for one head.",
+    "options": [
+     "Right: this is the step that fails in rigor.",
+     "It is split earlier, while the head is detached. The stroke comes with the release of phosphate.",
+     "Right: like a pulled-back spring.",
+     "Without ATP the heads stay attached, and the muscle cannot relax."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-16",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A muscle pulls hard on a rope that does not move. What happens in its sarcomeres? Select all that apply.",
+   "options": [
+    "The thick filaments get shorter",
+    "The heads attach once and stay attached",
+    "No ATP is split, because there is no movement",
+    "Heads attach, pull and let go over and over"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Contraction means that cross-bridges cycle. It does not have to mean shortening.",
+    "options": [
+     "They keep their length in any contraction.",
+     "They keep cycling and use ATP, and that is why holding is tiring.",
+     "Each cycle of each head uses one ATP.",
+     "Right: the force stretches the elastic parts, though the ends of the muscle stay where they are."
+    ]
+   }
+  },
+  {
+   "id": "hph-sliding-filament-crossbridge-17",
+   "unit": "muscle-physiology",
+   "topic": "sliding-filament-crossbridge",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the cycle into words.",
+   "why": {
+    "correct": "Let go, cock, bind, pull."
+   },
+   "specific": {
+    "frame": "ATP binds, and the head ___. ATP is split, and the head is ___. The head binds actin, lets go of phosphate, and ___.",
+    "slots": {
+     "a": {
+      "label": "After binding of ATP",
+      "options": [
+       "lets go of actin",
+       "pulls on actin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pull comes at the end, when phosphate leaves."
+      }
+     },
+     "b": {
+      "label": "After splitting",
+      "options": [
+       "cocked",
+       "detached"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has already let go. Splitting sets the angle for the next stroke."
+      }
+     },
+     "c": {
+      "label": "After release of phosphate",
+      "options": [
+       "pulls the thin filament",
+       "turns back into myosin with ATP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A new ATP has to come from the cytosol."
+      }
+     }
+    },
+    "model": "ATP binds, and the head lets go of actin. ATP is split, and the head is cocked. The head binds actin, lets go of phosphate, and pulls the thin filament."
+   }
+  }
+ ]
+}

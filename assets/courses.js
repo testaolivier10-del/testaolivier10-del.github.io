@@ -165,6 +165,102 @@
       path: '/genetics/', dir: 'genetics', storagePrefix: 'genetics_', rankLabel: 'Genetics rank',
       searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'live', order: 16,
     },
+    {
+      // A college course on the Genetics engine (docs/biochemistry-spec.md). Live since 2026-12-27; not on sale yet, so nothing is locked (premium.js).
+      key: 'biochemistry', short: 'Biochem', name: 'Biochemistry', productName: 'Biochemistry',
+      path: '/biochemistry/', dir: 'biochemistry', storagePrefix: 'biochemistry_', rankLabel: 'Biochemistry rank',
+      searchLabel: 'Biochemistry', aliases: ['biochem', 'bch'], paid: true, status: 'live', order: 17,
+    },
+    {
+      // A college course on the Genetics engine (docs/microbiology-spec.md). Live since 2026-12-27; not on sale yet, so nothing is locked (premium.js).
+      key: 'microbiology', short: 'Micro', name: 'Microbiology', productName: 'Microbiology',
+      path: '/microbiology/', dir: 'microbiology', storagePrefix: 'microbiology_', rankLabel: 'Microbiology rank',
+      searchLabel: 'Microbiology', aliases: ['microbio', 'mbi'], paid: true, status: 'live', order: 18,
+    },
+    {
+      // A college course on the Genetics engine (docs/cellbiology-spec.md). Live since 2026-12-27; not on sale yet, so nothing is locked (premium.js).
+      key: 'cellbiology', short: 'Cell Biology', name: 'Cell and Molecular Biology', productName: 'Cell and Molecular Biology',
+      path: '/cellbiology/', dir: 'cellbiology', storagePrefix: 'cellbiology_', rankLabel: 'Cell and Molecular Biology rank',
+      searchLabel: 'Cell and Molecular Biology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], paid: true, status: 'live', order: 19,
+    },
+    {
+      // A college course on the Genetics engine (docs/generalchemistry-spec.md). Hidden, and unpaid until its launch.
+      key: 'generalchemistry', short: 'Gen Chem', name: 'General Chemistry', productName: 'General Chemistry',
+      path: '/generalchemistry/', dir: 'generalchemistry', storagePrefix: 'generalchemistry_', rankLabel: 'General Chemistry rank',
+      searchLabel: 'General Chemistry', aliases: ['genchem', 'gen-chem', 'gch'], paid: true, status: 'live', order: 20,
+    },
+    {
+      // A college course on the Genetics engine (docs/collegephysics-spec.md). Hidden, and unpaid until its launch.
+      key: 'collegephysics', short: 'College Physics', name: 'College Physics', productName: 'College Physics',
+      path: '/collegephysics/', dir: 'collegephysics', storagePrefix: 'collegephysics_', rankLabel: 'College Physics rank',
+      searchLabel: 'College Physics', aliases: ['college-physics', 'physics2', 'cph'], paid: true, status: 'live', order: 21,
+    },
+    {
+      // A college course on the Genetics engine (docs/evolution-spec.md). Hidden, and unpaid until its launch.
+      key: 'evolution', short: 'Evolution', name: 'Evolution', productName: 'Evolution',
+      path: '/evolution/', dir: 'evolution', storagePrefix: 'evolution_', rankLabel: 'Evolution rank',
+      searchLabel: 'Evolution', aliases: ['evolutionary-biology', 'evo'], paid: true, status: 'live', order: 22,
+    },
+    {
+      // A college course on the Genetics engine (docs/ecology-spec.md). Hidden, and unpaid until its launch.
+      key: 'ecology', short: 'Ecology', name: 'Ecology', productName: 'Ecology',
+      path: '/ecology/', dir: 'ecology', storagePrefix: 'ecology_', rankLabel: 'Ecology rank',
+      searchLabel: 'Ecology', aliases: ['general-ecology', 'eco'], paid: true, status: 'live', order: 26,
+    },
+    {
+      // A college course on the Genetics engine (docs/humanphysiology-spec.md). Hidden, and unpaid until its launch.
+      key: 'humanphysiology', short: 'Physiology', name: 'Human Physiology', productName: 'Human Physiology',
+      path: '/humanphysiology/', dir: 'humanphysiology', storagePrefix: 'humanphysiology_', rankLabel: 'Human Physiology rank',
+      searchLabel: 'Human Physiology', aliases: ['physiology', 'human-phys', 'hph'], paid: true, status: 'live', order: 25,
+    },
+    {
+      // A college course on the Genetics engine (docs/biostatistics-spec.md). Hidden, and unpaid until its launch.
+      key: 'biostatistics', short: 'Biostats', name: 'Biostatistics', productName: 'Biostatistics',
+      path: '/biostatistics/', dir: 'biostatistics', storagePrefix: 'biostatistics_', rankLabel: 'Biostatistics rank',
+      searchLabel: 'Biostatistics', aliases: ['biostats', 'bst'], paid: true, status: 'live', order: 24,
+    },
+    {
+      // A college course on the Genetics engine (docs/immunology-spec.md). Hidden, and unpaid until its launch.
+      key: 'immunology', short: 'Immunology', name: 'Immunology', productName: 'Immunology',
+      path: '/immunology/', dir: 'immunology', storagePrefix: 'immunology_', rankLabel: 'Immunology rank',
+      searchLabel: 'Immunology', aliases: ['immuno', 'immunobiology', 'imm'], paid: true, status: 'live', order: 27,
+    },
+    {
+      // A college course on the Genetics engine (docs/generalbiology-spec.md). Hidden, and unpaid until its launch.
+      key: 'generalbiology', short: 'Gen Bio', name: 'General Biology', productName: 'General Biology',
+      path: '/generalbiology/', dir: 'generalbiology', storagePrefix: 'generalbiology_', rankLabel: 'General Biology rank',
+      searchLabel: 'General Biology', aliases: ['genbio', 'gen-bio', 'gbi'], paid: true, status: 'live', order: 23,
+    },
+    {
+      // A college course on the Genetics engine (docs/collegecalculus-spec.md). Hidden, and unpaid until its launch.
+      key: 'collegecalculus', short: 'Calculus', name: 'Calculus', productName: 'Calculus',
+      path: '/collegecalculus/', dir: 'collegecalculus', storagePrefix: 'collegecalculus_', rankLabel: 'Calculus rank',
+      searchLabel: 'Calculus', aliases: ['college-calculus', 'calculus-1', 'calculus-2', 'calc-1', 'calc-2', 'ccl'], paid: true, status: 'live', order: 28,
+    },
+    {
+      // A college course on the Genetics engine (docs/intropsychology-spec.md). Hidden, and unpaid until its launch.
+      key: 'intropsychology', short: 'Intro Psych', name: 'Introductory Psychology', productName: 'Introductory Psychology',
+      path: '/intropsychology/', dir: 'intropsychology', storagePrefix: 'intropsychology_', rankLabel: 'Introductory Psychology rank',
+      searchLabel: 'Introductory Psychology', aliases: ['intro-psych', 'introduction-to-psychology', 'general-psychology', 'ips'], paid: true, status: 'live', order: 29,
+    },
+    {
+      // A college course on the Genetics engine (docs/sociology-spec.md). Hidden, and unpaid until its launch.
+      key: 'sociology', short: 'Sociology', name: 'Sociology', productName: 'Sociology',
+      path: '/sociology/', dir: 'sociology', storagePrefix: 'sociology_', rankLabel: 'Sociology rank',
+      searchLabel: 'Sociology', aliases: ['introduction-to-sociology', 'intro-sociology', 'sgy'], paid: true, status: 'live', order: 30,
+    },
+    {
+      // A college course on the Genetics engine (docs/developmentalpsychology-spec.md). Hidden, and unpaid until its launch.
+      key: 'developmentalpsychology', short: 'Dev Psych', name: 'Developmental Psychology', productName: 'Developmental Psychology',
+      path: '/developmentalpsychology/', dir: 'developmentalpsychology', storagePrefix: 'developmentalpsychology_', rankLabel: 'Developmental Psychology rank',
+      searchLabel: 'Developmental Psychology', aliases: ['lifespan-development', 'human-development', 'dev-psych', 'dvp'], paid: true, status: 'live', order: 31,
+    },
+    {
+      // A college course on the Genetics engine (docs/nutrition-spec.md). Hidden, and unpaid until its launch.
+      key: 'nutrition', short: 'Nutrition', name: 'Nutrition', productName: 'Nutrition',
+      path: '/nutrition/', dir: 'nutrition', storagePrefix: 'nutrition_', rankLabel: 'Nutrition rank',
+      searchLabel: 'Nutrition', aliases: ['human-nutrition', 'intro-nutrition', 'ntr'], paid: true, status: 'live', order: 32,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

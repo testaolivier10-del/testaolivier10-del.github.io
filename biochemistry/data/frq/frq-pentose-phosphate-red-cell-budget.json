@@ -1,0 +1,178 @@
+{
+ "id": "frq-pentose-phosphate-red-cell-budget",
+ "type": "problem",
+ "points": 9,
+ "title": "The budget of a red blood cell",
+ "units": [
+  "glucose-metabolism"
+ ],
+ "topics": [
+  "pentose-phosphate",
+  "glycolysis-payoff",
+  "fermentation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Sixty glucose in a red cell",
+  "invented": true,
+  "text": "A red blood cell has no mitochondria. In a model, 60 glucose enter and hexokinase acts on all of them. Most of the glucose 6-phosphate goes straight down glycolysis. The rest goes through G6PD, and all the pentose it gives is turned back into fructose 6-phosphate and GAP, which then go down glycolysis to lactate.",
+  "table": {
+   "caption": "Paths of 60 glucose 6-phosphate (invented data for practice)",
+   "cols": [
+    "Path",
+    "Glucose 6-phosphate"
+   ],
+   "rows": [
+    [
+     "Straight down glycolysis",
+     "54"
+    ],
+    [
+     "Through G6PD first",
+     "6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many NADPH and how many CO<sub>2</sub> does the cell make?",
+   "rubric": [
+    {
+     "point": "12 NADPH: two for each glucose 6-phosphate that passes G6PD.",
+     "accept": [
+      "6 × 2 = 12"
+     ]
+    },
+    {
+     "point": "6 CO<sub>2</sub>: one for each, from C1.",
+     "accept": [
+      "6"
+     ]
+    }
+   ],
+   "sample": "Six glucose 6-phosphate each give 2 NADPH and lose C1 as CO<sub>2</sub>: 12 NADPH and 6 CO<sub>2</sub>."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many fructose 6-phosphate and how many GAP come back from the pentose? Check your answer by counting carbons.",
+   "rubric": [
+    {
+     "point": "4 fructose 6-phosphate and 2 GAP.",
+     "accept": [
+      "3 pentose give 2 F6P and 1 GAP, twice"
+     ]
+    },
+    {
+     "point": "6 pentose hold 30 carbons, and 4 × 6 + 2 × 3 = 30.",
+     "accept": [
+      "carbon check shown"
+     ]
+    }
+   ],
+   "sample": "Every 3 pentose give 2 fructose 6-phosphate and 1 GAP, so 6 give 4 and 2. Carbons: 6 × 5 = 30 in, and 24 + 6 = 30 out."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the net ATP for the 60 glucose.",
+   "rubric": [
+    {
+     "point": "ATP spent: 60 at hexokinase and 58 at PFK-1, 118 in all.",
+     "accept": [
+      "60 + 54 + 4"
+     ]
+    },
+    {
+     "point": "GAP that reach the payoff phase: 58 × 2 + 2 = 118, which make 236 ATP.",
+     "accept": [
+      "118 GAP, 2 ATP each"
+     ]
+    },
+    {
+     "point": "Net: 236 − 118 = 118 ATP.",
+     "accept": [
+      "118"
+     ]
+    }
+   ],
+   "sample": "Hexokinase uses 60 ATP and PFK-1 uses 54 + 4 = 58, so 118 are spent. The 58 fructose 1,6-bisphosphate give 116 GAP, and 2 more come from the pentose: 118. Each makes 2 ATP: 236. The net is 118.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             58,
+             2
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         60,
+         58
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 120,
+       "why": "That treats all 60 as if they went straight down glycolysis. Six of them lose a carbon on the way."
+      },
+      {
+       "value": 236,
+       "why": "That is the ATP made. Take away the 118 spent."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Another person's red cells have very little G6PD activity. Say what happens to the ATP yield and why the cells are still at risk when they meet an oxidizing drug.",
+   "rubric": [
+    {
+     "point": "The ATP yield is about the same, close to 120 for 60 glucose.",
+     "accept": [
+      "ATP is hardly changed"
+     ]
+    },
+    {
+     "point": "Without NADPH, GSSG is not turned back into GSH, so oxidants damage hemoglobin and the membrane.",
+     "accept": [
+      "no NADPH to keep glutathione reduced"
+     ]
+    }
+   ],
+   "sample": "All the glucose goes down glycolysis, so the yield is about 120 ATP, no worse than before. But the cells make little NADPH. Used glutathione, GSSG, is not turned back into GSH, so the oxidants made by the drug attack hemoglobin and the membrane and the cells break."
+  }
+ ]
+}

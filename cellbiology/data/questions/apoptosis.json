@@ -1,0 +1,720 @@
+{
+ "stimuli": {
+  "apoptosis-s1": {
+   "kind": "quantitative",
+   "title": "Death in a worm",
+   "text": "As the worm <i>C. elegans</i> grows up it makes 1,090 body cells, and the same 131 of them die every time. Mutants change this. \"Loss\" means the gene does not work.",
+   "source": "Published worm genetics, 1977 to 1992, summarized in our own words",
+   "table": {
+    "caption": "Cell deaths in mutants",
+    "cols": [
+     "Worm",
+     "What happens to the 131 cells"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "They die"
+     ],
+     [
+      "<i>ced-3</i> loss",
+      "They live"
+     ],
+     [
+      "<i>ced-4</i> loss",
+      "They live"
+     ],
+     [
+      "<i>ced-9</i> loss",
+      "They die, and many other cells die too"
+     ],
+     [
+      "<i>ced-9</i> loss and <i>ced-3</i> loss",
+      "They live, and so do the other cells"
+     ]
+    ]
+   }
+  },
+  "apoptosis-s2": {
+   "kind": "quantitative",
+   "title": "Two stains, one question",
+   "text": "Annexin V is a protein that sticks to phosphatidylserine but cannot cross a membrane. PI is a dye that glows on DNA and gets in only through a torn membrane. Cells are stained with both and sorted by flow cytometry.",
+   "invented": true,
+   "table": {
+    "caption": "Stained cells (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Neither (%)",
+     "Annexin V only (%)",
+     "Both (%)"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "94",
+      "3",
+      "3"
+     ],
+     [
+      "Drug, 4 h",
+      "58",
+      "34",
+      "8"
+     ],
+     [
+      "Drug, 12 h",
+      "21",
+      "30",
+      "49"
+     ],
+     [
+      "Drug and caspase inhibitor, 4 h",
+      "90",
+      "6",
+      "4"
+     ],
+     [
+      "Frozen and thawed",
+      "2",
+      "3",
+      "95"
+     ]
+    ]
+   }
+  },
+  "apoptosis-s3": {
+   "kind": "quantitative",
+   "title": "Caspases switched on in a tube",
+   "text": "Cytosol from healthy human cells, free of mitochondria, is mixed with purified proteins and a supply of ATP. After an hour the activity of the killer caspase, caspase-3, is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Caspase activity (modeled on work from 1996 and 1997) (invented data for practice)",
+    "cols": [
+     "Cytosol",
+     "Added",
+     "Caspase-3 activity (relative)"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "Nothing",
+      "2"
+     ],
+     [
+      "Complete",
+      "Cytochrome c",
+      "100"
+     ],
+     [
+      "Apaf-1 removed",
+      "Cytochrome c",
+      "4"
+     ],
+     [
+      "Apaf-1 removed",
+      "Cytochrome c and Apaf-1",
+      "91"
+     ],
+     [
+      "Complete",
+      "A similar protein that is not cytochrome c",
+      "3"
+     ]
+    ]
+   }
+  },
+  "apoptosis-s4": {
+   "kind": "quantitative",
+   "title": "Two roads to the same end",
+   "text": "A cell line and a copy of it that makes extra Bcl-2 are treated in two ways. The researchers count dead cells the next day.",
+   "invented": true,
+   "table": {
+    "caption": "What Bcl-2 can stop (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Dead cells, normal (%)",
+     "Dead cells, extra Bcl-2 (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "3",
+      "2"
+     ],
+     [
+      "Radiation",
+      "56",
+      "9"
+     ],
+     [
+      "Ligand for the death receptor Fas",
+      "61",
+      "58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-apoptosis-1",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a cell in apoptosis differ from one that dies by necrosis?",
+   "options": [
+    "It shrinks and is eaten with its membrane still closed",
+    "It swells until its membrane tears and the contents spill",
+    "It stops dividing and lives on in a resting state",
+    "It is killed from outside, without using its own enzymes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same end for the cell, very different for the tissue.",
+    "options": [
+     "Right: its contents stay wrapped, so neighbors are not harmed.",
+     "That is necrosis, which causes inflammation.",
+     "That is a cell in G0. A cell in apoptosis is gone within hours.",
+     "The cell uses its own caspases. The signal may come from outside."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-2",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the body cells that a normal worm makes will die?",
+   "stimulus": "apoptosis-s1",
+   "why": {
+    "correct": "$\\frac{131}{1090} = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      131,
+      1090
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        131,
+        959
+       ]
+      },
+      "why": "You divided by the cells that are left, 959. The question asks about all cells made."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-3",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the normal job of <i>ced-9</i>?",
+   "stimulus": "apoptosis-s1",
+   "options": [
+    "It carries out the killing of the 131 cells",
+    "It eats the remains of cells that have died",
+    "It makes extra cells to replace the dead ones",
+    "It protects cells from being killed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Its human relative is Bcl-2. The human gene can partly replace the worm gene, which shows how old this pathway is.",
+    "options": [
+     "Without it more cells die, so it is not the killer.",
+     "Then dead cells would be left lying around. The table shows extra deaths.",
+     "The number of cells that are made is not what changes.",
+     "Right: take it away, and cells that should live die."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-4",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the double mutant show about the order of the genes?",
+   "stimulus": "apoptosis-s1",
+   "options": [
+    "<i>ced-3</i> acts first and switches on <i>ced-9</i>",
+    "<i>ced-9</i> acts first and holds back <i>ced-3</i>",
+    "The two genes act in separate pathways",
+    "The two genes make the same kind of protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The double mutant looks like the loss of <i>ced-3</i>, so <i>ced-3</i> acts later. It codes for a caspase.",
+    "options": [
+     "Then the double mutant would look like the loss of <i>ced-9</i>.",
+     "Right: without <i>ced-3</i> there is nothing left to hold back, so nothing dies.",
+     "Then losing both would show both effects. Here one hides the other.",
+     "Their losses have opposite effects. CED-3 is a protease and CED-9 is a guard."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-5",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you predict for a worm that has lost both <i>ced-9</i> and <i>ced-4</i>?",
+   "stimulus": "apoptosis-s1",
+   "options": [
+    "Extra deaths, as in the loss of <i>ced-9</i> alone",
+    "A normal worm in which the 131 cells die",
+    "No deaths, as in the loss of <i>ced-4</i> alone",
+    "Half of the usual number of deaths"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CED-4 is the relative of Apaf-1. The order is <i>ced-9</i>, <i>ced-4</i>, <i>ced-3</i>.",
+    "options": [
+     "Cells need <i>ced-4</i> to die, so the deaths cannot go ahead.",
+     "For that the killing pathway has to work, and one step is missing.",
+     "Right: <i>ced-4</i> acts after <i>ced-9</i>, like <i>ced-3</i>.",
+     "Losing the gene stops the pathway. It does not halve it."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-6",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of cell binds annexin V but keeps PI out?",
+   "stimulus": "apoptosis-s2",
+   "options": [
+    "A healthy cell with its lipids in their usual places",
+    "A cell in early apoptosis with a closed membrane",
+    "A cell that has burst and spilled its contents",
+    "A cell in S phase with twice the usual DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Outside the cell, phosphatidylserine is an \"eat me\" sign for its neighbors.",
+    "options": [
+     "In a healthy cell phosphatidylserine faces the cytosol, out of reach of annexin V.",
+     "Right: the lipid has moved to the outer leaflet, and the membrane is still intact.",
+     "PI would get in. Such cells carry both stains.",
+     "PI stays out of living cells, so DNA content is not what is seen."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-7",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 12 hours 49% carry both stains. What can you conclude about those cells?",
+   "stimulus": "apoptosis-s2",
+   "options": [
+    "They died by necrosis, as the frozen cells did",
+    "They are alive, but their membranes have thinned",
+    "They had skipped apoptosis",
+    "They are dead, but this sample alone does not show how"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at a time course. Annexin first and PI later is the mark of apoptosis.",
+    "options": [
+     "The same pattern can come from another route.",
+     "PI gets into cells whose membranes no longer hold.",
+     "The rise in annexin V alone at 4 hours points the other way.",
+     "Right: in a dish no neighbors eat them, so apoptotic cells break open in the end too."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-8",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the caspase inhibitor add to the experiment?",
+   "stimulus": "apoptosis-s2",
+   "options": [
+    "It shows that the drug kills through caspases",
+    "It shows that the drug is itself a caspase",
+    "It shows that annexin V binds to caspases",
+    "It shows that the stains work on many kinds of cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocking one step and losing the effect ties the effect to that step.",
+    "options": [
+     "Right: with them blocked, the cells look almost like the untreated ones.",
+     "A drug that needs caspases to act is not one of them.",
+     "Annexin V binds a lipid. Blocking caspases keeps that lipid inside.",
+     "The frozen and thawed sample does that for cells with torn membranes."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-9",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the drug's effect at 4 hours was prevented by the inhibitor? Use the drop in unstained cells.",
+   "stimulus": "apoptosis-s2",
+   "why": {
+    "correct": "The drug lowered unstained cells from 94% to 58%, a loss of 36. With the inhibitor the value is 90, so 32 of the 36 were kept: $\\frac{32}{36} = 89\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          58
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          94,
+          58
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the share of unstained cells. Compare what was kept with what the drug took away."
+     },
+     {
+      "value": 32,
+      "why": "That is in percentage points. Divide by the full loss, 36."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-10",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is surprising about the second row?",
+   "stimulus": "apoptosis-s3",
+   "options": [
+    "Caspase-3 is active although the cells were healthy",
+    "Cytochrome c can be made pure and kept in a tube",
+    "A protein of electron transport can switch on death",
+    "Caspase-3 works without any mitochondria present"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keeping a trigger locked in an organelle makes a leak into a signal.",
+    "options": [
+     "That is the result. What is surprising is which protein causes it.",
+     "It was purified long before. That part is routine.",
+     "Right: it has one job in the intermembrane space and quite another in the cytosol.",
+     "The cytosol already holds the caspase. The mitochondria would supply the cytochrome c."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-11",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why put Apaf-1 back in the fourth row?",
+   "stimulus": "apoptosis-s3",
+   "options": [
+    "To find out how much Apaf-1 a healthy cell contains",
+    "To show that its loss, and nothing else, stopped the reaction",
+    "To show that Apaf-1 can replace the cytochrome c",
+    "To check that caspase-3 does not need a partner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove and restore: the same logic as a rescue experiment with a gene.",
+    "options": [
+     "The amount in cells is not measured here.",
+     "Right: the removal step might have taken away or damaged other proteins too.",
+     "Cytochrome c is present in that row as well.",
+     "The tube still holds other proteins, such as caspase-9."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-12",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which order fits these results?",
+   "stimulus": "apoptosis-s3",
+   "options": [
+    "Cytochrome c, then Apaf-1, then caspase-3",
+    "Apaf-1, then cytochrome c, then caspase-3",
+    "Caspase-3, then Apaf-1, then cytochrome c",
+    "Cytochrome c, then caspase-3, then Apaf-1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Between Apaf-1 and caspase-3 comes caspase-9, which the apoptosome switches on.",
+    "options": [
+     "Right: cytochrome c does nothing without Apaf-1, and activity of caspase-3 is the outcome.",
+     "Apaf-1 is present in the first row, and nothing happens until cytochrome c comes.",
+     "Caspase-3 stays quiet until the other two are there.",
+     "Without Apaf-1 the caspase is not switched on."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-13",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does extra Bcl-2 block one treatment and not the other in these cells?",
+   "stimulus": "apoptosis-s4",
+   "options": [
+    "Bcl-2 mends the DNA that radiation has broken",
+    "Bcl-2 covers the Fas receptor and hides it",
+    "Radiation kills by necrosis, and the ligand by apoptosis",
+    "Radiation acts through mitochondria, and Fas can bypass them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In some other cell types the signal from Fas is weak and needs the mitochondria too. There Bcl-2 does protect.",
+    "options": [
+     "It sits on the mitochondrial surface and does not repair DNA.",
+     "Then deaths from the ligand would fall, and they do not.",
+     "Bcl-2 stops apoptosis, and it does stop the deaths from radiation.",
+     "Right: Fas switches on caspase-8, which can cut caspase-3 directly."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-14",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does extra Bcl-2 lower deaths after radiation, once the untreated deaths are subtracted from each value?",
+   "stimulus": "apoptosis-s4",
+   "why": {
+    "correct": "Normal: $56 - 3 = 53$. Extra Bcl-2: $9 - 2 = 7$. The drop is $1 - \\frac{7}{53} = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            9,
+            2
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            56,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7,
+        53
+       ]
+      },
+      "why": "That is the share that remains. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-15",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug fits into the groove of Bcl-2 and blocks it. Which cells should it kill most readily?",
+   "stimulus": "apoptosis-s4",
+   "options": [
+    "Cells that have lost both BAX and BAK",
+    "Cells that survive only because they make much Bcl-2",
+    "Cells that do not make any Bcl-2 of their own",
+    "Cells that lack caspase-9 and Apaf-1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Venetoclax works this way. It was first approved in 2016, for a type of leukemia whose cells often make much Bcl-2.",
+    "options": [
+     "Without those two, nothing opens the membrane, whatever Bcl-2 does.",
+     "Right: take the guard away, and the waiting signal goes through.",
+     "There is no target for the drug.",
+     "The steps after the mitochondria are missing."
+    ]
+   }
+  },
+  {
+   "id": "cel-apoptosis-16",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Trace the mitochondrial pathway.",
+   "why": {
+    "correct": "p53 is one of the links: it turns on genes for proteins that block Bcl-2 or switch on BAX."
+   },
+   "specific": {
+    "frame": "DNA damage raises proteins that switch on ___, which make openings in the outer mitochondrial membrane. ___ leaks out and binds Apaf-1. The apoptosome switches on ___, which cuts and activates caspase-3.",
+    "slots": {
+     "a": {
+      "label": "What opens the membrane",
+      "options": [
+       "BAX and BAK",
+       "Bcl-2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bcl-2 keeps the membrane closed."
+      }
+     },
+     "b": {
+      "label": "What leaks out",
+      "options": [
+       "Cytochrome c",
+       "Mitochondrial DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That stays in the matrix at this stage. The trigger is a small protein from the intermembrane space."
+      }
+     },
+     "c": {
+      "label": "First caspase",
+      "options": [
+       "caspase-9",
+       "caspase-8",
+       "separase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the first caspase at death receptors.",
+       "2": "That protease cuts cohesin in anaphase."
+      }
+     }
+    },
+    "model": "DNA damage raises proteins that switch on BAX and BAK, which make openings in the outer mitochondrial membrane. Cytochrome c leaks out and binds Apaf-1. The apoptosome switches on caspase-9, which cuts and activates caspase-3."
+   }
+  },
+  {
+   "id": "cel-apoptosis-17",
+   "unit": "cell-division-death",
+   "topic": "apoptosis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of apoptosis doing a normal job? Select all that apply.",
+   "options": [
+    "Cells between the fingers of an embryo die",
+    "Heart muscle dies when its blood supply is cut off",
+    "Immune cells that would attack the body are removed",
+    "Skin cells burst after a severe burn"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Billions of cells die this way in an adult every day, without any inflammation.",
+    "options": [
+     "Right: that is how the digits come apart.",
+     "Not right: that is an injury, and much of the death is necrosis.",
+     "Right: most of them die in the thymus or bone marrow.",
+     "Not right: their membranes are torn by heat. That is necrosis."
+    ]
+   }
+  }
+ ]
+}

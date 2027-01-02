@@ -1,0 +1,51 @@
+<p>Is this milk safe to drink? Is the lake clean enough to swim in? Did the new drug stop the growth? Each question needs a number of bacteria. The cells are too small to see and too many to count, so labs use tricks. The most common one is to make the sample so thin that each cell can be seen by what it grows into.</p>
+
+<h2>Dilute, spread, count</h2>
+<p>Take 1 mL of a sample and add it to 9 mL of clean water. The new tube holds one tenth as many cells in each mL. This is a dilution of 1 in 10, or 10<sup>−1</sup>. Take 1 mL of that into another 9 mL, and you are at 10<sup>−2</sup>. The steps multiply.</p>
+<p>Then spread a small, known volume of each tube on a plate, often 0.1 mL. Each cell that can grow becomes a colony. This is a <b>viable count</b>, or plate count.</p>
+<figure id="fig-dilutions" data-fig="counting-cells-dilutions"><figcaption>Four plates, one of them useful. You cannot know beforehand which it will be, so you prepare several.</figcaption></figure>
+<p>A <b>countable plate</b> has about 30 to 300 colonies. (Some labs use 25 to 250.) With fewer, chance has too much effect. With more, colonies merge and hold each other back.</p>
+<p>Now work backward. The colonies came from a small volume of a thin sample, so divide by both:</p>
+<p>$$\text{CFU per mL} = \frac{\text{colonies}}{\text{dilution} \times \text{mL spread}}$$</p>
+<p>CFU stands for <b>colony-forming unit</b>. The name is careful. Two cells that stick together make one colony, so you count units and not cells.</p>
+<div class="worked">
+<p><b>Worked problem: from colonies to the sample.</b> You put 1 mL of river mud water into 99 mL, then 1 mL of that into 9 mL. You spread 0.2 mL and count 84 colonies. How many CFU per mL were in the mud water?</p>
+<p><b>1. Total dilution:</b> 1 in 100, then 1 in 10: $10^{-2} \times 10^{-1} = 10^{-3}$.</p>
+<p><b>2. Divide:</b> $\frac{84}{10^{-3} \times 0.2} = \frac{84}{2 \times 10^{-4}} = 4.2 \times 10^5$ CFU per mL.</p>
+<p><b>3. Check forward:</b> 420,000 thinned 1,000 times is 420 per mL. In 0.2 mL there are 84. Good.</p>
+</div>
+<p>Note that 1 mL into 99 mL is 1 in 100, because the total is 100 mL.</p>
+
+<h2>Count them under a microscope</h2>
+<p>For a <b>direct count</b> a drop goes into a chamber with a known depth and a grid of lines. Count the cells in one square, and you know how many there are in its volume. It takes minutes. But dead cells look much like living ones, and you need roughly a million cells per mL or more to find enough of them.</p>
+
+<h2>Let light do the work</h2>
+<p>A culture turns cloudy as it grows. This is <b>turbidity</b>. An instrument sends a beam through the tube and measures how much light gets straight through. The result is the <b>optical density</b>, often taken at 600 nm. More cells scatter more light, so the number goes up.</p>
+<figure id="fig-light" data-fig="counting-cells-light"><figcaption>The detector looks only straight ahead. Light that has been knocked aside is missed.</figcaption></figure>
+<p>A reading takes seconds and the cells go on growing. It has three limits. It counts dead cells. It cannot see fewer than about 10 million cells per mL. And in a dense culture it falls behind the real number. You must also match it to plate counts once for each species, because large cells scatter more light than small ones.</p>
+<div class="worked">
+<p><b>Worked problem: a culture that is too thick.</b> For a certain species, an optical density of 0.20 means 1.5 × 10<sup>8</sup> CFU per mL, and readings are reliable up to 0.40. A thick culture is diluted 1 in 10 and reads 0.32. How many CFU per mL does it hold?</p>
+<p><b>1. The diluted sample:</b> $\frac{0.32}{0.20} \times 1.5 \times 10^8 = 2.4 \times 10^8$.</p>
+<p><b>2. Undo the dilution:</b> 10 times that is 2.4 × 10<sup>9</sup> CFU per mL.</p>
+<p>Read without dilution, the culture would have seemed thinner than it is.</p>
+</div>
+
+<h2>Which method when</h2>
+<table class="compare">
+<thead><tr><th>Method</th><th>Counts</th><th>Time</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Plate count</th><td>cells that grow on that plate</td><td>1 day or more</td><td>food, water, tests of drugs</td></tr>
+<tr><th>Counting chamber</th><td>living and dead cells</td><td>minutes</td><td>yeast, dense samples</td></tr>
+<tr><th>Optical density</th><td>living and dead cells, as an estimate</td><td>seconds</td><td>following a growing culture</td></tr>
+<tr><th>Filter, then plate</th><td>cells that grow on that plate</td><td>1 day or more</td><td>clean water with few cells</td></tr>
+</tbody>
+</table>
+<p>If a sample has very few cells, you go the other way. Pull 100 mL or more of water through a filter that holds bacteria back, lay the filter on a plate and count.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the volume.</b> Dividing by the dilution alone gives a result 10 times too low when 0.1 mL was spread.</li>
+<li><b>Multiplying by the dilution.</b> The sample was thinned, so the answer must be larger than the colony count.</li>
+<li><b>Reading 1 mL into 9 mL as 1 in 9.</b> The total is 10 mL.</li>
+<li><b>Taking a plate count for the whole truth.</b> In soil or sea water, most cells do not grow on ordinary plates.</li>
+</ul>

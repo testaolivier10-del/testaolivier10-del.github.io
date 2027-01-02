@@ -1,0 +1,71 @@
+{
+ "topic": "heterozygote-advantage",
+ "hook": "In the 1970s, rats on farms in Wales survived poison that had killed their grandparents. Yet resistance never took over. Rats with two resistance alleles kept bleeding for lack of a vitamin. The best rat to be was one with a single copy.",
+ "prereq": [
+  {
+   "q": "Fitness of <i>AA</i> is 0.8 when the best type is 1. What is the selection coefficient against <i>AA</i>?",
+   "options": [
+    "0.2",
+    "0.8",
+    "1.2"
+   ],
+   "correct": 0,
+   "why": "$1 - 0.8 = 0.2$.",
+   "review": "fitness-selection-coefficients"
+  },
+  {
+   "q": "A rare allele is found mostly in",
+   "options": [
+    "heterozygotes",
+    "homozygotes",
+    "newborn animals"
+   ],
+   "correct": 0,
+   "why": "At 0.01, 99% of its copies are in heterozygotes.",
+   "review": "selection-dominance"
+  }
+ ],
+ "figure": {
+  "figure": "heterozygote-advantage-hill-valley",
+  "caption": "Left: from either side, the population comes back. Right: it runs away from the balance point."
+ },
+ "chain": [
+  {
+   "cause": "The heterozygote is the fittest",
+   "effect": "a rare allele, of either kind, sits mostly in the fittest genotype"
+  },
+  {
+   "cause": "Rare alleles rise",
+   "effect": "neither allele can be lost through selection"
+  },
+  {
+   "cause": "The common allele is often in its own, less fit homozygote",
+   "effect": "its rise slows and stops"
+  },
+  {
+   "cause": "Gain and loss match",
+   "effect": "a stable equilibrium with both alleles"
+  }
+ ],
+ "ideas": [
+  "With costs $s$ to <i>AA</i> and $t$ to <i>aa</i>: $p = \\frac{t}{s + t}$.",
+  "The balance does not depend on where you start.",
+  "If the heterozygote is worst, the balance point is unstable, and the start decides the winner.",
+  "Heterozygotes cannot breed true, so less fit homozygotes appear in every generation."
+ ],
+ "misconception": {
+  "wrong": "The population ends up all heterozygous, because that is the best genotype.",
+  "right": "Two heterozygotes have half homozygous young. Random mating remakes all three genotypes each time."
+ },
+ "check": [
+  "evo-heterozygote-advantage-1",
+  "evo-heterozygote-advantage-2",
+  "evo-heterozygote-advantage-3",
+  "evo-heterozygote-advantage-5",
+  "evo-heterozygote-advantage-9",
+  "evo-heterozygote-advantage-10",
+  "evo-heterozygote-advantage-11",
+  "evo-heterozygote-advantage-12"
+ ],
+ "summary": "When heterozygotes are fittest, each allele rises when rare, and selection keeps both at p = t/(s + t). That is a balanced polymorphism. When heterozygotes are least fit, the population moves to one allele or the other, depending on where it starts. The balance lasts only as long as the environment that made it."
+}

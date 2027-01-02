@@ -358,7 +358,7 @@
         p.push('<defs><linearGradient id="ix2g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ix2s-wall0"/><stop offset="1" class="ix2s-wall1"/></linearGradient>' +
           '<linearGradient id="ix2g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ix2s-bn0"/><stop offset="1" class="ix2s-bn1"/></linearGradient>' +
           '<radialGradient id="ix2g-glass" cx="0.36" cy="0.32" r="0.75"><stop offset="0" class="ix2s-gl0"/><stop offset="1" class="ix2s-gl1"/></radialGradient></defs>');
-        p.push('<rect class="ix2-wall" x="0" y="0" width="' + W + '" height="' + g.yb + '"/>');
+        p.push('<rect class="ix2-wall" x="0" y="0" width="' + W + '" height="' + g.yb + '"/>'); p.push(window.LevlFx.art.lab(W, g.yb, { win: 0.03, shelf: null }));
         for(var ty = 46; ty < g.yb; ty += 58) p.push('<path class="ix2-grout" d="M0 ' + ty + 'H' + W + '"/>');
         p.push('<rect class="ix2-bench" x="0" y="' + g.yb + '" width="' + W + '" height="' + (H - g.yb) + '"/><path class="ix2-benchedge" d="M0 ' + (g.yb + 0.5) + 'H' + W + '"/>');
         // the cork ring the flask sits in, its shadow

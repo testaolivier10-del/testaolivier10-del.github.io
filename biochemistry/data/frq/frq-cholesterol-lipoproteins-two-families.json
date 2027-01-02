@@ -1,0 +1,156 @@
+{
+ "id": "frq-cholesterol-lipoproteins-two-families",
+ "type": "problem",
+ "points": 9,
+ "title": "Two families with high LDL",
+ "units": [
+  "lipid-metabolism"
+ ],
+ "topics": [
+  "cholesterol-lipoproteins",
+  "fatty-acid-regulation"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tests in two families",
+  "invented": true,
+  "text": "A clinic studies liver-like cells grown from one member of each of two families with high LDL. LDL from the person's own blood and LDL from an unaffected donor are tested on the person's cells and on donor cells.",
+  "table": {
+   "caption": "LDL taken up, as percent of donor LDL on donor cells (invented data for practice)",
+   "cols": [
+    "LDL from",
+    "Cells from",
+    "Family 1",
+    "Family 2"
+   ],
+   "rows": [
+    [
+     "Donor",
+     "Donor",
+     "100",
+     "100"
+    ],
+    [
+     "Donor",
+     "Patient",
+     "48",
+     "99"
+    ],
+    [
+     "Patient",
+     "Donor",
+     "101",
+     "55"
+    ],
+    [
+     "Patient",
+     "Patient",
+     "49",
+     "54"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For each family, say whether the problem lies in the cells or in the LDL. Use numbers from the table.",
+   "rubric": [
+    {
+     "point": "Family 1: the cells, because donor LDL is taken up at 48% by patient cells, while patient LDL is taken up normally (101%) by donor cells.",
+     "accept": [
+      "the defect follows the cells"
+     ]
+    },
+    {
+     "point": "Family 2: the LDL, because patient LDL is taken up at 55% by donor cells, while patient cells take up donor LDL normally (99%).",
+     "accept": [
+      "the defect follows the particle"
+     ]
+    }
+   ],
+   "sample": "In family 1 the defect follows the cells: they take up only 48% of donor LDL, while the patient's LDL enters donor cells normally (101%). In family 2 it follows the LDL: donor cells take up only 55% of it, while the patient's cells handle donor LDL normally (99%)."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the protein that is most likely changed in each family.",
+   "rubric": [
+    {
+     "point": "Family 1: the LDL receptor.",
+     "accept": [
+      "a protein that brings the receptor in"
+     ]
+    },
+    {
+     "point": "Family 2: apoB-100, the protein of LDL that the receptor binds.",
+     "accept": [
+      "apolipoprotein B"
+     ]
+    }
+   ],
+   "sample": "In family 1 the LDL receptor is most likely changed. In family 2 it is apoB-100, the part of LDL that the receptor recognizes."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Uptake in family 1 is close to half of normal. Explain what this suggests about the two copies of the gene.",
+   "rubric": [
+    {
+     "point": "One copy is faulty and the other still makes working receptors, so about half the usual number is present.",
+     "accept": [
+      "heterozygous, with about half the receptors"
+     ]
+    }
+   ],
+   "sample": "The person most likely has one faulty copy and one working copy of the gene, so the cells have about half the usual number of working receptors."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Predict how HMG-CoA reductase activity in patient cells of family 1 compares with donor cells when both are given donor LDL. Explain the steps.",
+   "rubric": [
+    {
+     "point": "Higher in the patient cells.",
+     "accept": [
+      "more active",
+      "less suppressed"
+     ]
+    },
+    {
+     "point": "Less LDL enters, so there is less cholesterol inside, and more SREBP reaches the nucleus to turn on the reductase gene.",
+     "accept": [
+      "low cell cholesterol raises the enzyme"
+     ]
+    }
+   ],
+   "sample": "It is higher in the patient cells. They take in less LDL, so their cholesterol is lower. SREBP is then cut free, enters the nucleus and turns on the gene for the reductase, and less of the enzyme is broken down."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Would a statin help the person in family 1? Explain.",
+   "rubric": [
+    {
+     "point": "Yes.",
+     "accept": [
+      "it should lower LDL"
+     ]
+    },
+    {
+     "point": "The working copy of the receptor gene is turned on more, so more receptors take LDL from the blood.",
+     "accept": [
+      "the drug raises LDL receptor number"
+     ]
+    }
+   ],
+   "sample": "Yes. A statin lowers cholesterol inside liver cells, so SREBP turns on the receptor gene. The working copy then makes more receptors, and they take more LDL from the blood."
+  }
+ ]
+}

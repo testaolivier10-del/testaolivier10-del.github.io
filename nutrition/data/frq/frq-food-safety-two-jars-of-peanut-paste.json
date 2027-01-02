@@ -1,0 +1,195 @@
+{
+ "id": "frq-food-safety-two-jars-of-peanut-paste",
+ "type": "problem",
+ "points": 9,
+ "title": "Two jars of peanut paste",
+ "units": [
+  "food-safety"
+ ],
+ "topics": [
+  "food-additives",
+  "pesticides-contaminants",
+  "organic-foods",
+  "food-biotechnology"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Which jar is safer?",
+  "invented": true,
+  "text": "A shopper compares two jars. Jar 1 has the organic seal. Jar 2 says \"all natural\" and is not organic. A laboratory measured aflatoxin, a toxin of molds, and an approved antioxidant additive. In this example the legal limit for aflatoxin is 20 mcg per kilogram. The Acceptable Daily Intake of the additive is 0.5 mg per kilogram of body weight.",
+  "table": {
+   "caption": "Results of the laboratory (invented data for practice)",
+   "cols": [
+    "",
+    "Jar 1",
+    "Jar 2"
+   ],
+   "rows": [
+    [
+     "Label",
+     "organic seal",
+     "\"all natural\""
+    ],
+    [
+     "Aflatoxin (mcg per kg)",
+     "14",
+     "3"
+    ],
+    [
+     "Pesticide residue",
+     "none found",
+     "2% of the tolerance"
+    ],
+    [
+     "Antioxidant additive (mg per kg)",
+     "0",
+     "180"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "A child of 18 kg eats 25 g of jar 2 a day. How many milligrams of the additive is that, and what percent of the Acceptable Daily Intake? Type the percent to check it.",
+   "rubric": [
+    {
+     "point": "Amount: $180 \\times 0.025 = 4.5$ mg.",
+     "accept": [
+      "4.5 mg"
+     ]
+    },
+    {
+     "point": "Limit: $0.5 \\times 18 = 9$ mg, so 50%.",
+     "accept": [
+      "half of the ADI"
+     ]
+    }
+   ],
+   "sample": "25 g are 0.025 kg: $180 \\times 0.025 = 4.5$ mg. The limit for the child is $0.5 \\times 18 = 9$ mg. That is 50%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         180,
+         0.025
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         18
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         4.5,
+         0.5
+        ]
+       },
+       "why": "The limit is given per kg of body weight. Multiply it by 18 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What does the seal on jar 1 tell the shopper, and what does \"all natural\" on jar 2 tell?",
+   "rubric": [
+    {
+     "point": "The seal: at least 95% of the ingredients were grown and handled under the organic rules, and no engineered seed was used.",
+     "accept": [
+      "rules of production, checked by an inspector"
+     ]
+    },
+    {
+     "point": "\"Natural\" has no full legal definition and says nothing about farming.",
+     "accept": [
+      "only that nothing artificial was added"
+     ]
+    }
+   ],
+   "sample": "The seal means that at least 95% of the ingredients were produced under the organic rules, which exclude engineered seed and most synthetic pesticides. \"All natural\" has no full legal definition and tells nothing about how the peanuts were grown."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The shopper says: \"Jar 1 is organic, so it cannot hold anything harmful.\" Use the table to answer.",
+   "rubric": [
+    {
+     "point": "It holds more aflatoxin, 14 against 3 mcg per kg. Molds grow on organic peanuts as well.",
+     "accept": [
+      "aflatoxin is natural and harmful"
+     ]
+    },
+    {
+     "point": "It is still below the limit of 20, so it may be sold.",
+     "accept": [
+      "legal, below the limit"
+     ]
+    }
+   ],
+   "sample": "Jar 1 holds 14 mcg of aflatoxin in a kilogram, more than four times as much as jar 2. The toxin comes from molds, which grow on organic peanuts too. The amount is below the legal limit of 20."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "A friend says: \"The pesticide in jar 2 proves that it is dangerous.\" Explain what is missing in this argument.",
+   "rubric": [
+    {
+     "point": "The amount: 2% of the tolerance is far below the legal limit.",
+     "accept": [
+      "found is not the same as harmful",
+      "the dose matters"
+     ]
+    }
+   ],
+   "sample": "Finding a residue says nothing about harm. The amount counts, and it is 2% of the legal limit."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Name one thing that this comparison cannot tell about organic and conventional peanut paste in general, and say what kind of data would be needed.",
+   "rubric": [
+    {
+     "point": "Two jars cannot stand for two ways of farming.",
+     "accept": [
+      "sample of one each",
+      "chance"
+     ]
+    },
+    {
+     "point": "Many jars of each kind, chosen at random from many brands, would be needed.",
+     "accept": [
+      "larger random sample"
+     ]
+    }
+   ],
+   "sample": "One jar of each kind can differ by chance. To compare the two ways of farming, a laboratory would have to test many jars from many brands, chosen at random."
+  }
+ ]
+}

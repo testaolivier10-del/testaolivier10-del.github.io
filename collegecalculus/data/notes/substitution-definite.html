@@ -1,0 +1,55 @@
+<p>With a definite integral you want a number. If you use a substitution, there are two ways to get it. You can go back to $x$ at the end, or you can take the limits with you. The second way is shorter, and it gives you some useful rules for free.</p>
+
+<h2>Take the limits with you</h2>
+<p>If $u$ has a continuous derivative on $[a, b]$ and $f$ is continuous on the outputs of $u$, then</p>
+<p>$$\int_a^b f(u(x))\,u'(x)\,dx = \int_{u(a)}^{u(b)} f(u)\,du$$</p>
+<p>This step is called <b>changing the limits</b>. The reason is short. Let $F$ be an antiderivative of $f$. Then $F(u(x))$ is an antiderivative of the left integrand, and both sides are equal to $F(u(b)) - F(u(a))$.</p>
+<figure id="fig-limits" data-fig="substitution-definite-limits"><figcaption>A different curve over a different interval, with the same area.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: both ways.</b> Find $\int_0^4 \frac{x}{\sqrt{x^2 + 9}}\,dx$.</p>
+<p><b>1. Substitute:</b> $u = x^2 + 9$, so $x\,dx = \frac{1}{2}du$.</p>
+<p><b>2. First way, new limits:</b> $u(0) = 9$ and $u(4) = 25$. So $\frac{1}{2}\int_9^{25} u^{-1/2}\,du = \Big[\sqrt{u}\Big]_9^{25} = 5 - 3 = 2$.</p>
+<p><b>3. Second way, back to x:</b> an antiderivative is $\sqrt{x^2 + 9}$, and $\Big[\sqrt{x^2 + 9}\Big]_0^4 = 5 - 3 = 2$.</p>
+</div>
+<p>Which way is better? If the formula for $u$ is long, take the new limits, because you save the trip back and all the brackets that come with it. If you need the antiderivative anyway, for example because a second question asks for another interval, go back to $x$. On a test, the first way also leaves fewer places for a slip.</p>
+<p>Both ways are fine. What is not fine is a mixture, such as $\frac{1}{2}\int_0^4 u^{-1/2}\,du$. Here the function speaks of $u$ and the limits of $x$. If you really want to keep the old limits for a moment, write them as $x = 0$ and $x = 4$.</p>
+
+<h2>When the limits run backward</h2>
+<p>If $u$ decreases, the new lower limit is larger than the upper one. That is not a mistake. Do not swap them silently. Either leave them in this order or reverse them and change the sign.</p>
+<div class="worked">
+<p><b>Worked problem: a falling u.</b> Find $\int_0^1 \frac{x}{4 - x^2}\,dx$.</p>
+<p><b>1. Substitute:</b> $u = 4 - x^2$, so $x\,dx = -\frac{1}{2}du$.</p>
+<p><b>2. Limits:</b> $u(0) = 4$ and $u(1) = 3$.</p>
+<p><b>3. Integral:</b> $-\frac{1}{2}\int_4^3 \frac{1}{u}\,du = \frac{1}{2}\int_3^4 \frac{1}{u}\,du$. The reversed limits have used up the minus sign.</p>
+<p><b>4. Value:</b> $\frac{1}{2}(\ln 4 - \ln 3) = \frac{1}{2}\ln\frac{4}{3} \approx 0.14$.</p>
+</div>
+
+<h2>Symmetry saves work</h2>
+<p>Recall that $f$ is even if $f(-x) = f(x)$, and odd if $f(-x) = -f(x)$. The graph of an even function is its own mirror image in the $y$-axis. An odd one is unchanged by half a turn about the origin. For a continuous function on $[-a, a]$ this gives the <b>symmetry rule for integrals</b>:</p>
+<table class="compare">
+<thead><tr><th>If $f$ is</th><th>then $\int_{-a}^{a} f(x)\,dx$ is</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th>even</th><td>$2\int_0^a f(x)\,dx$</td><td>$x^2$, $\cos x$, $|x|$, $e^{-x^2}$</td></tr>
+<tr><th>odd</th><td>0</td><td>$x^3$, $\sin x$, $\tan x$ for $a \lt \frac{\pi}{2}$, $xe^{-x^2}$</td></tr>
+<tr><th>neither</th><td>no shortcut, but you can split off odd terms</td><td>$x^2 + x$, $e^x$</td></tr>
+</tbody>
+</table>
+<figure id="fig-symmetry" data-fig="substitution-definite-symmetry"><figcaption>Left: two equal halves. Right: each piece has a partner with the opposite sign.</figcaption></figure>
+<p>The proof is a substitution with $u = -x$ in the left half. The rule can save you from a hopeless integral. $\int_{-1}^{1} \sin(x^3)\,dx$ has no formula with the usual functions, but the function is odd, so the integral is 0. For products remember: even times even is even, odd times odd is even, and even times odd is odd.</p>
+<p>Two conditions are easy to miss. The interval has to be symmetric, from $-a$ to $a$ with the same $a$. And the function has to be integrable there. $\frac{1}{x}$ is odd, but it has an asymptote at 0, so the rule says nothing about it.</p>
+
+<h2>Shift and scale</h2>
+<p>Two simple substitutions come up so often that you can remember their results as a <b>shift and scale rule for integrals</b>:</p>
+<p>$$\int_a^b f(x + c)\,dx = \int_{a + c}^{b + c} f(u)\,du \qquad \int_a^b f(kx)\,dx = \frac{1}{k}\int_{ka}^{kb} f(u)\,du \quad (k \ne 0)$$</p>
+<p>In the first case the graph moves sideways, and the region moves with it. In the second it is squeezed toward the $y$-axis by the factor $k$, so the area shrinks by this factor. A negative $k$ works too: the limits then come out in reversed order, and the sign takes care of itself.</p>
+
+<p>Here is a small example. You know that $\int_0^6 f(x)\,dx = 9$. Then $\int_0^2 f(3x)\,dx = \frac{1}{3} \cdot 9 = 3$, and $\int_1^7 f(x - 1)\,dx = 9$. You did not need to know what $f$ is.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Old limits with the new variable.</b> Write the new limits down first, right after $du$.</li>
+<li><b>Going back to $x$ and then using the new limits.</b> Pick one way.</li>
+<li><b>Swapping backward limits without a minus sign.</b></li>
+<li><b>Calling a function odd because it contains $x$.</b> Test it: $x^3 + 1$ is not odd.</li>
+<li><b>Using $u = x^2$ across 0 for an even function.</b> The way back from $u$ to $x$ is different on the two sides.</li>
+</ul>

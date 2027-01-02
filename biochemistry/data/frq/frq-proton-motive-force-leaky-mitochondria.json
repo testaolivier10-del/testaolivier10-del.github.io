@@ -1,0 +1,261 @@
+{
+ "id": "frq-proton-motive-force-leaky-mitochondria",
+ "type": "problem",
+ "points": 10,
+ "title": "Mitochondria that run hot",
+ "units": [
+  "oxidative-phosphorylation"
+ ],
+ "topics": [
+  "proton-motive-force",
+  "atp-synthase",
+  "respiration-inhibitors",
+  "shuttles-atp-yield"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two samples of mitochondria",
+  "invented": true,
+  "text": "Muscle mitochondria from a control person and from a person who is always warm and tired are compared. Both get the same fuel. Use 25 °C: one pH unit is worth 5.7 kJ/mol for a proton, and 1 V is worth 96.5 kJ/mol.",
+  "table": {
+   "caption": "Measurements (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Control",
+    "Patient"
+   ],
+   "rows": [
+    [
+     "Matrix pH",
+     "7.7",
+     "not measured"
+    ],
+    [
+     "pH outside",
+     "7.0",
+     "not measured"
+    ],
+    [
+     "Voltage (matrix negative)",
+     "0.165 V",
+     "not measured"
+    ],
+    [
+     "O<sub>2</sub> use with ADP (nmol/min)",
+     "96",
+     "100"
+    ],
+    [
+     "O<sub>2</sub> use after ADP has run out (nmol/min)",
+     "16",
+     "62"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the proton-motive force in the control mitochondria, in kJ per mole of protons.",
+   "rubric": [
+    {
+     "point": "Finds both parts: 0.7 × 5.7 = 4.0 and 0.165 × 96.5 = 15.9 kJ/mol.",
+     "accept": [
+      "both terms set up correctly"
+     ]
+    },
+    {
+     "point": "Adds them: 19.9 kJ/mol.",
+     "accept": [
+      "19.8 to 20.0"
+     ]
+    }
+   ],
+   "sample": "pH part: 0.7 × 5.7 = 4.0. Charge part: 0.165 × 96.5 = 15.9. Both pull protons into the matrix, so they add up to 19.9 kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5.708,
+         0.7
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         96.485,
+         0.165
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         96.485,
+         0.165
+        ]
+       },
+       "why": "That is the charge part alone. Add the pH part."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         5.708,
+         0.7
+        ]
+       },
+       "why": "That is the pH part alone. Add the charge part."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "ATP costs 52 kJ/mol to make here, and the ATP synthase has 8 c subunits. Show whether the force in part (a) is enough.",
+   "rubric": [
+    {
+     "point": "One ATP uses 8/3 = 2.7 protons.",
+     "accept": [
+      "8 protons for 3 ATP"
+     ]
+    },
+    {
+     "point": "2.67 × 19.9 = 53 kJ/mol, just above 52, so it is enough.",
+     "accept": [
+      "any correct comparison, such as 159 kJ per turn against 156 kJ for 3 ATP"
+     ]
+    }
+   ],
+   "sample": "A turn uses 8 protons and makes 3 ATP, so one ATP gets 8/3 = 2.7 protons. They bring 2.67 × 19.9 = 53 kJ. That is slightly more than 52 kJ, so ATP can be made, with little to spare."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the respiratory control ratio for both samples, and say what the difference means.",
+   "rubric": [
+    {
+     "point": "Control 96/16 = 6.0 and patient 100/62 = 1.6.",
+     "accept": [
+      "both ratios right"
+     ]
+    },
+    {
+     "point": "The patient's inner membrane leaks protons, so the chain runs fast even without ADP.",
+     "accept": [
+      "\"the mitochondria are partly uncoupled\""
+     ]
+    }
+   ],
+   "sample": "Control: 96/16 = 6.0. Patient: 100/62 = 1.6. In the patient, protons return without ADP, so electron flow no longer waits for it. The inner membrane is leaky, or partly uncoupled."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Suppose 40% of the pumped protons leak back in the patient. Starting from 32 ATP per glucose, estimate the new yield.",
+   "rubric": [
+    {
+     "point": "Separates the 4 ATP made directly from the 28 made by ATP synthase.",
+     "accept": [
+      "2 from glycolysis and 2 GTP do not depend on protons"
+     ]
+    },
+    {
+     "point": "4 + 28 × 0.60 = 20.8 ATP.",
+     "accept": [
+      "about 21"
+     ]
+    }
+   ],
+   "sample": "Of the 32 ATP, 4 are made directly and 28 depend on protons. With 60% of the protons left for ATP synthase, 28 × 0.60 = 16.8. The total is 20.8.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       4,
+       {
+        "fn": "mul",
+        "args": [
+         28,
+         0.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         32,
+         0.6
+        ]
+       },
+       "why": "The 4 ATP made directly do not depend on protons, so do not reduce them."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         4,
+         {
+          "fn": "mul",
+          "args": [
+           28,
+           0.4
+          ]
+         }
+        ]
+       },
+       "why": "40% leaks, so 60% is left to make ATP."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Oligomycin is added to both samples while ADP is present. Predict O<sub>2</sub> use in each, and explain the person's warmth.",
+   "rubric": [
+    {
+     "point": "The control falls to about 16 nmol/min, and the patient stays near 62.",
+     "accept": [
+      "\"control drops a lot, patient drops much less\""
+     ]
+    },
+    {
+     "point": "In the patient, protons still return through the leak, and their energy is given off as heat.",
+     "accept": [
+      "the force is let down without ATP being made"
+     ]
+    }
+   ],
+   "sample": "Oligomycin closes ATP synthase. In the control, protons then have almost no way back, so O<sub>2</sub> use falls to about 16. In the patient they still return through the leak, so it stays near 62. The energy of those protons becomes heat, which explains the warmth, and less ATP explains the tiredness."
+  }
+ ]
+}

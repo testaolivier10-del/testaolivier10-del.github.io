@@ -1,0 +1,71 @@
+{
+ "topic": "ftc-part-one",
+ "hook": "For two thousand years people computed areas, and nobody saw what areas had to do with tangent lines. Then came a short question: if you move the right edge of a region a little, how fast does its area grow? The answer takes one look at a picture, and it ties the two halves of calculus together.",
+ "prereq": [
+  {
+   "q": "$2 \\le f(x) \\le 6$ on an interval of width $h$. Between which numbers is the integral?",
+   "options": [
+    "$2h$ and $6h$",
+    "2 and 6",
+    "$\\frac{2}{h}$ and $\\frac{6}{h}$"
+   ],
+   "correct": 0,
+   "why": "Compare with a small and a large box.",
+   "review": "integral-properties"
+  },
+  {
+   "q": "What is $\\lim_{h \\to 0} \\frac{A(x + h) - A(x)}{h}$?",
+   "options": [
+    "$A'(x)$",
+    "$A(x)$",
+    "0"
+   ],
+   "correct": 0,
+   "why": "This is the definition of the derivative.",
+   "review": "derivative-function"
+  }
+ ],
+ "figure": {
+  "figure": "ftc-part-one-strip",
+  "caption": "Look at the orange strip. It is almost a rectangle with height f(x) and width h. So the area grows by about f(x) · h."
+ },
+ "chain": [
+  {
+   "cause": "$x$ moves on by a small step $h$",
+   "effect": "a thin strip is added"
+  },
+  {
+   "cause": "The strip is about $f(x)$ high",
+   "effect": "the area grows by about $f(x) \\cdot h$"
+  },
+  {
+   "cause": "Divide by $h$",
+   "effect": "the growth rate is about $f(x)$"
+  },
+  {
+   "cause": "Let $h \\to 0$",
+   "effect": "$A'(x) = f(x)$ exactly"
+  }
+ ],
+ "ideas": [
+  "An integral with a moving upper limit is a function of that limit.",
+  "Its derivative is the integrand at the moving end. The fixed end does not matter.",
+  "If the upper limit is itself a function of $x$, use the chain rule.",
+  "Read the graph of $f$ as the graph of the slopes of the area function."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{d}{dx}\\int_2^x \\cos t\\,dt = \\cos x - \\cos 2$.",
+  "right": "The derivative is $\\cos x$. The number 2 only fixes where you start to count, and that adds a constant."
+ },
+ "check": [
+  "ccl-ftc-part-one-10",
+  "ccl-ftc-part-one-1",
+  "ccl-ftc-part-one-3",
+  "ccl-ftc-part-one-4",
+  "ccl-ftc-part-one-6",
+  "ccl-ftc-part-one-7",
+  "ccl-ftc-part-one-11",
+  "ccl-ftc-part-one-13"
+ ],
+ "summary": "The accumulation function collects the signed area under f from a fixed start to x. The first part of the fundamental theorem of calculus says that its derivative is f(x), provided that f is continuous. So each continuous function has an antiderivative. With a function as the upper limit, the chain rule adds a factor."
+}

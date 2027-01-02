@@ -1,0 +1,71 @@
+{
+ "topic": "residuals-r-squared",
+ "hook": "A line has <i>R</i>² = 0.92 and a tiny p-value. It is still the wrong line. The proof is in what the line leaves behind.",
+ "prereq": [
+  {
+   "q": "What do the residuals of a least-squares line add up to?",
+   "options": [
+    "0",
+    "1",
+    "The slope"
+   ],
+   "correct": 0,
+   "why": "Positive and negative ones balance.",
+   "review": "least-squares-line"
+  },
+  {
+   "q": "What does eta squared measure in an ANOVA?",
+   "options": [
+    "The share of variation between groups",
+    "The chance of a false alarm",
+    "The size of the largest group"
+   ],
+   "correct": 0,
+   "why": "You divide one sum of squares by the total.",
+   "review": "anova-assumptions"
+  }
+ ],
+ "figure": {
+  "figure": "residuals-three-plots",
+  "caption": "Take the line away, and what it missed becomes visible."
+ },
+ "chain": [
+  {
+   "cause": "Subtract the line from every point",
+   "effect": "the residual plot shows what the line missed"
+  },
+  {
+   "cause": "A pattern is left: a bend or a funnel",
+   "effect": "the form or the equal spread fails"
+  },
+  {
+   "cause": "No pattern is left",
+   "effect": "compare the scatter around the line with the scatter around the mean: <i>R</i>²"
+  },
+  {
+   "cause": "One point has an extreme <i>x</i>",
+   "effect": "leave it out once and see whether the line moves"
+  }
+ ],
+ "ideas": [
+  "Residual plot: you want a flat band with no pattern.",
+  "$R^2 = 1 - \\frac{SS_{residual}}{SS_{total}}$. With one <i>x</i> it is $r^2$.",
+  "<i>R</i>² tells the share of variation that goes along with the line. It does not prove a form or a cause.",
+  "Leverage: extreme <i>x</i>. Influence: the line changes when the point is left out."
+ ],
+ "misconception": {
+  "wrong": "A high <i>R</i>² means that the line is the right model.",
+  "right": "Curved data can give <i>R</i>² above 0.9. Look at the residual plot first, and at <i>R</i>² second."
+ },
+ "check": [
+  "bst-residuals-r-squared-1",
+  "bst-residuals-r-squared-2",
+  "bst-residuals-r-squared-3",
+  "bst-residuals-r-squared-6",
+  "bst-residuals-r-squared-8",
+  "bst-residuals-r-squared-9",
+  "bst-residuals-r-squared-12",
+  "bst-residuals-r-squared-13"
+ ],
+ "summary": "The residual plot shows whether a line fits: a flat band is good, a bend or a funnel is not. <i>R</i>² is the share of the variation in <i>y</i> that goes along with the line. A point far out in <i>x</i> has leverage. If the line changes without it, the point is influential, and readers should know."
+}

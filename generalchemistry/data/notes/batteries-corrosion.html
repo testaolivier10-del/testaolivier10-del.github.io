@@ -1,0 +1,64 @@
+<p>In the 1980s, workers took a close look at the Statue of Liberty. Its copper skin was in good shape. The iron bars that hold the skin had swollen with rust, and many had lost much of their metal. Copper, iron and salt air had made a battery the size of a building, and it had been running for a hundred years.</p>
+<p>This topic is about cells that people build and cells that they wish they had not.</p>
+
+<h2>Batteries</h2>
+<p>A battery is one or more galvanic cells in a case. If you put cells in a row, their voltages add up. If you make a cell larger, it lasts longer at the same voltage.</p>
+<table class="compare">
+<thead><tr><th>Type</th><th>Anode</th><th>Cathode</th><th>Volts for each cell</th></tr></thead>
+<tbody>
+<tr><th>Alkaline (AA)</th><td>Zn → ZnO</td><td>MnO<sub>2</sub> → MnO(OH)</td><td>1.5</td></tr>
+<tr><th>Lead (car)</th><td>Pb → PbSO<sub>4</sub></td><td>PbO<sub>2</sub> → PbSO<sub>4</sub></td><td>2.0</td></tr>
+<tr><th>Lithium-ion</th><td>Li in graphite → Li<sup>+</sup></td><td>CoO<sub>2</sub> → LiCoO<sub>2</sub></td><td>3.7</td></tr>
+<tr><th>Hydrogen fuel cell</th><td>H<sub>2</sub> → H<sup>+</sup></td><td>O<sub>2</sub> → H<sub>2</sub>O</td><td>1.2 at best, 0.7 in use</td></tr>
+</tbody>
+</table>
+<ul>
+<li>A <b>primary battery</b>, such as an alkaline AA, is used once.</li>
+<li>A <b>secondary battery</b> can be charged. An outside voltage drives the reaction backward. This works when the products stay on the electrodes, as PbSO<sub>4</sub> does.</li>
+<li>A <b>fuel cell</b> gets its reactants from outside. It never needs charging. It needs fuel.</li>
+</ul>
+<figure id="fig-li" data-fig="batteries-corrosion-lithium-ion"><figcaption>Lithium ions slide between layers. Nothing dissolves and nothing grows, so the cell can do this hundreds of times.</figcaption></figure>
+<p>Why lithium? It is the lightest metal and has one of the lowest potentials of all. You get a high voltage for little mass.</p>
+
+<h2>How long does a battery last?</h2>
+<p>Current is charge for each second: one ampere (A) is one coulomb per second. So</p>
+<p>$$\text{charge (C)} = \text{current (A)} \times \text{time (s)} = n \times F$$</p>
+<p>Battery labels use milliampere-hours. 1 mAh is 0.001 C/s for 3600 s, or 3.6 C.</p>
+<div class="worked">
+<p><b>Worked problem: zinc in an AA battery.</b> An alkaline battery is rated at 2500 mAh. What is the least mass of zinc that it must hold?</p>
+<p><b>1. Charge.</b> $2500\ \text{mAh} \times 3.6\ \text{C/mAh} = 9000\ \text{C}$</p>
+<p><b>2. Electrons.</b> $\frac{9000\ \text{C}}{96485\ \text{C/mol}} = 0.0933\ \text{mol}$</p>
+<p><b>3. Zinc.</b> Two electrons for each atom: 0.0466 mol.</p>
+<p><b>4. Mass.</b> $0.0466 \times 65.38 = 3.05\ \text{g}$. The whole battery is about 23 g, so the zinc is a small part of it.</p>
+</div>
+
+<h2>Corrosion</h2>
+<p><b>Corrosion</b> is the oxidation of a metal by its surroundings. Rust is the example that costs the most money. It needs three things: iron, oxygen and water.</p>
+<figure id="fig-rust" data-fig="batteries-corrosion-rust"><figcaption>One piece of iron is anode, cathode and wire at once. The drop of water is the salt bridge.</figcaption></figure>
+<ul>
+<li>In the middle of the drop: Fe → Fe<sup>2+</sup> + 2e<sup>−</sup> (−0.45 V).</li>
+<li>At the edge, where air gets in: O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> → 4OH<sup>−</sup> (+0.40 V).</li>
+</ul>
+<p>The Fe<sup>2+</sup> meets more oxygen on its way and ends as Fe<sub>2</sub>O<sub>3</sub> with water in it. That is rust. It flakes off, so fresh iron is always exposed. Salt speeds it up, because its ions carry charge through the water.</p>
+
+<h2>How to stop it</h2>
+<ol>
+<li><b>Keep water and oxygen away.</b> Paint, oil or a coat of tin.</li>
+<li><b>Give up another metal.</b> Magnesium or zinc has a lower <i>E</i>° than iron. Join it to the steel and it becomes the anode. This is a <b>sacrificial anode</b>. Ships, pipelines and water heaters have them.</li>
+<li><b>Use a metal that seals itself.</b> Aluminum, titanium and the chromium in stainless steel form a thin, tight oxide. This is <b>passivation</b>.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: which metal could protect iron?</b> You have strips of nickel (−0.26 V), manganese (−1.19 V) and lead (−0.13 V). Which one would protect a steel hull (−0.45 V)?</p>
+<p><b>1. What you need.</b> The metal must be oxidized before iron is. Its <i>E</i>° must be lower.</p>
+<p><b>2. Compare.</b> Only −1.19 V is below −0.45 V. So manganese would do it.</p>
+<p><b>3. The others.</b> Nickel and lead would be cathodes, and the steel would rust faster where they touch it.</p>
+<p><b>4. The push.</b> $-0.45 - (-1.19) = 0.74\ \text{V}$ at standard conditions.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that galvanized steel works only as a cover.</b> Zinc goes on protecting after a scratch. Tin does not.</li>
+<li><b>Thinking that rust forms where the iron dissolves.</b> The pit is in the middle, and the rust lies around it.</li>
+<li><b>Mixing up amperes and ampere-hours.</b> One is a flow, the other is an amount.</li>
+<li><b>Calling lithium-ion batteries "lithium metal".</b> They hold lithium ions between layers. Batteries with lithium metal are usually of the primary kind.</li>
+</ul>

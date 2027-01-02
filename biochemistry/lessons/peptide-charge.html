@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peptide charge and sequence — Biochemistry Lesson | LevlPrep</title>
+<meta name="description" content="In a chain, only the two ends and the ionizable side chains carry charge. Add them up at a given pH, or find the pI as you did for amino acids.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/peptide-charge.html">
+<meta property="og:title" content="Peptide charge and sequence — Biochemistry Lesson | LevlPrep">
+<meta property="og:description" content="In a chain, only the two ends and the ionizable side chains carry charge. Add them up at a given pH, or find the pI as you did for amino acids.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/peptide-charge.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/peptide-charge.html#lesson",
+      "name": "Peptide charge and sequence",
+      "url": "https://levlprep.com/biochemistry/lessons/peptide-charge.html",
+      "description": "In a chain, only the two ends and the ionizable side chains carry charge. Add them up at a given pH, or find the pI as you did for amino acids.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "primary structure"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "kilodalton"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "homologous protein"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sequence identity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "conserved residue"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Amino acids and peptides",
+          "item": "https://levlprep.com/biochemistry/chapters/amino-acids-peptides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Peptide charge and sequence",
+          "item": "https://levlprep.com/biochemistry/lessons/peptide-charge.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="peptide-charge" data-unit="amino-acids-peptides">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/amino-acids-peptides.html">Amino acids and peptides</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Peptide charge and sequence</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/amino-acid-structure.html" data-toc-t="amino-acid-structure"><span class="tb-toc-tick"></span>Amino acid structure and stereochemistry</a><a class="tb-toc-topic" href="../lessons/amino-acid-side-chains.html" data-toc-t="amino-acid-side-chains"><span class="tb-toc-tick"></span>The twenty side chains</a><a class="tb-toc-topic" href="../lessons/amino-acid-charge.html" data-toc-t="amino-acid-charge"><span class="tb-toc-tick"></span>Charge and isoelectric point</a><a class="tb-toc-topic" href="../lessons/peptide-bond.html" data-toc-t="peptide-bond"><span class="tb-toc-tick"></span>The peptide bond</a><a class="tb-toc-topic on" href="../lessons/peptide-charge.html" data-toc-t="peptide-charge" aria-current="page"><span class="tb-toc-tick"></span>Peptide charge and sequence</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="Alpha helices, beta sheets and turns" data-next-unit="protein-structure">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.5</div>
+    <h1>Peptide charge and sequence</h1>
+    <p class="lede">In a chain, only the two ends and the ionizable side chains carry charge.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Calculate</span><span class="bch-tag">Interpret data</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 2 · Amino acids and peptides</p>
+    <p class="bch-ls-links"><a href="../chapters/amino-acids-peptides.html">&larr; Back to the chapter</a><a href="../notes/peptide-charge.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">Give a biochemist the sequence of a protein, and they can guess its size, its charge and where it will stick, before anyone has made a single gram of it. This topic shows you how.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/peptide-bond.html">The peptide bond</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="peptide-charge-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> How is the pI found?</p><ol class="bch-opts"><li>Average the two p<i>K</i><sub>a</sub> values around the zero form</li><li>Average all of the p<i>K</i><sub>a</sub> values</li><li>Take the highest p<i>K</i><sub>a</sub> value</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Only the two steps on either side of the zero form count.</p><ul><li><b>Correct:</b> Average the two p<i>K</i><sub>a</sub> values around the zero form: </li><li>Average all of the p<i>K</i><sub>a</sub> values: </li><li>Take the highest p<i>K</i><sub>a</sub> value: </li></ul></details></div><div class="bch-q" data-qid="peptide-charge-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What happens to the α-amino group of a residue in the middle of a chain?</p><ol class="bch-opts"><li>It is part of a peptide bond, with no charge</li><li>It stays free and positive</li><li>It becomes a carboxyl group</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Each peptide bond uses up one amino and one carboxyl group.</p><ul><li><b>Correct:</b> It is part of a peptide bond, with no charge: </li><li>It stays free and positive: </li><li>It becomes a carboxyl group: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="peptide-charge-beads"><img src="../figures/peptide-charge-beads.svg" alt="A chain of six beads labeled E, A, K, H, G and R, drawn three times. At pH 2 the amino end, K, H and R are positive and the total is about +4. At pH 7 E and the carboxyl end are −1, K and R are +1, the amino end is +0.9 and H is +0.1, for a total of +1. At pH 12 E and the carboxyl end are −1 and R is still +0.8, for a total of −1.2." width="640" height="570" loading="lazy" decoding="async"></div><figcaption>Follow each group from <a class="gl" href="../notes/acids-ph-pka.html" data-c="ph">pH</a> 2 to pH 12. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause"><a class="gl" href="../notes/peptide-bond.html" data-c="peptide-bond">Peptide bonds</a> use up the α-groups</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">only the two ends and the side chains can be charged</span></li><li><span class="bch-cause">More acids than bases</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">a low <a class="gl" href="../notes/amino-acid-charge.html" data-c="isoelectric-point">pI</a> and a negative charge at pH 7</span></li><li><span class="bch-cause">More bases than acids</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">a high pI and a positive charge at pH 7</span></li><li><span class="bch-cause">A change at an important position does harm</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">that position stays the same in many species</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li><b>Ends of a chain in this course:</b> <a class="gl" href="../notes/peptide-bond.html" data-c="c-terminus">C-terminus</a> 3.3, <a class="gl" href="../notes/peptide-bond.html" data-c="n-terminus">N-terminus</a> 8.0. Side chains keep their values.</li><li><b>Quick charge at pH 7:</b> (K + R) − (D + E). The two ends nearly cancel.</li><li><b>Size:</b> <a class="gl" href="../notes/peptide-bond.html" data-c="residue">residues</a> × 110 Da.</li><li><b>Identity:</b> matching positions divided by positions compared.</li><li><b><span class="gl" tabindex="0" data-c="conserved-residue">Conserved</span></b> positions point to the parts of a protein that matter most.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> Every residue in a <a class="gl" href="../notes/peptide-bond.html" data-c="polypeptide">peptide</a> brings its own amino and carboxyl charges.</p><p class="bch-right"><b>What actually happens:</b> Those groups are tied up in peptide bonds. A chain has one amino end and one carboxyl end, however long it is.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-q" data-qid="bch-peptide-charge-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Which groups can carry a charge when an amino acid is in the middle of a chain?</p><ol class="bch-opts"><li>Its α-amino group and its α-carboxyl group</li><li>Its α-carboxyl group and its side chain</li><li>The N–H and the C=O of the backbone</li><li>Its side chain, if that one is ionizable</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Count one amino end, one carboxyl end and the ionizable side chains.</p><ul><li>Its α-amino group and its α-carboxyl group: Both are used up in peptide bonds. They are free only at the two ends of the chain.</li><li>Its α-carboxyl group and its side chain: The α-carboxyl group is part of a peptide bond.</li><li>The N–H and the C=O of the backbone: A peptide group has no charge near pH 7.</li><li><b>Correct:</b> Its side chain, if that one is ionizable: Right: the shared groups are tied up in peptide bonds.</li></ul></details></div><div class="bch-set"><section class="bch-stim" data-stim="peptide-charge-s1" aria-labelledby="stim-peptide-charge-s1"><p class="bch-stim-k">Data</p><h3 id="stim-peptide-charge-s1">The charged groups of one peptide</h3><div class="bch-stim-text">The peptide is Glu–Ala–Lys–His–Gly–Arg, or EAKHGR. Alanine and glycine have no group to count.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Ionizable groups of EAKHGR"><table class="bch-data"><caption>Ionizable groups of EAKHGR</caption><thead><tr><th scope="col">Group</th><th scope="col">p<i>K</i><sub>a</sub></th><th scope="col">Charge with its proton</th></tr></thead><tbody><tr><th scope="row">C-terminus (Arg)</th><td>3.3</td><td>0</td></tr><tr><th scope="row">Side chain of Glu</th><td>4.2</td><td>0</td></tr><tr><th scope="row">Side chain of His</th><td>6.0</td><td>+1</td></tr><tr><th scope="row">N-terminus (Glu)</th><td>8.0</td><td>+1</td></tr><tr><th scope="row">Side chain of Lys</th><td>10.5</td><td>+1</td></tr><tr><th scope="row">Side chain of Arg</th><td>12.5</td><td>+1</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data: Typical values for groups in a chain, rounded</p></section><div class="bch-q" data-qid="bch-peptide-charge-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What is the charge of the peptide when every group holds its proton?</p><ol class="bch-opts"><li>+6</li><li>+2</li><li>+4</li><li>0</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Acid groups are 0 with the proton. Amine groups are +1.</p><ul><li>+6: Six groups are listed, but the two acids are 0 when they hold their protons.</li><li>+2: Lysine and arginine are +2. The N-terminus and histidine add two more.</li><li><b>Correct:</b> +4: Right: N-terminus, histidine, lysine and arginine are +1 each.</li><li>0: At very low pH the four amine groups are all positive.</li></ul></details></div><div class="bch-q" data-qid="bch-peptide-charge-3"><p class="bch-q-stem"><span class="bch-q-n">3.</span> What is the average charge at pH 7.0? Give the sign.</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p>C-terminus and Glu: −2. Lys and Arg: +2. The N-terminus is one unit below its p<i>K</i><sub>a</sub>: +0.91. His is one unit above its p<i>K</i><sub>a</sub>: +0.09. The total is +1.0.</p><ul><li>Answer: 1.001</li></ul></details></div><div class="bch-q" data-qid="bch-peptide-charge-4"><p class="bch-q-stem"><span class="bch-q-n">4.</span> What is the pI of the peptide?</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p>Start at +4 and take protons off in order: +3 after 3.3, +2 after 4.2, +1 after 6.0, 0 after 8.0 and −1 after 10.5. The zero form lies between 8.0 and 10.5: <math class="bch-m"><semantics><mrow><mfrac><mrow><mn>8.0</mn><mo>+</mo><mn>10.5</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>9.25</mn></mrow><annotation encoding="application/x-tex">\frac{8.0 + 10.5}{2} = 9.25</annotation></semantics></math>.</p><ul><li>Answer: 9.25</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="peptide-charge-s3" aria-labelledby="stim-peptide-charge-s3"><p class="bch-stim-k">Data</p><h3 id="stim-peptide-charge-s3">One protein from four species</h3><div class="bch-stim-text">Ten positions of the same protein are lined up.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Part of a protein in four species (invented data for practice)"><table class="bch-data"><caption>Part of a protein in four species (invented data for practice)</caption><thead><tr><th scope="col">Species</th><th scope="col">Positions 1 to 10</th></tr></thead><tbody><tr><th scope="row">Frog</th><td>M K D L H G E V S T</td></tr><tr><th scope="row">Trout</th><td>M R D L H G D V S A</td></tr><tr><th scope="row">Shrew</th><td>M K D I H G E I T T</td></tr><tr><th scope="row">Beetle</th><td>L R D V H G Q L S K</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-peptide-charge-9"><p class="bch-q-stem"><span class="bch-q-n">5.</span> What is the sequence identity between frog and beetle over these ten positions, in percent?</p><p class="bch-small">Type a number, then its unit (%).</p><details class="bch-q-key"><summary>Show the answer</summary><p>Positions 3, 5, 6 and 9 match (D, H, G, S): 4 out of 10 is 40%.</p><ul><li>Answer: 40%</li></ul></details></div><div class="bch-q" data-qid="bch-peptide-charge-10"><p class="bch-q-stem"><span class="bch-q-n">6.</span> Which positions most likely do a job that no other residue can do?</p><ol class="bch-opts"><li>1, 2 and 4</li><li>8, 9 and 10</li><li>3, 5 and 6</li><li>2, 7 and 9</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>If a position has stayed the same over hundreds of millions of years, changes there were probably harmful.</p><ul><li>1, 2 and 4: These positions vary between species.</li><li>8, 9 and 10: These positions vary, and position 10 varies most.</li><li><b>Correct:</b> 3, 5 and 6: Right: D, H and G are the same in all four species.</li><li>2, 7 and 9: Each of these has changed in at least one species.</li></ul></details></div><div class="bch-q" data-qid="bch-peptide-charge-11"><p class="bch-q-stem"><span class="bch-q-n">7.</span> What do positions 2 and 4 have in common?</p><ol class="bch-opts"><li>The residue changes, but its character stays</li><li>The residue is the same in the four species</li><li>The residue changes to one of opposite charge</li><li>The residue is one that can form disulfide bonds</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Such a position needs a kind of side chain, and not one exact residue.</p><ul><li><b>Correct:</b> The residue changes, but its character stays: Right: position 2 is K or R, both positive. Position 4 is L, I or V, all oily.</li><li>The residue is the same in the four species: Position 2 is K or R, and position 4 is L, I or V.</li><li>The residue changes to one of opposite charge: No change of charge happens at either position.</li><li>The residue is one that can form disulfide bonds: Neither position has a cysteine.</li></ul></details></div></div><div class="bch-q" data-qid="bch-peptide-charge-15"><p class="bch-q-stem"><span class="bch-q-n">8.</span> A protein has many more lysines and arginines than aspartates and glutamates. Complete the statement.</p><p class="bch-small">Fill in each blank.</p><details class="bch-q-key"><summary>Show the answer</summary><p>The proteins that pack DNA in your cells are of this kind.</p><ul><li>A complete answer: Its pI is above 7. At pH 7 its charge is positive. It will tend to bind to molecules that are negative, such as DNA.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">In a chain, only the two ends and the <a class="gl" href="../notes/amino-acid-charge.html" data-c="ionizable-group">ionizable</a> side chains carry charge. Add them up at a given pH, or find the pI as you did for amino acids. The sequence also gives the approximate mass, and comparing it between species shows which residues matter.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="secondary-structure.html">Alpha helices, beta sheets and turns &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/peptide-bond.html">Back: The peptide bond (2.4)</a></li><li><a href="secondary-structure.html">Next: Alpha helices, beta sheets and turns (3.1)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="secondary-structure.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:peptide-charge">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"peptide-charge","unit":"amino-acids-peptides","free":true,"prereq":[{"id":"peptide-charge-pre-1","type":"single","unit":"amino-acids-peptides","topic":"peptide-charge","q":"How is the pI found?","options":["Average the two p\u003ci>K\u003c/i>\u003csub>a\u003c/sub> values around the zero form","Average all of the p\u003ci>K\u003c/i>\u003csub>a\u003c/sub> values","Take the highest p\u003ci>K\u003c/i>\u003csub>a\u003c/sub> value"],"correct":0,"why":{"correct":"Only the two steps on either side of the zero form count.","options":["","",""]},"reviewHref":"../notes/amino-acid-charge.html","reviewTitle":"Charge and isoelectric point"},{"id":"peptide-charge-pre-2","type":"single","unit":"amino-acids-peptides","topic":"peptide-charge","q":"What happens to the α-amino group of a residue in the middle of a chain?","options":["It is part of a peptide bond, with no charge","It stays free and positive","It becomes a carboxyl group"],"correct":0,"why":{"correct":"Each peptide bond uses up one amino and one carboxyl group.","options":["","",""]},"reviewHref":"../notes/peptide-bond.html","reviewTitle":"The peptide bond"}],"check":[{"id":"bch-peptide-charge-1","type":"single","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"1","level":"recall","diff":1,"q":"Which groups can carry a charge when an amino acid is in the middle of a chain?","options":["Its α-amino group and its α-carboxyl group","Its α-carboxyl group and its side chain","The N–H and the C=O of the backbone","Its side chain, if that one is ionizable"],"correct":3,"why":{"correct":"Count one amino end, one carboxyl end and the ionizable side chains.","options":["Both are used up in peptide bonds. They are free only at the two ends of the chain.","The α-carboxyl group is part of a peptide bond.","A peptide group has no charge near pH 7.","Right: the shared groups are tied up in peptide bonds."]}},{"id":"bch-peptide-charge-2","type":"single","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"4","level":"apply","diff":1,"stimulus":"peptide-charge-s1","q":"What is the charge of the peptide when every group holds its proton?","options":["+6","+2","+4","0"],"correct":2,"why":{"correct":"Acid groups are 0 with the proton. Amine groups are +1.","options":["Six groups are listed, but the two acids are 0 when they hold their protons.","Lysine and arginine are +2. The N-terminus and histidine add two more.","Right: N-terminus, histidine, lysine and arginine are +1 each.","At very low pH the four amine groups are all positive."]}},{"id":"bch-peptide-charge-3","type":"numeric","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"4","level":"apply","diff":3,"stimulus":"peptide-charge-s1","q":"What is the average charge at pH 7.0? Give the sign.","numeric":{"from":{"fn":"netCharge","args":[7,[3.3,4.2],[8,10.5,6,12.5]]},"prob":false,"tol":0.06,"mistakes":[{"value":2,"why":"Histidine is only about 9% charged at pH 7.0. Do not count it as +1."},{"value":0,"why":"The N-terminus is still about 91% charged at pH 7.0."}],"answer":1.00146258164},"why":{"correct":"C-terminus and Glu: −2. Lys and Arg: +2. The N-terminus is one unit below its p\u003ci>K\u003c/i>\u003csub>a\u003c/sub>: +0.91. His is one unit above its p\u003ci>K\u003c/i>\u003csub>a\u003c/sub>: +0.09. The total is +1.0."}},{"id":"bch-peptide-charge-4","type":"numeric","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"4","level":"analyze","diff":3,"stimulus":"peptide-charge-s1","q":"What is the pI of the peptide?","numeric":{"from":{"fn":"pI","args":[8,10.5]},"prob":false,"tol":0.03,"mistakes":[{"from":{"fn":"pI","args":[6,8]},"why":"Between 6.0 and 8.0 the charge is +1. One more proton has to come off.","value":7},{"from":{"fn":"mean","args":[3.3,4.2,6,8,10.5,12.5]},"why":"Do not average the whole list. Use the two values around the zero form.","value":7.41666666667}],"answer":9.25},"why":{"correct":"Start at +4 and take protons off in order: +3 after 3.3, +2 after 4.2, +1 after 6.0, 0 after 8.0 and −1 after 10.5. The zero form lies between 8.0 and 10.5: \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>8.0\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>10.5\u003c/mn>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>9.25\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{8.0 + 10.5}{2} = 9.25\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bch-peptide-charge-9","type":"numeric","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"5","level":"apply","diff":2,"stimulus":"peptide-charge-s3","q":"What is the sequence identity between frog and beetle over these ten positions, in percent?","numeric":{"from":{"fn":"mul","args":[100,{"fn":"div","args":[4,10]}]},"prob":false,"unit":"%","tol":0,"mistakes":[{"value":60,"why":"That is the percent that differ."},{"value":30,"why":"Three positions match in all four species. Frog and beetle also share the S at position 9."}],"answer":40},"why":{"correct":"Positions 3, 5, 6 and 9 match (D, H, G, S): 4 out of 10 is 40%."}},{"id":"bch-peptide-charge-10","type":"single","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"5","level":"analyze","diff":2,"stimulus":"peptide-charge-s3","q":"Which positions most likely do a job that no other residue can do?","options":["1, 2 and 4","8, 9 and 10","3, 5 and 6","2, 7 and 9"],"correct":2,"why":{"correct":"If a position has stayed the same over hundreds of millions of years, changes there were probably harmful.","options":["These positions vary between species.","These positions vary, and position 10 varies most.","Right: D, H and G are the same in all four species.","Each of these has changed in at least one species."]}},{"id":"bch-peptide-charge-11","type":"single","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"5","level":"analyze","diff":2,"stimulus":"peptide-charge-s3","q":"What do positions 2 and 4 have in common?","options":["The residue changes, but its character stays","The residue is the same in the four species","The residue changes to one of opposite charge","The residue is one that can form disulfide bonds"],"correct":0,"why":{"correct":"Such a position needs a kind of side chain, and not one exact residue.","options":["Right: position 2 is K or R, both positive. Position 4 is L, I or V, all oily.","Position 2 is K or R, and position 4 is L, I or V.","No change of charge happens at either position.","Neither position has a cysteine."]}},{"id":"bch-peptide-charge-15","type":"specific","unit":"amino-acids-peptides","topic":"peptide-charge","practice":"4","level":"apply","diff":1,"q":"A protein has many more lysines and arginines than aspartates and glutamates. Complete the statement.","specific":{"frame":"Its pI is ___. At pH 7 its charge is ___. It will tend to bind to molecules that are ___, such as DNA.","slots":{"a":{"label":"pI","options":["above 7","below 7"],"correct":0,"why":{"1":"That fits a protein with more acidic residues."}},"b":{"label":"Charge at pH 7","options":["positive","negative","zero"],"correct":0,"why":{"1":"Lysine and arginine are positive at pH 7.","2":"That would need equal numbers of positive and negative groups."}},"c":{"label":"Partner","options":["negative","positive"],"correct":0,"why":{"1":"Like charges push each other apart."}}},"model":"Its pI is above 7. At pH 7 its charge is positive. It will tend to bind to molecules that are negative, such as DNA."},"why":{"correct":"The proteins that pack DNA in your cells are of this kind."}}],"stimuli":{"peptide-charge-s1":{"kind":"quantitative","title":"The charged groups of one peptide","html":"\u003cdiv class=\"bch-stim-text\">The peptide is Glu–Ala–Lys–His–Gly–Arg, or EAKHGR. Alanine and glycine have no group to count.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Ionizable groups of EAKHGR\">\u003ctable class=\"bch-data\">\u003ccaption>Ionizable groups of EAKHGR\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Group\u003c/th>\u003cth scope=\"col\">p\u003ci>K\u003c/i>\u003csub>a\u003c/sub>\u003c/th>\u003cth scope=\"col\">Charge with its proton\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">C-terminus (Arg)\u003c/th>\u003ctd>3.3\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Side chain of Glu\u003c/th>\u003ctd>4.2\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Side chain of His\u003c/th>\u003ctd>6.0\u003c/td>\u003ctd>+1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">N-terminus (Glu)\u003c/th>\u003ctd>8.0\u003c/td>\u003ctd>+1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Side chain of Lys\u003c/th>\u003ctd>10.5\u003c/td>\u003ctd>+1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Side chain of Arg\u003c/th>\u003ctd>12.5\u003c/td>\u003ctd>+1\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data: Typical values for groups in a chain, rounded\u003c/p>"},"peptide-charge-s3":{"kind":"quantitative","title":"One protein from four species","html":"\u003cdiv class=\"bch-stim-text\">Ten positions of the same protein are lined up.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Part of a protein in four species (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Part of a protein in four species (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Species\u003c/th>\u003cth scope=\"col\">Positions 1 to 10\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Frog\u003c/th>\u003ctd>M K D L H G E V S T\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Trout\u003c/th>\u003ctd>M R D L H G D V S A\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Shrew\u003c/th>\u003ctd>M K D I H G E I T T\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Beetle\u003c/th>\u003ctd>L R D V H G Q L S K\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

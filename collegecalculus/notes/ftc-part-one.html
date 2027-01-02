@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The fundamental theorem, part 1 — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Calculus has two big ideas. The derivative measures slopes, and the integral measures areas. On the face of it, they have nothing in common.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/ftc-part-one.html">
+<meta property="og:title" content="The fundamental theorem, part 1 — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Calculus has two big ideas. The derivative measures slopes, and the integral measures areas. On the face of it, they have nothing in common.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/ftc-part-one.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/ftc-part-one.html#reading",
+      "name": "The fundamental theorem, part 1",
+      "url": "https://levlprep.com/collegecalculus/notes/ftc-part-one.html",
+      "description": "Calculus has two big ideas. The derivative measures slopes, and the integral measures areas. On the face of it, they have nothing in common.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the fundamental theorem part 1 explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The definite integral",
+          "item": "https://levlprep.com/collegecalculus/chapters/definite-integral.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The fundamental theorem, part 1: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/ftc-part-one.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="ftc-part-one" data-unit="definite-integral">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/definite-integral.html">The definite integral</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The fundamental theorem, part 1: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.5</p>
+<h1 class="deck bk-title" id="r3Title">The fundamental theorem, <span>part 1</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=ftc-part-one">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/ftc-part-one.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="ftc-part-one">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+    <a class="bk-toc-chap" href="../chapters/definite-integral.html"><span class="bk-toc-chap-n">10</span><span><b>The definite integral</b><small>10 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="definite-integral"><div class="tb-progress-row"><span><b>0</b> of 10 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sigma-notation"><a href="sigma-notation.html"><span class="bk-toc-n">10.1</span>Sigma notation</a></li><li data-toc-t="area-riemann-sums"><a href="area-riemann-sums.html"><span class="bk-toc-n">10.2</span>Area and Riemann sums</a></li><li data-toc-t="definite-integral-definition"><a href="definite-integral-definition.html"><span class="bk-toc-n">10.3</span>The definite integral</a></li><li data-toc-t="integral-properties"><a href="integral-properties.html"><span class="bk-toc-n">10.4</span>Properties of the integral</a></li><li class="current" data-toc-t="ftc-part-one"><a href="#main" aria-current="page"><span class="bk-toc-n">10.5</span>The fundamental theorem, part 1</a><div class="bk-toc-onpage"><p>On this page</p><a href="#an-area-that-grows">An area that grows</a><a href="#how-fast-does-it-grow">How fast does it grow?</a><a href="#what-it-gives-you">What it gives you</a><a href="#limits-that-move">Limits that move</a><a href="#the-logarithm-seen-again">The logarithm, seen again</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="ftc-part-two"><a href="ftc-part-two.html"><span class="bk-toc-n">10.6</span>The fundamental theorem, part 2</a></li><li data-toc-t="net-change"><a href="net-change.html"><span class="bk-toc-n">10.7</span>Net change, displacement and distance</a></li><li data-toc-t="u-substitution"><a href="u-substitution.html"><span class="bk-toc-n">10.8</span>Substitution</a></li><li data-toc-t="substitution-definite"><a href="substitution-definite.html"><span class="bk-toc-n">10.9</span>Substitution in definite integrals</a></li><li data-toc-t="average-value"><a href="average-value.html"><span class="bk-toc-n">10.10</span>The average value of a function</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Calculus has two big ideas. The <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> measures slopes, and the integral measures areas. On the face of it, they have nothing in common. This page shows that they are two sides of one thing.</p>
+
+<h2 id="an-area-that-grows">An area that grows</h2>
+<p>Take a <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and a fixed starting point <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>. Now let the right end of the interval move. For each <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> we get a number, the <a class="gl" href="../notes/definite-integral-definition.html" data-c="signed-area">signed area</a> from <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">A(x) = \int_a^x f(t)\,dt</annotation></semantics></math></p>
+<p>This is an <b><span class="gl" tabindex="0" data-c="accumulation-function">accumulation function</span></b>. It says how much has been collected on the way from <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. If <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is the flow of water into a tub, <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> is the water that has come in so far.</p>
+<p>Why <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> and not <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> inside? The <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is already taken: it marks the end of the interval. The <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> runs from <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and disappears when the integral is done. It is a <b><span class="gl" tabindex="0" data-c="dummy-variable">dummy variable</span></b>. You may call it <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math>, but not <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+
+<h2 id="how-fast-does-it-grow">How fast does it grow?</h2>
+<p>Move <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> on by a small step <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>. The area grows by a thin strip.</p>
+<figure id="fig-strip"  class="ccl-figure"><div class="ccl-figimg" data-fig="ftc-part-one-strip"><img src="../figures/ftc-part-one-strip.svg" alt="The green region under a curve from a to x has the area A(x). When x moves on by a small step h, a thin orange strip is added. Its height is about f(x) and its width is h." width="640" height="458" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A strip of width h is nearly a rectangle. The smaller h is, the better this fits. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The strip is about <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> high and <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> wide, so <math class="ccl-m"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">A(x + h) - A(x) \approx f(x) \cdot h</annotation></semantics></math>. Divide by <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> and let <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> go to 0. The left side becomes <math class="ccl-m"><semantics><mrow><mrow><mi>A</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A'(x)</annotation></semantics></math>, and the approximation becomes exact. This is the <b><span class="gl" tabindex="0" data-c="ftc-1">fundamental theorem of calculus, part 1</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mtext>If </mtext><mi>f</mi><mtext> is continuous, then </mtext><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{If } f \text{ is continuous, then } \frac{d}{dx}\int_a^x f(t)\,dt = f(x)</annotation></semantics></math></p>
+<p>The picture is nearly a proof. To make it complete, trap the strip between two boxes. Let <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> be the smallest and <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> the largest output between <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">x + h</annotation></semantics></math>. Then the strip has an area between <math class="ccl-m"><semantics><mrow><mi>m</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">mh</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>M</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">Mh</annotation></semantics></math>, and the <a class="gl" href="../notes/derivative-at-point.html" data-c="difference-quotient">difference quotient</a> lies between <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math>. Because <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous, both close in on <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h \to 0</annotation></semantics></math>. The <a class="gl" href="../notes/squeeze-trig-limits.html" data-c="squeeze-theorem">squeeze theorem</a> does the rest.</p>
+<p>(A word on names: some books call this part 2 and swap the two parts, or call it the "first" and "second" theorem. The content is the same. Check which numbers your class uses.)</p>
+
+<h2 id="what-it-gives-you">What it gives you</h2>
+<p>First, a promise that we made earlier is now kept. <i>Each continuous function has an <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivative</a></i>, namely its accumulation function. It may have no formula with the usual functions, as for <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-x^2}</annotation></semantics></math>, but it exists, it has a graph, and a computer can tabulate it.</p>
+<p>Second, the graph of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> tells you all about <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>, since <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is its derivative.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th><math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></th><th><math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th>is positive</th><td>increases</td></tr>
+<tr><th>is negative</th><td>decreases</td></tr>
+<tr><th>changes from + to −</th><td>has a <a class="gl" href="../notes/extreme-values.html" data-c="local-maximum">local maximum</a></td></tr>
+<tr><th>increases</th><td>is <a class="gl" href="../notes/concavity-second-test.html" data-c="concavity">concave up</a></td></tr>
+<tr><th>has a local extreme value</th><td>has an <a class="gl" href="../notes/concavity-second-test.html" data-c="inflection-point">inflection point</a></td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: a function you cannot write down.</b> Let <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mi>x</mi></msubsup><mfrac><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><msup><mi>t</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">= \int_0^x \frac{t^2 - 9}{t^4 + 1}\,dt</annotation></semantics></math>. Where does <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> increase, and where does it have local extreme values?</p>
+<p><b>1. Derivative:</b> the <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a> is continuous, so <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g'(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{x^2 - 9}{x^4 + 1}</annotation></semantics></math>.</p>
+<p><b>2. <a class="gl" href="../notes/extreme-values.html" data-c="critical-number">Critical numbers</a>:</b> the denominator is positive, so <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(x) = 0</annotation></semantics></math> at −3 and 3.</p>
+<p><b>3. Signs:</b> positive for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x \lt -3</annotation></semantics></math>, negative between −3 and 3, positive for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x \gt 3</annotation></semantics></math>.</p>
+<p><b>4. Answer:</b> <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> increases on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-\infty, -3)</annotation></semantics></math> and on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3, \infty)</annotation></semantics></math>. It has a local maximum at −3 and a local minimum at 3.</p>
+</div>
+
+<h2 id="limits-that-move">Limits that move</h2>
+<p>If the upper <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> is a function <math class="ccl-m"><semantics><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u(x)</annotation></semantics></math>, you have a <a class="gl" href="../notes/transform-combine.html" data-c="composite-function">composite function</a> <math class="ccl-m"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A(u(x))</annotation></semantics></math>, and the <a class="gl" href="../notes/chain-rule.html" data-c="chain-rule">chain rule</a> gives</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>⋅</mo><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\int_a^{u(x)} f(t)\,dt = f(u(x)) \cdot u'(x)</annotation></semantics></math></p>
+<p>If <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> sits in the lower limit, reverse the limits first and collect a minus sign. If both limits move, cut the integral at some constant.</p>
+<div class="worked">
+<p><b>Worked problem: both ends in motion.</b> Find <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></msubsup><msup><mi>e</mi><msup><mi>t</mi><mn>3</mn></msup></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\int_{2x}^{\sin x} e^{t^3}\,dt</annotation></semantics></math>.</p>
+<p><b>1. Cut at 0:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></msubsup><msup><mi>e</mi><msup><mi>t</mi><mn>3</mn></msup></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>−</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><mi>x</mi></mrow></msubsup><msup><mi>e</mi><msup><mi>t</mi><mn>3</mn></msup></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_0^{\sin x} e^{t^3}\,dt - \int_0^{2x} e^{t^3}\,dt</annotation></semantics></math>.</p>
+<p><b>2. Upper end:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><msup><mi>sin</mi><mn>3</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></msup><mo>⋅</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e^{\sin^3 x} \cdot \cos x</annotation></semantics></math>.</p>
+<p><b>3. Lower end:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></msup><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{(2x)^3} \cdot 2 = 2e^{8x^3}</annotation></semantics></math>.</p>
+<p><b>4. Answer:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><msup><mi>sin</mi><mn>3</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></msup><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{\sin^3 x}\cos x - 2e^{8x^3}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="the-logarithm-seen-again">The logarithm, seen again</h2>
+<p>The <a class="gl" href="../notes/antiderivatives.html" data-c="reverse-power-rule">reverse power rule</a> had one gap: <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math>. Here is another way to fill it. Look at <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mn>1</mn><mi>t</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_1^x \frac{1}{t}\,dt</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>. Its derivative is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math>, and at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math> it is 0. Both are true for <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math> as well. Two <a class="gl" href="../notes/mean-value-theorem.html" data-c="constant-difference">functions with the same derivative</a> on an interval differ by a constant, and here the constant is 0. So</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mi>x</mi></msubsup><mfrac><mn>1</mn><mi>t</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\ln x = \int_1^x \frac{1}{t}\,dt</annotation></semantics></math></p>
+<p>This is the <b><span class="gl" tabindex="0" data-c="log-as-integral">logarithm as an integral</span></b>. Some books turn the order around. They use this equation as the <i>definition</i> of <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math>, define <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> as its inverse, and then prove all the rules. If your class does that, you get the same functions by another road.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Subtracting something for the lower limit.</b> The <a class="gl" href="../notes/power-sum-rules.html" data-c="constant-rule">derivative of a constant</a> is 0.</li>
+<li><b><a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiating</a> the integrand.</b> The derivative cancels the integral. What remains is <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> itself.</li>
+<li><b>Forgetting the <a class="gl" href="../notes/chain-rule.html" data-c="inner-derivative">inner derivative</a></b> when the limit is <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">3x</annotation></semantics></math>.</li>
+<li><b>Mixing up heights.</b> A high point of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is where <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> is steepest, not where <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> is highest.</li>
+<li><b>Skipping the condition.</b> At a jump of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> the function <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> has a corner, and no derivative there.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:ftc-part-one">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="integral-properties.html"><span>&larr; Previous topic</span><b>Properties of the integral</b></a><a class="tb-chapter-link next" href="ftc-part-two.html"><span>Next topic &rarr;</span><b>The fundamental theorem, part 2</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/ftc-part-one.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:ftc-part-one">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

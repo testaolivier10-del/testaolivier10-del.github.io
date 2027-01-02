@@ -53,6 +53,22 @@ const AP = {
   'environmental-science': 'apenv', psychology: 'appsych', precalculus: 'apprecalc', macroeconomics: 'apmacro', microeconomics: 'apmicro', 'human-geography': 'aphug',
   // Not an AP® course, but its lesson pages carry the same page data (docs/genetics-architecture.md).
   genetics: 'genetics',
+  nutrition: 'nutrition',
+  developmentalpsychology: 'developmentalpsychology',
+  sociology: 'sociology',
+  intropsychology: 'intropsychology',
+  collegecalculus: 'collegecalculus',
+  generalbiology: 'generalbiology',
+  immunology: 'immunology',
+  biostatistics: 'biostatistics',
+  humanphysiology: 'humanphysiology',
+  ecology: 'ecology',
+  evolution: 'evolution',
+  collegephysics: 'collegephysics',
+  generalchemistry: 'generalchemistry',
+  cellbiology: 'cellbiology',
+  microbiology: 'microbiology',
+  biochemistry: 'biochemistry',
 };
 
 /* rel: a path relative to the repo root, with forward slashes. Returns the
@@ -68,7 +84,8 @@ export function premiumCourse(rel, html) {
   if (AP[dir] && kind === 'lessons') {
     const m = /<script type="application\/json" id="[a-z]+-page-data">\s*\{[\s\S]{0,600}?"free":(true|false)/.exec(html);
     if (!m) throw new Error(`vault: ${rel} has no "free" in its page data`);
-    return m[1] === 'true' ? null : AP[dir];
+    // Not on sale yet (onSale: false in premium.js): nothing in the course is locked, so nothing is vaulted.
+    return m[1] === 'true' || (context().COURSES[AP[dir]] || {}).onSale === false ? null : AP[dir];
   }
   if ((dir === 'ochem' && (kind === 'lessons' || kind === 'mechanisms')) || (dir === 'nremt' && kind === 'lessons')) {
     const course = dir;

@@ -1,0 +1,72 @@
+{
+ "topic": "amino-acid-side-chains",
+ "hook": "Twenty side chains look like a lot to memorize. Ask three questions of each one instead: Is it oily? Is it charged? Does it do something no other can?",
+ "prereq": [
+  {
+   "q": "What makes a group hydrophobic?",
+   "options": [
+    "It has mostly C–H and C–C bonds",
+    "It carries a full charge",
+    "It can give a hydrogen bond"
+   ],
+   "correct": 0,
+   "why": "With nothing to offer water, it is better off away from it.",
+   "review": "water-hydrophobic-effect"
+  },
+  {
+   "q": "Which part differs from one amino acid to the next?",
+   "options": [
+    "The R group",
+    "The α-carboxyl group",
+    "The hydrogen on the α-carbon"
+   ],
+   "correct": 0,
+   "why": "The rest of the core is shared.",
+   "review": "amino-acid-structure"
+  }
+ ],
+ "figure": {
+  "figure": "amino-acid-side-chains-polar",
+  "caption": "The ten side chains that like water, drawn at pH 7."
+ },
+ "chain": [
+  {
+   "cause": "An oily side chain has nothing to offer water",
+   "effect": "it tends to end up inside a folded protein"
+  },
+  {
+   "cause": "A charged side chain is well held by water",
+   "effect": "it tends to stay on the surface"
+  },
+  {
+   "cause": "Histidine has a p<i>K</i><sub>a</sub> near 6",
+   "effect": "it can take up and give away protons in a cell"
+  },
+  {
+   "cause": "Two cysteines can lose their hydrogens",
+   "effect": "their sulfurs join in a disulfide bond"
+  }
+ ],
+ "ideas": [
+  "<b>Negative at pH 7:</b> aspartate (D) and glutamate (E).",
+  "<b>Positive at pH 7:</b> lysine (K), arginine (R) and, for a small share, histidine (H).",
+  "<b>Oily:</b> A, V, L, I, M, F, and mostly W. P is oily and stiff.",
+  "<b>Polar, uncharged:</b> S, T, N, Q. Y and C are in between, and both can lose a proton at high pH.",
+  "<b>Course p<i>K</i><sub>a</sub> values:</b> D 3.7, E 4.2, H 6.0, C 8.2, Y 10.1, K 10.5, R 12.5."
+ ],
+ "misconception": {
+  "wrong": "Asparagine and glutamine are acids, because their names sound like aspartate and glutamate.",
+  "right": "Their side chains end in an amide, CONH<sub>2</sub>. It has no charge and does not gain or lose a proton near pH 7."
+ },
+ "check": [
+  "bch-amino-acid-side-chains-1",
+  "bch-amino-acid-side-chains-2",
+  "bch-amino-acid-side-chains-3",
+  "bch-amino-acid-side-chains-4",
+  "bch-amino-acid-side-chains-8",
+  "bch-amino-acid-side-chains-9",
+  "bch-amino-acid-side-chains-12",
+  "bch-amino-acid-side-chains-17"
+ ],
+ "summary": "Sort side chains by oily, polar and charged, and then learn the special ones: glycine is small and flexible, proline is stiff, cysteine can form disulfide bonds, histidine changes charge near pH 6, and tryptophan and tyrosine absorb light at 280 nm."
+}

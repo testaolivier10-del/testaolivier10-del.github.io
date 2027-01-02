@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta oxidation and its ATP yield — Biochemistry | LevlPrep</title>
+<meta name="description" content="Beta oxidation shortens fatty acyl-CoA by two carbons in each cycle of four reactions: oxidize, hydrate, oxidize, cut.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/beta-oxidation.html">
+<meta property="og:title" content="Beta oxidation and its ATP yield — Biochemistry | LevlPrep">
+<meta property="og:description" content="Beta oxidation shortens fatty acyl-CoA by two carbons in each cycle of four reactions: oxidize, hydrate, oxidize, cut.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/beta-oxidation.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/beta-oxidation.html#lesson",
+      "name": "Beta oxidation and its ATP yield",
+      "url": "https://levlprep.com/biochemistry/lessons/beta-oxidation.html",
+      "description": "Beta oxidation shortens fatty acyl-CoA by two carbons in each cycle of four reactions: oxidize, hydrate, oxidize, cut.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "beta oxidation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "acyl-CoA dehydrogenase"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "enoyl-CoA hydratase"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "β-hydroxyacyl-CoA dehydrogenase"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "thiolase"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lipid metabolism",
+          "item": "https://levlprep.com/biochemistry/chapters/lipid-metabolism.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Beta oxidation and its ATP yield",
+          "item": "https://levlprep.com/biochemistry/lessons/beta-oxidation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="beta-oxidation" data-unit="lipid-metabolism">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/lipid-metabolism.html">Lipid metabolism</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Beta oxidation and its ATP yield</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/fat-mobilization.html" data-toc-t="fat-mobilization"><span class="tb-toc-tick"></span>Mobilizing and transporting fat</a><a class="tb-toc-topic on" href="../lessons/beta-oxidation.html" data-toc-t="beta-oxidation" aria-current="page"><span class="tb-toc-tick"></span>Beta oxidation and its ATP yield</a><a class="tb-toc-topic" href="../lessons/special-fatty-acids.html" data-toc-t="special-fatty-acids"><span class="tb-toc-tick"></span>Unsaturated and odd-chain fatty acids</a><a class="tb-toc-topic" href="../lessons/ketone-bodies.html" data-toc-t="ketone-bodies"><span class="tb-toc-tick"></span>Ketone bodies</a><a class="tb-toc-topic" href="../lessons/fatty-acid-synthesis.html" data-toc-t="fatty-acid-synthesis"><span class="tb-toc-tick"></span>Fatty acid synthesis</a><a class="tb-toc-topic" href="../lessons/fatty-acid-regulation.html" data-toc-t="fatty-acid-regulation"><span class="tb-toc-tick"></span>Keeping synthesis and breakdown apart</a><a class="tb-toc-topic" href="../lessons/cholesterol-lipoproteins.html" data-toc-t="cholesterol-lipoproteins"><span class="tb-toc-tick"></span>Cholesterol and lipoproteins</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="Unsaturated and odd-chain fatty acids" data-next-unit="lipid-metabolism">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 16 · Topic 16.2</div>
+    <h1>Beta oxidation and its ATP yield</h1>
+    <p class="lede">Beta oxidation shortens fatty acyl-CoA by two carbons in each cycle of four reactions: oxidize, hydrate, oxidize, cut.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Trace a pathway</span><span class="bch-tag">Calculate</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 16 · Lipid metabolism</p>
+    <p class="bch-ls-links"><a href="../chapters/lipid-metabolism.html">&larr; Back to the chapter</a><a href="../notes/beta-oxidation.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">Before spring, a hibernating ground squirrel has lived for months on fat alone, with no food at all. Each fat chain is taken apart by the same four reactions, two carbons at a time. Learn one cycle and you can count the ATP from a chain of any even length.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/fat-mobilization.html">Mobilizing and transporting fat</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="beta-oxidation-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> What does it cost to join a fatty acid to CoA?</p><ol class="bch-opts"><li>2 ATP equivalents</li><li>1 ATP equivalent</li><li>Nothing, because it makes ATP</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>ATP goes to AMP, so two high-energy bonds are used.</p><ul><li><b>Correct:</b> 2 ATP equivalents: </li><li>1 ATP equivalent: </li><li>Nothing, because it makes ATP: </li></ul></details></div><div class="bch-q" data-qid="beta-oxidation-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> How much ATP comes from one acetyl-CoA in the citric acid cycle?</p><ol class="bch-opts"><li>About 10</li><li>About 2</li><li>About 32</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>3 NADH (7.5), 1 FADH2 (1.5) and 1 GTP make 10.</p><ul><li><b>Correct:</b> About 10: </li><li>About 2: </li><li>About 32: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="beta-oxidation-cycle"><img src="../figures/beta-oxidation-cycle.svg" alt="A fatty acyl chain joined to CoA is drawn five times. Step 1 makes a double bond between the alpha and beta carbons and gives FADH2. Step 2 adds water, which puts an OH on the beta carbon. Step 3 oxidizes the OH to a C=O and gives NADH. Step 4 cuts the bond with a new CoA and leaves a chain two carbons shorter plus acetyl-CoA." width="640" height="653" loading="lazy" decoding="async"></div><figcaption>Watch the red β carbon. It goes from CH<sub>2</sub> to CH=, then to CH–OH, then to C=O. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause"><span class="gl" tabindex="0" data-c="acyl-coa-dehydrogenase">Acyl-CoA dehydrogenase</span> makes a double bond</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">two electrons go to <a class="gl" href="../notes/enzyme-vitamins.html" data-c="fad">FAD</a></span></li><li><span class="bch-cause">Water is added, then the OH is oxidized</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">two electrons go to NAD<sup>+</sup>, and carbon 3 is now a C=O</span></li><li><span class="bch-cause"><span class="gl" tabindex="0" data-c="thiolase">Thiolase</span> cuts next to it with a new <a class="gl" href="../notes/enzyme-vitamins.html" data-c="coenzyme-a">CoA</a></span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">one acetyl-CoA leaves, and the chain is two carbons shorter</span></li><li><span class="bch-cause">The cycle repeats until two acetyl-CoA are left</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect"><a class="gl" href="../notes/enzyme-vitamins.html" data-c="nad">NADH</a>, FADH<sub>2</sub> and acetyl-CoA all lead to ATP</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li><b>Four steps:</b> oxidize (FAD), hydrate, oxidize (NAD<sup>+</sup>), cut.</li><li>A chain of <i>n</i> carbons gives <b><i>n</i>/2 acetyl-CoA</b> in <b><i>n</i>/2 − 1 cycles</b>.</li><li>Each cycle gives 1.5 + 2.5 = <b>4 ATP</b>. Each acetyl-CoA gives <b>10</b>.</li><li>Take away <b>2</b> for activation, once for each <a class="gl" href="../notes/fatty-acids.html" data-c="fatty-acid">fatty acid</a>.</li><li><b>Tracing:</b> odd carbons become the C=O of acetyl-CoA. Even carbons become the CH<sub>3</sub>.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> A 16-carbon chain needs 8 cycles.</p><p class="bch-right"><b>What actually happens:</b> It needs 7. The last cycle cuts a 4-carbon chain into two acetyl-CoA, so there is always one cycle fewer than there are pieces.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-set"><section class="bch-stim" data-stim="beta-oxidation-s1" aria-labelledby="stim-beta-oxidation-s1"><p class="bch-stim-k">Data</p><h3 id="stim-beta-oxidation-s1">Three saturated fatty acids</h3><div class="bch-stim-text">Each one is burned completely to CO<sub>2</sub> and water. Use 2.5 ATP for each NADH, 1.5 for each FADH<sub>2</sub> and 10 for each acetyl-CoA in the citric acid cycle. Activation costs 2 ATP equivalents.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Chain lengths"><table class="bch-data"><caption>Chain lengths</caption><thead><tr><th scope="col">Fatty acid</th><th scope="col">Carbons</th></tr></thead><tbody><tr><th scope="row">Laurate</th><td>12</td></tr><tr><th scope="row">Stearate</th><td>18</td></tr><tr><th scope="row">Arachidate</th><td>20</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data: Standard structures of the three fatty acids</p></section><div class="bch-q" data-qid="bch-beta-oxidation-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> How many cycles of beta oxidation does stearate need?</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p>18 carbons make 9 two-carbon pieces. The last cut makes two pieces at once, so 8 cycles are enough.</p><ul><li>Answer: 8</li></ul></details></div><div class="bch-q" data-qid="bch-beta-oxidation-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What is the net yield of ATP from one laurate?</p><p class="bch-small">Type a number, then its unit (ATP).</p><details class="bch-q-key"><summary>Show the answer</summary><p>5 cycles give 5 FADH<sub>2</sub> (7.5 ATP) and 5 NADH (12.5 ATP). 6 acetyl-CoA give 60 ATP. <math class="bch-m"><semantics><mrow><mn>7.5</mn><mo>+</mo><mn>12.5</mn><mo>+</mo><mn>60</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>78</mn></mrow><annotation encoding="application/x-tex">7.5 + 12.5 + 60 - 2 = 78</annotation></semantics></math>.</p><ul><li>Answer: 78 ATP</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="beta-oxidation-s2" aria-labelledby="stim-beta-oxidation-s2"><p class="bch-stim-k">Data</p><h3 id="stim-beta-oxidation-s2">Tracing a labeled carbon</h3><div class="bch-stim-text">Decanoate has 10 carbons, and carbon 1 is the carboxyl carbon. Four batches carry <sup>14</sup>C at one carbon each. Matrix enzymes turn them into acetyl-CoA, which is then collected. In acetyl-CoA, carbon 1 is the C=O and carbon 2 is the CH<sub>3</sub>.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Where the label starts (invented data for practice)"><table class="bch-data"><caption>Where the label starts (invented data for practice)</caption><thead><tr><th scope="col">Batch</th><th scope="col">Labeled carbon of decanoate</th></tr></thead><tbody><tr><th scope="row">W</th><td>2</td></tr><tr><th scope="row">X</th><td>3</td></tr><tr><th scope="row">Y</th><td>9</td></tr><tr><th scope="row">Z</th><td>10</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-beta-oxidation-5"><p class="bch-q-stem"><span class="bch-q-n">3.</span> Which batches give acetyl-CoA with the label in its C=O carbon? Select all that apply.</p><ol class="bch-opts"><li>Batch W</li><li>Batch X</li><li>Batch Y</li><li>Batch Z</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>The pieces are carbons 1 and 2, then 3 and 4, and so on. Odd carbons become C=O and even carbons become CH<sub>3</sub>.</p><ul><li>Batch W: Not right: carbon 2 leaves in the first piece as its CH<sub>3</sub>.</li><li><b>Correct:</b> Batch X: Right: carbon 3 becomes carbon 1 of the second piece.</li><li><b>Correct:</b> Batch Y: Right: carbon 9 is carbon 1 of the last piece.</li><li>Batch Z: Not right: carbon 10 is the CH<sub>3</sub> end of the chain and stays a CH<sub>3</sub>.</li></ul></details></div><div class="bch-q" data-qid="bch-beta-oxidation-6"><p class="bch-q-stem"><span class="bch-q-n">4.</span> The reaction is stopped after exactly one cycle. Which batch has its label in free acetyl-CoA?</p><ol class="bch-opts"><li>Batch W</li><li>Batch X</li><li>Batch Y</li><li>Batch Z</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>The chain is shortened from the CoA end, carbons 1 and 2 first.</p><ul><li><b>Correct:</b> Batch W: Right: the first cycle frees carbons 1 and 2.</li><li>Batch X: Carbon 3 is now the carboxyl carbon of the 8-carbon chain that is left.</li><li>Batch Y: Carbon 9 is still near the far end of the chain.</li><li>Batch Z: Carbon 10 leaves last, not first.</li></ul></details></div><div class="bch-q" data-qid="bch-beta-oxidation-7"><p class="bch-q-stem"><span class="bch-q-n">5.</span> Batch X is broken down completely. What percent of the acetyl-CoA molecules carry a label, if each decanoate had one?</p><p class="bch-small">Type a number, then its unit (%).</p><details class="bch-q-key"><summary>Show the answer</summary><p>10 carbons give 5 acetyl-CoA, and one of them holds carbon 3. <math class="bch-m"><semantics><mrow><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>=</mo><mn>20</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{1}{5} = 20\%</annotation></semantics></math>.</p><ul><li>Answer: 20%</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="beta-oxidation-s3" aria-labelledby="stim-beta-oxidation-s3"><p class="bch-stim-k">Data</p><h3 id="stim-beta-oxidation-s3">Blood after a night without food</h3><div class="bch-stim-text">When a chain cannot be shortened further, it is moved to carnitine and leaks into the blood. The length of the acylcarnitine shows where breakdown stops.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Blood of three people in the morning (invented data for practice)"><table class="bch-data"><caption>Blood of three people in the morning (invented data for practice)</caption><thead><tr><th scope="col">Person</th><th scope="col">Glucose (mM)</th><th scope="col">8-carbon acylcarnitine (µM)</th><th scope="col">14- to 16-carbon acylcarnitine (µM)</th></tr></thead><tbody><tr><th scope="row">Unaffected</th><td>4.4</td><td>0.1</td><td>0.2</td></tr><tr><th scope="row">Person R</th><td>2.2</td><td>6.4</td><td>0.2</td></tr><tr><th scope="row">Person S</th><td>2.3</td><td>0.1</td><td>4.9</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-beta-oxidation-8"><p class="bch-q-stem"><span class="bch-q-n">6.</span> Which enzyme does person R most likely lack?</p><ol class="bch-opts"><li>CPT1, which moves chains to carnitine</li><li>The dehydrogenase for very long chains</li><li>The dehydrogenase for medium chains</li><li>Lipoprotein lipase in blood vessels</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Different acyl-CoA dehydrogenases handle different lengths. The pile-up shows which one is missing.</p><ul><li>CPT1, which moves chains to carnitine: Then no acylcarnitine would form from long chains, and the 8-carbon type would be low.</li><li>The dehydrogenase for very long chains: Then chains would stop at 14 to 16 carbons.</li><li><b>Correct:</b> The dehydrogenase for medium chains: Right: long chains are shortened until about 8 carbons, then breakdown stops.</li><li>Lipoprotein lipase in blood vessels: That enzyme works on fat in the blood, before any acylcarnitine forms.</li></ul></details></div></div><div class="bch-q" data-qid="bch-beta-oxidation-13"><p class="bch-q-stem"><span class="bch-q-n">7.</span> Why is the pathway called <i>beta</i> oxidation?</p><ol class="bch-opts"><li>It is the second of two ways to oxidize fat</li><li>Carbon 3, the β carbon, is oxidized</li><li>The chain folds into a β sheet on the enzyme</li><li>It uses the β phosphate of an ATP</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Count from the carbon next to the C=O: α is carbon 2, β is carbon 3.</p><ul><li>It is the second of two ways to oxidize fat: The name does not count pathways.</li><li><b>Correct:</b> Carbon 3, the β carbon, is oxidized: Right: carbon 2 is α and carbon 3 is β.</li><li>The chain folds into a β sheet on the enzyme: β sheets are a protein structure.</li><li>It uses the β phosphate of an ATP: The name comes from the fatty acid, not from ATP.</li></ul></details></div><div class="bch-q" data-qid="bch-beta-oxidation-15"><p class="bch-q-stem"><span class="bch-q-n">8.</span> A poison stops the electron transport chain. What happens to beta oxidation?</p><ol class="bch-opts"><li>It speeds up to make up for the lost ATP</li><li>It goes on as before, because it needs no O<sub>2</sub> itself</li><li>It stops, because NAD<sup>+</sup> and FAD run out</li><li>It runs backward and builds long fatty acids</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Fat has no pathway like fermentation. Without the chain, it cannot be used.</p><ul><li>It speeds up to make up for the lost ATP: It cannot speed up without electron acceptors.</li><li>It goes on as before, because it needs no O<sub>2</sub> itself: O<sub>2</sub> is not a substrate, but it is needed to remake NAD<sup>+</sup> and FAD.</li><li><b>Correct:</b> It stops, because NAD<sup>+</sup> and FAD run out: Right: NADH and FADH<sub>2</sub> can no longer unload their electrons.</li><li>It runs backward and builds long fatty acids: Cells build fatty acids with a different set of enzymes.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body"><span class="gl" tabindex="0" data-c="beta-oxidation">Beta oxidation</span> shortens fatty acyl-CoA by two carbons in each cycle of four reactions: oxidize, hydrate, oxidize, cut. Each cycle gives an acetyl-CoA, an FADH<sub>2</sub> and an NADH. Palmitate needs 7 cycles, gives 8 acetyl-CoA, and has a net <a class="gl" href="../notes/purification-tables.html" data-c="purification-yield">yield</a> of 106 ATP once the 2 for activation are taken away.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="special-fatty-acids.html">Unsaturated and odd-chain fatty acids &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/fat-mobilization.html">Back: Mobilizing and transporting fat (16.1)</a></li><li><a href="special-fatty-acids.html">Next: Unsaturated and odd-chain fatty acids (16.3)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="special-fatty-acids.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:beta-oxidation">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"beta-oxidation","unit":"lipid-metabolism","free":false,"prereq":[{"id":"beta-oxidation-pre-1","type":"single","unit":"lipid-metabolism","topic":"beta-oxidation","q":"What does it cost to join a fatty acid to CoA?","options":["2 ATP equivalents","1 ATP equivalent","Nothing, because it makes ATP"],"correct":0,"why":{"correct":"ATP goes to AMP, so two high-energy bonds are used.","options":["","",""]},"reviewHref":"../notes/fat-mobilization.html","reviewTitle":"Mobilizing and transporting fat"},{"id":"beta-oxidation-pre-2","type":"single","unit":"lipid-metabolism","topic":"beta-oxidation","q":"How much ATP comes from one acetyl-CoA in the citric acid cycle?","options":["About 10","About 2","About 32"],"correct":0,"why":{"correct":"3 NADH (7.5), 1 FADH2 (1.5) and 1 GTP make 10.","options":["","",""]},"reviewHref":"../notes/citric-acid-cycle-accounting.html","reviewTitle":"Counting carbons, electrons and ATP"}],"check":[{"id":"bch-beta-oxidation-1","type":"numeric","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"3","level":"apply","diff":1,"stimulus":"beta-oxidation-s1","q":"How many cycles of beta oxidation does stearate need?","numeric":{"from":{"fn":"sub","args":[{"fn":"div","args":[18,2]},1]},"prob":false,"tol":0,"mistakes":[{"value":9,"why":"That is the number of acetyl-CoA. The last cycle gives two of them, so one fewer cycle is needed."}],"answer":8},"why":{"correct":"18 carbons make 9 two-carbon pieces. The last cut makes two pieces at once, so 8 cycles are enough."}},{"id":"bch-beta-oxidation-2","type":"numeric","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"4","level":"apply","diff":2,"stimulus":"beta-oxidation-s1","q":"What is the net yield of ATP from one laurate?","numeric":{"from":{"fn":"sub","args":[{"fn":"add","args":[{"fn":"mul","args":[{"fn":"sub","args":[{"fn":"div","args":[12,2]},1]},4]},{"fn":"mul","args":[{"fn":"div","args":[12,2]},10]}]},2]},"prob":false,"unit":"ATP","askUnit":false,"tol":0.2,"mistakes":[{"value":80,"why":"That leaves out activation, which costs 2 ATP equivalents."},{"value":79,"why":"Activation turns ATP into AMP. Take away 2, not 1."},{"value":82,"why":"That uses 6 cycles. A 12-carbon chain needs 5."}],"answer":78},"why":{"correct":"5 cycles give 5 FADH\u003csub>2\u003c/sub> (7.5 ATP) and 5 NADH (12.5 ATP). 6 acetyl-CoA give 60 ATP. \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmn>7.5\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>12.5\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>60\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>78\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">7.5 + 12.5 + 60 - 2 = 78\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bch-beta-oxidation-5","type":"multi","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"3","level":"analyze","diff":3,"stimulus":"beta-oxidation-s2","q":"Which batches give acetyl-CoA with the label in its C=O carbon? Select all that apply.","options":["Batch W","Batch X","Batch Y","Batch Z"],"correct":[1,2],"why":{"correct":"The pieces are carbons 1 and 2, then 3 and 4, and so on. Odd carbons become C=O and even carbons become CH\u003csub>3\u003c/sub>.","options":["Not right: carbon 2 leaves in the first piece as its CH\u003csub>3\u003c/sub>.","Right: carbon 3 becomes carbon 1 of the second piece.","Right: carbon 9 is carbon 1 of the last piece.","Not right: carbon 10 is the CH\u003csub>3\u003c/sub> end of the chain and stays a CH\u003csub>3\u003c/sub>."]}},{"id":"bch-beta-oxidation-6","type":"single","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"3","level":"analyze","diff":2,"stimulus":"beta-oxidation-s2","q":"The reaction is stopped after exactly one cycle. Which batch has its label in free acetyl-CoA?","options":["Batch W","Batch X","Batch Y","Batch Z"],"correct":0,"why":{"correct":"The chain is shortened from the CoA end, carbons 1 and 2 first.","options":["Right: the first cycle frees carbons 1 and 2.","Carbon 3 is now the carboxyl carbon of the 8-carbon chain that is left.","Carbon 9 is still near the far end of the chain.","Carbon 10 leaves last, not first."]}},{"id":"bch-beta-oxidation-7","type":"numeric","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"4","level":"apply","diff":2,"stimulus":"beta-oxidation-s2","q":"Batch X is broken down completely. What percent of the acetyl-CoA molecules carry a label, if each decanoate had one?","numeric":{"from":{"fn":"mul","args":[100,{"fn":"div","args":[1,5]}]},"prob":false,"unit":"%","tol":0.5,"mistakes":[{"value":10,"why":"One carbon in ten is labeled, but the question counts acetyl-CoA molecules. There are 5."},{"value":25,"why":"There are 4 cycles but 5 acetyl-CoA."}],"answer":20},"why":{"correct":"10 carbons give 5 acetyl-CoA, and one of them holds carbon 3. \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>20\u003c/mn>\u003cmo>%\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{1}{5} = 20\\%\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bch-beta-oxidation-8","type":"single","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"5","level":"analyze","diff":2,"stimulus":"beta-oxidation-s3","q":"Which enzyme does person R most likely lack?","options":["CPT1, which moves chains to carnitine","The dehydrogenase for very long chains","The dehydrogenase for medium chains","Lipoprotein lipase in blood vessels"],"correct":2,"why":{"correct":"Different acyl-CoA dehydrogenases handle different lengths. The pile-up shows which one is missing.","options":["Then no acylcarnitine would form from long chains, and the 8-carbon type would be low.","Then chains would stop at 14 to 16 carbons.","Right: long chains are shortened until about 8 carbons, then breakdown stops.","That enzyme works on fat in the blood, before any acylcarnitine forms."]}},{"id":"bch-beta-oxidation-13","type":"single","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"1","level":"recall","diff":1,"q":"Why is the pathway called \u003ci>beta\u003c/i> oxidation?","options":["It is the second of two ways to oxidize fat","Carbon 3, the β carbon, is oxidized","The chain folds into a β sheet on the enzyme","It uses the β phosphate of an ATP"],"correct":1,"why":{"correct":"Count from the carbon next to the C=O: α is carbon 2, β is carbon 3.","options":["The name does not count pathways.","Right: carbon 2 is α and carbon 3 is β.","β sheets are a protein structure.","The name comes from the fatty acid, not from ATP."]}},{"id":"bch-beta-oxidation-15","type":"single","unit":"lipid-metabolism","topic":"beta-oxidation","practice":"6","level":"apply","diff":2,"q":"A poison stops the electron transport chain. What happens to beta oxidation?","options":["It speeds up to make up for the lost ATP","It goes on as before, because it needs no O\u003csub>2\u003c/sub> itself","It stops, because NAD\u003csup>+\u003c/sup> and FAD run out","It runs backward and builds long fatty acids"],"correct":2,"why":{"correct":"Fat has no pathway like fermentation. Without the chain, it cannot be used.","options":["It cannot speed up without electron acceptors.","O\u003csub>2\u003c/sub> is not a substrate, but it is needed to remake NAD\u003csup>+\u003c/sup> and FAD.","Right: NADH and FADH\u003csub>2\u003c/sub> can no longer unload their electrons.","Cells build fatty acids with a different set of enzymes."]}}],"stimuli":{"beta-oxidation-s1":{"kind":"quantitative","title":"Three saturated fatty acids","html":"\u003cdiv class=\"bch-stim-text\">Each one is burned completely to CO\u003csub>2\u003c/sub> and water. Use 2.5 ATP for each NADH, 1.5 for each FADH\u003csub>2\u003c/sub> and 10 for each acetyl-CoA in the citric acid cycle. Activation costs 2 ATP equivalents.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Chain lengths\">\u003ctable class=\"bch-data\">\u003ccaption>Chain lengths\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Fatty acid\u003c/th>\u003cth scope=\"col\">Carbons\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Laurate\u003c/th>\u003ctd>12\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Stearate\u003c/th>\u003ctd>18\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Arachidate\u003c/th>\u003ctd>20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data: Standard structures of the three fatty acids\u003c/p>"},"beta-oxidation-s2":{"kind":"quantitative","title":"Tracing a labeled carbon","html":"\u003cdiv class=\"bch-stim-text\">Decanoate has 10 carbons, and carbon 1 is the carboxyl carbon. Four batches carry \u003csup>14\u003c/sup>C at one carbon each. Matrix enzymes turn them into acetyl-CoA, which is then collected. In acetyl-CoA, carbon 1 is the C=O and carbon 2 is the CH\u003csub>3\u003c/sub>.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Where the label starts (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Where the label starts (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Batch\u003c/th>\u003cth scope=\"col\">Labeled carbon of decanoate\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">W\u003c/th>\u003ctd>2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">X\u003c/th>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Y\u003c/th>\u003ctd>9\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Z\u003c/th>\u003ctd>10\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"beta-oxidation-s3":{"kind":"quantitative","title":"Blood after a night without food","html":"\u003cdiv class=\"bch-stim-text\">When a chain cannot be shortened further, it is moved to carnitine and leaks into the blood. The length of the acylcarnitine shows where breakdown stops.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Blood of three people in the morning (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Blood of three people in the morning (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Person\u003c/th>\u003cth scope=\"col\">Glucose (mM)\u003c/th>\u003cth scope=\"col\">8-carbon acylcarnitine (µM)\u003c/th>\u003cth scope=\"col\">14- to 16-carbon acylcarnitine (µM)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Unaffected\u003c/th>\u003ctd>4.4\u003c/td>\u003ctd>0.1\u003c/td>\u003ctd>0.2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Person R\u003c/th>\u003ctd>2.2\u003c/td>\u003ctd>6.4\u003c/td>\u003ctd>0.2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Person S\u003c/th>\u003ctd>2.3\u003c/td>\u003ctd>0.1\u003c/td>\u003ctd>4.9\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

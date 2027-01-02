@@ -536,6 +536,40 @@
    "why": {
     "correct": "$3^2 = 1^2 + C$, so $C = 8$."
    }
+  },
+  {
+   "id": "calc-separation-of-variables-17",
+   "type": "expr",
+   "unit": "unit-7",
+   "topic": "separation-of-variables",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the solution of $\\frac{dy}{dx} = 2xy^2$ with $y(0) = \\frac{1}{4}$, for $-2 < x < 2$.",
+   "expr": {
+    "answer": "1/(4 - x^2)",
+    "vars": [
+     "x"
+    ],
+    "domain": [
+     -1.8,
+     1.8
+    ],
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "1/(x^2 + 4)",
+      "why": "$-\\frac{1}{y} = x^2 + C$ with $C = -4$, so $\\frac{1}{y} = 4 - x^2$."
+     },
+     {
+      "expr": "4 - x^2",
+      "why": "That is $\\frac{1}{y}$. Take the reciprocal to get $y$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Separate: $\\frac{dy}{y^2} = 2x\\,dx$, so $-\\frac{1}{y} = x^2 + C$. At $x = 0$, $-4 = C$. So $\\frac{1}{y} = 4 - x^2$ and $y = \\frac{1}{4 - x^2}$."
+   }
   }
  ]
 }

@@ -1,0 +1,53 @@
+<p>A photograph of a street at noon shows you where the cars are. It does not tell you which are parked, which are moving and which way they go. Staining fixed cells gives you the photograph. To get the film, the label has to work in a living cell.</p>
+
+<h2>One gene, one lamp</h2>
+<p><b>Green fluorescent protein (GFP)</b> comes from a jellyfish. It has 238 amino acids and a mass of about 27 kDa, and it folds into a barrel. Inside the barrel three neighboring amino acids react with each other, and with oxygen, to form a fluorophore. No other molecule from the jellyfish is needed. That is the reason GFP works in bacteria, plants, worms and mice. The scientists who found and developed it, Osamu Shimomura, Martin Chalfie and Roger Tsien, shared the 2008 Nobel Prize in Chemistry.</p>
+<p>To follow a protein, you join its gene to the gene for GFP. The cell reads both as one and makes a <b>fusion protein</b>: your protein with a lamp attached.</p>
+<figure id="fig-fusion" data-fig="fluorescent-proteins-fusion"><figcaption>The cell does the labeling. Where the green is, your protein is.</figcaption></figure>
+<p>Changing a few amino acids in GFP gave cyan and yellow versions, and corals and their relatives gave red ones. With several colors you can follow several proteins at once.</p>
+
+<h2>First ask: does the tagged protein still work?</h2>
+<p>GFP is as large as many proteins. It can cover a binding site or hide the part of a protein that serves as its address. So a careful lab puts the fusion protein into cells that lack the original and asks whether it takes over the job.</p>
+<div class="worked">
+<p><b>Worked problem: which tag can you trust?</b> Cells without protein H swim at 10% of the usual speed. With H tagged at its start they swim at 92%. With H tagged at its end they swim at 14%. Both versions glow. Which one do you film?</p>
+<p><b>1. Set the scale.</b> 10% means no working H, and 100% means ordinary H.</p>
+<p><b>2. Place each version.</b> 92% is close to full function. 14% is close to none.</p>
+<p><b>3. Answer:</b> film the one tagged at its start. The other glows as well, but its glow shows where a broken protein goes.</p>
+</div>
+<p>A second check is GFP alone. It should spread through the cell. If it did not, the location of your fusion protein might be due to GFP.</p>
+
+<h2>Tag or antibody?</h2>
+<table class="compare">
+<thead><tr><th></th><th>GFP fusion protein</th><th>Immunofluorescence</th></tr></thead>
+<tbody>
+<tr><th>Cells</th><td>Living or fixed</td><td>Fixed and opened</td></tr>
+<tr><th>Protein seen</th><td>A changed version, with a large tag</td><td>The cell's own version</td></tr>
+<tr><th>Shows movement</th><td>Yes</td><td>No, one moment only</td></tr>
+<tr><th>Main risk</th><td>The tag, or too much protein, changes the behavior</td><td>The antibody binds something else</td></tr>
+</tbody>
+</table>
+
+<h2>The price of light</h2>
+<p>Each fluorophore can give off only so many photons before light destroys it. This is <b>photobleaching</b>, and it is permanent. Strong light also harms the cells. In <b>live-cell imaging</b> you therefore use weak light and take no more pictures than you need.</p>
+<p>Light can also be used to switch a label on. A <b>photoactivatable protein</b> is dark until a pulse of violet light turns it on. Light up one corner of the cell, and only the molecules that were in that corner start to glow. Then you can see where they go.</p>
+
+<h2>Same spot is not the same as touching</h2>
+<p>When two labels overlap in a picture, we say that they <b>colocalize</b>. Keep the scale in mind. A spot is about 200 nm wide and a typical protein about 5 nm. The two may be neighbors in the same organelle and never meet.</p>
+<p><b>FRET</b> gives a much shorter ruler. If two suitable fluorophores come within about 10 nm, the first can pass its energy straight to the second. You light the first and see the color of the second.</p>
+<figure id="fig-fret" data-fig="fluorescent-proteins-fret"><figcaption>Put both colors on one protein that folds, and you have a sensor. This one reports calcium.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: reading a sensor.</b> A sensor like the one above gives 600 cyan and 300 yellow in a resting cell. After a signal it gives 400 cyan and 520 yellow. What changed?</p>
+<p><b>1. Ratio before:</b> $\frac{300}{600} = 0.50$.</p>
+<p><b>2. Ratio after:</b> $\frac{520}{400} = 1.30$.</p>
+<p><b>3. Read it.</b> More of the energy reaches yellow, so more sensors are folded, and calcium has gone up.</p>
+<p><b>4. Rule out a trap.</b> If there were simply more sensor in view, both colors would rise together and the ratio would stay the same.</p>
+</div>
+<p>A positive FRET result puts two tags very close together. A negative one says less, because the two proteins may touch while their tags point away from each other.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Believing a location without testing function.</b> A broken protein glows just as brightly.</li>
+<li><b>Reading overlap as binding.</b> Ask for FRET or a biochemical test (Chapter 8).</li>
+<li><b>Reading fading as breakdown of the protein.</b> Check whether it follows the number of pictures.</li>
+<li><b>Saying that GFP makes light by itself.</b> It has to be lit with blue or violet light first.</li>
+</ul>

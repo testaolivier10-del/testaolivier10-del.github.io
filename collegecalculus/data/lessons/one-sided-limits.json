@@ -1,0 +1,71 @@
+{
+ "topic": "one-sided-limits",
+ "hook": "One second before midnight the day pass costs 9 dollars. One second after, the prices have gone up and it costs 11. What does it cost \"around midnight\"? There is no single answer, but each side has one. That is the idea of a one-sided limit.",
+ "prereq": [
+  {
+   "q": "What is $|x - 3|$ when $x < 3$ ?",
+   "options": [
+    "$3 - x$",
+    "$x - 3$",
+    "$x + 3$"
+   ],
+   "correct": 0,
+   "why": "The inside is negative, so the bars change its sign.",
+   "review": "function-basics"
+  },
+  {
+   "q": "The outputs near $a$ go to 2 from the left and to 5 from the right. What is the limit?",
+   "options": [
+    "It does not exist",
+    "3.5",
+    "5"
+   ],
+   "correct": 0,
+   "why": "A limit is a single number for both sides.",
+   "review": "limit-idea"
+  }
+ ],
+ "figure": {
+  "figure": "one-sided-limits-two-sides",
+  "caption": "The curve heads for −6 on one side and for 6 on the other. Each side has a limit. Together they have none."
+ },
+ "chain": [
+  {
+   "cause": "You come to $a$ from below",
+   "effect": "the outputs may settle on the left-hand limit"
+  },
+  {
+   "cause": "You come to $a$ from above",
+   "effect": "the outputs may settle on the right-hand limit"
+  },
+  {
+   "cause": "Both exist and are equal",
+   "effect": "the two-sided limit exists and is that number"
+  },
+  {
+   "cause": "They differ, or one is missing",
+   "effect": "the two-sided limit does not exist"
+  }
+ ],
+ "ideas": [
+  "$x \\to a^-$: from the left, values below $a$. $x \\to a^+$: from the right, values above $a$.",
+  "$\\lim_{x \\to a} f(x) = L$ exactly when both one-sided limits exist and equal $L$.",
+  "Check both sides when the rule changes at $a$: pieces, absolute values, floor functions.",
+  "Use the formula that belongs to the side you are on, not the one that holds at $a$."
+ ],
+ "misconception": {
+  "wrong": "If a function has two formulas that meet at $a$, the limit at $a$ does not exist.",
+  "right": "Two formulas can head for the same height. For $x + 1$ below 2 and $x^2 - 1$ above 2, both sides give 3, so the limit is 3."
+ },
+ "check": [
+  "ccl-one-sided-limits-6",
+  "ccl-one-sided-limits-7",
+  "ccl-one-sided-limits-8",
+  "ccl-one-sided-limits-9",
+  "ccl-one-sided-limits-13",
+  "ccl-one-sided-limits-14",
+  "ccl-one-sided-limits-15",
+  "ccl-one-sided-limits-17"
+ ],
+ "summary": "A one-sided limit watches the outputs from one side only. The two-sided limit exists exactly when the limits from the left and from the right exist and agree. Look at each side separately when the rule changes at the point, as with pieces, absolute values and rounding. The value at the point still plays no part."
+}

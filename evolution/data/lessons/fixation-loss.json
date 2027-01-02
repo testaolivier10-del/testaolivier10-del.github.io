@@ -1,0 +1,71 @@
+{
+ "topic": "fixation-loss",
+ "hook": "One day a single gene copy, sitting in a single animal, will be the ancestor of all copies of that gene in its species. Nobody can point to it now. But we can say how likely it is for any copy, how long it takes, and how much a small advantage changes the odds.",
+ "prereq": [
+  {
+   "q": "What does genetic drift do to the average allele frequency over many populations?",
+   "options": [
+    "It leaves it unchanged",
+    "It pulls it toward one half",
+    "It raises it"
+   ],
+   "correct": 0,
+   "why": "Up and down are equally likely.",
+   "review": "genetic-drift"
+  },
+  {
+   "q": "An allele with a selection coefficient of 0 is",
+   "options": [
+    "neutral",
+    "lethal",
+    "favored"
+   ],
+   "correct": 0,
+   "why": "With no difference in fitness, selection does nothing.",
+   "review": "fitness-selection-coefficients"
+  }
+ ],
+ "figure": {
+  "figure": "fixation-loss-genealogy",
+  "caption": "Start at the bottom and follow the orange lines up. In each generation, some copies turn out to have the same parent copy."
+ },
+ "chain": [
+  {
+   "cause": "In each generation some copies leave no descendants",
+   "effect": "their lines end"
+  },
+  {
+   "cause": "Other copies leave two or more",
+   "effect": "their lines take the free places"
+  },
+  {
+   "cause": "After enough generations",
+   "effect": "one line is left: fixation"
+  },
+  {
+   "cause": "Look at it backward",
+   "effect": "all copies now meet in one ancestral copy"
+  }
+ ],
+ "ideas": [
+  "Neutral allele: probability of fixation = its frequency now. New mutation: $\\frac{1}{2N}$.",
+  "Helpful new allele: about $2s$ when heterozygotes gain $s$. Most are still lost.",
+  "Heterozygosity keeps a share $1 - \\frac{1}{2N}$ per generation. It halves in about $1.4N$ generations.",
+  "Two copies meet $2N$ generations back on average."
+ ],
+ "misconception": {
+  "wrong": "A helpful mutation will spread once it has arisen.",
+  "right": "It starts as one copy and is usually lost by chance. An advantage of 1% gives it about 2 chances in 100."
+ },
+ "check": [
+  "evo-fixation-loss-1",
+  "evo-fixation-loss-2",
+  "evo-fixation-loss-4",
+  "evo-fixation-loss-5",
+  "evo-fixation-loss-7",
+  "evo-fixation-loss-9",
+  "evo-fixation-loss-13",
+  "evo-fixation-loss-14"
+ ],
+ "summary": "Drift ends in fixation or loss. A neutral allele wins with a chance equal to its frequency. A small advantage improves the odds a lot in a large population and hardly at all in a tiny one. On the way, heterozygosity drains away at a rate of 1/(2N). Seen backward, all copies of a gene trace to one ancestral copy."
+}

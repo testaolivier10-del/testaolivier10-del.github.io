@@ -1,0 +1,72 @@
+{
+ "topic": "reaction-rates",
+ "hook": "A steel bridge rusts for decades. A match head is gone in a second. Both are reactions with oxygen. Nothing in their balanced equations tells you which one to run away from.",
+ "prereq": [
+  {
+   "q": "What does the 3 mean in N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>?",
+   "options": [
+    "3 mol of H<sub>2</sub> react for each mole of N<sub>2</sub>",
+    "There are 3 atoms in H<sub>2</sub>",
+    "The reaction takes 3 seconds"
+   ],
+   "correct": 0,
+   "why": "Coefficients are mole ratios.",
+   "review": "mole-ratios"
+  },
+  {
+   "q": "What does [NaCl] = 0.10 M mean?",
+   "options": [
+    "0.10 mol in each liter of solution",
+    "0.10 g in each liter of solution",
+    "0.10 mol in all"
+   ],
+   "correct": 0,
+   "why": "Square brackets mean molarity.",
+   "review": "molarity-dilution"
+  }
+ ],
+ "figure": {
+  "figure": "reaction-rates-curves",
+  "caption": "[B] rises twice as fast as [A] falls, because each A makes two B."
+ },
+ "chain": [
+  {
+   "cause": "Particles have to meet to react",
+   "effect": "more particles per liter react more often"
+  },
+  {
+   "cause": "Reactants are used up",
+   "effect": "the curve gets flatter and the rate falls"
+  },
+  {
+   "cause": "Two products form for each reactant",
+   "effect": "the product curve is twice as steep"
+  },
+  {
+   "cause": "Dividing by coefficients evens this out",
+   "effect": "the reaction has one rate at each moment"
+  }
+ ],
+ "ideas": [
+  "<b>Average rate:</b> $-\\frac{\\Delta [\\text{A}]}{\\Delta t}$ for a reactant. The minus sign makes it positive.",
+  "<b>Instantaneous rate:</b> size of the slope of the tangent.",
+  "For <i>a</i> A → <i>b</i> B: rate $= -\\frac{1}{a}\\frac{\\Delta [\\text{A}]}{\\Delta t} = \\frac{1}{b}\\frac{\\Delta [\\text{B}]}{\\Delta t}$",
+  "Usual unit: M/s.",
+  "<b>Faster with:</b> higher concentration, higher temperature, more surface, a catalyst."
+ ],
+ "misconception": {
+  "wrong": "A reaction goes at a steady rate until a reactant runs out.",
+  "right": "Most reactions are fastest at the start and slow down as reactants are used up. The average rate depends on which stretch of time you pick."
+ },
+ "check": [
+  "gch-reaction-rates-1",
+  "gch-reaction-rates-2",
+  "gch-reaction-rates-3",
+  "gch-reaction-rates-6",
+  "gch-reaction-rates-7",
+  "gch-reaction-rates-9",
+  "gch-reaction-rates-12",
+  "gch-reaction-rates-17"
+ ],
+ "summary": "A rate is a change in concentration per unit of time. Use a stretch of time for an average rate and a tangent for the rate at one moment. Divide by the coefficient, and every substance in the equation gives the same rate."
+}

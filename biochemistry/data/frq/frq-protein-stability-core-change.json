@@ -1,0 +1,250 @@
+{
+ "id": "frq-protein-stability-core-change",
+ "type": "problem",
+ "points": 9,
+ "title": "One residue in the core: measuring what it is worth",
+ "units": [
+  "protein-structure"
+ ],
+ "topics": [
+  "protein-stability",
+  "tertiary-structure"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two versions of an enzyme in urea",
+  "invented": true,
+  "text": "A lab compares an enzyme with a version in which one isoleucine in the core is replaced by serine. Both are unfolded with urea at 25 °C (<i>RT</i> = 2.48 kJ/mol). For both, ΔG of unfolding falls by 5.0 kJ/mol for each M of urea.",
+  "table": {
+   "caption": "Percent unfolded (modeled data for practice)",
+   "cols": [
+    "Urea (M)",
+    "Original",
+    "Isoleucine to serine"
+   ],
+   "rows": [
+    [
+     "3.5",
+     "0.6",
+     "27"
+    ],
+    [
+     "4.0",
+     "1.7",
+     "50"
+    ],
+    [
+     "4.5",
+     "4.6",
+     "73"
+    ],
+    [
+     "6.0",
+     "50",
+     "98"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For the serine version at 3.5 M urea, find the equilibrium constant of unfolding and ΔG of unfolding.",
+   "rubric": [
+    {
+     "point": "$K = \\frac{27}{73} = 0.37$.",
+     "accept": [
+      "0.37"
+     ]
+    },
+    {
+     "point": "ΔG is about +2.5 kJ/mol, with a positive sign.",
+     "accept": [
+      "+2.5 kJ/mol from −RT ln K"
+     ]
+    }
+   ],
+   "sample": "$K = \\frac{27}{73} = 0.37$, and $\\Delta G = -2.48 \\times \\ln(0.37) = +2.5$ kJ/mol. At this point the native state still has a small lead.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -5.7104110306399996,
+       {
+        "fn": "log10",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           27,
+           73
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "unit": "kJ/mol",
+     "tol": 0.08,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         5.7104110306399996,
+         {
+          "fn": "log10",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             27,
+             73
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "The sign is turned around. K is below 1, so unfolding is uphill and ΔG is positive."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         -2.48,
+         {
+          "fn": "log10",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             27,
+             73
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That uses log to base 10. The equation needs the natural log."
+      }
+     ],
+     "prob": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find ΔG of unfolding in water for both versions, and say how much stability the change costs.",
+   "rubric": [
+    {
+     "point": "Original: 5.0 × 6.0 = 30 kJ/mol. Serine version: 5.0 × 4.0 = 20 kJ/mol.",
+     "accept": [
+      "30 and 20 kJ/mol from the two midpoints"
+     ]
+    },
+    {
+     "point": "The change costs about 10 kJ/mol.",
+     "accept": [
+      "10 kJ/mol"
+     ]
+    }
+   ],
+   "sample": "The midpoints, where ΔG is zero, are 6.0 M and 4.0 M. Going back to no urea adds 5.0 kJ/mol for each M: 30 kJ/mol for the original and 20 kJ/mol for the serine version. The change costs 10 kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5.0,
+       {
+        "fn": "sub",
+        "args": [
+         6.0,
+         4.0
+        ]
+       }
+      ]
+     },
+     "unit": "kJ/mol",
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 2.0,
+       "why": "That is the difference between the midpoints in M. Multiply by 5.0 kJ/mol for each M."
+      }
+     ],
+     "prob": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain, from the two side chains, why this change makes the enzyme less stable.",
+   "rubric": [
+    {
+     "point": "Serine is smaller, so it leaves a gap and fewer van der Waals contacts in the core.",
+     "accept": [
+      "loss of close packing"
+     ]
+    },
+    {
+     "point": "Serine hides less oily surface, and its OH may be buried without a hydrogen bond partner.",
+     "accept": [
+      "weaker hydrophobic effect",
+      "a polar group in an oily place"
+     ]
+    }
+   ],
+   "sample": "Isoleucine is large and oily and fills its place in the core. Serine is smaller, so contacts are lost. It also hides less oily surface, and its polar OH is put in a place where it may have no partner."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A student says: \"In 4.0 M urea, each molecule of the serine version is half unfolded.\" Correct this statement, and explain how the steep change fits.",
+   "rubric": [
+    {
+     "point": "Half of the molecules are native, and the other half are unfolded.",
+     "accept": [
+      "two states, half of the molecules in each"
+     ]
+    },
+    {
+     "point": "Once part of the core opens, the rest loses its support, so half-folded molecules are rare and unfolding happens over a narrow range.",
+     "accept": [
+      "all or nothing for each molecule"
+     ]
+    }
+   ],
+   "sample": "At 4.0 M half of the molecules are native and half are unfolded. A small protein unfolds as a unit: when part of the core opens, the rest cannot hold. That is why the change is steep and half-folded molecules are rare."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Suggest one change that might bring back some of the lost stability, and give a reason.",
+   "rubric": [
+    {
+     "point": "A reasonable change with a reason, such as a new disulfide bond that limits the freedom of the unfolded chain.",
+     "accept": [
+      "a new ionic pair on the surface",
+      "a residue that fills the gap",
+      "a glycine in a helix replaced by alanine"
+     ]
+    }
+   ],
+   "sample": "Two residues that lie close together in the native state could be changed to cysteines. A disulfide bond between them would limit the freedom of the unfolded chain, which makes unfolding less favorable."
+  }
+ ]
+}

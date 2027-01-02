@@ -1,0 +1,72 @@
+{
+ "topic": "sugar-rings",
+ "hook": "Pour glucose crystals into water and shine polarized light through. The reading drifts for hours, although nothing is added and nothing breaks down. Rings are opening and closing.",
+ "prereq": [
+  {
+   "q": "What is an aldose?",
+   "options": [
+    "A sugar with its C=O at the end of the chain",
+    "A sugar with its C=O inside the chain",
+    "A sugar with no C=O"
+   ],
+   "correct": 0,
+   "why": "In an aldose the C=O is an aldehyde, at carbon 1.",
+   "review": "monosaccharides"
+  },
+  {
+   "q": "Which –OH decides that glucose is a D sugar?",
+   "options": [
+    "The one on carbon 5",
+    "The one on carbon 1",
+    "The one on carbon 2"
+   ],
+   "correct": 0,
+   "why": "Carbon 5 is the chiral carbon farthest from the C=O.",
+   "review": "monosaccharides"
+  }
+ ],
+ "figure": {
+  "figure": "sugar-rings-closing",
+  "caption": "The C=O carbon can be reached from two sides, so two rings form."
+ },
+ "chain": [
+  {
+   "cause": "The oxygen on carbon 5 adds to the C=O",
+   "effect": "the chain closes into a six-membered ring"
+  },
+  {
+   "cause": "The C=O carbon becomes chiral",
+   "effect": "two forms appear, α and β"
+  },
+  {
+   "cause": "The ring can open again",
+   "effect": "α and β turn into each other until they reach equilibrium"
+  },
+  {
+   "cause": "The open form has a free aldehyde",
+   "effect": "the sugar can give electrons to Cu<sup>2+</sup>"
+  }
+ ],
+ "ideas": [
+  "<b>Fischer to Haworth:</b> right goes down, left goes up. In a D sugar the CH<sub>2</sub>OH points up.",
+  "<b>Anomeric carbon:</b> the ring carbon with two oxygens on it.",
+  "For D sugars, <b>α</b> has the anomeric –OH down and <b>β</b> has it up.",
+  "At equilibrium glucose is about 36% α and 64% β.",
+  "A <b>reducing sugar</b> has a free anomeric carbon, so its ring can open."
+ ],
+ "misconception": {
+  "wrong": "Because glucose is nearly all in rings, it cannot react as an aldehyde.",
+  "right": "The open form is rare but is replaced as fast as it is used. All of the glucose can react through it."
+ },
+ "check": [
+  "bch-sugar-rings-1",
+  "bch-sugar-rings-2",
+  "bch-sugar-rings-3",
+  "bch-sugar-rings-5",
+  "bch-sugar-rings-8",
+  "bch-sugar-rings-9",
+  "bch-sugar-rings-12",
+  "bch-sugar-rings-15"
+ ],
+ "summary": "A sugar closes into a ring when an –OH adds to its own C=O. That carbon, the anomeric carbon, can point its new –OH down (α) or up (β). In water the ring opens and closes, so the two forms mix. If the anomeric carbon is free, the sugar is a reducing sugar."
+}

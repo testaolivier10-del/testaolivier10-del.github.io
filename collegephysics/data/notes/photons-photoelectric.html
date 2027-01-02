@@ -1,0 +1,59 @@
+<p>Shine red light of 20 watts on a zinc plate, and no electrons come off. Switch to an ultraviolet lamp with a hundredth of the power, and electrons fly off at once. If light were just a smooth wave, more power should do more. Something about the <i>color</i> decides.</p>
+
+<h2>Light in portions</h2>
+<p>Einstein’s answer in 1905 was that light of frequency <i>f</i> gives up its energy in equal portions. We call each portion a <b>photon</b>. Its energy is</p>
+<p>$$E = hf = \frac{hc}{\lambda}$$</p>
+<p>Here $h = 6.63 \times 10^{-34}\ \text{J·s}$ is <b>Planck’s constant</b>. For wavelengths in nanometers and energies in electron volts, use $hc = 1240\ \text{eV·nm}$. Visible light runs from about 1.8 eV (red) to 3.1 eV (violet). The bonds in molecules need a few electron volts, and that is why ultraviolet light harms skin and red light does not.</p>
+<div class="worked">
+<p><b>Worked problem: photons from a fingertip sensor.</b> A sensor that clips to a finger shines red light of 660 nm with a power of 2.0 mW. (a) What is the energy of one photon? (b) How many leave each second?</p>
+<p><b>(a)</b> $E = \frac{1240\ \text{eV·nm}}{660\ \text{nm}} = 1.88\ \text{eV}$. In joules: $1.88(1.60 \times 10^{-19}) = 3.01 \times 10^{-19}\ \text{J}$.</p>
+<p><b>(b)</b> 2.0 mW is 2.0 × 10<sup>−3</sup> J each second. $\frac{2.0 \times 10^{-3}}{3.01 \times 10^{-19}} = 6.6 \times 10^{15}$ photons each second.</p>
+<p><b>Read it.</b> There are so many that the light looks perfectly steady.</p>
+</div>
+
+<h2>Knocking electrons out</h2>
+<p>In the <b>photoelectric effect</b>, light frees electrons from a metal. An electron absorbs one whole photon. Part of the energy pays for getting out. The least price is the <b>work function</b> φ of the metal. What is left is kinetic energy:</p>
+<p>$$K_{\text{max}} = hf - \phi$$</p>
+<figure id="fig-colors" data-fig="photons-photoelectric-colors"><figcaption>One photon meets one electron. Potassium asks for at least 2.3 eV.</figcaption></figure>
+<p>We write “max” because electrons from deeper in the metal lose energy on the way out. The equation gives the fastest ones.</p>
+<p>If <i>hf</i> is smaller than φ, no electron leaves. The lowest frequency that works is the <b>threshold frequency</b>, $f_0 = \frac{\phi}{h}$. An electron cannot save up energy from several weak photons in ordinary light. It passes the energy on to the metal long before the next photon hits it.</p>
+
+<table class="compare">
+<thead><tr><th>Metal</th><th>Work function (eV)</th><th>Longest wavelength that works</th></tr></thead>
+<tbody>
+<tr><td>Cesium</td><td>2.1</td><td>590 nm, yellow</td></tr>
+<tr><td>Potassium</td><td>2.3</td><td>540 nm, green</td></tr>
+<tr><td>Zinc</td><td>4.3</td><td>288 nm, ultraviolet</td></tr>
+<tr><td>Copper</td><td>4.7</td><td>264 nm, ultraviolet</td></tr>
+</tbody>
+</table>
+<p>Work functions differ a little between tables, because they depend on how clean the surface is.</p>
+
+<p>One more fact fits. Even very dim light frees the first electrons at once. If the energy of dim light were spread evenly over the plate, an electron would have to collect it for minutes or longer. A photon hands over its whole portion in one step.</p>
+
+<h2>Measuring the energy</h2>
+<p>How do you measure the energy of something as small as an electron? You make it climb a hill of voltage. To find <i>K</i><sub>max</sub>, make the electrons run against a voltage and raise it until even the fastest turn back. This is the <b>stopping potential</b> <i>V</i><sub>s</sub>, and $eV_s = K_{\text{max}}$. If 1.4 V stops them, they had 1.4 eV.</p>
+<div class="worked">
+<p><b>Worked problem: which metal is it?</b> Light of 350 nm falls on an unknown metal. The electrons are just stopped by 1.24 V. Find the work function and the longest wavelength that would free electrons.</p>
+<p><b>1. Energy of the photon.</b> $\frac{1240}{350} = 3.54\ \text{eV}$.</p>
+<p><b>2. Kinetic energy.</b> $K_{\text{max}} = 1.24\ \text{eV}$.</p>
+<p><b>3. Work function.</b> $\phi = hf - K_{\text{max}} = 3.54 - 1.24 = 2.30\ \text{eV}$. Potassium fits.</p>
+<p><b>4. Threshold.</b> $\lambda = \frac{1240}{2.30} = 539\ \text{nm}$.</p>
+</div>
+
+<h2>The straight line</h2>
+<p>Plot <i>K</i><sub>max</sub> against the frequency. The equation is that of a straight line with the slope <i>h</i>. It crosses zero at the threshold frequency.</p>
+<figure id="fig-lines" data-fig="photons-photoelectric-lines"><figcaption>Different metals start at different frequencies, but the slope is the same: Planck’s constant.</figcaption></figure>
+<p>Robert Millikan spent ten years on this measurement, hoping to show that Einstein was wrong. In 1916 he published straight lines, and a value of <i>h</i> within 1% of today’s.</p>
+
+<h2>So is light a wave or a particle?</h2>
+<p>Light spreads and interferes like a wave: you saw it in the two-slit pattern. It is absorbed in portions, like particles. Both are true of the same light. The intensity of the wave tells you how many photons to expect in each place. With very dim light you can watch a two-slit pattern build up, dot by dot, as single photons land.</p>
+<p>The effect is still at work. It drives sensitive light detectors, and it charges the sunlit side of satellites. In solar cells and cameras, too, one photon sets one electron free, although the electron stays inside the material.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up brightness and frequency.</b> Brightness: how many electrons. Frequency: how much energy each.</li>
+<li><b>Adding the work function</b> instead of subtracting it.</li>
+<li><b>Joules and electron volts in one equation.</b> Choose one. For speeds you need joules.</li>
+<li><b>Using 1240 with meters.</b> It works with nanometers and electron volts.</li>
+</ul>

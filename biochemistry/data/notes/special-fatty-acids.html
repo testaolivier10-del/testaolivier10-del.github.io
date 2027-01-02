@@ -1,0 +1,57 @@
+<p>Beta oxidation is built for straight chains with an even number of carbons. Much of what you eat is different. Oleate, the main fatty acid of olive oil, has a cis double bond. Milk fat has a few odd chains. Both are burned well, with a little help.</p>
+
+<h2>One double bond: move it</h2>
+<p>Oleate has 18 carbons and a cis double bond at carbon 9. Run three normal cycles. Six carbons leave, and the double bond is now at carbon 3. Beta oxidation stops here, because the hydratase needs a <i>trans</i> double bond at carbon <i>2</i>.</p>
+<p><b>Enoyl-CoA isomerase</b> moves the bond and changes its shape in one step. Now the chain looks just like the product of step 1, and the cycle goes on.</p>
+<figure id="fig-oleate" data-fig="special-fatty-acids-oleate"><figcaption>The isomerase turns a cis double bond at carbon 3 into a trans double bond at carbon 2.</figcaption></figure>
+<p>What does it cost? In that one cycle the FAD step is skipped, because the double bond was already there. One FADH<sub>2</sub> is not made, so the yield is 1.5 ATP lower.</p>
+<div class="worked">
+<p><b>Worked problem: palmitoleate.</b> It has 16 carbons and one cis double bond at carbon 9. Find its net ATP.</p>
+<p><b>1. Start from the saturated chain.</b> Palmitate, 16 carbons: 7 cycles, 8 acetyl-CoA, 106 ATP.</p>
+<p><b>2. Check the position.</b> 9 is odd, so the bond reaches carbon 3 after 3 cycles. The isomerase is enough.</p>
+<p><b>3. Take away the missing FADH<sub>2</sub>.</b> 106 − 1.5 = <b>104.5 ATP</b>.</p>
+</div>
+
+<h2>Two double bonds: one extra enzyme</h2>
+<p>Linoleate has cis double bonds at carbons 9 and 12. The first is handled as in oleate. The second arrives at an <i>even</i> position. It ends up at carbon 4, and the FAD step of that cycle adds another at carbon 2. Two neighboring double bonds block the way.</p>
+<p><b>Dienoyl-CoA reductase</b> uses NADPH to turn the two into one, at carbon 3. The isomerase then moves it to carbon 2. In this cycle the FADH<sub>2</sub> <i>is</i> made, but an NADPH is used.</p>
+<table class="compare">
+<thead><tr><th>Double bond starts at</th><th>Extra enzymes</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><th>An odd carbon</th><td>Isomerase</td><td>1 FADH<sub>2</sub> not made (1.5 ATP)</td></tr>
+<tr><th>An even carbon</th><td>Reductase, then isomerase</td><td>1 NADPH used (2.5 ATP if you count it like NADH)</td></tr>
+</tbody>
+</table>
+<p>Some courses do not charge for the NADPH. Say which way you count.</p>
+
+<h2>Odd chains: three carbons left over</h2>
+<p>An odd chain goes through normal cycles until five carbons are left. The last cut gives one acetyl-CoA and one <b>propionyl-CoA</b>, with three carbons. For <i>n</i> carbons there are (<i>n</i> − 3)/2 acetyl-CoA and the same number of cycles.</p>
+<p>Propionyl-CoA becomes succinyl-CoA in three steps:</p>
+<ol>
+<li><b>Propionyl-CoA carboxylase</b> adds CO<sub>2</sub>. It uses biotin and 1 ATP. The product is D-methylmalonyl-CoA.</li>
+<li>An epimerase turns the D form into the L form.</li>
+<li><b>Methylmalonyl-CoA mutase</b> moves the CoA group to the next carbon. It uses a form of vitamin B<sub>12</sub>.</li>
+</ol>
+<figure id="fig-propionyl" data-fig="special-fatty-acids-propionyl"><figcaption>The branched four-carbon compound is straightened when the C=O group with its CoA moves to the end carbon.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: heptadecanoate, 17 carbons.</b> Count the net ATP, taking the last piece as far as oxaloacetate.</p>
+<p><b>1. Acetyl-CoA and cycles.</b> $\frac{17 - 3}{2} = 7$ of each.</p>
+<p><b>2. ATP from these.</b> 7 × 4 + 7 × 10 = 98.</p>
+<p><b>3. Propionyl-CoA to succinyl-CoA.</b> This costs 1 ATP.</p>
+<p><b>4. Succinyl-CoA to oxaloacetate.</b> 1 GTP + 1 FADH<sub>2</sub> + 1 NADH = 1 + 1.5 + 2.5 = 5.</p>
+<p><b>5. Activation.</b> Take away 2. The total is 98 − 1 + 5 − 2 = <b>100 ATP</b>, and one oxaloacetate is left.</p>
+</div>
+<p>That oxaloacetate is new. So the last three carbons of an odd chain can become glucose, while the rest of the chain cannot.</p>
+<p>When vitamin B<sub>12</sub> is short, methylmalonyl-CoA builds up, and <b>methylmalonic acid</b> appears in blood and urine. Doctors measure it to find a lack of B<sub>12</sub>. A few babies are born with a faulty mutase or carboxylase and become very ill in the first days. Some of those with high methylmalonic acid get better with large doses of B<sub>12</sub>.</p>
+
+<h2>Very long chains start in peroxisomes</h2>
+<p>Chains of 22 or more carbons are shortened first in peroxisomes. The steps are the same, except that the first enzyme passes its electrons straight to O<sub>2</sub> and makes H<sub>2</sub>O<sub>2</sub>. Catalase then breaks that down. No FADH<sub>2</sub> reaches the electron transport chain, so 1.5 ATP is lost in each cycle. The shortened chain finishes in a mitochondrion.</p>
+<p>In X-linked adrenoleukodystrophy, a transporter in the peroxisome membrane does not work. Very long chains build up, and the myelin around nerves and the adrenal glands can be damaged.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking away a whole cycle for a double bond.</b> The NADH and the acetyl-CoA are still made.</li>
+<li><b>Using <i>n</i>/2 for an odd chain.</b> Take off the last three carbons first.</li>
+<li><b>Swapping the vitamins.</b> Biotin is for the carboxylase, and B<sub>12</sub> is for the mutase.</li>
+<li><b>Saying that fat can never become glucose.</b> Glycerol and the last piece of an odd chain can.</li>
+</ul>

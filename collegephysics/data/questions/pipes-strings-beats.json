@@ -1,0 +1,883 @@
+{
+ "stimuli": {
+  "pipes-strings-beats-s1": {
+   "kind": "quantitative",
+   "title": "A one-string instrument",
+   "text": "A student stretches a steel wire over a wooden box and tunes it.",
+   "invented": true,
+   "table": {
+    "caption": "The wire (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Length that can swing",
+      "0.620 m"
+     ],
+     [
+      "Mass per length",
+      "1.80 × 10<sup>−3</sup> kg/m"
+     ],
+     [
+      "Tension",
+      "95.0 N"
+     ]
+    ]
+   }
+  },
+  "pipes-strings-beats-s2": {
+   "kind": "quantitative",
+   "title": "Two bamboo pipes",
+   "text": "Two pipes have the same length. A small speaker near one end plays a slowly rising tone. The pipe gets loud at certain frequencies. The speed of sound is 343 m/s.",
+   "invented": true,
+   "table": {
+    "caption": "Resonances of the pipes (invented data for practice)",
+    "cols": [
+     "Pipe",
+     "First three loud frequencies (Hz)"
+    ],
+    "rows": [
+     [
+      "X",
+      "214, 429, 643"
+     ],
+     [
+      "Y",
+      "107, 322, 536"
+     ]
+    ]
+   }
+  },
+  "pipes-strings-beats-s3": {
+   "kind": "quantitative",
+   "title": "Tuning by ear",
+   "text": "A tuning app plays a steady 392.0 Hz. A player sounds a string next to it, hears beats, and tightens the string a little at a time.",
+   "invented": true,
+   "table": {
+    "caption": "Beats while tuning (invented data for practice)",
+    "cols": [
+     "String",
+     "Beats heard"
+    ],
+    "rows": [
+     [
+      "Before",
+      "4.0 per second"
+     ],
+     [
+      "After a small turn of the peg",
+      "2.5 per second"
+     ],
+     [
+      "After another turn",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-pipes-strings-beats-1",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets the pitch we hear when a string is plucked?",
+   "options": [
+    "Its fundamental frequency",
+    "Its highest harmonic",
+    "How hard it is plucked",
+    "The speed of sound in air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A plucked string swings in many patterns at once. The ear takes the lowest as the pitch.",
+    "options": [
+     "Right: the lowest natural frequency sets the pitch.",
+     "The harmonics add color to the sound. The lowest one sets the pitch.",
+     "A harder pluck is louder, not higher.",
+     "The string sets the frequency. The air then carries it."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-2",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the fundamental frequency of the wire, in Hz?",
+   "stimulus": "pipes-strings-beats-s1",
+   "why": {
+    "correct": "$v = \\sqrt{\\frac{95.0\\text{ N}}{1.80 \\times 10^{-3}\\text{ kg/m}}} = 230\\text{ m/s}$. One loop fits, so $\\lambda = 2L = 1.24\\text{ m}$ and $f_1 = \\frac{230\\text{ m/s}}{1.24\\text{ m}} = 185\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          95.0,
+          0.0018
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.62
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.0285,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            95.0,
+            0.0018
+           ]
+          }
+         ]
+        },
+        0.62
+       ]
+      },
+      "why": "One loop is half a wavelength, so λ = 2L."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        343,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.62
+         ]
+        }
+       ]
+      },
+      "why": "That uses the speed of sound in air. The wave runs along the wire."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-3",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of the third harmonic, in Hz?",
+   "stimulus": "pipes-strings-beats-s1",
+   "why": {
+    "correct": "$f_3 = 3f_1 = 3(185\\text{ Hz}) = 556\\text{ Hz}$. Three loops fit on the wire."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            95.0,
+            0.0018
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.62
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              95.0,
+              0.0018
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.62
+         ]
+        }
+       ]
+      },
+      "why": "The number of the harmonic is the factor: third means 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-4",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The player presses the wire down to raise the fundamental by a factor of 1.25. How long is the part that swings now, in m?",
+   "stimulus": "pipes-strings-beats-s1",
+   "why": {
+    "correct": "The wave speed is the same, and $f_1 = \\frac{v}{2L}$. The length must shrink by the same factor: $\\frac{0.620\\text{ m}}{1.25} = 0.496\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.62,
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.62,
+        1.25
+       ]
+      },
+      "why": "A longer wire gives a lower note."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.62,
+        0.25
+       ]
+      },
+      "why": "The factor applies to the length. Do not subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-5",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student wants the same wire to sound at twice the frequency, without pressing on it. What does the tension have to become?",
+   "stimulus": "pipes-strings-beats-s1",
+   "options": [
+    "190 N, twice as large",
+    "47.5 N, half as large",
+    "380 N, four times as large",
+    "134 N, 1.41 times as large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$f_1 = \\frac{1}{2L}\\sqrt{\\frac{F_T}{\\mu}}$.",
+    "options": [
+     "That raises the frequency by a factor of √2.",
+     "Less tension gives a slower wave and a lower note.",
+     "Right: the speed goes as the square root of the tension.",
+     "You took the root of 2. To double the speed, square it instead."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-6",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pipe is closed at one end, and how can you tell?",
+   "stimulus": "pipes-strings-beats-s2",
+   "options": [
+    "X, since its frequencies are higher",
+    "Y, since they go as 1 : 3 : 5",
+    "X, since they go as 1 : 2 : 3",
+    "Y, since they are evenly spaced"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide each frequency by the lowest one and look at the ratios.",
+    "options": [
+     "A closed end lowers the fundamental.",
+     "Right: 322/107 = 3 and 536/107 = 5. Just odd multiples appear.",
+     "All whole multiples are the mark of a pipe open at both ends.",
+     "Both lists are evenly spaced, by 214 Hz."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-7",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long are the pipes, in m?",
+   "stimulus": "pipes-strings-beats-s2",
+   "why": {
+    "correct": "For the open pipe $f_1 = \\frac{v}{2L}$, so $L = \\frac{343\\text{ m/s}}{2(214\\text{ Hz})} = 0.801\\text{ m}$. The closed pipe agrees: $\\frac{343\\text{ m/s}}{4(107\\text{ Hz})} = 0.801\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      343,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        214
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        343,
+        214
+       ]
+      },
+      "why": "That is the wavelength. In an open pipe, half a wavelength fits."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        343,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          214
+         ]
+        }
+       ]
+      },
+      "why": "The quarter wavelength belongs to the closed pipe, whose fundamental is 107 Hz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-8",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the next loud frequency of pipe Y after 536 Hz, in Hz?",
+   "stimulus": "pipes-strings-beats-s2",
+   "why": {
+    "correct": "After 1, 3 and 5 comes 7: $7(107\\text{ Hz}) = 750\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7,
+      107.2
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        107.2
+       ]
+      },
+      "why": "A pipe closed at one end has no even harmonics."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        536,
+        107.2
+       ]
+      },
+      "why": "Neighboring resonances of a closed pipe differ by twice the fundamental."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-9",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the frequency of the string before tuning, in Hz?",
+   "stimulus": "pipes-strings-beats-s3",
+   "why": {
+    "correct": "The string differs from the app by 4.0 Hz. Tightening raises its frequency, and the beats got slower, so the string started <i>below</i>: $392.0 - 4.0 = 388.0\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      392.0,
+      4.0
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        392.0,
+        4.0
+       ]
+      },
+      "why": "If it had started above, tightening would have made the beats faster."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.0,
+        1
+       ]
+      },
+      "why": "That is the beat frequency, the difference between the two tones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-10",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what percent did the tension have to rise in all to bring the string into tune?",
+   "stimulus": "pipes-strings-beats-s3",
+   "why": {
+    "correct": "The frequency goes as $\\sqrt{F_T}$, so the tension goes as $f^2$: $\\left(\\frac{392}{388}\\right)^2 = 1.021$. The tension rose by 2.1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            392.0,
+            388.0
+           ]
+          },
+          2
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            392.0,
+            388.0
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That is the rise in frequency. The tension goes as the frequency squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-11",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the sound get loud and soft when two tones of 392 Hz and 388 Hz play together?",
+   "stimulus": "pipes-strings-beats-s3",
+   "options": [
+    "The ear hears one tone at a time and switches between them",
+    "The louder tone hides the softer one from time to time",
+    "One wave is faster, so it overtakes the other",
+    "The waves drift in and out of step"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is interference in time instead of in space.",
+    "options": [
+     "The two waves reach the ear together, as a sum.",
+     "Beats are strongest when the two tones are equally loud.",
+     "Both travel at the same speed in air.",
+     "Right: they are in phase, and an eighth of a second later out of phase."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-12",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the lips to the vocal folds, a person's vocal tract is about 0.170 m long. It acts like a pipe closed at one end. Write the setup for its lowest resonance with v = 343 m/s. Then give the number in Hz.",
+   "why": {
+    "correct": "A quarter of a wavelength fits: $\\lambda = 4L$. $f_1 = \\frac{v}{4L} = \\frac{343\\text{ m/s}}{4(0.170\\text{ m})} = 504\\text{ Hz}$."
+   },
+   "setup": {
+    "answer": "343/(4*0.170)",
+    "mistakes": [
+     {
+      "expr": "343/(2*0.170)",
+      "why": "That is for a pipe open at both ends."
+     },
+     {
+      "expr": "343/0.170/1",
+      "why": "A whole wavelength does not fit. The closed end is a node and the open end an antinode."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       343,
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         0.17
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "Hz",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-13",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a breath of helium, sound travels faster in the vocal tract. The vocal folds swing as before. Why does the voice sound strange?",
+   "options": [
+    "The vocal folds swing at a higher frequency",
+    "The resonances of the tract move up",
+    "The wavelengths in the tract get shorter",
+    "The sound reaches the listener sooner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pitch stays about the same. The tone color shifts, because the pipe favors higher harmonics.",
+    "options": [
+     "Their tension and mass set their frequency, and the gas hardly changes it.",
+     "Right: f = v/4L rises with v, so other harmonics of the voice are made loud.",
+     "The length of the tract sets the wavelengths that fit, and it has not changed.",
+     "The room is filled with air, not helium."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-14",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A test tube 0.150 m long rings at 763 Hz when you blow across it (v = 343 m/s). How many centimeters of water does it hold?",
+   "why": {
+    "correct": "The air column is closed at the water: $L = \\frac{v}{4f} = \\frac{343\\text{ m/s}}{4(763\\text{ Hz})} = 0.112\\text{ m}$. The water fills the rest: $0.150\\text{ m} - 0.112\\text{ m} = 0.038\\text{ m} = 3.8\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        0.15,
+        {
+         "fn": "div",
+         "args": [
+          343,
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            763
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          343
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          763
+         ]
+        }
+       ]
+      },
+      "why": "That is the length of the air. The water fills the rest of the tube."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-15",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of a standing wave in a pipe closed at one end? Select all that apply.",
+   "options": [
+    "The air at the closed end does not move",
+    "Its second harmonic is twice its fundamental",
+    "Its fundamental is higher than that of an open pipe of the same length",
+    "An odd number of quarter wavelengths fits in it"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Node at the wall, antinode at the opening.",
+    "options": [
+     "Right: the wall is in the way, so it is a node of the motion.",
+     "Not right: even harmonics are missing.",
+     "Not right: it is half as high.",
+     "Right: from a node to an antinode is a quarter, and each extra loop adds two quarters."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-16",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An outdoor organ is tuned at 20 °C. On a cold morning at 5 °C, how do its pipes sound?",
+   "options": [
+    "A little too low",
+    "A little too high",
+    "In tune, since the pipes have not changed",
+    "Softer, but at the right pitch"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At 5 °C the speed is 334 m/s, about 3% less than at 20 °C.",
+    "options": [
+     "Right: sound is slower in cold air, and f = v/2L.",
+     "A shorter pipe would sound higher, but metal shrinks far too little to matter here.",
+     "The pipes have not, but the air inside them has.",
+     "The speed of sound sets the frequencies that fit."
+    ]
+   }
+  },
+  {
+   "id": "cph-pipes-strings-beats-17",
+   "unit": "waves-sound",
+   "topic": "pipes-strings-beats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two bats of one species call at 83.0 kHz and 83.4 kHz. A detector adds the two signals. How many times a second does the sum swell, in Hz?",
+   "why": {
+    "correct": "$f_{beat} = 83.4\\text{ kHz} - 83.0\\text{ kHz} = 0.4\\text{ kHz} = 400\\text{ Hz}$. No one hears the calls, but 400 Hz is a tone a person can hear. Some bat detectors work this way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        83.4,
+        83.0
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        1
+       ]
+      },
+      "why": "That is in kilohertz. Multiply by 1000."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        83200,
+        1
+       ]
+      },
+      "why": "That is the average of the two. Beats go with the difference."
+     }
+    ]
+   }
+  }
+ ]
+}

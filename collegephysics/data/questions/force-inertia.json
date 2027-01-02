@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "force-inertia-s1": {
+   "kind": "visual",
+   "title": "A sled pulled across a hall",
+   "text": "A supply sled is pulled across a level floor with a rope. The grid shows all the forces on it, to scale.",
+   "invented": true,
+   "figure": "force-inertia-sled-forces"
+  },
+  "force-inertia-s2": {
+   "kind": "quantitative",
+   "title": "A hoist lifts a patient",
+   "text": "A hoist lifts a patient in a sling. Gravity pulls down on the patient and sling together with 830 N. Up is positive.",
+   "invented": true,
+   "table": {
+    "caption": "Three stages (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Motion"
+    ],
+    "rows": [
+     [
+      "1",
+      "at rest above the bed"
+     ],
+     [
+      "2",
+      "rises at a steady 0.15 m/s"
+     ],
+     [
+      "3",
+      "sinks at a steady 0.10 m/s"
+     ]
+    ]
+   }
+  },
+  "force-inertia-s3": {
+   "kind": "quantitative",
+   "title": "Three cords on a ring",
+   "text": "A small ring lies on a smooth table and stays at rest while three cords pull on it. Two of the pulls are known. East is +<i>x</i> and north is +<i>y</i>.",
+   "invented": true,
+   "table": {
+    "caption": "Pulls on the ring (invented data for practice)",
+    "cols": [
+     "Cord",
+     "Pull",
+     "Direction"
+    ],
+    "rows": [
+     [
+      "1",
+      "24.0 N",
+      "east"
+     ],
+     [
+      "2",
+      "32.0 N",
+      "north"
+     ],
+     [
+      "3",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-force-inertia-1",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Newton's first law say about an object with zero net force?",
+   "options": [
+    "It is at rest, or soon comes to rest",
+    "Its velocity does not change",
+    "No forces act on it",
+    "Its acceleration is constant but not zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rest is one case of constant velocity, the case <i>v</i> = 0.",
+    "options": [
+     "A moving object with zero net force keeps moving.",
+     "Right: it stays at rest or moves in a straight line at constant speed.",
+     "Forces may act on it, as long as they add up to zero.",
+     "A changing velocity needs a net force."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-2",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can you conclude about the motion of the sled?",
+   "stimulus": "force-inertia-s1",
+   "options": [
+    "It is at rest, since the forces cancel",
+    "It is speeding up, since the rope pulls it along",
+    "It moves at constant velocity to the right",
+    "Its velocity is constant, and it may be zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Forces tell you how the velocity changes. They do not tell you the velocity.",
+    "options": [
+     "Zero net force also fits steady motion.",
+     "Friction pulls back just as hard as the rope pulls forward.",
+     "That is possible, but nothing here rules out rest.",
+     "Right: the forces add up to zero, so the velocity does not change. The diagram cannot tell you its value."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-3",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Someone pulls the rope harder, with 210 N. Friction stays at 150 N. What is the size of the net force now, in N?",
+   "stimulus": "force-inertia-s1",
+   "why": {
+    "correct": "Up and down still cancel. Horizontally $\\Sigma F_x = 210\\ \\text{N} - 150\\ \\text{N} = +60\\ \\text{N}$, to the right."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      210,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        210,
+        150
+       ]
+      },
+      "why": "The two forces point in opposite directions, so one is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-4",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sled moves to the right, and the rope suddenly breaks. Which forces act on the sled just after that?",
+   "stimulus": "force-inertia-s1",
+   "options": [
+    "Gravity, the upward push of the floor, and friction to the left",
+    "Gravity, the upward push of the floor, and a forward force of motion",
+    "Gravity and the upward push of the floor, and nothing else",
+    "No forces, since nobody pulls it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For every force, name the object that exerts it. \"Motion\" is not an object.",
+    "options": [
+     "Right: the net force points left, so the sled slows down.",
+     "Motion is not a force. Nothing pushes the sled forward any more.",
+     "The floor still rubs against a sliding sled.",
+     "Gravity and the floor still act."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-5",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With what force does the hoist pull up in stage 2, in N?",
+   "stimulus": "force-inertia-s2",
+   "why": {
+    "correct": "The velocity is constant, so $\\Sigma F = 0$: the upward pull equals the downward pull of gravity, 830 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      830,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The net force is zero. The upward pull is one of the two forces that cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-6",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the hoist's pulls in the three stages compare?",
+   "stimulus": "force-inertia-s2",
+   "options": [
+    "Largest in stage 2, smallest in stage 3",
+    "Largest in stage 3, since the patient moves down",
+    "The same in all three stages",
+    "Zero in stage 1 and equal in the other two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Direction and speed do not matter, as long as the velocity stays constant.",
+    "options": [
+     "That would be so while the hoist starts to move, not at steady speed.",
+     "Moving down steadily also means zero net force.",
+     "Right: the velocity is constant each time, so the pull is 830 N each time.",
+     "In stage 1 the hoist still holds the patient up."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-7",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a moment at the start of the lift the hoist pulls with 865 N. What is the net force then, in N, with its sign?",
+   "stimulus": "force-inertia-s2",
+   "why": {
+    "correct": "$\\Sigma F = +865\\ \\text{N} - 830\\ \\text{N} = +35\\ \\text{N}$. It points up, and the patient speeds up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      865,
+      830
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        865,
+        830
+       ]
+      },
+      "why": "Gravity pulls down, so its sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-8",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How strong is the pull of cord 3, in N?",
+   "stimulus": "force-inertia-s3",
+   "why": {
+    "correct": "The three pulls add up to zero, so cord 3 is the opposite of the sum of the other two: $\\sqrt{(24.0\\ \\text{N})^2 + (32.0\\ \\text{N})^2} = 40.0\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hyp",
+     "args": [
+      24.0,
+      32.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        24.0,
+        32.0
+       ]
+      },
+      "why": "The two pulls are at right angles. Add their components, then use the Pythagorean theorem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-9",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what direction does cord 3 pull? Give the angle south of west, in degrees.",
+   "stimulus": "force-inertia-s3",
+   "why": {
+    "correct": "Cord 3 has components −24.0 N and −32.0 N. $\\arctan\\frac{32.0}{24.0} = 53.1^\\circ$ south of west."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        32.0,
+        24.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24.0,
+          32.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle west of south. Start from west."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-10",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cord 3 is cut. Which way does the ring start to move?",
+   "stimulus": "force-inertia-s3",
+   "options": [
+    "West of south, where cord 3 pulled",
+    "North of east, at 53° from east",
+    "Due north, since that pull is the stronger one",
+    "It stays at rest, since two forces remain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take one force out of a balanced set, and the net force is the opposite of the one you removed.",
+    "options": [
+     "The ring moves the way the remaining net force points.",
+     "Right: the remaining pulls add up to 40.0 N in that direction.",
+     "The eastward pull acts too.",
+     "Two forces at right angles do not cancel."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-11",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two tugboats pull a barge at constant velocity through calm water. Each pulls with 12.0 kN, one at 20.0° to the left of the direction of motion and one at 20.0° to the right. How hard does the water push back on the barge, in kN?",
+   "why": {
+    "correct": "The sideways parts cancel. The forward parts add up to $2(12.0\\ \\text{kN})\\cos 20.0^\\circ = 22.6\\ \\text{kN}$, and at constant velocity the water pushes back just as hard."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        12.0
+       ]
+      },
+      {
+       "fn": "cos",
+       "args": [
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kN",
+    "rel": 0.0228,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        24,
+        1
+       ]
+      },
+      "why": "The two pulls are not along the motion. Use the forward component of each."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          12.0
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          20
+         ]
+        }
+       ]
+      },
+      "why": "The component along the motion lies next to the 20.0° angle, so use the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-12",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ball has left the hand of a thrower and flies through the air. Which forces belong in its free-body diagram?",
+   "options": [
+    "Gravity, the push of the hand and the push of the air",
+    "Gravity, the push of the air and the force of the throw",
+    "Gravity and the push of the air",
+    "Gravity, the push of the air and the velocity"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what touches the ball now, and then add gravity.",
+    "options": [
+     "The hand lost contact when it let go.",
+     "\"The force of the throw\" has no object that exerts it any more.",
+     "Right: these are the two things that still act on the ball.",
+     "A velocity is not a force and does not belong in the diagram."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-13",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bus brakes hard, and a standing passenger falls toward the front. Which statements describe this correctly, as seen from the street? Select all that apply.",
+   "options": [
+    "The passenger keeps moving forward while the bus slows down",
+    "A forward force throws the passenger toward the front",
+    "The passenger's inertia is a force that points forward",
+    "The passenger speeds up when the bus brakes"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The floor slows the feet. The upper body goes on at the old velocity.",
+    "options": [
+     "Right: too little force acts on the passenger to slow them along with the bus.",
+     "No object pushes the passenger forward. Name one and you will not find it.",
+     "Inertia is a tendency to keep a velocity. It is not a force.",
+     "The passenger just fails to slow down."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-14",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A space probe far from any star or planet moves at 15 km/s with its engine off. What keeps it moving?",
+   "options": [
+    "The force left over from its engine",
+    "The pull of the place it is flying toward",
+    "Nothing has to: without a net force it keeps its velocity",
+    "A slow drain of its inertia"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On Earth things stop because friction and air push against them, not because motion runs out.",
+    "options": [
+     "A force acts just while the engine pushes.",
+     "That pull is far too weak to matter here, and it would change the velocity.",
+     "Right: motion needs no cause. A change of motion does.",
+     "Inertia is not a fuel, and it is not used up."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-15",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A kite hangs still in the wind. The wind pushes it with 9.0 N to the right and 14.0 N up. Gravity pulls it down with 3.5 N. How strongly does the string pull on it, in N?",
+   "why": {
+    "correct": "The string must supply −9.0 N horizontally and −(14.0 N − 3.5 N) = −10.5 N vertically: $\\sqrt{(9.0\\ \\text{N})^2 + (10.5\\ \\text{N})^2} = 13.8\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hyp",
+     "args": [
+      9.0,
+      {
+       "fn": "sub",
+       "args": [
+        14.0,
+        3.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hyp",
+       "args": [
+        9.0,
+        14.0
+       ]
+      },
+      "why": "You left out gravity, which takes over part of the downward pull."
+     },
+     {
+      "from": {
+       "fn": "hyp",
+       "args": [
+        9.0,
+        {
+         "fn": "add",
+         "args": [
+          14.0,
+          3.5
+         ]
+        }
+       ]
+      },
+      "why": "Gravity points down, against the upward push of the wind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-16",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which object has the most inertia?",
+   "options": [
+    "A 0.15 kg ball at 40 m/s",
+    "A 60 kg skater at 8 m/s",
+    "A 2 kg drone that hovers",
+    "A 900 kg statue at rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Inertia is measured by mass. Speed plays no part in it.",
+    "options": [
+     "High speed does not mean high inertia.",
+     "The mass is what counts, and another object has more.",
+     "Its mass is small.",
+     "Right: inertia goes with mass, whether the object moves or not."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-inertia-17",
+   "unit": "newtons-laws",
+   "topic": "force-inertia",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lamp hangs at rest from a cord. Complete the statement.",
+   "why": {
+    "correct": "A diagram for the lamp shows just the forces that act on the lamp."
+   },
+   "specific": {
+    "frame": "The forces on the lamp are the ___ and the ___. Their sum is ___.",
+    "slots": {
+     "a": {
+      "label": "First force",
+      "options": [
+       "pull of the cord upward",
+       "push of the ceiling downward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ceiling does not touch the lamp. It acts on the cord."
+      }
+     },
+     "b": {
+      "label": "Second force",
+      "options": [
+       "pull of gravity downward",
+       "pull of the lamp on the cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That force acts on the cord, not on the lamp."
+      }
+     },
+     "c": {
+      "label": "Sum",
+      "options": [
+       "zero",
+       "directed upward",
+       "directed downward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the lamp would start to move up.",
+       "2": "Then the lamp would start to fall."
+      }
+     }
+    },
+    "model": "The forces on the lamp are the pull of the cord upward and the pull of gravity downward. Their sum is zero."
+   }
+  }
+ ]
+}

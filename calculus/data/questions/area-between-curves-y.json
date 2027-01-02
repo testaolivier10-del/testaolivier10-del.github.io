@@ -562,6 +562,32 @@
      "Lines are easy either way; this does not favor $y$."
     ]
    }
+  },
+  {
+   "id": "calc-area-between-curves-y-17",
+   "type": "numeric",
+   "unit": "unit-8",
+   "topic": "area-between-curves-y",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The region bounded by $x = y^2$ and $x = 4$ is cut into two pieces of equal area by the vertical line $x = k$. Find $k$. Give the exact value.",
+   "numeric": {
+    "answer": "4^(2/3)",
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Halving the width does not halve the area, because the region gets taller toward the right."
+     },
+     {
+      "value": 4,
+      "why": "$k^{3/2} = 4$, so raise both sides to the power $\\frac{2}{3}$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The part to the left of $x = k$ has area $\\int_{-\\sqrt{k}}^{\\sqrt{k}} (k - y^2)\\,dy = \\frac{4}{3}k^{3/2}$. The whole region has $\\frac{4}{3} \\cdot 8 = \\frac{32}{3}$. Half of it is $\\frac{16}{3}$, so $k^{3/2} = 4$ and $k = 4^{2/3} \\approx 2.520$."
+   }
   }
  ]
 }

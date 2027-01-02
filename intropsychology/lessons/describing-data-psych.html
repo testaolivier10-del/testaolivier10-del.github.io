@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describing data — Introductory Psychology Lesson | LevlPrep</title>
+<meta name="description" content="Descriptive statistics boil data down. The mean, median and mode give the center, and the range and standard deviation give the spread.">
+<link rel="canonical" href="https://levlprep.com/intropsychology/lessons/describing-data-psych.html">
+<meta property="og:title" content="Describing data — Introductory Psychology Lesson | LevlPrep">
+<meta property="og:description" content="Descriptive statistics boil data down. The mean, median and mode give the center, and the range and standard deviation give the spread.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/lessons/describing-data-psych.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/lessons/describing-data-psych.html#lesson",
+      "name": "Describing data",
+      "url": "https://levlprep.com/intropsychology/lessons/describing-data-psych.html",
+      "description": "Descriptive statistics boil data down. The mean, median and mode give the center, and the range and standard deviation give the spread.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "descriptive statistics"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "frequency distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "central tendency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "variability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "standard deviation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "normal curve"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "skewed distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "z score"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "percentile"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Describing data",
+          "item": "https://levlprep.com/intropsychology/lessons/describing-data-psych.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="describing-data-psych" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="intropsychology">
+<section class="band short r3-lband" aria-label="Introductory Psychology: Learn"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Describing data</span></nav>
+<p class="issue">Introductory Psychology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="intropsychology">
+<button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail ips-nav-ref" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ips-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 130 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Psychology as a science</span><span class="tb-toc-count" data-toc-ch="psychology-science">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#research-methods"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Research methods</span><span class="tb-toc-count" data-toc-ch="research-methods">0/10</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/scientific-method-psych.html" data-toc-t="scientific-method-psych"><span class="tb-toc-tick"></span>Theories, hypotheses and operational definitions</a><a class="tb-toc-topic" href="../lessons/descriptive-research.html" data-toc-t="descriptive-research"><span class="tb-toc-tick"></span>Case studies, surveys and observation</a><a class="tb-toc-topic" href="../lessons/sampling-people.html" data-toc-t="sampling-people"><span class="tb-toc-tick"></span>Samples and populations</a><a class="tb-toc-topic" href="../lessons/correlational-research.html" data-toc-t="correlational-research"><span class="tb-toc-tick"></span>Correlation</a><a class="tb-toc-topic" href="../lessons/experimental-design.html" data-toc-t="experimental-design"><span class="tb-toc-tick"></span>Experiments</a><a class="tb-toc-topic" href="../lessons/confounds-bias.html" data-toc-t="confounds-bias"><span class="tb-toc-tick"></span>Confounds, placebos and bias</a><a class="tb-toc-topic on" href="../lessons/describing-data-psych.html" data-toc-t="describing-data-psych" aria-current="page"><span class="tb-toc-tick"></span>Describing data</a><a class="tb-toc-topic" href="../lessons/statistical-inference-psych.html" data-toc-t="statistical-inference-psych"><span class="tb-toc-tick"></span>Significance and effect size</a><a class="tb-toc-topic" href="../lessons/replication-open-science.html" data-toc-t="replication-open-science"><span class="tb-toc-tick"></span>Reliability, validity and replication</a><a class="tb-toc-topic" href="../lessons/research-ethics.html" data-toc-t="research-ethics"><span class="tb-toc-tick"></span>Research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#brain-behavior"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Brain and behavior</span><span class="tb-toc-count" data-toc-ch="brain-behavior">0/12</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensation-perception"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Sensation and perception</span><span class="tb-toc-count" data-toc-ch="sensation-perception">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#consciousness"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Consciousness</span><span class="tb-toc-count" data-toc-ch="consciousness">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#learning"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Learning</span><span class="tb-toc-count" data-toc-ch="learning">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#memory"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Memory</span><span class="tb-toc-count" data-toc-ch="memory">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thinking-language"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Thinking, language and intelligence</span><span class="tb-toc-count" data-toc-ch="thinking-language">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#development"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Development across life</span><span class="tb-toc-count" data-toc-ch="development">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motivation-emotion"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Motivation and emotion</span><span class="tb-toc-count" data-toc-ch="motivation-emotion">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stress-health"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Stress, health and work</span><span class="tb-toc-count" data-toc-ch="stress-health">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#personality"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Personality</span><span class="tb-toc-count" data-toc-ch="personality">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-psychology"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Social psychology</span><span class="tb-toc-count" data-toc-ch="social-psychology">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychological-disorders"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Psychological disorders</span><span class="tb-toc-count" data-toc-ch="psychological-disorders">0/11</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#treatment"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Treatment</span><span class="tb-toc-count" data-toc-ch="treatment">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="ips-ls cx-ls ips-stepped" data-course="intropsychology" data-next-title="Significance and effect size" data-next-unit="research-methods" data-next-free="1">
+  <main id="main" class="ips-ls-main ips-lesson ls-main">
+  <header class="ips-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.7</div>
+    <h1>Describing data</h1>
+    <p class="lede">Descriptive statistics boil data down.</p>
+    <p class="ips-tags ips-nav-ref"><span class="ips-tag">Explain a concept</span><span class="ips-tag">Apply a concept to a situation</span><span class="ips-tag">Interpret data</span><span class="ips-tag">Tell a claim from the evidence</span></p>
+  </header>
+  <aside class="ips-ls-rail ips-nav-ref" aria-label="Lesson parts">
+    <p class="ips-ls-k cx-ls-k">Chapter 2 · Research methods</p>
+    <p class="ips-ls-links"><a href="../chapters/research-methods.html">&larr; Back to the chapter</a><a href="../notes/describing-data-psych.html">Read the notes</a></p>
+    <div class="ips-ls-prog cx-ls-prog"><div class="ips-ls-track"><div class="ips-ls-fill"></div></div><span class="ips-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="ips-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="ips-ls-card">
+  <section class="ips-part ips-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="ips-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="ips-step-body ips-hook">Seven people lie down in a sleep laboratory. Six of them are asleep within 20 minutes. The seventh lies awake for 72. The report says, "The average was 20 minutes." It is true, and it describes hardly anyone.</div>
+  </section>
+  <section class="ips-part ips-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="ips-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Earlier topics"><ul class="ips-links"><li><a href="../notes/scientific-method-psych.html">Theories, hypotheses and operational definitions</a></li></ul></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="ips-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="ips-step-body"><div class="ips-qs" data-set="prereq"><div class="ips-q" data-qid="describing-data-psych-pre-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> Which of these is a variable that can be summarized with an average?</p><ol class="ips-opts"><li>Minutes to fall asleep</li><li>Favorite kind of music</li><li>Country of birth</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>An average needs numbers that can be added.</p><ul><li><b>Correct:</b> Minutes to fall asleep: </li><li>Favorite kind of music: </li><li>Country of birth: </li></ul></details></div><div class="ips-q" data-qid="describing-data-psych-pre-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> A sample of 10 people contains one very unusual person. Why does this matter less in a random sample of 1,000?</p><ol class="ips-opts"><li>One person is a small part of 1,000</li><li>Large samples leave unusual people out</li><li>Random samples contain only typical people</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>One extreme value moves a small group a lot and a large group very little.</p><ul><li><b>Correct:</b> One person is a small part of 1,000: </li><li>Large samples leave unusual people out: </li><li>Random samples contain only typical people: </li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="figure" aria-labelledby="h-figure">
+    <p class="ips-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="ips-step-body"><figure class="ips-figure ips-lesson-fig"><div class="ips-figimg" data-fig="data-normal-curve"><img src="../figures/data-normal-curve.svg" alt="A bell-shaped curve centered on the mean. 34% of values lie between the mean and 1 standard deviation on each side, about 14% between 1 and 2, and about 2% between 2 and 3. Brackets show about 68% within 1 standard deviation, 95% within 2 and 99.7% within 3." width="640" height="554" loading="lazy" decoding="async"></div><figcaption>Learn 68, 95 and 99.7. The rest follows. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="ips-part ips-step" id="chain" aria-labelledby="h-chain">
+    <p class="ips-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="ips-step-body"><ol class="ips-chain"><li><span class="ips-cause">Data come in as a long list of numbers</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">a <span class="gl" tabindex="0" data-c="frequency-distribution">frequency distribution</span> shows their shape</span></li><li><span class="ips-cause">The shape is even on both sides</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the mean, median and mode are close together</span></li><li><span class="ips-cause">The shape has a long tail</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the mean is pulled toward the tail, and the median is a better guide</span></li><li><span class="ips-cause">The mean and <span class="gl" tabindex="0" data-c="standard-deviation">standard deviation</span> of a <span class="gl" tabindex="0" data-c="normal-curve">normal curve</span> are known</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">any score can be placed: its <span class="gl" tabindex="0" data-c="z-score">z score</span> and rough <span class="gl" tabindex="0" data-c="percentile">percentile</span></span></li></ol></div>
+  </section>
+  <section class="ips-part ips-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="ips-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="ips-step-body"><ul class="ips-ideas"><li><b>Mean</b>: sum ÷ count. <b>Median</b>: the middle in order. <b>Mode</b>: the most common.</li><li><b>Standard deviation</b>: typical distance from the mean.</li><li>Normal curve: about 68% within 1, 95% within 2 and 99.7% within 3 standard deviations.</li><li><i>z</i> = (score − mean) ÷ standard deviation.</li></ul></div>
+  </section>
+  <section class="ips-part ips-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="ips-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="ips-step-body ips-misconception"><p class="ips-wrong"><b>The wrong idea:</b> The average tells you what a typical person is like.</p><p class="ips-right"><b>What actually happens:</b> Only if the data are fairly even on both sides. With an outlier or a long tail, the mean may fit nobody. Look at the median and the spread too.</p></div>
+  </section>
+  <section class="ips-part ips-step" id="check" aria-labelledby="h-check">
+    <p class="ips-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="ips-step-body"><p class="ips-hint">Anything you miss goes into your review queue.</p><div class="ips-qs" data-set="check"><div class="ips-set"><section class="ips-stim" data-stim="describing-data-psych-s1" aria-labelledby="stim-describing-data-psych-s1"><p class="ips-stim-k">Data</p><h3 id="stim-describing-data-psych-s1">How long to fall asleep?</h3><div class="ips-stim-text">Seven adults in a sleep laboratory take these times to fall asleep.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Minutes to fall asleep (invented data for practice)"><table class="ips-data"><caption>Minutes to fall asleep (invented data for practice)</caption><thead><tr><th scope="col">Person</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row">Minutes</th><td>12</td><td>8</td><td>72</td><td>5</td><td>20</td><td>8</td><td>15</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-describing-data-psych-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> What is the mean?</p><p class="ips-small">Type a number, then its unit (min).</p><details class="ips-q-key"><summary>Show the answer</summary><p>The sum is 140, and 140 ÷ 7 = 20 minutes.</p><ul><li>Answer: 20 min</li></ul></details></div><div class="ips-q" data-qid="ips-describing-data-psych-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> What is the median?</p><p class="ips-small">Type a number, then its unit (min).</p><details class="ips-q-key"><summary>Show the answer</summary><p>In order: 5, 8, 8, 12, 15, 20, 72. The fourth of seven values is 12 minutes.</p><ul><li>Answer: 12 min</li></ul></details></div><div class="ips-q" data-qid="ips-describing-data-psych-3"><p class="ips-q-stem"><span class="ips-q-n">3.</span> Which number describes the typical person here best, and why?</p><ol class="ips-opts"><li>The mean, because it uses the value of each person</li><li>The mode, because two of the people share that same value</li><li>The median, because one very long time pulls the mean up</li><li>The range, because it covers everyone</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>One extreme value (an outlier) moves the mean and hardly touches the median.</p><ul><li>The mean, because it uses the value of each person: That is the trouble here: it uses the 72 as well, and nobody else is near it.</li><li>The mode, because two of the people share that same value: Two people out of seven is a weak reason, and 8 is near the low end.</li><li><b>Correct:</b> The median, because one very long time pulls the mean up: Right: six of the seven people took 20 minutes or less.</li><li>The range, because it covers everyone: The range measures spread, not a typical value.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="describing-data-psych-s2" aria-labelledby="stim-describing-data-psych-s2"><p class="ips-stim-k">Data</p><h3 id="stim-describing-data-psych-s2">Two pizza places</h3><div class="ips-stim-text">A student orders five pizzas from each of two places and records how late each one arrives.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Minutes late (invented data for practice)"><table class="ips-data"><caption>Minutes late (invented data for practice)</caption><thead><tr><th scope="col">Order</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><th scope="row">Aldo’s, minutes late</th><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><th scope="row">Bruno’s, minutes late</th><td>2</td><td>6</td><td>10</td><td>14</td><td>18</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-describing-data-psych-5"><p class="ips-q-stem"><span class="ips-q-n">4.</span> How do the two places compare?</p><ol class="ips-opts"><li>Aldo’s is later on average, and Bruno’s is steadier</li><li>They are equally late on average, but Aldo’s is steadier</li><li>Bruno’s is later on average, and both are equally steady</li><li>They are the same in average and in how steady they are</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A mean without a spread tells half of the story.</p><ul><li>Aldo’s is later on average, and Bruno’s is steadier: Both averages are 10. Aldo’s is the steady one.</li><li><b>Correct:</b> They are equally late on average, but Aldo’s is steadier: Right: both means are 10, and Aldo’s values lie closer together.</li><li>Bruno’s is later on average, and both are equally steady: Both means are 10, and the spreads differ a lot.</li><li>They are the same in average and in how steady they are: The averages match. The spread does not.</li></ul></details></div><div class="ips-q" data-qid="ips-describing-data-psych-6"><p class="ips-q-stem"><span class="ips-q-n">5.</span> What is the range for Bruno’s?</p><p class="ips-small">Type a number, then its unit (min).</p><details class="ips-q-key"><summary>Show the answer</summary><p>Highest minus lowest: 18 − 2 = 16 minutes.</p><ul><li>Answer: 16 min</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="describing-data-psych-s3" aria-labelledby="stim-describing-data-psych-s3"><p class="ips-stim-k">Data</p><h3 id="stim-describing-data-psych-s3">A test of quick reactions</h3><div class="ips-stim-text">Scores on an invented test of quick reactions follow a normal curve with a mean of 240 and a standard deviation of 20. A total of 500 adults take it.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Landmarks on the scale (invented data for practice)"><table class="ips-data"><caption>Landmarks on the scale (invented data for practice)</caption><thead><tr><th scope="col">Score</th><th scope="col">Standard deviations from the mean</th></tr></thead><tbody><tr><th scope="row">200</th><td>−2</td></tr><tr><th scope="row">220</th><td>−1</td></tr><tr><th scope="row">240</th><td>0</td></tr><tr><th scope="row">260</th><td>+1</td></tr><tr><th scope="row">280</th><td>+2</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-describing-data-psych-8"><p class="ips-q-stem"><span class="ips-q-n">6.</span> What is the z score of a person who scores 270?</p><p class="ips-small">Type a number.</p><details class="ips-q-key"><summary>Show the answer</summary><p>(270 − 240) ÷ 20 = 1.5: one and a half standard deviations above the mean.</p><ul><li>Answer: 1.5</li></ul></details></div><div class="ips-q" data-qid="ips-describing-data-psych-9"><p class="ips-q-stem"><span class="ips-q-n">7.</span> About how many of the 500 adults score between 220 and 260?</p><p class="ips-small">Type a number.</p><details class="ips-q-key"><summary>Show the answer</summary><p>That is within 1 standard deviation of the mean: about 68%. 0.68 × 500 = 340 people.</p><ul><li>Answer: 340</li></ul></details></div></div><div class="ips-q" data-qid="ips-describing-data-psych-11"><p class="ips-q-stem"><span class="ips-q-n">8.</span> Most people in a town send fewer than 30 texts a day. A few send over 1,000. How is the distribution shaped, and where is the mean?</p><ol class="ips-opts"><li>Skewed to the left, with the mean below the median</li><li>Normal, with the mean and the median together</li><li>Skewed to the right, with the mean below the median</li><li>Skewed to the right, with the mean above the median</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A skewed distribution is named for the side of its tail.</p><ul><li>Skewed to the left, with the mean below the median: The long tail lies on the high side, which is the right.</li><li>Normal, with the mean and the median together: A few very high values make it lopsided.</li><li>Skewed to the right, with the mean below the median: The shape is right, but high values pull the mean up, not down.</li><li><b>Correct:</b> Skewed to the right, with the mean above the median: Right: the tail points to the high values, and the mean follows the tail.</li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="summary" aria-labelledby="h-summary">
+    <p class="ips-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="ips-step-body"><span class="gl" tabindex="0" data-c="descriptive-statistics">Descriptive statistics</span> boil data down. The mean, median and mode give the center, and the range and standard deviation give the spread. In a <span class="gl" tabindex="0" data-c="skewed-distribution">skewed distribution</span> the mean moves toward the tail. In a normal curve, about 68%, 95% and 99.7% of values lie within 1, 2 and 3 standard deviations, and a z score says where one value stands.</div>
+  </section>
+  <section class="ips-part ips-step" id="next" aria-labelledby="h-next">
+    <p class="ips-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="statistical-inference-psych.html">Significance and effect size &rarr;</a></p></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="connections" aria-labelledby="h-connections">
+    <p class="ips-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="ips-step-body"><ul class="ips-links ips-nav-ref"><li><a href="../notes/scientific-method-psych.html">Back: Theories, hypotheses and operational definitions (2.1)</a></li><li><a href="statistical-inference-psych.html">Next: Significance and effect size (2.8)</a></li></ul></div>
+  </section>
+    <div class="ips-ls-actions ips-nav-ref"><button type="button" class="ips-ls-back">&larr; Previous</button><button type="button" class="ips-ls-go">Continue &rarr;</button><a class="ips-ls-go" hidden href="statistical-inference-psych.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.ips-ls'),p=s&&s.querySelectorAll('.ips-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.ips-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('intropsychology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="lesson:describing-data-psych">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="ips-page-data">{"topic":"describing-data-psych","unit":"research-methods","free":true,"prereq":[{"id":"describing-data-psych-pre-1","type":"single","unit":"research-methods","topic":"describing-data-psych","q":"Which of these is a variable that can be summarized with an average?","options":["Minutes to fall asleep","Favorite kind of music","Country of birth"],"correct":0,"why":{"correct":"An average needs numbers that can be added.","options":["","",""]},"reviewHref":"../notes/scientific-method-psych.html","reviewTitle":"Theories, hypotheses and operational definitions"},{"id":"describing-data-psych-pre-2","type":"single","unit":"research-methods","topic":"describing-data-psych","q":"A sample of 10 people contains one very unusual person. Why does this matter less in a random sample of 1,000?","options":["One person is a small part of 1,000","Large samples leave unusual people out","Random samples contain only typical people"],"correct":0,"why":{"correct":"One extreme value moves a small group a lot and a large group very little.","options":["","",""]},"reviewHref":"../notes/sampling-people.html","reviewTitle":"Samples and populations"}],"check":[{"id":"ips-describing-data-psych-1","type":"numeric","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"apply","diff":1,"stimulus":"describing-data-psych-s1","q":"What is the mean?","numeric":{"from":{"fn":"average","args":[[12,8,72,5,20,8,15]]},"prob":false,"unit":"min","askUnit":false,"tol":0.1,"mistakes":[{"from":{"fn":"median","args":[[12,8,72,5,20,8,15]]},"why":"That is the median, the middle value. Add all seven and divide by 7.","value":12}],"answer":20},"why":{"correct":"The sum is 140, and 140 ÷ 7 = 20 minutes."}},{"id":"ips-describing-data-psych-2","type":"numeric","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"apply","diff":1,"stimulus":"describing-data-psych-s1","q":"What is the median?","numeric":{"from":{"fn":"median","args":[[12,8,72,5,20,8,15]]},"prob":false,"unit":"min","askUnit":false,"tol":0.1,"mistakes":[{"value":5,"why":"You took the value in the middle of the table. Put the values in order first."},{"value":20,"why":"That is the mean, the sum divided by 7. The median is the value in the middle of the ordered list."}],"answer":12},"why":{"correct":"In order: 5, 8, 8, 12, 15, 20, 72. The fourth of seven values is 12 minutes."}},{"id":"ips-describing-data-psych-3","type":"single","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"analyze","diff":2,"stimulus":"describing-data-psych-s1","q":"Which number describes the typical person here best, and why?","options":["The mean, because it uses the value of each person","The mode, because two of the people share that same value","The median, because one very long time pulls the mean up","The range, because it covers everyone"],"correct":2,"why":{"correct":"One extreme value (an outlier) moves the mean and hardly touches the median.","options":["That is the trouble here: it uses the 72 as well, and nobody else is near it.","Two people out of seven is a weak reason, and 8 is near the low end.","Right: six of the seven people took 20 minutes or less.","The range measures spread, not a typical value."]}},{"id":"ips-describing-data-psych-5","type":"single","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"apply","diff":1,"stimulus":"describing-data-psych-s2","q":"How do the two places compare?","options":["Aldo’s is later on average, and Bruno’s is steadier","They are equally late on average, but Aldo’s is steadier","Bruno’s is later on average, and both are equally steady","They are the same in average and in how steady they are"],"correct":1,"why":{"correct":"A mean without a spread tells half of the story.","options":["Both averages are 10. Aldo’s is the steady one.","Right: both means are 10, and Aldo’s values lie closer together.","Both means are 10, and the spreads differ a lot.","The averages match. The spread does not."]}},{"id":"ips-describing-data-psych-6","type":"numeric","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"apply","diff":1,"stimulus":"describing-data-psych-s2","q":"What is the range for Bruno’s?","numeric":{"from":{"fn":"sub","args":[18,2]},"prob":false,"unit":"min","askUnit":false,"tol":0.1,"mistakes":[{"value":4,"why":"That is the range for Aldo’s."},{"value":18,"why":"That is the highest value. Subtract the lowest."}],"answer":16},"why":{"correct":"Highest minus lowest: 18 − 2 = 16 minutes."}},{"id":"ips-describing-data-psych-8","type":"numeric","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"apply","diff":1,"stimulus":"describing-data-psych-s3","q":"What is the z score of a person who scores 270?","numeric":{"from":{"fn":"zscore","args":[270,240,20]},"prob":false,"tol":0.02,"mistakes":[{"value":30,"why":"That is the distance in points. Divide it by the standard deviation."},{"value":-1.5,"why":"270 is above the mean, so the sign is plus."}],"answer":1.5},"why":{"correct":"(270 − 240) ÷ 20 = 1.5: one and a half standard deviations above the mean."}},{"id":"ips-describing-data-psych-9","type":"numeric","unit":"research-methods","topic":"describing-data-psych","practice":"4","level":"apply","diff":2,"stimulus":"describing-data-psych-s3","q":"About how many of the 500 adults score between 220 and 260?","numeric":{"from":{"fn":"mul","args":[500,0.68]},"prob":false,"tol":6,"mistakes":[{"from":{"fn":"mul","args":[500,0.95]},"why":"95% belongs to 2 standard deviations, from 200 to 280.","value":475},{"value":68,"why":"That is the percent. Take it of 500 people."}],"answer":340},"why":{"correct":"That is within 1 standard deviation of the mean: about 68%. 0.68 × 500 = 340 people."}},{"id":"ips-describing-data-psych-11","type":"single","unit":"research-methods","topic":"describing-data-psych","practice":"2","level":"apply","diff":2,"q":"Most people in a town send fewer than 30 texts a day. A few send over 1,000. How is the distribution shaped, and where is the mean?","options":["Skewed to the left, with the mean below the median","Normal, with the mean and the median together","Skewed to the right, with the mean below the median","Skewed to the right, with the mean above the median"],"correct":3,"why":{"correct":"A skewed distribution is named for the side of its tail.","options":["The long tail lies on the high side, which is the right.","A few very high values make it lopsided.","The shape is right, but high values pull the mean up, not down.","Right: the tail points to the high values, and the mean follows the tail."]}}],"stimuli":{"describing-data-psych-s1":{"kind":"quantitative","title":"How long to fall asleep?","html":"\u003cdiv class=\"ips-stim-text\">Seven adults in a sleep laboratory take these times to fall asleep.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Minutes to fall asleep (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Minutes to fall asleep (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Person\u003c/th>\u003cth scope=\"col\">1\u003c/th>\u003cth scope=\"col\">2\u003c/th>\u003cth scope=\"col\">3\u003c/th>\u003cth scope=\"col\">4\u003c/th>\u003cth scope=\"col\">5\u003c/th>\u003cth scope=\"col\">6\u003c/th>\u003cth scope=\"col\">7\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Minutes\u003c/th>\u003ctd>12\u003c/td>\u003ctd>8\u003c/td>\u003ctd>72\u003c/td>\u003ctd>5\u003c/td>\u003ctd>20\u003c/td>\u003ctd>8\u003c/td>\u003ctd>15\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"describing-data-psych-s2":{"kind":"quantitative","title":"Two pizza places","html":"\u003cdiv class=\"ips-stim-text\">A student orders five pizzas from each of two places and records how late each one arrives.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Minutes late (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Minutes late (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Order\u003c/th>\u003cth scope=\"col\">1\u003c/th>\u003cth scope=\"col\">2\u003c/th>\u003cth scope=\"col\">3\u003c/th>\u003cth scope=\"col\">4\u003c/th>\u003cth scope=\"col\">5\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Aldo’s, minutes late\u003c/th>\u003ctd>8\u003c/td>\u003ctd>9\u003c/td>\u003ctd>10\u003c/td>\u003ctd>11\u003c/td>\u003ctd>12\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Bruno’s, minutes late\u003c/th>\u003ctd>2\u003c/td>\u003ctd>6\u003c/td>\u003ctd>10\u003c/td>\u003ctd>14\u003c/td>\u003ctd>18\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"describing-data-psych-s3":{"kind":"quantitative","title":"A test of quick reactions","html":"\u003cdiv class=\"ips-stim-text\">Scores on an invented test of quick reactions follow a normal curve with a mean of 240 and a standard deviation of 20. A total of 500 adults take it.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Landmarks on the scale (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Landmarks on the scale (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Score\u003c/th>\u003cth scope=\"col\">Standard deviations from the mean\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">200\u003c/th>\u003ctd>−2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">220\u003c/th>\u003ctd>−1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">240\u003c/th>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">260\u003c/th>\u003ctd>+1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">280\u003c/th>\u003ctd>+2\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-expr.js" defer></script>
+<script src="../assets/ips-math.js" defer></script>
+<script src="../assets/ips-calc.js" defer></script>
+<script src="../assets/ips-grade.js" defer></script>
+<script src="../assets/ips-questions.js" defer></script>
+<script src="../assets/ips-lesson.js" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+</body>
+</html>

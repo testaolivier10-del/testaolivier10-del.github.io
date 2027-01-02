@@ -1,0 +1,759 @@
+{
+ "stimuli": {
+  "alpha-beta-gamma-diversity-s1": {
+   "kind": "quantitative",
+   "title": "Ferns in four ravines",
+   "text": "Botanists list the ferns of four ravines in one range of hills. Letters stand for species.",
+   "invented": true,
+   "table": {
+    "caption": "Ferns by ravine (invented data for practice)",
+    "cols": [
+     "Ravine",
+     "Ferns found"
+    ],
+    "rows": [
+     [
+      "Birch",
+      "a, b, c, d, e"
+     ],
+     [
+      "Otter",
+      "a, b, c, f"
+     ],
+     [
+      "Stone",
+      "a, g, h"
+     ],
+     [
+      "Mill",
+      "a, b, d, i"
+     ]
+    ]
+   }
+  },
+  "alpha-beta-gamma-diversity-s2": {
+   "kind": "quantitative",
+   "title": "Two sides of a reef",
+   "text": "Divers count four kinds of damselfish on two sides of a reef.",
+   "invented": true,
+   "table": {
+    "caption": "Damselfish on a reef (invented data for practice)",
+    "cols": [
+     "Species",
+     "Lee side",
+     "Windy side"
+    ],
+    "rows": [
+     [
+      "Blue",
+      "10",
+      "10"
+     ],
+     [
+      "Striped",
+      "20",
+      "5"
+     ],
+     [
+      "Yellow",
+      "5",
+      "10"
+     ],
+     [
+      "Black",
+      "0",
+      "10"
+     ]
+    ]
+   }
+  },
+  "alpha-beta-gamma-diversity-s3": {
+   "kind": "quantitative",
+   "title": "Gardens then and now",
+   "text": "The wild plants of 60 gardens spread over a large city were listed in 1950 and again in 2020.",
+   "invented": true,
+   "table": {
+    "caption": "Wild plants in city gardens (invented data for practice)",
+    "cols": [
+     "Year",
+     "Average species per garden",
+     "Species in all gardens"
+    ],
+    "rows": [
+     [
+      "1950",
+      "40",
+      "200"
+     ],
+     [
+      "2020",
+      "48",
+      "120"
+     ]
+    ]
+   }
+  },
+  "alpha-beta-gamma-diversity-s4": {
+   "kind": "quantitative",
+   "title": "Two of three islands",
+   "text": "There is money to protect two of three islands. The land snails of each have been listed.",
+   "invented": true,
+   "table": {
+    "caption": "Land snails on three islands (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Species on the first",
+     "Species on the second",
+     "Shared"
+    ],
+    "rows": [
+     [
+      "Gull and Seal",
+      "18",
+      "16",
+      "14"
+     ],
+     [
+      "Gull and Tern",
+      "18",
+      "9",
+      "2"
+     ],
+     [
+      "Seal and Tern",
+      "16",
+      "9",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-alpha-beta-gamma-diversity-1",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does beta diversity describe?",
+   "options": [
+    "The number of species in the whole region",
+    "The number of species at a typical site",
+    "How evenly individuals are shared at one site",
+    "How much the species differ among sites"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Alpha is within a site, beta is between sites, gamma is the whole.",
+    "options": [
+     "That is gamma diversity.",
+     "That is alpha diversity.",
+     "That is evenness.",
+     "Right: it links the diversity of a site to that of the region."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-2",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average alpha diversity, in species per ravine?",
+   "stimulus": "alpha-beta-gamma-diversity-s1",
+   "why": {
+    "correct": "$\\frac{5 + 4 + 3 + 4}{4} = 4$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       5,
+       4,
+       3,
+       4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the sum of the lists. Divide by the four ravines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-3",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the beta diversity of the hills, as gamma divided by average alpha?",
+   "stimulus": "alpha-beta-gamma-diversity-s1",
+   "why": {
+    "correct": "All ravines together have the species a to i, so gamma is 9. $\\beta = \\frac{9}{4} = 2.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "betaWhittaker",
+     "args": [
+      9,
+      {
+       "fn": "mean",
+       "args": [
+        [
+         5,
+         4,
+         3,
+         4
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You added up the lists to 16 and divided by 4. A species found in several ravines counts once in gamma."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9,
+        4
+       ]
+      },
+      "why": "That is the difference, the additive version. The question asks for the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-4",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Jaccard index of the ravines Birch and Otter?",
+   "stimulus": "alpha-beta-gamma-diversity-s1",
+   "why": {
+    "correct": "Shared: a, b and c. Found in either: a, b, c, d, e and f. So $J = \\frac{3}{6} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "jaccard",
+     "args": [
+      3,
+      5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        9
+       ]
+      },
+      "why": "You divided by 5 + 4 = 9, which counts the shared species twice."
+     },
+     {
+      "from": {
+       "fn": "sorensen",
+       "args": [
+        3,
+        5,
+        4
+       ]
+      },
+      "why": "That is the Sørensen index, $\\frac{2 \\times 3}{5 + 4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-5",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Stone ravine has the fewest ferns. Why does it still matter for the diversity of the hills?",
+   "stimulus": "alpha-beta-gamma-diversity-s1",
+   "options": [
+    "It raises the average alpha diversity of the ravines",
+    "It has two ferns that grow in no other ravine",
+    "It shares more species with the rest than any other ravine",
+    "It shows that small lists are more even"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A poor site can add much to a region if its species are special.",
+    "options": [
+     "With 3 species it lowers the average.",
+     "Right: without g and h, gamma falls from 9 to 7.",
+     "It shares just one, fern a.",
+     "The lists hold no abundances."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-6",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the Bray-Curtis dissimilarity: the sum of the differences over the sum of all counts. Then give it.",
+   "stimulus": "alpha-beta-gamma-diversity-s2",
+   "why": {
+    "correct": "Differences: 0, 15, 5 and 10, which add to 30. All fish: 70. $\\frac{30}{70} = 0.43$."
+   },
+   "setup": {
+    "answer": "(0 + 15 + 5 + 10) / (35 + 35)",
+    "mistakes": [
+     {
+      "expr": "(0 + 15 + 5 + 10) / 35",
+      "why": "Divide by the fish of both sides together, 70."
+     },
+     {
+      "expr": "(0 + 15 - 5 - 10) / 70",
+      "why": "Take each difference as a positive number. Otherwise they cancel."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "brayCurtis",
+      "args": [
+       [
+        10,
+        20,
+        5,
+        0
+       ],
+       [
+        10,
+        5,
+        10,
+        10
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-7",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Jaccard index of the two sides?",
+   "stimulus": "alpha-beta-gamma-diversity-s2",
+   "why": {
+    "correct": "Three species live on both sides, and four on at least one: $\\frac{3}{4} = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "jaccard",
+     "args": [
+      3,
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        7
+       ]
+      },
+      "why": "You added the two lists without taking away the shared species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-8",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Jaccard index is fairly high, but the sides differ by 0.43 in Bray-Curtis. How can this be?",
+   "stimulus": "alpha-beta-gamma-diversity-s2",
+   "options": [
+    "The sides share most species, but in different numbers",
+    "The windy side has more fish in total than the lee side",
+    "One of the two values is wrong, since both measure how similar two sites are",
+    "Bray-Curtis counts each species twice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Also note the direction: Jaccard is a similarity, Bray-Curtis a dissimilarity.",
+    "options": [
+     "Right: Jaccard sees only presence and absence. Bray-Curtis also sees 20 striped fish against 5.",
+     "Both have 35.",
+     "They measure different things, and both are right.",
+     "It counts each fish once."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-9",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was beta diversity (gamma over alpha) in 1950?",
+   "stimulus": "alpha-beta-gamma-diversity-s3",
+   "why": {
+    "correct": "$\\frac{200}{40} = 5$. The city was as varied as five gardens that share no species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "betaWhittaker",
+     "args": [
+      200,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        200,
+        40
+       ]
+      },
+      "why": "That is the difference. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-10",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did beta diversity fall from 1950 to 2020?",
+   "stimulus": "alpha-beta-gamma-diversity-s3",
+   "why": {
+    "correct": "In 2020 it is $\\frac{120}{48} = 2.5$. The fall is $\\frac{5 - 2.5}{5} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        2.5
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the fall in the number of species in all gardens, from 200 to 120."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-11",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to the gardens?",
+   "stimulus": "alpha-beta-gamma-diversity-s3",
+   "options": [
+    "Each garden lost species, and so the city did too",
+    "Each garden gained species, and so the city did too",
+    "Gardens gained widespread species and lost special ones, so they became alike",
+    "Nothing changed on the whole, since gains and losses balance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A person who watches a single garden would report good news.",
+    "options": [
+     "The average garden gained eight species.",
+     "The city as a whole lost 80 species.",
+     "Right: local lists grow while the regional list shrinks.",
+     "Beta diversity was cut in half."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-12",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many snail species would be protected on Gull and Seal together?",
+   "stimulus": "alpha-beta-gamma-diversity-s4",
+   "why": {
+    "correct": "$18 + 16 - 14 = 20$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        18,
+        16
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "The 14 shared species are counted twice. Take them away once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-13",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two islands protect the most snail species?",
+   "stimulus": "alpha-beta-gamma-diversity-s4",
+   "options": [
+    "Gull and Seal, since they have the longest lists",
+    "Gull and Tern, since their lists overlap little",
+    "Seal and Tern, since both lists are of medium length",
+    "Any two, since the total for the three islands is fixed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When you can keep a few sites, pick sites that add to each other.",
+    "options": [
+     "They share 14 species, so together they have 20.",
+     "Right: 18 + 9 − 2 = 25 species.",
+     "Together they have 16 + 9 − 2 = 23.",
+     "The pairs give 20, 25 and 23."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-14",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Sørensen index of Gull and Seal?",
+   "stimulus": "alpha-beta-gamma-diversity-s4",
+   "why": {
+    "correct": "$\\frac{2 \\times 14}{18 + 16} = \\frac{28}{34} = 0.82$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sorensen",
+     "args": [
+      14,
+      18,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "jaccard",
+       "args": [
+        14,
+        18,
+        16
+       ]
+      },
+      "why": "That is the Jaccard index, 14/20. Sørensen counts the shared species twice, on top and below."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        34
+       ]
+      },
+      "why": "Double the shared species on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-15",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A region has an average alpha of 30 and a beta (ratio) of 4. A new trade road carries the same 10 weeds to each site, and no species is lost. None of the weeds lived in the region before. What happens to beta?",
+   "options": [
+    "It falls, since each site gains the same species",
+    "It rises, since the region has more species",
+    "It stays at 4, since no species is lost",
+    "It rises to 14, since 10 species are added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sites become more alike even without a single loss.",
+    "options": [
+     "Right: gamma goes from 120 to 130 and alpha from 30 to 40, so beta drops from 4 to 3.25.",
+     "Gamma rises by 10, but alpha does so too, and that is a much larger change for alpha.",
+     "Beta depends on alpha as well as on gamma.",
+     "Beta is a ratio. You cannot add species to it."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-16",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would you expect high beta diversity? Select all that apply.",
+   "options": [
+    "Along a mountain that rises from desert to snow",
+    "Among wheat fields sown with the same seed",
+    "Among ponds that are flooded together each spring",
+    "Among plots a few meters apart in an even meadow"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Differences in conditions and limited dispersal both raise beta diversity.",
+    "options": [
+     "Right: conditions change strongly, and species change with them.",
+     "Not right: the same crop and the same weeds return in each field.",
+     "Not right: the flood carries species from pond to pond.",
+     "Not right: conditions and seed supply are nearly the same."
+    ]
+   }
+  },
+  {
+   "id": "eco-alpha-beta-gamma-diversity-17",
+   "unit": "community-diversity",
+   "topic": "alpha-beta-gamma-diversity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a study of forest insects.",
+   "why": {
+    "correct": "High local richness does not mean that each site has its own species."
+   },
+   "specific": {
+    "frame": "In 2007, Vojtech Novotny and colleagues compared plant-eating insects across 75,000 km² of lowland rainforest in Papua New Guinea. Most of about 500 species were found over wide areas. So beta diversity was ___, and the number of species in the whole region is ___ than you would guess by adding up the sites, since the lists ___.",
+    "slots": {
+     "a": {
+      "label": "Beta diversity",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "High beta would mean that distant sites have different species."
+      }
+     },
+     "b": {
+      "label": "Regional total",
+      "options": [
+       "much smaller",
+       "much larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Shared species are counted once in the total."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "overlap",
+       "differ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have many species in common."
+      }
+     }
+    },
+    "model": "Beta diversity was low, and the number of species in the whole region is much smaller than you would guess, since the lists overlap."
+   }
+  }
+ ]
+}

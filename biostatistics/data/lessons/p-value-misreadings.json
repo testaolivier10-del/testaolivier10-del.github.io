@@ -1,0 +1,71 @@
+{
+ "topic": "p-value-misreadings",
+ "hook": "\"p = 0.03, so there is a 97% chance that it works.\" You will hear this from students, reporters and now and then a scientist. It is wrong, and by the end of this page you will be able to say why.",
+ "prereq": [
+  {
+   "q": "What does α = 0.05 fix in advance?",
+   "options": [
+    "How often a true null hypothesis is rejected",
+    "How often a significant result is wrong",
+    "How often a real effect is found"
+   ],
+   "correct": 0,
+   "why": "α is a rate among true null hypotheses.",
+   "review": "type-i-type-ii"
+  },
+  {
+   "q": "A test has a power of 0.60. How many of 100 true effects of that size does it find?",
+   "options": [
+    "About 60",
+    "About 40",
+    "About 95"
+   ],
+   "correct": 0,
+   "why": "Power is the share of real effects that are found.",
+   "review": "statistical-power"
+  }
+ ],
+ "figure": {
+  "figure": "p-value-misreadings-400-ideas",
+  "caption": "Each dot is one tested idea. The lab sees just the solid colored dots, and they all look alike."
+ },
+ "chain": [
+  {
+   "cause": "Many tested ideas are false",
+   "effect": "even a 5% false alarm rate gives many false alarms"
+  },
+  {
+   "cause": "Real effects are few, and some are missed",
+   "effect": "the true finds are fewer than you expect"
+  },
+  {
+   "cause": "Both kinds land in the pile of significant results",
+   "effect": "far more than 5% of that pile can be false"
+  },
+  {
+   "cause": "A second study tests the pile again",
+   "effect": "most of the false alarms drop out"
+  }
+ ],
+ "ideas": [
+  "A p-value is about data if the null hypothesis is true. It is not about the null hypothesis if you have the data.",
+  "Small p does not mean a large effect. Large p does not mean no effect.",
+  "The share of false results among significant ones also depends on power and on how many ideas are true.",
+  "Significant in one group and not in another does not show that the groups differ."
+ ],
+ "misconception": {
+  "wrong": "With p = 0.03, there is a 3% chance that the result is a fluke.",
+  "right": "If there were no effect, results this extreme would come up 3% of the time. How likely a fluke is depends also on how plausible the idea was."
+ },
+ "check": [
+  "bst-p-value-misreadings-1",
+  "bst-p-value-misreadings-2",
+  "bst-p-value-misreadings-3",
+  "bst-p-value-misreadings-4",
+  "bst-p-value-misreadings-7",
+  "bst-p-value-misreadings-8",
+  "bst-p-value-misreadings-14",
+  "bst-p-value-misreadings-15"
+ ],
+ "summary": "A p-value does not give the chance that the null hypothesis is true, the size of an effect, its importance, or the chance that a repeat succeeds. A large p-value does not show that there is no effect. Read it together with the estimate, the confidence interval, the design and what was known before."
+}

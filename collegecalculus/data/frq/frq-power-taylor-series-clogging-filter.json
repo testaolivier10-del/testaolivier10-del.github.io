@@ -1,0 +1,218 @@
+{
+ "id": "frq-power-taylor-series-clogging-filter",
+ "type": "problem",
+ "points": 10,
+ "title": "A filter that clogs",
+ "units": [
+  "power-taylor-series"
+ ],
+ "topics": [
+  "taylor-maclaurin-series",
+  "taylor-remainder",
+  "using-taylor-series"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>Pond water runs through a filter into a barrel. The filter slowly clogs, so the flow gets weaker. After $t$ minutes the flow is $r(t) = 20e^{-t^2/100}$ liters per minute, for $0 \\le t \\le 5$. The barrel is empty at $t = 0$. (The numbers are invented.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the first three terms that are not 0 of the Maclaurin series of $r(t)$.",
+   "rubric": [
+    {
+     "point": "Puts $u = -\\frac{t^2}{100}$ into $e^u = 1 + u + \\frac{u^2}{2} + \\dots$",
+     "accept": [
+      "derivatives of $r$ at 0, done correctly"
+     ]
+    },
+    {
+     "point": "$r(t) = 20 - \\frac{t^2}{5} + \\frac{t^4}{1000} - \\dots$",
+     "accept": [
+      "$20\\left(1 - \\frac{t^2}{100} + \\frac{t^4}{20{,}000}\\right)$"
+     ]
+    }
+   ],
+   "sample": "With $u = -\\frac{t^2}{100}$: $e^u = 1 - \\frac{t^2}{100} + \\frac{t^4}{2 \\cdot 10{,}000} - \\dots$ Times 20: $r(t) = 20 - \\frac{t^2}{5} + \\frac{t^4}{1000} - \\dots$"
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use these three terms to estimate how many liters are in the barrel after 5 minutes.",
+   "rubric": [
+    {
+     "point": "Integrates term by term: $20t - \\frac{t^3}{15} + \\frac{t^5}{5000}$.",
+     "accept": [
+      "the definite integral from 0 to 5 set up and integrated correctly"
+     ]
+    },
+    {
+     "point": "About 92.3 liters.",
+     "accept": [
+      "92.29 liters"
+     ]
+    }
+   ],
+   "sample": "The volume is $\\int_0^5 r(t)\\,dt \\approx \\Big[20t - \\frac{t^3}{15} + \\frac{t^5}{5000}\\Big]_0^5 = 100 - 8.333 + 0.625 \\approx 92.29$ liters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "20-x^2/5+x^4/1000",
+       0,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "unit": "L",
+     "mistakes": [
+      {
+       "value": 91.67,
+       "why": "That uses two terms. Add the third one."
+      },
+      {
+       "value": 100,
+       "why": "That is the volume with a clean filter, 20 liters in each minute."
+      },
+      {
+       "value": 15.625,
+       "why": "That is the flow at $t = 5$. Integrate first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Give a bound for the error of your estimate in liters, and give the reason why it holds. Is the estimate too large or too small?",
+   "rubric": [
+    {
+     "point": "The next term of the volume is $-20 \\cdot \\frac{t^7}{7 \\cdot 6 \\cdot 10^6}$; at $t = 5$ its size is about 0.037 liters.",
+     "accept": [
+      "0.0372"
+     ]
+    },
+    {
+     "point": "Reason: at $t = 5$ the signs alternate and the sizes fall to 0, so the error is at most the first missing term.",
+     "accept": [
+      "names the alternating series estimation theorem and its conditions"
+     ]
+    },
+    {
+     "point": "The first missing term is negative, so the estimate is too large.",
+     "accept": [
+      "the true volume is a bit smaller"
+     ]
+    }
+   ],
+   "sample": "The next term of $e^u$ is $\\frac{u^3}{6} = -\\frac{t^6}{6 \\cdot 10^6}$. Integrated and multiplied by 20, it has the size $20 \\cdot \\frac{5^7}{7 \\cdot 6 \\cdot 10^6} \\approx 0.037$ liters at $t = 5$. The signs alternate and the sizes fall to 0, so the error is at most 0.037 liters. The missing term is negative, so 92.29 is a little too large. (The true value is about 92.26.)",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20,
+         {
+          "fn": "pow",
+          "args": [
+           5,
+           7
+          ]
+         }
+        ]
+       },
+       42000000
+      ]
+     },
+     "prob": false,
+     "tol": 0.0006,
+     "unit": "L",
+     "mistakes": [
+      {
+       "value": 0.625,
+       "why": "That is the last term you used. Take the next one."
+      },
+      {
+       "value": 0.00186,
+       "why": "The factor 20 is missing."
+      },
+      {
+       "value": 0.26,
+       "why": "Integrate the term with $t^6$: this brings a factor $\\frac{t}{7}$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A worker uses only $r(t) \\approx 20 - \\frac{t^2}{5}$. Apply Taylor's inequality to $e^u$ with $n = 1$ and center 0, and show that this formula is off by at most $\\frac{t^4}{1000}$ liters per minute.",
+   "rubric": [
+    {
+     "point": "For $u \\le 0$ the second derivative $e^u$ is at most 1, so $M = 1$ and the error of $1 + u$ is at most $\\frac{u^2}{2}$.",
+     "accept": [
+      "says that $u = -\\frac{t^2}{100}$ is never positive"
+     ]
+    },
+    {
+     "point": "With $u = -\\frac{t^2}{100}$ and the factor 20: $20 \\cdot \\frac{t^4}{20{,}000} = \\frac{t^4}{1000}$.",
+     "accept": [
+      "the same with the numbers in another order"
+     ]
+    }
+   ],
+   "sample": "$1 + u$ is $T_1$ of $e^u$ with center 0. The second derivative of $e^u$ is $e^u$. Between $u$ and 0 it is at most $e^0 = 1$, since $u = -\\frac{t^2}{100}$ is not positive. So $M = 1$ and $|R_1(u)| \\le \\frac{u^2}{2} = \\frac{t^4}{20{,}000}$. The flow has the factor 20, so the error is at most $\\frac{t^4}{1000}$."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Up to which time is the worker's formula certainly right to within 0.1 liters per minute?",
+   "rubric": [
+    {
+     "point": "$\\frac{t^4}{1000} \\le 0.1$ gives $t^4 \\le 100$, so $t \\le \\sqrt{10} \\approx 3.16$ minutes.",
+     "accept": [
+      "about 3.1 or 3.2 minutes, with the inequality solved correctly"
+     ]
+    }
+   ],
+   "sample": "$\\frac{t^4}{1000} \\le 0.1$ means $t^4 \\le 100$, so $t \\le 100^{1/4} = \\sqrt{10} \\approx 3.16$ minutes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       100,
+       0.25
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "unit": "min",
+     "mistakes": [
+      {
+       "value": 10,
+       "why": "That is $t^2$. Take the root once more."
+      },
+      {
+       "value": 100,
+       "why": "That is $t^4$. Take the fourth root."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

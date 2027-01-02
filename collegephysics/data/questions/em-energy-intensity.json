@@ -1,0 +1,925 @@
+{
+ "stimuli": {
+  "em-energy-intensity-s1": {
+   "kind": "quantitative",
+   "title": "A bare bulb",
+   "text": "A small bulb hangs in the middle of a dark hall and sends light evenly in all directions. A sensor that faces it measures the intensity at three distances. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s and ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²).",
+   "invented": true,
+   "table": {
+    "caption": "A bare bulb (invented data for practice)",
+    "cols": [
+     "Distance (m)",
+     "Intensity (W/m²)"
+    ],
+    "rows": [
+     [
+      "0.50",
+      "3.82"
+     ],
+     [
+      "1.00",
+      "0.955"
+     ],
+     [
+      "2.00",
+      "0.239"
+     ]
+    ]
+   }
+  },
+  "em-energy-intensity-s2": {
+   "kind": "quantitative",
+   "title": "Three beams",
+   "text": "A pointer and a skin laser each send out a narrow, round beam. Bright sunlight at the ground brings about 1000 W/m².",
+   "invented": true,
+   "table": {
+    "caption": "Three beams (invented data for practice)",
+    "cols": [
+     "Beam",
+     "Power",
+     "Diameter of the spot"
+    ],
+    "rows": [
+     [
+      "Laser pointer",
+      "4.0 mW",
+      "1.5 mm"
+     ],
+     [
+      "Skin laser",
+      "8.0 W",
+      "0.80 mm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-em-energy-intensity-1",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the intensity of light tell you?",
+   "options": [
+    "The total energy that the lamp has sent out",
+    "The number of waves that pass in a second",
+    "The power that reaches each square meter",
+    "The speed at which the energy travels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>I</i> = <i>P</i>/<i>A</i>.",
+    "options": [
+     "That is in joules and grows with time.",
+     "That is the frequency.",
+     "Right: watts divided by square meters.",
+     "All light in a vacuum travels at <i>c</i>."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-2",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much light does the bulb send out in all, in watts?",
+   "stimulus": "em-energy-intensity-s1",
+   "why": {
+    "correct": "At 1.00 m the light is spread over a sphere of area $4\\pi r^2 = 12.6$ m². $P = IA = (0.955\\ \\text{W/m}^2)(12.6\\ \\text{m}^2) = 12$ W. The other rows give the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.955,
+          4
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        1.0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "units": [
+     "watts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.955,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          1.0,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The light goes in all directions, over a whole sphere: 4π<i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-3",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What intensity do you expect at 3.00 m, in W/m²?",
+   "stimulus": "em-energy-intensity-s1",
+   "why": {
+    "correct": "Three times as far as 1.00 m, so the light is spread over 9 times the area: $\\frac{0.955}{9} = 0.106$ W/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.955,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.0396,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.955,
+        3
+       ]
+      },
+      "why": "The area grows with the square of the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-4",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the peak electric field of the light at 1.00 m, in V/m?",
+   "stimulus": "em-energy-intensity-s1",
+   "why": {
+    "correct": "$I = \\frac{1}{2}c\\varepsilon_0E_0^2$, so $E_0 = \\sqrt{\\frac{2I}{c\\varepsilon_0}} = \\sqrt{\\frac{2(0.955)}{(3.00 \\times 10^8)(8.85 \\times 10^{-12})}} = 27$ V/m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.955
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          8.85e-12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V/m",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.955,
+          {
+           "fn": "mul",
+           "args": [
+            300000000.0,
+            8.85e-12
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The average intensity has a ½ in it, so a 2 belongs under the root."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.955
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          8.85e-12
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-5",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solar cell of 20 cm² faces the bulb at 0.50 m. How much light energy falls on it in 10 min, in joules?",
+   "stimulus": "em-energy-intensity-s1",
+   "why": {
+    "correct": "$E = IAt = (3.82\\ \\text{W/m}^2)(20 \\times 10^{-4}\\ \\text{m}^2)(600\\ \\text{s}) = 4.6$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.82,
+        0.002
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "units": [
+     "joules"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.82,
+          0.2
+         ]
+        },
+        600
+       ]
+      },
+      "why": "1 cm² is 10<sup>−4</sup> m². So 20 cm² is 0.0020 m²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.82,
+          0.002
+         ]
+        },
+        10
+       ]
+      },
+      "why": "Change 10 min to 600 s. A watt is a joule per second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-6",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the intensity in the spot of the pointer, in W/m²?",
+   "stimulus": "em-energy-intensity-s2",
+   "why": {
+    "correct": "$I = \\frac{P}{\\pi r^2} = \\frac{4.0 \\times 10^{-3}\\ \\text{W}}{\\pi(0.75 \\times 10^{-3}\\ \\text{m})^2} = 2.3 \\times 10^3$ W/m², more than twice that of sunlight."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.004,
+      {
+       "fn": "mul",
+       "args": [
+        3.141592653589793,
+        {
+         "fn": "pow",
+         "args": [
+          0.00075,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.004,
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "pow",
+           "args": [
+            0.0015,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "1.5 mm is the diameter. The radius is half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-7",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the intensity in the spot of the skin laser, in units of 10<sup>7</sup> W/m²?",
+   "stimulus": "em-energy-intensity-s2",
+   "why": {
+    "correct": "$I = \\frac{8.0\\ \\text{W}}{\\pi(0.40 \\times 10^{-3}\\ \\text{m})^2} = 1.6 \\times 10^7$ W/m². A living-room lamp may have the same power, but spread over the whole room."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8.0,
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "pow",
+           "args": [
+            0.0004,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          8.0,
+          {
+           "fn": "mul",
+           "args": [
+            3.141592653589793,
+            {
+             "fn": "pow",
+             "args": [
+              0.0008,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        10000000.0
+       ]
+      },
+      "why": "0.80 mm is the diameter. The radius is half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-8",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The eye gathers the beam of the pointer into a spot of diameter 0.020 mm on the retina. By what factor does the intensity grow, if no light is lost?",
+   "stimulus": "em-energy-intensity-s2",
+   "why": {
+    "correct": "The same power falls on a smaller area. The areas go with the diameters squared: $\\left(\\frac{1.5}{0.020}\\right)^2 = 5600$. That makes about $1.3 \\times 10^7$ W/m², as much as the skin laser."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.02
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.02
+       ]
+      },
+      "why": "The area goes with the diameter <i>squared</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-9",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A light bulb and the pointer stand 5 m from a wall. The bulb sends out 3000 times as much light. Why is looking into the pointer the greater danger?",
+   "stimulus": "em-energy-intensity-s2",
+   "options": [
+    "Its beam hardly spreads, so its power stays on a tiny area",
+    "Its light travels faster, so it hits the eye harder",
+    "Its light is red, and red light carries the most energy",
+    "Its power grows with distance, unlike that of a bulb"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Damage depends on intensity, not just on power.",
+    "options": [
+     "Right: the light of the bulb is spread over a huge sphere.",
+     "All light has the same speed.",
+     "Color is not the reason. A bulb sends out red light too.",
+     "The power of a beam does not grow. It stays about the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-10",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sunlight just outside the atmosphere has an intensity of 1361 W/m². The Sun is 1.496 × 10<sup>11</sup> m away. What is the total power of its light, in units of 10<sup>26</sup> W?",
+   "why": {
+    "correct": "$P = I(4\\pi r^2) = (1361\\ \\text{W/m}^2)(4\\pi)(1.496 \\times 10^{11}\\ \\text{m})^2 = 3.83 \\times 10^{26}$ W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1361,
+            4
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          149600000000.0,
+          2
+         ]
+        }
+       ]
+      },
+      1e+26
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1361,
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            149600000000.0,
+            2
+           ]
+          }
+         ]
+        },
+        1e+26
+       ]
+      },
+      "why": "The light goes out over a whole sphere, 4π<i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-11",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "The electric field of a wave is doubled. What happens to its intensity?",
+   "options": [
+    "It becomes 2 times as large",
+    "It becomes 4 times as large",
+    "It becomes √2 times as large",
+    "It stays the same, since <i>c</i> is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "As with other waves, the energy goes with the square of the size of the swing.",
+    "options": [
+     "The field enters squared.",
+     "Right: <i>I</i> goes with <i>E</i><sub>0</sub><sup>2</sup>.",
+     "That is how the field changes when the intensity doubles.",
+     "The speed does not change, but the energy in the fields does."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-12",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In 2010 the Japanese probe IKAROS opened a square sail, 14 m on a side, near the Earth’s distance from the Sun (1361 W/m²). What force would sunlight put on it, in mN, if it faced the Sun and sent all the light straight back? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "The pressure on a mirror is $\\frac{2I}{c} = \\frac{2(1361\\ \\text{W/m}^2)}{3.00 \\times 10^8\\ \\text{m/s}} = 9.1 \\times 10^{-6}$ Pa. Times 196 m², that is $1.8 \\times 10^{-3}$ N, or 1.8 mN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            2
+           ]
+          },
+          1361
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          14,
+          2
+         ]
+        }
+       ]
+      },
+      300000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "mN",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            1361
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            14,
+            2
+           ]
+          }
+         ]
+        },
+        300000000.0
+       ]
+      },
+      "why": "That is for a surface that absorbs the light. Light that is sent back pushes twice as hard."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-13",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The push that was measured on IKAROS was 1.12 mN, less than 1.8 mN. Which reason fits?",
+   "options": [
+    "The sail was too light for sunlight to push on it in full",
+    "Sunlight slows down on its way through space",
+    "The sail absorbed part of the light and did not face the Sun squarely",
+    "The air near the sail held it back"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A perfect mirror that faces the Sun is the upper limit.",
+    "options": [
+     "The force does not depend on the mass. The acceleration does.",
+     "Light travels at <i>c</i> through empty space the whole way.",
+     "Right: both make the push smaller.",
+     "There is no air out there."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-14",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By a rule of the FDA, a microwave oven in use may leak at most 5 mW/cm² at 5 cm from its surface. What is that in W/m²?",
+   "why": {
+    "correct": "$\\frac{5 \\times 10^{-3}\\ \\text{W}}{10^{-4}\\ \\text{m}^2} = 50$ W/m², a twentieth of bright sunlight. Farther away it is much less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.005,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.005,
+        0.01
+       ]
+      },
+      "why": "1 cm² is 10<sup>−4</sup> m², not 10<sup>−2</sup> m²."
+     },
+     {
+      "value": 5,
+      "why": "Change both units: mW to W, and cm² to m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-15",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small lamp shines on a card. Which changes make the intensity on the card 4 times as large? Select all that apply.",
+   "options": [
+    "Halving the distance to the lamp",
+    "Taking a card with a quarter of the area",
+    "Using a lamp with 4 times the power",
+    "Waiting 4 times as long"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Intensity is power for each square meter, at one place.",
+    "options": [
+     "Right: the light is spread over a quarter of the area.",
+     "Then less light hits the card. The power for each square meter stays the same.",
+     "Right: <i>I</i> is proportional to <i>P</i>.",
+     "That gives 4 times the energy, at the same intensity."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-16",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A laser beam of steady power is squeezed to half its diameter. What happens to its power and its intensity?",
+   "options": [
+    "Power the same, intensity × 2",
+    "Power × 4, intensity × 4",
+    "Power the same, intensity × 4",
+    "Power × 2, intensity the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>I</i> = <i>P</i>/<i>A</i>, and <i>A</i> goes with the diameter squared.",
+    "options": [
+     "Half the diameter means a quarter of the area.",
+     "Squeezing a beam adds no energy.",
+     "Right: the same watts land on a quarter of the area.",
+     "No light is added. It is just packed more tightly."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-energy-intensity-17",
+   "unit": "electromagnetic-waves",
+   "topic": "em-energy-intensity",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A phone sends out 0.20 W of microwaves evenly in all directions. Write the setup for the intensity at 0.30 m, in W/m². Then give the number.",
+   "why": {
+    "correct": "$I = \\frac{P}{4\\pi r^2} = \\frac{0.20\\ \\text{W}}{4\\pi(0.30\\ \\text{m})^2} = 0.18$ W/m²."
+   },
+   "setup": {
+    "answer": "0.20/(4*pi*0.30^2)",
+    "mistakes": [
+     {
+      "expr": "0.20/(4*pi*0.30)",
+      "why": "The distance is squared."
+     },
+     {
+      "expr": "0.20/(pi*0.30^2)",
+      "why": "A sphere has an area of 4π<i>r</i><sup>2</sup>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.2,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           4,
+           3.141592653589793
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           0.3,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "W/m²",
+     "askUnit": false,
+     "rel": 0.0209
+    }
+   }
+  }
+ ]
+}

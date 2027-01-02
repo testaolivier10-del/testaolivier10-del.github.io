@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vectors in the plane — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The temperature is 20 degrees. The bag weighs 3 kilograms. One number says it all.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/plane-vectors.html">
+<meta property="og:title" content="Vectors in the plane — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The temperature is 20 degrees. The bag weighs 3 kilograms. One number says it all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/plane-vectors.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/plane-vectors.html#reading",
+      "name": "Vectors in the plane",
+      "url": "https://levlprep.com/collegecalculus/notes/plane-vectors.html",
+      "description": "The temperature is 20 degrees. The bag weighs 3 kilograms. One number says it all.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "vectors in the plane explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Conic sections and plane vectors",
+          "item": "https://levlprep.com/collegecalculus/chapters/conics-vectors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Vectors in the plane: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/plane-vectors.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="plane-vectors" data-unit="conics-vectors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/conics-vectors.html">Conic sections and plane vectors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Vectors in the plane: notes</span></nav>
+<p class="issue">Chapter 20 <i></i> Topic 20.4</p>
+<h1 class="deck bk-title" id="r3Title">Vectors <span>in the plane</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=plane-vectors">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/plane-vectors.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="plane-vectors">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 20 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/parametric-polar.html"><span class="bk-toc-n">19</span>Parametric and polar curves</a>
+    <a class="bk-toc-chap" href="../chapters/conics-vectors.html"><span class="bk-toc-chap-n">20</span><span><b>Conic sections and plane vectors</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="conics-vectors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parabolas"><a href="parabolas.html"><span class="bk-toc-n">20.1</span>Parabolas</a></li><li data-toc-t="ellipses-hyperbolas"><a href="ellipses-hyperbolas.html"><span class="bk-toc-n">20.2</span>Ellipses and hyperbolas</a></li><li data-toc-t="polar-conics"><a href="polar-conics.html"><span class="bk-toc-n">20.3</span>Conics in polar coordinates</a></li><li class="current" data-toc-t="plane-vectors"><a href="#main" aria-current="page"><span class="bk-toc-n">20.4</span>Vectors in the plane</a><div class="bk-toc-onpage"><p>On this page</p><a href="#arrows-and-components">Arrows and components</a><a href="#adding-and-multiplying-by-a-number">Adding, and multiplying by a number</a><a href="#unit-vectors">Unit vectors</a><a href="#velocities-and-forces">Velocities and forces</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="vector-functions-plane"><a href="vector-functions-plane.html"><span class="bk-toc-n">20.5</span>Vector functions and plane motion</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/three-dimensions.html"><span class="bk-toc-n">21</span>Into three dimensions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The temperature is 20 degrees. The bag weighs 3 kilograms. One number says it all. But "the wind blows at 20 km/h" leaves out something important: where does it blow to? For such quantities you need a size <i>and</i> a direction.</p>
+
+<h2 id="arrows-and-components">Arrows and components</h2>
+<p>A quantity with a size and a direction is called a <b><span class="gl" tabindex="0" data-c="vector-quantity">vector</span></b>. Forces, velocities and <a class="gl" href="../notes/net-change.html" data-c="displacement">displacements</a> are vectors. A plain number is called a <b><span class="gl" tabindex="0" data-c="scalar-quantity">scalar</span></b>. You draw a vector as an arrow. In print it is a bold letter, <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\mathbf{v}</annotation></semantics></math>. By hand people write an arrow above the letter.</p>
+<p>Put a coordinate system behind the arrow. It goes <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> units to the right and <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> units up. Then write</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>.</mo></mrow><annotation encoding="application/x-tex">\mathbf{v} = \left\langle a, b \right\rangle .</annotation></semantics></math></p>
+<p>The numbers <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> are the <b>components</b>. They can be negative. It does not matter where the arrow starts: two arrows with the same length and the same direction are the same vector. If you know a starting point <math class="ccl-m"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A = (x_1, y_1)</annotation></semantics></math> and an end point <math class="ccl-m"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B = (x_2, y_2)</annotation></semantics></math>, the vector from <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle x_2 - x_1, y_2 - y_1 \right\rangle</annotation></semantics></math>. End minus start.</p>
+<p>The length of the arrow is the <b><span class="gl" tabindex="0" data-c="vector-magnitude">magnitude</span></b>: <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">v</mi><mo stretchy="false">|</mo><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">|\mathbf{v}| = \sqrt{a^2 + b^2}</annotation></semantics></math>. Some books write it with double bars. If you know the magnitude <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> and the angle <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> from the positive <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis, then <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>L</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>L</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v} = \left\langle L\cos\theta, L\sin\theta \right\rangle</annotation></semantics></math>. That is nothing new. It is the step from polar to <a class="gl" href="../notes/polar-coordinates.html" data-c="converting-polar-coordinates">rectangular coordinates</a>.</p>
+
+<h2 id="adding-and-multiplying-by-a-number">Adding, and multiplying by a number</h2>
+<p>To add two vectors, do one after the other. Put the start of the second arrow at the tip of the first. The <b>sum</b> goes from the very beginning to the very end. In components, just add:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>+</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle a_1, b_1 \right\rangle  + \left\langle a_2, b_2 \right\rangle  = \left\langle a_1 + a_2, b_1 + b_2 \right\rangle</annotation></semantics></math></p>
+<figure id="fig-sum"  class="ccl-figure"><div class="ccl-figimg" data-fig="plane-vectors-sum"><img src="../figures/plane-vectors-sum.svg" alt="The green arrow a goes 5 to the right and 1 up. The blue arrow b starts at its tip and goes 2 to the right and 4 up. The orange arrow a plus b goes from the start of a to the tip of b, 7 to the right and 5 up. Pale arrows show that the other order gives the same result." width="640" height="522" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The pale arrows show the other order, first b and then a. The result is the same. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Multiplying by a scalar <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> multiplies each component: <math class="ccl-m"><semantics><mrow><mi>c</mi><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>c</mi><mi>b</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">c\left\langle a, b \right\rangle  = \left\langle ca, cb \right\rangle</annotation></semantics></math>. The arrow gets <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>c</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|c|</annotation></semantics></math> times as long. If <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> is negative, it also turns around. Two vectors are parallel if one is a multiple of the other.</p>
+<p>The difference <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>−</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} - \mathbf{b}</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} + (-1)\mathbf{b}</annotation></semantics></math>. In a picture, it is the arrow from the tip of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}</annotation></semantics></math> to the tip of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math>, if both start at the same point.</p>
+<div class="worked">
+<p><b>Worked problem: work with components.</b> Let <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1</mn><mo>,</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle 1, 4 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{b} = \left\langle 3, -2 \right\rangle</annotation></semantics></math>. Find <math class="ccl-m"><semantics><mrow><mn>3</mn><mi mathvariant="bold">a</mi><mo>−</mo><mn>2</mn><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">3\mathbf{a} - 2\mathbf{b}</annotation></semantics></math> and its magnitude.</p>
+<p><b>1. Multiply:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>12</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">3\mathbf{a} = \left\langle 3, 12 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>2</mn><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>6</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">2\mathbf{b} = \left\langle 6, -4 \right\rangle</annotation></semantics></math>.</p>
+<p><b>2. Subtract:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>−</mo><mn>6</mn><mo>,</mo><mn>12</mn><mo>+</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 3 - 6, 12 + 4 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>,</mo><mn>16</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle -3, 16 \right\rangle</annotation></semantics></math>.</p>
+<p><b>3. Magnitude:</b> <math class="ccl-m"><semantics><mrow><msqrt><mrow><mn>9</mn><mo>+</mo><mn>256</mn></mrow></msqrt><mo>=</mo><msqrt><mn>265</mn></msqrt><mo>≈</mo><mn>16.3</mn></mrow><annotation encoding="application/x-tex">\sqrt{9 + 256} = \sqrt{265} \approx 16.3</annotation></semantics></math>.</p>
+<p>Note that <math class="ccl-m"><semantics><mrow><mn>3</mn><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo>−</mo><mn>2</mn><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">3|\mathbf{a}| - 2|\mathbf{b}|</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>12.4</mn><mo>−</mo><mn>7.2</mn></mrow><annotation encoding="application/x-tex">\approx 12.4 - 7.2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>5.2</mn></mrow><annotation encoding="application/x-tex">= 5.2</annotation></semantics></math> is something else. You cannot work with the lengths alone.</p>
+</div>
+
+<h2 id="unit-vectors">Unit vectors</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="unit-vector">unit vector</span></b> has the magnitude 1. It stands for a pure direction. To get the unit vector in the direction of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\mathbf{v}</annotation></semantics></math>, divide by the length: <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">u</mi><mo>=</mo><mfrac><mi mathvariant="bold">v</mi><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">v</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathbf{u} = \frac{\mathbf{v}}{|\mathbf{v}|}</annotation></semantics></math>. For <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 3, 4 \right\rangle</annotation></semantics></math> this is <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0.6</mn><mo>,</mo><mn>0.8</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 0.6, 0.8 \right\rangle</annotation></semantics></math>.</p>
+<p>This splits a vector into its two parts: <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">v</mi><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi mathvariant="bold">u</mi></mrow><annotation encoding="application/x-tex">\mathbf{v} = |\mathbf{v}|\,\mathbf{u}</annotation></semantics></math>, size times direction. If you need a force of 200 N in the direction of <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 3, 4 \right\rangle</annotation></semantics></math>, take <math class="ccl-m"><semantics><mrow><mn>200</mn><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0.6</mn><mo>,</mo><mn>0.8</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">200\left\langle 0.6, 0.8 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>120</mn><mo>,</mo><mn>160</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle 120, 160 \right\rangle</annotation></semantics></math>.</p>
+<p>The two simplest unit vectors have their own names: <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">i</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1</mn><mo>,</mo><mn>0</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{i} = \left\langle 1, 0 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">j</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{j} = \left\langle 0, 1 \right\rangle</annotation></semantics></math>. With them you can write <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>5</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 5, -2 \right\rangle</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mn>5</mn><mi mathvariant="bold">i</mi><mo>−</mo><mn>2</mn><mi mathvariant="bold">j</mi></mrow><annotation encoding="application/x-tex">5\mathbf{i} - 2\mathbf{j}</annotation></semantics></math>. Books use both ways, and so should you.</p>
+
+<h2 id="velocities-and-forces">Velocities and forces</h2>
+<p>If something moves in air or water that moves too, the velocities add as vectors.</p>
+<figure id="fig-drone"  class="ccl-figure"><div class="ccl-figimg" data-fig="plane-vectors-drone"><img src="../figures/plane-vectors-drone.svg" alt="A green arrow of the length 10 points 30 degrees north of east. At its tip a blue arrow for the wind points down and a little to the left. The orange arrow from the start to the tip of the wind arrow is the velocity over the ground." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The wind makes this drone slower and pushes it off its direction. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: against the current.</b> A river flows to the east at 1.5 m/s. You swim at 2 m/s and want to reach the point straight across, to the north. In which direction do you have to swim, and how fast do you get across?</p>
+<p><b>1. Your velocity in the water:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi><mo>,</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle -2\sin\alpha, 2\cos\alpha \right\rangle</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> measured from the north toward the west.</p>
+<p><b>2. Add the river:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1.5</mn><mo>−</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi><mo>,</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 1.5 - 2\sin\alpha, 2\cos\alpha \right\rangle</annotation></semantics></math>.</p>
+<p><b>3. No drift:</b> the first component has to be 0. <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\sin\alpha = 0.75</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>α</mi><mo>≈</mo><msup><mn>48.6</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha \approx 48.6^\circ</annotation></semantics></math>.</p>
+<p><b>4. Speed across:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">2\cos\alpha</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mrow><mn>4</mn><mo>−</mo><mn>2.25</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{4 - 2.25}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>1.32</mn></mrow><annotation encoding="application/x-tex">\approx 1.32</annotation></semantics></math> m/s. Most of your effort goes against the current.</p>
+</div>
+<p>Forces add in the same way. If an object stays at rest, all forces on it add up to the zero vector. That gives two equations, one for each component, and two unknown forces can be found from them.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Adding lengths.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo>+</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{a} + \mathbf{b}|</annotation></semantics></math> is usually smaller than <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo>+</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{a}| + |\mathbf{b}|</annotation></semantics></math>.</li>
+<li><b>Start minus end.</b> The vector from <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mi>B</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">B - A</annotation></semantics></math>.</li>
+<li><b>Losing a sign under the root.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(-5)^2</annotation></semantics></math> is 25.</li>
+<li><b>Sine and cosine swapped.</b> The cosine goes with the axis from which the angle is measured.</li>
+<li><b>Mixing up points and vectors.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3, 4)</annotation></semantics></math> is a place, <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 3, 4 \right\rangle</annotation></semantics></math> is a step.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:plane-vectors">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="polar-conics.html"><span>&larr; Previous topic</span><b>Conics in polar coordinates</b></a><a class="tb-chapter-link next" href="vector-functions-plane.html"><span>Next topic &rarr;</span><b>Vector functions and plane motion</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/plane-vectors.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:plane-vectors">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

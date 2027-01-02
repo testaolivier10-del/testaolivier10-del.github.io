@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "protein-interactions-s1": {
+   "kind": "quantitative",
+   "title": "Who comes along?",
+   "text": "Cells were broken open, and an antibody on beads pulled on one protein. What came with it was tested on a western blot. In the control, beads with an antibody against a protein from a plant were used.",
+   "invented": true,
+   "table": {
+    "caption": "Western blot after each pull-down (invented data for practice)",
+    "cols": [
+     "Pulled with an antibody against",
+     "Protein A on the blot",
+     "Protein B on the blot",
+     "Protein C on the blot"
+    ],
+    "rows": [
+     [
+      "Protein A",
+      "Strong",
+      "Strong",
+      "None"
+     ],
+     [
+      "Protein B",
+      "Strong",
+      "Strong",
+      "None"
+     ],
+     [
+      "Protein C",
+      "None",
+      "None",
+      "Strong"
+     ],
+     [
+      "A plant protein",
+      "None",
+      "None",
+      "None"
+     ],
+     [
+      "Protein A, in cells without the gene for B",
+      "Strong",
+      "None",
+      "None"
+     ]
+    ]
+   }
+  },
+  "protein-interactions-s2": {
+   "kind": "quantitative",
+   "title": "Yeast two-hybrid",
+   "text": "Protein P was joined to the DNA-binding half of a transcription factor. Candidate proteins were joined to the activation half. The reporter gene makes yeast blue.",
+   "invented": true,
+   "table": {
+    "caption": "Color of five yeast strains (invented data for practice)",
+    "cols": [
+     "Yeast strain",
+     "Has the DNA-binding half joined to",
+     "Has the activation half joined to",
+     "Color"
+    ],
+    "rows": [
+     [
+      "1",
+      "Protein P",
+      "Protein Q",
+      "Blue"
+     ],
+     [
+      "2",
+      "Protein P",
+      "Protein R",
+      "White"
+     ],
+     [
+      "3",
+      "Protein P",
+      "Nothing",
+      "White"
+     ],
+     [
+      "4",
+      "Nothing",
+      "Protein Q",
+      "White"
+     ],
+     [
+      "5",
+      "Protein S",
+      "Nothing",
+      "Blue"
+     ]
+    ]
+   }
+  },
+  "protein-interactions-s3": {
+   "kind": "quantitative",
+   "title": "Where does a factor sit on the DNA?",
+   "text": "Cells were treated so that proteins stayed attached to DNA. The DNA was cut into pieces, and an antibody against factor T pulled some of them down. Each piece was then measured by qPCR. Some cells had no gene for factor T.",
+   "invented": true,
+   "table": {
+    "caption": "ChIP result for four pieces of DNA (invented data for practice)",
+    "cols": [
+     "DNA piece",
+     "With factor T (percent of input)",
+     "Cells without factor T (percent of input)"
+    ],
+    "rows": [
+     [
+      "Promoter of gene 1",
+      "8.0",
+      "0.05"
+     ],
+     [
+      "20 kb from any gene",
+      "0.06",
+      "0.04"
+     ],
+     [
+      "Promoter of gene 2",
+      "0.08",
+      "0.06"
+     ],
+     [
+      "Enhancer of gene 1",
+      "4.2",
+      "0.05"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-protein-interactions-1",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a co-immunoprecipitation measure?",
+   "options": [
+    "Whether two genes lie close together",
+    "Whether two proteins are in one complex",
+    "How fast a protein is broken down",
+    "Which DNA a protein sits on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The antibody holds the bait, and the beads let you wash everything else away.",
+    "options": [
+     "It looks at proteins in an extract, not at the positions of genes.",
+     "Right: pull on one, and see whether the other comes with it.",
+     "It is a snapshot. It says nothing about time.",
+     "That is chromatin immunoprecipitation."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-2",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which proteins are in one complex?",
+   "stimulus": "protein-interactions-s1",
+   "options": [
+    "Proteins A and B",
+    "Proteins A and C",
+    "Proteins B and C",
+    "The three of them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good result works in both directions: pull A and get B, pull B and get A.",
+    "options": [
+     "Right: each pulls the other, and neither pulls C.",
+     "Protein C never appears with protein A.",
+     "Protein C appears when it is pulled itself.",
+     "Protein C stays away whenever A is the bait, and whenever B is."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-3",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with the antibody against a plant protein show?",
+   "stimulus": "protein-interactions-s1",
+   "options": [
+    "That the beads are free of protein before use",
+    "That the antibody against A works well",
+    "That protein A is present in the extract",
+    "That the beads alone catch nothing here"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every pull-down needs a bait that should not work.",
+    "options": [
+     "Some proteins stick to beads. The point is that these do not.",
+     "The first row shows that.",
+     "The first and second rows show that.",
+     "Right: without this, a band could come from the beads instead of from the bait."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-4",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row add?",
+   "stimulus": "protein-interactions-s1",
+   "options": [
+    "That the antibody against protein A also holds protein B",
+    "That protein B is needed for protein A to be made",
+    "That the band for protein B really was that protein",
+    "That the two proteins bind directly, with nothing in between"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A missing gene is the cleanest control an antibody can have.",
+    "options": [
+     "Then a band would appear in this row too, where protein B is absent.",
+     "Protein A is still there and strong.",
+     "Right: in cells without its gene, the band is gone. So the antibody was not holding something else.",
+     "Cells that lack one of them say nothing about what lies between the two in the complex."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-5",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Proteins A and B come down together. Which claim is not supported?",
+   "stimulus": "protein-interactions-s1",
+   "options": [
+    "The two are in the same complex in these cells",
+    "The two touch each other directly",
+    "Enough of each was present to be detected",
+    "The link survived the washing steps"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Co-immunoprecipitation shows company, not contact.",
+    "options": [
+     "That is what the result shows.",
+     "Right: a third protein could hold both. For direct contact you need purified proteins or another test.",
+     "Both gave strong bands.",
+     "It did, or nothing would have been seen."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-6",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does strain 1 show?",
+   "stimulus": "protein-interactions-s2",
+   "options": [
+    "Protein P is a transcription factor",
+    "Protein Q is made in large amounts",
+    "Proteins P and Q bind each other",
+    "Proteins P and Q are made from one gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neither half works alone. The proteins have to bring them together.",
+    "options": [
+     "P was attached to one half of a factor. That is the method, not a property of P.",
+     "The color says nothing about the amount.",
+     "Right: the two halves are brought together only if the attached proteins hold each other.",
+     "They are separate proteins on separate plasmids."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-7",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are strains 3 and 4 for?",
+   "stimulus": "protein-interactions-s2",
+   "options": [
+    "They measure how blue the reporter can become",
+    "They show that yeast can live without the reporter",
+    "They show that P and Q are made at the same level",
+    "They show that neither half gives color on its own"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each half has to be shown harmless by itself before a positive result means anything.",
+    "options": [
+     "That is what strain 1 shows.",
+     "Living is not in question here.",
+     "The color says nothing about amounts.",
+     "Right: a white result in both means that the color in strain 1 needs the pair."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-8",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should be concluded from strain 5?",
+   "stimulus": "protein-interactions-s2",
+   "options": [
+    "Protein S binds protein P",
+    "Protein S cannot be used as a bait here",
+    "Protein S binds the DNA of the reporter gene directly",
+    "The reporter gene is broken in strain 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some proteins activate transcription on their own. They have to be left out or cut down.",
+    "options": [
+     "P is not in this strain.",
+     "Right: it switches the reporter on with no partner, so any result with it would be meaningless.",
+     "Perhaps, but it could also bring in coactivators. Either way it is unusable as a bait.",
+     "It works. In fact it works too well."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-9",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein R gave white. Which conclusion is sound?",
+   "stimulus": "protein-interactions-s2",
+   "options": [
+    "No binding was seen in this test",
+    "Protein R and protein P do not meet in a human cell",
+    "Protein R binds nothing in any cell",
+    "R was not made in strain 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two-hybrid tests find binding. They are poor at proving its absence.",
+    "options": [
+     "Right: a negative result has many causes, such as a protein that folds badly in yeast.",
+     "The test is in yeast and says nothing about where the proteins are in a human cell.",
+     "Its binding was tested against protein P and nothing else.",
+     "That might be true, but nothing here was measured to show it."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-10",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is the promoter of gene 1 enriched over the piece 20 kb from any gene, in the cells that have factor T?",
+   "stimulus": "protein-interactions-s3",
+   "why": {
+    "correct": "$\\frac{8.0}{0.06} = 133$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8.0,
+      0.06
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.0,
+        0.06
+       ]
+      },
+      "why": "That is the difference. \"By what factor\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-11",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pieces does factor T sit on?",
+   "stimulus": "protein-interactions-s3",
+   "options": [
+    "Each of the four pieces, in different amounts",
+    "The promoter and the enhancer of gene 1",
+    "The promoter of gene 2 alone",
+    "No piece, because no value reaches 100%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read each number against the background in the same experiment.",
+    "options": [
+     "Two of them are at the level of the background.",
+     "Right: 8.0% and 4.2%, against about 0.06% elsewhere.",
+     "Its 0.08% is the same as the piece far from any gene.",
+     "At a real site a small share of the DNA pieces comes down, not all of it."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-12",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the cells without factor T show?",
+   "stimulus": "protein-interactions-s3",
+   "options": [
+    "How much DNA comes down without the factor",
+    "That the cells need factor T in order to live",
+    "That the antibody is good at holding factor T",
+    "Which genes are active in these cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without such a control, a background of 0.06% could be mistaken for weak binding.",
+    "options": [
+     "Right: about 0.05% everywhere, so the signal at gene 1 cannot come from the beads or the washing.",
+     "They are alive and were measured.",
+     "They contain no factor T, so they cannot show that.",
+     "ChIP shows where a protein sits, not how much mRNA is made."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-13",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would ChIP-seq add here?",
+   "stimulus": "protein-interactions-s3",
+   "options": [
+    "It would show whether factor T raises or lowers the genes",
+    "It would show the shape of factor T",
+    "It would find every site in the genome, with no list in advance",
+    "It would show whether factor T touches the DNA itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Measuring chosen pieces answers \"is it here?\". Sequencing answers \"where is it?\".",
+    "options": [
+     "ChIP of any kind shows where a protein sits, not what it does there.",
+     "No binding test shows a shape.",
+     "Right: the DNA that comes down is sequenced instead of measured piece by piece.",
+     "Both forms share this weakness. The factor may be held there by another protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-14",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before the pull-down, 2% of the extract was set aside as the input. After the pull-down, a piece of DNA gives a qPCR signal that is 1/6 of the signal from that input sample. What is the percent of input?",
+   "why": {
+    "correct": "The input sample stands for 2% of the material, and the pull-down gives a sixth of it: $2\\% \\times \\frac{1}{6} = 0.33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "The input sample is not the whole extract. It is 2% of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-15",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two proteins come down together in an extract but never meet in an intact cell, because one is in the nucleus and the other outside it. How does this happen?",
+   "options": [
+    "The antibody holds both proteins",
+    "The proteins exchange parts during the pull-down",
+    "One protein appears after the cells are broken",
+    "Breaking the cells mixes compartments"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why a binding result is usually followed by a look at where the proteins are in the cell.",
+    "options": [
+     "Then a control with cells lacking one gene would show it.",
+     "Proteins do not swap parts in an extract.",
+     "No new protein is made in an extract.",
+     "Right: proteins that were kept apart meet in the tube and can bind there."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-16",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does chromatin immunoprecipitation need? Select all that apply.",
+   "options": [
+    "An antibody that holds the protein of interest",
+    "Living cells that keep dividing during the experiment",
+    "A way to measure particular pieces of DNA afterward",
+    "A gene that makes the cells blue"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Hold the protein, keep its DNA, then read the DNA.",
+    "options": [
+     "Right: without it there is no way to pull the protein out.",
+     "Not right: the cells are treated and broken open at one time point.",
+     "Right: qPCR for chosen pieces, or sequencing for all of them.",
+     "Not right: that belongs to the two-hybrid test."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-17",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A two-hybrid screen names 60 partners for one bait. Which follow-up best tests whether a partner is real in human cells? Select all that apply.",
+   "options": [
+    "Repeat the two-hybrid test with the same bait",
+    "Show that both genes are in the human genome",
+    "Co-immunoprecipitate the two proteins from human cells",
+    "Count the yeast colonies more carefully"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Two methods that fail in different ways are worth far more than one repeated.",
+    "options": [
+     "Not right: the same test in the same place gives the same weaknesses.",
+     "Not right: that says nothing about binding.",
+     "Right: a second method, in the cells where the proteins normally live.",
+     "Not right: the question is about human cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-interactions-18",
+   "unit": "molecular-techniques",
+   "topic": "protein-interactions",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A ChIP for factor T gives 5% of input at a promoter and 0.05% at a piece far from any gene. Complete the statement.",
+   "why": {
+    "correct": "Enrichment is a ratio, and the background comes from a sample where the protein is absent."
+   },
+   "specific": {
+    "frame": "The enrichment is ___ times. To show that this is not background, test ___.",
+    "slots": {
+     "a": {
+      "label": "Enrichment",
+      "options": [
+       "100",
+       "4.95",
+       "10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the difference in percentage points. Divide instead.",
+       "2": "5 divided by 0.05 is 100, not 10."
+      }
+     },
+     "b": {
+      "label": "Control",
+      "options": [
+       "cells that lack factor T",
+       "a second antibody against the same protein",
+       "more DNA pieces from the same cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That repeats the same pull-down. It does not show the background.",
+       "2": "More pieces widen the picture and do not give a background."
+      }
+     }
+    },
+    "model": "The enrichment is 100 times. To show that this is not background, test cells that lack factor T."
+   }
+  }
+ ]
+}

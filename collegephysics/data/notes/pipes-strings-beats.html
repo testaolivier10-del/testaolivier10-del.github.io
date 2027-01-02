@@ -1,0 +1,53 @@
+<p>Blow across an empty bottle and you get a low hum. Pour in some water and the hum goes up. The bottle picks its own note, and the length of the air inside decides which one.</p>
+
+<h2>Strings: loops that fit</h2>
+<p>A string is held at both ends, so both ends are nodes. The longest wave that fits makes a single loop: $L = \frac{\lambda}{2}$. The frequency that goes with it is the <b>fundamental frequency</b>, the pitch you hear:</p>
+<p>$$f_1 = \frac{v}{2L}$$</p>
+<p>Two loops, three loops and so on fit as well. Their frequencies are whole multiples of the first, $f_n = nf_1$. They are the <b>harmonics</b>. A plucked string swings in many of these patterns at the same time. The mix of harmonics is why a guitar and a violin playing the same note sound different.</p>
+<p>With $v = \sqrt{\frac{F_T}{\mu}}$, a player has three ways to raise a note: shorten the string with a finger, tighten it, or change to a lighter string.</p>
+<div class="worked">
+<p><b>Worked problem: a harp string.</b> A harp string 0.410 m long has a mass per length of 0.950 g/m. It should sound at 330 Hz. What tension does it need?</p>
+<p><b>1. Wavelength on the string.</b> $\lambda = 2L = 0.820\text{ m}$.</p>
+<p><b>2. Wave speed.</b> $v = f\lambda = (330\text{ Hz})(0.820\text{ m}) = 271\text{ m/s}$.</p>
+<p><b>3. Tension.</b> $F_T = \mu v^2 = (9.50 \times 10^{-4}\text{ kg/m})(271\text{ m/s})^2 = 69.6\text{ N}$.</p>
+<p><b>4. In the air.</b> The sound has the same frequency, but its wavelength in air is $\frac{343\text{ m/s}}{330\text{ Hz}} = 1.04\text{ m}$, not 0.820 m. The two speeds differ.</p>
+</div>
+
+<h2>Pipes: what the ends allow</h2>
+<p>In a pipe, sound runs up and down the air column and is reflected at the ends, even at an open one. At a closed end the air cannot move, so there is a node of motion. At an open end the air swings freely, so there is an antinode.</p>
+<figure id="fig-pipes" data-fig="pipes-harmonics"><figcaption>The curves show how far the air moves, along the pipe, at each place. They are drawn across the pipe just to make them visible.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>String or open pipe</th><th>Pipe closed at one end</th></tr></thead>
+<tbody>
+<tr><th>Ends</th><td>alike</td><td>different</td></tr>
+<tr><th>Longest wave</th><td>λ = 2<i>L</i></td><td>λ = 4<i>L</i></td></tr>
+<tr><th>Frequencies</th><td><i>nv</i>/2<i>L</i>, <i>n</i> = 1, 2, 3 …</td><td><i>nv</i>/4<i>L</i>, <i>n</i> = 1, 3, 5 …</td></tr>
+<tr><th>Examples</th><td>guitar, flute</td><td>bottle, ear canal, clarinet</td></tr>
+</tbody>
+</table>
+<p>For the same length, the closed pipe sounds at half the frequency of the open one. Do not learn the formulas by heart alone. Draw the ends, sketch the longest wave, and count quarters of a wavelength.</p>
+<p>A real open end acts as if the pipe were slightly longer, by about 0.6 of its radius. We leave this out unless a problem says otherwise.</p>
+<div class="worked">
+<p><b>Worked problem: the ear canal.</b> Your ear canal is a tube about 2.6 cm long, open to the outside and closed by the eardrum. At which frequencies does it make sounds louder? Use 350 m/s, since the air inside is warm.</p>
+<p><b>1. Which kind?</b> Closed at one end, so $f_1 = \frac{v}{4L}$.</p>
+<p><b>2. Lowest.</b> $f_1 = \frac{350\text{ m/s}}{4(0.026\text{ m})} = 3370\text{ Hz}$.</p>
+<p><b>3. Next.</b> $3f_1 = 10{,}100\text{ Hz}$.</p>
+<p><b>4. Compare with life.</b> Human hearing is most sensitive between about 2000 and 5000 Hz. The canal is one reason.</p>
+</div>
+
+<p>You can check the bottle now. Water makes the air column shorter, so the wave that fits is shorter and the note goes up. A bottle is not a straight pipe, so the formula does not fit it exactly, but the direction is right.</p>
+<p>Your voice works with both halves of this topic. The vocal folds make a sound rich in harmonics, and their tension sets the pitch. The throat and mouth form a pipe that makes some of those harmonics louder. When you change the shape of your mouth, you change which ones, and that is how one pitch can carry "ah" or "ee".</p>
+
+<h2>Beats</h2>
+<p>Two strings that are slightly out of tune make a sound that swells and fades. At one moment the two waves reach your ear in phase, and the sound is loud. A little later one of them is half a cycle ahead, and they cancel. The number of these <b>beats</b> per second is the difference of the frequencies:</p>
+<p>$$f_{beat} = |f_1 - f_2|$$</p>
+<figure id="fig-beats" data-fig="beats-sum"><figcaption>Low frequencies are used so that single cycles can be seen. The sum swells four times in one second, because 24 − 20 = 4.</figcaption></figure>
+<p>Beats tell you how far apart two tones are, but not which one is higher. To find out, change one of them a little. If you tighten a string and the beats slow down, it was too low. When the beats stop, the two agree. If the difference is larger than about 15 Hz, the ear no longer follows the swelling and hears a rough sound or two tones.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using 343 m/s for a wave on a string.</b> That is sound in air. Find $v$ from the tension.</li>
+<li><b>Using $2L$ for a closed pipe.</b> There, a quarter of a wavelength fits.</li>
+<li><b>Counting an even harmonic in a closed pipe.</b> The next one after $f_1$ is $3f_1$.</li>
+<li><b>Guessing the side from the beats.</b> A beat of 4 Hz means 4 above <i>or</i> 4 below.</li>
+</ul>

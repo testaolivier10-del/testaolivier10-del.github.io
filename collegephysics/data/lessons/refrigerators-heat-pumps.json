@@ -1,0 +1,71 @@
+{
+ "topic": "refrigerators-heat-pumps",
+ "hook": "A house in Norway stands in snow at −10 °C. Its heater takes most of the warmth for the living room out of that freezing air. It sounds like magic. It is a refrigerator, turned inside out.",
+ "prereq": [
+  {
+   "q": "An engine takes in 100 J and does 30 J of work. How much heat does it give off?",
+   "options": [
+    "70 J",
+    "130 J",
+    "30 J"
+   ],
+   "correct": 0,
+   "why": "Q<sub>c</sub> = Q<sub>h</sub> − W.",
+   "review": "heat-engines"
+  },
+  {
+   "q": "What happens to the temperature of a gas that is squeezed so fast that no heat leaves?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The work goes into internal energy.",
+   "review": "thermodynamic-processes"
+  }
+ ],
+ "figure": {
+  "figure": "refrigerator-energy-flow",
+  "caption": "Heat is moved from cold to warm. The work comes out as heat as well."
+ },
+ "chain": [
+  {
+   "cause": "A cold liquid boils inside the cold place",
+   "effect": "it takes in heat there"
+  },
+  {
+   "cause": "A compressor squeezes the gas",
+   "effect": "work goes in, and the gas gets hotter than the warm side"
+  },
+  {
+   "cause": "The hot gas turns to liquid on the warm side",
+   "effect": "it gives off the heat and the work"
+  },
+  {
+   "cause": "The liquid expands through a valve",
+   "effect": "it gets cold again, and the cycle repeats"
+  }
+ ],
+ "ideas": [
+  "<b>Energy:</b> $Q_h = Q_c + W$, as positive sizes.",
+  "<b>Cooling:</b> $COP = \\frac{Q_c}{W}$, at most $\\frac{T_c}{T_h - T_c}$.",
+  "<b>Heating:</b> $COP = \\frac{Q_h}{W}$, at most $\\frac{T_h}{T_h - T_c}$.",
+  "A small difference in temperature makes the work small."
+ ],
+ "misconception": {
+  "wrong": "A COP of 3 means an efficiency of 300%, so energy is created.",
+  "right": "A COP compares the heat moved with the work paid. The extra heat comes from the cold side. No energy is created."
+ },
+ "check": [
+  "cph-refrigerators-heat-pumps-1",
+  "cph-refrigerators-heat-pumps-2",
+  "cph-refrigerators-heat-pumps-3",
+  "cph-refrigerators-heat-pumps-5",
+  "cph-refrigerators-heat-pumps-6",
+  "cph-refrigerators-heat-pumps-7",
+  "cph-refrigerators-heat-pumps-9",
+  "cph-refrigerators-heat-pumps-14"
+ ],
+ "summary": "A refrigerator and a heat pump use work to move heat from cold to warm. The warm side gets both the heat and the work. The coefficient of performance is the heat you want divided by the work. It is larger when the two temperatures are close together."
+}

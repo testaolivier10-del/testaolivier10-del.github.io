@@ -156,7 +156,7 @@
       var g = G;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.querySelector('defs').innerHTML = defs();
-      gBg.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="url(#ol2-wall)"/>';
+      gBg.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="url(#ol2-wall)"/>' + window.LevlFx.art.lab(W, H, { win: 0.72, shelf: 0.05 });
       var hang = st.tab === 'spring' && st.spring.hang;
       if(st.tab === 'spring' && !hang) paper.setAttribute('x', n1(g.tapeX0)), paper.setAttribute('y', n1(g.tapeY0 - 6)), paper.setAttribute('width', n1(g.tapeX1 - g.tapeX0)), paper.setAttribute('height', n1(g.tapeY1 - g.tapeY0 + 6));
       else if(hang){ var hy = yEq(); paper.setAttribute('x', n1(g.tapeX0)); paper.setAttribute('y', n1(hy - 0.16 * g.ppm)); paper.setAttribute('width', n1(g.tapeX1 - g.tapeX0 + 6)); paper.setAttribute('height', n1(0.32 * g.ppm)); }

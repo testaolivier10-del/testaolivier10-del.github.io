@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { appSearch, appGuessCourse, appDifficulty, appPick, appNorm, appSummarize } from '../../worker/src/chatgpt-app.js';
+import { appSearch, appGuessCourse, appDifficulty, appPick, appNorm, appSummarize, chatgptAppRoute } from '../../worker/src/chatgpt-app.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'levlapp-'));
 execFileSync('node', ['scripts/build-chatgpt-app.mjs', '--out=' + OUT], { stdio: 'pipe' });
@@ -83,4 +83,61 @@ test('progress across chats is summarized per topic', () => {
   const sn1 = s.find((t) => t.topic === 'sn1');
   assert.equal(sn1.answered, 3); assert.equal(sn1.pct, 67); assert.equal(sn1.missed, 1);
   assert.equal(sn1.last, '2026-12-14T11:00:00Z');
+});
+
+/* The server as ChatGPT calls it, on the built data. */
+const envOf = (flags) => ({ ...flags, VAULT: { fetch: async (req) => { const f = path.join(OUT, new URL(req.url).pathname.replace('/_app/', '')); return fs.existsSync(f) ? new Response(fs.readFileSync(f)) : new Response('', { status: 404 }); } } });
+const rpc = async (env, method, params) => { const r = await chatgptAppRoute(new Request('https://api.levlprep.com/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }), env, null); return (await r.json()).result; };
+const V2 = envOf({ CHATGPT_APP_V2: 'on', CHATGPT_APP_PICS: 'off' });
+const PICS = envOf({ CHATGPT_APP_V2: 'on', CHATGPT_APP_PICS: 'on' });
+const practice = (env, args) => rpc(env, 'tools/call', { name: 'practice_questions', arguments: args });
+
+test('the Worker and the data offer the same courses, Genetics included', async () => {
+  const { tools } = await rpc(V2, 'tools/list');
+  const keys = tools.find((t) => t.name === 'practice_questions').inputSchema.properties.course.enum;
+  assert.deepEqual([...keys].sort(), index.courses.map((c) => c.key).sort());
+  const r = await practice(V2, { course: 'genetics', query: 'lac operon', count: 3 });
+  assert.equal(r.structuredContent.course, 'genetics');
+  assert.equal(r._meta.questions.length, 3);
+  assert.equal(appGuessCourse(null, 'ap bio genetics'), 'apbio');
+});
+
+test('difficulty and repeating named questions work', async () => {
+  const hard = await practice(V2, { course: 'apbio', topic: 'cellular-respiration', difficulty: 'hard', count: 3 });
+  assert.ok(hard._meta.questions.every((q) => q.d === 3));
+  assert.ok(hard.structuredContent.v2);
+  const ids = hard._meta.questions.map((q) => q.id);
+  const again = await practice(V2, { course: 'apbio', topic: 'cellular-respiration', question_ids: ids, count: 3 });
+  assert.deepEqual(again._meta.questions.map((q) => q.id), ids);
+});
+
+test('picture questions wait for their own switch', async () => {
+  const t = index.topics.filter((x) => x.c === 'anp' && x.qp).sort((a, b) => b.qp / (b.q + 1) - a.qp / (a.q + 1))[0];
+  const id = JSON.parse(fs.readFileSync(path.join(OUT, 'q', 'anp.json'), 'utf8')).q[t.t + '#pic'][0].id;
+  const args = { course: 'anp', topic: t.t, question_ids: [id], count: 1 };
+  assert.ok(!(await practice(V2, args))._meta.questions.some((q) => q.f));
+  const on = (await practice(PICS, args))._meta.questions[0];
+  assert.match(on.f.src, /^https:\/\/levlprep\.com\//);
+  assert.ok(fs.existsSync(on.f.src.replace('https://levlprep.com/', '')));
+});
+
+test('both card addresses are served, with permission for LevlPrep images', async () => {
+  const { tools } = await rpc(V2, 'tools/list');
+  const now = tools.find((t) => t.name === 'practice_questions')._meta['openai/outputTemplate'];
+  for (const uri of [now, 'ui://widget/levlprep-practice-v1.html']) {
+    const { contents } = await rpc(V2, 'resources/read', { uri });
+    assert.equal(contents[0].uri, uri);
+    assert.deepEqual(contents[0]._meta.ui.csp.resourceDomains, ['https://levlprep.com']);
+  }
+});
+
+test('questions with italics and subscripts are kept, and only with safe tags', () => {
+  const all = fs.readdirSync(path.join(OUT, 'q')).flatMap((f) => Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'q', f), 'utf8')).q).flat());
+  assert.ok(all.some((q) => q.id.startsWith('gen-') && /<sub>/.test(q.q)));
+  const bad = all.filter((q) => {
+    const text = [q.q, q.w, ...(q.o || []), ...(q.ow || [])].filter(Boolean).join(' ');
+    if (!q.m) return /<\/?(i|b|em|strong|sub|sup)>/.test(text);   // shown as plain text, so a tag would be visible
+    return /<(?!\/?[a-z])|<(script|img|a|iframe|svg|style)\b|\son[a-z]+=/i.test(text);
+  }).map((q) => q.id);
+  assert.deepEqual(bad, []);
 });

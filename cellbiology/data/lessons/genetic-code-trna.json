@@ -1,0 +1,75 @@
+{
+ "topic": "genetic-code-trna",
+ "hook": "In May 1961 Heinrich Matthaei added an RNA made of nothing but U to a tube of broken bacteria. Of all 20 amino acids, one went into protein: phenylalanine. It was the first word of the genetic code that anyone had read.",
+ "prereq": [
+  {
+   "q": "In which direction do two paired RNA strands run?",
+   "options": [
+    "In opposite directions",
+    "In the same direction",
+    "It depends on the bases"
+   ],
+   "correct": 0,
+   "why": "That is why the anticodon has to be written backward to match its codon.",
+   "review": "nucleic-acid-structure"
+  },
+  {
+   "q": "What does the coding strand of a gene look like?",
+   "options": [
+    "The mRNA, with T for U",
+    "The template strand, with U for T",
+    "The protein, letter by letter"
+   ],
+   "correct": 0,
+   "why": "You can read codons straight off the coding strand.",
+   "review": "bacterial-transcription"
+  }
+ ],
+ "figure": {
+  "figure": "genetic-code-trna-leaf",
+  "caption": "One end of the tRNA pairs with the codon. The other end holds the amino acid."
+ },
+ "chain": [
+  {
+   "cause": "A synthetase picks one amino acid and its tRNA",
+   "effect": "ATP is used, and the two are joined"
+  },
+  {
+   "cause": "The start codon AUG sets the frame",
+   "effect": "the mRNA is read in threes from there"
+  },
+  {
+   "cause": "The anticodon pairs with a codon",
+   "effect": "the right tRNA, and so the right amino acid, is in place"
+  },
+  {
+   "cause": "The third pair is loose",
+   "effect": "one tRNA can read two or three codons"
+  },
+  {
+   "cause": "A stop codon arrives",
+   "effect": "no tRNA fits, and the protein ends"
+  }
+ ],
+ "ideas": [
+  "64 codons: 61 for amino acids and 3 for stop (UAA, UAG, UGA). AUG is start and methionine.",
+  "Write strands with their ends. Codon 5′-GAC-3′, anticodon 5′-GUC-3′.",
+  "Gains and losses that add up to a multiple of three keep the frame.",
+  "<b>Wobble:</b> G in the first place of the anticodon reads C or U."
+ ],
+ "misconception": {
+  "wrong": "The ribosome checks that each amino acid is the right one.",
+  "right": "The ribosome checks how the anticodon pairs with the codon. The synthetase is the enzyme that matches amino acid and tRNA."
+ },
+ "check": [
+  "cel-genetic-code-trna-1",
+  "cel-genetic-code-trna-3",
+  "cel-genetic-code-trna-5",
+  "cel-genetic-code-trna-6",
+  "cel-genetic-code-trna-8",
+  "cel-genetic-code-trna-11",
+  "cel-genetic-code-trna-14",
+  "cel-genetic-code-trna-16"
+ ],
+ "summary": "The code is read in groups of three from a start codon, and it was cracked by adding simple RNAs to broken cells. tRNAs carry the amino acids and pair with codons, with loose pairing at the third base. The synthetases load each tRNA and correct many of their own mistakes. Everything after that relies on their work."
+}

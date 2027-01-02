@@ -1,0 +1,56 @@
+<p>To lift a stone of 100 newtons by 3 meters takes 300 joules. But what if you lift water out of a tank? The water near the top has a short way. The water at the bottom has a long one. There is no single distance. The way out is by now familiar: cut the water into pieces for which the distance is the same.</p>
+
+<h2>One layer at a time</h2>
+<p>Cut the liquid into thin level <b>layers</b>. All of one layer lies at the same height, so all of it travels the same way. For the <b>layer of water</b> at the height $y$ you need three things:</p>
+<ol>
+<li><b>Its volume:</b> area times thickness, $A(y)\,\Delta y$.</li>
+<li><b>Its weight:</b> volume times the <b>weight density</b> $w$, the weight per cubic meter. Fresh water has $w \approx 9800$ N/m³, or 62.4 lb/ft³. (Some books use 62.5, or round 9.8 to 10.)</li>
+<li><b>Its lifting distance:</b> from $y$ up to the outlet, $D(y)$.</li>
+</ol>
+<p>Weight times distance is the work for this layer. The integral adds them:</p>
+<p>$$W = \int_a^b w \cdot A(y) \cdot D(y)\,dy$$</p>
+<p>Here $a$ and $b$ are the lowest and the highest place where there is liquid. The outlet may be much higher. It appears in $D(y)$, not in the limits.</p>
+<figure id="fig-cone" data-fig="work-pumping-cone"><figcaption>The height $y$ tells you how wide the layer is. The rest of the way to the rim, $3 - y$, tells you how far it goes.</figcaption></figure>
+
+<h2>Upright walls</h2>
+<div class="worked">
+<p><b>Worked problem: a rain barrel.</b> A round barrel has the radius 0.4 m and the height 1.2 m. The water stands 1 m high. How much work does it take to pump all of it over the rim?</p>
+<p><b>1. Axis:</b> let $y$ be the height above the bottom. The water reaches from $y = 0$ to $y = 1$.</p>
+<p><b>2. Layer:</b> the area is $\pi \cdot 0.4^2 = 0.16\pi$, for each $y$.</p>
+<p><b>3. Distance:</b> to the rim it is $1.2 - y$.</p>
+<p><b>4. Integrate:</b> $W = 9800 \cdot 0.16\pi\int_0^1 (1.2 - y)\,dy = 1568\pi(1.2 - 0.5) \approx 3450$ J.</p>
+<p><b>5. Check:</b> the water weighs $1568\pi \approx 4926$ N. Its middle layer has to go up by 0.7 m. $4926 \cdot 0.7 \approx 3450$ J.</p>
+</div>
+<p>The check in step 5 works for tanks with upright walls: the work is the total weight times the way of the middle layer. The picture shows what lies behind it. The deep layers cost more, and the shallow ones cost less, in even steps.</p>
+<figure id="fig-layers" data-fig="work-pumping-layers"><figcaption>Five layers of the same size. From top to bottom the work grows like 1, 3, 5, 7, 9.</figcaption></figure>
+
+<h2>Tanks that change their width</h2>
+<p>For a cone, a ball or a trough the area depends on the height. Find it with the picture of the tank: similar triangles for a cone, the equation of a circle for a ball.</p>
+<div class="worked">
+<p><b>Worked problem: a trough with slanted walls.</b> A trough is 5 m long. Its ends are triangles, 2 m wide at the top and 1 m deep, with the tip down. It is full of water. How much work does it take to pump the water over the rim?</p>
+<p><b>1. Width:</b> at the height $y$ above the tip the width grows in step with $y$ and is 2 at $y = 1$. So it is $2y$.</p>
+<p><b>2. Layer:</b> a rectangle with the area $5 \cdot 2y = 10y$.</p>
+<p><b>3. Distance:</b> $1 - y$.</p>
+<p><b>4. Integrate:</b> $W = 9800\int_0^1 10y(1 - y)\,dy = 98000\left(\frac{1}{2} - \frac{1}{3}\right) \approx 16{,}300$ J.</p>
+</div>
+
+<h2>Where to put the zero</h2>
+<p>You are free to choose. Measured from the bottom, a cone or a trough has a simple width, and the distance is a difference. Measured down from the rim, the distance is simply the depth $z$, and the width gets a little harder. Both lead to the same number. Choose once, write it down, and stay with it.</p>
+<table class="compare">
+<thead><tr><th>Tank (rim at the top, depth $h$)</th><th>$y$ from the bottom</th><th>$z$ from the rim</th></tr></thead>
+<tbody>
+<tr><th>Way to the rim</th><td>$h - y$</td><td>$z$</td></tr>
+<tr><th>Way to an outlet 1 m above the rim</th><td>$h + 1 - y$</td><td>$z + 1$</td></tr>
+<tr><th>Cone, tip down, radius $R$ at the rim</th><td>radius $\frac{Ry}{h}$</td><td>radius $\frac{R(h - z)}{h}$</td></tr>
+<tr><th>Half ball, radius $R = h$</th><td>$r^2 = R^2 - (R - y)^2$</td><td>$r^2 = R^2 - z^2$</td></tr>
+</tbody>
+</table>
+<p>If a tank is filled instead of emptied, the idea is the same. Each layer comes from the source and stops at its place in the tank.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two lengths.</b> The height $y$ gives the width of the layer. The distance to the outlet gives the way. They are different, except by chance.</li>
+<li><b>Limits up to the outlet.</b> Where there is no liquid, there is nothing to lift.</li>
+<li><b>Mass density without $g$.</b> 1000 kg/m³ is a mass density. Multiply by 9.8 m/s² to get 9800 N/m³. In pounds and feet the 62.4 is already a weight.</li>
+<li><b>One distance for all.</b> The total weight times the full depth is too much, because only the lowest layer goes that far.</li>
+</ul>

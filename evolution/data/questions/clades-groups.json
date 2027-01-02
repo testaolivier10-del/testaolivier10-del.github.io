@@ -1,0 +1,576 @@
+{
+ "stimuli": {
+  "clades-groups-s1": {
+   "kind": "visual",
+   "title": "Animals with backbones",
+   "text": "A simplified tree of seven living animals with backbones.",
+   "source": "Branching order: textbook consensus, simplified",
+   "figure": "clades-groups-vertebrates"
+  },
+  "clades-groups-s2": {
+   "kind": "visual",
+   "title": "Wasps, ants and bees",
+   "text": "A simplified tree of six insects of one order. People call the ichneumon, the yellowjacket and the digger wasp \"wasps\".",
+   "source": "Branching order: Peters and others, Current Biology, 2017, simplified",
+   "figure": "clades-groups-wasps"
+  },
+  "clades-groups-s3": {
+   "kind": "quantitative",
+   "title": "Cut the tree",
+   "text": "Species P to W are written as a tree in parentheses: (((P,Q),(R,S)),((T,U),(V,W))). A researcher proposes five groups.",
+   "invented": true,
+   "table": {
+    "caption": "Five proposed groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "Members",
+     "Reason given"
+    ],
+    "rows": [
+     [
+      "1",
+      "P, Q, R, S",
+      "Live in fresh water"
+     ],
+     [
+      "2",
+      "R, S, T, U",
+      "Have spines"
+     ],
+     [
+      "3",
+      "T, U, V",
+      "Live on the sea floor"
+     ],
+     [
+      "4",
+      "V, W",
+      "Glow in the dark"
+     ],
+     [
+      "5",
+      "Q, W",
+      "Have lost their eyes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-clades-groups-1",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these groups is a clade on the tree?",
+   "stimulus": "clades-groups-s1",
+   "options": [
+    "Frog, bear, lizard and eagle",
+    "Shark, trout and lungfish",
+    "Bear and eagle",
+    "Trout, lungfish and frog"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the most recent common ancestor of the members. Then check that every one of its descendants is in the group.",
+    "options": [
+     "Right: they are the descendants of the point marked 3, and none is missing.",
+     "The ancestor they share also gave rise to the other four.",
+     "Their shared ancestor also gave rise to the lizard.",
+     "Their shared ancestor also gave rise to the bear, the lizard and the eagle."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-2",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Shark, trout and lungfish are all called fish. Why do fish not form a clade?",
+   "stimulus": "clades-groups-s1",
+   "options": [
+    "They live in different kinds of water",
+    "They do not share a common ancestor with each other at any point",
+    "They look too different from one another",
+    "Their common ancestor also gave rise to four-limbed animals"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "By descent, you are a kind of fish. The everyday word leaves out one branch.",
+    "options": [
+     "Where they live has nothing to do with the definition.",
+     "They do: the point marked 1.",
+     "Looks do not decide what is a clade.",
+     "Right: leave those out and you have a paraphyletic group."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-3",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is the closer relative of the lungfish, the trout or the bear?",
+   "stimulus": "clades-groups-s1",
+   "options": [
+    "The trout",
+    "The bear",
+    "Both are equally close",
+    "The tree does not say"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A name based on looks can mislead you about kinship.",
+    "options": [
+     "The trout line joins earlier. The word fish hides this.",
+     "Right: lungfish and bear meet at 2b, and the trout joins at 2a, further back.",
+     "They meet the lungfish at different points.",
+     "It can: compare the two meeting points."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-4",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many clades with two or more of these animals are on the tree, counting the whole tree?",
+   "stimulus": "clades-groups-s1",
+   "why": {
+    "correct": "Each branch point defines one clade. A tree with 7 tips that splits in two each time has $7 - 1 = 6$ branch points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the number of tips. Count the branch points."
+     },
+     {
+      "value": 5,
+      "why": "You may have left out the whole tree, which is a clade too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-5",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of group are the three wasps?",
+   "stimulus": "clades-groups-s2",
+   "options": [
+    "Paraphyletic, because ants and bees are left out",
+    "A clade, because each of them is called a wasp",
+    "Polyphyletic, because each wasp arose from a separate ancestor",
+    "A clade, because they share the same narrow waist"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ants and bees are wasps that changed. By descent they belong inside.",
+    "options": [
+     "Right: the ancestor of the three wasps also gave rise to ants and bees.",
+     "The name does not make a clade.",
+     "Their common ancestor was itself a wasp, and wasps kept its way of life.",
+     "Ants and bees have the narrow waist too."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-6",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest number of tips on this tree that must be added to the three wasps to make a clade?",
+   "stimulus": "clades-groups-s2",
+   "why": {
+    "correct": "The most recent common ancestor of the three wasps also gave rise to the ant and the bee. Add those two. The sawfly splits off before it, so it stays out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The sawfly line leaves before the ancestor of the three wasps. It does not belong."
+     },
+     {
+      "value": 1,
+      "why": "Check both missing lines, the ant and the bee."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-7",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biologist finds a new insect whose DNA places it as the sister of the bee. What can be predicted before any study of its habits?",
+   "stimulus": "clades-groups-s2",
+   "options": [
+    "It probably makes honey and lives in large colonies with a queen",
+    "It probably looks more like a sawfly than like an ant",
+    "It probably has the narrow waist shared by the clade of wasps, ants and bees",
+    "Nothing can be predicted, because a tree shows names alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clades carry information. That is the practical reason to name them.",
+    "options": [
+     "Those are features of some bees that arose inside the bee line.",
+     "The sawfly line is the most distant on the tree.",
+     "Right: features of a clade are inherited by its members unless they are lost later.",
+     "Trees are useful because related species share inherited features."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-8",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the five groups are clades?",
+   "stimulus": "clades-groups-s3",
+   "why": {
+    "correct": "Groups 1 and 4 match a pair of parentheses and are complete. Group 2 joins halves of two clades, group 3 leaves out W, and group 5 joins two distant tips."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Check group 3 again: the ancestor of T, U and V also gave rise to W."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-9",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of group is group 3?",
+   "stimulus": "clades-groups-s3",
+   "options": [
+    "A clade",
+    "Paraphyletic",
+    "Polyphyletic",
+    "Sister groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One descendant missing is enough.",
+    "options": [
+     "W is missing.",
+     "Right: it is the clade of T, U, V and W with W left out.",
+     "Its members do include all but one of the descendants of their shared ancestor. That is the pattern of a paraphyletic group.",
+     "That term compares two groups with each other."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-10",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does group 5 suggest about the loss of eyes?",
+   "stimulus": "clades-groups-s3",
+   "options": [
+    "It happened once, in the shared ancestor of the eight species",
+    "It happened once in Q and was then passed on to W",
+    "It shows that Q and W are sister species",
+    "It happened twice, on the lines to Q and to W"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A group held together by a trait that arose more than once is polyphyletic.",
+    "options": [
+     "Then six species would have regained eyes, which is far less likely.",
+     "Traits pass from parents to offspring, and Q and W are far apart.",
+     "The tree makes P the sister of Q and V the sister of W.",
+     "Right: their closest relatives, P and V, have eyes."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-11",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a clade?",
+   "options": [
+    "A group of species that look alike",
+    "A group of species that live in one place",
+    "An ancestor and all of its descendants",
+    "An ancestor and its closest living relative"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One snip with scissors takes a clade off the tree in one piece.",
+    "options": [
+     "Looks can mislead.",
+     "Place does not define descent.",
+     "Right: nothing left out, nothing added.",
+     "That leaves out other descendants."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-12",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Invertebrates\" are all animals without a backbone. What kind of group is that?",
+   "options": [
+    "Paraphyletic: the vertebrate branch is left out",
+    "A clade: its members share the lack of a backbone",
+    "Polyphyletic: the backbone was lost many times",
+    "Not a group, because its members share no common ancestor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Groups defined by what they lack are often paraphyletic.",
+    "options": [
+     "Right: the ancestor of all invertebrates is the ancestor of all animals.",
+     "Lacking something that the ancestor also lacked does not mark a clade.",
+     "The members never had one.",
+     "They share the ancestor of all animals."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-13",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about clades are right? Select all that apply.",
+   "options": [
+    "A species can belong to many clades at once, one inside another",
+    "Two clades can overlap in part, sharing some members and not others",
+    "Every single branch point on a tree defines a clade",
+    "A clade has to include species that live in similar places"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Clades nest like boxes. They never half overlap.",
+    "options": [
+     "Right: you are in the primates, the mammals and the vertebrates.",
+     "Not right: of any two clades, one is inside the other or they share nothing.",
+     "Right: take that point and everything beyond it.",
+     "Not right: whales and camels are in one clade."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-14",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Turtles were once placed outside the group of lizards, crocodiles and birds. DNA data now make them the sister group of crocodiles and birds. What happens to the clade \"crocodiles plus birds\"?",
+   "options": [
+    "It stops being a clade, because turtles now have to be added",
+    "It becomes paraphyletic, because a relative was found",
+    "It becomes polyphyletic, because the tree was redrawn",
+    "It stays a clade, with turtles as its sister group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A clade is a claim about a tree. When the tree changes, check each clade again.",
+    "options": [
+     "The ancestor of crocodiles and birds is not an ancestor of turtles.",
+     "Finding a sister outside a clade leaves the clade whole.",
+     "The two still share an ancestor of their own.",
+     "Right: nothing was inserted between crocodiles and birds."
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-15",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the three groups.",
+   "why": {
+    "correct": "Complete, incomplete, or patched together."
+   },
+   "specific": {
+    "frame": "Whales plus all hoofed relatives that share their ancestor form a ___ group. Hoofed animals without whales form a ___ group. Birds and bats, joined because they fly, form a ___ group.",
+    "slots": {
+     "a": {
+      "label": "Complete",
+      "options": [
+       "monophyletic",
+       "paraphyletic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing has been left out."
+      }
+     },
+     "b": {
+      "label": "Whales left out",
+      "options": [
+       "paraphyletic",
+       "monophyletic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Whales descend from the same ancestor and are missing."
+      }
+     },
+     "c": {
+      "label": "Joined by flight",
+      "options": [
+       "polyphyletic",
+       "paraphyletic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their shared ancestor did not fly, and flight arose twice."
+      }
+     }
+    },
+    "model": "Whales plus all hoofed relatives that share their ancestor form a monophyletic group. Hoofed animals without whales form a paraphyletic group. Birds and bats, joined because they fly, form a polyphyletic group."
+   }
+  },
+  {
+   "id": "evo-clades-groups-16",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fully split tree has 20 species of orchid. One clade on it holds 8 of them. How many clades of two or more species lie inside that clade, not counting the clade itself?",
+   "why": {
+    "correct": "A clade of 8 species has $8 - 1 = 7$ branch points. One of them is the clade itself, which leaves 6 inside."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        1
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That counts the clade of 8 itself. The question asks for those inside it."
+     },
+     {
+      "value": 19,
+      "why": "That is for the whole tree of 20 species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-clades-groups-17",
+   "unit": "phylogenetic-trees",
+   "topic": "clades-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemist looks for a compound found so far in 5 species of one plant clade and nowhere else. Funds allow a test of 10 more species. Which 10 should be tested first?",
+   "options": [
+    "Plants that look most like the 5 species",
+    "Untested members of the same clade",
+    "Plants that grow in the same valley as the 5 species",
+    "Plants picked at random from the whole plant kingdom"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shared ancestry is the best guide to shared chemistry.",
+    "options": [
+     "Looks can be alike without kinship.",
+     "Right: relatives probably inherited the pathway that makes it.",
+     "Neighbors in space need not be relatives.",
+     "That wastes most of the tests on distant relatives."
+    ]
+   }
+  }
+ ]
+}

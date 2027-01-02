@@ -1,0 +1,182 @@
+{
+ "id": "frq-water-fleas-needle-spores",
+ "type": "problem",
+ "points": 10,
+ "title": "A parasite in the water fleas",
+ "units": [
+  "protists-fungi"
+ ],
+ "topics": [
+  "fungal-groups-partners",
+  "fungal-structure-reproduction",
+  "algae-photosynthetic-protists"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A quarry lake in August",
+  "text": "Water fleas are tiny animals that filter algae out of the water. In August many of them in a quarry lake turn milky white and die. Under the microscope, single oval cells fill their bodies. The cells have walls of chitin and no chloroplasts, and they take in dissolved food. Some form small sacs, and each sac holds thin, needle-like spores made after meiosis. One healthy water flea filters 4 mL of water a day.",
+  "table": {
+   "caption": "The lake before and after the disease (invented data for practice)",
+   "cols": [
+    "Date",
+    "Water fleas per liter",
+    "Milky among 300 checked",
+    "Algal cells per mL"
+   ],
+   "rows": [
+    [
+     "July 28",
+     "30",
+     "6",
+     "900"
+    ],
+    [
+     "August 25",
+     "12",
+     "126",
+     "14,000"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is the parasite a protist, a bacterium or a fungus, and to which group within it does it belong? Give one piece of evidence for each answer.",
+   "rubric": [
+    {
+     "point": "It is a fungus, because it has chitin walls and absorbs dissolved food.",
+     "accept": [
+      "chitin",
+      "it absorbs food and has no chloroplasts"
+     ]
+    },
+    {
+     "point": "It is an ascomycete, because its spores form in sacs after meiosis.",
+     "accept": [
+      "sac fungus",
+      "asci"
+     ]
+    }
+   ],
+   "sample": "It is a fungus: its walls contain chitin and it absorbs dissolved food. It is an ascomycete, a sac fungus, because its spores form inside sacs after meiosis. It lives as single cells, as yeasts do."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the water fleas were milky on August 25, and how many times higher is that than on July 28?",
+   "rubric": [
+    {
+     "point": "126/300 = 42%.",
+     "accept": [
+      "42%",
+      "0.42"
+     ]
+    },
+    {
+     "point": "6/300 = 2%, so it is 21 times higher.",
+     "accept": [
+      "21 times"
+     ]
+    }
+   ],
+   "sample": "On August 25, $\\frac{126}{300} = 0.42$, or 42%. On July 28 it was $\\frac{6}{300} = 0.02$, or 2%. $\\frac{42}{2} = 21$ times higher.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       126,
+       300
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         6,
+         300
+        ]
+       },
+       "why": "That is the share on July 28."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much of each liter of water did the water fleas filter per day on each date? Assume that all of them filter like healthy ones.",
+   "rubric": [
+    {
+     "point": "July 28: 30 × 4 = 120 mL.",
+     "accept": [
+      "12% of each liter"
+     ]
+    },
+    {
+     "point": "August 25: 12 × 4 = 48 mL.",
+     "accept": [
+      "4.8% of each liter"
+     ]
+    }
+   ],
+   "sample": "On July 28, $30 \\times 4 = 120$ mL of each liter a day. On August 25, $12 \\times 4 = 48$ mL. Milky water fleas probably filter less, so the real drop is larger."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use your answer to explain the change in the algae. Then predict what may happen to the oxygen near the bottom when these algae die, and why.",
+   "rubric": [
+    {
+     "point": "Fewer water fleas ate the algae, so the algae multiplied.",
+     "accept": [
+      "less grazing, a bloom"
+     ]
+    },
+    {
+     "point": "Oxygen near the bottom falls, because bacteria use it as they break down the dead algae.",
+     "accept": [
+      "decomposers respire and use up oxygen"
+     ]
+    }
+   ],
+   "sample": "Much less water was filtered, so more algae survived and multiplied, from 900 to 14,000 cells per mL. When they die and sink, bacteria break them down and use up oxygen by respiration, so oxygen near the bottom falls."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A visitor suggests treating the lake with penicillin. Would it stop the parasite? Explain, and name one other effect that it could have.",
+   "rubric": [
+    {
+     "point": "No: penicillin blocks the building of peptidoglycan, and this fungus has a wall of chitin.",
+     "accept": [
+      "fungi have no peptidoglycan"
+     ]
+    },
+    {
+     "point": "It would select for resistant bacteria (or kill bacteria that the lake needs).",
+     "accept": [
+      "antibiotic resistance could spread",
+      "it would kill useful bacteria"
+     ]
+    }
+   ],
+   "sample": "No. Penicillin blocks the making of peptidoglycan, which fungi do not have. It would kill sensitive bacteria in the lake, some of them useful, and select for resistant ones."
+  }
+ ]
+}

@@ -352,16 +352,16 @@
       /* the cause line, read from the moment shown */
       function sgn(v, d){ var s = T.F(Math.abs(v), d); return (v < 0 ? '−' : '+') + s; }
       function words(p, isWin, isDry){
-        var tab = S.tab, N = int(p.N), g = Math.round(p.dNdt), parts;
+        var tab = S.tab, N = int(p.N), g = Math.round(p.dNdt);
         if(S.took && EX.takeaway[tab] && !S.winter && !S.drought && !(tab === 'log' && (S.N0 >= S.K / 2 || p.N < p.K * 0.95))){ cause.take(EX.takeaway[tab]); return; }
-        if(tab === 'exp') parts = [{ t: N + ' rabbits', role: 'n' }, { t: 'each adds ' + T.F(p.perCap, 2), role: 'pc' }, { t: '+' + int(g) + ' a year, speeding up', role: 'res' }];
-        else {
-          var level = Math.abs(p.perCap) < 0.005, f = p.N / p.K;
-          parts = [{ t: (isWin ? 'Winter kills half: ' : isDry && p.N > p.K * 1.02 ? 'Drought: ' : '') + N + ' of K ' + int(p.K), role: isWin ? 'win' : isDry && p.N > p.K * 1.02 ? 'dry' : 'n' },
-            { t: p.N <= 0 ? 'no rabbits' : level ? 'births = deaths' : p.perCap > 0 ? 'each adds ' + T.F(p.perCap, 2) : 'each loses ' + T.F(-p.perCap, 2), role: 'pc' },
-            { t: p.N <= 0 ? 'nothing to grow' : level ? 'levels off' : g === 0 ? 'almost level' : p.perCap < 0 ? sgn(g, 0) + ' a year, shrinking' : '+' + int(g) + ' a year' + (Math.abs(f - 0.5) < 0.026 ? ', the most' : f < 0.5 ? ', speeding up' : ', slowing'), role: 'res' }];
-        }
-        cause.set(parts);
+        var some = '[[n|' + N + (p.N === 1 ? ' rabbit' : ' rabbits') + ']]';
+        if(tab === 'exp'){ cause.say(some + ' each add [[pc|' + T.F(p.perCap, 2) + ' a year]], so the meadow gains [[res|' + int(g) + ' a year]]. More rabbits add more, so growth keeps speeding up.'); return; }
+        var level = Math.abs(p.perCap) < 0.005, f = p.N / p.K, dry = isDry && p.N > p.K * 1.02;
+        var why = isWin ? '[[win|The hard winter kills half.]] ' : dry ? '[[dry|The drought cut the food.]] ' : '', room = ' on land that feeds ' + int(p.K);
+        if(p.N <= 0) cause.say(why + 'No rabbits are left, so there is nothing to grow.');
+        else if(level) cause.say(why + some + room + ': births match deaths, so the number [[res|levels off]].');
+        else if(p.perCap < 0) cause.say(why + some + room + ': each loses [[pc|' + T.F(-p.perCap, 2) + ' a year]], so the meadow ' + (g === 0 ? 'is [[res|almost level]].' : 'loses [[res|' + int(-g) + ' a year]] and keeps shrinking.'));
+        else cause.say(why + some + room + ': each adds [[pc|' + T.F(p.perCap, 2) + ' a year]], so the meadow ' + (g === 0 ? 'is [[res|almost level]].' : 'gains [[res|' + int(g) + ' a year]]' + (Math.abs(f - 0.5) < 0.026 ? ', the most it can.' : f < 0.5 ? ', and growth is speeding up.' : ', and growth is slowing.')));
       }
       function aria(p){
         var s = EX.tabs[S.tab] + ': a meadow with ' + drawnCount(p.N) + ' rabbits drawn, one for every ' + PER + '. ' + (p.t == null ? '' : 'Year ' + Math.floor(p.t + 1e-9) + ', ') + int(p.N) + ' rabbits' + (S.tab === 'exp' ? '' : ' of a carrying capacity of ' + int(p.K)) + ', changing by ' + Math.round(p.dNdt) + ' a year. ';

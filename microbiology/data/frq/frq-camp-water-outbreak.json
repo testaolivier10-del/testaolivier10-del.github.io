@@ -1,0 +1,159 @@
+{
+ "id": "frq-camp-water-outbreak",
+ "type": "problem",
+ "points": 8,
+ "title": "Diarrhea at a summer camp",
+ "units": [
+  "eukaryotic-microbes"
+ ],
+ "topics": [
+  "protozoa",
+  "algae-slime-molds"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A camp on a lake",
+  "invented": true,
+  "text": "A camp of 48 children draws washing and drinking water from a stream and chlorinates it in a holding tank. No filter is fitted. Twelve children develop watery diarrhea in the same week. The health department samples the treated water and examines stool from the ill children. The camp also swims in the lake, where a bloom was reported three weeks earlier; the health guideline the county uses for the toxin is 1.0 micrograms per liter.",
+  "table": {
+   "caption": "What the health department found (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Treated water, 10 L",
+     "18 protozoan cysts"
+    ],
+    [
+     "Stool, ill children",
+     "cysts in 9 of 12; pear-shaped swimming cells in 4 of 12"
+    ],
+    [
+     "Lake, cells per mL",
+     "fallen from 700,000 three weeks ago to 40,000"
+    ],
+    [
+     "Lake, toxin",
+     "3.2 µg/L"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the stage the children swallowed and the stage that is making them ill, and explain how both come from one life cycle.",
+   "rubric": [
+    {
+     "point": "The cyst was swallowed; the trophozoite is the stage multiplying in the gut and causing symptoms.",
+     "accept": [
+      "cyst in, trophozoite causing illness"
+     ]
+    },
+    {
+     "point": "A swallowed cyst opens in the gut and releases feeding cells, and some of those later form cysts that are passed in the stool.",
+     "accept": [
+      "the cyst becomes the feeding stage, which later makes new cysts"
+     ]
+    }
+   ],
+   "sample": "The children swallowed cysts in the water. A cyst has a thick wall, does not feed and survives outside a host, so it is the stage that made the trip. In the gut it opens and releases trophozoites, which feed, multiply on the gut lining and cause the diarrhea. Some of those cells form new cysts, which are passed in the stool, which is why both stages belong to one cycle."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The camp chlorinated the water. Explain why that did not prevent the outbreak, and name one treatment that would have, with a reason.",
+   "rubric": [
+    {
+     "point": "Several protozoan cysts tolerate the chlorine doses used for drinking water, so chlorination leaves them able to infect.",
+     "accept": [
+      "the cyst wall resists chlorine at drinking water doses"
+     ]
+    },
+    {
+     "point": "Filtration (or boiling) would remove them, because a cyst about 10 micrometers across is held back by a fine filter and is killed by boiling.",
+     "accept": [
+      "a filter fine enough to stop a 10 micrometer cyst",
+      "boiling the water"
+     ]
+    }
+   ],
+   "sample": "Chlorine at the dose used for drinking water kills most bacteria but leaves several protozoan cysts intact, because the thick cyst wall protects the cell. A filter rated well below the size of a cyst, which is around 10 micrometers, would hold the cysts back, and boiling would kill them. Either step, added before or instead of chlorination, would have broken the route."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give the share of the camp that fell ill as a percentage, and the number of cysts per liter in the treated water. Show the arithmetic for the percentage.",
+   "rubric": [
+    {
+     "point": "12 of 48 is 25% of the camp.",
+     "accept": [
+      "25%"
+     ]
+    },
+    {
+     "point": "18 cysts in 10 L is 1.8 cysts per liter.",
+     "accept": [
+      "1.8 per liter"
+     ]
+    }
+   ],
+   "sample": "$\\frac{12}{48} \\times 100 = 25\\%$ of the camp fell ill. The treated water held $\\frac{18}{10} = 1.8$ cysts per liter, so a child drinking 2 L a day was swallowing a few cysts every day.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       12,
+       48
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         12,
+         36
+        ]
+       },
+       "why": "You compared the ill children with the well ones. A share of the camp divides by all 48 children."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The camp director points out that the lake count has fallen by more than nine tenths and asks to reopen swimming. Give your advice and the reason behind it.",
+   "rubric": [
+    {
+     "point": "Do not reopen yet: the toxin is 3.2 µg/L, more than three times the 1.0 µg/L guideline.",
+     "accept": [
+      "keep the lake closed while the toxin is above the guideline"
+     ]
+    },
+    {
+     "point": "Toxin released by cells that have died stays in the water, so a falling cell count does not mean the water is safe; reopen on repeat toxin measurements.",
+     "accept": [
+      "the cell count and the toxin are different measurements"
+     ]
+    }
+   ],
+   "sample": "Keep the lake closed. The toxin is 3.2 µg/L against a guideline of 1.0, so the water is still above the level the county accepts. A falling cell count is expected as a bloom collapses, and the toxin the dead cells released stays dissolved in the water, so clarity and cell counts are the wrong things to reopen on. Repeat the toxin measurement and reopen when it comes back below the guideline."
+  }
+ ]
+}

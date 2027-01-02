@@ -1,0 +1,72 @@
+{
+ "topic": "contractility-afterload",
+ "hook": "In a fright your heart can be pounding within a second or two. The same muscle, filled with the same blood, suddenly hits harder. Something has changed inside the cells.",
+ "prereq": [
+  {
+   "q": "A ventricle ejects more because it was filled more. What has changed?",
+   "options": [
+    "The starting length of its muscle",
+    "The amount of norepinephrine around it",
+    "The number of its cells"
+   ],
+   "correct": 0,
+   "why": "That is the Frank-Starling relationship, a move along one curve.",
+   "review": "frank-starling"
+  },
+  {
+   "q": "Which second messenger rises when norepinephrine binds a β1 receptor?",
+   "options": [
+    "cAMP",
+    "IP3",
+    "cGMP"
+   ],
+   "correct": 0,
+   "why": "β1 receptors work through a stimulating G protein that turns on the enzyme that makes cAMP.",
+   "review": "autonomic-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "contractility-afterload-curves",
+  "caption": "Filling moves the heart along a curve. Contractility moves it to another curve."
+ },
+ "chain": [
+  {
+   "cause": "Norepinephrine raises cAMP",
+   "effect": "more calcium enters and more is stored"
+  },
+  {
+   "cause": "More calcium reaches the filaments",
+   "effect": "the beat is stronger at the same stretch"
+  },
+  {
+   "cause": "Stroke volume rises and less blood stays behind",
+   "effect": "the ejection fraction goes up"
+  },
+  {
+   "cause": "A higher afterload does the opposite",
+   "effect": "the muscle shortens less, and more blood stays behind"
+  }
+ ],
+ "ideas": [
+  "<b>Contractility:</b> strength at a given stretch and load. It is mostly about calcium.",
+  "<b>Afterload:</b> what the ventricle pushes against. More afterload, less stroke volume, higher ESV.",
+  "Wall stress = pressure × radius / (2 × thickness).",
+  "<b>Sympathetic:</b> faster and stronger. <b>Parasympathetic:</b> slower, with little effect on ventricular force.",
+  "At rest the parasympathetic brake is on: about 65 instead of about 100 beats per minute."
+ ],
+ "misconception": {
+  "wrong": "If stroke volume goes up, contractility must have gone up.",
+  "right": "Stroke volume also rises with more filling or a lower load. Contractility means more force with both of those unchanged."
+ },
+ "check": [
+  "hph-contractility-afterload-1",
+  "hph-contractility-afterload-2",
+  "hph-contractility-afterload-3",
+  "hph-contractility-afterload-4",
+  "hph-contractility-afterload-6",
+  "hph-contractility-afterload-8",
+  "hph-contractility-afterload-10",
+  "hph-contractility-afterload-11"
+ ],
+ "summary": "Stroke volume depends on three things. Preload is the stretch before the beat. Afterload is the load it works against. Contractility is the strength of the muscle itself. Sympathetic nerves raise calcium in the cells, so the heart beats faster, harder and relaxes sooner. Parasympathetic nerves mainly slow the SA and AV nodes, and they hold the resting rate well below the node's own."
+}

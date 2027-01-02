@@ -1,0 +1,72 @@
+{
+ "topic": "pi3k-akt",
+ "hook": "In the 1960s scientists took soil from Easter Island, known as Rapa Nui. A bacterium in it made a compound that they named rapamycin. Years later it led to the protein that tells nearly every cell in your body when to grow.",
+ "prereq": [
+  {
+   "q": "What does insulin do to its receptor, a tyrosine kinase?",
+   "options": [
+    "It makes the two halves put phosphates on each other",
+    "It pulls the receptor into the nucleus",
+    "It cuts the receptor off the cell"
+   ],
+   "correct": 0,
+   "why": "The phosphates are landing sites, and PI3K uses one of them.",
+   "review": "rtk-ras-mapk"
+  },
+  {
+   "q": "Which enzyme cuts PIP<sub>2</sub> to release IP<sub>3</sub>?",
+   "options": [
+    "Phospholipase C",
+    "Adenylyl cyclase",
+    "PKA"
+   ],
+   "correct": 0,
+   "why": "PI3K uses the same lipid in another way: it adds a phosphate and leaves it in the membrane.",
+   "review": "gpcr-signaling"
+  }
+ ],
+ "figure": {
+  "figure": "pi3k-akt-membrane",
+  "caption": "Yellow heads are PIP<sub>3</sub>. No PIP<sub>3</sub>, no landing."
+ },
+ "chain": [
+  {
+   "cause": "Insulin or a growth factor turns on its receptor",
+   "effect": "PI3K comes to the membrane"
+  },
+  {
+   "cause": "PI3K adds a phosphate to PIP<sub>2</sub>",
+   "effect": "PIP<sub>3</sub> appears on the inner face"
+  },
+  {
+   "cause": "Akt lands on PIP<sub>3</sub> with its PH domain",
+   "effect": "other kinases at the membrane turn it on"
+  },
+  {
+   "cause": "Akt switches off the TSC complex",
+   "effect": "mTORC1 is free, and the cell grows if amino acids are there"
+  }
+ ],
+ "ideas": [
+  "PI3K makes PIP<sub>3</sub>. <b>PTEN</b> removes it. The level is a balance.",
+  "A <b>PH domain</b> lets a protein land on such lipids.",
+  "<b>Akt</b>: sugar gates out, growth on, cell death held back.",
+  "Akt blocks the TSC complex, and the TSC complex blocks <b>mTORC1</b>. Two blocks make a \"go\".",
+  "mTORC1 needs a growth signal <i>and</i> amino acids. Rapamycin blocks it."
+ ],
+ "misconception": {
+  "wrong": "PIP<sub>3</sub> and IP<sub>3</sub> are the same messenger.",
+  "right": "PIP<sub>3</sub> is a lipid that stays in the membrane as a landing site. IP<sub>3</sub> is a small piece that floats to the ER and releases calcium."
+ },
+ "check": [
+  "cel-pi3k-akt-1",
+  "cel-pi3k-akt-2",
+  "cel-pi3k-akt-4",
+  "cel-pi3k-akt-6",
+  "cel-pi3k-akt-8",
+  "cel-pi3k-akt-10",
+  "cel-pi3k-akt-12",
+  "cel-pi3k-akt-17"
+ ],
+ "summary": "PI3K marks the membrane with PIP<sub>3</sub>, and PTEN wipes the mark away. Akt lands on it, is turned on, and tells the cell to take in sugar, grow and stay alive. It frees mTORC1 by blocking its brake, the TSC complex. Blocks and mutants show who acts above whom."
+}

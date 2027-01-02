@@ -1,0 +1,732 @@
+{
+ "stimuli": {
+  "catalytic-strategies-s1": {
+   "kind": "quantitative",
+   "title": "An enzyme with a narrow comfort zone",
+   "text": "An enzyme needs two side chains, each in one form. The first, with p<i>K</i><sub>a</sub> 4.8, attacks the substrate. The second, with p<i>K</i><sub>a</sub> 7.4, takes part in the next step. The two groups act independently, and nothing else changes with pH.",
+   "invented": true,
+   "table": {
+    "caption": "Speed at different pH values (invented data for practice)",
+    "cols": [
+     "pH",
+     "Speed (% of the ideal)"
+    ],
+    "rows": [
+     [
+      "4.0",
+      "14"
+     ],
+     [
+      "5.0",
+      "61"
+     ],
+     [
+      "6.0",
+      "90"
+     ],
+     [
+      "7.0",
+      "71"
+     ],
+     [
+      "8.0",
+      "20"
+     ],
+     [
+      "9.0",
+      "2"
+     ]
+    ]
+   }
+  },
+  "catalytic-strategies-s2": {
+   "kind": "quantitative",
+   "title": "Metal ions and water",
+   "text": "A metal ion pulls electrons from the water molecule bound to it, so the water loses a proton more easily. What is left, OH<sup>−</sup>, is a much better nucleophile than water.",
+   "source": "Published constants at 25 °C, rounded",
+   "table": {
+    "caption": "How easily bound water loses a proton",
+    "cols": [
+     "Where the water is bound",
+     "p<i>K</i><sub>a</sub> of the water"
+    ],
+    "rows": [
+     [
+      "Ca<sup>2+</sup> in water",
+      "12.7"
+     ],
+     [
+      "Mg<sup>2+</sup> in water",
+      "11.4"
+     ],
+     [
+      "Zn<sup>2+</sup> in water",
+      "9.0"
+     ],
+     [
+      "Zn<sup>2+</sup> in carbonic anhydrase",
+      "7.0"
+     ]
+    ]
+   }
+  },
+  "catalytic-strategies-s3": {
+   "kind": "quantitative",
+   "title": "Testing side chains one at a time",
+   "text": "An enzyme cuts an ester. Each mutant has one side chain replaced. Imidazole is a small molecule with the same ring as the side chain of histidine. All mutants fold normally and bind the substrate about equally well.",
+   "invented": true,
+   "table": {
+    "caption": "Speeds of the enzyme and three mutants (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Speed (per second)",
+     "Speed with imidazole added"
+    ],
+    "rows": [
+     [
+      "Unchanged",
+      "90",
+      "91"
+     ],
+     [
+      "Cys → Ala",
+      "0.0002",
+      "0.0002"
+     ],
+     [
+      "His → Ala",
+      "0.030",
+      "6.0"
+     ],
+     [
+      "Asn → Ala",
+      "4.5",
+      "4.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-catalytic-strategies-1",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in covalent catalysis?",
+   "options": [
+    "The substrate is bound by weak interactions alone",
+    "A covalent bond inside the enzyme is cut for good",
+    "Two substrates join while the enzyme holds them close by weak contacts",
+    "Part of the substrate bonds to the enzyme for a moment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One hard step becomes two easier ones.",
+    "options": [
+     "That is how nearly every substrate is held. The word \"covalent\" points to something more.",
+     "The enzyme must end each round as it began.",
+     "No bond to the enzyme forms in that case.",
+     "Right: an intermediate forms on a side chain, and a second step frees it."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-2",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which side chain can most easily both give and take a proton at pH 7?",
+   "options": [
+    "Lysine",
+    "Histidine",
+    "Aspartate",
+    "Serine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A group switches easily when its p<i>K</i><sub>a</sub> is close to the pH.",
+    "options": [
+     "Its p<i>K</i><sub>a</sub> in water is about 10.5, so near pH 7 it nearly always holds its proton.",
+     "Right: its p<i>K</i><sub>a</sub> of about 6 lies close to neutral, so both forms are common.",
+     "Its p<i>K</i><sub>a</sub> in water is near 4, so near pH 7 it has nearly always lost its proton.",
+     "Its OH loses a proton only at very high pH unless a neighbor helps."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-3",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which forms does the enzyme need?",
+   "stimulus": "catalytic-strategies-s1",
+   "options": [
+    "The first group without its proton and the second with it",
+    "The first group with its proton and the second without it",
+    "Both groups with their protons on",
+    "Both groups without their protons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rising side belongs to a group that must lose its proton. The falling side belongs to one that must keep it.",
+    "options": [
+     "Right: speed rises as the first group loses its proton and falls as the second one does.",
+     "At most about 0.2% of the enzyme would be in that form at any pH, far from the 90% seen here.",
+     "Then the speed would be highest at pH 4 and only fall from there.",
+     "Then the speed would keep rising and level off above pH 8."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-4",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what pH is the enzyme fastest?",
+   "stimulus": "catalytic-strategies-s1",
+   "why": {
+    "correct": "The best point lies halfway between the two p<i>K</i><sub>a</sub> values: $\\frac{4.8 + 7.4}{2} = 6.1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      4.8,
+      7.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.4,
+        4.8
+       ]
+      },
+      "why": "That is the distance between the two values. Take their average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-5",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What share of the enzyme is in the working form at pH 5.8? Give a percent.",
+   "stimulus": "catalytic-strategies-s1",
+   "why": {
+    "correct": "First group without its proton: $\\frac{10}{11} = 0.909$. Second group with its proton: $\\frac{1}{1 + 10^{-1.6}} = 0.975$. Both at once: $0.909 \\times 0.975 = 0.89$, or 89%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "fractionBase",
+         "args": [
+          5.8,
+          4.8
+         ]
+        },
+        {
+         "fn": "fractionAcid",
+         "args": [
+          5.8,
+          7.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionBase",
+         "args": [
+          5.8,
+          4.8
+         ]
+        }
+       ]
+      },
+      "why": "That covers the first group. Multiply by the share of the second group that keeps its proton."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-6",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The second group is changed to one that cannot hold a proton at all. What will the curve look like?",
+   "stimulus": "catalytic-strategies-s1",
+   "options": [
+    "The same curve, moved up by 2.6 pH units",
+    "A mirror image, falling at low pH and rising at high pH",
+    "Much lower, and with no fall at high pH",
+    "Higher everywhere, since one group is no longer needed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Remove a group and you lose both its help and its side of the curve.",
+    "options": [
+     "Nothing in this change shifts the p<i>K</i><sub>a</sub> of the first group.",
+     "The first group still needs to lose its proton, so the low end still rises.",
+     "Right: the group that caused the fall is gone, and so is its help.",
+     "The group did a job. Losing it slows the enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-7",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the zinc-bound water in carbonic anhydrase is OH<sup>−</sup> at pH 7.4?",
+   "stimulus": "catalytic-strategies-s2",
+   "why": {
+    "correct": "The ratio is $10^{0.4} = 2.5$, and $\\frac{2.5}{3.5} = 72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.4,
+        7.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          7.4,
+          7.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that still holds the proton. The pH is above the pKa, so OH− is the larger share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-8",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At pH 7.4, how many times larger is that share than for zinc in plain water?",
+   "stimulus": "catalytic-strategies-s2",
+   "why": {
+    "correct": "In plain water, $\\frac{1}{1 + 10^{1.6}} = 2.5\\%$. Then $\\frac{71.5}{2.45} = 29$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.4,
+        7.0
+       ]
+      },
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.4,
+        9.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "The pKa values differ by 2, so the ratios OH−/water differ 100 times. The shares differ less, because the larger one is already near its limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-9",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would calcium be a poor choice for this job?",
+   "stimulus": "catalytic-strategies-s2",
+   "options": [
+    "Calcium has no positive charge to offer",
+    "Its bound water keeps its proton at neutral pH",
+    "It turns its bound water into OH<sup>−</sup> too early, long before CO<sub>2</sub> arrives",
+    "It is too small to hold a water molecule"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Zinc is smaller than calcium and pulls harder on electrons, so its water gives up a proton more easily.",
+    "options": [
+     "Ca<sup>2+</sup> has the same charge as zinc.",
+     "Right: with a p<i>K</i><sub>a</sub> of 12.7, almost none of the water is OH<sup>−</sup> at pH 7.4.",
+     "A p<i>K</i><sub>a</sub> of 12.7 means the reverse at neutral pH.",
+     "Calcium is larger than zinc, and it holds several water molecules."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-10",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to carbonic anhydrase if the pH falls from 7.4 to 6.0?",
+   "stimulus": "catalytic-strategies-s2",
+   "options": [
+    "It speeds up, because more protons are around to react",
+    "It keeps the same speed, because the zinc stays bound",
+    "It stops, because the zinc falls out at pH 6.0",
+    "It slows down, because less of its zinc carries OH<sup>−</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One unit below the p<i>K</i><sub>a</sub>, only 1 in 11 has lost the proton.",
+    "options": [
+     "The reaction needs OH<sup>−</sup> on the zinc, and protons remove it.",
+     "The zinc stays, but its water changes form.",
+     "Nothing in the table is about losing the zinc.",
+     "Right: the share falls from about 72% to about 9%."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-11",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times slower is the His mutant than the unchanged enzyme, without imidazole?",
+   "stimulus": "catalytic-strategies-s3",
+   "why": {
+    "correct": "$\\frac{90}{0.030} = 3000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      0.03
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        6
+       ]
+      },
+      "why": "That uses the speed with imidazole. The question is about the mutant without it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-12",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the effect of imidazole tell you?",
+   "stimulus": "catalytic-strategies-s3",
+   "options": [
+    "The histidine works by moving protons, and a loose ring can partly do that",
+    "Imidazole turns the alanine back into a histidine",
+    "Imidazole speeds up the ester cutting without any enzyme",
+    "The histidine holds the enzyme in its folded shape"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rescue by a small copy of the lost side chain is good evidence for what that side chain does.",
+    "options": [
+     "Right: imidazole fits in the gap and gives back 200 times of the 3000 that were lost.",
+     "The sequence does not change. The loose ring stands in for the missing one.",
+     "Then the other rows would rise too, and they do not.",
+     "All mutants fold normally, and a loose ring would not repair a fold."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-13",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When the unchanged enzyme is stopped in mid-reaction, part of the substrate is found bonded to it. The Cys mutant never shows this. What is the best reading?",
+   "stimulus": "catalytic-strategies-s3",
+   "options": [
+    "The cysteine gives a proton to the leaving group",
+    "The cysteine forms a disulfide with the substrate",
+    "The sulfur of the cysteine attacks the substrate",
+    "The cysteine binds a metal ion that the enzyme needs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A trapped enzyme-substrate bond is the signature of covalent catalysis.",
+    "options": [
+     "That would not leave a covalent bond between enzyme and substrate.",
+     "The substrate is an ester, and no second sulfur is mentioned.",
+     "Right: Cys is the nucleophile, and the bonded piece is the covalent intermediate.",
+     "No metal is involved in the data, and it would not explain the bonded piece."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-14",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Asn side chain never gains or loses a proton here. Which role fits its row?",
+   "stimulus": "catalytic-strategies-s3",
+   "options": [
+    "It is the nucleophile that attacks the ester bond",
+    "It acts as a general base",
+    "It plays no part in the reaction",
+    "It steadies the peak with a hydrogen bond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Twenty times slower is about 7 kJ/mol, the size of one hydrogen bond.",
+    "options": [
+     "Losing the nucleophile costs far more, as the Cys row shows.",
+     "A base has to take a proton, and Asn does not.",
+     "Speed drops 20 times without it.",
+     "Right: a 20-fold loss fits one lost hydrogen bond."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-15",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the role of each group.",
+   "why": {
+    "correct": "Follow the protons for acid and base. Follow the electron pair for the nucleophile."
+   },
+   "specific": {
+    "frame": "A Glu side chain takes a proton from water, so it acts as a ___. The water oxygen then attacks a C=O carbon, so it is the ___. A Lys side chain hands a proton to the piece that leaves, so it acts as a ___.",
+    "slots": {
+     "a": {
+      "label": "Glu",
+      "options": [
+       "general base",
+       "general acid",
+       "nucleophile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An acid gives a proton. Glu takes one here.",
+       "2": "The attack on carbon comes from the water oxygen."
+      }
+     },
+     "b": {
+      "label": "Water oxygen",
+      "options": [
+       "nucleophile",
+       "leaving group",
+       "general acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The leaving group is the piece that departs from the carbon.",
+       "2": "The water loses a proton to Glu, but its job in the attack is to bring electrons to carbon."
+      }
+     },
+     "c": {
+      "label": "Lys",
+      "options": [
+       "general acid",
+       "general base",
+       "metal ion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A base takes a proton. Lys gives one here.",
+       "2": "Lys is a side chain. It does carry a positive charge while it holds its proton."
+      }
+     }
+    },
+    "model": "Glu acts as a general base, the water oxygen is the nucleophile, and Lys acts as a general acid by giving a proton."
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-16",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A Lys has a p<i>K</i><sub>a</sub> of 10.5 in water but 6.5 in a certain pocket. It can attack only without its extra proton. Write the setup for the share that can attack at pH 7.5 in the pocket. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1}{1 + 10^{-1}} = 0.91$. In water at the same pH the share would be about 0.001."
+   },
+   "setup": {
+    "answer": "1/(1 + 10^(6.5 - 7.5))",
+    "mistakes": [
+     {
+      "expr": "1/(1 + 10^(7.5 - 6.5))",
+      "why": "That is the share that still holds the proton. For the form without it, the exponent is pKa − pH."
+     },
+     {
+      "expr": "1/(1 + 10^(10.5 - 7.5))",
+      "why": "That uses the value in water. The pocket has changed the pKa to 6.5."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "fractionBase",
+      "args": [
+       7.5,
+       6.5
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-17",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What could lower the p<i>K</i><sub>a</sub> of that Lys from 10.5 to 6.5?",
+   "options": [
+    "A negatively charged Asp right next to it",
+    "A positively charged Arg right next to it",
+    "Contact with plenty of water around it",
+    "A higher concentration of enzyme in the tube"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Anything that makes the charged form less comfortable pushes the proton off. An oily pocket does it too.",
+    "options": [
+     "That would hold the positive form in place and raise the p<i>K</i><sub>a</sub>.",
+     "Right: two positive charges repel, so the Lys gives up its proton more easily.",
+     "Then it would behave as it does in water, with a p<i>K</i><sub>a</sub> near 10.5.",
+     "The p<i>K</i><sub>a</sub> depends on the surroundings of the group, not on how much enzyme there is."
+    ]
+   }
+  },
+  {
+   "id": "bch-catalytic-strategies-18",
+   "unit": "enzyme-mechanisms",
+   "topic": "catalytic-strategies",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can a bound metal ion do in an active site? Select all that apply.",
+   "options": [
+    "Steady a negative charge that builds up in the transition state",
+    "Raise the p<i>K</i><sub>a</sub> of a bound water so that it keeps its protons",
+    "Hold two parts of the substrate at the right angle",
+    "Supply a carbon chain that is added to the substrate"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Charge, position and electrons are the three things a metal ion offers.",
+    "options": [
+     "Right: opposite charges attract.",
+     "Not right: it lowers the p<i>K</i><sub>a</sub>, so the water gives up a proton.",
+     "Right: a metal ion has several positions for partners, in fixed directions.",
+     "Not right: a metal ion is a single atom."
+    ]
+   }
+  }
+ ]
+}

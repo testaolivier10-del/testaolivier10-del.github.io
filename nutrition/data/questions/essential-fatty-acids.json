@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "essential-fatty-acids-s1": {
+   "kind": "quantitative",
+   "title": "Four diets for young rats",
+   "text": "Young rats get the same kcal, protein and vitamins for ten weeks. Just the kind of fat differs.",
+   "invented": true,
+   "table": {
+    "caption": "After ten weeks (invented data for practice)",
+    "cols": [
+     "Diet",
+     "Weight gain (g)",
+     "Skin"
+    ],
+    "rows": [
+     [
+      "No fat",
+      "92",
+      "scaly"
+     ],
+     [
+      "Beef fat with its linoleic acid removed",
+      "95",
+      "scaly"
+     ],
+     [
+      "Olive oil with its linoleic acid removed",
+      "94",
+      "scaly"
+     ],
+     [
+      "No fat, plus a small spoon of linoleic acid",
+      "168",
+      "smooth"
+     ]
+    ]
+   }
+  },
+  "essential-fatty-acids-s2": {
+   "kind": "quantitative",
+   "title": "Omega-3 fatty acids in foods",
+   "text": "The Adequate Intake (AI) of alpha-linolenic acid is 1.6 g a day for men and 1.1 g for women. There is no AI for EPA and DHA.",
+   "source": "Rounded from the omega-3 fact sheet of the NIH Office of Dietary Supplements",
+   "table": {
+    "caption": "Omega-3 fatty acids in a serving",
+    "cols": [
+     "Food",
+     "Alpha-linolenic acid (g)",
+     "EPA + DHA (g)"
+    ],
+    "rows": [
+     [
+      "Chia seeds, 1 oz",
+      "5.1",
+      "0"
+     ],
+     [
+      "Walnuts, 1 oz",
+      "2.6",
+      "0"
+     ],
+     [
+      "Canola oil, 1 tablespoon",
+      "1.3",
+      "0"
+     ],
+     [
+      "Salmon, farmed, cooked, 3 oz",
+      "0.1",
+      "1.8"
+     ],
+     [
+      "Light tuna, canned, 3 oz",
+      "0",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  "essential-fatty-acids-s3": {
+   "kind": "quantitative",
+   "title": "A large trial of fish oil",
+   "text": "In the VITAL trial, 25,871 US adults without known heart disease or cancer took omega-3 capsules or a placebo for about five years.",
+   "source": "Manson and others, New England Journal of Medicine, 2019",
+   "table": {
+    "caption": "Results of the main test",
+    "cols": [
+     "Group",
+     "People",
+     "Heart attack, stroke or death from heart and vessel disease"
+    ],
+    "rows": [
+     [
+      "Omega-3 capsules",
+      "12,933",
+      "386"
+     ],
+     [
+      "Placebo",
+      "12,938",
+      "419"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-essential-fatty-acids-1",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two fatty acids are essential for humans?",
+   "options": [
+    "Oleic acid and stearic acid",
+    "EPA, DHA and arachidonic acid",
+    "Palmitic acid and cholesterol",
+    "Linoleic and alpha-linolenic acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One belongs to the omega-6 group and one to the omega-3 group.",
+    "options": [
+     "The body makes both from other fuel.",
+     "The body can make some of these from alpha-linolenic acid, though slowly.",
+     "The body makes both, and cholesterol is not a fatty acid.",
+     "Right: human cells cannot place the double bonds these two need."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-2",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third diet add to the story?",
+   "stimulus": "essential-fatty-acids-s1",
+   "options": [
+    "Unsaturated fat is harmful to young rats",
+    "Oleic acid cannot do the job of linoleic acid",
+    "Rats need fat from animals and plants together",
+    "The rats needed more energy to grow well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Being unsaturated is not enough. The place of the double bonds counts.",
+    "options": [
+     "These rats did no worse than the ones without fat.",
+     "Right: olive oil is rich in oleic acid, and the skin stayed scaly.",
+     "Neither source helped here once linoleic acid was gone.",
+     "All four diets had the same kcal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-3",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was it important to keep the kcal the same in all four diets?",
+   "stimulus": "essential-fatty-acids-s1",
+   "options": [
+    "Otherwise lower weight could come from less energy",
+    "Rats do not eat food without fat",
+    "Fat has no kcal in rats",
+    "Linoleic acid gives more kcal than other fatty acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair trial changes one thing.",
+    "options": [
+     "Right: with equal kcal, the kind of fat is what differs.",
+     "They ate all four diets.",
+     "A gram of fat gives about 9 kcal in rats too.",
+     "It gives about the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-4",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was the weight gain higher with linoleic acid than with no fat?",
+   "stimulus": "essential-fatty-acids-s1",
+   "why": {
+    "correct": "$\\frac{168 - 92}{92} \\times 100 = 83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      92,
+      168
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        92,
+        168
+       ]
+      },
+      "why": "That is one gain as a share of the other. Divide the difference by the starting value, 92."
+     },
+     {
+      "value": 76,
+      "why": "That is the difference in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-5",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The scaly rats now get soybean oil instead. What would you expect?",
+   "stimulus": "essential-fatty-acids-s1",
+   "options": [
+    "No change, because the damage to the skin is lasting",
+    "No change, because soybean oil comes from a plant",
+    "Smooth skin again after some weeks",
+    "Even slower growth, because the oil is unsaturated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bringing the missing nutrient back is one more test of the idea.",
+    "options": [
+     "The lack is new, and skin renews itself.",
+     "Plants are the best source of linoleic acid.",
+     "Right: about half of soybean oil is linoleic acid.",
+     "What they lacked is an unsaturated fatty acid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-6",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the AI for men is in 1 tablespoon of canola oil?",
+   "stimulus": "essential-fatty-acids-s2",
+   "why": {
+    "correct": "$\\frac{1.3}{1.6} \\times 100 = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.3,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.6,
+        1.3
+       ]
+      },
+      "why": "Divide the amount in the food by the AI."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.3,
+        1.1
+       ]
+      },
+      "why": "That uses the AI for women, 1.1 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-7",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the plant foods in the table have in common?",
+   "stimulus": "essential-fatty-acids-s2",
+   "options": [
+    "They hold no omega-3 fatty acids",
+    "They hold more EPA and DHA than fish",
+    "They bring alpha-linolenic acid and no EPA or DHA",
+    "They hold too little omega-3 to matter in a diet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"High in omega-3\" can mean two quite different things.",
+    "options": [
+     "All three hold alpha-linolenic acid, which is one.",
+     "The last column is 0 for all three.",
+     "Right: EPA and DHA come from algae and from the fish that live on them.",
+     "One ounce of walnuts is above the AI for an adult."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-8",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult eats no fish and no other animal food. Which choice would bring DHA directly?",
+   "stimulus": "essential-fatty-acids-s2",
+   "options": [
+    "More chia seeds",
+    "Oil made from algae",
+    "More olive oil",
+    "Sunflower oil"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fish do not make most of their EPA and DHA. They collect it.",
+    "options": [
+     "They bring alpha-linolenic acid. The body turns very little of it into DHA.",
+     "Right: algae make DHA, and fish get it from them.",
+     "It is mostly oleic acid.",
+     "It is rich in linoleic acid, an omega-6."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-9",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio, capsules compared with placebo? Give two decimals.",
+   "stimulus": "essential-fatty-acids-s3",
+   "why": {
+    "correct": "$\\frac{386/12{,}933}{419/12{,}938} = \\frac{2.98\\%}{3.24\\%} = 0.92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      386,
+      12933,
+      419,
+      12938
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        419,
+        12938,
+        386,
+        12933
+       ]
+      },
+      "why": "You put the placebo group on top. The capsules are compared with the placebo."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-10",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many fewer events per 1,000 people did the capsule group have?",
+   "stimulus": "essential-fatty-acids-s3",
+   "why": {
+    "correct": "$32.4 - 29.8 = 2.5$ per 1,000 over five years (2.54 before rounding)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "ratePer",
+       "args": [
+        419,
+        12938,
+        1000
+       ]
+      },
+      {
+       "fn": "ratePer",
+       "args": [
+        386,
+        12933,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is the difference in events in the whole trial. Turn each group into a rate per 1,000 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-11",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The range that fits the data for the risk ratio ran from 0.80 to 1.06. What is the fairest summary?",
+   "stimulus": "essential-fatty-acids-s3",
+   "options": [
+    "Fish oil was proven to prevent heart attacks",
+    "Fish oil was proven to be harmful",
+    "The trial was too small to say anything about fish oil or the heart",
+    "No clear benefit, and a large one is unlikely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trials in other groups of people and with other products gave mixed results.",
+    "options": [
+     "The range includes 1, which means no effect.",
+     "The result leans the other way, and the range includes 1.",
+     "With 25,871 people, it rules out a large effect.",
+     "Right: the data fit anything from a 20% lower to a 6% higher risk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-12",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Count from the far end.",
+   "why": {
+    "correct": "Omega is the last letter of the Greek alphabet, and here it means the last carbon."
+   },
+   "specific": {
+    "frame": "Linoleic acid has 18 carbons and double bonds at carbons 9 and 12, counted from the acid end. Its first double bond from the other end is ___ carbons in, so it is an ___ fatty acid.",
+    "slots": {
+     "a": {
+      "label": "Count",
+      "options": [
+       "6",
+       "12",
+       "9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the count from the acid end. Take 18 minus 12.",
+       "2": "That is where the other double bond sits."
+      }
+     },
+     "b": {
+      "label": "Family",
+      "options": [
+       "omega-6",
+       "omega-3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Alpha-linolenic acid has a third double bond at carbon 15, and 18 minus 15 is 3."
+      }
+     }
+    },
+    "model": "Its first double bond from the other end is 6 carbons in, so it is an omega-6 fatty acid."
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-13",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a person turns 5% of alpha-linolenic acid into EPA. How many grams of alpha-linolenic acid would give 0.4 g of EPA?",
+   "why": {
+    "correct": "$\\frac{0.4}{0.05} = 8$ g. That is five times the AI for men, so it is simpler to eat EPA itself."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.4,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        0.05
+       ]
+      },
+      "why": "You took 5% of the EPA. Here 0.4 g is the 5%, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-14",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Aspirin blocks the enzyme that turns arachidonic acid into certain eicosanoids. Which effect follows?",
+   "options": [
+    "Blood clots less easily",
+    "The body makes linoleic acid",
+    "Fat can no longer be absorbed",
+    "Arachidonic acid becomes essential for the first time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fewer of these signals also means less pain and fever.",
+    "options": [
+     "Right: one of these eicosanoids tells blood platelets, the cell pieces that start a clot, to stick together.",
+     "No human enzyme can do that, with or without aspirin.",
+     "Eicosanoids are not needed for that.",
+     "The enzyme uses arachidonic acid. It does not make it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-15",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are signs of too little essential fat over a long time? Select all that apply.",
+   "options": [
+    "Dry, scaly skin",
+    "Slow growth in infants",
+    "Loose teeth and bleeding gums",
+    "A swelling at the front of the neck"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "It is rare in healthy adults, since body fat holds months of linoleic acid.",
+    "options": [
+     "Right: linoleic acid is part of the layer that keeps water in the skin.",
+     "Right: new cells need membranes, and membranes need these fatty acids.",
+     "Not right: that points to a lack of vitamin C.",
+     "Not right: that points to a lack of iodine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-16",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are fair to the evidence? Select all that apply.",
+   "options": [
+    "Omega-6 fatty acids are harmful and should be avoided",
+    "Fish oil capsules can do the same as a meal with fish",
+    "More omega-3 is better at any dose",
+    "Adults who eat fish have less heart disease on average"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Food, capsules and prescription products are three different questions.",
+    "options": [
+     "Not right: linoleic acid is essential, and people who eat more of it do not have more heart disease.",
+     "Not right: a meal brings protein and other nutrients and replaces another food. Capsules have mostly disappointed in trials.",
+     "Not right: at high doses, trials found a higher risk of an irregular heartbeat.",
+     "Right: this comes mostly from cohort studies, so other habits may explain a part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-essential-fatty-acids-17",
+   "unit": "lipids",
+   "topic": "essential-fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For six weeks an invented patient has been fed by vein with sugar, amino acids, vitamins and minerals. The skin is now dry and scaly. What is most likely missing?",
+   "options": [
+    "Cholesterol, which comes from animal foods",
+    "Linoleic acid",
+    "Fiber, which keeps the skin smooth",
+    "Stearic acid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Today an oil mixture is part of feeding by vein, and this has become rare.",
+    "options": [
+     "The body makes its own cholesterol.",
+     "Right: the mixture had no fat at all.",
+     "Fiber stays in the gut and does no such job.",
+     "The body can make it from sugar."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "second-order-linear",
+ "hook": "A car wheel hits a bump. The spring pushes it back, and the shock absorber takes the energy out. If the absorber is worn out, the car bounces on and on. If it is too stiff, the wheel comes back too late for the next bump. In between there is a best setting. You find it with a quadratic equation.",
+ "prereq": [
+  {
+   "q": "Find $y''$ for $y = e^{-3x}$.",
+   "options": [
+    "$9e^{-3x}$",
+    "$-9e^{-3x}$",
+    "$-3e^{-3x}$"
+   ],
+   "correct": 0,
+   "why": "Each derivative brings down $-3$.",
+   "review": "higher-derivatives"
+  },
+  {
+   "q": "When does $ar^2 + br + c = 0$ have no real solution?",
+   "options": [
+    "when $b^2 - 4ac \\lt 0$",
+    "when $b^2 - 4ac = 0$",
+    "when $c \\lt 0$"
+   ],
+   "correct": 0,
+   "why": "The discriminant stands under the root.",
+   "review": "partial-fractions-quadratic"
+  }
+ ],
+ "figure": {
+  "figure": "second-order-linear-three-dampers",
+  "caption": "Blue swings, green comes back fastest without crossing 0, orange creeps."
+ },
+ "chain": [
+  {
+   "cause": "Try y = e to the power rx",
+   "effect": "each derivative becomes a factor r"
+  },
+  {
+   "cause": "The exponential cancels",
+   "effect": "a quadratic equation for r is left"
+  },
+  {
+   "cause": "Look at its discriminant",
+   "effect": "two real roots, one double root, or none"
+  },
+  {
+   "cause": "Choose the pair of solutions for this case",
+   "effect": "two conditions fix the two constants"
+  }
+ ],
+ "ideas": [
+  "Two real roots: $y = c_1e^{r_1x} + c_2e^{r_2x}$.",
+  "Double root $r$: $y = (c_1 + c_2x)e^{rx}$.",
+  "No real root: $y = e^{\\alpha x}(c_1\\cos\\beta x + c_2\\sin\\beta x)$ with $\\alpha = -\\frac{b}{2a}$ and $\\beta = \\frac{\\sqrt{4ac - b^2}}{2a}$.",
+  "Spring: no swing if $c^2 \\ge 4mk$."
+ ],
+ "misconception": {
+  "wrong": "The stronger the damping, the faster the wheel comes to rest.",
+  "right": "Up to a point. Beyond critical damping the damper also slows the way back. The fastest return without a swing is at the border."
+ },
+ "check": [
+  "ccl-second-order-linear-9",
+  "ccl-second-order-linear-1",
+  "ccl-second-order-linear-2",
+  "ccl-second-order-linear-3",
+  "ccl-second-order-linear-5",
+  "ccl-second-order-linear-6",
+  "ccl-second-order-linear-7",
+  "ccl-second-order-linear-11"
+ ],
+ "summary": "For a second-order linear equation with constant numbers and right side 0, try an exponential function. You get a quadratic equation. Two real roots give two exponentials, a double root gives an extra factor x, and no real root gives a swing with an exponential envelope. Two conditions fix the two constants."
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding vectors — College Physics Notes | LevlPrep</title>
+<meta name="description" content="A desert ant leaves its nest, zigzags over hot sand for ten minutes, finds a dead beetle and then runs straight home.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/vector-addition.html">
+<meta property="og:title" content="Adding vectors — College Physics Notes | LevlPrep">
+<meta property="og:description" content="A desert ant leaves its nest, zigzags over hot sand for ten minutes, finds a dead beetle and then runs straight home.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/vector-addition.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/vector-addition.html#reading",
+      "name": "Adding vectors",
+      "url": "https://levlprep.com/collegephysics/notes/vector-addition.html",
+      "description": "A desert ant leaves its nest, zigzags over hot sand for ten minutes, finds a dead beetle and then runs straight home.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "adding vectors explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Measurement and vectors",
+          "item": "https://levlprep.com/collegephysics/chapters/measurement-vectors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Adding vectors: notes",
+          "item": "https://levlprep.com/collegephysics/notes/vector-addition.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="vector-addition" data-unit="measurement-vectors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/measurement-vectors.html">Measurement and vectors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Adding vectors: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.4</p>
+<h1 class="deck bk-title" id="r3Title">Adding <span>vectors</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=vector-addition">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/vector-addition.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="vector-addition">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/measurement-vectors.html"><span class="bk-toc-chap-n">1</span><span><b>Measurement and vectors</b><small>4 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="measurement-vectors"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="physics-units-estimates"><a href="physics-units-estimates.html"><span class="bk-toc-n">1.1</span>Units, conversions and estimates</a></li><li data-toc-t="physics-scaling"><a href="physics-scaling.html"><span class="bk-toc-n">1.2</span>Proportions and scaling</a></li><li data-toc-t="vectors-components"><a href="vectors-components.html"><span class="bk-toc-n">1.3</span>Vectors and components</a></li><li class="current" data-toc-t="vector-addition"><a href="#main" aria-current="page"><span class="bk-toc-n">1.4</span>Adding vectors</a><div class="bk-toc-onpage"><p>On this page</p><a href="#arrows-tip-to-tail">Arrows, tip to tail</a><a href="#the-method">The method</a><a href="#how-long-can-a-sum-be">How long can a sum be?</a><a href="#subtracting-a-vector">Subtracting a vector</a><a href="#order">Order</a><a href="#several-vectors-at-once">Several vectors at once</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/motion-one-dimension.html"><span class="bk-toc-n">2</span>Motion in one dimension</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>A desert ant leaves its nest, zigzags over hot sand for ten minutes, finds a dead beetle and then runs straight home. It has never seen that straight line before. In effect, it has added up all its small steps and reversed the total. You will do the same with components.</p>
+
+<h2 id="arrows-tip-to-tail">Arrows, tip to tail</h2>
+<p>Suppose you walk along <b>p</b> and then along <b>q</b>. Draw <b>p</b>. Start <b>q</b> where <b>p</b> ends. The arrow from your starting point to your end point is the sum, <b>p</b> + <b>q</b>, also called the <b><span class="gl" tabindex="0" data-c="resultant">resultant</span></b>. This way of drawing is called <b><span class="gl" tabindex="0" data-c="tip-to-tail">tip to tail</span></b>.</p>
+<figure id="fig-tip"  class="cph-figure"><div class="cph-figimg" data-fig="vector-addition-tip-to-tail"><img src="../figures/vector-addition-tip-to-tail.svg" alt="Arrow p goes 6 right and 2 up. Arrow q starts at its tip and goes 2 right and 4 up. The sum runs from the start of p to the tip of q: 8 right and 6 up, with length 10. Dashed lines show that the horizontal parts add to 8 and the vertical parts add to 6." width="640" height="435" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Going 6 then 2 to the right makes 8. Going 2 then 4 up makes 6. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The drawing shows why components work. The rightward parts of the two walks add up to the rightward part of the whole, and the upward parts do the same.</p>
+
+<h2 id="the-method">The method</h2>
+<ol>
+<li>Choose axes and make a rough sketch, tip to tail.</li>
+<li>Split every <a class="gl" href="../notes/vectors-components.html" data-c="vector">vector</a> into <i>x</i> and <i>y</i> components, with signs.</li>
+<li>Add all the <i>x</i> components. Add all the <i>y</i> components.</li>
+<li>Turn the two totals into a <a class="gl" href="../notes/vectors-components.html" data-c="magnitude">magnitude</a> and an angle.</li>
+<li>Compare with the sketch.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: two flights.</b> A bush plane flies 85 km at 20° south of east. It then flies 60 km due north. How far is it from its start, and in which direction? East is +<i>x</i> and north is +<i>y</i>.</p>
+<p><b>1. Sketch:</b> the first arrow points right and a little down, the second straight up. The sum should point right and somewhat up.</p>
+<p><b>2 and 3. Components in a table:</b></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Flight</th><th><i>x</i> (km)</th><th><i>y</i> (km)</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>85 cos 20° = +79.9</td><td>−85 sin 20° = −29.1</td></tr>
+<tr><th>2</th><td>0</td><td>+60.0</td></tr>
+<tr><th>Sum</th><td>+79.9</td><td>+30.9</td></tr>
+</tbody>
+</table></div>
+<p><b>4. Rebuild:</b> <math class="cph-m"><semantics><mrow><msqrt><mrow><mo stretchy="false">(</mo><mn>79.9</mn><mspace width="0.25em"></mspace><mtext>km</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>30.9</mn><mspace width="0.25em"></mspace><mtext>km</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{(79.9\ \text{km})^2 + (30.9\ \text{km})^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>86</mn><mspace width="0.25em"></mspace><mtext>km</mtext></mrow><annotation encoding="application/x-tex">= 86\ \text{km}</annotation></semantics></math>, and <math class="cph-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>30.9</mn><mn>79.9</mn></mfrac></mrow><annotation encoding="application/x-tex">\arctan\frac{30.9}{79.9}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msup><mn>21</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">= 21^\circ</annotation></semantics></math> north of east.</p>
+<p><b>5. Check:</b> right and somewhat up, as in the sketch. The plane flew 145 km but ended 86 km away.</p>
+</div>
+
+<h2 id="how-long-can-a-sum-be">How long can a sum be?</h2>
+<p>Take a 5 m arrow and an 8 m arrow. If they point the same way, the sum is 13 m long. If they point opposite ways, it is 3 m long. At a right angle it is √(5<sup>2</sup> + 8<sup>2</sup>) m = 9.4 m. Every other angle gives something between 3 m and 13 m. Use this as a quick test of any answer.</p>
+
+<h2 id="subtracting-a-vector">Subtracting a vector</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="opposite-vector">opposite of a vector</span></b> has the same length and points the other way. Both of its components change sign. To subtract <b>q</b>, add the opposite of <b>q</b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msub><mo stretchy="false">)</mo><mi>x</mi></msub><mo>=</mo><msub><mi>p</mi><mi>x</mi></msub><mo>−</mo><msub><mi>q</mi><mi>x</mi></msub><mspace width="2em"></mspace><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msub><mo stretchy="false">)</mo><mi>y</mi></msub><mo>=</mo><msub><mi>p</mi><mi>y</mi></msub><mo>−</mo><msub><mi>q</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">(p - q)_x = p_x - q_x \qquad (p - q)_y = p_y - q_y</annotation></semantics></math></p>
+<p>Subtraction answers the question "how do I get from here to there?" The step from a first position to a second one is always the second minus the first. In the next chapters nearly every new quantity will be a change of this kind: end minus start.</p>
+<div class="worked">
+<p><b>Worked problem: from here to there.</b> On a field map a sprinkler stands at (12 m, 30 m) and a leak is at (−8 m, 15 m). Which vector leads from the sprinkler to the leak?</p>
+<p><b>1. There minus here:</b> <math class="cph-m"><semantics><mrow><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo>−</mo><mn>12</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>20</mn><mspace width="0.25em"></mspace><mtext>m</mtext></mrow><annotation encoding="application/x-tex">x = -8\ \text{m} - 12\ \text{m} = -20\ \text{m}</annotation></semantics></math> and <math class="cph-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>15</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo>−</mo><mn>30</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>15</mn><mspace width="0.25em"></mspace><mtext>m</mtext></mrow><annotation encoding="application/x-tex">y = 15\ \text{m} - 30\ \text{m} = -15\ \text{m}</annotation></semantics></math>.</p>
+<p><b>2. Length:</b> <math class="cph-m"><semantics><mrow><msqrt><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>20</mn><mspace width="0.25em"></mspace><mtext>m</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>15</mn><mspace width="0.25em"></mspace><mtext>m</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{(-20\ \text{m})^2 + (-15\ \text{m})^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>25</mn><mspace width="0.25em"></mspace><mtext>m</mtext></mrow><annotation encoding="application/x-tex">= 25\ \text{m}</annotation></semantics></math>.</p>
+<p><b>3. Direction:</b> left and down, at <math class="cph-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>15</mn><mn>20</mn></mfrac><mo>=</mo><msup><mn>37</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\arctan\frac{15}{20} = 37^\circ</annotation></semantics></math> below the −<i>x</i> axis.</p>
+<p><b>4. Check:</b> start at 12 m and go 20 m to the left. You reach −8 m, which is right.</p>
+</div>
+
+<h2 id="order">Order</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Operation</th><th>Does the order matter?</th></tr></thead>
+<tbody>
+<tr><th><b>p</b> + <b>q</b></th><td>No. You take a different path to the same end point.</td></tr>
+<tr><th><b>p</b> − <b>q</b></th><td>Yes. <b>q</b> − <b>p</b> has the same length and the opposite direction.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="several-vectors-at-once">Several vectors at once</h2>
+<p>Nothing new happens with three or ten vectors. Make the table longer, add up each column and rebuild one arrow at the end. If the arrows form a closed loop, both columns add up to zero: you are back where you started. Surveyors use this as a check. They walk around a field, add up the sides, and see how far from zero they end.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Adding magnitudes.</b> 85 km + 60 km is the length of the path, not the distance from the start.</li>
+<li><b>Dropping a minus sign in the table.</b> West, south, left and down are negative if you chose the usual axes.</li>
+<li><b>Adding angles.</b> The direction of a sum is not the sum of the directions, and not their average either, unless the lengths are equal.</li>
+<li><b>Rounding the components too early.</b> Keep one or two extra digits in the table and round at the end.</li>
+<li><b>Joining arrows tip to tip.</b> The arrow between the tips of two arrows that start together is their difference.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:vector-addition">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="vectors-components.html"><span>&larr; Previous topic</span><b>Vectors and components</b></a><a class="tb-chapter-link next" href="displacement-velocity.html"><span>Next topic &rarr;</span><b>Displacement, speed and velocity</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/vector-addition.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:vector-addition">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

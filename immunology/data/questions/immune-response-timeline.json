@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "immune-response-timeline-s1": {
+   "kind": "quantitative",
+   "title": "A lung virus, day by day",
+   "text": "Mice breathe in a small dose of a virus on day 0. On each day a lab examines the lungs and the blood of a few mice.",
+   "invented": true,
+   "table": {
+    "caption": "Virus and defenses in units (invented data for practice)",
+    "cols": [
+     "Day",
+     "Virus in the lungs",
+     "Type I interferon",
+     "Virus-specific CD8 T cells in the lungs",
+     "IgG against the virus"
+    ],
+    "rows": [
+     [
+      "1",
+      "200,000",
+      "40",
+      "0",
+      "0"
+     ],
+     [
+      "3",
+      "50,000,000",
+      "160",
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "20,000,000",
+      "90",
+      "2,000",
+      "0"
+     ],
+     [
+      "7",
+      "400,000",
+      "20",
+      "120,000",
+      "3"
+     ],
+     [
+      "10",
+      "0",
+      "2",
+      "90,000",
+      "40"
+     ],
+     [
+      "30",
+      "0",
+      "0",
+      "6,000",
+      "85"
+     ]
+    ]
+   }
+  },
+  "immune-response-timeline-s2": {
+   "kind": "quantitative",
+   "title": "One part missing",
+   "text": "Four groups of mice get the same virus. Each group except the first lacks one part of the immune system from birth. Mice that recover are infected again on day 60.",
+   "invented": true,
+   "table": {
+    "caption": "Units of virus per lung (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Virus on day 3",
+     "Virus on day 7",
+     "Virus on day 14",
+     "Virus 3 days after the second infection"
+    ],
+    "rows": [
+     [
+      "ordinary",
+      "5,000,000",
+      "20,000",
+      "0",
+      "0"
+     ],
+     [
+      "group K",
+      "300,000,000",
+      "500,000,000",
+      "no survivors",
+      "not done"
+     ],
+     [
+      "group L",
+      "5,000,000",
+      "40,000,000",
+      "30,000,000",
+      "not done"
+     ],
+     [
+      "group M",
+      "6,000,000",
+      "30,000",
+      "0",
+      "400,000"
+     ]
+    ]
+   }
+  },
+  "immune-response-timeline-s3": {
+   "kind": "quantitative",
+   "title": "Counting one family of cells",
+   "text": "In a mouse, 150 naive CD8 T cells fit one viral peptide. A lab counts the cells with this specificity in the spleen and lymph nodes after infection.",
+   "invented": true,
+   "table": {
+    "caption": "T cells for one peptide (invented data for practice)",
+    "cols": [
+     "Day",
+     "Cells that fit the peptide"
+    ],
+    "rows": [
+     [
+      "0",
+      "150"
+     ],
+     [
+      "8",
+      "9,830,000"
+     ],
+     [
+      "40",
+      "490,000"
+     ],
+     [
+      "300",
+      "470,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-immune-response-timeline-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which defenses act against the virus during the first three days?",
+   "stimulus": "immune-response-timeline-s1",
+   "options": [
+    "Memory cells from an earlier infection",
+    "IgG that was made for this virus",
+    "Interferons and innate cells",
+    "Cytotoxic T cells made for this virus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The innate response buys time. It slows the virus until lymphocytes that fit are numerous enough.",
+    "options": [
+     "Then T cells or IgG would show up within the first days.",
+     "IgG is first seen on day 7.",
+     "Right: interferon is high on day 3, while virus-specific T cells and IgG are still at zero.",
+     "They are first counted in the lungs on day 5."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the amount of virus fall from day 5 to day 7?",
+   "stimulus": "immune-response-timeline-s1",
+   "why": {
+    "correct": "$\\frac{20{,}000{,}000}{400{,}000} = 50$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      20000000.0,
+      400000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 19600000,
+      "why": "That is the difference. A factor is one amount divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the fall in virus between day 5 and day 7?",
+   "stimulus": "immune-response-timeline-s1",
+   "options": [
+    "Cytotoxic T cells reach the lungs",
+    "Memory cells take over the defense",
+    "Interferon reaches its highest level",
+    "IgG coats most of the virus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the defense that changes at the same time as the virus. The match in time is a clue. Removing the T cells would test it.",
+    "options": [
+     "Right: they rise 60 times in these two days, just when the virus drops.",
+     "Memory cells are what is left later, after the virus has gone.",
+     "Its peak is on day 3, and it falls from 90 to 20 in these days.",
+     "IgG has only begun to appear on day 7, at 3 units."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the CD8 T cells present on day 7 is gone by day 30?",
+   "stimulus": "immune-response-timeline-s1",
+   "why": {
+    "correct": "$120{,}000 - 6{,}000 = 114{,}000$ cells are gone. $\\frac{114{,}000}{120{,}000} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      114000,
+      120000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the percentage still there. The question asks for the part that is gone."
+     },
+     {
+      "value": 20,
+      "why": "That is how many times fewer there are, not a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does interferon fall after day 3, before the virus is gone?",
+   "stimulus": "immune-response-timeline-s1",
+   "options": [
+    "The T cells swallow the interferon in the lungs",
+    "IgG binds the interferon and removes it from the lungs",
+    "Fewer infected cells are left to sense virus",
+    "Interferon is stored in memory cells for next time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most cytokines have a short life. Their level follows the danger signal closely.",
+    "options": [
+     "T cells respond to interferon. They do not clear it from an organ.",
+     "The IgG here binds the virus, and there is none on day 5.",
+     "Right: infected and sensing cells make it. As they are cleared or shielded, less is made.",
+     "Cytokines are not stored in this way. They are made when needed."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part is most likely missing in group K?",
+   "stimulus": "immune-response-timeline-s2",
+   "options": [
+    "Memory B cells and memory T cells",
+    "Cytotoxic T cells and helper T cells",
+    "B cells and the antibodies they make",
+    "The receptor for type I interferon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The day on which a group departs from the ordinary mice points to the missing part.",
+    "options": [
+     "These matter in a second infection.",
+     "Then day 3 would look ordinary, since these cells are not there yet.",
+     "Antibody comes late, so day 3 would look ordinary.",
+     "Right: the trouble starts in the first three days, when interferon matters most."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more virus does group K have than ordinary mice on day 3?",
+   "stimulus": "immune-response-timeline-s2",
+   "why": {
+    "correct": "$\\frac{300{,}000{,}000}{5{,}000{,}000} = 60$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      300000000.0,
+      5000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25000,
+      "why": "You compared the values of day 7. Use day 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Group L looks ordinary on day 3 and cannot clear the virus later. What is missing?",
+   "stimulus": "immune-response-timeline-s2",
+   "options": [
+    "T cells and B cells",
+    "Interferon and its receptor",
+    "Neutrophils and macrophages",
+    "Memory cells, but not effector cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mice without RAG behave in this way: no adaptive receptors, so no clearance of many viruses.",
+    "options": [
+     "Right: the innate defense holds the line at first, but nothing finishes the job.",
+     "Then day 3 would already be far too high, as in group K.",
+     "These act in the first days, and day 3 is ordinary.",
+     "Effector cells would clear the first infection by day 14."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Group M clears the first infection on time but has virus after the second one. Which missing cell fits best?",
+   "stimulus": "immune-response-timeline-s2",
+   "options": [
+    "CD8 T cells",
+    "B cells",
+    "Dendritic cells",
+    "Natural killer cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Memory T cells of group M still help: the second dose gives far less virus on day 3 than the first dose did.",
+    "options": [
+     "Then clearing the first infection would be slower than in ordinary mice.",
+     "Right: T cells can clear this virus. Without antibody in the blood and lungs, the second dose can start to grow.",
+     "Without them T cells would not be activated, and the first infection would last.",
+     "They act in the first days, and the first infection looks ordinary."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many doublings lead from 150 cells to 9,830,000, if no cell dies?",
+   "stimulus": "immune-response-timeline-s3",
+   "why": {
+    "correct": "$\\frac{9{,}830{,}000}{150} = 65{,}533$, and $2^{16} = 65{,}536$. That is 16 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      150,
+      9830000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9830000.0,
+        150
+       ]
+      },
+      "why": "That is how many times larger the family became. Ask how many doublings give this factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The first division takes place 1.5 days after infection starts the clock. The 16 doublings fill the time from then to day 8. How many hours does one doubling take?",
+   "stimulus": "immune-response-timeline-s3",
+   "why": {
+    "correct": "$8 - 1.5 = 6.5$ days $= 156$ hours. $\\frac{156}{16} = 9.75$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          8,
+          1.5
+         ]
+        },
+        24
+       ]
+      },
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "You used all 8 days. The first 1.5 days pass without division."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.5,
+        16
+       ]
+      },
+      "why": "That is in days. Multiply by 24 for hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percentage of the day 8 cells that is still there on day 40. Then give the percentage.",
+   "stimulus": "immune-response-timeline-s3",
+   "why": {
+    "correct": "$\\frac{490{,}000}{9{,}830{,}000} \\times 100 = 5.0\\%$. The other 95% have died."
+   },
+   "setup": {
+    "answer": "490000 / 9830000 * 100",
+    "mistakes": [
+     {
+      "expr": "(9830000 - 490000) / 9830000 * 100",
+      "why": "This gives the part that has died. The question asks for the part that is left."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       490000,
+       9830000
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do days 40 and 300 show together?",
+   "stimulus": "immune-response-timeline-s3",
+   "options": [
+    "A return to the number before the infection",
+    "A contraction that goes on at the same pace",
+    "A response that is still growing",
+    "A stable group of memory cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gain is this larger group. A second infection starts with 470,000 cells instead of 150.",
+    "options": [
+     "There were 150 cells before. There are now about 3,000 times more.",
+     "The great loss came between day 8 and day 40. After that the number hardly moves.",
+     "The number does not rise after day 40.",
+     "Right: the number falls by only 4% in 260 days."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in the contraction phase?",
+   "options": [
+    "Blood vessels narrow near the infection",
+    "Muscles push lymph toward the nodes",
+    "Most effector cells die by apoptosis",
+    "Naive cells divide for the first time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It protects the body. Millions of armed cells without a target are a risk and a burden.",
+    "options": [
+     "Vessels widen in inflammation, and this is about lymphocytes.",
+     "That moves lymph at all times. The word here is about the number of cells.",
+     "Right: with the antigen gone, survival signals run out.",
+     "That is the start of the expansion phase."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bacterium enters through a cut and has never been met before. Put the events in order.",
+   "options": [
+    "Resident macrophages sense the bacterium",
+    "Neutrophils arrive from the blood",
+    "Dendritic cells reach the draining lymph node",
+    "Naive T cells with a fitting receptor divide",
+    "Effector T cells arrive at the cut",
+    "Most effector cells die and memory cells stay"
+   ],
+   "why": {
+    "correct": "Minutes, hours, about a day, days 2 to 5, about day 5 and later, weeks."
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the adaptive response take days to show its effect? Select all that apply.",
+   "options": [
+    "Antigen has to be carried to a lymph node",
+    "The heart has to pump lymph to the nodes first",
+    "Cells need time to divide many times",
+    "Cells that fit are rare at the start",
+    "Lymphocytes have to invent a new receptor first"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Rare cells, a journey, and many rounds of division: that adds up to several days.",
+    "options": [
+     "A dendritic cell needs most of a day for the trip.",
+     "The heart pumps blood. Lymph moves on its own route within minutes to hours.",
+     "Each doubling takes several hours.",
+     "Often there are only tens to hundreds of them for one peptide.",
+     "The receptors exist before the infection. The fitting cells are chosen."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice get an antibiotic one day after infection, and the bacteria are gone by day 2. Researchers still see T cells divide, peak on day 7 and contract, almost on schedule. What does this suggest?",
+   "options": [
+    "T cells need live bacteria for each division",
+    "Contraction starts when the bacteria die",
+    "Antibiotics make T cells divide",
+    "A short meeting starts a preset program"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The size of the peak still depends on how much antigen and inflammation there was at the start.",
+    "options": [
+     "The bacteria were gone before most of the divisions.",
+     "The bacteria died on day 2, and contraction came after day 7.",
+     "A control group with the antibiotic alone would not show specific T cells.",
+     "Right: once well activated, T cells can go through expansion and contraction largely without more antigen."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-response-timeline-18",
+   "unit": "immune-memory-tolerance",
+   "topic": "immune-response-timeline",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A test finds IgM and hardly any IgG against a virus in a patient’s blood. Complete the statement.",
+   "why": {
+    "correct": "IgM comes first in a primary response, and the switch to IgG follows."
+   },
+   "specific": {
+    "frame": "IgM without IgG suggests that the infection began ___. In the next weeks ___ should rise.",
+    "slots": {
+     "a": {
+      "label": "Time",
+      "options": [
+       "one to two weeks ago",
+       "an hour ago",
+       "several years ago"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "After an hour no new antibody of any class is there.",
+       "2": "By then IgG remains and IgM has usually faded."
+      }
+     },
+     "b": {
+      "label": "Antibody",
+      "options": [
+       "IgG",
+       "IgD",
+       "IgE"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgD stays mainly on naive B cells.",
+       "2": "IgE belongs to worms and allergy."
+      }
+     }
+    },
+    "model": "IgM without IgG suggests that the infection began one to two weeks ago. In the next weeks IgG should rise."
+   }
+  }
+ ]
+}

@@ -1016,9 +1016,9 @@ FIGURES.push({
     s += mark(pg[3], 'a', 12, 14);
     s += mark(pg[4], 'b', 14, 0);
     s += tg(644, 262, 'cyclopentyl cation', 'middle', 'fg-tag-good');
-    s += sm(644, 280, 'secondary, and nearly strain-free');
+    s += sm(644, 280, 'secondary, nearly strain-free');
     s += rule(36, 296, 724, 296);
-    s += sm(380, 318, 'Two things improve at once: 1° becomes 2°, and a strained four-membered ring becomes a five-membered one.');
+    s += sm(380, 318, 'Two things improve at once: 1° becomes 2°, and a strained four-membered ring becomes five-membered.');
     return s;
   },
   caption: 'Follow carbons <b>a</b> and <b>b</b> from panel to panel: the new bond between them is what closes the five-membered ring.',

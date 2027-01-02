@@ -1,0 +1,846 @@
+{
+ "stimuli": {
+  "polarization-s1": {
+   "kind": "quantitative",
+   "title": "Two filters and a sensor",
+   "text": "Light from a lamp, unpolarized, passes through a first polarizer and then through a second. A sensor behind them reads the intensity while the second one is turned. Treat the filters as ideal.",
+   "invented": true,
+   "table": {
+    "caption": "Two filters and a sensor (invented data for practice)",
+    "cols": [
+     "Angle between the axes",
+     "Intensity at the sensor (W/m²)"
+    ],
+    "rows": [
+     [
+      "0°",
+      "40"
+     ],
+     [
+      "30°",
+      "30"
+     ],
+     [
+      "60°",
+      "10"
+     ],
+     [
+      "90°",
+      "0"
+     ]
+    ]
+   }
+  },
+  "polarization-s2": {
+   "kind": "quantitative",
+   "title": "Sugar turns light",
+   "text": "Sugar in water turns the direction of polarized light. The angle is α<i>LC</i>. Here <i>L</i> is the length of the tube in decimeters (1 dm = 10 cm), <i>C</i> the concentration in g/mL, and α a constant of the sugar. A plus sign means clockwise, as you see it when the light comes toward you. The tube is 2.0 dm long.",
+   "source": "Specific rotations in water at 20 °C for yellow sodium light, standard tables, rounded",
+   "table": {
+    "caption": "Sugar turns light",
+    "cols": [
+     "Sugar",
+     "α (degrees for 1 dm and 1 g/mL)"
+    ],
+    "rows": [
+     [
+      "Sucrose (table sugar)",
+      "+66.4"
+     ],
+     [
+      "Glucose",
+      "+52.7"
+     ],
+     [
+      "Fructose",
+      "−92"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-polarization-1",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is special about polarized light?",
+   "options": [
+    "Its electric field swings along one line",
+    "It carries a positive and a negative charge",
+    "It holds light of one single wavelength",
+    "Its rays run in one shared direction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "By custom, the direction of the <i>electric</i> field gives the name.",
+    "options": [
+     "Right: that line is the direction of its polarization.",
+     "Light carries no charge. The word has another meaning for charges.",
+     "That is light of one color. It may be polarized or not.",
+     "That is a narrow beam. It may be polarized or not."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-2",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the sensor read at 45°, in W/m²?",
+   "stimulus": "polarization-s1",
+   "why": {
+    "correct": "$I = I_0\\cos^2\\theta = (40\\ \\text{W/m}^2)(0.707)^2 = 20$ W/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "cos",
+         "args": [
+          45
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "cos",
+         "args": [
+          45
+         ]
+        }
+       ]
+      },
+      "why": "The cosine is squared: the intensity goes with the square of the field."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-3",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the intensity of the light that reaches the <i>first</i> polarizer, in W/m²?",
+   "stimulus": "polarization-s1",
+   "why": {
+    "correct": "With the axes in line the second filter takes nothing, so 40 W/m² come out of the first. It lets through half of unpolarized light: $2(40) = 80$ W/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is after the first filter. It has taken half of the light."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-4",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what angle does the sensor read 4.0 W/m², in degrees?",
+   "stimulus": "polarization-s1",
+   "why": {
+    "correct": "$\\cos^2\\theta = \\frac{4.0}{40} = 0.10$, so $\\cos\\theta = 0.316$ and θ = 72°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acos",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4.0,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "acos",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4.0,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root first: 0.10 is cos<sup>2</sup> θ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-5",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The second filter is set at 90°, so the sensor reads zero. Now a third filter is put <i>between</i> the two, with its axis at 45°. What does the sensor read, in W/m²?",
+   "stimulus": "polarization-s1",
+   "why": {
+    "correct": "After the middle filter: $(40)\\cos^2 45^{\\circ} = 20$ W/m², now polarized at 45°. The last filter is 45° from that: $(20)\\cos^2 45^{\\circ} = 10$ W/m². An extra filter lets light through!"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "cos",
+           "args": [
+            45
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "cos",
+         "args": [
+          45
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "cos",
+           "args": [
+            90
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is without the middle filter. It turns the direction of the light."
+     },
+     {
+      "value": 20,
+      "why": "That is behind the middle filter. There is one more to pass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-6",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what angle does a sucrose solution of 0.15 g/mL turn the light, in degrees?",
+   "stimulus": "polarization-s2",
+   "why": {
+    "correct": "$\\alpha LC = (66.4)(2.0\\ \\text{dm})(0.15\\ \\text{g/mL}) = 20^{\\circ}$, clockwise."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        66.4,
+        2.0
+       ]
+      },
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          66.4,
+          20
+         ]
+        },
+        0.15
+       ]
+      },
+      "why": "The length must be in decimeters: 2.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-7",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A glucose solution of unknown strength turns the light by +7.9°. What is its concentration, in g/mL?",
+   "stimulus": "polarization-s2",
+   "why": {
+    "correct": "$C = \\frac{7.9^{\\circ}}{(52.7)(2.0)} = 0.075$ g/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7.9,
+      {
+       "fn": "mul",
+       "args": [
+        52.7,
+        2.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mL",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.9,
+        52.7
+       ]
+      },
+      "why": "Divide by the length of the tube as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-8",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The tube with the 0.15 g/mL sucrose stands between two polarizers whose axes are at 90°. What percent of the polarized light gets through the second one?",
+   "stimulus": "polarization-s2",
+   "why": {
+    "correct": "The light arrives turned by 19.9°. Its angle to the second axis is $90^{\\circ} - 19.9^{\\circ} = 70.1^{\\circ}$. $\\cos^2 70.1^{\\circ} = 0.12$, or 12%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              66.4,
+              2.0
+             ]
+            },
+            0.15
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "cos",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                66.4,
+                2.0
+               ]
+              },
+              0.15
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the share if the two axes were in line. They are at 90°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-9",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An enzyme splits all the sucrose into equal masses of glucose and fructose. What happens to the angle?",
+   "stimulus": "polarization-s2",
+   "options": [
+    "It gets larger in the clockwise direction",
+    "It drops to zero and stays there",
+    "It changes from clockwise to counterclockwise",
+    "It stays the same, since no sugar is lost"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bakers call the product invert sugar, because the sign of the angle is inverted.",
+    "options": [
+     "Fructose turns the light the other way, and more strongly.",
+     "+52.7 and −92 do not cancel. Fructose wins.",
+     "Right: the average of +52.7 and −92 is about −20.",
+     "The new sugars have other values of α."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-10",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sunlight that bounces off a lake is mostly polarized level with the water. How should the transmission axis of sunglasses point to stop the glare?",
+   "options": [
+    "Side to side",
+    "At 45°",
+    "Toward the lake",
+    "Up and down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other light, which is unpolarized, still gets through at half its intensity.",
+    "options": [
+     "That lets the glare through.",
+     "That stops just half of the glare.",
+     "The axis lies in the plane of the glass.",
+     "Right: it is at 90° to the electric field of the glare."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-11",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can light be polarized, while sound in air cannot?",
+   "options": [
+    "Light is a fast wave, and sound in air is much slower",
+    "Light has a short wavelength, and sound has a long one",
+    "Light needs no material, and sound needs air to travel in",
+    "Light is a transverse wave, and sound in air is longitudinal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That light can be polarized was the proof that it is transverse.",
+    "options": [
+     "The speed has nothing to do with it.",
+     "Radio waves are long and can be polarized.",
+     "Waves on a rope need a material and can be polarized.",
+     "Right: with the motion along the beam there is just one direction, and nothing to choose."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-12",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Unpolarized light of 60 W/m² falls on two polarizers with an angle of 25° between their axes. What intensity comes out, in W/m²?",
+   "why": {
+    "correct": "After the first: $\\frac{60}{2} = 30$ W/m². After the second: $(30)\\cos^2 25^{\\circ} = 25$ W/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        60,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "cos",
+         "args": [
+          25
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "cos",
+           "args": [
+            25
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The first filter takes half of unpolarized light."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          2
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          25
+         ]
+        }
+       ]
+      },
+      "why": "The cosine is squared. Intensity goes with the field squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-13",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Light with a peak electric field of 200 V/m swings at 35° to the axis of a polarizer. What is the peak field behind it, in V/m?",
+   "why": {
+    "correct": "Just the component along the axis gets through: $(200\\ \\text{V/m})\\cos 35^{\\circ} = 160$ V/m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "cos",
+       "args": [
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V/m",
+    "askUnit": false,
+    "rel": 0.0264,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "cos",
+           "args": [
+            35
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The square belongs to the intensity. The field itself goes with the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-14",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You look at the blue sky through a polarizer and turn it. The sky gets darker and brighter again. What does this show?",
+   "options": [
+    "The light of the sky is unpolarized",
+    "The light of the sky has just one wavelength",
+    "The filter sends out light of its own",
+    "The light of the sky is partly polarized"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bees see this pattern without a filter and use it as a compass, even when the Sun is behind a cloud.",
+    "options": [
+     "Then nothing would change while you turn the filter.",
+     "A polarizer does not sort by wavelength.",
+     "It just lets a part of the light through.",
+     "Right: the air sends sunlight sideways, and this polarizes it."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-15",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A screen with liquid crystals sends out polarized light. You look at it with polarizing sunglasses and tilt your head by 90°. What may happen?",
+   "options": [
+    "The screen turns dark",
+    "The screen gets twice as bright",
+    "The colors swap, red for blue",
+    "Nothing, since the light is already polarized"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a test that your sunglasses are really polarizing.",
+    "options": [
+     "Right: at some angle the axis of the glasses is at 90° to the light.",
+     "A filter never adds light.",
+     "A polarizer treats all colors about alike.",
+     "That is why it can be stopped completely."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-16",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Unpolarized light meets one ideal polarizer. Which statements are right? Select all that apply.",
+   "options": [
+    "Half of the intensity gets through",
+    "The result depends on how the polarizer is turned",
+    "The light behind it is polarized along its axis",
+    "The light behind it has a longer wavelength"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Half, and polarized along the axis: these two facts start every problem.",
+    "options": [
+     "Right: the average of cos<sup>2</sup> θ over all angles is ½.",
+     "Unpolarized light has no preferred direction.",
+     "Right: whatever came in, this is the direction that comes out.",
+     "The color stays the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-polarization-17",
+   "unit": "electromagnetic-waves",
+   "topic": "polarization",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Polarized light of 18 W/m² meets a polarizer whose axis is 50° away from its electric field. Write the setup for the intensity behind it in W/m². Then give the number.",
+   "why": {
+    "correct": "$I = I_0\\cos^2\\theta = (18\\ \\text{W/m}^2)(0.643)^2 = 7.4$ W/m²."
+   },
+   "setup": {
+    "answer": "18*cos(50)^2",
+    "mistakes": [
+     {
+      "expr": "18*cos(50)",
+      "why": "Square the cosine. The intensity goes with the field squared."
+     },
+     {
+      "expr": "18/2*cos(50)^2",
+      "why": "The light is already polarized, so there is no half."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       18,
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "cos",
+          "args": [
+           50
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "W/m²",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

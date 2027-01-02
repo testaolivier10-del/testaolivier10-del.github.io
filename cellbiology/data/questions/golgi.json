@@ -1,0 +1,785 @@
+{
+ "stimuli": {
+  "golgi-s1": {
+   "kind": "quantitative",
+   "title": "Following a protein with Endo H",
+   "text": "Cells are fed labeled amino acids for 5 minutes and then unlabeled ones. At each time, a labeled membrane protein is collected and treated with Endo H. If the sugars come off, the band runs lower on a gel. If they stay on, the protein is resistant. The second protein is a mutant with one changed amino acid.",
+   "invented": true,
+   "table": {
+    "caption": "Share of each protein that resists Endo H (invented data for practice)",
+    "cols": [
+     "Minutes after the label",
+     "Unchanged protein: resistant (%)",
+     "Mutant protein: resistant (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "15",
+      "20",
+      "1"
+     ],
+     [
+      "30",
+      "62",
+      "2"
+     ],
+     [
+      "60",
+      "90",
+      "4"
+     ]
+    ]
+   }
+  },
+  "golgi-s2": {
+   "kind": "quantitative",
+   "title": "Watching one sac",
+   "text": "In yeast the Golgi sacs lie scattered in the cell, so a microscope can follow one at a time. An enzyme of early sacs is tagged green and an enzyme of late sacs is tagged red. This is one sac over four minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Colors of one Golgi sac (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Green (% of its highest)",
+     "Red (% of its highest)"
+    ],
+    "rows": [
+     [
+      "0",
+      "95",
+      "4"
+     ],
+     [
+      "60",
+      "74",
+      "16"
+     ],
+     [
+      "120",
+      "28",
+      "64"
+     ],
+     [
+      "180",
+      "6",
+      "93"
+     ],
+     [
+      "240",
+      "3",
+      "70"
+     ]
+    ]
+   }
+  },
+  "golgi-s3": {
+   "kind": "quantitative",
+   "title": "A cargo too large for a vesicle",
+   "text": "Some skin cells secrete stiff protein rods that are about 300 nm long. Vesicles near the Golgi are about 50 to 80 nm wide. A wave of rods is released from the ER, and electron microscopy counts where they are.",
+   "invented": true,
+   "table": {
+    "caption": "Place of the rods in the Golgi (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Rods in cis sacs (%)",
+     "Rods in middle sacs (%)",
+     "Rods in trans sacs (%)",
+     "Rods in small vesicles (%)"
+    ],
+    "rows": [
+     [
+      "5",
+      "81",
+      "17",
+      "2",
+      "0"
+     ],
+     [
+      "15",
+      "24",
+      "59",
+      "17",
+      "0"
+     ],
+     [
+      "30",
+      "5",
+      "22",
+      "73",
+      "0"
+     ]
+    ]
+   }
+  },
+  "golgi-s4": {
+   "kind": "quantitative",
+   "title": "A receptor that feels acid",
+   "text": "The KDEL receptor picks up ER proteins that have escaped to the Golgi and takes them back. Purified receptors are mixed with a labeled KDEL peptide at three pH values. The ER is near pH 7.2 and the cis-Golgi is near 6.7.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of the KDEL signal (invented data for practice)",
+    "cols": [
+     "pH",
+     "Receptors that hold a peptide (%)"
+    ],
+    "rows": [
+     [
+      "7.2",
+      "6"
+     ],
+     [
+      "6.7",
+      "48"
+     ],
+     [
+      "6.2",
+      "81"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-golgi-1",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does it mean when the protein becomes resistant to Endo H?",
+   "stimulus": "golgi-s1",
+   "options": [
+    "Its sugars have been lost on the way",
+    "It has folded so tightly that no enzyme can reach it",
+    "It has reached the middle of the Golgi or gone beyond it",
+    "It has left the cell and is in the fluid outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Endo H works like a stamp in a passport. It shows that a protein has been through the middle of the Golgi.",
+    "options": [
+     "The sugars are still there. They have been rebuilt so that the enzyme no longer cuts.",
+     "The change is in the sugars. Samples are unfolded before the treatment.",
+     "Right: enzymes there trim and rebuild the sugars into a form that Endo H does not cut.",
+     "Resistance starts in the Golgi, long before the surface."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-2",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many minutes after the label is half of the unchanged protein resistant? Assume a straight line between the time points.",
+   "stimulus": "golgi-s1",
+   "why": {
+    "correct": "Half lies between 15 and 30 minutes. The rise needed is 50 − 20 = 30 out of 62 − 20 = 42, so $15 + 15 \\times \\frac{30}{42} = 26$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      15,
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            50,
+            20
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            62,
+            20
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 22.5,
+      "why": "That is the middle of the time window. The share at that time would be 41%, not 50%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        {
+         "fn": "div",
+         "args": [
+          30,
+          42
+         ]
+        }
+       ]
+      },
+      "why": "That is the time after the 15-minute sample. Add the 15 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-3",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely fate of the mutant protein?",
+   "stimulus": "golgi-s1",
+   "options": [
+    "It passes through the Golgi faster than the unchanged one",
+    "It stays in the ER because it does not fold well",
+    "It goes to the plasma membrane without any sugars",
+    "It is stuck in the last sac of the Golgi"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A protein that stays sensitive has not reached the middle of the Golgi. The most common reason is that it never left the ER.",
+    "options": [
+     "A faster trip would make it resistant sooner.",
+     "Right: poorly folded proteins are held back by ER quality control, so they do not meet the Golgi enzymes.",
+     "If it had no sugars, Endo H would have nothing to cut and it would look different on the gel.",
+     "By then its sugars would be resistant."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-4",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Brefeldin A is added with the label. The unchanged protein cannot leave the ER now, yet it slowly becomes resistant to Endo H. Why?",
+   "stimulus": "golgi-s1",
+   "options": [
+    "Golgi enzymes flow back into the ER and work on it there",
+    "The drug itself rebuilds the sugars of the protein",
+    "The protein reaches the Golgi in coated vesicles as before",
+    "Endo H is destroyed by the drug in the test tube"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resistance shows that a protein has met Golgi enzymes. Usually that means it moved. Here the enzymes moved.",
+    "options": [
+     "Right: the drug makes much of the Golgi merge with the ER, so the enzymes come to the protein.",
+     "The drug acts on the switch that loads COPI coats, not on sugars.",
+     "The question says that it cannot leave the ER.",
+     "Then every protein would look resistant, at time 0 as well."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-5",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea about the Golgi do these data support?",
+   "stimulus": "golgi-s2",
+   "options": [
+    "Sacs keep their enzymes, and cargo moves in vesicles",
+    "Sacs lose their enzymes and are then broken down",
+    "Green sacs and red sacs fuse to make yellow ones",
+    "A sac changes its enzymes from early to late"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two ideas make different predictions about one sac over time, so you have to follow a single sac.",
+    "options": [
+     "Then a green sac would stay green for as long as you watched it.",
+     "The sac gains the late enzyme while it loses the early one.",
+     "After a fusion both colors would stay. Here the green fades.",
+     "Right: this is what cisternal maturation predicts."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-6",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At about what time are the two colors equal? Assume straight lines between the time points.",
+   "stimulus": "golgi-s2",
+   "why": {
+    "correct": "At 60 s green is ahead by 74 − 16 = 58. In the next 60 s green falls by 46 and red rises by 48, so the gap closes by 94. $60 + 60 \\times \\frac{58}{94} = 97$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      60,
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            74,
+            16
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              74,
+              28
+             ]
+            },
+            {
+             "fn": "sub",
+             "args": [
+              64,
+              16
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the middle of the window. The gap is not yet closed: green is 51 and red is 40."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          58,
+          94
+         ]
+        }
+       ]
+      },
+      "why": "That is the time after the 60 s reading. Add the 60 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-7",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Red light might simply fade more slowly than green, or leak between the two channels of the camera. Which control helps most?",
+   "stimulus": "golgi-s2",
+   "options": [
+    "Watch a sac for ten minutes instead of four",
+    "Image cells that carry only one of the two tags",
+    "Use a cell that has lost its Golgi",
+    "Tag two enzymes of early sacs, one with each color"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With one color at a time, any signal in the other channel is a fault of the method.",
+    "options": [
+     "A longer movie has the same problem.",
+     "Right: this shows how much each color fades and how much leaks into the other channel.",
+     "Such a cell would not live, and it says nothing about the two dyes.",
+     "That tests whether the pair travels together. It does not measure leaking or fading."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-8",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In maturation, a sac moves forward with its cargo. How do early enzymes get back to younger sacs?",
+   "stimulus": "golgi-s2",
+   "options": [
+    "They are made again in the ER for each new sac",
+    "They pass through the cytosol as single proteins",
+    "They ride backward in COPI vesicles",
+    "They ride forward in COPII vesicles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In this model, vesicles inside the stack mostly carry enzymes backward and not cargo forward.",
+    "options": [
+     "Enzymes are used many times. Making them again for each sac would be slow and costly.",
+     "They are membrane proteins, so they cannot float free in the cytosol.",
+     "Right: the sac moves forward, and the enzymes are carried back.",
+     "COPII leaves the ER. It carries cargo forward and not back through the stack."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-9",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do these rods most likely cross the stack?",
+   "stimulus": "golgi-s3",
+   "options": [
+    "They stay in a sac that moves through the stack",
+    "They ride from sac to sac in 50 nm vesicles",
+    "They pass through the cytosol between the sacs",
+    "They go from the ER straight to the trans sacs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the cargo cannot fit into a vesicle, the sac itself has to move.",
+    "options": [
+     "Right: they cross in order, without ever being in a small vesicle.",
+     "A stiff 300 nm rod does not fit, and none was seen there.",
+     "They are inside the membrane system and would have to cross it twice.",
+     "At 5 minutes 81% are in cis sacs and only 2% in trans sacs."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-10",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times longer is a 300 nm rod than the inside of a vesicle that is 60 nm wide?",
+   "stimulus": "golgi-s3",
+   "why": {
+    "correct": "$\\frac{300}{60} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is the difference in nm. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-11",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A colleague says that these data prove that no cargo ever crosses the Golgi in vesicles. What is the best reply?",
+   "stimulus": "golgi-s3",
+   "options": [
+    "That is right, since no rods were seen in vesicles",
+    "That is wrong, since the rods reached the trans sacs",
+    "That is right, since cargo of any size moves at one speed",
+    "The data are about large rods, and small cargo may differ"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Watch the jump from \"this cargo\" to \"all cargo\".",
+    "options": [
+     "The rods are one kind of cargo, and they were picked for their size.",
+     "Reaching the trans sacs fits both ideas.",
+     "The speed of other cargo was not measured.",
+     "Right: a result holds for what was tested. Small proteins could use a second route."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-12",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does this receptor pick up its cargo in the Golgi and drop it in the ER?",
+   "stimulus": "golgi-s4",
+   "options": [
+    "It is cut in two when it returns to the ER",
+    "It holds the signal better at the lower pH of the Golgi",
+    "It meets the signal for the first time in the Golgi",
+    "It uses ATP in the Golgi to close around the signal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One receptor, two pH values: load in the slightly acidic place, unload in the neutral place.",
+    "options": [
+     "The receptor is used again and again.",
+     "Right: 48% are filled at pH 6.7 and only 6% at pH 7.2.",
+     "ER proteins carry KDEL in both places. What changes is the binding.",
+     "No ATP was in the tube, and the binding still changed with the pH."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-13",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more receptors are filled at pH 6.7 than at pH 7.2?",
+   "stimulus": "golgi-s4",
+   "why": {
+    "correct": "$\\frac{48}{6} = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      48,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the difference in percentage points, not the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-14",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug raises the pH of the Golgi to 7.2. What happens to ER proteins that end in KDEL?",
+   "stimulus": "golgi-s4",
+   "options": [
+    "More of them are held inside the ER",
+    "They are carried back from the Golgi faster",
+    "More of them are lost from the cell",
+    "They enter the nucleus instead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Retrieval needs binding in the Golgi. Take away the acid and the receptor travels back empty.",
+    "options": [
+     "The way back depends on the receptor, which no longer binds well.",
+     "Fewer receptors hold cargo, so less comes back.",
+     "Right: without a grip in the Golgi, the escaped proteins move on and are secreted.",
+     "KDEL is read by a receptor in the Golgi and ER. It has no meaning at nuclear pores."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-15",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Fill in the path of a secreted protein through the Golgi.",
+   "why": {
+    "correct": "Cis is near the ER. Trans is across the stack from it."
+   },
+   "specific": {
+    "frame": "It enters at the ___ side and leaves from the ___. On the way its N-linked sugars are ___.",
+    "slots": {
+     "a": {
+      "label": "Entry",
+      "options": [
+       "cis",
+       "trans"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Trans is the far side, where proteins leave."
+      }
+     },
+     "b": {
+      "label": "Exit",
+      "options": [
+       "trans-Golgi network",
+       "cis-Golgi"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where it comes in."
+      }
+     },
+     "c": {
+      "label": "Sugars",
+      "options": [
+       "trimmed and rebuilt",
+       "added for the first time",
+       "left as they were"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first block of N-linked sugars is added in the ER.",
+       "2": "Golgi enzymes change them step by step."
+      }
+     }
+    },
+    "model": "It enters at the cis side and leaves from the trans-Golgi network. On the way its N-linked sugars are trimmed and rebuilt."
+   }
+  },
+  {
+   "id": "cel-golgi-16",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these happen in the Golgi or in the trans-Golgi network? Select all that apply.",
+   "options": [
+    "Sugars are added to serine and threonine side chains",
+    "The signal sequence is cut off as the chain enters",
+    "The first block of 14 N-linked sugars is attached",
+    "Proteins for lysosomes are sorted from those for export"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The ER starts and folds. The Golgi trims, adds and sorts.",
+    "options": [
+     "Right: most O-linked sugars are added in the Golgi.",
+     "Not right: this happens in the ER.",
+     "Not right: this happens in the ER as the chain comes in.",
+     "Right: this sorting takes place in the trans-Golgi network."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-17",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A labeled protein stays sensitive to Endo H for two hours. Which explanations fit this result alone? Select all that apply.",
+   "options": [
+    "It folds poorly and is held in the ER",
+    "It crossed the Golgi and sits at the surface",
+    "It is an ER protein that belongs in the ER",
+    "It is a cytosolic protein with no sugars"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Sensitive means that it has early N-linked sugars, so it entered the ER and has not been past the middle of the Golgi.",
+    "options": [
+     "Right: it does not reach the Golgi enzymes.",
+     "Not right: its sugars would have become resistant on the way.",
+     "Right: many proteins with N-linked sugars live there.",
+     "Not right: with no N-linked sugars there is nothing for Endo H to cut, so it would not count as sensitive."
+    ]
+   }
+  },
+  {
+   "id": "cel-golgi-18",
+   "unit": "vesicle-traffic",
+   "topic": "golgi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The N-linked block added in the ER has 14 sugars. The ER trims off 3 glucoses and 1 mannose. The Golgi then removes 5 more mannoses. How many of the first 14 sugars are left?",
+   "why": {
+    "correct": "14 − 3 − 1 − 5 = 5. Those five form the core that every N-linked sugar chain keeps."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Count the mannose that the ER removes as well."
+     },
+     {
+      "value": 9,
+      "why": "That is how many were removed, not how many are left."
+     }
+    ]
+   }
+  }
+ ]
+}

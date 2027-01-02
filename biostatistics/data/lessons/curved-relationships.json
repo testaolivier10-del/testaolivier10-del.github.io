@@ -1,0 +1,71 @@
+{
+ "topic": "curved-relationships",
+ "hook": "A straight line through the blood values of a calf says that after 12 hours the drug concentration will be −14 mg/L. Less than nothing. The line is the wrong shape, and you can do better.",
+ "prereq": [
+  {
+   "q": "What does a U shape in a residual plot mean?",
+   "options": [
+    "The form is not a straight line",
+    "The spread is not equal",
+    "The sample is too small"
+   ],
+   "correct": 0,
+   "why": "The line misses in the same direction at both ends.",
+   "review": "residuals-r-squared"
+  },
+  {
+   "q": "What does taking logarithms do to equal factors?",
+   "options": [
+    "It turns them into equal steps",
+    "It turns them into squares",
+    "It removes them"
+   ],
+   "correct": 0,
+   "why": "From 10 to 20 and from 20 to 40 are the same step on a log scale.",
+   "review": "data-transformations"
+  }
+ ],
+ "figure": {
+  "figure": "curved-duckweed",
+  "caption": "The same five counts: a curve on the left, a line on the right."
+ },
+ "chain": [
+  {
+   "cause": "The residuals of a line show a bend",
+   "effect": "the line is the wrong form"
+  },
+  {
+   "cause": "<i>y</i> changes by a constant factor, or follows a power of <i>x</i>",
+   "effect": "take logs and fit a line"
+  },
+  {
+   "cause": "<i>y</i> levels off or has a formula from biology",
+   "effect": "fit that curve directly with nonlinear regression"
+  },
+  {
+   "cause": "The new residuals show no pattern",
+   "effect": "stop: more bends would just follow the noise"
+  }
+ ],
+ "ideas": [
+  "Log of <i>y</i>: for constant factors. Slope <i>b</i> means a factor of $e^b$ for each unit of <i>x</i>.",
+  "Log of both: for power laws, $y = cx^b$. The slope is the power.",
+  "Quadratic: one hump or one dip, top at $\\frac{-b}{2c}$.",
+  "Nonlinear regression: a curve with parameters that mean something, fitted step by step."
+ ],
+ "misconception": {
+  "wrong": "If a line does not fit, add bends until the curve passes through all points.",
+  "right": "Such a curve follows chance scatter and predicts new points badly. Take the simplest form that leaves no pattern."
+ },
+ "check": [
+  "bst-curved-relationships-1",
+  "bst-curved-relationships-2",
+  "bst-curved-relationships-3",
+  "bst-curved-relationships-5",
+  "bst-curved-relationships-7",
+  "bst-curved-relationships-9",
+  "bst-curved-relationships-14",
+  "bst-curved-relationships-15"
+ ],
+ "summary": "When residuals show a bend, change the form. Logs turn constant factors and power laws into lines. A quadratic term handles one hump. Nonlinear regression fits a curve that levels off or comes from theory. Check the new residuals, and do not predict outside the data."
+}

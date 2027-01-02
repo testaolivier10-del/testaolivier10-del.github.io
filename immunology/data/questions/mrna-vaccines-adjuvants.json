@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "mrna-vaccines-adjuvants-s1": {
+   "kind": "quantitative",
+   "title": "How much protein, and for how long?",
+   "text": "Invented data. The same antigen is delivered to mice in four ways. The lab measures the antigen in the muscle and the draining lymph node over time, and antibody at four weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Antigen and antibody (invented data for practice)",
+    "cols": [
+     "Vaccine",
+     "Antigen at day 1",
+     "Antigen at day 3",
+     "Antigen at day 10",
+     "Antibody at 4 weeks"
+    ],
+    "rows": [
+     [
+      "purified protein, no adjuvant",
+      "high",
+      "low",
+      "none",
+      "400"
+     ],
+     [
+      "purified protein with an adjuvant",
+      "high",
+      "moderate",
+      "none",
+      "3,100"
+     ],
+     [
+      "mRNA in a fat droplet",
+      "moderate",
+      "high",
+      "trace",
+      "4,200"
+     ],
+     [
+      "mRNA with no fat droplet",
+      "trace",
+      "none",
+      "none",
+      "60"
+     ]
+    ]
+   }
+  },
+  "mrna-vaccines-adjuvants-s2": {
+   "kind": "quantitative",
+   "title": "Two doses of two vector vaccines",
+   "text": "Invented data. Two vaccines use different harmless carrier viruses, A and B, to carry the same gene. Volunteers get two doses eight weeks apart. Some had antibody against carrier A before the trial.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody units (invented data for practice)",
+    "cols": [
+     "Group",
+     "Antibody against the antigen after dose 1",
+     "After dose 2"
+    ],
+    "rows": [
+     [
+      "vector A, no antibody against A before",
+      "900",
+      "5,400"
+     ],
+     [
+      "vector A, antibody against A before",
+      "210",
+      "800"
+     ],
+     [
+      "vector B then vector A",
+      "950",
+      "6,100"
+     ],
+     [
+      "vector A then vector B",
+      "880",
+      "6,300"
+     ]
+    ]
+   }
+  },
+  "mrna-vaccines-adjuvants-s3": {
+   "kind": "quantitative",
+   "title": "Four adjuvants with one protein",
+   "text": "Invented data in the style of adjuvant trials. The same purified protein is given with four different additions. The table shows antibody, T cells that make interferon gamma, and how many volunteers reported a sore arm or fever.",
+   "invented": true,
+   "table": {
+    "caption": "Four preparations (invented data for practice)",
+    "cols": [
+     "Addition",
+     "Antibody at 4 weeks",
+     "Interferon gamma makers per million",
+     "Sore arm or fever (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "300",
+      "5",
+      "9"
+     ],
+     [
+      "an aluminum salt",
+      "2,600",
+      "20",
+      "24"
+     ],
+     [
+      "an aluminum salt with a molecule that binds TLR4",
+      "4,900",
+      "260",
+      "41"
+     ],
+     [
+      "an oil-in-water emulsion",
+      "4,100",
+      "90",
+      "38"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-mrna-vaccines-adjuvants-1",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "mrna-vaccines-adjuvants-s1",
+   "options": [
+    "Bare mRNA hardly gets into cells",
+    "The antibody response needs an adjuvant",
+    "mRNA is read inside the nucleus",
+    "A muscle cell leaves mRNA unread"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A delivery problem, not a reading problem. The fat droplet is the fix.",
+    "options": [
+     "Right: with no carrier almost no antigen is made, and the antibody response is close to nothing.",
+     "The third row has no added adjuvant and gives the highest antibody.",
+     "Messenger RNA is read in the cytosol.",
+     "The third row uses the same mRNA and makes plenty of antigen."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-2",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the antibody higher with the fat droplet than without it?",
+   "stimulus": "mrna-vaccines-adjuvants-s1",
+   "why": {
+    "correct": "$\\frac{4{,}200}{60} = 70$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      4200,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4140,
+      "why": "That is the difference in units, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-3",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mRNA vaccine still show antigen on day 3, when the purified protein is already fading?",
+   "stimulus": "mrna-vaccines-adjuvants-s1",
+   "options": [
+    "The fat droplet stops the protein from being digested",
+    "The antigen is copied by the cell’s DNA",
+    "Cells keep making the protein for a few days",
+    "The lymph node makes more of the protein each day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A short factory beats a single delivery, which is one reason why these responses are strong.",
+    "options": [
+     "The droplet carries the mRNA, and it does not protect finished protein.",
+     "Nothing is copied into DNA here.",
+     "Right: the mRNA is read again and again until it is broken down.",
+     "The lymph node shows what reaches it. It does not build the antigen from nothing."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-4",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which vaccine in this table would you expect to raise the most killer T cells, and why?",
+   "stimulus": "mrna-vaccines-adjuvants-s1",
+   "options": [
+    "The mRNA, because the antigen is made inside cells",
+    "The protein without an adjuvant, because it lasts shortest",
+    "The bare mRNA, because it is not hidden in a droplet",
+    "The protein with an adjuvant, because the response is strongest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The route into the cell decides the route onto MHC.",
+    "options": [
+     "Right: proteins made in the cytosol are shown on MHC class I.",
+     "Length of exposure does not decide which pathway is used.",
+     "It makes almost no antigen at all.",
+     "A strong antibody response says little about killer T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-5",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "mrna-vaccines-adjuvants-s2",
+   "options": [
+    "These people make no antibody",
+    "The second dose was given too late",
+    "The antigen gene was missing in those people",
+    "Old antibody weakens the vaccine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is anti-vector immunity, and it is a real limit on carrier viruses that many people have met.",
+    "options": [
+     "They do answer, if weakly.",
+     "The other groups had the same interval and answered well.",
+     "They did make 210 units, so the gene was delivered to some cells.",
+     "Right: the carrier is neutralized before it delivers its gene."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-6",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the second dose raise antibody in the first group?",
+   "stimulus": "mrna-vaccines-adjuvants-s2",
+   "why": {
+    "correct": "$\\frac{5{,}400}{900} = 6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      5400,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4500,
+      "why": "That is the difference in units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-7",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the last two groups do slightly better than the first?",
+   "stimulus": "mrna-vaccines-adjuvants-s2",
+   "options": [
+    "A new carrier escapes the old antibody",
+    "Mixing carriers removes the need for a second dose",
+    "The second carrier is the stronger one",
+    "Two different carriers deliver two different antigens"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Giving two different carriers in turn is one way around the problem.",
+    "options": [
+     "Right: after dose 1 the person has antibody against that carrier, which damps a second dose of the same one.",
+     "Both groups still needed two doses.",
+     "Both orders work equally well, so neither carrier is stronger.",
+     "The set says both carry the same gene."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-8",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which result would best test whether the weak response in the second row is caused by antibody and not by something else about those people?",
+   "stimulus": "mrna-vaccines-adjuvants-s2",
+   "options": [
+    "Give them a vaccine with carrier B",
+    "Count their B cells",
+    "Give them a third dose of carrier A",
+    "Measure their antibody against carrier A again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good test makes the two explanations predict different results.",
+    "options": [
+     "Right: if carrier A alone fails in them, their antibody against A is the likely cause.",
+     "A normal count would not explain the pattern.",
+     "A third dose of the same carrier meets the same antibody.",
+     "That confirms the antibody and not what it does."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-9",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the aluminum salt alone raise the antibody response?",
+   "stimulus": "mrna-vaccines-adjuvants-s3",
+   "why": {
+    "correct": "$\\frac{2{,}600}{300} = 8.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2600,
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2300,
+      "why": "That is the difference in units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-10",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does adding the TLR4-binding molecule change most?",
+   "stimulus": "mrna-vaccines-adjuvants-s3",
+   "options": [
+    "The side effects by themselves",
+    "The antibody response alone",
+    "Nothing beyond the aluminum salt",
+    "The T cell response"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A molecule that binds a pattern recognition receptor directly gives dendritic cells a clearer danger signal.",
+    "options": [
+     "Side effects rise, and so do both responses.",
+     "Antibody rises less than twofold here.",
+     "Both measured responses rise.",
+     "Right: interferon gamma makers go from 20 to 260, a 13 times rise, while antibody not even doubles."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-11",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many extra volunteers in 1,000 report a sore arm or fever with the TLR4 preparation, compared with the aluminum salt alone?",
+   "stimulus": "mrna-vaccines-adjuvants-s3",
+   "why": {
+    "correct": "$41 - 24 = 17$ percentage points, which is $17 \\times 10 = 170$ in 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        41,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the difference in percentage points. The question asks per 1,000 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-12",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A vaccine is planned for adults over 70, whose responses to new antigens are weak. What does this table suggest, and what has to be weighed?",
+   "stimulus": "mrna-vaccines-adjuvants-s3",
+   "options": [
+    "No adjuvant is needed in older adults",
+    "The oil-in-water emulsion raises T cells most",
+    "Side effects can be ignored because the group is older",
+    "A stronger adjuvant may be worth more side effects"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Adjuvanted vaccines for older adults are built on exactly this trade.",
+    "options": [
+     "The protein alone gives the weakest response here.",
+     "The TLR4 preparation raises them nearly three times higher.",
+     "Side effects matter in every group and shape whether people accept a vaccine.",
+     "Right: it raises both responses in this table, and a sore arm and fever rise with it."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-13",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does an mRNA vaccine have its protein made?",
+   "options": [
+    "In the cells of the person",
+    "In the bacteria of the gut",
+    "In the nucleus of the person’s cells",
+    "In the factory, before the vial is filled"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Because the protein is made inside cells, it reaches MHC class I as well as class II.",
+    "options": [
+     "Right: the message is read in the cytosol of muscle and immune cells near the injection.",
+     "The vaccine does not reach them, and they do not read human mRNA.",
+     "Messenger RNA is read by ribosomes in the cytosol.",
+     "The vial holds the message, not the protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-14",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the fat droplet of an mRNA vaccine are right? Select all that apply.",
+   "options": [
+    "It carries the finished antigen protein",
+    "It keeps the mRNA working for years",
+    "It copies the mRNA into DNA",
+    "It adds to the push on the immune system",
+    "Its ionizable lipid helps the mRNA escape into the cytosol",
+    "It carries the mRNA across the cell membrane"
+   ],
+   "correct": [
+    3,
+    4,
+    5
+   ],
+   "why": {
+    "correct": "Delivery, escape and a mild push: three jobs for one droplet.",
+    "options": [
+     "It carries the message, not the protein.",
+     "The mRNA is broken down within days.",
+     "Nothing in the droplet can do that.",
+     "Its parts cause a mild local inflammation.",
+     "It takes on a positive charge in the acid inside the cell.",
+     "Bare mRNA hardly enters cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-15",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the uridine of these vaccines replaced with a modified building block?",
+   "options": [
+    "So that RNA sensors react less",
+    "So that the protein folds differently",
+    "So that the mRNA lasts for months",
+    "So that the mRNA can enter the nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Less sensing, more protein. The work behind this change won a Nobel Prize in 2023.",
+    "options": [
+     "Right: unmodified RNA is read as a danger signal, which shuts translation down.",
+     "The change is in the message, not in the amino acids it codes for.",
+     "It still breaks down within days.",
+     "It does not need to, and the change does not send it there."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-16",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do many countries store mRNA vaccines frozen, while a tetanus toxoid sits in an ordinary refrigerator?",
+   "options": [
+    "A toxoid has to be kept warm to work",
+    "Frozen storage kills any live microbe in the vial",
+    "Freezing makes the fat droplet work better",
+    "RNA is fragile and is cut by common enzymes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Storage is part of what makes a vaccine usable in a place with little refrigeration.",
+    "options": [
+     "It is kept cold too, just not frozen.",
+     "There is no microbe in either vaccine.",
+     "The droplet works at body temperature, and freezing is about keeping the mRNA whole.",
+     "Right: the message is long and easily broken, so cold keeps the doses usable."
+    ]
+   }
+  },
+  {
+   "id": "imm-mrna-vaccines-adjuvants-17",
+   "unit": "vaccination",
+   "topic": "mrna-vaccines-adjuvants",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of two newer vaccine designs.",
+   "why": {
+    "correct": "Both end with the antigen being made inside the person’s cells."
+   },
+   "specific": {
+    "frame": "An mRNA vaccine delivers the ___ for one antigen in a fat droplet, while a vector vaccine delivers the ___ inside a harmless virus, which is why old antibody against that virus can ___.",
+    "slots": {
+     "a": {
+      "label": "mRNA",
+      "options": [
+       "message",
+       "finished protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The protein is made by the person’s own cells."
+      }
+     },
+     "b": {
+      "label": "Vector",
+      "options": [
+       "gene",
+       "antibody"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A vector carries genetic material, not antibody."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "weaken a second dose",
+       "strengthen a second dose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibody against the carrier neutralizes it."
+      }
+     }
+    },
+    "model": "An mRNA vaccine delivers the message for one antigen in a fat droplet, while a vector vaccine delivers the gene inside a harmless virus, which is why old antibody against that virus can weaken a second dose."
+   }
+  }
+ ]
+}

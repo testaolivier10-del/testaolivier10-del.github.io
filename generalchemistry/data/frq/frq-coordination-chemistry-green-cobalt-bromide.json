@@ -1,0 +1,247 @@
+{
+ "id": "frq-coordination-chemistry-green-cobalt-bromide",
+ "type": "problem",
+ "points": 10,
+ "title": "A green salt with two rings",
+ "units": [
+  "coordination-chemistry"
+ ],
+ "topics": [
+  "complex-ions-naming",
+  "coordination-isomers",
+  "crystal-field-theory",
+  "transition-metals"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A cobalt salt with bromide and en",
+  "invented": true,
+  "text": "A new student in a lab makes a green salt with one cobalt(III), three bromides and two en molecules (ethylenediamine, H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub>, which binds through both N atoms). Its molar mass is 418.8 g/mol. The solutions are fresh, so the ligands stay in place during the tests. Use <i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 6.022 × 10<sup>23</sup> per mole and 187.77 g/mol for AgBr.",
+  "table": {
+   "caption": "Measurements (invented data for practice)",
+   "cols": [
+    "Test",
+    "Result"
+   ],
+   "rows": [
+    [
+     "0.628 g of the salt, dissolved, with an excess of AgNO<sub>3</sub>",
+     "0.282 g of AgBr"
+    ],
+    [
+     "Lowest strong absorption of the green salt",
+     "650 nm"
+    ],
+    [
+     "Same for [Co(en)<sub>3</sub>]<sup>3+</sup>",
+     "467 nm"
+    ],
+    [
+     "Magnetic moment of the green salt",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many bromide ions for each cobalt are free in the solution?",
+   "rubric": [
+    {
+     "point": "0.628/418.8 = 0.00150 mol of salt and 0.282/187.77 = 0.00150 mol of AgBr",
+     "accept": [
+      "both amounts in moles"
+     ]
+    },
+    {
+     "point": "One free bromide for each cobalt",
+     "accept": [
+      "1"
+     ]
+    }
+   ],
+   "sample": "$\\frac{0.628}{418.8} = 0.00150\\ \\text{mol}$ of salt gives $\\frac{0.282}{187.77} = 0.00150\\ \\text{mol}$ of AgBr, so one Br<sup>−</sup> for each Co is free.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.282,
+         187.774
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         0.628,
+         418.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 3,
+       "why": "That would need 0.845 g of AgBr."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write the formula of the salt with brackets, and give the coordination number of cobalt and the name of the salt.",
+   "rubric": [
+    {
+     "point": "[Co(en)<sub>2</sub>Br<sub>2</sub>]Br, coordination number 6 (four N and two Br)",
+     "accept": [
+      "formula and number"
+     ]
+    },
+    {
+     "point": "Dibromidobis(ethylenediamine)cobalt(III) bromide",
+     "accept": [
+      "bromo for bromido"
+     ]
+    }
+   ],
+   "sample": "Two bromides are bonded: [Co(en)<sub>2</sub>Br<sub>2</sub>]Br. Two en give four bonds and two Br give two, so the coordination number is 6. The name is dibromidobis(ethylenediamine)cobalt(III) bromide."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How many isomers does the complex ion have, if mirror images count as separate? Say which of them would turn polarized light.",
+   "rubric": [
+    {
+     "point": "Three: one trans, and cis in two mirror image forms",
+     "accept": [
+      "3 with the reason"
+     ]
+    },
+    {
+     "point": "Each of the two cis forms turns polarized light. The trans form does not, because it is the same as its mirror image.",
+     "accept": [
+      "the pure cis forms"
+     ]
+    }
+   ],
+   "sample": "With the two Br opposite each other there is one trans form, and it matches its mirror image. With the two Br as neighbors, the two rings are twisted, and the mirror image is a different molecule. So there are three isomers, and the two cis forms are optically active."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What does the moment of 0 tell you about the d electrons? What moment would the other spin state have?",
+   "rubric": [
+    {
+     "point": "Cobalt(III) has 6 d electrons, all paired in the lower set: low spin.",
+     "accept": [
+      "d6, low spin"
+     ]
+    },
+    {
+     "point": "High spin would have 4 unpaired electrons: √(4 × 6) = 4.90 Bohr magnetons.",
+     "accept": [
+      "4.9"
+     ]
+    }
+   ],
+   "sample": "Group 9 minus 3 gives 6 d electrons. A moment of 0 means that all are paired in the three lower orbitals: low spin. High spin would leave 4 unpaired, with a moment of $\\sqrt{4 \\times 6} = 4.90$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       24
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         48
+        ]
+       },
+       "why": "Six electrons in five orbitals leave 4 unpaired, not 6."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "By how many kJ/mol does the photon energy at the lowest absorption differ between the green salt and [Co(en)<sub>3</sub>]<sup>3+</sup>? Explain the difference.",
+   "rubric": [
+    {
+     "point": "(1.196 × 10<sup>5</sup> kJ nm/mol)(1/467 − 1/650) = 72 kJ/mol",
+     "accept": [
+      "256 − 184"
+     ]
+    },
+    {
+     "point": "Br<sup>−</sup> is a weaker field ligand than en, so replacing two Br by a third en makes the splitting larger.",
+     "accept": [
+      "bromide is near the start of the spectrochemical series"
+     ]
+    }
+   ],
+   "sample": "At 650 nm the energy is 184 kJ/mol, and at 467 nm it is 256 kJ/mol: 72 kJ/mol more for [Co(en)<sub>3</sub>]<sup>3+</sup>. Bromide lies near the start of the spectrochemical series and en near the end. So the complex with three en has the larger gap.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "photonKJ",
+        "args": [
+         467
+        ]
+       },
+       {
+        "fn": "photonKJ",
+        "args": [
+         650
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "photonKJ",
+        "args": [
+         183
+        ]
+       },
+       "why": "Work out the two energies first, then subtract. Energy does not go with the difference in wavelength."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

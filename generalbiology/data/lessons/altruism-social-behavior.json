@@ -1,0 +1,72 @@
+{
+ "topic": "altruism-social-behavior",
+ "hook": "In the canals of a sponge on a Caribbean reef lives a colony of snapping shrimp, sometimes more than 300 of them. One female lays all the eggs. The others grow up, stay, and fight off intruders with a claw that snaps like a cap gun. Most will never have young. How can natural selection produce an animal that gives up having young?",
+ "prereq": [
+  {
+   "q": "What does natural selection “count”?",
+   "options": [
+    "Copies of alleles passed on to the next generation",
+    "How long each animal lives",
+    "How useful an animal is to its species"
+   ],
+   "correct": 0,
+   "why": "From Darwin and natural selection. This is the key to the puzzle.",
+   "review": "darwin-natural-selection"
+  },
+  {
+   "q": "Two parents are heterozygous <i>Aa</i>. What share of its genes does a child get from each parent?",
+   "options": [
+    "One half",
+    "One quarter",
+    "All of them"
+   ],
+   "correct": 0,
+   "why": "From Meiosis: each gamete carries one of the two alleles of each gene.",
+   "review": "mendel-segregation"
+  }
+ ],
+ "figure": {
+  "figure": "altruism-social-behavior-sponge",
+  "caption": "The guards do not breed. The queen’s eggs are their brothers and sisters."
+ },
+ "chain": [
+  {
+   "cause": "A helper gives up young of its own",
+   "effect": "it loses C offspring"
+  },
+  {
+   "cause": "The one that is helped raises more young",
+   "effect": "it gains B offspring"
+  },
+  {
+   "cause": "The two share a part r of their alleles by descent",
+   "effect": "the gain is worth rB to the helper’s alleles"
+  },
+  {
+   "cause": "rB is greater than C",
+   "effect": "alleles for helping spread"
+  }
+ ],
+ "ideas": [
+  "Altruism lowers the actor’s fitness and raises another’s.",
+  "<i>r</i>: parent and child 0.5, full siblings 0.5, half-siblings 0.25, first cousins 0.125.",
+  "Hamilton’s rule: helping kin can spread if $rB > C$.",
+  "Reciprocal altruism works between strangers if favors are returned and cheaters are dropped.",
+  "Groups bring gains and costs. The best size lies where the difference is largest."
+ ],
+ "misconception": {
+  "wrong": "Animals help for the good of the species.",
+  "right": "An allele that makes its carriers lose out disappears, whatever it does for the species. Look for copies in relatives, for favors returned, or for a gain to the helper."
+ },
+ "check": [
+  "gbi-altruism-social-behavior-1",
+  "gbi-altruism-social-behavior-2",
+  "gbi-altruism-social-behavior-3",
+  "gbi-altruism-social-behavior-5",
+  "gbi-altruism-social-behavior-9",
+  "gbi-altruism-social-behavior-10",
+  "gbi-altruism-social-behavior-13",
+  "gbi-altruism-social-behavior-16"
+ ],
+ "summary": "Altruism costs the actor offspring and helps another. It can evolve through kin selection when rB is greater than C, or through reciprocal altruism when favors are returned. Eusocial species, with sterile helpers, are the extreme case. Groups have costs as well as gains, and dominance orders and territories reduce fighting."
+}

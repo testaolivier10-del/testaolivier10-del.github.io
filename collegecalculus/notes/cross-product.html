@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The cross product — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The dot product told you how much two vectors point the same way. For many questions you need something else: a direction that is perpendicular to both.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/cross-product.html">
+<meta property="og:title" content="The cross product — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The dot product told you how much two vectors point the same way. For many questions you need something else: a direction that is perpendicular to both.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/cross-product.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/cross-product.html#reading",
+      "name": "The cross product",
+      "url": "https://levlprep.com/collegecalculus/notes/cross-product.html",
+      "description": "The dot product told you how much two vectors point the same way. For many questions you need something else: a direction that is perpendicular to both.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the cross product explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Into three dimensions",
+          "item": "https://levlprep.com/collegecalculus/chapters/three-dimensions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The cross product: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/cross-product.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="cross-product" data-unit="three-dimensions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/three-dimensions.html">Into three dimensions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The cross product: notes</span></nav>
+<p class="issue">Chapter 21 <i></i> Topic 21.3</p>
+<h1 class="deck bk-title" id="r3Title">The cross <span>product</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=cross-product">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/cross-product.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="cross-product">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 21 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+    <a class="bk-toc-chap" href="../chapters/three-dimensions.html"><span class="bk-toc-chap-n">21</span><span><b>Into three dimensions</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="three-dimensions"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="space-vectors"><a href="space-vectors.html"><span class="bk-toc-n">21.1</span>Points and vectors in space</a></li><li data-toc-t="dot-product"><a href="dot-product.html"><span class="bk-toc-n">21.2</span>The dot product</a></li><li class="current" data-toc-t="cross-product"><a href="#main" aria-current="page"><span class="bk-toc-n">21.3</span>The cross product</a><div class="bk-toc-onpage"><p>On this page</p><a href="#how-to-compute-it">How to compute it</a><a href="#what-it-means">What it means</a><a href="#volume">Volume</a><a href="#torque">Torque</a><a href="#dot-or-cross">Dot or cross?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="lines-planes"><a href="lines-planes.html"><span class="bk-toc-n">21.4</span>Lines and planes</a></li><li data-toc-t="quadric-surfaces"><a href="quadric-surfaces.html"><span class="bk-toc-n">21.5</span>Surfaces in space</a></li><li data-toc-t="space-curves"><a href="space-curves.html"><span class="bk-toc-n">21.6</span>Space curves</a></li><li data-toc-t="curvature"><a href="curvature.html"><span class="bk-toc-n">21.7</span>Arc length and curvature</a></li><li data-toc-t="first-partial-derivatives"><a href="first-partial-derivatives.html"><span class="bk-toc-n">21.8</span>A first look at partial derivatives</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The <a class="gl" href="../notes/dot-product.html" data-c="dot-product-def">dot product</a> told you how much two <a class="gl" href="../notes/plane-vectors.html" data-c="vector-quantity">vectors</a> point the same way. For many questions you need something else: a direction that is perpendicular to both. That is what the second product gives. It exists only in space, and its result is again a vector.</p>
+
+<h2 id="how-to-compute-it">How to compute it</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="cross-product-def">cross product</span></b> of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle a_1, a_2, a_3 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>3</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{b} = \left\langle b_1, b_2, b_3 \right\rangle</annotation></semantics></math> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>3</mn></msub><mo>−</mo><msub><mi>a</mi><mn>3</mn></msub><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mi>a</mi><mn>3</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>3</mn></msub><mo>,</mo><mspace width="0.25em"></mspace><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>2</mn></msub><mo>−</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>1</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>.</mo></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{b} = \left\langle a_2b_3 - a_3b_2,\ a_3b_1 - a_1b_3,\ a_1b_2 - a_2b_1 \right\rangle .</annotation></semantics></math></p>
+<p>Hardly anybody remembers this as it stands. Use a <b><span class="gl" tabindex="0" data-c="determinant">determinant</span></b>. For two rows and two columns it is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mrow><mo fence="true" stretchy="true">|</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo fence="true" stretchy="true">|</mo></mrow><mo>=</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\left|\begin{matrix} a &amp; b \\ c &amp; d \end{matrix}\right| = ad - bc.</annotation></semantics></math></p>
+<p>Now write <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">i</mi><mo>,</mo><mi mathvariant="bold">j</mi><mo>,</mo><mi mathvariant="bold">k</mi></mrow><annotation encoding="application/x-tex">\mathbf{i}, \mathbf{j}, \mathbf{k}</annotation></semantics></math> in the first row and the two vectors below:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">|</mo><mtable><mtr><mtd><mi mathvariant="bold">i</mi></mtd><mtd><mi mathvariant="bold">j</mi></mtd><mtd><mi mathvariant="bold">k</mi></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>1</mn></msub></mtd><mtd><msub><mi>a</mi><mn>2</mn></msub></mtd><mtd><msub><mi>a</mi><mn>3</mn></msub></mtd></mtr><mtr><mtd><msub><mi>b</mi><mn>1</mn></msub></mtd><mtd><msub><mi>b</mi><mn>2</mn></msub></mtd><mtd><msub><mi>b</mi><mn>3</mn></msub></mtd></mtr></mtable><mo fence="true" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{b} = \left|\begin{matrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{matrix}\right|</annotation></semantics></math></p>
+<p>For the component of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">i</mi></mrow><annotation encoding="application/x-tex">\mathbf{i}</annotation></semantics></math>, cover its row and column and take the small determinant that is left. Do the same for <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">j</mi></mrow><annotation encoding="application/x-tex">\mathbf{j}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">k</mi></mrow><annotation encoding="application/x-tex">\mathbf{k}</annotation></semantics></math>. The middle one gets a <b>minus sign</b>.</p>
+<div class="worked">
+<p><b>Worked problem: compute and check.</b> Find <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>×</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 2, 1, -1 \right\rangle  \times \left\langle 3, 4, 2 \right\rangle</annotation></semantics></math>.</p>
+<p><b>1. For <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">i</mi></mrow><annotation encoding="application/x-tex">\mathbf{i}</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>2</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1 \cdot 2 - (-1) \cdot 4 = 6</annotation></semantics></math>.</p>
+<p><b>2. For <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">j</mi></mrow><annotation encoding="application/x-tex">\mathbf{j}</annotation></semantics></math>, with a minus:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">-\left(2 \cdot 2 - (-1) \cdot 3\right) = -7</annotation></semantics></math>.</p>
+<p><b>3. For <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">k</mi></mrow><annotation encoding="application/x-tex">\mathbf{k}</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2 \cdot 4 - 1 \cdot 3 = 5</annotation></semantics></math>.</p>
+<p><b>4. Result:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>6</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn><mo>,</mo><mn>5</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 6, -7, 5 \right\rangle</annotation></semantics></math>.</p>
+<p><b>5. Check:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>6</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn><mo>,</mo><mn>5</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>⋅</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 6, -7, 5 \right\rangle  \cdot \left\langle 2, 1, -1 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>12</mn><mo>−</mo><mn>7</mn><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">= 12 - 7 - 5</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>, and with <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 3, 4, 2 \right\rangle</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mn>18</mn><mo>−</mo><mn>28</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">18 - 28 + 10 = 0</annotation></semantics></math>. It is perpendicular to both.</p>
+</div>
+<p>Do this check each time. It takes ten seconds and finds nearly all sign mistakes.</p>
+
+<h2 id="what-it-means">What it means</h2>
+<figure id="fig-par"  class="ccl-figure"><div class="ccl-figimg" data-fig="cross-product-parallelogram"><img src="../figures/cross-product-parallelogram.svg" alt="Two arrows a and b lie in the horizontal plane and span a parallelogram. The red arrow a cross b points straight up from their common start. Its length equals the area of the parallelogram." width="640" height="579" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The cross product stands at a right angle on the parallelogram of a and b. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><b>Direction.</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{b}</annotation></semantics></math> is perpendicular to <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math> and to <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}</annotation></semantics></math>. There are two such directions. The right hand decides: curl your fingers from <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}</annotation></semantics></math> the short way, and your thumb shows <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{b}</annotation></semantics></math>. If you swap the two vectors, the thumb turns around: <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>×</mo><mi mathvariant="bold">a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b})</annotation></semantics></math>.</p>
+<p><b>Length.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mo>=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{a} \times \mathbf{b}| = |\mathbf{a}||\mathbf{b}|\sin\theta</annotation></semantics></math>. This is the area of the parallelogram with the sides <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}</annotation></semantics></math>: its base is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{a}|</annotation></semantics></math>, and its height is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{b}|\sin\theta</annotation></semantics></math>. (You can prove the formula by showing that <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\mathbf{a} \times \mathbf{b}|^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false">(</mo><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= |\mathbf{a}|^2|\mathbf{b}|^2 - (\mathbf{a} \cdot \mathbf{b})^2</annotation></semantics></math>.)</p>
+<p>So parallel vectors have the cross product zero. That also holds for <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{a}</annotation></semantics></math>. For the <a class="gl" href="../notes/plane-vectors.html" data-c="unit-vector">unit vectors</a> along the axes you get</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">i</mi><mo>×</mo><mi mathvariant="bold">j</mi><mo>=</mo><mi mathvariant="bold">k</mi><mo>,</mo><mspace width="2em"></mspace><mi mathvariant="bold">j</mi><mo>×</mo><mi mathvariant="bold">k</mi><mo>=</mo><mi mathvariant="bold">i</mi><mo>,</mo><mspace width="2em"></mspace><mi mathvariant="bold">k</mi><mo>×</mo><mi mathvariant="bold">i</mi><mo>=</mo><mi mathvariant="bold">j</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\mathbf{i} \times \mathbf{j} = \mathbf{k}, \qquad \mathbf{j} \times \mathbf{k} = \mathbf{i}, \qquad \mathbf{k} \times \mathbf{i} = \mathbf{j}.</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: the area of a triangle in space.</b> The corners are <math class="ccl-m"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P = (1, 1, 0)</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>Q</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q = (3, 0, 2)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R = (2, 3, 1)</annotation></semantics></math>.</p>
+<p><b>1. Two edges from <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 2, -1, 2 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 1, 2, 1 \right\rangle</annotation></semantics></math>.</p>
+<p><b>2. Cross product:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>−</mo><mn>4</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>2</mn><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>4</mn><mo>+</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle -1 - 4,\ 2 - 2,\ 4 + 1 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle -5, 0, 5 \right\rangle</annotation></semantics></math>.</p>
+<p><b>3. <a class="gl" href="../notes/plane-vectors.html" data-c="vector-magnitude">Magnitude</a>:</b> <math class="ccl-m"><semantics><mrow><msqrt><mrow><mn>25</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>25</mn></mrow></msqrt><mo>=</mo><mn>5</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{25 + 0 + 25} = 5\sqrt{2}</annotation></semantics></math>.</p>
+<p><b>4. Half of it:</b> the area is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>5</mn><msqrt><mn>2</mn></msqrt></mrow><mn>2</mn></mfrac><mo>≈</mo><mn>3.54</mn></mrow><annotation encoding="application/x-tex">\frac{5\sqrt{2}}{2} \approx 3.54</annotation></semantics></math>.</p>
+</div>
+<figure id="fig-tarp"  class="ccl-figure"><div class="ccl-figimg" data-fig="cross-product-tarp"><img src="../figures/cross-product-tarp.svg" alt="A triangle with the corners A at 0, 0, 3, B at 4, 0, 2 and C at 0, 6, 1. Two arrows lead from A to B and from A to C. A red arrow stands perpendicular on the triangle. Below, on the ground, lies the shadow of the tarp." width="640" height="512" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The same idea for a tarp. The red arrow also tells in which direction it is tilted. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="volume">Volume</h2>
+<p>Three vectors span a slanted box (called a <span class="gl" tabindex="0" data-c="triple-product">parallelepiped</span>). The base has the area <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo>×</mo><mi mathvariant="bold">c</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{b} \times \mathbf{c}|</annotation></semantics></math>. The height is the part of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math> in the direction of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>×</mo><mi mathvariant="bold">c</mi></mrow><annotation encoding="application/x-tex">\mathbf{b} \times \mathbf{c}</annotation></semantics></math>. Base times height is the <b><a class="gl" href="../notes/plane-vectors.html" data-c="scalar-quantity">scalar</a> triple product</b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo>⋅</mo><mo stretchy="false">(</mo><mi mathvariant="bold">b</mi><mo>×</mo><mi mathvariant="bold">c</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">V = |\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|</annotation></semantics></math></p>
+<p>If it is 0, the box is flat, and the three vectors lie in one plane.</p>
+
+<h2 id="torque">Torque</h2>
+<p>If a force <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">F</mi></mrow><annotation encoding="application/x-tex">\mathbf{F}</annotation></semantics></math> acts at the point <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi></mrow><annotation encoding="application/x-tex">\mathbf{r}</annotation></semantics></math>, measured from the axis, its turning effect is the <b><span class="gl" tabindex="0" data-c="torque-vector">torque</span></b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo>×</mo><mi mathvariant="bold">F</mi></mrow><annotation encoding="application/x-tex">\mathbf{r} \times \mathbf{F}</annotation></semantics></math>. The magnitude is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">r</mi><mo stretchy="false">|</mo><mo stretchy="false">|</mo><mi mathvariant="bold">F</mi><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{r}||\mathbf{F}|\sin\theta</annotation></semantics></math>. A long lever helps, and so does a right angle. The direction of the torque is the axis about which the force tries to turn the object.</p>
+
+<h2 id="dot-or-cross">Dot or cross?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th><math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot \mathbf{b}</annotation></semantics></math></th><th><math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{b}</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th>Result</th><td>number</td><td>vector</td></tr>
+<tr><th>Size</th><td><math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{a}||\mathbf{b}|\cos\theta</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{a}||\mathbf{b}|\sin\theta</annotation></semantics></math></td></tr>
+<tr><th>Zero if</th><td>perpendicular</td><td>parallel</td></tr>
+<tr><th>Swap the order</th><td>nothing changes</td><td>the sign changes</td></tr>
+<tr><th>Good for</th><td>angles, <a class="gl" href="../notes/dot-product.html" data-c="vector-projection">projections</a>, work</td><td>normals, areas, torque</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>The sign in the middle.</b> The <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">j</mi></mrow><annotation encoding="application/x-tex">\mathbf{j}</annotation></semantics></math> component has a minus sign in the determinant.</li>
+<li><b>The wrong order.</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \times \mathbf{b}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>×</mo><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{b} \times \mathbf{a}</annotation></semantics></math> are opposite.</li>
+<li><b>Forgetting the half.</b> The magnitude is the parallelogram. A triangle needs <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math>.</li>
+<li><b>Moving brackets.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">a</mi><mo>×</mo><mi mathvariant="bold">b</mi><mo stretchy="false">)</mo><mo>×</mo><mi mathvariant="bold">c</mi></mrow><annotation encoding="application/x-tex">(\mathbf{a} \times \mathbf{b}) \times \mathbf{c}</annotation></semantics></math> is usually not <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>×</mo><mo stretchy="false">(</mo><mi mathvariant="bold">b</mi><mo>×</mo><mi mathvariant="bold">c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{a} \times (\mathbf{b} \times \mathbf{c})</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:cross-product">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="dot-product.html"><span>&larr; Previous topic</span><b>The dot product</b></a><a class="tb-chapter-link next" href="lines-planes.html"><span>Next topic &rarr;</span><b>Lines and planes</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/cross-product.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:cross-product">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

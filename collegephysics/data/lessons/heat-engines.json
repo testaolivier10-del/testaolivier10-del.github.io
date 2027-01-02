@@ -1,0 +1,71 @@
+{
+ "topic": "heat-engines",
+ "hook": "For each liter of gasoline that moves a car, about three more just warm the air. Better engineering has narrowed the gap, but no engineer will ever close it. The reason is a law of nature, not poor design.",
+ "prereq": [
+  {
+   "q": "A gas goes through a full cycle and returns to its start. What is ΔU?",
+   "options": [
+    "0",
+    "Q",
+    "W"
+   ],
+   "correct": 0,
+   "why": "U depends on the state alone.",
+   "review": "thermodynamic-processes"
+  },
+  {
+   "q": "A machine takes in 500 J and gives 100 J of useful work. What is its efficiency?",
+   "options": [
+    "20%",
+    "80%",
+    "5%"
+   ],
+   "correct": 0,
+   "why": "100/500.",
+   "review": "power-efficiency"
+  }
+ ],
+ "figure": {
+  "figure": "engine-energy-flow",
+  "caption": "What goes in at the top comes out as work and as waste heat."
+ },
+ "chain": [
+  {
+   "cause": "Heat flows from a hot place into a gas",
+   "effect": "the gas expands and does work"
+  },
+  {
+   "cause": "To start again, the gas must be squeezed back",
+   "effect": "this costs less work if the gas is cooled first"
+  },
+  {
+   "cause": "So heat is given to a cold place",
+   "effect": "a part of the heat taken in is wasted in each cycle"
+  },
+  {
+   "cause": "The two temperatures are farther apart",
+   "effect": "a larger share can become work"
+  }
+ ],
+ "ideas": [
+  "<b>Energy:</b> $Q_h = W + Q_c$, all three as positive sizes.",
+  "<b>Efficiency:</b> $e = \\frac{W}{Q_h} = 1 - \\frac{Q_c}{Q_h}$.",
+  "<b>Upper limit:</b> $e_{max} = 1 - \\frac{T_c}{T_h}$, in kelvins.",
+  "No engine that works in cycles turns heat fully into work."
+ ],
+ "misconception": {
+  "wrong": "An engine without friction would be 100% efficient.",
+  "right": "Friction makes things worse, but even a perfect engine has to give off heat to a colder place. Between 600 K and 300 K the best possible is 50%."
+ },
+ "check": [
+  "cph-heat-engines-1",
+  "cph-heat-engines-2",
+  "cph-heat-engines-3",
+  "cph-heat-engines-5",
+  "cph-heat-engines-6",
+  "cph-heat-engines-7",
+  "cph-heat-engines-9",
+  "cph-heat-engines-13"
+ ],
+ "summary": "A heat engine takes in heat from a hot reservoir, does work, and gives off the rest to a cold one. Its efficiency is W/Q<sub>h</sub>. The best possible value is 1 − T<sub>c</sub>/T<sub>h</sub> with kelvins. Raising the hot temperature or lowering the cold one raises the limit."
+}

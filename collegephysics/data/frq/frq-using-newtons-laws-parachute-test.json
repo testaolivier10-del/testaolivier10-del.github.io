@@ -1,0 +1,241 @@
+{
+ "id": "frq-using-newtons-laws-parachute-test",
+ "type": "problem",
+ "points": 8,
+ "title": "Testing a parachute for medical supplies",
+ "units": [
+  "using-newtons-laws"
+ ],
+ "topics": [
+  "drag-terminal-speed",
+  "newtons-second-law",
+  "physics-scaling"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Testing a parachute",
+  "invented": true,
+  "text": "A team drops boxes of different mass under the same small parachute and measures the steady speed near the ground. Each cubic meter of the air has a mass of 1.20 kg. Ignore the drag on the box itself. Use g = 9.80 m/s².",
+  "table": {
+   "caption": "Steady falling speed (invented data for practice)",
+   "cols": [
+    "Total mass (kg)",
+    "Steady speed (m/s)"
+   ],
+   "rows": [
+    [
+     "5.0",
+     "5.4"
+    ],
+    [
+     "10.0",
+     "7.6"
+    ],
+    [
+     "15.0",
+     "9.4"
+    ],
+    [
+     "20.0",
+     "10.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Start from the forces on the box and parachute. Show that the steady speed is $v = \\sqrt{\\frac{2mg}{C\\rho A}}$.",
+   "rubric": [
+    {
+     "point": "At a steady speed the acceleration is zero, so drag equals the weight.",
+     "accept": [
+      "F_D = mg",
+      "the net force is zero"
+     ]
+    },
+    {
+     "point": "Sets $\\frac{1}{2}C\\rho A v^2 = mg$ and solves for $v$.",
+     "accept": [
+      "correct algebra to the given result"
+     ]
+    }
+   ],
+   "sample": "The speed is steady, so the net force is zero and the drag equals the weight: $\\frac{1}{2}C\\rho A v^2 = mg$. Multiply by 2, divide by $C\\rho A$ and take the square root: $v = \\sqrt{\\frac{2mg}{C\\rho A}}$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which two quantities should the team plot to get a straight line through the origin? What is the slope in terms of C, ρ, A and g?",
+   "rubric": [
+    {
+     "point": "$v^2$ against $m$.",
+     "accept": [
+      "m against v²",
+      "v against the square root of m"
+     ]
+    },
+    {
+     "point": "The slope is $\\frac{2g}{C\\rho A}$.",
+     "accept": [
+      "a slope that matches the axes chosen"
+     ]
+    }
+   ],
+   "sample": "Squaring gives $v^2 = \\frac{2g}{C\\rho A}\\,m$. So $v^2$ against $m$ is a straight line through the origin with slope $\\frac{2g}{C\\rho A}$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the data to find the product CA for this parachute, in m².",
+   "rubric": [
+    {
+     "point": "Finds a slope near 5.8 (m/s)² per kg.",
+     "accept": [
+      "uses one row, or an average of rows, correctly"
+     ]
+    },
+    {
+     "point": "$CA = \\frac{2g}{\\rho \\times slope} = 2.8\\text{ m}^2$.",
+     "accept": [
+      "any value from 2.7 to 2.9 m²"
+     ]
+    }
+   ],
+   "sample": "From the last row, $\\frac{v^2}{m} = \\frac{(10.8\\text{ m/s})^2}{20.0\\text{ kg}} = 5.83$, and the other rows agree. Then $CA = \\frac{2(9.80\\text{ m/s}^2)}{(1.20\\text{ kg/m}^3)(5.83\\text{ m}^2\\text{/(s}^2\\text{·kg)})} = 2.8\\text{ m}^2$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       19.6,
+       {
+        "fn": "mul",
+        "args": [
+         1.2,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             10.8,
+             10.8
+            ]
+           },
+           20
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         9.8,
+         {
+          "fn": "mul",
+          "args": [
+           1.2,
+           5.832
+          ]
+         }
+        ]
+       },
+       "why": "The ½ in the drag equation gives a 2 on top."
+      }
+     ],
+     "unit": "m²",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A box of vaccine with a total mass of 12.0 kg must land at no more than 5.0 m/s. A new parachute has C = 1.4. What area does it need? State what happens to the area needed if the allowed speed is cut in half.",
+   "rubric": [
+    {
+     "point": "$A = \\frac{2mg}{C\\rho v^2} = 5.6\\text{ m}^2$.",
+     "accept": [
+      "any value from 5.5 to 5.7 m²"
+     ]
+    },
+    {
+     "point": "The area must be 4 times larger, because it goes as $\\frac{1}{v^2}$.",
+     "accept": [
+      "four times",
+      "22 m²"
+     ]
+    }
+   ],
+   "sample": "$A = \\frac{2(12.0\\text{ kg})(9.80\\text{ m/s}^2)}{(1.4)(1.20\\text{ kg/m}^3)(5.0\\text{ m/s})^2} = 5.6\\text{ m}^2$. The area goes as $\\frac{1}{v^2}$, so half the speed needs 4 times the area.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         24,
+         9.8
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1.4,
+         1.2,
+         25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           12,
+           9.8
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           1.4,
+           1.2,
+           25
+          ]
+         }
+        ]
+       },
+       "why": "The ½ in the drag equation gives a 2 on top."
+      }
+     ],
+     "unit": "m²",
+     "askUnit": false
+    }
+   }
+  }
+ ]
+}

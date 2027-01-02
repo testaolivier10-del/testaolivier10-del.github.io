@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 17 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of survival analysis: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/survival-analysis.html">
+<meta property="og:title" content="Chapter 17 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of survival analysis: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/survival-analysis.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/survival-analysis.html#sheet",
+      "name": "Survival analysis summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/survival-analysis.html",
+      "description": "A one-page printable summary of survival analysis: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Survival analysis",
+          "item": "https://levlprep.com/biostatistics/chapters/survival-analysis.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/survival-analysis.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="survival-analysis">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/survival-analysis.html">Survival analysis</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 17</p>
+    <h1>Survival analysis: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/survival-analysis.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-censoring-life-tables"><h2 id="s-censoring-life-tables"><span>17.1</span> Censored data and life tables</h2>
+      <p>Survival data record the time to an event. For some units the event has not happened when they are last seen, and these times are censored. Use them for as long as they were watched. A life table does this interval by interval: find the proportion that survives each interval, and multiply. It is fair if those who leave have the same outlook as those who stay.</p>
+      <ul><li>Survival time needs a start, an event and a scale.</li><li>Censored: the event had not happened when the unit was last seen.</li><li>Life table: at risk = start − half of the censored. Multiply the interval survivals.</li><li>The method assumes that leaving is not linked to the risk.</li></ul>
+      <p class="bst-sheet-chain">their times are censored: longer than what you saw <span aria-hidden="true">&rarr;</span> the result looks too bad <span aria-hidden="true">&rarr;</span> the result looks too good <span aria-hidden="true">&rarr;</span> step by step, you get the probability of surviving each interval</p>
+      <dl class="bst-sheet-terms"><div><dt>survival time (time to an event)</dt><dd>The time from a defined start until an event, such as death, a relapse or the failure of a device.</dd></div><div><dt>censored</dt><dd>Said of a unit whose event had not happened when it was last seen. Its time to the event is known only to be longer than the time watched.</dd></div><div><dt>noninformative censoring</dt><dd>Censoring that has nothing to do with the risk of the event: units that leave would have done as well as those that stay.</dd></div><div><dt>survival function</dt><dd>The probability of still being free of the event at each time. It starts at 1 and never rises.</dd></div><div><dt>number at risk</dt><dd>The number of units that are still watched and still free of the event just before a given time.</dd></div><div><dt>life table</dt><dd>A table that follows a group through intervals of time, with the number at risk, the events and the proportion that survives each interval.</dd></div><div><dt>life expectancy</dt><dd>The mean number of further years lived by a group that meets the death rates of a life table.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-kaplan-meier"><h2 id="s-kaplan-meier"><span>17.2</span> Kaplan-Meier survival curves</h2>
+      <p>A Kaplan-Meier curve estimates the chance of being free of an event over time. At each event, multiply by the proportion of those at risk who get past it. Censored units leave the number at risk without a step. Read off the median or the estimate at a fixed time, give an interval, and be careful at the right end, where few units are left.</p>
+      <ul><li>Step: <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mtext>events</mtext><mtext>number at risk</mtext></mfrac></mrow><annotation encoding="application/x-tex">1 - \frac{\text{events}}{\text{number at risk}}</annotation></semantics></math>. Multiply all steps so far.</li><li>Median: the first time with the curve at or below 0.5.</li><li>A tie of an event and a censored time: the event comes first.</li><li>Read the numbers at risk before you trust the right end.</li></ul>
+      <p class="bst-sheet-chain">find the share of those at risk who get past it <span aria-hidden="true">&rarr;</span> the curve steps down <span aria-hidden="true">&rarr;</span> the curve stays level, but fewer are at risk <span aria-hidden="true">&rarr;</span> the steps grow, and the right end is uncertain</p>
+      <dl class="bst-sheet-terms"><div><dt>Kaplan-Meier</dt><dd>An estimate of the survival function that uses the exact time of each event. At each event time, multiply by the proportion of those at risk who get past it.</dd></div><div><dt>survival curve</dt><dd>A graph of the estimated survival function. It is a staircase that steps down at each event time.</dd></div><div><dt>median survival time</dt><dd>The first time at which the survival curve is at or below 0.5.</dd></div><div><dt>Greenwood's formula</dt><dd>The usual formula for the standard error of a Kaplan-Meier estimate.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-log-rank"><h2 id="s-log-rank"><span>17.3</span> The log-rank test</h2>
+      <p>The log-rank test asks whether groups share the same survival function. At each event time it shares out the events in proportion to the numbers at risk, and it compares the total with what was observed. The result is a chi-square. It works best if one group has the higher risk all along, and it can miss curves that cross. It gives no size, so add medians and a graph.</p>
+      <ul><li>Expected in group 1 at one time: events × <math class="bst-m"><semantics><mrow><mfrac><msub><mi>n</mi><mn>1</mn></msub><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{n_1}{n_1 + n_2}</annotation></semantics></math>.</li><li><math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>O</mi><mn>1</mn></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>V</mi></mfrac></mrow><annotation encoding="application/x-tex">\chi^2 = \frac{(O_1 - E_1)^2}{V}</annotation></semantics></math>, with df = groups − 1.</li><li>It tests whole curves, not medians or one point in time.</li><li>If the curves cross, look at the graph and not just at p.</li></ul>
+      <p class="bst-sheet-chain">ask what share of those at risk each group has <span aria-hidden="true">&rarr;</span> you get the expected number for each group <span aria-hidden="true">&rarr;</span> one group may have too few events, the other too many <span aria-hidden="true">&rarr;</span> the curves differ by more than chance would explain</p>
+      <dl class="bst-sheet-terms"><div><dt>log-rank test</dt><dd>A test that compares the survival of two or more groups over the whole time. At each event time it compares the observed events with those expected if the groups were alike.</dd></div><div><dt>expected number of events</dt><dd>The events that a group would have if, at each event time, the events were shared out in proportion to the numbers at risk.</dd></div><div><dt>crossing curves</dt><dd>Survival curves that change places: one group does better early and the other does better late.</dd></div><div><dt>weighted log-rank test</dt><dd>A version of the log-rank test in which some times count more, for example the early ones.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-hazard-ratio-cox"><h2 id="s-hazard-ratio-cox"><span>17.4</span> Hazard ratios and Cox regression</h2>
+      <p>The hazard is the rate of an event among those who have not had it yet. The hazard ratio compares two groups by one factor. Cox regression estimates such ratios for several variables at once and leaves the shape of the hazard open. It assumes that the ratio is constant over time, so look at the curves first. Report the ratio with its interval, and add medians or survival at a fixed time.</p>
+      <ul><li>Hazard ratio = <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">e^b</annotation></semantics></math>. Interval: <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>b</mi><mo>±</mo><mn>1.96</mn><mo>×</mo><mi>S</mi><mi>E</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{b \pm 1.96 \times SE}</annotation></semantics></math>. No difference: 1.</li><li>Below 1: the event comes at a lower rate. Good or bad depends on the event.</li><li>It is not a risk ratio and not a ratio of times.</li><li>Check that the ratio is about constant over time.</li></ul>
+      <p class="bst-sheet-chain">the hazard is the rate of the event among those still free of it <span aria-hidden="true">&rarr;</span> you get the hazard ratio <span aria-hidden="true">&rarr;</span> one number describes the whole follow-up <span aria-hidden="true">&rarr;</span> Cox regression gives a hazard ratio for each, adjusted for the others</p>
+      <dl class="bst-sheet-terms"><div><dt>hazard</dt><dd>The rate at which the event happens at a given moment among those who are still free of it.</dd></div><div><dt>hazard ratio</dt><dd>The hazard in one group divided by the hazard in another. At 1 the groups are alike.</dd></div><div><dt>Cox regression</dt><dd>A regression for survival times. It estimates hazard ratios for several variables without a formula for how the hazard changes over time.</dd></div><div><dt>baseline hazard</dt><dd>The hazard, at each time, of a unit whose explanatory variables are all 0. Cox regression leaves its shape open.</dd></div><div><dt>proportional hazards</dt><dd>The assumption that the hazard ratio between two groups stays the same over time.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:survival-analysis">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

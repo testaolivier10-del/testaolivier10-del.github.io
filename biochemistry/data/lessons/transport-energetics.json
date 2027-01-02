@@ -1,0 +1,72 @@
+{
+ "topic": "transport-energetics",
+ "hook": "A gut cell can fill itself with glucose until it holds many times more than the food outside. No ATP touches the glucose. The bill is paid by sodium, and you can work out how far it goes.",
+ "prereq": [
+  {
+   "q": "How many ions does the sodium-potassium pump move for each ATP?",
+   "options": [
+    "3 Na⁺ out and 2 K⁺ in",
+    "2 Na⁺ out and 3 K⁺ in",
+    "1 Na⁺ out and 1 K⁺ in"
+   ],
+   "correct": 0,
+   "why": "This keeps Na⁺ low and K⁺ high inside.",
+   "review": "membrane-transport"
+  },
+  {
+   "q": "At pH 5, how many times more protons are there than at pH 7?",
+   "options": [
+    "100 times",
+    "2 times",
+    "20 times"
+   ],
+   "correct": 0,
+   "why": "Each unit of pH is a factor of 10.",
+   "review": "acids-ph-pka"
+  }
+ ],
+ "figure": {
+  "figure": "transport-energetics-bars",
+  "caption": "Add the two parts for each ion. The sign of the total gives the direction."
+ },
+ "chain": [
+  {
+   "cause": "A solute is more concentrated on one side",
+   "effect": "moving to the other side gives free energy"
+  },
+  {
+   "cause": "The inside of the cell is negative",
+   "effect": "positive ions are pulled in and negative ions pushed out"
+  },
+  {
+   "cause": "Add the two parts",
+   "effect": "the sign tells which way the ion runs, and the size tells what it can pay for"
+  },
+  {
+   "cause": "A symporter ties glucose to Na<sup>+</sup>",
+   "effect": "the free energy of Na<sup>+</sup> sets how far glucose can build up"
+  }
+ ],
+ "ideas": [
+  "$\\Delta G = RT \\ln\\frac{[to]}{[from]} + zFV$",
+  "<b>V</b> is the side it goes to minus the side it leaves. Moving into a cell at −70 mV: V = −0.070 volts.",
+  "At 310 K, <i>RT</i> = 2.58 kJ/mol. A factor of 10 is worth 5.9 kJ/mol, or 61.5 mV for one charge.",
+  "For solutes that move together, multiply each by its number and add.",
+  "Transport runs forward only if the total is negative."
+ ],
+ "misconception": {
+  "wrong": "An ion always moves from high to low concentration.",
+  "right": "For an ion the voltage counts too. K<sup>+</sup> would be drawn into a cell against its concentration if the inside were negative enough."
+ },
+ "check": [
+  "bch-transport-energetics-1",
+  "bch-transport-energetics-2",
+  "bch-transport-energetics-3",
+  "bch-transport-energetics-5",
+  "bch-transport-energetics-6",
+  "bch-transport-energetics-9",
+  "bch-transport-energetics-12",
+  "bch-transport-energetics-15"
+ ],
+ "summary": "The free energy of transport has a concentration part and, for ions, a voltage part. A negative total means the solute can move that way by itself. A pump can build gradients only up to what ATP pays for, and a symporter only up to what its driving ion pays for."
+}

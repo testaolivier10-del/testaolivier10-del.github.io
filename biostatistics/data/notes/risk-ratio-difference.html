@@ -1,0 +1,63 @@
+<p>A cream is said to "cut the risk of a rash by 40%". Would you use it every day for a year? You cannot tell yet. If 50 in 100 people get the rash, the cream spares 20 of them. If 5 in 10,000 do, it spares 2. To judge an effect, you need more than one number.</p>
+
+<h2>Start with a two-by-two table</h2>
+<p>Two groups and a yes or no outcome give a <b>two-by-two table</b>. Put the groups in the rows and the outcome in the columns. In a trial of 500 people:</p>
+<table class="compare">
+<thead><tr><th></th><th>Rash</th><th>No rash</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Cream</th><td>15</td><td>235</td><td>250</td></tr>
+<tr><th>No cream</th><td>25</td><td>225</td><td>250</td></tr>
+</tbody>
+</table>
+<p>The <b>risk</b> of an outcome is the proportion of a group that gets it during the study. This is the incidence proportion (from Prevalence and incidence). Divide by the <i>row total</i>: 15/250 = 0.06 with the cream, and 25/250 = 0.10 without.</p>
+
+<h2>Divide or subtract</h2>
+<p>There are two ways to compare 0.06 with 0.10.</p>
+<p>The <b>risk ratio</b> divides: 0.06/0.10 = 0.60. The risk with the cream is 0.60 times the risk without it. This is also called relative risk (RR). A ratio of 1 means no difference, above 1 a higher risk, and below 1 a lower risk.</p>
+<p>The <b>risk difference</b> subtracts: 0.06 − 0.10 = −0.04. There are 4 fewer rashes per 100 people. A difference of 0 means no effect. When a treatment helps, the size of this number is called the absolute risk reduction.</p>
+<figure id="fig-dots" data-fig="risk-ratio-difference-dots"><figcaption>The cream trial, per 100 people.</figcaption></figure>
+<p>From the ratio comes one more number. The <b>relative risk reduction</b> is 1 − 0.60 = 0.40. The cream removes 40% of the risk. This is the number in most headlines. For a vaccine it is called vaccine efficacy.</p>
+
+<h2>How many people does it take?</h2>
+<p>If the cream spares 4 people in 100, then it spares 1 in 25. This is the <b>number needed to treat</b>:</p>
+<p>$$\text{NNT} = \frac{1}{\text{size of the risk difference}} = \frac{1}{0.04} = 25$$</p>
+<p>On average, 25 people must use the cream for one of them to be spared a rash. The other 24 either get it anyway or would not have had it. If the number is not whole, round it up, so that you do not promise too much. When a treatment or an exposure <i>raises</i> a risk, the same sum gives the <b>number needed to harm</b>.</p>
+<p>Give the length of the study with it. "25 people for one year" and "25 people for ten years" are different offers.</p>
+<div class="worked">
+<p><b>Worked problem: a risk that goes up.</b> A cohort study follows 800 nurses who work nights and 1,200 who work days for eight years. Of the night nurses 72 develop high blood pressure, and of the day nurses 60. Compare the risks.</p>
+<p><b>1. Risk at night:</b> $\frac{72}{800} = 0.09$.</p>
+<p><b>2. Risk by day:</b> $\frac{60}{1200} = 0.05$.</p>
+<p><b>3. Risk ratio:</b> $\frac{0.09}{0.05} = 1.8$. Night nurses had 1.8 times the risk, which is 80% higher.</p>
+<p><b>4. Risk difference:</b> 0.09 − 0.05 = 0.04, or 4 more cases per 100 nurses in eight years.</p>
+<p><b>5. Number needed to harm:</b> 1/0.04 = 25.</p>
+<p><b>6. Be careful.</b> Nobody was assigned to nights at random. The difference is an association. It may come partly from age, income or sleep.</p>
+</div>
+
+<h2>The same ratio can mean very different things</h2>
+<div class="worked">
+<p><b>Worked problem: two villages.</b> A water filter has a risk ratio of 0.5 for stomach illness. In village P the yearly risk without the filter is 30%, and in village Q it is 1%. How many homes need a filter for a year to spare one person the illness? (Take one person per home.)</p>
+<p><b>1. Village P:</b> the risk falls from 0.30 to 0.15. The difference is 0.15, so NNT = 1/0.15 = 6.7. Round up to 7.</p>
+<p><b>2. Village Q:</b> the risk falls from 0.01 to 0.005. The difference is 0.005, so NNT = 200.</p>
+<p><b>3. Compare.</b> The filter works equally well in both, in the relative sense. Given to village P, the same number of filters spares about 30 times as many people.</p>
+</div>
+<p>The risk ratio often stays about the same from one population to the next, so it is good for describing how strongly a cause acts. The risk difference depends on the baseline, so it is good for decisions.</p>
+<table class="compare">
+<thead><tr><th>Measure</th><th>Cream trial</th><th>No effect</th><th>In words</th></tr></thead>
+<tbody>
+<tr><th>Risk ratio</th><td>0.60</td><td>1</td><td>0.60 times the risk</td></tr>
+<tr><th>Relative risk reduction</th><td>40%</td><td>0%</td><td>40% of the risk is removed</td></tr>
+<tr><th>Risk difference</th><td>−4 points</td><td>0</td><td>4 fewer per 100</td></tr>
+<tr><th>Number needed to treat</th><td>25</td><td>no value</td><td>treat 25 to spare 1</td></tr>
+</tbody>
+</table>
+
+<h2>When you cannot use a risk</h2>
+<p>A risk needs a group followed forward from a known starting number, as in a cohort study or a trial. In a case-control study the researcher picks how many ill and healthy people to include. Then "the proportion who are ill" was set by the researcher, and a risk ratio makes no sense. The next topic has the tool for that.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong total.</b> A risk uses its own group: 15/250, not 15/40.</li>
+<li><b>Mixing percent and percentage points.</b> From 10% to 6% is a drop of 4 percentage points, and also a drop of 40%.</li>
+<li><b>Reading a ratio of 1.8 as "180% higher".</b> It is 80% higher, or 1.8 times as high.</li>
+<li><b>Leaving out the baseline.</b> Without it, nobody can tell how many people are helped.</li>
+</ul>

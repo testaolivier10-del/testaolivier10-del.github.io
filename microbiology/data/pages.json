@@ -1,0 +1,241 @@
+{
+ "about": "The Microbiology app pages (docs/microbiology-spec.md). Free or Premium is set here and only here. tools[] stays empty until the tools are built.",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Microbiology practice by chapter, topic or skill: lab results, counts, case studies and data sets, with every answer explained and every number checked.",
+   "card": "Drill a chapter, a topic or a skill, with lab results and case studies.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Microbiology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn fresh each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Microbiology problems in several parts, from plate counts to case studies, each with a point by point rubric, a full answer and a check for your numbers.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition microbiology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Interactive microbiology tools, each built around one idea that is hard to picture, with problems to check yourself.",
+   "card": "See the hard ideas move.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your microbiology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every microbiology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "growth-curve-lab",
+   "kind": "simulator",
+   "name": "Growth Curve Lab",
+   "title": "Growth Curve Lab",
+   "topic": "growth-curve",
+   "also": [
+    {
+     "topic": "generation-time",
+     "query": ""
+    }
+   ],
+   "blurb": "Drag time along a flask of bacteria and see what bends the line.",
+   "lede": "Drag time along a flask of bacteria and see what bends the line.",
+   "desc": "Drag time along a bacterial growth curve, watch the flask turn cloudy, measure the generation time, and see how low food or a drug bends the line.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "mic-lab",
+   "kind": "simulator",
+   "name": "MIC Lab",
+   "title": "MIC Lab: disks, tubes and plates",
+   "premium": "tools",
+   "topic": "susceptibility-testing",
+   "blurb": "See what a clear zone and a clear tube really tell you about a drug.",
+   "lede": "See what a clear zone and a clear tube really tell you about a drug.",
+   "desc": "Change a strain’s MIC and watch the zone around each disk, compare zones with each drug’s cutoffs, then find the MIC in tubes and the MBC on plates.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "gram-stain-lab",
+   "kind": "simulator",
+   "name": "Gram Stain Lab",
+   "title": "Gram Stain Lab",
+   "topic": "staining",
+   "also": [
+    {
+     "topic": "bacterial-cell-walls",
+     "query": ""
+    }
+   ],
+   "blurb": "Stain a slide step by step and see what each wall holds.",
+   "lede": "Stain a slide step by step and see what each wall holds.",
+   "desc": "Do the Gram stain step by step, watch the dye in thick and thin cell walls, then skip a step or change its time and see which cells look wrong.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "unknown-lab",
+   "kind": "simulator",
+   "name": "Unknown Lab",
+   "title": "Unknown Lab: name the bacterium",
+   "premium": "tools",
+   "topic": "biochemical-tests",
+   "also": [
+    {
+     "topic": "diagnosing-infections",
+     "query": ""
+    }
+   ],
+   "blurb": "Run tests on an unknown culture and cross out suspects until one name is left.",
+   "lede": "Run tests on an unknown culture and cross out suspects until one name is left.",
+   "desc": "Run oxidase, indole, citrate, catalase and other tests on an unknown bacterium, watch the tubes change color and see which suspects each result rules out.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "resistance-lab",
+   "kind": "simulator",
+   "name": "Resistance Lab",
+   "title": "Resistance Lab: where resistance comes from",
+   "premium": "tools",
+   "topic": "antibiotic-resistance",
+   "also": [
+    {
+     "topic": "horizontal-gene-transfer",
+     "query": ""
+    },
+    {
+     "topic": "bacterial-mutation",
+     "query": ""
+    }
+   ],
+   "blurb": "Find the cell that was already resistant, hours before the drug went in.",
+   "lede": "Find the cell that was already resistant, hours before the drug went in.",
+   "desc": "Watch a flask where a rare cell is resistant before any drug, give the drug at any hour and dose, and let a donor of another species bring a resistance plasmid.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "antibody-lab",
+   "kind": "simulator",
+   "name": "Antibody Lab",
+   "title": "Antibody Lab: memory and the second response",
+   "premium": "tools",
+   "topic": "immune-memory",
+   "also": [
+    {
+     "topic": "antibodies",
+     "query": ""
+    },
+    {
+     "topic": "vaccines",
+     "query": ""
+    },
+    {
+     "topic": "antigens-lymphocytes",
+     "query": ""
+    }
+   ],
+   "blurb": "Meet an antigen twice and watch the second answer come days sooner and far higher.",
+   "lede": "Meet an antigen twice and watch the second answer come days sooner and far higher.",
+   "desc": "Meet an antigen twice: one B cell is picked from a lymph node, the IgM and IgG titers run over the days, and a patient’s titers are read.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "outbreak-lab",
+   "kind": "simulator",
+   "name": "Outbreak Lab",
+   "title": "Outbreak Lab: R and herd immunity",
+   "topic": "epidemiology-measures",
+   "also": [
+    {
+     "topic": "transmission",
+     "query": ""
+    },
+    {
+     "topic": "vaccines",
+     "query": ""
+    }
+   ],
+   "blurb": "Follow an infection through a town of 100 people, then find what stops it.",
+   "lede": "Follow an infection through a town of 100 people, then find what stops it.",
+   "desc": "Watch an outbreak spread person to person in a town of 100, change R0, vaccination and isolation, run it 200 times and practice attack rates and herd immunity.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "plate-count-lab",
+   "kind": "simulator",
+   "name": "Plate Count Lab",
+   "title": "Plate Count Lab",
+   "topic": "counting-cells",
+   "blurb": "Dilute a sample tube by tube, plate it, count the colonies and work back.",
+   "lede": "Dilute a sample tube by tube, plate it, count the colonies and work back.",
+   "desc": "Move 1 mL from tube to tube, spread plates, find the one with 30 to 300 colonies, and work back to the CFU per mL.",
+   "premium": "tools",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

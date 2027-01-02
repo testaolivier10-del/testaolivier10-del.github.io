@@ -1,0 +1,71 @@
+{
+ "topic": "recombination-sex-variation",
+ "hook": "Two parents can have many children, and no two will match, apart from identical twins. Hardly any of that variety comes from new mutations. It comes from dealing the same cards again and again in new hands.",
+ "prereq": [
+  {
+   "q": "Where do new alleles come from in the first place?",
+   "options": [
+    "Mutation",
+    "Independent assortment",
+    "Selection"
+   ],
+   "correct": 0,
+   "why": "Mutation is the source of new alleles.",
+   "review": "mutation-types"
+  },
+  {
+   "q": "A rate of $10^{-6}$ per copy in 500,000 copies gives how many new mutations per generation?",
+   "options": [
+    "0.5",
+    "5",
+    "0.05"
+   ],
+   "correct": 0,
+   "why": "$500{,}000 \\times 10^{-6} = 0.5$.",
+   "review": "mutation-rates"
+  }
+ ],
+ "figure": {
+  "figure": "recombination-new-haplotypes",
+  "caption": "The alleles are the same four as before. Two of the combinations are new."
+ },
+ "chain": [
+  {
+   "cause": "Chromosome pairs line up and separate independently",
+   "effect": "each gamete gets a random set of whole chromosomes"
+  },
+  {
+   "cause": "Homologous chromosomes cross over",
+   "effect": "stretches of one copy join stretches of the other"
+  },
+  {
+   "cause": "Two gametes fuse",
+   "effect": "each offspring starts with a genotype not seen before"
+  },
+  {
+   "cause": "This repeats each generation",
+   "effect": "alleles at distant sites end up combined almost at random"
+  }
+ ],
+ "ideas": [
+  "A haplotype is a set of alleles on one copy of a chromosome.",
+  "With recombination rate <i>r</i>, each recombinant type makes up <i>r</i>/2 of the gametes of a double heterozygote.",
+  "If all four two-site combinations exist, recombination has very likely happened between the sites.",
+  "Recombination builds good combinations and breaks them up at the same rate."
+ ],
+ "misconception": {
+  "wrong": "Sex and recombination create new alleles all the time.",
+  "right": "They mostly put existing alleles into new combinations. New alleles come from mutation, and now and then from a crossover inside a gene."
+ },
+ "check": [
+  "evo-recombination-sex-variation-1",
+  "evo-recombination-sex-variation-2",
+  "evo-recombination-sex-variation-3",
+  "evo-recombination-sex-variation-6",
+  "evo-recombination-sex-variation-8",
+  "evo-recombination-sex-variation-9",
+  "evo-recombination-sex-variation-10",
+  "evo-recombination-sex-variation-13"
+ ],
+ "summary": "Independent assortment, crossing over and fertilization turn a modest number of alleles into a huge number of genotypes. A haplotype is the set of alleles on one chromosome copy, and close sites stay together for many generations. Recombination can unite two helpful alleles in a few generations. It breaks up combinations just as readily."
+}

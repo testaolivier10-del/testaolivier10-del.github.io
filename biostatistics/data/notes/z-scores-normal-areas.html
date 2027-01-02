@@ -1,0 +1,55 @@
+<p>Adult foxes in a valley have a mean mass of 6.2 kg with a standard deviation of 0.9 kg, and the distribution is close to normal (invented data). You catch one that weighs 7.5 kg. Is that a remarkable fox? The 68-95-99.7 rule helps for 7.1 or 8.0 kg, which lie exactly 1 or 2 standard deviations up. For 7.5 you need something finer.</p>
+
+<h2>Count standard deviations</h2>
+<p>The <b>z-score</b> of a value is its distance from the mean, measured in standard deviations.</p>
+<p>$$z = \frac{x - \mu}{\sigma}$$</p>
+<p>For the fox, $z = \frac{7.5 - 6.2}{0.9} = 1.44$. It is 1.44 standard deviations above the mean. A negative z-score means below the mean, and 0 means right at it.</p>
+<p>Because the units cancel, z-scores make different things comparable. If mice have a mean of 20 g and a standard deviation of 3 g, a mouse of 27 g has $z = 2.33$. Among mice, it is a more unusual animal than our fox among foxes. Doctors use the same idea for the growth of children.</p>
+<p>Bone density is reported as a "T-score", which is a z-score with healthy young adults as the comparison group. A T-score of −2.5 or lower counts as osteoporosis. Among the young adults themselves, just 0.6% would lie that low if their bone density is normal.</p>
+
+<h2>One curve for all normal variables</h2>
+<p>If a variable is normal, its z-scores follow the <b>standard normal distribution</b>, with a mean of 0 and a standard deviation of 1. So one table is enough for foxes, mice and everything else.</p>
+<figure id="fig-two" data-fig="z-score-two-scales"><figcaption>The shaded area does not care which scale you read.</figcaption></figure>
+<p>A <b>normal table</b> (or a program) gives the area to the left of <i>z</i>, which is the chance of a smaller value. Some books print the area between 0 and <i>z</i> instead. If your table says 0.341 for <i>z</i> = 1, it is of that kind: add 0.5 for a positive <i>z</i>.</p>
+<figure id="fig-areas" data-fig="normal-three-areas"><figcaption>Left of, right of and between. Shade first, then subtract.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from value to area.</b> What share of the foxes weigh more than 7.5 kg? What share weigh between 5.0 and 7.0 kg?</p>
+<p><b>1. More than 7.5.</b> $z = 1.44$. The area to the left is 0.925, so the area to the right is 1 − 0.925 = 0.075. About 1 fox in 13 is heavier. Our fox is big, but not remarkable. (A program that does not round <i>z</i> gives 0.074.)</p>
+<p><b>2. Two z-scores.</b> For 5.0 kg: $\frac{5.0 - 6.2}{0.9} = -1.33$. For 7.0 kg: $\frac{7.0 - 6.2}{0.9} = 0.89$.</p>
+<p><b>3. Two left areas:</b> 0.092 and 0.813.</p>
+<p><b>4. Between:</b> 0.813 − 0.092 = 0.721, or about 72%.</p>
+<p><b>5. Check with a sketch.</b> The range covers most of the middle, so 72% is sensible.</p>
+</div>
+
+<h2>Backward: from area to value</h2>
+<p>Sometimes you know the share and want the value. This is an <b>inverse normal</b> problem. Find the area inside the table (or let a program do it), read off <i>z</i>, and turn the formula round:</p>
+<p>$$x = \mu + z\sigma$$</p>
+<div class="worked">
+<p><b>Worked problem: the lightest tenth.</b> A biologist wants to look again at the lightest 10% of the foxes. Below which mass?</p>
+<p><b>1. Area to the left:</b> 0.10.</p>
+<p><b>2. z-score:</b> −1.28. It is negative, because the value lies below the mean.</p>
+<p><b>3. Value:</b> 6.2 + (−1.28)(0.9) = 5.05 kg.</p>
+<p><b>4. Check:</b> 5.05 kg is below the mean and above 4.4 kg (2 standard deviations down). Good.</p>
+</div>
+<p>A few z-scores come up so often that they are worth knowing.</p>
+<table class="compare">
+<thead><tr><th>z</th><th>Area to the left</th><th>Middle area from −z to z</th></tr></thead>
+<tbody>
+<tr><td>1.28</td><td>0.900</td><td>80%</td></tr>
+<tr><td>1.645</td><td>0.950</td><td>90%</td></tr>
+<tr><td>1.96</td><td>0.975</td><td>95%</td></tr>
+<tr><td>2.576</td><td>0.995</td><td>99%</td></tr>
+</tbody>
+</table>
+
+<h2>What a z-score cannot do</h2>
+<p>You can work out a z-score for any variable. It says how far out a value is, whatever the shape. But the table is only for normal variables. The time patients spend in the hospital has a long tail to the right. After you turn it into z-scores, it still has one, and the table would give wrong areas.</p>
+<p>A z-score also depends on the group you compare with. A height that is ordinary for a man of 25 may give a z-score of 2 among women. Always say which group the mean and the standard deviation come from.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving the left area when "more than" is asked for.</b> Shade the curve first.</li>
+<li><b>Losing the minus sign.</b> Use value minus mean, in that order.</li>
+<li><b>Dividing by the variance.</b> A z-score uses the standard deviation.</li>
+<li><b>Mixing up <i>z</i> and area.</b> Areas lie between 0 and 1. Z-scores can be negative or larger than 1.</li>
+</ul>

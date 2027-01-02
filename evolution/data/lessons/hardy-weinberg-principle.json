@@ -1,0 +1,71 @@
+{
+ "topic": "hardy-weinberg-principle",
+ "hook": "In 1908 a mathematician, G. H. Hardy, was asked why dominant traits do not simply take over. He answered in a short letter with what he called very simple mathematics. A German doctor, Wilhelm Weinberg, had worked out the same thing that year.",
+ "prereq": [
+  {
+   "q": "In 50 diploid lizards, 10 are <i>bb</i> and 20 are <i>Bb</i>. What is the frequency of <i>b</i>?",
+   "options": [
+    "0.40",
+    "0.60",
+    "0.20"
+   ],
+   "correct": 0,
+   "why": "$\\frac{20 + 20}{100} = 0.40$.",
+   "review": "gene-pools"
+  },
+  {
+   "q": "An allele frequency is a share of",
+   "options": [
+    "gene copies",
+    "individuals",
+    "genes"
+   ],
+   "correct": 0,
+   "why": "Each diploid individual has two copies.",
+   "review": "gene-pools"
+  }
+ ],
+ "figure": {
+  "figure": "hardy-weinberg-principle-arch",
+  "caption": "The founders had no heterozygotes. Their offspring sit on the arch, at the same allele frequency."
+ },
+ "chain": [
+  {
+   "cause": "Mates pair up at random",
+   "effect": "each offspring is two independent draws from the gene pool"
+  },
+  {
+   "cause": "The chance of A twice is p × p, and of one each is 2 × p × q",
+   "effect": "genotypes appear as p², 2pq and q²"
+  },
+  {
+   "cause": "Count the alleles in these offspring",
+   "effect": "the frequency of A is again p"
+  },
+  {
+   "cause": "Nothing else acts",
+   "effect": "the same proportions return in each generation"
+  }
+ ],
+ "ideas": [
+  "Two alleles: $p^2 + 2pq + q^2 = 1$. More alleles: homozygotes are the squares, heterozygotes are $2 \\times$ the products.",
+  "One round of random mating is enough if both sexes have the same allele frequencies.",
+  "Conditions: random mating, no selection, no mutation, nobody moving in or out, a very large population.",
+  "With a recessive trait, $q = \\sqrt{\\text{share affected}}$, but only if the proportions hold."
+ ],
+ "misconception": {
+  "wrong": "A dominant allele spreads until most individuals show it.",
+  "right": "Dominance does not change frequencies. A dominant allele at 0.01 stays at 0.01 if nothing else acts."
+ },
+ "check": [
+  "evo-hardy-weinberg-principle-1",
+  "evo-hardy-weinberg-principle-2",
+  "evo-hardy-weinberg-principle-3",
+  "evo-hardy-weinberg-principle-5",
+  "evo-hardy-weinberg-principle-6",
+  "evo-hardy-weinberg-principle-7",
+  "evo-hardy-weinberg-principle-10",
+  "evo-hardy-weinberg-principle-14"
+ ],
+ "summary": "With random mating, genotypes follow from allele frequencies: p², 2pq and q². If no selection, mutation, movement or chance acts, the frequencies stay put. One round of random mating is enough when the sexes match. The principle is a null model: departures from it point to something worth explaining."
+}

@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "chemical-control-s1": {
+   "kind": "quantitative",
+   "title": "How strong should the alcohol be?",
+   "text": "Bacteria are dried onto small metal disks, 1.0 × 10<sup>7</sup> CFU on each. Each disk spends 30 seconds in ethanol of a different strength.",
+   "invented": true,
+   "table": {
+    "caption": "Survivors after 30 seconds in ethanol (invented data for practice)",
+    "cols": [
+     "Ethanol in water (%)",
+     "CFU left"
+    ],
+    "rows": [
+     [
+      "30",
+      "6.3 × 10<sup>6</sup>"
+     ],
+     [
+      "50",
+      "1.0 × 10<sup>5</sup>"
+     ],
+     [
+      "70",
+      "1.0 × 10<sup>1</sup>"
+     ],
+     [
+      "90",
+      "3.2 × 10<sup>1</sup>"
+     ],
+     [
+      "100",
+      "1.0 × 10<sup>6</sup>"
+     ]
+    ]
+   }
+  },
+  "chemical-control-s2": {
+   "kind": "quantitative",
+   "title": "Bleach on a dirty floor",
+   "text": "Tiles carry 1.0 × 10<sup>6</sup> CFU each. Some are clean, and some are coated with dried blood serum. All get the same diluted bleach.",
+   "invented": true,
+   "table": {
+    "caption": "Survivors on tiles (invented data for practice)",
+    "cols": [
+     "Tile",
+     "CFU after 1 minute",
+     "CFU after 5 minutes"
+    ],
+    "rows": [
+     [
+      "Clean",
+      "1.0 × 10<sup>2</sup>",
+      "0"
+     ],
+     [
+      "Coated with serum",
+      "5.0 × 10<sup>5</sup>",
+      "2.0 × 10<sup>4</sup>"
+     ],
+     [
+      "Coated, then washed with detergent before the bleach",
+      "2.0 × 10<sup>2</sup>",
+      "0"
+     ]
+    ]
+   }
+  },
+  "chemical-control-s3": {
+   "kind": "quantitative",
+   "title": "Three products, four microbes",
+   "text": "A lab tests three products at the strength and contact time on their labels.",
+   "invented": true,
+   "table": {
+    "caption": "Log reductions (invented data for practice)",
+    "cols": [
+     "Product",
+     "<i>Staphylococcus aureus</i>",
+     "Influenza virus (envelope)",
+     "Norovirus stand-in (no envelope)",
+     "<i>Clostridioides difficile</i> endospores"
+    ],
+    "rows": [
+     [
+      "1",
+      "5.2",
+      "4.8",
+      "0.3",
+      "0.1"
+     ],
+     [
+      "2",
+      "6.1",
+      "5.0",
+      "4.2",
+      "4.5"
+     ],
+     [
+      "3",
+      "5.8",
+      "5.1",
+      "1.4",
+      "0.0"
+     ]
+    ]
+   }
+  },
+  "chemical-control-s4": {
+   "kind": "quantitative",
+   "title": "What stays on the skin?",
+   "text": "Volunteers clean their hands with one of two products. Bacteria on the hands are counted before, right after, and after 6 hours in gloves.",
+   "invented": true,
+   "table": {
+    "caption": "CFU per hand (invented data for practice)",
+    "cols": [
+     "Product",
+     "Before",
+     "Right after",
+     "After 6 hours"
+    ],
+    "rows": [
+     [
+      "Alcohol",
+      "1.0 × 10<sup>6</sup>",
+      "1.0 × 10<sup>3</sup>",
+      "2.0 × 10<sup>5</sup>"
+     ],
+     [
+      "Alcohol with chlorhexidine",
+      "1.0 × 10<sup>6</sup>",
+      "8.0 × 10<sup>2</sup>",
+      "4.0 × 10<sup>3</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-chemical-control-1",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the contact time on a disinfectant label tell you?",
+   "options": [
+    "How long the bottle can be kept after it is opened",
+    "How long the surface stays free of microbes afterward",
+    "How long you have to rub the surface with a cloth",
+    "How long the surface has to stay wet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A surface that is wiped dry after 20 seconds has had 20 seconds of treatment.",
+    "options": [
+     "That is the shelf life.",
+     "New microbes can land as soon as the surface is dry.",
+     "Rubbing helps to clean. The time on the label is about staying wet.",
+     "Right: the chemical works while it is in contact with the microbes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-2",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many log reductions did 70% ethanol give?",
+   "stimulus": "chemical-control-s1",
+   "why": {
+    "correct": "The count fell from 10<sup>7</sup> to 10<sup>1</sup>, which is 6 log reductions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10000000.0,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "Seven would leave 1 CFU. Ten were left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-3",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the bacteria did 100% ethanol kill?",
+   "stimulus": "chemical-control-s1",
+   "why": {
+    "correct": "$\\frac{10^7 - 10^6}{10^7} = 0.90$, or 90%. That is one log reduction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10000000.0,
+        1000000.0
+       ]
+      },
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the percentage left alive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-4",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did ethanol with some water in it work better than 100% ethanol?",
+   "stimulus": "chemical-control-s1",
+   "options": [
+    "Water helps ethanol to unfold proteins",
+    "Water kills the bacteria, and ethanol just cleans",
+    "Pure ethanol evaporates before touching the disk",
+    "Pure ethanol turns bacteria into endospores"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why hand rubs and swabs contain roughly 60% to 90% alcohol.",
+    "options": [
+     "Right: with no water, the proteins are dried out and stay closer to their shape.",
+     "Water does not kill them. At 30% ethanol most cells lived.",
+     "The disks were under the liquid for the full 30 seconds.",
+     "An endospore takes hours to form, and many species make none."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-5",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The test is repeated with endospores of a <i>Bacillus</i> species. What should 70% ethanol do?",
+   "stimulus": "chemical-control-s1",
+   "options": [
+    "Kill most of them, as it did the growing cells",
+    "Make them germinate and then die",
+    "Leave most of them alive",
+    "Work as well as steam if it is left for a minute"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A bottle of alcohol can never sterilize an instrument.",
+    "options": [
+     "Alcohol does not get through the coats and the dry core.",
+     "Germination needs signals such as certain nutrients. Alcohol is not one.",
+     "Right: alcohols do not destroy endospores, at 70% or any other strength.",
+     "No contact time turns alcohol into a sterilizing agent."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-6",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many log reductions did the bleach give in 5 minutes on the coated tile? Give one decimal place.",
+   "stimulus": "chemical-control-s2",
+   "why": {
+    "correct": "The count fell 50 times, and log 50 = 1.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000000.0,
+        20000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the factor. Take its log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-7",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the serum protect the bacteria?",
+   "stimulus": "chemical-control-s2",
+   "options": [
+    "Serum lowers the temperature of the tile",
+    "Its proteins react with the chlorine and use it up",
+    "Serum feeds the bacteria, so they grow back in minutes",
+    "Serum changes the bacteria into a resistant species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Material such as blood or food is called organic load. It also forms a layer that shields cells.",
+    "options": [
+     "The tiles were all in the same room.",
+     "Right: the chlorine attacks any organic matter it meets, and little is left for the bacteria.",
+     "Even fast bacteria need about 20 minutes to double.",
+     "The washed tile held the same bacteria, and they died."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-8",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the tiles say about cleaning up a spill of blood?",
+   "stimulus": "chemical-control-s2",
+   "options": [
+    "Use the bleach at once, and wipe the blood up later",
+    "Use twice as much water in the bleach",
+    "Leave the blood to dry before treating it",
+    "Take the blood away first, and then disinfect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clean, then disinfect. With blood, people wear gloves for both steps.",
+    "options": [
+     "The coated tile shows how poorly that works.",
+     "That makes it weaker, and the blood would use it up even faster.",
+     "Dried serum is exactly what protected the bacteria.",
+     "Right: the tile that was washed first did as well as the clean one."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-9",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A guideline calls for 1 part of bleach in 10 parts of final solution. How many mL of bleach go into 1,500 mL of solution?",
+   "stimulus": "chemical-control-s2",
+   "why": {
+    "correct": "One tenth of 1,500 mL is 150 mL. The other 1,350 mL is water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1350,
+      "why": "That is the volume of water."
+     },
+     {
+      "value": 15,
+      "why": "That is 1 part in 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-10",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which product is most likely the one based on bleach?",
+   "stimulus": "chemical-control-s3",
+   "options": [
+    "Product 1",
+    "Product 2",
+    "Product 3",
+    "Products 1 and 3 equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the hardest targets. Almost anything kills <i>S. aureus</i> on a clean surface.",
+    "options": [
+     "It did almost nothing to the virus without an envelope or to the endospores.",
+     "Right: strong oxidizers such as chlorine reach viruses without envelopes and, at a high enough strength, endospores.",
+     "It did well on two of the four microbes and nothing to the endospores. That fits alcohol.",
+     "Neither one touched the endospores."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-11",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percentage of the norovirus stand-in did product 1 destroy?",
+   "stimulus": "chemical-control-s3",
+   "why": {
+    "correct": "10<sup>−0.3</sup> = 0.50 is left, so 50% was destroyed. That is far from enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -0.3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "A log reduction is not a percentage. Work out 10 to the power −0.3 first."
+     },
+     {
+      "value": 99.7,
+      "why": "That would be about 2.5 log reductions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-12",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Influenza virus fell to all three products, and the norovirus stand-in did not. What explains it?",
+   "stimulus": "chemical-control-s3",
+   "options": [
+    "Influenza virus is larger, so it takes in more of the chemical",
+    "Norovirus has a cell wall of peptidoglycan",
+    "Detergents and alcohol take apart the lipid envelope",
+    "Influenza virus carries RNA, which bleach alone can reach"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Having an envelope makes a virus easier to disinfect.",
+    "options": [
+     "Size is not the point here. Some large viruses are tough as well.",
+     "Viruses have no cell wall.",
+     "Right: influenza virus needs its envelope to enter a cell. Norovirus has just a tough protein shell.",
+     "Both of these viruses carry RNA."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-13",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did the count rise from right after cleaning to 6 hours later with alcohol alone?",
+   "stimulus": "chemical-control-s4",
+   "why": {
+    "correct": "2.0 × 10<sup>5</sup> / 1.0 × 10<sup>3</sup> = 200 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      200000.0,
+      1000.0
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is how many times lower the last count is than the first one. Compare the last two columns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-14",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does chlorhexidine add?",
+   "stimulus": "chemical-control-s4",
+   "options": [
+    "An effect that lasts for hours",
+    "A much stronger kill at the moment of use",
+    "Hands that are sterile for 6 hours",
+    "A way to kill endospores on the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alcohol acts fast and evaporates. A partner that stays behind makes the effect last.",
+    "options": [
+     "Right: it binds to skin and keeps slowing regrowth, so the count rose 5 times, not 200 times.",
+     "Right after cleaning the two counts are close.",
+     "There were 800 CFU right after cleaning, and skin cannot be made sterile.",
+     "The table does not test that, and chlorhexidine does not do it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-15",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse has cared for a patient with <i>C. difficile</i> diarrhea. Why are gloves plus soap and water preferred to alcohol rub in an outbreak?",
+   "stimulus": "chemical-control-s4",
+   "options": [
+    "Soap kills endospores within seconds",
+    "Alcohol leaves endospores alive, and washing carries them off",
+    "Alcohol feeds the endospores",
+    "Soap leaves a film that blocks bacteria for days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Removing microbes counts as much as killing them.",
+    "options": [
+     "Soap does not kill them.",
+     "Right: gloves keep most of them away, and rubbing under running water removes some of the rest.",
+     "Endospores do not grow on alcohol. They just survive it.",
+     "The effect of washing is to remove, not to coat."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemical-control-16",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each chemical to its main way of working.",
+   "why": {
+    "correct": "Most disinfectants hit proteins, membranes or both. That is why they harm our cells as well."
+   },
+   "specific": {
+    "frame": "Bleach works mostly by ___. A quat works mostly by ___. Ethylene oxide works mostly by ___.",
+    "slots": {
+     "a": {
+      "label": "Bleach",
+      "options": [
+       "oxidizing proteins and other molecules",
+       "dissolving the cell wall with enzymes",
+       "joining thymines in DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bleach has no enzymes. It takes electrons from molecules.",
+       "2": "Ultraviolet light does that."
+      }
+     },
+     "b": {
+      "label": "Quat",
+      "options": [
+       "breaking open membranes",
+       "taking up all the oxygen",
+       "attaching carbon groups to DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many bacteria live without oxygen. A quat is a detergent.",
+       "2": "That is what alkylating chemicals do."
+      }
+     },
+     "c": {
+      "label": "Ethylene oxide",
+      "options": [
+       "attaching carbon groups to proteins and DNA",
+       "dissolving fats like a soap",
+       "cooling the cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a small reactive gas, not a soap.",
+       "2": "It is used warm, and its effect is chemical."
+      }
+     }
+    },
+    "model": "Bleach oxidizes, a quat breaks open membranes, and ethylene oxide attaches carbon groups to proteins and DNA."
+   }
+  },
+  {
+   "id": "mbi-chemical-control-17",
+   "unit": "controlling-microbes",
+   "topic": "chemical-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A wipe with a contact time of 4 minutes dries in 1 minute on a counter, and the count drops much less than expected. Which changes would help? Select all that apply.",
+   "options": [
+    "Use enough liquid to keep the counter wet for 4 minutes",
+    "Fan the counter so that it dries sooner",
+    "Use the wipe on more surfaces before throwing it away",
+    "Clean off food and grease before using the wipe"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Time, strength and a clean surface all count. The product name alone does not.",
+    "options": [
+     "Right: the test behind the label used the full time.",
+     "Not right: that shortens the contact time further.",
+     "Not right: the wipe gets drier and picks up dirt.",
+     "Right: less organic load leaves more of the chemical for the microbes."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "interval-for-proportion",
+ "hook": "A nurse gives 30 people a new medicine, and nobody has a bad reaction. Is it safe? The standard formula says the risk is between 0% and 0%. That cannot be right, and there is a better answer that you can work out in your head.",
+ "prereq": [
+  {
+   "q": "What is the standard error of a sample proportion of 0.5 from 100 people?",
+   "options": [
+    "0.05",
+    "0.5",
+    "0.0025"
+   ],
+   "correct": 0,
+   "why": "$\\sqrt{\\frac{0.5 \\times 0.5}{100}} = 0.05$.",
+   "review": "standard-error-bars"
+  },
+  {
+   "q": "When does a sample proportion have a nearly normal sampling distribution?",
+   "options": [
+    "When there are enough successes and enough failures",
+    "When the population is large",
+    "When the proportion is close to 0"
+   ],
+   "correct": 0,
+   "why": "The usual rule asks for at least 10 of each.",
+   "review": "central-limit"
+  }
+ ],
+ "figure": {
+  "figure": "proportion-interval-methods",
+  "caption": "The red interval claims that a negative share of pelicans is possible."
+ },
+ "chain": [
+  {
+   "cause": "You count successes in a random sample",
+   "effect": "$\\hat{p}$ estimates <i>p</i>"
+  },
+  {
+   "cause": "Enough successes and failures",
+   "effect": "$\\hat{p}$ is close to normal, so $\\hat{p} \\pm 1.96 \\times SE$ works"
+  },
+  {
+   "cause": "Few successes or few failures",
+   "effect": "the standard interval is too short and misses too often"
+  },
+  {
+   "cause": "You add 2 and 2, or use Wilson or the exact method",
+   "effect": "the success rate comes back to about 95%"
+  }
+ ],
+ "ideas": [
+  "$\\hat{p} \\pm z^* \\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$, if there are at least 10 successes and 10 failures.",
+  "For small counts: plus four, Wilson or exact.",
+  "None in <i>n</i>? The true rate is probably below 3/<i>n</i>.",
+  "The size of the population does not matter, unless you sample a large share of it."
+ ],
+ "misconception": {
+  "wrong": "Nobody in the sample had a reaction, so the risk is zero.",
+  "right": "With 0 of 30, a true risk of up to about 10% fits the data."
+ },
+ "check": [
+  "bst-interval-for-proportion-1",
+  "bst-interval-for-proportion-2",
+  "bst-interval-for-proportion-4",
+  "bst-interval-for-proportion-6",
+  "bst-interval-for-proportion-7",
+  "bst-interval-for-proportion-11",
+  "bst-interval-for-proportion-12",
+  "bst-interval-for-proportion-14"
+ ],
+ "summary": "To estimate a proportion, take the sample proportion and go z* standard errors to each side. This standard interval needs at least about 10 successes and 10 failures. With smaller counts it is too short and can run below 0, so use the plus four, Wilson or exact interval. If an event never happened in n trials, its rate may still be as high as about 3/n."
+}

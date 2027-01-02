@@ -1,0 +1,743 @@
+{
+ "stimuli": {
+  "noncovalent-interactions-s1": {
+   "kind": "quantitative",
+   "title": "Two charges, two surroundings",
+   "text": "The attraction energy between a charge of +1 and a charge of −1 is about 1389 / (<i>D</i> × <i>r</i>) kJ/mol, where <i>D</i> is the dielectric constant and <i>r</i> is the distance in ångströms (Å).",
+   "source": "Rounded textbook constants",
+   "table": {
+    "caption": "Dielectric constants",
+    "cols": [
+     "Surroundings",
+     "Dielectric constant <i>D</i>"
+    ],
+    "rows": [
+     [
+      "Water",
+      "80"
+     ],
+     [
+      "Inside a protein, in this model",
+      "4"
+     ]
+    ]
+   }
+  },
+  "noncovalent-interactions-s2": {
+   "kind": "quantitative",
+   "title": "Pulling two protein surfaces apart",
+   "text": "A team counts the noncovalent interactions between two proteins and removes some of them by changing single amino acids. They then measure how much energy it takes to pull the proteins apart.",
+   "invented": true,
+   "table": {
+    "caption": "Five versions of one protein pair (invented data for practice)",
+    "cols": [
+     "Version",
+     "Hydrogen bonds",
+     "Salt bridges",
+     "Energy to separate (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Original",
+      "9",
+      "2",
+      "52"
+     ],
+     [
+      "A",
+      "8",
+      "2",
+      "48"
+     ],
+     [
+      "B",
+      "7",
+      "2",
+      "44"
+     ],
+     [
+      "C",
+      "9",
+      "1",
+      "40"
+     ],
+     [
+      "D",
+      "8",
+      "1",
+      "36"
+     ]
+    ]
+   }
+  },
+  "noncovalent-interactions-s3": {
+   "kind": "quantitative",
+   "title": "Hydrogen bond geometry",
+   "text": "In a hydrogen bond, distance is measured from the donor atom to the acceptor atom. The angle is donor, hydrogen, acceptor. A straight line is 180°.",
+   "invented": true,
+   "table": {
+    "caption": "Four pairs of groups in a protein model (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Atoms",
+     "Distance (Å)",
+     "Angle"
+    ],
+    "rows": [
+     [
+      "1",
+      "N–H and O",
+      "2.9",
+      "175°"
+     ],
+     [
+      "2",
+      "N–H and O",
+      "2.9",
+      "110°"
+     ],
+     [
+      "3",
+      "C–H and O",
+      "3.4",
+      "170°"
+     ],
+     [
+      "4",
+      "O–H and N",
+      "5.5",
+      "172°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-noncovalent-interactions-1",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do all noncovalent interactions have in common?",
+   "options": [
+    "They need a full charge on each partner",
+    "They form between carbon and hydrogen",
+    "They act without shared electrons",
+    "They are stronger than covalent bonds in water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Covalent bonds share electron pairs. Noncovalent interactions are attractions between separate charges or partial charges.",
+    "options": [
+     "That is true of ionic interactions. Hydrogen bonds and van der Waals interactions work with partial charges.",
+     "Carbon and hydrogen can take part in van der Waals interactions, but N, O and ions take part in many others.",
+     "Right: the partners attract each other but keep their own electrons.",
+     "They are far weaker. That is why they can break and form again so easily."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-2",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the attraction energy, in kJ/mol, between the two charges when they are 4.0 Å apart in water?",
+   "stimulus": "noncovalent-interactions-s1",
+   "why": {
+    "correct": "Put the numbers in: $\\frac{1389}{80 \\times 4.0} = 4.3$ kJ/mol. That is not much more than the thermal energy that is always jostling molecules, about 2.5 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1389,
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1389,
+        4
+       ]
+      },
+      "why": "You left out the dielectric constant. Water weakens the attraction 80 times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1389,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the value inside a protein. Use 80 for water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-3",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now the same two charges sit 4.0 Å apart inside the protein. Write the setup for the energy. Then give it in kJ/mol.",
+   "stimulus": "noncovalent-interactions-s1",
+   "why": {
+    "correct": "$\\frac{1389}{4 \\times 4.0} = 87$ kJ/mol. The distance is the same, but the oily surroundings hardly screen the charges."
+   },
+   "setup": {
+    "answer": "1389 / (4 * 4.0)",
+    "mistakes": [
+     {
+      "expr": "1389 / (80 * 4.0)",
+      "why": "That uses the dielectric constant of water. The charges are inside the protein."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1389,
+       16
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-4",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement explains why the two answers differ?",
+   "stimulus": "noncovalent-interactions-s1",
+   "options": [
+    "Water pulls the two charges closer together",
+    "Water molecules turn toward each charge and screen it",
+    "A protein adds extra charge to each ion",
+    "Ions share electrons once they are inside a protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The dielectric constant measures screening. Water is polar, so it screens charges well. Oily surroundings do not.",
+    "options": [
+     "The distance is 4.0 Å in both cases.",
+     "Right: the partial charges of water cancel much of the pull between the two ions.",
+     "Each ion still carries a single charge. Only the surroundings changed.",
+     "No electrons are shared. The interaction is still ionic."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-5",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Inside the protein, the charges move from 4.0 Å to 8.0 Å apart. What percent of the original attraction energy is left?",
+   "stimulus": "noncovalent-interactions-s1",
+   "why": {
+    "correct": "Energy goes as 1/<i>r</i>. Doubling the distance halves it, so 50% is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That would be true of the force, which goes as 1/r squared. The energy here goes as 1/r."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-6",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy, in kJ/mol, did losing one hydrogen bond cost in version A?",
+   "stimulus": "noncovalent-interactions-s2",
+   "why": {
+    "correct": "Compare version A with the original: 52 − 48 = 4 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      52,
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the energy still needed for version A. Subtract it from the original."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-7",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows the effect of one salt bridge alone?",
+   "stimulus": "noncovalent-interactions-s2",
+   "options": [
+    "Original with C",
+    "Original with D",
+    "A with B",
+    "B with C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair comparison changes one thing. Look for two rows that match in every column but the one you care about.",
+    "options": [
+     "Right: both have 9 hydrogen bonds, and C has one salt bridge fewer. The cost is 12 kJ/mol.",
+     "Two things differ here: a hydrogen bond and a salt bridge.",
+     "These differ by a hydrogen bond. Both have 2 salt bridges.",
+     "These differ in both kinds of interaction."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-8",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the effects simply add. Predict the energy, in kJ/mol, for a version with 7 hydrogen bonds and 1 salt bridge.",
+   "stimulus": "noncovalent-interactions-s2",
+   "why": {
+    "correct": "Each hydrogen bond is worth 4 and each salt bridge 12. Losing two hydrogen bonds and one salt bridge: $52 - 8 - 12 = 32$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      52,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          4
+         ]
+        },
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That takes away the salt bridge but not the two hydrogen bonds."
+     },
+     {
+      "value": 36,
+      "why": "That is version D, which still has 8 hydrogen bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-9",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The original pair has 9 hydrogen bonds and 2 salt bridges, worth about 60 kJ/mol by the numbers above. Only 52 is needed to separate them. What is the best reading?",
+   "stimulus": "noncovalent-interactions-s2",
+   "options": [
+    "The team counted at least one bond twice",
+    "Hydrogen bonds are worth nothing in water",
+    "The two proteins are joined by a covalent bond",
+    "Something else about coming together costs energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The sum of the attractions is not the whole story. Joining also has costs, such as lost freedom of movement and water that must be moved away.",
+    "options": [
+     "Nothing in the data shows a counting mistake, and the rows agree with each other.",
+     "The versions that lost only hydrogen bonds show that each is worth about 4 kJ/mol here.",
+     "A covalent bond would raise the energy far above 60, not lower it.",
+     "Right: for example, two free partners lose freedom to move when they join."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-10",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair makes the strongest hydrogen bond?",
+   "stimulus": "noncovalent-interactions-s3",
+   "options": [
+    "Pair 1",
+    "Pair 2",
+    "Pair 3",
+    "Pair 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for three things: H on N or O, about 2.7 to 3.1 Å between donor and acceptor, and an angle near 180°.",
+    "options": [
+     "Right: a good donor, a close distance and a nearly straight line.",
+     "The distance is good, but the hydrogen points well away from the acceptor.",
+     "Carbon is hardly more electronegative than hydrogen, so C–H is a poor donor.",
+     "The angle is good, but 5.5 Å is about twice the usual distance."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-11",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What single change would most improve pair 4?",
+   "stimulus": "noncovalent-interactions-s3",
+   "options": [
+    "Turn the hydrogen to an angle of 110°",
+    "Move the groups about 2.5 Å closer",
+    "Swap the O–H for a C–H group",
+    "Move the groups 1 Å farther apart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The donor, the acceptor and the angle are already good. Only the distance is wrong.",
+    "options": [
+     "That would point it away from the acceptor.",
+     "Right: that brings them to about 3.0 Å, a normal hydrogen bond distance.",
+     "C–H is a much poorer donor than O–H.",
+     "They are already too far apart to attract each other much."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-12",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these groups can act as a hydrogen bond donor? Select all that apply.",
+   "stimulus": "noncovalent-interactions-s3",
+   "options": [
+    "The –OH of an alcohol",
+    "The C=O of a ketone",
+    "The –CH<sub>3</sub> of an alkane",
+    "The N–H of an amide"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A donor needs a hydrogen on N or O. An acceptor needs a lone pair.",
+    "options": [
+     "Right: its hydrogen is on oxygen.",
+     "Not a donor: it has no hydrogen on the oxygen. It is a good acceptor.",
+     "Not a donor in the usual sense: C–H is barely polar.",
+     "Right: its hydrogen is on nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-13",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a van der Waals interaction?",
+   "options": [
+    "A pull between a full positive and a full negative charge",
+    "A weak pull between any two atoms that are close together",
+    "A shared pair of electrons between two nonmetals",
+    "A pull between a hydrogen on oxygen and a lone pair on nitrogen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every atom can take part, so these interactions are everywhere two surfaces fit closely.",
+    "options": [
+     "That is an ionic interaction.",
+     "Right: brief shifts in their electrons make them attract.",
+     "That is a covalent bond.",
+     "That is a hydrogen bond."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-14",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two protein surfaces are both oily and uncharged. One pair fits together like a hand in a glove. The other pair touches at a few bumps. Why does the first pair hold more tightly?",
+   "options": [
+    "Its atoms share electrons across the gap",
+    "Its atoms gain charge as they come together",
+    "More of its atoms are close enough to attract",
+    "Its atoms overlap and lock into place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each van der Waals interaction is tiny and works only at close range. A good fit adds up hundreds of them.",
+    "options": [
+     "That would be covalent bonding, which close packing alone does not cause.",
+     "No charges form. The surfaces stay neutral.",
+     "Right: van der Waals interactions fade quickly with distance, so close fit matters.",
+     "Atoms repel strongly if they overlap."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-15",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two atoms approach each other from far away. Complete the statement.",
+   "why": {
+    "correct": "The best distance is about the sum of the two van der Waals radii."
+   },
+   "specific": {
+    "frame": "At first they ___. At the best distance the energy is ___. If they are pushed closer still, they ___.",
+    "slots": {
+     "a": {
+      "label": "Far to near",
+      "options": [
+       "attract weakly",
+       "repel weakly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Brief shifts of electrons make neutral atoms attract at this range."
+      }
+     },
+     "b": {
+      "label": "Best distance",
+      "options": [
+       "lowest",
+       "highest",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The most stable distance is the one with the lowest energy.",
+       "2": "The energy is zero when they are far apart. It is below zero at the best distance."
+      }
+     },
+     "c": {
+      "label": "Too close",
+      "options": [
+       "repel strongly",
+       "attract strongly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their electron clouds would overlap, which costs a great deal of energy."
+      }
+     }
+    },
+    "model": "At first they attract weakly. At the best distance the energy is lowest. If they are pushed closer still, they repel strongly."
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-16",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The van der Waals radius of carbon is about 1.7 Å and that of oxygen about 1.5 Å. About how far apart, in Å, are the centers of a carbon and an oxygen that just touch without bonding?",
+   "why": {
+    "correct": "Add the two radii: 1.7 + 1.5 = 3.2 Å."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.7,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "Å",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.7,
+        1.5
+       ]
+      },
+      "why": "Subtracting gives the difference in size. The centers are a sum of radii apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-17",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Heating a protein from 37 °C to 80 °C makes it lose its shape, but its chain of atoms stays in one piece. Why?",
+   "options": [
+    "Heat breaks covalent bonds before weaker ones",
+    "The chain is held together by hydrogen bonds",
+    "Water stops covalent bonds from forming at 80 °C",
+    "Weak interactions break at energies that leave covalent bonds alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shape depends on many weak interactions. The backbone depends on strong covalent bonds.",
+    "options": [
+     "It is the other way around. The weak interactions go first.",
+     "The chain itself is covalent. Its fold depends on weak interactions.",
+     "The covalent bonds were there already and remain.",
+     "Right: covalent bonds take hundreds of kJ/mol to break, and weak interactions take a few to about 30."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-18",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it useful to a cell that an enzyme holds its substrate with weak interactions instead of covalent bonds?",
+   "options": [
+    "The substrate can bind, react and leave quickly",
+    "The substrate can stay bound for the life of the cell",
+    "Weak interactions need no particular shape",
+    "Weak interactions release the energy stored in ATP"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many weak interactions give both a specific fit and an easy way out.",
+    "options": [
+     "Right: weak interactions form and break many times a second at body temperature.",
+     "That would stop the enzyme after one use.",
+     "They need a close fit, which is how an enzyme recognizes its substrate.",
+     "Holding a substrate does not break down ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-noncovalent-interactions-19",
+   "unit": "water-ph-buffers",
+   "topic": "noncovalent-interactions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A salt bridge on the surface of a protein is moved into its oily center, with the same distance between the charges. What changes? Select all that apply.",
+   "options": [
+    "The attraction between the two charges gets stronger",
+    "The charges begin to share electrons",
+    "The dielectric constant around the charges goes up",
+    "The charge on each group doubles"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Same charges, same distance, lower dielectric constant: a stronger attraction. Moving charges out of water has a cost of its own, so this does not mean that buried salt bridges are always favored.",
+    "options": [
+     "Right: the surroundings no longer screen the charges well.",
+     "Not so: it stays an ionic interaction.",
+     "Not so: it goes down, from about 80 toward about 4.",
+     "Not so: each group keeps the charge it had."
+    ]
+   }
+  }
+ ]
+}

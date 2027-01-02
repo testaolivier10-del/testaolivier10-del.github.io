@@ -1,0 +1,412 @@
+{
+ "id": "frq-thumb-splint-three-trials",
+ "type": "problem",
+ "points": 10,
+ "title": "A thumb splint in three trials",
+ "units": [
+  "evidence-practice"
+ ],
+ "topics": [
+  "meta-analysis",
+  "p-hacking-reproducibility"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Pain with and without the splint",
+  "invented": true,
+  "text": "Three trials assigned people with a painful thumb joint at random to a splint or to usual care. The outcome is pain after 3 months, on a scale from 0 to 100. The effect is the difference in means, splint minus usual care, so a negative number favors the splint.",
+  "table": {
+   "caption": "Three trials of a thumb splint (invented data for practice)",
+   "cols": [
+    "Trial",
+    "Effect (points)",
+    "Standard error"
+   ],
+   "rows": [
+    [
+     "1",
+     "−10",
+     "5.0"
+    ],
+    [
+     "2",
+     "−4",
+     "2.0"
+    ],
+    [
+     "3",
+     "−6",
+     "2.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the inverse variance weight of each trial. Which trial counts most, and why?",
+   "rubric": [
+    {
+     "point": "Weights: 0.04, 0.25 and 0.16.",
+     "accept": [
+      "1/25, 1/4 and 1/6.25"
+     ]
+    },
+    {
+     "point": "Trial 2 counts most, because it has the smallest standard error, so it is the most precise.",
+     "accept": [
+      "it has the largest weight, 0.25, thanks to its precision"
+     ]
+    }
+   ],
+   "sample": "The weights are 1/SE²: 1/25 = 0.04, 1/4 = 0.25 and 1/6.25 = 0.16. Trial 2 counts most. It has the smallest standard error, so it is the most precise, although its effect is the weakest."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Combine the three effects with these weights (common-effect model).",
+   "rubric": [
+    {
+     "point": "Weighted sum: −0.40 − 1.00 − 0.96 = −2.36, and the weights add up to 0.45.",
+     "accept": [
+      "correct products and sum of weights"
+     ]
+    },
+    {
+     "point": "Combined effect: −5.2 points.",
+     "accept": [
+      "−5.24"
+     ]
+    }
+   ],
+   "sample": "The products are −0.40, −1.00 and −0.96, with a sum of −2.36. The weights add up to 0.45. So the combined effect is −2.36/0.45 = −5.2 points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           -10,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               5,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           -4,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           -6,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2.5,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             5,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             2,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             2.5,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.08,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mean",
+        "args": [
+         [
+          10,
+          4,
+          6
+         ]
+        ]
+       },
+       "why": "That is the plain mean, and it needs a minus sign. Use the weights."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         -20,
+         3
+        ]
+       },
+       "why": "That is the plain mean. It gives the least precise trial as much say as the best one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the standard error of the combined effect and a 95% confidence interval. What do you conclude?",
+   "rubric": [
+    {
+     "point": "SE = 1/√0.45 = 1.49, and the interval is about −8.2 to −2.3.",
+     "accept": [
+      "−5.2 ± 2.9"
+     ]
+    },
+    {
+     "point": "The interval leaves out 0: taken together, the trials are evidence that the splint lowers pain, by about 2 to 8 points.",
+     "accept": [
+      "significant at α = 0.05 with a direction and a size"
+     ]
+    }
+   ],
+   "sample": "SE = 1/√0.45 = 1.49. The interval is −5.24 ± 1.96 × 1.49, or −8.2 to −2.3. It leaves out 0. Together the trials are evidence that the splint lowers pain, by somewhere between 2 and 8 points. Whether that is enough to matter is a question for patients.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               5,
+               2
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2,
+               2
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2.5,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               5,
+               2
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2,
+               2
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2.5,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "Take the square root of the sum of the weights first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "For these trials, Q = 1.38. Find <i>I</i>² and say what it means.",
+   "rubric": [
+    {
+     "point": "df = 2, and Q is smaller than df, so I² is set to 0%.",
+     "accept": [
+      "(1.38 − 2)/1.38 is negative, so 0%"
+     ]
+    },
+    {
+     "point": "The trials differ by no more than chance would explain, though three trials give little information about this.",
+     "accept": [
+      "no sign of heterogeneity",
+      "the differences fit with chance"
+     ]
+    }
+   ],
+   "sample": "There are 3 trials, so df = 2. (1.38 − 2)/1.38 is negative, so I² is 0%. The differences between the trials are no larger than chance would give. With three trials, this is weak evidence that the true effects are the same."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Later the authors hear of a fourth trial with 24 people. It found an effect of +3 points and was never published. Name the problem, and say in which direction it has probably pushed the combined effect.",
+   "rubric": [
+    {
+     "point": "Publication bias: studies with weak or unwelcome results are missing.",
+     "accept": [
+      "file drawer problem"
+     ]
+    },
+    {
+     "point": "Away from 0: the combined effect of −5.2 is probably too strong.",
+     "accept": [
+      "it overstates the benefit of the splint"
+     ]
+    }
+   ],
+   "sample": "This is publication bias. A small trial with an unwelcome result stayed in the drawer. The published trials then make the splint look better than it is, so −5.2 is probably too strong. One small trial has little weight, but there may be others."
+  }
+ ]
+}

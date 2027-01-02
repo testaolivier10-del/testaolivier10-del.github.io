@@ -1,0 +1,59 @@
+{
+ "slug": "backbone-lab",
+ "kind": "simulator",
+ "topic": "ramachandran",
+ "intro": "<p>Turn the two free bonds of a protein backbone and see where atoms run into each other. Then give the same pair of angles to a whole chain and see a helix or a strand form.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>The atoms.</b> Every atom is placed in three dimensions from average bond lengths and angles, then turned by φ and ψ.</p><p><b>A clash.</b> The tool measures the distance between atoms that are at least three bonds apart. When two are closer than the limit for their pair, the angles are closed. The map is that test, done for every whole degree.</p><p><b>A chain.</b> Each residue gets the same pair. The turn, the length and the hydrogen bonds are then measured on the chain itself.</p>",
+ "contexts": [
+  {
+   "id": "free",
+   "types": [
+    "free"
+   ],
+   "topic": "ramachandran"
+  },
+  {
+   "id": "who",
+   "types": [
+    "who"
+   ],
+   "topic": "ramachandran"
+  },
+  {
+   "id": "table",
+   "types": [
+    "table"
+   ],
+   "topic": "ramachandran"
+  },
+  {
+   "id": "shape",
+   "types": [
+    "shape"
+   ],
+   "topic": "ramachandran"
+  },
+  {
+   "id": "see",
+   "types": [
+    "see"
+   ],
+   "topic": "ramachandran"
+  },
+  {
+   "id": "helix",
+   "types": [
+    "helix"
+   ],
+   "topic": "secondary-structure"
+  },
+  {
+   "id": "angles",
+   "types": [
+    "angles"
+   ],
+   "topic": "ramachandran"
+  }
+ ]
+}

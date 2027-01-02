@@ -1,0 +1,53 @@
+<p>The Michaelis-Menten curve creeps toward <i>V</i><sub>max</sub> and never quite gets there. That makes the top hard to read by eye. In 1934 Hans Lineweaver and Dean Burk published a way around the problem: plot the reciprocals. You will still see their plot in lectures, papers and exams, mostly because it shows patterns so clearly.</p>
+
+<h2>From a curve to a line</h2>
+<p>Turn both sides of the Michaelis-Menten equation upside down and split the fraction:</p>
+<p>$$\frac{1}{v_0} = \frac{K_m}{V_{max}} \times \frac{1}{[S]} + \frac{1}{V_{max}}$$</p>
+<p>This has the form <i>y</i> = slope × <i>x</i> + crossing point, with 1/<i>v</i><sub>0</sub> as <i>y</i> and 1/[S] as <i>x</i>. A graph of it is a <b>Lineweaver-Burk plot</b>.</p>
+<figure id="fig-line" data-fig="lineweaver-burk-line"><figcaption>The dashed part lies at negative 1/[S], where no experiment can be done. The line is extended there just to read −1/<i>K</i><sub>m</sub>.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Read this</th><th>It equals</th><th>So</th></tr></thead>
+<tbody>
+<tr><th>Crossing on the upright axis</th><td>1/<i>V</i><sub>max</sub></td><td>Turn it over for <i>V</i><sub>max</sub></td></tr>
+<tr><th>Crossing on the horizontal axis</th><td>−1/<i>K</i><sub>m</sub></td><td>Drop the sign and turn it over for <i>K</i><sub>m</sub></td></tr>
+<tr><th>Slope</th><td><i>K</i><sub>m</sub>/<i>V</i><sub>max</sub></td><td>Multiply by <i>V</i><sub>max</sub> for <i>K</i><sub>m</sub></td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: constants from two points.</b> A line passes through 1/[S] = 0.20 mM<sup>−1</sup>, 1/<i>v</i><sub>0</sub> = 0.018 min/μM, and through 1.0 mM<sup>−1</sup>, 0.050 min/μM. Find <i>V</i><sub>max</sub> and <i>K</i><sub>m</sub>.</p>
+<p><b>1. Slope.</b> $\frac{0.050 - 0.018}{1.0 - 0.20} = 0.040$.</p>
+<p><b>2. Crossing point.</b> 0.018 − 0.20 × 0.040 = 0.010.</p>
+<p><b>3. <i>V</i><sub>max</sub>.</b> $\frac{1}{0.010} = 100$ μM/min.</p>
+<p><b>4. <i>K</i><sub>m</sub>.</b> 0.040 × 100 = 4.0 mM.</p>
+<p><b>5. Check with the first point.</b> [S] is 1/0.20 = 5.0 mM, so $v_0 = \frac{100 \times 5.0}{4.0 + 5.0} = 56$, and 1/56 = 0.018. It fits.</p>
+</div>
+
+<h2>Why nobody should trust it for numbers</h2>
+<p>Turning small numbers over makes them large, and their errors too. The slowest tubes, those with the least substrate, end up far to the right with the largest errors. A line is pulled most by its far ends. So the worst data have the most say.</p>
+<p>Today a computer finds the <i>V</i><sub>max</sub> and <i>K</i><sub>m</sub> that bring the curve itself closest to the measured rates. This <b>curve fitting</b> needs no reciprocals. Use it for the numbers, and use the plot to look at patterns.</p>
+
+<h2>Patterns, part one: mutants and inhibitors</h2>
+<p>If two lines cross the upright axis at the same point, <i>V</i><sub>max</sub> is the same. If they cross the horizontal axis at the same point, <i>K</i><sub>m</sub> is the same. In the next topic you will use this to tell inhibitors apart.</p>
+
+<h2>Patterns, part two: enzymes with two substrates</h2>
+<p>Most enzymes use two substrates. Do both have to be on the enzyme at once? Vary the first, F, at several fixed levels of the second, G, and look at the lines.</p>
+<figure id="fig-patterns" data-fig="lineweaver-burk-patterns"><figcaption>Orange is low, yellow is medium and blue is high concentration of G. The three lines on the right may meet above, on or below the horizontal axis.</figcaption></figure>
+<ul>
+<li><b>Sequential mechanism.</b> F and G are both bound before any product leaves. More G changes both the slope and the crossing point, so the lines meet to the left of the upright axis.</li>
+<li><b>Ping-pong mechanism.</b> F binds, hands a group to the enzyme and leaves as the first product. Then G binds and takes the group. The slope does not change, so the lines are parallel.</li>
+</ul>
+<p>You have already met a ping-pong mechanism. In a serine protease the amine half leaves, the acyl-enzyme waits, and then water comes in as the second substrate. Enzymes that use PLP to move amino groups work this way too.</p>
+<div class="worked">
+<p><b>Worked problem: which mechanism?</b> At low G, a line has a slope of 5.0 and crosses the upright axis at 3.0. At high G, the slope is 5.0 and the crossing point is 1.5. What do you conclude?</p>
+<p><b>1. Compare slopes.</b> 5.0 and 5.0: the lines are parallel.</p>
+<p><b>2. Name the pattern.</b> Parallel lines suggest a ping-pong mechanism.</p>
+<p><b>3. Test it another way.</b> Mix the enzyme with F alone. A ping-pong enzyme should release a little of the first product, about one for each site, and keep a piece of F.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the crossing point as <i>V</i><sub>max</sub>.</b> It is 1/<i>V</i><sub>max</sub>.</li>
+<li><b>Reading right as more substrate.</b> Right means less.</li>
+<li><b>Dropping the minus sign too early.</b> The crossing on the horizontal axis is negative. <i>K</i><sub>m</sub> is positive.</li>
+<li><b>Taking parallel lines as proof.</b> They suggest ping-pong. Look for the enzyme that carries a group as well.</li>
+</ul>

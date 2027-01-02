@@ -1,0 +1,17 @@
+{
+ "slug": "slit-lab",
+ "kind": "simulator",
+ "topic": "double-slit",
+ "intro": "<p>Drag a point along a screen behind two slits and count how many wavelengths longer one path is. Whole waves make it bright, a half left over makes it dark. Then see the same thing on a wall meters away.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>The two paths.</b> Each path is a straight line from a slit to the point. The tool takes the difference of the two lengths and divides it by the wavelength.</p><p><b>The light.</b> The waves from both slits are added at every place. With e wavelengths of extra path the brightness is cos²(πe): full for a whole number, zero for a half more.</p>",
+ "contexts": [
+  { "id": "waves", "types": ["waves"], "topic": "double-slit" },
+  { "id": "what", "types": ["what"], "topic": "double-slit" },
+  { "id": "place", "types": ["place"], "topic": "double-slit" },
+  { "id": "order", "types": ["order"], "topic": "double-slit" },
+  { "id": "change", "types": ["change"], "topic": "double-slit" },
+  { "id": "spacing", "types": ["spacing"], "topic": "double-slit" },
+  { "id": "angle", "types": ["angle"], "topic": "double-slit" }
+ ]
+}

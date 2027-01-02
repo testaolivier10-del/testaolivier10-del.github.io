@@ -1,0 +1,158 @@
+{
+ "id": "frq-brain-behavior-stroke-clinic",
+ "type": "problem",
+ "points": 8,
+ "title": "A potter after a stroke",
+ "units": [
+  "brain-behavior"
+ ],
+ "topics": [
+  "cerebral-cortex",
+  "split-brain",
+  "brain-plasticity",
+  "studying-brain"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tove's recovery",
+  "invented": true,
+  "text": "Tove, a right-handed potter of 58, wakes up with a weak right hand. She understands everything, but her own words come slowly and with great effort. Touch on both hands feels normal. After three weeks in the hospital she begins to practice with the weak hand for three hours a day. Her sister counts how many clay beads she can pick up with it in one minute.",
+  "table": {
+   "caption": "Beads picked up in one minute (invented data for practice)",
+   "cols": [
+    "Week after the stroke",
+    "Right hand",
+    "Left hand"
+   ],
+   "rows": [
+    [
+     "3",
+     "4",
+     "30"
+    ],
+    [
+     "7",
+     "10",
+     "31"
+    ],
+    [
+     "11",
+     "18",
+     "30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the hemisphere and the lobe in which the damage most likely lies. Give one piece of evidence for each.",
+   "rubric": [
+    {
+     "point": "Left hemisphere, because the right hand is weak or because speech is affected.",
+     "accept": [
+      "the left side of the brain controls the right hand",
+      "speech leans to the left in most people"
+     ]
+    },
+    {
+     "point": "Frontal lobe, because chosen movement and producing speech are affected while touch and understanding are spared.",
+     "accept": [
+      "motor cortex and Broca's area are in the frontal lobe"
+     ]
+    }
+   ],
+   "sample": "The damage is most likely in the left hemisphere, because pathways cross and her right hand is weak. It is in the frontal lobe: the motor cortex and Broca's area lie there, and she has trouble moving and producing words, while touch and understanding are fine."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what factor did the right hand improve from week 3 to week 11? Why is it useful that the left hand was tested too?",
+   "rubric": [
+    {
+     "point": "18/4 = 4.5 times.",
+     "accept": [
+      "4.5",
+      "four and a half times as many beads"
+     ]
+    },
+    {
+     "point": "The left hand shows how much Tove would gain from doing the test again, and that is almost nothing.",
+     "accept": [
+      "it is a comparison",
+      "it rules out practice with the test or a better mood as the reason"
+     ]
+    }
+   ],
+   "sample": "The right hand went from 4 to 18 beads, and $18/4 = 4.5$ times. The left hand stayed near 30, so just repeating the test does not raise the count. The gain is specific to the weak hand.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       18,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 14,
+       "why": "That is the number of beads gained. A factor is the later value divided by the earlier one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain how practice could have helped, using the term neuroplasticity.",
+   "rubric": [
+    {
+     "point": "Neuroplasticity: the brain can change its connections or organization with experience.",
+     "accept": [
+      "the brain reorganizes"
+     ]
+    },
+    {
+     "point": "Healthy areas near the damage, or elsewhere, take over some of the work as the hand is used.",
+     "accept": [
+      "remapping",
+      "connections that are used become stronger"
+     ]
+    }
+   ],
+   "sample": "The brain can change with experience, which is called neuroplasticity. When Tove uses the weak hand for hours, connections that serve it are used often and grow stronger, and healthy areas near the damage take on part of the lost work."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The sister says, \"The practice caused all of this progress.\" Explain why these data cannot show that, and describe a study that could test the effect of practice.",
+   "rubric": [
+    {
+     "point": "Some recovery happens after a stroke without special practice, and nobody without the practice was measured.",
+     "accept": [
+      "no control group",
+      "recovery over time is another explanation"
+     ]
+    },
+    {
+     "point": "A study that assigns many patients at random to practice or usual care and compares their gains.",
+     "accept": [
+      "randomized trial with a control group"
+     ]
+    }
+   ],
+   "sample": "Many people recover to some degree in the first months anyway, and here there is one person and no comparison without practice. A better test would assign many patients at random to three hours of practice a day or to usual care and compare how much each group gains."
+  }
+ ]
+}

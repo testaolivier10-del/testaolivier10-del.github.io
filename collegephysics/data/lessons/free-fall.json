@@ -1,0 +1,72 @@
+{
+ "topic": "free-fall",
+ "hook": "On the Moon an astronaut let go of a hammer and a falcon feather at the same moment. They hit the dust together. On Earth the feather would have floated behind, and the only difference is the air.",
+ "prereq": [
+  {
+   "q": "A sled at +6 m/s has an acceleration of −2 m/s<sup>2</sup>. When does it stop?",
+   "options": [
+    "after 3 s",
+    "after 12 s",
+    "after 4 s"
+   ],
+   "correct": 0,
+   "why": "It loses 2 m/s in each second: 6/2 = 3.",
+   "review": "constant-acceleration"
+  },
+  {
+   "q": "A cart rolls up a slope and back. What is its velocity at the highest point?",
+   "options": [
+    "zero",
+    "its starting velocity",
+    "its largest value"
+   ],
+   "correct": 0,
+   "why": "It changes from uphill to downhill there, so it passes through zero.",
+   "review": "acceleration"
+  }
+ ],
+ "figure": {
+  "figure": "free-fall-drop-and-throw",
+  "caption": "Blue arrows are velocities at equal steps of time. The rust arrow is the acceleration."
+ },
+ "chain": [
+  {
+   "cause": "Gravity alone acts on an object",
+   "effect": "it has a downward acceleration of 9.80 m/s<sup>2</sup>, whatever its mass"
+  },
+  {
+   "cause": "The object moves up",
+   "effect": "it loses 9.80 m/s of upward velocity in each second"
+  },
+  {
+   "cause": "The velocity reaches zero",
+   "effect": "it is at the top, and its acceleration is still <i>g</i> downward"
+  },
+  {
+   "cause": "It comes back to the height where it started",
+   "effect": "it has the same speed as at the start, now downward"
+  }
+ ],
+ "ideas": [
+  "Free fall is constant acceleration with <i>a</i> = −<i>g</i> if up is positive.",
+  "<i>g</i> = 9.80 m/s<sup>2</sup> is a positive number. You add the sign.",
+  "Up and down through the same height take equal times.",
+  "From rest: <i>h</i> = ½<i>gt</i><sup>2</sup> and <i>v</i><sup>2</sup> = 2<i>gh</i>.",
+  "A dropped object starts with the velocity of whatever carried it."
+ ],
+ "misconception": {
+  "wrong": "At the top of its flight a ball has no acceleration.",
+  "right": "Its velocity is zero for an instant. Its acceleration is 9.80 m/s<sup>2</sup> downward, or it would stay up there."
+ },
+ "check": [
+  "cph-free-fall-1",
+  "cph-free-fall-2",
+  "cph-free-fall-3",
+  "cph-free-fall-6",
+  "cph-free-fall-7",
+  "cph-free-fall-13",
+  "cph-free-fall-14",
+  "cph-free-fall-17"
+ ],
+ "summary": "Without air, all objects near Earth fall with the same acceleration, 9.80 m/s<sup>2</sup> downward, on the way up, at the top and on the way down. Use the constant acceleration equations with <i>a</i> = −<i>g</i> when up is positive. At equal heights the speeds are equal, and the way up takes as long as the way down."
+}

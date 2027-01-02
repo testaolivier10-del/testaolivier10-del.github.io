@@ -1,0 +1,72 @@
+{
+ "topic": "ventilation-perfusion",
+ "hook": "Imagine sending all your air to one lung and all your blood to the other. Every number for the whole chest would look fine, and you would be dead in minutes.",
+ "prereq": [
+  {
+   "q": "What does the A–a difference tell you when it is large?",
+   "options": [
+    "Oxygen is not passing well from alveoli to arteries",
+    "Too little air reaches the alveoli as a whole",
+    "The air breathed in has too little oxygen"
+   ],
+   "correct": 0,
+   "why": "Too little air or thin air lowers both values and leaves the gap small.",
+   "review": "alveolar-gas-equation"
+  },
+  {
+   "q": "What is alveolar dead space?",
+   "options": [
+    "Alveoli that get air but no blood flow",
+    "Alveoli that get blood but no air",
+    "Airways that carry air to the alveoli"
+   ],
+   "correct": 0,
+   "why": "The air goes in and comes out unused.",
+   "review": "alveolar-ventilation"
+  }
+ ],
+ "figure": {
+  "figure": "ventilation-perfusion-units",
+  "caption": "Real lungs lie between these limits, with most alveoli near the middle."
+ },
+ "chain": [
+  {
+   "cause": "An airway narrows",
+   "effect": "its alveoli get less air than their blood needs"
+  },
+  {
+   "cause": "Alveolar P<sub>O2</sub> falls there",
+   "effect": "the blood leaving it is not full of oxygen"
+  },
+  {
+   "cause": "Low oxygen makes the local arteries narrow",
+   "effect": "blood moves to alveoli with more air"
+  },
+  {
+   "cause": "The match improves",
+   "effect": "but not completely, so arterial P<sub>O2</sub> is still a little low"
+  }
+ ],
+ "ideas": [
+  "V/Q = alveolar ventilation/blood flow, about 0.8 for the whole lung at rest.",
+  "Low V/Q: gas like venous blood. High V/Q: gas like inspired air.",
+  "Shunt: V/Q = 0. Dead space: V/Q infinite.",
+  "In the lung, low oxygen narrows arteries. In the rest of the body it widens them.",
+  "<b>Causes of hypoxemia:</b> thin air, hypoventilation, diffusion limit, V/Q mismatch, shunt."
+ ],
+ "misconception": {
+  "wrong": "Alveoli with extra air make up for alveoli with too little.",
+  "right": "They can for CO<sub>2</sub>, not for oxygen. Blood leaving a good alveolus is already nearly full, so extra air there adds almost nothing."
+ },
+ "check": [
+  "hph-ventilation-perfusion-1",
+  "hph-ventilation-perfusion-2",
+  "hph-ventilation-perfusion-3",
+  "hph-ventilation-perfusion-5",
+  "hph-ventilation-perfusion-6",
+  "hph-ventilation-perfusion-10",
+  "hph-ventilation-perfusion-12",
+  "hph-ventilation-perfusion-16"
+ ],
+ "summary": "Gas exchange needs air and blood in the same place. A low V/Q gives blood that is short of oxygen, and a high V/Q wastes air. Small arteries in the lung narrow where oxygen is low, which improves the match. Pure oxygen corrects every cause of hypoxemia well except a shunt."
+}

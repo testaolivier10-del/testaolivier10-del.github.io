@@ -578,6 +578,57 @@
      "Right: 1,750 years should also look wrong, since 4% a year is fast growth."
     ]
    }
+  },
+  {
+   "id": "env-math-doubling-17",
+   "type": "numeric",
+   "unit": "skills-math",
+   "topic": "math-doubling",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A population of 5 million grows 2% a year. Using the rule of 70, how many people will there be after 105 years?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000000,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          105,
+          {
+           "fn": "div",
+           "args": [
+            70,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "unit": "people",
+    "mistakes": [
+     {
+      "value": 30000000,
+      "why": "Three doublings multiply by 2 × 2 × 2 = 8, not by 2 × 3 = 6."
+     },
+     {
+      "value": 15000000,
+      "why": "That multiplies by 3. Each doubling multiplies by 2, so three of them give 8 times."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Doubling time: 70 ÷ 2 = 35 years. 105 ÷ 35 = 3 doublings. 5 million × 2 × 2 × 2 = 40 million, or 40,000,000."
+   }
   }
  ]
 }

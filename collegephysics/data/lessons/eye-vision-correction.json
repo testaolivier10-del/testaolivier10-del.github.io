@@ -1,0 +1,72 @@
+{
+ "topic": "eye-vision-correction",
+ "hook": "Hold a finger close to your nose and look at it. Then look past it at the far wall. For a moment the wall is a blur, and then it snaps into place. In that moment a ring of muscle in each eye let go, and a lens the size of a pea changed its shape.",
+ "prereq": [
+  {
+   "q": "A lens has a focal length of −0.50 m. What is its power?",
+   "options": [
+    "−2.0 diopters",
+    "−0.50 diopters",
+    "+2.0 diopters"
+   ],
+   "correct": 0,
+   "why": "P = 1/f with f in meters, and the sign stays.",
+   "review": "thin-lenses"
+  },
+  {
+   "q": "Where does a diverging lens put the image of a very distant object?",
+   "options": [
+    "At the focal point on the side of the object",
+    "At the focal point on the far side",
+    "Nowhere"
+   ],
+   "correct": 0,
+   "why": "The rays leave as if they came from the near focal point. The image is virtual.",
+   "review": "thin-lenses"
+  }
+ ],
+ "figure": {
+  "figure": "eye-vision-correction-defects",
+  "caption": "Glasses do not repair the eye. They change the light so that the eye can bring it together on the retina."
+ },
+ "chain": [
+  {
+   "cause": "The distance from lens to retina is fixed",
+   "effect": "the eye must change its power to focus"
+  },
+  {
+   "cause": "An eye is too strong for its length",
+   "effect": "light from far things meets in front of the retina: nearsighted"
+  },
+  {
+   "cause": "A diverging lens spreads the light first",
+   "effect": "far things appear at the far point, and the eye sees them"
+  },
+  {
+   "cause": "An eye cannot add enough power",
+   "effect": "near things blur, and a converging lens supplies the rest"
+  }
+ ],
+ "ideas": [
+  "<b>Eye equation:</b> $P = \\frac{1}{d_o} + \\frac{1}{d_i}$ with $d_i$ fixed.",
+  "<b>Glasses for far things:</b> put the image of infinity at the far point, $d_i = -(\\text{far point})$, so $P = -\\frac{1}{\\text{far point}}$.",
+  "<b>Glasses for near things:</b> put the page at the near point: $d_o$ = where you want to read, $d_i = -(\\text{near point})$.",
+  "<b>Signs:</b> minus for nearsighted, plus for farsighted and for reading glasses.",
+  "<b>Glasses sit in front of the eye.</b> Subtract the gap from distances that count from the eye."
+ ],
+ "misconception": {
+  "wrong": "Glasses form a real image on the retina.",
+  "right": "The lens of the glasses makes a virtual image in front of the eye, at a distance that the eye can handle. The eye itself then makes the real image on the retina."
+ },
+ "check": [
+  "cph-eye-vision-correction-1",
+  "cph-eye-vision-correction-2",
+  "cph-eye-vision-correction-3",
+  "cph-eye-vision-correction-4",
+  "cph-eye-vision-correction-6",
+  "cph-eye-vision-correction-7",
+  "cph-eye-vision-correction-14",
+  "cph-eye-vision-correction-16"
+ ],
+ "summary": "The eye focuses by changing its power, because its image distance is fixed. A nearsighted eye cannot see far things, and a diverging lens moves their images in to its far point. A farsighted or aging eye cannot see near things, and a converging lens moves their images out to its near point. Astigmatism needs a lens with different curvature in two directions."
+}

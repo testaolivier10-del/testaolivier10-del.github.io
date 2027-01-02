@@ -586,6 +586,50 @@
    "why": {
     "correct": "Nominal rate first, then inflation, then the subtraction: real = nominal - expected inflation rate."
    }
+  },
+  {
+   "id": "mac-nominal-real-rates-18",
+   "type": "numeric",
+   "unit": "unit-4",
+   "topic": "nominal-real-rates",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bank lends at a 7% nominal rate, expecting 3% inflation. Actual inflation is 5%. How many percentage points lower is the bank's real return than it expected?",
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        5
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the expected real rate. Compare it with the actual one."
+     },
+     {
+      "value": 5,
+      "why": "That is actual inflation. Find both real rates and subtract."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Expected real rate: $7 - 3 = 4\\%$. Actual: $7 - 5 = 2\\%$. The return is 2 percentage points lower, so the borrower gained."
+   }
   }
  ]
 }

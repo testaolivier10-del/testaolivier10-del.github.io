@@ -1,0 +1,590 @@
+{
+ "stimuli": {
+  "perceptual-organization-s1": {
+   "kind": "quantitative",
+   "title": "Find the button",
+   "text": "A designer tests three versions of a phone settings page. All have the same ten switches. Thirty people use each version, by random assignment, and are timed while they find the switch for the screen lock.",
+   "invented": true,
+   "table": {
+    "caption": "Three layouts of one page (invented data for practice)",
+    "cols": [
+     "Version",
+     "Mean time (s)",
+     "Wrong taps for each person"
+    ],
+    "rows": [
+     [
+      "Ten switches, evenly spaced",
+      "8.0",
+      "1.4"
+     ],
+     [
+      "Same switches, gaps between three groups",
+      "5.0",
+      "0.6"
+     ],
+     [
+      "Same gaps, but colors mixed at random across the groups",
+      "7.2",
+      "1.2"
+     ]
+    ]
+   }
+  },
+  "perceptual-organization-s2": {
+   "kind": "quantitative",
+   "title": "What do they see?",
+   "text": "Four drawings are shown to 50 people, who say in a few words what they see first.",
+   "invented": true,
+   "table": {
+    "caption": "First answers of 50 people (invented data for practice)",
+    "cols": [
+     "Drawing",
+     "Most common answer",
+     "People who gave it"
+    ],
+    "rows": [
+     [
+      "Two crossed curves made of dots",
+      "Two smooth lines that cross",
+      "47"
+     ],
+     [
+      "Four corner pieces with nothing between them",
+      "A square",
+      "44"
+     ],
+     [
+      "Black shapes on white, equal in area",
+      "Black shapes on a white page",
+      "31"
+     ],
+     [
+      "Twelve circles, six filled and six empty, in mixed rows",
+      "Two sets of circles",
+      "40"
+     ]
+    ]
+   }
+  },
+  "perceptual-organization-s3": {
+   "kind": "text",
+   "title": "Birds and leaves",
+   "text": "The passage describes a morning walk.",
+   "source": "Invented passage for practice",
+   "passage": "At first I saw only a brown slope covered in leaves. Then some of the \"leaves\" began to walk, all at the same speed and in the same direction, and at once there was a flock of quail in front of me. When they stopped, I lost them again, although I knew where they were. A minute later one of them stepped onto the snow at the edge of the path. It stood out so clearly that I wondered how I could have missed it. Behind it, tracks ran under a fallen log and came out on the other side, a single line of small prints."
+  }
+ },
+ "items": [
+  {
+   "id": "ips-perceptual-organization-1",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the gaps shorten the mean time, compared with even spacing?",
+   "stimulus": "perceptual-organization-s1",
+   "why": {
+    "correct": "$8.0 - 5.0 = 3.0$, and $3.0/8.0 = 0.375$, or 37.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        5
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        5
+       ]
+      },
+      "why": "You divided by the new time. Divide by the starting value, 8.0."
+     },
+     {
+      "value": 3,
+      "why": "That is the drop in seconds. Turn it into a percent of 8.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-2",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which principle did the designer use in the second version?",
+   "stimulus": "perceptual-organization-s1",
+   "options": [
+    "Closure",
+    "Similarity",
+    "Common fate",
+    "Proximity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Empty space is a tool. It says what belongs together.",
+    "options": [
+     "No shape with missing parts is involved.",
+     "The switches all look the same in this version. The gaps do the work.",
+     "Nothing on the page moves.",
+     "Right: switches that stand close together are seen as one group, so people search a group and not ten items."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-3",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the third version lose most of the gain?",
+   "stimulus": "perceptual-organization-s1",
+   "options": [
+    "The people in this group were less used to phones",
+    "People saw the gaps less well since they are not colored",
+    "Color makes a page slower to load, so each person had to wait",
+    "Color pulled the switches into other groups than the gaps did"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When cues agree, grouping is easy. When they conflict, it is slow.",
+    "options": [
+     "Random assignment makes this unlikely.",
+     "The gaps are the same as in the second version.",
+     "Loading time was not the difference between the pages.",
+     "Right: similarity and proximity worked against each other."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-4",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you need to know before saying that the third version is slower than the second for people in general?",
+   "stimulus": "perceptual-organization-s1",
+   "options": [
+    "How much the times vary, or a test of significance",
+    "Whether the designer likes the third version",
+    "Whether each person had also tried the other two versions",
+    "How many switches a phone has on average"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A mean alone does not tell you how sure you can be.",
+    "options": [
+     "Right: a gap of 2.2 seconds could be chance if the times differ a lot from person to person.",
+     "Taste does not change the data.",
+     "They did not. It is a between-groups design, and that is fine.",
+     "That tells you nothing about this comparison."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-5",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which principle fits the answer to the second drawing?",
+   "stimulus": "perceptual-organization-s2",
+   "options": [
+    "Proximity",
+    "Closure",
+    "Figure-ground",
+    "Common fate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The square is not on the paper. The corners suggest it, and perception completes it.",
+    "options": [
+     "The corners are far apart, and still they form one shape.",
+     "Right: people fill in the missing sides and see a complete square.",
+     "That is about what stands out from the background. Here the point is the filled-in sides.",
+     "Nothing moves in the drawing."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-6",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "With crossed curves, people could also see two bent lines that touch at a point. Why do hardly any of them see it that way?",
+   "stimulus": "perceptual-organization-s2",
+   "options": [
+    "Smooth paths are preferred to sharp turns",
+    "The curves have the same color",
+    "Dots that are close together are seen as one group",
+    "The eye follows the first line it was shown"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Perception prefers the simple, smooth reading.",
+    "options": [
+     "Right: this is good continuation.",
+     "That holds for both readings, so it does not decide between them.",
+     "Near the crossing, dots of both curves are close. Proximity would not favor one reading.",
+     "Both curves appear at once."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-7",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people gave the most common answer for the black and white shapes?",
+   "stimulus": "perceptual-organization-s2",
+   "why": {
+    "correct": "$31/50 = 0.62$, or 62%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      31,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the number of people. Turn it into a percent of 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-8",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is agreement lowest for the third drawing?",
+   "stimulus": "perceptual-organization-s2",
+   "options": [
+    "The people did not look at it for long enough",
+    "Black or white can each be seen as the figure",
+    "It has no figure and no ground",
+    "Black shapes are harder to see than white ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size, enclosure, contrast and meaning usually settle what is figure. Here they are balanced.",
+    "options": [
+     "The other drawings were seen for the same kind of first look.",
+     "Right: with equal areas, there is little to decide which is in front, so people differ.",
+     "People do see a figure. They just do not agree on which.",
+     "Both are easy to see."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-9",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the flock appear when the birds began to walk?",
+   "stimulus": "perceptual-organization-s3",
+   "options": [
+    "Closure",
+    "Common fate",
+    "Similarity",
+    "Sensory adaptation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many animals freeze when they are hunted. Standing still removes this cue.",
+    "options": [
+     "No missing parts were filled in.",
+     "Right: parts that move together are seen as belonging together.",
+     "The birds looked alike before they moved, and the writer did not see them. They looked like the leaves too.",
+     "Nothing had faded. A new cue appeared."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-10",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What made the bird on the snow so easy to see?",
+   "stimulus": "perceptual-organization-s3",
+   "options": [
+    "The bird moved together with the flock",
+    "The writer had adapted to brown",
+    "The contrast separated figure from ground",
+    "The snow was closer to the writer than the leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Camouflage works by making the figure melt into the ground.",
+    "options": [
+     "It stood alone by then.",
+     "A color does not vanish from view on a short walk.",
+     "Right: brown on white has clear edges. Brown on brown leaves hardly any.",
+     "Distance is not mentioned and does not explain the clear edge."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-11",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The writer sees \"a single line\" of prints, though the log hides a part of it. Which principle fits best?",
+   "stimulus": "perceptual-organization-s3",
+   "options": [
+    "Figure-ground reversal",
+    "Good continuation",
+    "Common fate",
+    "Similarity to the leaves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We also see the log as covering the track, not as cutting it in two.",
+    "options": [
+     "Nothing switches between front and back.",
+     "Right: the prints on both sides lie on one smooth path, so they are seen as one track.",
+     "The prints do not move.",
+     "The prints differ from the leaves."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-12",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"The whole is different from the sum of its parts.\" Which example shows this best?",
+   "options": [
+    "A tune is forgotten when nobody sings it",
+    "A tune sounds better in a room with an echo",
+    "A tune is recognized when each note is played higher",
+    "A tune gets louder when more people sing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "We perceive relations between parts, not just the parts.",
+    "options": [
+     "That is about memory.",
+     "That is about sound quality.",
+     "Right: every part has changed, but the pattern is the same.",
+     "That is a sum: more voices, more sound."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-13",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On a crowded field, you see at once who plays for which team. Which principle helps most?",
+   "options": [
+    "Closure",
+    "Good continuation",
+    "Proximity",
+    "Similarity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is the whole idea of a team shirt.",
+    "options": [
+     "No broken shape has to be completed.",
+     "The players do not form one smooth line.",
+     "Players of both teams are mixed, so nearness would mislead you.",
+     "Right: shirts of one color are seen as one group."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-14",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A menu lists dishes and prices, and guests often match a dish with the wrong price. Which changes use Gestalt principles to help? Select all that apply.",
+   "options": [
+    "Put each price right next to its dish",
+    "Print the menu on thicker paper",
+    "Set the whole column of prices in bold red",
+    "Lead a row of dots from the dish to its price"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask what the eye will tie together.",
+    "options": [
+     "Right: this is proximity.",
+     "Paper does not change what is grouped with what.",
+     "This groups the prices with each other, not with their dishes.",
+     "Right: this is good continuation."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-15",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Itishardtoreadasentencewithoutspaces. Which cue is missing here, and what does the reader lose?",
+   "options": [
+    "Similarity, which normally groups letters of the same shape across the page",
+    "Closure, which normally completes broken letters",
+    "Common fate, which normally groups letters that move",
+    "Proximity, which normally groups letters into words"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without the spaces, knowledge from above has to do the work that distance usually does.",
+    "options": [
+     "Same shapes are not what makes a word.",
+     "The letters are whole.",
+     "Printed letters stand still.",
+     "Right: equal gaps between the letters leave the groups open, so you have to find the words from their meaning."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-16",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which criticism of the early Gestalt work is fair?",
+   "options": [
+    "It described the principles well but did not explain how the brain produces them",
+    "It claimed that perception does not matter for psychology",
+    "It studied single sensations and left out the whole",
+    "Its principles do not show up when they are tested today"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good description is a start, not the end.",
+    "options": [
+     "Right: explanations came later, from studies of neurons and from how often such patterns occur in natural scenes.",
+     "Perception was its main subject.",
+     "It is the reverse: the whole was its starting point.",
+     "The basic effects are easy to repeat. You can see them in the figures."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-organization-17",
+   "unit": "sensation-perception",
+   "topic": "perceptual-organization",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You watch a dance group on a stage. Complete the statement.",
+   "why": {
+    "correct": "In front, together, alike."
+   },
+   "specific": {
+    "frame": "The dancers stand out against the dark curtain, which is ___. Those who jump at the same moment look like one unit, which is ___. Those in blue seem to belong together, which is ___.",
+    "slots": {
+     "a": {
+      "label": "Curtain",
+      "options": [
+       "figure-ground",
+       "closure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Closure is filling in gaps. Here a figure stands out from a background."
+      }
+     },
+     "b": {
+      "label": "Jump",
+      "options": [
+       "common fate",
+       "good continuation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about smooth lines and paths, not about moving together."
+      }
+     },
+     "c": {
+      "label": "Blue",
+      "options": [
+       "similarity",
+       "proximity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Proximity is about nearness. The color makes the difference here."
+      }
+     }
+    },
+    "model": "Standing out from the curtain is figure-ground. Jumping together is common fate. The shared color is similarity."
+   }
+  }
+ ]
+}

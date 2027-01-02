@@ -1,0 +1,71 @@
+{
+ "topic": "counting-cells",
+ "hook": "A drop of pond water can hold a million bacteria. Nobody counts to a million. Thin the water out in steps, let the few that are left grow into dots, count the dots, and work backward.",
+ "prereq": [
+  {
+   "q": "Where does a single colony on a plate come from?",
+   "options": [
+    "One cell or one clump",
+    "Many species together",
+    "The agar itself"
+   ],
+   "correct": 0,
+   "why": "That is why colonies can stand for cells in a count.",
+   "review": "culture-media"
+  },
+  {
+   "q": "A culture was counted in two ways. Why might living cells be far fewer than all cells?",
+   "options": [
+    "Dead cells can stay whole",
+    "Living cells are invisible",
+    "Dead cells divide faster"
+   ],
+   "correct": 0,
+   "why": "Some methods count dead cells and some do not. This topic sorts them.",
+   "review": "growth-curve"
+  }
+ ],
+ "figure": {
+  "figure": "counting-cells-dilutions",
+  "caption": "Each step makes the sample ten times thinner. One of the plates can be counted."
+ },
+ "chain": [
+  {
+   "cause": "A sample is too dense to count",
+   "effect": "it is thinned in steps of 10"
+  },
+  {
+   "cause": "A small, known volume is spread on a plate",
+   "effect": "each living cell or clump grows into one colony"
+  },
+  {
+   "cause": "Colonies are counted on a plate with 30 to 300",
+   "effect": "the number stands for the cells in that small volume"
+  },
+  {
+   "cause": "Divide by the dilution and by the volume",
+   "effect": "you have CFU per mL in the undiluted sample"
+  }
+ ],
+ "ideas": [
+  "CFU per mL = colonies / (dilution × volume spread in mL).",
+  "Dilutions multiply: 10<sup>−2</sup> and then 10<sup>−1</sup> make 10<sup>−3</sup>.",
+  "Direct counts and turbidity include dead cells. Plate counts show only cells that grow there.",
+  "Optical density is fast, but above about 0.4 it falls behind. Dilute and read again."
+ ],
+ "misconception": {
+  "wrong": "150 colonies from 0.1 mL of a 10<sup>−4</sup> dilution means 1.5 × 10<sup>6</sup> CFU per mL.",
+  "right": "Divide by the volume as well: 150 / (10<sup>−4</sup> × 0.1) = 1.5 × 10<sup>7</sup> CFU per mL."
+ },
+ "check": [
+  "mbi-counting-cells-1",
+  "mbi-counting-cells-2",
+  "mbi-counting-cells-3",
+  "mbi-counting-cells-4",
+  "mbi-counting-cells-7",
+  "mbi-counting-cells-10",
+  "mbi-counting-cells-15",
+  "mbi-counting-cells-16"
+ ],
+ "summary": "To count living cells, dilute in known steps, spread a known volume, and count a plate with 30 to 300 colonies. CFU per mL is the colonies divided by the dilution times the volume. A counting chamber gives all cells, living and dead. Optical density gives a quick estimate after it has been matched to real counts for the same species."
+}

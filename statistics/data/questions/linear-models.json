@@ -607,6 +607,33 @@
     "19 points"
    ],
    "correct": 1
+  },
+  {
+   "id": "stat-linear-models-17",
+   "type": "numeric",
+   "unit": "unit-5",
+   "topic": "linear-models",
+   "practice": "4.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A linear model predicts a rent of 1,300 dollars for a 600-square-foot apartment and 1,900 dollars for a 1,000-square-foot one. What rent, in dollars, does it predict for 750 square feet?",
+   "numeric": {
+    "answer": 1525,
+    "kind": "stat",
+    "mistakes": [
+     {
+      "value": 1600,
+      "why": "That is the middle of the two rents, which fits 800 square feet."
+     },
+     {
+      "value": 1125,
+      "why": "That is $1.5 \\times 750$. The line does not pass through the origin, so start from a known point."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Slope: $\\frac{1900 - 1300}{1000 - 600} = 1.5$ dollars per square foot. From 600 to 750 is 150 more, so $1300 + 1.5(150) = 1525$ dollars."
+   }
   }
  ]
 }

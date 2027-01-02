@@ -1,0 +1,62 @@
+<p>Turning work into heat is easy. Rub two sticks, and all of the work becomes thermal energy. The other way around is hard. Every car, every coal plant and every jet turns just a part of its heat into work. This topic shows how it is done, and how good it can ever get.</p>
+
+<h2>Why an engine needs two temperatures</h2>
+<p>Warm the gas in a cylinder and it pushes a piston out. That is work from heat. But a cylinder has an end. To go on, the engine must bring the gas back to its first state, again and again. If you squeeze it back while it is still hot, that costs just as much work as you gained. So you <i>cool</i> it first. Then the pressure is lower and the way back is cheap. The difference is the net work.</p>
+<p>Cooling means giving off heat to something colder. So a <b>heat engine</b> works between two <b>reservoirs</b>: a hot one at $T_h$, such as burning fuel, and a cold one at $T_c$, such as the air or a river.</p>
+<figure id="fig-flow" data-fig="engine-energy-flow"><figcaption>One cycle of the biogas engine. The widths are to scale.</figcaption></figure>
+
+<h2>Energy and efficiency</h2>
+<p>In a full cycle $\Delta U = 0$, so the net heat equals the work done by the engine. From here on we write $Q_h$ and $Q_c$ for the <i>sizes</i> of the two heats, both positive, and say in words which way they go. $W$ is still the work done by the engine.</p>
+<p>$$Q_h = W + Q_c$$</p>
+<p>The <b>thermal efficiency</b> is what you get divided by what you pay for:</p>
+<p>$$e = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}$$</p>
+<div class="worked">
+<p><b>Worked problem: a coal plant and its river.</b> A plant delivers 500 MW of useful power with an efficiency of 38%. The waste heat goes into a river that carries 4.0 × 10<sup>4</sup> kg of water each second. By how much does the river warm?</p>
+<p><b>1. Heat taken in each second.</b> $\frac{500\text{ MW}}{0.38} = 1316\text{ MW}$.</p>
+<p><b>2. Waste heat.</b> $1316 - 500 = 816\text{ MW}$, more than the useful output.</p>
+<p><b>3. The river.</b> $\Delta T = \frac{Q}{mc} = \frac{8.16 \times 10^8\text{ J}}{(4.0 \times 10^4\text{ kg})(4186\text{ J/(kg·°C)})} = 4.9\text{ °C}$.</p>
+<p><b>4. What it means.</b> Fish that need cool water with much oxygen would suffer. Most plants use cooling towers, which evaporate water, in place of a river.</p>
+</div>
+
+<h2>The limit nobody can beat</h2>
+<p>In 1824 Sadi Carnot asked for the best engine possible between two temperatures. His ideal engine has no friction, and heat flows just between things of almost equal temperature, so that each step could run backward. For this <b>Carnot engine</b> the heats go as the absolute temperatures, $\frac{Q_c}{Q_h} = \frac{T_c}{T_h}$, so</p>
+<p>$$e_{max} = 1 - \frac{T_c}{T_h}$$</p>
+<p>No engine between the same two temperatures can do better, whatever it is made of. The temperatures must be in <b>kelvins</b>.</p>
+<figure id="fig-limit" data-fig="engine-carnot-limit"><figcaption>The limit for a cold side at 300 K, with typical values for real plants.</figcaption></figure>
+<p>What does the formula tell us?</p>
+<ul>
+<li>The hotter the hot side, the better. That is why turbine blades are made to stand 1500 K and more.</li>
+<li>The colder the cold side, the better. But we live in air near 290 K, and nothing colder comes for free.</li>
+<li>To reach 100%, the cold side would have to be at 0 K.</li>
+<li>With both sides at the same temperature, the efficiency is zero. The sea is full of thermal energy, but a ship cannot run on it without a colder place.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: hot rock.</b> A plant uses water from deep rock at 165 °C and gives off heat to the air at 20 °C. It has an efficiency of 12% and an output of 5.0 MW. Compare it with the limit, and find the waste heat.</p>
+<p><b>1. Kelvins.</b> $T_h = 438\text{ K}$ and $T_c = 293\text{ K}$.</p>
+<p><b>2. Limit.</b> $e_{max} = 1 - \frac{293}{438} = 0.33$. The plant reaches $\frac{12}{33} = 36\%$ of what is possible.</p>
+<p><b>3. Heat taken in.</b> $\frac{5.0\text{ MW}}{0.12} = 41.7\text{ MW}$. Waste heat: $36.7\text{ MW}$.</p>
+<p><b>4. Use the waste.</b> At 50 °C or so it can still heat houses. That does not raise the efficiency as an engine, but far less energy is lost in the end.</p>
+</div>
+
+<h2>The second law, first version</h2>
+<p>The limit is one form of the <b>second law of thermodynamics</b>: <i>no engine that runs in cycles can take in heat and turn all of it into work.</i> The first law would allow it, since energy would be conserved. Nature says no. The last topic of this chapter explains why.</p>
+<table class="compare">
+<thead><tr><th>Engine</th><th>Typical efficiency</th></tr></thead>
+<tbody>
+<tr><th>Gasoline engine of a car</th><td>20 to 35%</td></tr>
+<tr><th>Large diesel engine</th><td>40 to 50%</td></tr>
+<tr><th>Coal plant with steam turbine</th><td>33 to 42%</td></tr>
+<tr><th>Gas turbine plus steam turbine</th><td>50 to 62%</td></tr>
+</tbody>
+</table>
+
+<h2>Is a muscle a heat engine?</h2>
+<p>No. Muscles reach 20 to 25%, but the whole body is at about 37 °C. A heat engine with such small differences in temperature would do almost nothing. Muscles turn chemical energy straight into work, without the detour over heat, so the Carnot limit does not apply to them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Celsius in the Carnot formula.</b></li>
+<li><b>Dividing by $Q_c$.</b> Efficiency is work over heat <i>taken in</i>.</li>
+<li><b>Taking the Carnot value for the real one.</b> It is an upper limit.</li>
+<li><b>Blaming all losses on friction.</b> Waste heat is part of the deal.</li>
+</ul>

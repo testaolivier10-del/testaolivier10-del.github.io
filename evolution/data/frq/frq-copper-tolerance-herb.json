@@ -1,0 +1,225 @@
+{
+ "id": "frq-copper-tolerance-herb",
+ "type": "problem",
+ "points": 10,
+ "title": "A tolerance allele with a price",
+ "units": [
+  "selection-models"
+ ],
+ "topics": [
+  "fitness-selection-coefficients",
+  "selection-dominance",
+  "heterozygote-advantage",
+  "mutation-selection-balance"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A roadside herb on old mine soil",
+  "invented": true,
+  "text": "In an invented roadside herb, allele <i>T</i> gives tolerance to copper. Seedlings of all three genotypes were planted on mine soil and on clean soil. The table gives the average number of seeds per seedling planted.",
+  "table": {
+   "caption": "Seeds per seedling planted (invented data for practice)",
+   "cols": [
+    "Genotype",
+    "Mine soil",
+    "Clean soil"
+   ],
+   "rows": [
+    [
+     "<i>TT</i>",
+     "36",
+     "45"
+    ],
+    [
+     "<i>Tt</i>",
+     "40",
+     "49"
+    ],
+    [
+     "<i>tt</i>",
+     "8",
+     "50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the relative fitness of the three genotypes on mine soil, with the best type at 1.",
+   "rubric": [
+    {
+     "point": "Divides by 40, the value for <i>Tt</i>.",
+     "accept": [
+      "uses the heterozygote as the reference"
+     ]
+    },
+    {
+     "point": "0.90, 1 and 0.20.",
+     "accept": [
+      "TT 0.9, Tt 1, tt 0.2"
+     ]
+    }
+   ],
+   "sample": "The best type is <i>Tt</i> with 40 seeds. <i>TT</i>: $\\frac{36}{40} = 0.90$. <i>Tt</i>: 1. <i>tt</i>: $\\frac{8}{40} = 0.20$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the equilibrium frequency of <i>T</i> on mine soil, and say whether it is stable.",
+   "rubric": [
+    {
+     "point": "$\\frac{0.80}{0.10 + 0.80} = 0.89$.",
+     "accept": [
+      "0.889"
+     ]
+    },
+    {
+     "point": "Stable, because each allele rises when it is rare.",
+     "accept": [
+      "the heterozygote is fittest"
+     ]
+    }
+   ],
+   "sample": "The costs are 0.10 for <i>TT</i> and 0.80 for <i>tt</i>. $\\frac{0.80}{0.10 + 0.80} = 0.89$. It is stable: a rare allele sits mostly in heterozygotes, the fittest type, and rises.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hetAdvantage",
+      "args": [
+       0.1,
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "hetAdvantage",
+        "args": [
+         0.8,
+         0.1
+        ]
+       },
+       "why": "That is the frequency of <i>t</i>. Put the cost to <i>tt</i> on the top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "On clean soil, <i>T</i> is harmful. Find $s$ and $h$ for it.",
+   "rubric": [
+    {
+     "point": "$s = 1 - \\frac{45}{50} = 0.10$.",
+     "accept": [
+      "0.1"
+     ]
+    },
+    {
+     "point": "$hs = 1 - \\frac{49}{50} = 0.02$, so $h = 0.20$.",
+     "accept": [
+      "0.2"
+     ]
+    }
+   ],
+   "sample": "The best type is <i>tt</i>. $s = 1 - \\frac{45}{50} = 0.10$. The heterozygote loses $1 - \\frac{49}{50} = 0.02$. $h = \\frac{0.02}{0.10} = 0.20$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.02,
+       0.1
+      ]
+     },
+     "prob": false,
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "value": 0.02,
+       "why": "That is $hs$. Divide by $s$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "New <i>T</i> alleles arise at 2 × 10<sup>−6</sup> per gamete. How common is <i>T</i> on clean soil at mutation-selection balance? You may type it as 3e-5.",
+   "rubric": [
+    {
+     "point": "Uses $\\frac{\\mu}{hs}$, because heterozygotes are affected.",
+     "accept": [
+      "not the square root"
+     ]
+    },
+    {
+     "point": "$\\frac{2 \\times 10^{-6}}{0.02} = 1 \\times 10^{-4}$.",
+     "accept": [
+      "0.0001"
+     ]
+    }
+   ],
+   "sample": "Heterozygotes lose 2%, so $q = \\frac{\\mu}{hs} = \\frac{2 \\times 10^{-6}}{0.02} = 1 \\times 10^{-4}$, or 1 in 10,000.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "balanceDominant",
+      "args": [
+       2e-06,
+       0.02
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "balanceRecessive",
+        "args": [
+         2e-06,
+         0.1
+        ]
+       },
+       "why": "That is for a fully recessive allele. Here heterozygotes lose 2%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A new mine opens on clean soil. Predict what happens to <i>T</i>, and explain why the change can start quickly.",
+   "rubric": [
+    {
+     "point": "<i>T</i> rises quickly toward 0.89 on the mine soil.",
+     "accept": [
+      "spreads to a high frequency"
+     ]
+    },
+    {
+     "point": "Copies are already present, and tolerance shows in heterozygotes, where rare copies are.",
+     "accept": [
+      "standing variation",
+      "dominant for fitness on mine soil"
+     ]
+    }
+   ],
+   "sample": "<i>T</i> rises fast on the mine soil, toward 0.89. It need not wait for a new mutation, because 1 copy in 10,000 is already <i>T</i>. The benefit shows in heterozygotes, where nearly all rare copies are, so selection acts on it from the start."
+  }
+ ]
+}

@@ -595,6 +595,7 @@
      "Minnows are in the middle of the chain, so they hold less than the animals that eat fish."
     ]
    }
-  }
+  },
+  {"id": "env-bioaccumulation-biomagnification-17", "type": "numeric", "unit": "unit-8", "topic": "bioaccumulation-biomagnification", "practice": "6.C", "level": "analyze", "diff": 3, "q": "A pollutant is at 0.05 ppm in small fish and 4 ppm in the pelicans that eat large fish. The rise per trophic step is the same, and pelicans are 2 steps above the small fish. By what factor does it rise per step? Round to one decimal place.", "numeric": {"from": {"fn": "pow", "args": [{"fn": "div", "args": [4, 0.05]}, 0.5]}, "places": 1, "mistakes": [{"value": 80, "why": "80 is the rise over both steps together. Take the square root to get one step."}, {"value": 40, "why": "Steps multiply, so they are not split by dividing. Find the number that gives 80 when multiplied by itself."}]}, "why": {"correct": "Total rise: 4 ÷ 0.05 = 80 times over 2 equal steps, so the factor per step is √80 ≈ 8.9."}}
  ]
 }

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 summary sheet — Calculus Chapter Sheet | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of rates and approximation: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/chapter-sheets/derivative-applications.html">
+<meta property="og:title" content="Chapter 7 summary sheet — Calculus Chapter Sheet | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of rates and approximation: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/chapter-sheets/derivative-applications.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/chapter-sheets/derivative-applications.html#sheet",
+      "name": "Rates and approximation summary sheet",
+      "url": "https://levlprep.com/collegecalculus/chapter-sheets/derivative-applications.html",
+      "description": "A one-page printable summary of rates and approximation: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates and approximation",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-applications.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/collegecalculus/chapter-sheets/derivative-applications.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ccl" data-unit="derivative-applications">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell ccl-sheet">
+  <nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-applications.html">Rates and approximation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="ccl-sheet-head">
+    <p class="eyebrow">Chapter 7</p>
+    <h1>Rates and approximation: the one-page sheet</h1>
+    <div class="ccl-share ccl-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="ccl-share-btn" data-copy="https://levlprep.com/collegecalculus/chapter-sheets/derivative-applications.html">Copy link</button><button type="button" class="ccl-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="ccl-sheet-grid"><section class="ccl-sheet-topic" aria-labelledby="s-related-rates"><h2 id="s-related-rates"><span>7.1</span> Related rates</h2>
+      <p>Related rates problems are implicit differentiation with respect to time. Find an equation that holds during the whole process, differentiate it, and put in the values of the instant after that. Use similar triangles to get rid of an extra letter, and give rates a sign and a unit.</p>
+      <ul><li>Draw, list the rates, relate, differentiate, substitute, answer. In this order.</li><li>Every letter that changes brings its rate: <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mo fence="true" stretchy="true">(</mo><msup><mi>r</mi><mn>2</mn></msup><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mn>2</mn><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{dt}\left(r^2\right) = 2r\frac{dr}{dt}</annotation></semantics></math>.</li><li>Too many letters? Similar triangles often remove one.</li><li>A shrinking quantity has a negative rate.</li></ul>
+      <p class="ccl-sheet-chain">the equation holds at each moment <span aria-hidden="true">&rarr;</span> you get an equation for the rates <span aria-hidden="true">&rarr;</span> one unknown rate is left <span aria-hidden="true">&rarr;</span> you have the rate at that instant</p>
+      <dl class="ccl-sheet-terms"><div><dt>related rates</dt><dd>Rates of change of quantities that are tied together by an equation, so that one rate determines the other.</dd></div><div><dt>constraint equation</dt><dd>The equation that links the changing quantities at every moment of the process.</dd></div><div><dt>similar triangles</dt><dd>Triangles with equal angles. Their matching sides have equal ratios.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-linear-approximation"><h2 id="s-linear-approximation"><span>7.2</span> Linear approximation</h2>
+      <p>Close to a you can replace a function by its tangent line: f(x) ≈ f(a) + f′(a)(x − a) . Take an easy point nearby, keep the sign of the step, and look which way the curve bends to see whether the estimate is too large or too small.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f(a) + f'(a)(x - a)</annotation></semantics></math>: height plus slope times step.</li><li>Choose <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> close by, where the function is easy.</li><li>Line above the curve: the estimate is too large. Line below: too small.</li><li>For small <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mi>k</mi></msup><mo>≈</mo><mn>1</mn><mo>+</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">(1 + x)^k \approx 1 + kx</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>≈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x \approx x</annotation></semantics></math> in radians.</li></ul>
+      <p class="ccl-sheet-chain">near a its graph looks like a line <span aria-hidden="true">&rarr;</span> f(x) ≈ f(a) + f′(a)(x − a) <span aria-hidden="true">&rarr;</span> the error shrinks even faster than the step <span aria-hidden="true">&rarr;</span> the curve bends away and the estimate fails</p>
+      <dl class="ccl-sheet-terms"><div><dt>linear approximation</dt><dd>Using the height of the tangent line at a nearby point as an estimate for f(x).</dd></div><div><dt>linearization</dt><dd>The function L(x) = f(a) + f′(a)(x − a), whose graph is the tangent line of f at a.</dd></div><div><dt>small-angle approximation</dt><dd>sin x ≈ x and tan x ≈ x for small angles x in radians.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-differentials-error"><h2 id="s-differentials-error"><span>7.3</span> Differentials and error</h2>
+      <p>A differential is slope times step: dy = f′(x) dx . It estimates how an error in a measurement travels through a formula. Divide by the value to see whether the error matters. In a power, the exponent multiplies the percentage error.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>y</mi><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dy = f'(x)\,dx</annotation></semantics></math> is the step along the tangent line. <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\Delta y</annotation></semantics></math> is the step along the curve.</li><li>Propagated error: <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi><mo>≈</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\Delta y \approx dy</annotation></semantics></math> for small <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</li><li>Relative error <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mi>y</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{y}</annotation></semantics></math>; in percent, the percentage error.</li><li>For <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><msup><mi>x</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">y = cx^n</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mi>y</mi></mfrac><mo>=</mo><mi>n</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{y} = n\frac{dx}{x}</annotation></semantics></math>.</li></ul>
+      <p class="ccl-sheet-chain">the output is off by about f′(x) dx <span aria-hidden="true">&rarr;</span> you get the relative error, which has no unit <span aria-hidden="true">&rarr;</span> the percentage error is multiplied by n <span aria-hidden="true">&rarr;</span> you know how exactly you have to measure</p>
+      <dl class="ccl-sheet-terms"><div><dt>differential</dt><dd>For y = f(x): dx is a chosen step in x, and dy = f′(x) dx is the matching step along the tangent line.</dd></div><div><dt>propagated error</dt><dd>The error in a calculated result that comes from an error in the measured input, about f′(x) dx.</dd></div><div><dt>relative error</dt><dd>The error divided by the value itself, dy/y.</dd></div><div><dt>percentage error</dt><dd>The relative error written as a percent.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-growth-decay"><h2 id="s-growth-decay"><span>7.4</span> Exponential growth and decay</h2>
+      <p>When a rate is proportional to the amount, y′ = ky , the amount is y_0e^kt . In equal times it changes by equal factors, so it has a fixed doubling time or half-life, (ln 2)/(|k|) . Use one known value to find k , and remember that real growth runs into limits.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>k</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">y' = ky</annotation></semantics></math> means <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y = y_0e^{kt}</annotation></semantics></math>.</li><li><math class="ccl-m"><semantics><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>y</mi></mfrac></mrow><annotation encoding="application/x-tex">k = \frac{y'}{y}</annotation></semantics></math> is the relative rate of change: positive for growth, negative for decay.</li><li>Doubling time or half-life: <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mrow><mo stretchy="false">|</mo><mi>k</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln 2}{|k|}</annotation></semantics></math>, from any starting moment.</li><li>Continuous compounding: <math class="ccl-m"><semantics><mrow><mi>A</mi><mo>=</mo><mi>P</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A = Pe^{rt}</annotation></semantics></math>.</li></ul>
+      <p class="ccl-sheet-chain">dy/dt = ky <span aria-hidden="true">&rarr;</span> y = y_0e^kt <span aria-hidden="true">&rarr;</span> the amount changes by equal factors <span aria-hidden="true">&rarr;</span> the time is (ln 2)/(|k|)</p>
+      <dl class="ccl-sheet-terms"><div><dt>exponential growth and decay</dt><dd>Change at a rate proportional to the amount present: dy/dt = ky, with the solution y = y₀eᵏᵗ.</dd></div><div><dt>growth constant</dt><dd>The number k in y = y₀eᵏᵗ. It is the relative rate of change: positive for growth, negative for decay.</dd></div><div><dt>doubling time</dt><dd>The time in which a growing amount doubles, ln 2 divided by k. It is the same from any starting moment.</dd></div><div><dt>half-life</dt><dd>The time in which half of a decaying amount is gone, ln 2 divided by |k|.</dd></div><div><dt>continuous compounding</dt><dd>Interest added at every moment: A = Pe^(rt) for the yearly rate r.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="sheet:derivative-applications">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

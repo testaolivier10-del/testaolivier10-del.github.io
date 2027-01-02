@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of assumptions, ranks and resampling: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/assumptions-nonparametric.html">
+<meta property="og:title" content="Chapter 10 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of assumptions, ranks and resampling: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/assumptions-nonparametric.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/assumptions-nonparametric.html#sheet",
+      "name": "Assumptions, ranks and resampling summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/assumptions-nonparametric.html",
+      "description": "A one-page printable summary of assumptions, ranks and resampling: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Assumptions, ranks and resampling",
+          "item": "https://levlprep.com/biostatistics/chapters/assumptions-nonparametric.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/assumptions-nonparametric.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="assumptions-nonparametric">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/assumptions-nonparametric.html">Assumptions, ranks and resampling</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 10</p>
+    <h1>Assumptions, ranks and resampling: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/assumptions-nonparametric.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-checking-assumptions"><h2 id="s-checking-assumptions"><span>10.1</span> Checking assumptions: normality, spread and independence</h2>
+      <p>Before you trust a t-test, ask whether the units are independent, look for outliers, compare the spreads and look at the shape of each group. Means forgive mild skew, more so in large samples. They do not forgive dependence. If a result hangs on one value, say so.</p>
+      <ul><li>Check in this order: independence, outliers, spread, shape.</li><li>Independence comes from the design. No plot or test of the values can prove it.</li><li>Plot each group. A normal quantile plot should be close to a line.</li><li>A normality test misses problems in small samples and flags harmless ones in large samples.</li></ul>
+      <p class="bst-sheet-chain">the p-value is right only if they roughly hold <span aria-hidden="true">&rarr;</span> the t-test still works well <span aria-hidden="true">&rarr;</span> the p-value can be off <span aria-hidden="true">&rarr;</span> false alarms multiply, and more data do not help</p>
+      <dl class="bst-sheet-terms"><div><dt>normal quantile plot</dt><dd>A graph of the sorted data against the values that a normal sample of the same size would be expected to have. Normal data fall close to a straight line.</dd></div><div><dt>normality test</dt><dd>A test whose null hypothesis says that the data come from a normal distribution. The Shapiro-Wilk test is a common one.</dd></div><div><dt>clustered data</dt><dd>Measurements that come in groups, such as fish in tanks or eyes in people, so that values in one group are more alike than values from different groups.</dd></div><div><dt>sensitivity analysis</dt><dd>Repeating an analysis with another reasonable choice, such as leaving out one outlier, to see whether the conclusion holds.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-data-transformations"><h2 id="s-data-transformations"><span>10.2</span> Transforming data</h2>
+      <p>A transformation applies one formula to every value. Logs suit skewed positive values and spreads that grow with the mean, and square roots suit counts. Analyze on the new scale, then turn the mean and the ends of the interval back. After logs, report geometric means and ratios.</p>
+      <ul><li>Use logs for right-skewed positive values, above all if the standard deviation grows with the mean.</li><li>Use square roots for counts.</li><li>Do the whole analysis on the new scale: means, test and interval. Turn back at the very end.</li><li>A mean of logs turns back into a geometric mean, and a difference between logs into a ratio.</li></ul>
+      <p class="bst-sheet-chain">their values are skewed, and larger groups vary more <span aria-hidden="true">&rarr;</span> the skew shrinks and the spreads even out <span aria-hidden="true">&rarr;</span> it compares the means of the logs <span aria-hidden="true">&rarr;</span> a difference between logs becomes a ratio</p>
+      <dl class="bst-sheet-terms"><div><dt>data transformation</dt><dd>Applying the same formula, such as a logarithm, to each value before the analysis, so that the data fit the assumptions of a method better.</dd></div><div><dt>log transformation</dt><dd>Replacing each value by its logarithm. It pulls in a long right tail and turns &quot;times as many&quot; into &quot;plus&quot;. All values have to be above 0.</dd></div><div><dt>square root transformation</dt><dd>Replacing each value by its square root. It is used mostly for counts, whose variance tends to grow with their mean.</dd></div><div><dt>arcsine transformation</dt><dd>Replacing a proportion by the angle whose sine is its square root. An older method for proportions near 0 or 1.</dd></div><div><dt>back-transformation</dt><dd>Turning a result back to the original scale at the end, for example by raising 10 to the power of a mean of logs.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-sign-signed-rank"><h2 id="s-sign-signed-rank"><span>10.3</span> The sign test and Wilcoxon signed-rank test</h2>
+      <p>When paired differences have outliers or strong departures from normal, use signs or ranks. The sign test asks how often the differences are positive. The Wilcoxon signed-rank test also uses which differences are large. Both handle one sample against a stated median too.</p>
+      <ul><li>Sign test: count plus and minus, leave out zeros, compare with a fair coin.</li><li>Signed-rank test: rank the sizes, then add the ranks for each sign. The smaller sum is the statistic.</li><li>For these tables, a <i>small</i> W means strong evidence.</li><li>Signed-rank assumes roughly symmetric differences. The sign test does not.</li></ul>
+      <p class="bst-sheet-chain">the mean and the standard deviation follow it <span aria-hidden="true">&rarr;</span> the largest value is just one step above the next <span aria-hidden="true">&rarr;</span> a one-sided pattern gives one large and one small sum <span aria-hidden="true">&rarr;</span> you can count how often a sum this small comes up</p>
+      <dl class="bst-sheet-terms"><div><dt>nonparametric test</dt><dd>A test that does not assume a certain shape, such as normal, for the population. Many of these tests use ranks or signs in place of the values.</dd></div><div><dt>sign test</dt><dd>A test for paired data that counts how many differences are positive and compares the count with a fair coin.</dd></div><div><dt>Wilcoxon signed-rank test</dt><dd>A test for paired data that ranks the sizes of the differences, gives each rank the sign of its difference, and compares the positive and negative rank sums.</dd></div><div><dt>rank sum</dt><dd>The ranks of one group of values, such as all positive differences, added up.</dd></div><div><dt>tied ranks</dt><dd>Equal values share the average of the ranks they would have taken.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-mann-whitney"><h2 id="s-mann-whitney"><span>10.4</span> The Mann-Whitney U test (Wilcoxon rank-sum)</h2>
+      <p>For two independent groups with outliers, strong skew or ordered categories, rank all values together. U counts the pairs in which one group is ahead. A small U for one group, or a large one, means that values in one group tend to be larger. Report the medians and the share of pairs.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">U_1</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= R_1 - \frac{n_1(n_1 + 1)}{2}</annotation></semantics></math>, and <math class="bst-m"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>+</mo><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U_1 + U_2 = n_1 n_2</annotation></semantics></math>. The smaller U is the test statistic.</li><li>The smaller U is, the stronger the evidence.</li><li><math class="bst-m"><semantics><mrow><mfrac><mi>U</mi><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{U}{n_1 n_2}</annotation></semantics></math> estimates the chance that a value from one group beats a value from the other.</li><li>It is a test of medians only if both groups have the same shape and spread.</li></ul>
+      <p class="bst-sheet-chain">outliers and skew lose their pull <span aria-hidden="true">&rarr;</span> each group wins about half of the pairs <span aria-hidden="true">&rarr;</span> the smaller U is far below its expected value <span aria-hidden="true">&rarr;</span> the p-value is small</p>
+      <dl class="bst-sheet-terms"><div><dt>U statistic</dt><dd>The number of pairs, one value from each group, in which the value from one chosen group is the larger. Ties count as one half.</dd></div><div><dt>Mann-Whitney U test</dt><dd>A test for two independent groups that uses ranks in place of values. It asks whether values in one group tend to be larger than in the other. Also called the Wilcoxon rank-sum test.</dd></div><div><dt>probability of superiority</dt><dd>The chance that a value picked at random from one group is larger than one picked from the other. U divided by the number of pairs estimates it.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-permutation-tests"><h2 id="s-permutation-tests"><span>10.5</span> Permutation tests</h2>
+      <p>A permutation test shuffles the group labels to see what luck alone would do. The p-value is the share of shuffles that give a result at least as extreme as the real one. It needs no normal shape, but it does need a design in which the shuffles are fair.</p>
+      <ul><li>The p-value is the share of deals at least as extreme as the real one.</li><li>List all deals if there are few. Otherwise let a computer pick thousands at random.</li><li>Any statistic works: a mean, a median, a ratio.</li><li>Shuffle what chance assigned: units for groups, signs for pairs, whole tanks for tanks.</li></ul>
+      <p class="bst-sheet-chain">each unit would have had the same value in either group <span aria-hidden="true">&rarr;</span> you may deal them out again <span aria-hidden="true">&rarr;</span> together they show what luck can do <span aria-hidden="true">&rarr;</span> luck is a poor explanation</p>
+      <dl class="bst-sheet-terms"><div><dt>permutation test</dt><dd>A test that finds the p-value by shuffling. It deals the group labels out again in many or all possible ways and asks how often the result is as extreme as the real one.</dd></div><div><dt>permutation distribution</dt><dd>All the values of a statistic that you get by shuffling the group labels. It plays the part of the null distribution.</dd></div><div><dt>simulated p-value</dt><dd>A p-value estimated from a random selection of shuffles, used when there are too many to list. It changes a little from run to run.</dd></div><div><dt>sign flipping</dt><dd>The way to shuffle paired data: each difference keeps its size, and its sign is changed or not by a coin toss.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-bootstrap-intervals"><h2 id="s-bootstrap-intervals"><span>10.6</span> The bootstrap</h2>
+      <p>The bootstrap treats the sample as a stand-in for the population and draws from it with replacement, thousands of times. The spread of the results shows how uncertain the statistic is. It works for medians, ratios and other statistics without a handy formula, but not for tiny or biased samples.</p>
+      <ul><li>Draw n values with replacement from the n real ones. Compute the statistic. Repeat 10,000 times.</li><li>The standard deviation of the bootstrap values is the standard error.</li><li>The 2.5th and 97.5th percentiles are the ends of a 95% percentile interval.</li><li>More resamples steady the result. They do not replace more data.</li></ul>
+      <p class="bst-sheet-chain">you let the sample stand in for it <span aria-hidden="true">&rarr;</span> each bootstrap sample is a little different <span aria-hidden="true">&rarr;</span> you see how much it varies <span aria-hidden="true">&rarr;</span> you have a confidence interval, with no formula</p>
+      <dl class="bst-sheet-terms"><div><dt>bootstrap</dt><dd>A way to find how uncertain an estimate is by drawing many new samples from the one sample that you have.</dd></div><div><dt>bootstrap sample</dt><dd>A sample of the same size as the real one, drawn from the real values with replacement. Some values come up twice or more, and others not at all.</dd></div><div><dt>sampling with replacement</dt><dd>Drawing a value, noting it and putting it back before the next draw, so that it can be drawn again.</dd></div><div><dt>bootstrap standard error</dt><dd>The standard deviation of the bootstrap values of a statistic. It estimates the standard error of that statistic.</dd></div><div><dt>percentile interval</dt><dd>A bootstrap confidence interval read off the sorted bootstrap values. For 95% confidence it runs from the 2.5th to the 97.5th percentile.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:assumptions-nonparametric">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

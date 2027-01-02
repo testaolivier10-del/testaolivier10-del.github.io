@@ -1,0 +1,197 @@
+{
+ "id": "frq-polysaccharides-two-starches",
+ "type": "problem",
+ "points": 8,
+ "title": "Two starches in a drink",
+ "units": [
+  "carbohydrates"
+ ],
+ "topics": [
+  "polysaccharides",
+  "disaccharides"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "How fast does starch turn into glucose?",
+  "invented": true,
+  "text": "A company compares two starches for a sports drink. It mixes each one with the same enzymes from saliva and the small intestine and measures the share of glucose units set free. Starch 1 is nearly all amylopectin. Starch 2 is mostly amylose.",
+  "table": {
+   "caption": "Glucose units set free (invented data for practice)",
+   "cols": [
+    "Time (min)",
+    "Starch 1 (%)",
+    "Starch 2 (%)"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "20",
+     "72",
+     "24"
+    ],
+    [
+     "60",
+     "93",
+     "45"
+    ],
+    [
+     "120",
+     "98",
+     "63"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use the structures of the two starches to explain why starch 1 is digested faster. Give two reasons.",
+   "rubric": [
+    {
+     "point": "Amylopectin is branched, so it has many nonreducing ends where enzymes can work.",
+     "accept": [
+      "more ends for the same number of units"
+     ]
+    },
+    {
+     "point": "Amylose is a long straight chain that packs together (or has few ends), so enzymes reach it poorly.",
+     "accept": [
+      "amylose packs tightly",
+      "amylose is less soluble"
+     ]
+    }
+   ],
+   "sample": "Amylopectin has many branches, so there are many nonreducing ends to work on at once. Amylose is straight. Its chains pack side by side, which leaves less of each chain open to the enzymes."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What mass of free glucose forms in 20 minutes from 40.0 g of starch 1? In the chain each glucose unit weighs 162 g/mol, and free glucose is 180 g/mol.",
+   "rubric": [
+    {
+     "point": "Finds the moles of units set free: 0.72 × 40.0 ÷ 162 = 0.178 mol.",
+     "accept": [
+      "multiplies by 180/162"
+     ]
+    },
+    {
+     "point": "0.178 × 180 = 32.0 g.",
+     "accept": [
+      "32 g"
+     ]
+    }
+   ],
+   "sample": "72% of 40.0 g is 28.8 g of units, and $\\frac{28.8}{162} = 0.178$ mol. As free glucose that is $0.178 \\times 180 = 32.0$ g. The added mass is the water that cut the bonds.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.72,
+           40
+          ]
+         },
+         162
+        ]
+       },
+       180
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 28.8,
+       "why": "That is the mass of the units in the chain. Each one gains a water when it is set free."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The drink holds 40.0 g of carbohydrate in 0.500 L. Compare the concentration of dissolved molecules if this is glucose (180 g/mol) or starch 1 (average 2.0 × 10<sup>6</sup> g/mol).",
+   "rubric": [
+    {
+     "point": "Glucose: 40.0 ÷ 180 ÷ 0.500 = 0.444 M.",
+     "accept": [
+      "444 mM"
+     ]
+    },
+    {
+     "point": "Starch: 40.0 ÷ (2.0 × 10<sup>6</sup>) ÷ 0.500 = 4.0 × 10<sup>−5</sup> M, about 11,000 times lower.",
+     "accept": [
+      "40 µM"
+     ]
+    }
+   ],
+   "sample": "For glucose, $\\frac{40.0}{180 \\times 0.500} = 0.444$ M. For starch, $\\frac{40.0}{2.0 \\times 10^6 \\times 0.500} = 4.0 \\times 10^{-5}$ M. The starch drink has about 11,000 times fewer dissolved molecules.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         40,
+         180
+        ]
+       },
+       0.5
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "value": 0.222,
+       "why": "That is the number of moles. Divide by the volume, 0.500 L."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A very concentrated glucose drink can draw water into the gut. Explain why, and explain why adding cellulose in place of starch would not give the athlete glucose.",
+   "rubric": [
+    {
+     "point": "Water moves by osmosis toward the side with more dissolved particles.",
+     "accept": [
+      "high osmolarity pulls water in"
+     ]
+    },
+    {
+     "point": "Cellulose has β1→4 bonds, and human enzymes cut the α1→4 bonds of starch.",
+     "accept": [
+      "we have no enzyme for β1→4 glucose bonds"
+     ]
+    }
+   ],
+   "sample": "Blood has about 0.29 M of dissolved particles. A drink well above that draws water into the gut by osmosis. Cellulose would not help: it is glucose joined β1→4, and our enzymes cut α1→4 bonds."
+  }
+ ]
+}

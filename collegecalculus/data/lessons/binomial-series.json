@@ -1,0 +1,76 @@
+{
+ "topic": "binomial-series",
+ "hook": "In school you multiply out (1 + x)² and (1 + x)³. What about the power 1/2? In the 1660s the young Isaac Newton asked just that, and he used the same formula as for whole numbers. It works. It only never stops.",
+ "prereq": [
+  {
+   "q": "What is the coefficient of $x^2$ in a Maclaurin series of $f$?",
+   "options": [
+    "$\\frac{f''(0)}{2!}$",
+    "$f''(0)$",
+    "$\\frac{f''(0)}{x^2}$"
+   ],
+   "correct": 0,
+   "why": "Second derivative at 0 over $2!$.",
+   "review": "taylor-maclaurin-series"
+  },
+  {
+   "q": "For which $x$ is $1 - \\frac{x}{4} + \\frac{x^2}{16} - \\dots$ a convergent series?",
+   "options": [
+    "$|x| \\lt 4$",
+    "$|x| \\lt 1$",
+    "$|x| \\lt \\frac{1}{4}$"
+   ],
+   "correct": 0,
+   "why": "Geometric with the ratio $-\\frac{x}{4}$.",
+   "review": "functions-as-power-series"
+  }
+ ],
+ "figure": {
+  "figure": "binomial-series-root",
+  "caption": "The square root of 1 + x. Between −1 and 1 a few terms are enough."
+ },
+ "chain": [
+  {
+   "cause": "Write the function as (1 + u) to the power k",
+   "effect": "take a factor out if the 1 is missing"
+  },
+  {
+   "cause": "Multiply k, k − 1, k − 2, …",
+   "effect": "the tops of the coefficients"
+  },
+  {
+   "cause": "Divide by n!",
+   "effect": "the binomial coefficients"
+  },
+  {
+   "cause": "Put in your expression for u",
+   "effect": "the series in x"
+  },
+  {
+   "cause": "Solve |u| < 1",
+   "effect": "the radius of convergence"
+  }
+ ],
+ "ideas": [
+  "$(1 + x)^k = 1 + kx + \\frac{k(k - 1)}{2!}x^2 + \\frac{k(k - 1)(k - 2)}{3!}x^3 + \\dots$ for $|x| \\lt 1$.",
+  "If $k$ is 0, 1, 2, …, it stops, and it is true for all $x$.",
+  "From one coefficient to the next: times $\\frac{k - n}{n + 1}$.",
+  "$\\sqrt{b + x}$: take out $\\sqrt{b}$ first.",
+  "First two terms: $(1 + x)^k \\approx 1 + kx$, the linear approximation."
+ ],
+ "misconception": {
+  "wrong": "$\\sqrt{1 + x} = 1 + \\sqrt{x}$",
+  "right": "A root of a sum is not the sum of the roots. For small $x$ the root is close to $1 + \\frac{x}{2}$."
+ },
+ "check": [
+  "ccl-binomial-series-12",
+  "ccl-binomial-series-1",
+  "ccl-binomial-series-2",
+  "ccl-binomial-series-5",
+  "ccl-binomial-series-9",
+  "ccl-binomial-series-13",
+  "ccl-binomial-series-14",
+  "ccl-binomial-series-16"
+ ],
+ "summary": "The binomial series writes 1 + x to any real power k as a power series. The coefficient of x to the n has the n factors k, k − 1, k − 2, … on top and n! below. For whole numbers k from 0 on it stops. Otherwise it is infinite with the radius 1. Take out a factor first if the bracket does not start with 1."
+}

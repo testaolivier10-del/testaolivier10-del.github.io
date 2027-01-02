@@ -1,0 +1,170 @@
+{
+ "id": "frq-three-dimensions-tilted-board",
+ "type": "problem",
+ "points": 10,
+ "title": "A tilted board in the wind",
+ "units": [
+  "three-dimensions"
+ ],
+ "topics": [
+  "dot-product",
+  "cross-product",
+  "lines-planes"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": "<p>A flat advertising board, tilted on its frame, has a corner at $P = (6, 1, 1)$. Its two edges from there are $\\mathbf{a} = \\left\\langle 0, 4, 0 \\right\\rangle $ and $\\mathbf{b} = \\left\\langle -4, 0, 3 \\right\\rangle $. The ground is $z = 0$, and all lengths are in meters. The wind comes from the direction of $\\mathbf{s} = \\left\\langle 2, 1, 2 \\right\\rangle $, so it blows along $-\\mathbf{s}$. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Show that the board is a rectangle, and find its area with a cross product.",
+   "rubric": [
+    {
+     "point": "$\\mathbf{a} \\cdot \\mathbf{b} = 0$, so the edges are perpendicular.",
+     "accept": [
+      "0 + 0 + 0 = 0"
+     ]
+    },
+    {
+     "point": "$\\mathbf{a} \\times \\mathbf{b} = \\left\\langle 12, 0, 16 \\right\\rangle $.",
+     "accept": [
+      "the opposite vector, from the other order"
+     ]
+    },
+    {
+     "point": "Area $\\sqrt{144 + 256} = 20$ m².",
+     "accept": [
+      "20"
+     ]
+    }
+   ],
+   "sample": "$\\mathbf{a} \\cdot \\mathbf{b} = 0 \\cdot (-4) + 4 \\cdot 0 + 0 \\cdot 3 = 0$, so the two edges meet at a right angle. $\\mathbf{a} \\times \\mathbf{b} = \\left\\langle 4 \\cdot 3 - 0,\\ 0 - 0,\\ 0 - 4 \\cdot (-4) \\right\\rangle  = \\left\\langle 12, 0, 16 \\right\\rangle $. Its magnitude is $\\sqrt{144 + 256} = 20$, so the area is 20 m².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "sqrt(144+x^2)",
+       16
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 28,
+       "why": "Square the components, add, and take the root."
+      },
+      {
+       "value": 10,
+       "why": "Half of the magnitude is the area of a triangle. This is a rectangle."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find an equation of the plane of the board.",
+   "rubric": [
+    {
+     "point": "Normal vector $\\left\\langle 3, 0, 4 \\right\\rangle $ or a multiple of it.",
+     "accept": [
+      "$\\left\\langle 12, 0, 16 \\right\\rangle $"
+     ]
+    },
+    {
+     "point": "$3x + 4z = 22$.",
+     "accept": [
+      "$12x + 16z = 88$",
+      "$3(x - 6) + 4(z - 1) = 0$"
+     ]
+    }
+   ],
+   "sample": "The cross product is 4 times $\\left\\langle 3, 0, 4 \\right\\rangle $. With the point $P$: $3 \\cdot 6 + 4 \\cdot 1 = 22$. The plane is $3x + 4z = 22$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The board catches as much wind as an upright piece of the size (area) times $\\cos\\theta$ that faces the wind. Here $\\theta$ is the angle between the normal vector and $\\mathbf{s}$. Find this effective area.",
+   "rubric": [
+    {
+     "point": "$\\cos\\theta = \\frac{\\left\\langle 3, 0, 4 \\right\\rangle  \\cdot \\left\\langle 2, 1, 2 \\right\\rangle }{5 \\cdot 3} = \\frac{14}{15}$.",
+     "accept": [
+      "$\\theta \\approx 21^\\circ$"
+     ]
+    },
+    {
+     "point": "$20 \\cdot \\frac{14}{15} = \\frac{56}{3} \\approx 18.7$ m².",
+     "accept": [
+      "18.7"
+     ]
+    }
+   ],
+   "sample": "$\\left\\langle 3, 0, 4 \\right\\rangle  \\cdot \\left\\langle 2, 1, 2 \\right\\rangle  = 6 + 0 + 8 = 14$. The magnitudes are 5 and 3, so $\\cos\\theta = \\frac{14}{15} \\approx 0.933$. The effective area is $20 \\cdot \\frac{14}{15} \\approx 18.7$ m².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20,
+       {
+        "fn": "div",
+        "args": [
+         14,
+         15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 280,
+       "why": "Divide by both magnitudes, 5 and 3."
+      },
+      {
+       "value": 7.2,
+       "why": "That uses the sine. The largest effect has to come at the angle 0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "A soap bubble starts at $L = (8, 5, 6.5)$ and drifts exactly with the wind. Show that it hits the center of the board.",
+   "rubric": [
+    {
+     "point": "The path is $\\left\\langle 8, 5, 6.5 \\right\\rangle  - t\\left\\langle 2, 1, 2 \\right\\rangle $.",
+     "accept": [
+      "the path $\\left\\langle 8 + 2t, 5 + t, 6.5 + 2t \\right\\rangle $ with a negative $t$"
+     ]
+    },
+    {
+     "point": "$3(8 - 2t) + 4(6.5 - 2t) = 50 - 14t = 22$ gives $t = 2$, at the point $(4, 3, 2.5)$.",
+     "accept": [
+      "the point alone, with a check that it is on the plane"
+     ]
+    },
+    {
+     "point": "The center is $P + \\frac{1}{2}\\mathbf{a} + \\frac{1}{2}\\mathbf{b} = (4, 3, 2.5)$. It is the same point.",
+     "accept": [
+      "the midpoint of a diagonal"
+     ]
+    }
+   ],
+   "sample": "The wind blows against $\\mathbf{s}$, so the path of the bubble is $\\left\\langle 8 - 2t, 5 - t, 6.5 - 2t \\right\\rangle $. In the equation of the plane: $24 - 6t + 26 - 8t = 50 - 14t = 22$, so $t = 2$. The point is $(4, 3, 2.5)$. The center of the board is $\\left\\langle 6, 1, 1 \\right\\rangle  + \\left\\langle 0, 2, 0 \\right\\rangle  + \\left\\langle -2, 0, 1.5 \\right\\rangle  = \\left\\langle 4, 3, 2.5 \\right\\rangle $. The two agree."
+  }
+ ]
+}

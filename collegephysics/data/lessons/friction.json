@@ -1,0 +1,72 @@
+{
+ "topic": "friction",
+ "hook": "A hospital worker leans on a cart with locked wheels. It does not move, then it does not move, and then it lurches forward. The push grew smoothly. The friction did not, and that is why starting is harder than keeping going.",
+ "prereq": [
+  {
+   "q": "A 5.0 kg box sits on a level table with nothing else touching it. What is the normal force on it?",
+   "options": [
+    "49 N, upward",
+    "5.0 N, upward",
+    "49 N, downward"
+   ],
+   "correct": 0,
+   "why": "The table balances the weight: (5.0 kg)(9.80 m/s²) = 49 N, upward.",
+   "review": "weight-normal-force"
+  },
+  {
+   "q": "An object moves at constant velocity. What is the net force on it?",
+   "options": [
+    "Zero",
+    "A small force forward",
+    "A force equal to its weight"
+   ],
+   "correct": 0,
+   "why": "Constant velocity means no acceleration, so the net force is zero.",
+   "review": "newtons-second-law"
+  }
+ ],
+ "figure": {
+  "figure": "friction-static-to-kinetic",
+  "caption": "Static friction follows the push until it reaches its limit. After that, kinetic friction takes over."
+ },
+ "chain": [
+  {
+   "cause": "You push an object at rest",
+   "effect": "static friction grows to match the push"
+  },
+  {
+   "cause": "The push passes μ<sub>s</sub>F<sub>N</sub>",
+   "effect": "the surfaces start to slide"
+  },
+  {
+   "cause": "The surfaces slide",
+   "effect": "friction drops to μ<sub>k</sub>F<sub>N</sub> and stays there"
+  },
+  {
+   "cause": "The normal force changes",
+   "effect": "both limits change with it"
+  }
+ ],
+ "ideas": [
+  "<b>Static:</b> $f_s \\le \\mu_s F_N$. Find it from the balance of forces, not from the coefficient.",
+  "<b>Kinetic:</b> $f_k = \\mu_k F_N$, whatever the push and the speed.",
+  "<b>First question:</b> do the surfaces slide? <b>Second question:</b> what is the normal force?",
+  "A pull that points partly up makes $F_N$ smaller than $mg$. A push that points partly down makes it larger.",
+  "Friction opposes sliding between surfaces. It can point the way an object moves, as it does when you walk."
+ ],
+ "misconception": {
+  "wrong": "Static friction is always μ<sub>s</sub>F<sub>N</sub>.",
+  "right": "That is only its limit. An object at rest with no sideways push has no friction on it at all. Static friction takes the value that keeps the surfaces from sliding."
+ },
+ "check": [
+  "cph-friction-1",
+  "cph-friction-2",
+  "cph-friction-3",
+  "cph-friction-4",
+  "cph-friction-5",
+  "cph-friction-10",
+  "cph-friction-11",
+  "cph-friction-16"
+ ],
+ "summary": "Friction acts along a surface and opposes sliding. While nothing slides, static friction matches what is needed, up to μ<sub>s</sub>F<sub>N</sub>. Once the surfaces slide, kinetic friction is μ<sub>k</sub>F<sub>N</sub>. Find the normal force from the vertical forces before you use either one."
+}

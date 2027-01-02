@@ -1,7 +1,7 @@
 /* Tools v2 sweep for AP® Environmental Science Air pollution (docs/tools-v2-apenv-air-pollution-brief.md), on the lean
    runner (apenv-lean-sweep-lib.mjs).
      node scripts/tools-v2/apenv-air-pollution-sweep.mjs [widths] [--shots dir] [--height H] [--perf]
-   Tool checks at every state: Smog day: each gas's dots are the model's value at that hour (one per 0.5 ppb over the
+   Tool checks at every state: Smog day: each gas's dots are the model's value at that hour (one per 5 ppb over the
    whole air box, times the share of the box the air mixes through), every dot sits inside that layer (under the lid
    when the inversion is on), the pills and the cause line give the model's ppb, the strip's cursor is at the hour;
    Acid rain: the ruler's rain and lake pills are the model's pH for the drawn load and rock, the animals in the lake
@@ -15,9 +15,9 @@ const agreeSrc = `window.__agree = function(){
     const d = X.day(), ceil = s.inv ? G.lid + 10 : G.ground - (G.ground - G.airTop) * Math.max(0.2, Math.min(1, A.mixAt(s.h) / 0.75)), frac = (G.ground - ceil) / (G.ground - G.airTop);
     const pills = [...document.querySelectorAll('.apv-pill text')].map(t => t.textContent);
     [['NO', 'NO'], ['NO2', 'NO₂'], ['O3', 'Ozone']].forEach(([k, nm], i) => {
-      const dots = [...document.querySelectorAll('.apv-dots .apv-d.is-' + k)].filter(e => e.style.display !== 'none');
-      const want = Math.round(d.at(k, s.h) / 0.5 * frac);
-      if (dots.length !== want) out.push(k + ' ' + dots.length + ' dots for ' + want);
+      const dots = [...document.querySelectorAll('.apv-dots .apv-d.is-' + k)].filter(e => !e.classList.contains('is-off'));
+      const want = Math.round(d.at(k, s.h) / 5 * frac);
+      if (dots.length !== want) out.push(k + ' ' + dots.length + ' molecules for ' + want);
       if (dots.some(e => +e.getAttribute('cy') < ceil - 0.6 || +e.getAttribute('cy') > G.ground)) out.push(k + ' dots outside the mixed layer');
       const v = d.at(k, s.h), lab = Math.round(v) === 0 && v > 0 ? 'under 1' : String(Math.round(v)); if (pills[i] !== nm + ' ' + lab + ' ppb') out.push('pill ' + pills[i]);
     });

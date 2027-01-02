@@ -1,0 +1,72 @@
+{
+ "topic": "acids-ph-pka",
+ "hook": "The inside of a lysosome is only about 2.4 pH units more acidic than the fluid around it. That small number means 250 times more protons, and it is enough to switch a whole set of enzymes on.",
+ "prereq": [
+  {
+   "q": "Which atom does a proton usually come from when a carboxylic acid gives one up?",
+   "options": [
+    "Oxygen, in the –OH",
+    "Carbon, in the chain",
+    "Hydrogen gas"
+   ],
+   "correct": 0,
+   "why": "The O–H bond is polar, so its hydrogen can leave as H+.",
+   "review": "noncovalent-interactions"
+  },
+  {
+   "q": "Why do ions stay happily in water?",
+   "options": [
+    "Water turns toward them and screens their charge",
+    "Water shares its electrons with them",
+    "Water has no charges of its own"
+   ],
+   "correct": 0,
+   "why": "That is one reason acids can give up protons in water at all.",
+   "review": "water-hydrophobic-effect"
+  }
+ ],
+ "figure": {
+  "figure": "acids-ph-pka-scale",
+  "caption": "Each step down the scale is ten times fewer protons."
+ },
+ "chain": [
+  {
+   "cause": "A weak acid gives up some of its protons",
+   "effect": "HA, A<sup>−</sup> and H<sup>+</sup> reach an equilibrium"
+  },
+  {
+   "cause": "<i>K</i><sub>a</sub> measures how far it falls apart",
+   "effect": "a stronger acid has a larger <i>K</i><sub>a</sub> and a lower p<i>K</i><sub>a</sub>"
+  },
+  {
+   "cause": "The surroundings set the pH",
+   "effect": "the pH decides which form of each acid is common"
+  },
+  {
+   "cause": "The form decides the charge",
+   "effect": "the charge decides binding, shape and crossing of membranes"
+  }
+ ],
+ "ideas": [
+  "pH = −log[H<sup>+</sup>], and [H<sup>+</sup>] = 10<sup>−pH</sup>. One unit is a factor of 10.",
+  "p<i>K</i><sub>a</sub> = −log <i>K</i><sub>a</sub>. Lower p<i>K</i><sub>a</sub>, stronger acid.",
+  "<b>pH = p<i>K</i><sub>a</sub>:</b> half the molecules hold the proton and half have lost it.",
+  "<b>pH below p<i>K</i><sub>a</sub>:</b> proton mostly on. <b>pH above:</b> proton mostly off.",
+  "Losing a proton takes away one positive charge: COOH becomes COO<sup>−</sup>, and NH<sub>3</sub><sup>+</sup> becomes NH<sub>2</sub>."
+ ],
+ "misconception": {
+  "wrong": "The p<i>K</i><sub>a</sub> of an acid tells you the pH of its solution.",
+  "right": "The p<i>K</i><sub>a</sub> belongs to the acid. The pH belongs to the solution. They are equal only when half of the acid has lost its proton."
+ },
+ "check": [
+  "bch-acids-ph-pka-1",
+  "bch-acids-ph-pka-2",
+  "bch-acids-ph-pka-3",
+  "bch-acids-ph-pka-5",
+  "bch-acids-ph-pka-6",
+  "bch-acids-ph-pka-9",
+  "bch-acids-ph-pka-12",
+  "bch-acids-ph-pka-14"
+ ],
+ "summary": "pH measures free protons on a log scale. A weak acid gives up only some of its protons, and p<i>K</i><sub>a</sub> says how easily. Compare the two: below its p<i>K</i><sub>a</sub> an acid mostly keeps its proton, above it the proton is mostly gone, and at the p<i>K</i><sub>a</sub> it is half and half."
+}

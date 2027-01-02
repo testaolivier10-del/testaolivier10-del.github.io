@@ -1,0 +1,904 @@
+{
+ "stimuli": {
+  "special-relativity-s1": {
+   "kind": "quantitative",
+   "title": "Muons from a mountain to the sea",
+   "text": "A detector on Mount Washington counted muons, unstable particles made high in the air by cosmic rays. The same detector then counted them near sea level. The muons moved at about 0.992<i>c</i>. In a sample of muons at rest, half are gone after 1.52 μs. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "source": "D. H. Frisch and J. H. Smith, American Journal of Physics 31, 342 (1963), values rounded",
+   "table": {
+    "caption": "Muons from a mountain to the sea",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Count on the mountain",
+      "563 an hour"
+     ],
+     [
+      "Drop in height",
+      "1910 m"
+     ],
+     [
+      "Count near sea level",
+      "about 410 an hour"
+     ]
+    ]
+   }
+  },
+  "special-relativity-s2": {
+   "kind": "quantitative",
+   "title": "Clocks flown around the world",
+   "text": "In 1971 two physicists flew atomic clocks around the world on airliners, once eastward and once westward, and compared them with clocks that stayed in Washington. Speed changes the rate of a clock. So does height: a clock higher up runs a little faster, by Einstein’s later theory of gravity. A plus sign means that the flying clocks gained time.",
+   "source": "J. C. Hafele and R. E. Keating, Science 177, 166 and 168 (1972)",
+   "table": {
+    "caption": "Clocks flown around the world",
+    "cols": [
+     "Effect (ns)",
+     "Eastward",
+     "Westward"
+    ],
+    "rows": [
+     [
+      "Speed, predicted",
+      "−184 ± 18",
+      "+96 ± 10"
+     ],
+     [
+      "Height, predicted",
+      "+144 ± 14",
+      "+179 ± 18"
+     ],
+     [
+      "Total, measured",
+      "−59 ± 10",
+      "+273 ± 7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-special-relativity-1",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "You ride at 0.50<i>c</i> toward a lamp. How fast does the light from the lamp pass you?",
+   "options": [
+    "At 1.50<i>c</i>",
+    "At 0.50<i>c</i>",
+    "At 0.75<i>c</i>",
+    "At <i>c</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the second postulate. Everything strange in this topic follows from it.",
+    "options": [
+     "Adding speeds works for boats and planes, not for light.",
+     "You move toward the lamp, and light still passes you at <i>c</i>.",
+     "The speed of light is not an average of your speed and its own.",
+     "Right: every observer measures the same speed for light in empty space."
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-2",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the frame of the ground, how long does the trip down take, in μs?",
+   "stimulus": "special-relativity-s1",
+   "why": {
+    "correct": "$t = \\frac{d}{v} = \\frac{1910\\ \\text{m}}{0.992(3.00 \\times 10^{8}\\ \\text{m/s})} = 6.42 \\times 10^{-6}$ s, or 6.42 μs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1910,
+        {
+         "fn": "mul",
+         "args": [
+          0.992,
+          300000000.0
+         ]
+        }
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "μs",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.42e-06,
+        1
+       ]
+      },
+      "why": "That is in seconds. Multiply by 10<sup>6</sup> for microseconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-3",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If moving muons kept time as resting ones do, how many of the 563 would be left at sea level each hour?",
+   "stimulus": "special-relativity-s1",
+   "why": {
+    "correct": "The trip lasts $\\frac{6.42}{1.52} = 4.22$ halving times. $563(0.5)^{4.22} = 563(0.0535) = 30$ muons. The detector counted about 410."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      563,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          6.418,
+          1.52
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "unit": "muons",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        563,
+        4.22
+       ]
+      },
+      "why": "The number halves again and again. Multiply 563 by 0.5 raised to the power 4.22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-4",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the Lorentz factor of the muons?",
+   "stimulus": "special-relativity-s1",
+   "why": {
+    "correct": "$\\gamma = \\frac{1}{\\sqrt{1 - 0.992^2}} = \\frac{1}{\\sqrt{0.0159}} = 7.92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gamma",
+     "args": [
+      0.992
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            0.992,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root of 1 − <i>v</i>²/<i>c</i>² before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-5",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much time passes for the muons during the trip, in μs?",
+   "stimulus": "special-relativity-s1",
+   "why": {
+    "correct": "The muons carry their own clock, so theirs is the proper time: $\\Delta t_0 = \\frac{\\Delta t}{\\gamma} = \\frac{6.42\\ \\text{μs}}{7.92} = 0.810$ μs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.418,
+      {
+       "fn": "gamma",
+       "args": [
+        0.992
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μs",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.418,
+        {
+         "fn": "gamma",
+         "args": [
+          0.992
+         ]
+        }
+       ]
+      },
+      "why": "The clock that travels with the muons shows the shorter time. Divide by γ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-6",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use that time to predict the count near sea level, per hour.",
+   "stimulus": "special-relativity-s1",
+   "why": {
+    "correct": "$\\frac{0.810}{1.52} = 0.533$ halving times. $563(0.5)^{0.533} = 389$ an hour. That is close to the measured 410, and far from 30. The muons really do age more slowly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      563,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          0.8102,
+          1.52
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "unit": "muons",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        563,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          {
+           "fn": "div",
+           "args": [
+            6.418,
+            1.52
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That uses the time of the ground. The muons age by their own time, 0.810 μs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-7",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What total change was predicted for the westward flight, in ns?",
+   "stimulus": "special-relativity-s2",
+   "why": {
+    "correct": "The two effects add: $96 + 179 = +275$ ns. The measured value, 273 ns, agrees very well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      96,
+      179
+     ]
+    },
+    "prob": false,
+    "unit": "ns",
+    "rel": 0.0212,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        179,
+        96
+       ]
+      },
+      "why": "Both effects are positive on the westward flight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-8",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many nanoseconds does the measured total for the eastward flight differ from the predicted total?",
+   "stimulus": "special-relativity-s2",
+   "why": {
+    "correct": "Predicted: $-184 + 144 = -40$ ns. Measured: −59 ns. They differ by 19 ns. The prediction itself is uncertain by about 23 ns, so the two agree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "abs",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        -59,
+        {
+         "fn": "add",
+         "args": [
+          -184,
+          144
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ns",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          184,
+          144
+         ]
+        },
+        59
+       ]
+      },
+      "why": "The effects have opposite signs here: −184 + 144."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-9",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Seen from a frame that does not spin with Earth, why did the eastward clocks lose time to those on the ground, while the westward clocks gained?",
+   "stimulus": "special-relativity-s2",
+   "options": [
+    "Planes that fly east spend more time in the air, so the effect of speed has longer to build up",
+    "Clocks run slow when they move away from Washington and fast on the way back",
+    "Flying east adds to the speed of the spinning ground, and flying west takes away from it",
+    "The magnetic field of Earth slows the clocks in one direction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Which clock is slower depends on which moves faster in a frame that is not turning.",
+    "options": [
+     "The flights lasted a similar time. The sign of the effect needs another reason.",
+     "The rate depends on the speed and not on the direction toward a place.",
+     "Right: the ground itself moves east. The westward plane is the slower of the two.",
+     "Magnetism plays no part here."
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-10",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A probe passes a space station at 0.96<i>c</i>. What is its Lorentz factor?",
+   "why": {
+    "correct": "$1 - 0.96^2 = 0.0784$ and $\\sqrt{0.0784} = 0.28$. $\\gamma = \\frac{1}{0.28} = 3.57$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gamma",
+     "args": [
+      0.96
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            0.96,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is 1/γ. The Lorentz factor is never below 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.96
+         ]
+        }
+       ]
+      },
+      "why": "Square the ratio <i>v</i>/<i>c</i>, and then take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-11",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A freight ship is 240 m long in its dock. It passes a beacon at 0.80<i>c</i>. Write the setup for its length in the frame of the beacon, in meters. Then give the number.",
+   "why": {
+    "correct": "The proper length is 240 m. $L = \\frac{L_0}{\\gamma} = (240\\ \\text{m})\\sqrt{1 - 0.80^2} = (240\\ \\text{m})(0.60) = 144$ m."
+   },
+   "setup": {
+    "answer": "240 * sqrt(1 - 0.80^2)",
+    "mistakes": [
+     {
+      "expr": "240 / sqrt(1 - 0.80^2)",
+      "why": "A moving object is shorter. Divide by γ, which means multiply by the square root."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       240,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             0.8,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.0308,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-special-relativity-12",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what speed, as a fraction of <i>c</i>, does a moving clock run at one third of its normal rate?",
+   "why": {
+    "correct": "We need $\\gamma = 3$. Then $1 - \\frac{v^2}{c^2} = \\frac{1}{9}$, so $\\frac{v}{c} = \\sqrt{\\frac{8}{9}} = 0.943$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            3,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "γ = 3 means that the square root is 1/3, so 1 − <i>v</i>²/<i>c</i>² is 1/9."
+     },
+     {
+      "value": 0.333,
+      "why": "The rate does not fall in proportion to the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-13",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Charged pions live 26.0 ns on average in their own frame. A beam of them leaves a target at 0.92<i>c</i>. How far does a pion travel on average, in meters, in the frame of the laboratory?",
+   "why": {
+    "correct": "$\\gamma = \\frac{1}{\\sqrt{1 - 0.92^2}} = 2.55$. In the laboratory the pion lives $2.55(26.0\\ \\text{ns}) = 66.3$ ns. $d = vt = 0.92(3.00 \\times 10^{8}\\ \\text{m/s})(66.3 \\times 10^{-9}\\ \\text{s}) = 18.3$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.92,
+          300000000.0
+         ]
+        },
+        2.6e-08
+       ]
+      },
+      {
+       "fn": "gamma",
+       "args": [
+        0.92
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.92,
+          300000000.0
+         ]
+        },
+        2.6e-08
+       ]
+      },
+      "why": "That uses the lifetime of a resting pion. In the laboratory it lives γ times as long."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.92,
+            300000000.0
+           ]
+          },
+          2.6e-08
+         ]
+        },
+        {
+         "fn": "gamma",
+         "args": [
+          0.92
+         ]
+        }
+       ]
+      },
+      "why": "The moving pion lives longer in the laboratory, not shorter. Multiply by γ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-14",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A navigation satellite moves at 3.87 km/s. For such a slow speed, γ − 1 is very nearly <i>v</i>²/(2<i>c</i>²). By how many microseconds a day does its speed slow its clock? (1 day = 86,400 s)",
+   "why": {
+    "correct": "$\\frac{v^2}{2c^2} = \\frac{(3870\\ \\text{m/s})^2}{2(3.00 \\times 10^{8}\\ \\text{m/s})^2} = 8.32 \\times 10^{-11}$. In a day: $(8.32 \\times 10^{-11})(86{,}400\\ \\text{s}) = 7.2 \\times 10^{-6}$ s, or 7.2 μs. Light goes 2 km in that time, so the system has to correct for it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            3870,
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            {
+             "fn": "pow",
+             "args": [
+              300000000.0,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        86400
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "μs",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            3870,
+            300000000.0
+           ]
+          },
+          86400
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "The effect goes with the square of <i>v</i>/<i>c</i>, and with a factor 1/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-15",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A traveler flies from Earth to a star. Who measures the proper time of the trip?",
+   "options": [
+    "The traveler, whose clock is present at both the start and the end",
+    "An observer on Earth, because Earth is at rest",
+    "An observer on the star, who sees the ship arrive",
+    "Each of them, because proper means correct"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the two events. The clock that is there for both gives the shortest time.",
+    "options": [
+     "Right: one clock at both events measures the proper time.",
+     "No frame is at rest in a special sense. Earth’s clock is not at the arrival.",
+     "That clock was not at the start of the trip.",
+     "“Proper” means its own. The three times differ."
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-16",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cube with sides of 1.0 m glides past you at 0.60<i>c</i>, along one of its edges. What do you measure? Select all that apply.",
+   "options": [
+    "The edges along the motion are 0.80 m long",
+    "The height of the cube is 0.80 m",
+    "A clock on the cube runs 1.25 times as fast as yours",
+    "The edges along the motion are 1.25 m long"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Just the direction of motion shrinks, and moving clocks run slow.",
+    "options": [
+     "Right: 1.0 m divided by 1.25.",
+     "Lengths at right angles to the motion do not change.",
+     "It runs slow. It shows less time than your clocks.",
+     "A moving object is shorter, not longer."
+    ]
+   }
+  },
+  {
+   "id": "cph-special-relativity-17",
+   "unit": "relativity-quantum",
+   "topic": "special-relativity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two ships pass each other at 0.50<i>c</i>. Ann, in one of them, finds that Raj’s clock runs slow. What does Raj find?",
+   "options": [
+    "Ann’s clock runs fast by the same factor",
+    "Ann’s clock runs slow by the same factor",
+    "Both clocks run at the same rate",
+    "Ann’s clock runs slow by twice the factor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The effect is symmetric as long as both move at constant velocity.",
+    "options": [
+     "Then one frame would be special, which breaks the first postulate.",
+     "Right: each is at rest in their own frame and sees the other move.",
+     "Each sees the other move at 0.50<i>c</i>, so each finds a factor of 1.15.",
+     "The relative speed is the same for both, so the factor is too."
+    ]
+   }
+  }
+ ]
+}

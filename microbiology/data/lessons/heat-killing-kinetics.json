@@ -1,0 +1,72 @@
+{
+ "topic": "heat-killing-kinetics",
+ "hook": "How long do you have to heat a can of beans before it is safe? You can't answer by waiting until every endospore is dead, because there is no such moment. You can answer by counting tenfold drops.",
+ "prereq": [
+  {
+   "q": "What does a straight line on a log scale tell you?",
+   "options": [
+    "The number changes by the same factor in each equal time",
+    "The number changes by the same amount in each equal time",
+    "The number does not change"
+   ],
+   "correct": 0,
+   "why": "Equal steps on a log axis are equal multiplications.",
+   "review": "generation-time"
+  },
+  {
+   "q": "Which treatment result means that nothing at all is alive?",
+   "options": [
+    "Sterile",
+    "Disinfected",
+    "Sanitized"
+   ],
+   "correct": 0,
+   "why": "Only sterile means zero.",
+   "review": "sterilization-disinfection"
+  }
+ ],
+ "figure": {
+  "figure": "d-value-tenfold-steps",
+  "caption": "Compare how many dots disappear in each step."
+ },
+ "chain": [
+  {
+   "cause": "Heat unfolds proteins in every cell",
+   "effect": "each cell has the same chance of dying in the next minute"
+  },
+  {
+   "cause": "The chance is the same for each cell",
+   "effect": "the same fraction dies in each equal time"
+  },
+  {
+   "cause": "The time for a 90% kill is the D value",
+   "effect": "n D values divide the number by 10 to the power n"
+  },
+  {
+   "cause": "The temperature goes up by one z value",
+   "effect": "the D value becomes 10 times shorter"
+  }
+ ],
+ "ideas": [
+  "<b>D value</b>: time for a tenfold drop. D = time / log(<i>N</i><sub>0</sub>/<i>N</i>).",
+  "Survivors: <i>N</i> = <i>N</i><sub>0</sub> × 10<sup>−<i>t</i>/D</sup>.",
+  "Log reductions and nines match: 3 logs is 99.9%, 5 logs is 99.999%.",
+  "<b>z value</b>: the rise in °C that makes D 10 times shorter.",
+  "A dirtier start needs more time, even though D stays the same."
+ ],
+ "misconception": {
+  "wrong": "If 5 minutes of heat kills 90% of the cells, 10 minutes kills them all.",
+  "right": "The second 5 minutes kills 90% of the tenth that was left. After 10 minutes 1% is still alive."
+ },
+ "check": [
+  "mbi-heat-killing-kinetics-1",
+  "mbi-heat-killing-kinetics-2",
+  "mbi-heat-killing-kinetics-3",
+  "mbi-heat-killing-kinetics-4",
+  "mbi-heat-killing-kinetics-10",
+  "mbi-heat-killing-kinetics-11",
+  "mbi-heat-killing-kinetics-14",
+  "mbi-heat-killing-kinetics-18"
+ ],
+ "summary": "Under steady killing, the same fraction of cells dies in each equal stretch of time. The D value is the time for a tenfold drop, so time divided by D gives the number of log reductions. The z value tells you how many degrees make D 10 times shorter. How long to heat depends on D, on the starting number and on how small a risk you accept."
+}

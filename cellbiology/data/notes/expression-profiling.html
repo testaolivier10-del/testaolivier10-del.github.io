@@ -1,0 +1,52 @@
+<p>You put salt on a plant's soil, and it copes. Which of its 25,000 genes did it switch on? You could test them one at a time by qPCR. Or you could read all of its RNA and count.</p>
+
+<h2>From RNA to counts</h2>
+<p>All the RNA in a sample is its <b>transcriptome</b>. In <b>RNA-seq</b> you copy it into cDNA, break it into short pieces, sequence millions of them, and find the gene that each read came from. A gene with more mRNA gets more reads.</p>
+<figure id="fig-reads" data-fig="expression-profiling-reads"><figcaption>The introns stay empty, because they were removed from the mRNA. A read that crosses two exons shows that they were joined.</figcaption></figure>
+<p>Raw counts mislead in two ways. A long mRNA gives more pieces than a short one. And one sample may simply have been sequenced more. <b>Transcripts per million</b> (TPM) corrects for both.</p>
+<div class="worked">
+<p><b>Worked problem: calculate TPM.</b> A sample has three genes. The first is 3.0 kb with 6,000 reads, the second 1.5 kb with 1,500, and the third 1.0 kb with 7,000. What is the TPM of the first?</p>
+<p><b>1. Divide by length.</b> 2,000, then 1,000, then 7,000 reads per kb.</p>
+<p><b>2. Add them up.</b> 10,000.</p>
+<p><b>3. Take the share of a million.</b> $\frac{2000}{10000} \times 10^6 = 200,000$.</p>
+<p><b>4. Look back.</b> The first and third genes have similar counts, but the third has 3.5 times more mRNA molecules.</p>
+</div>
+<p>TPM is a share. If one gene explodes, all the others lose share, even though their amounts stay the same. For comparing samples, programs therefore use more careful corrections. The idea is the same.</p>
+
+<h2>Which changes are real?</h2>
+<p>The change between two groups is usually given as a <b>log2 fold change</b>. It counts doublings, so up and down look alike: 2 means four times more, and −2 means a quarter.</p>
+<table class="compare">
+<thead><tr><th>Ratio (treated / control)</th><th>log2 fold change</th></tr></thead>
+<tbody>
+<tr><th>8</th><td>3</td></tr>
+<tr><th>2</th><td>1</td></tr>
+<tr><th>1</th><td>0</td></tr>
+<tr><th>0.5</th><td>−1</td></tr>
+<tr><th>0.125</th><td>−3</td></tr>
+</tbody>
+</table>
+<p>A big ratio alone is not enough. Going from 1 read to 8 is an eightfold change that chance can produce. Two plants also differ without any salt. So you need several plants in each group, and a statistical test for each gene.</p>
+<p>Testing 20,000 genes at once creates another trap. With the usual cutoff of p below 0.05, about 1,000 genes would pass by luck, even if nothing changed. The <b>false discovery rate</b> deals with that. It is the share of the genes on your list that you expect to be false alarms.</p>
+<div class="worked">
+<p><b>Worked problem: which genes go on the list?</b> You ask for a log2 fold change of at least 1 in either direction and a false discovery rate below 5%. Gene h1 goes from 40 to 10 TPM with a rate of 0.01. Gene h2 goes from 300 to 420 with 0.0001. Gene h3 goes from 0.2 to 1.6 with 0.3.</p>
+<p><b>1. h1.</b> $\log_2 \frac{10}{40} = -2$. Both tests passed. It is on the list.</p>
+<p><b>2. h2.</b> $\log_2 \frac{420}{300} = 0.49$. The change is surely real, and it is small. Not on this list.</p>
+<p><b>3. h3.</b> $\log_2 \frac{1.6}{0.2} = 3$. A large ratio of two tiny numbers, and the rate is 30%. Not on the list.</p>
+</div>
+
+<h2>One cell at a time</h2>
+<p>A piece of tissue holds many cell types. Ground up, it gives one average. If the RNA of a gene falls by half, did each cell make less, or did half of the cells that make it die? The average cannot say.</p>
+<p>In <b>single-cell RNA-seq</b> each cell is trapped on its own, often in a tiny drop, and all its RNAs get the same label. After sequencing, the label tells you which cell each read came from. A computer then groups cells with similar RNAs into <b>cell clusters</b>. Known marker genes tell you what the clusters are.</p>
+<figure id="fig-single" data-fig="expression-profiling-single"><figcaption>A rare cell type disappears in the average and shows up as its own group on the right.</figcaption></figure>
+<p>The price is thin data. Each cell gives up just a fraction of its RNA, so many genes read zero although they are active. And sometimes two cells share a drop and look like one strange cell with the genes of both.</p>
+
+<h2>What the list does not say</h2>
+<p>RNA-seq shows which RNAs went up or down. It does not show which gene caused the change, or whether the protein followed. A list of 600 genes is the start of the work. The next step is to pick a few and change them, one by one.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Comparing raw reads between genes.</b> Correct for length first.</li>
+<li><b>Reading a log2 fold change of 3 as three times.</b> It is 2<sup>3</sup> = 8 times.</li>
+<li><b>Counting reads as replicates.</b> A million reads from one mouse are still one mouse.</li>
+<li><b>Reading a zero in one cell as "off".</b> The RNA may have been missed.</li>
+</ul>

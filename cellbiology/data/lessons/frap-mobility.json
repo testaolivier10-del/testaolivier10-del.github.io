@@ -1,0 +1,72 @@
+{
+ "topic": "frap-mobility",
+ "hook": "Shine a strong laser on one spot of a glowing cell and the spot goes dark. Seconds later it glows again. Nothing was repaired. Glowing molecules from next door simply drifted in, because a membrane is a two-dimensional liquid.",
+ "prereq": [
+  {
+   "q": "How long does diffusion take if the distance doubles?",
+   "options": [
+    "Four times as long",
+    "Twice as long",
+    "The same time"
+   ],
+   "correct": 0,
+   "why": "Time goes with the square of the distance.",
+   "review": "cell-size"
+  },
+  {
+   "q": "How can some proteins resist being washed off by salt?",
+   "options": [
+    "They are held among the lipid tails",
+    "They are bonded to DNA",
+    "They are too heavy to move"
+   ],
+   "correct": 0,
+   "why": "Being held in the bilayer still lets them slide within it.",
+   "review": "membrane-protein-types"
+  }
+ ],
+ "figure": {
+  "figure": "frap-mobility-curve",
+  "caption": "The final height gives the mobile share. The time to half of the rise gives the speed."
+ },
+ "chain": [
+  {
+   "cause": "A laser destroys the glow in a small spot",
+   "effect": "the spot goes dark, though its molecules are still there"
+  },
+  {
+   "cause": "Glowing neighbors diffuse in",
+   "effect": "the glow returns, fast for lipids and slower for proteins"
+  },
+  {
+   "cause": "Some molecules are tied down",
+   "effect": "the glow stops short of its starting level"
+  },
+  {
+   "cause": "Tails are straightened, bent or cooled",
+   "effect": "movement in the whole membrane slows or speeds up"
+  }
+ ],
+ "ideas": [
+  "<b>Mobile share</b> = (final − just after) / (before − just after).",
+  "<b>Speed:</b> a short half time means fast movement. For a round spot, <i>D</i> = 0.224<i>w</i><sup>2</sup>/<i>t</i><sub>1/2</sub>.",
+  "In a flat membrane, distance<sup>2</sup> = 4<i>Dt</i>.",
+  "<b>More fluid:</b> warmth, double bonds, short tails. <b>Stiffer:</b> cold, straight tails, long tails.",
+  "Cholesterol evens out the effect of temperature."
+ ],
+ "misconception": {
+  "wrong": "If the glow recovers only halfway, the protein is moving at half the speed.",
+  "right": "The final height tells you how many molecules can move. The half time tells you how fast those move."
+ },
+ "check": [
+  "cel-frap-mobility-1",
+  "cel-frap-mobility-2",
+  "cel-frap-mobility-3",
+  "cel-frap-mobility-5",
+  "cel-frap-mobility-6",
+  "cel-frap-mobility-10",
+  "cel-frap-mobility-12",
+  "cel-frap-mobility-15"
+ ],
+ "summary": "Membranes are fluid sheets. FRAP bleaches a spot and times the refill: the half time gives the speed and the final height gives the share that is free. Cells tune fluidity through double bonds, tail length and cholesterol, so that proteins can keep moving at the temperature where the cell lives."
+}

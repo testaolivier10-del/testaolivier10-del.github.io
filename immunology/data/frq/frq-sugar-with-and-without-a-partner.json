@@ -1,0 +1,160 @@
+{
+ "id": "frq-sugar-with-and-without-a-partner",
+ "type": "problem",
+ "points": 9,
+ "title": "A sugar with and without a partner",
+ "units": [
+  "b-cell-responses"
+ ],
+ "topics": [
+  "t-independent-antigens",
+  "t-cell-help-b-cells",
+  "class-switch-recombination"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two test vaccines, three kinds of mice",
+  "invented": true,
+  "text": "Two test vaccines hold the same bacterial sugar, a long chain of repeating units. In vaccine S the sugar is bare. In vaccine SP it is joined to protein P. Adult mice get a dose on day 0 and again on day 35. Antibody that binds the sugar is measured on day 42. In a third experiment ordinary mice get the bare sugar and protein P mixed in one syringe, not joined.",
+  "table": {
+   "caption": "Antibody to the sugar on day 42 (invented data for practice)",
+   "cols": [
+    "Mice",
+    "Vaccine",
+    "IgM (units)",
+    "IgG (units)"
+   ],
+   "rows": [
+    [
+     "ordinary",
+     "S",
+     "40",
+     "5"
+    ],
+    [
+     "ordinary",
+     "SP",
+     "45",
+     "620"
+    ],
+    [
+     "no thymus",
+     "S",
+     "38",
+     "4"
+    ],
+    [
+     "no thymus",
+     "SP",
+     "42",
+     "6"
+    ],
+    [
+     "no CD40 ligand",
+     "SP",
+     "44",
+     "7"
+    ],
+    [
+     "ordinary",
+     "sugar and P mixed",
+     "41",
+     "6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is the bare sugar T-dependent or T-independent, and of which type? Give the evidence and the reason why its shape matters.",
+   "rubric": [
+    {
+     "point": "T-independent, type 2: mice without a thymus respond as well as ordinary mice (38 and 40).",
+     "accept": [
+      "TI-2"
+     ]
+    },
+    {
+     "point": "Its repeated epitope holds many B cell receptors together, which gives a strong signal without T cell help.",
+     "accept": [
+      "repeating units cross-link receptors"
+     ]
+    }
+   ],
+   "sample": "It is T-independent. Mice without a thymus make 38 units of IgM and ordinary mice make 40. It is of type 2, because the chain repeats the same unit. One chain holds many receptors of a B cell together, and this signal is strong enough without a T cell."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Explain step by step how T cells that know protein P help B cells that bind the sugar.",
+   "rubric": [
+    {
+     "point": "The B cell binds the sugar with its receptor and takes in sugar and protein together.",
+     "accept": [
+      "uptake of the whole molecule"
+     ]
+    },
+    {
+     "point": "It cuts P into peptides and shows them on MHC class II to helper T cells that know P.",
+     "accept": [
+      "peptides of P on class II"
+     ]
+    },
+    {
+     "point": "The T cell gives CD40 ligand and cytokines, so the B cell divides, switches class and forms germinal centers.",
+     "accept": [
+      "CD40 ligand and cytokines"
+     ]
+    }
+   ],
+   "sample": "A B cell binds the sugar with its receptor. Since the sugar is joined to P, the cell takes in both. It cuts P into peptides and shows them on MHC class II. A helper T cell that knows such a peptide recognizes it and gives the B cell CD40 ligand and cytokines. The B cell divides and switches from IgM to IgG, and it can improve in germinal centers."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The mixture of sugar and P gives hardly any IgG. Explain this result.",
+   "rubric": [
+    {
+     "point": "B cells that bind the sugar do not take in P, because the two are not joined.",
+     "accept": [
+      "not linked"
+     ]
+    },
+    {
+     "point": "So they show no peptides of P and get no help from T cells for P.",
+     "accept": [
+      "linked recognition is missing"
+     ]
+    }
+   ],
+   "sample": "In the mixture the sugar and P are separate molecules. A B cell that binds the sugar takes in sugar alone. It has no peptides of P to show, so T cells that know P do not help it. Help needs the two parts to hang together."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A second lab has mice whose B cells lack AID. Predict their IgM and IgG after two doses of SP, and say how their antibodies on day 42 would compare in affinity with those of ordinary mice.",
+   "rubric": [
+    {
+     "point": "IgM normal or high, IgG almost absent, because class switching needs AID.",
+     "accept": [
+      "IgM without IgG"
+     ]
+    },
+    {
+     "point": "Lower affinity: without AID there is no hypermutation, so no better variants can be selected.",
+     "accept": [
+      "no affinity maturation"
+     ]
+    }
+   ],
+   "sample": "They would make IgM, at a normal or raised level, and almost no IgG, because AID is needed to cut the switch regions. Their antibodies would have a lower affinity than those of ordinary mice. Without AID the V exons do not mutate, and there are no better variants to select."
+  }
+ ]
+}

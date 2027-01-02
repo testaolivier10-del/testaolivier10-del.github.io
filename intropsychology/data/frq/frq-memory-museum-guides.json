@@ -1,0 +1,191 @@
+{
+ "id": "frq-memory-museum-guides",
+ "type": "problem",
+ "points": 10,
+ "title": "Training the museum guides",
+ "units": [
+  "memory"
+ ],
+ "topics": [
+  "short-term-working",
+  "forgetting",
+  "memory-brain",
+  "study-strategies"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two training plans",
+  "invented": true,
+  "text": "A museum trains new guides, who must know 50 facts about its rooms. Sixty guides are assigned at random to two plans. Both take five hours. In plan 1 the guides read a handbook for five hours on one day. In plan 2 they meet for one hour on each of five days over two weeks. They answer questions from memory and then check the answers. In plan 2 the facts of all the rooms are mixed. Then all are tested twice. One guide, Otto, had a bicycle accident between the two tests.",
+  "table": {
+   "caption": "Facts known (invented data for practice)",
+   "cols": [
+    "Plan",
+    "One day after the training",
+    "Six weeks after the training"
+   ],
+   "rows": [
+    [
+     "1: reading, one day",
+     "42 of 50",
+     "16 of 50"
+    ],
+    [
+     "2: questions, five days, mixed",
+     "40 of 50",
+     "32 of 50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the facts known on the first test had been lost by the second test in plan 1? Compare it with plan 2.",
+   "rubric": [
+    {
+     "point": "(42 - 16)/42 = 62%.",
+     "accept": [
+      "about 62 percent"
+     ]
+    },
+    {
+     "point": "Plan 2: (40 - 32)/40 = 20%, far less.",
+     "accept": [
+      "20 percent"
+     ]
+    }
+   ],
+   "sample": "In plan 1, $(42 - 16)/42 = 62\\%$ was lost. In plan 2 it was $(40 - 32)/40 = 20\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         42,
+         16
+        ]
+       },
+       42
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 26,
+       "why": "That is the number of facts lost. Divide it by the 42 known at first."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         26,
+         50
+        ]
+       },
+       "why": "You divided by all 50 facts. The question asks about the 42 that were known on the first test."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name two features of plan 2 that help memory, and explain one of them.",
+   "rubric": [
+    {
+     "point": "Two of these: retrieval practice, spacing, interleaving.",
+     "accept": [
+      "testing effect",
+      "distributed practice",
+      "mixing the rooms"
+     ]
+    },
+    {
+     "point": "A correct explanation, for example: pulling a fact out of memory strengthens it; or coming back after a gap slows later forgetting; or mixing trains guides to tell the rooms apart.",
+     "accept": [
+      "effortful retrieval strengthens memory",
+      "spaced reviews flatten the forgetting curve"
+     ]
+    }
+   ],
+   "sample": "Plan 2 uses retrieval practice, spacing and interleaving. In retrieval practice, the guides pull the facts out of memory, and this makes them easier to find again than if they had just read them."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The director looks at the first test and says that plan 1 is better. Explain the mistake.",
+   "rubric": [
+    {
+     "point": "The first test shows what is known after a day, when the forgetting curve has only begun to fall.",
+     "accept": [
+      "tested too early",
+      "42 against 40 is a tiny lead"
+     ]
+    },
+    {
+     "point": "Guides need the facts for months, and after six weeks plan 2 has twice as many (32 against 16).",
+     "accept": [
+      "the later test is the one that matters"
+     ]
+    }
+   ],
+   "sample": "After one day plan 1 leads by two facts. But most forgetting is still to come, and the guides need the facts for months. After six weeks, plan 2 has 32 facts and plan 1 has 16."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The researchers want to know which feature of plan 2 made the difference. Why can this study not tell, and what could they add?",
+   "rubric": [
+    {
+     "point": "The plans differ in several ways at once (method, spacing, mixing), so these are confounded.",
+     "accept": [
+      "more than one independent variable changed together"
+     ]
+    },
+    {
+     "point": "Add a group that differs in one way, for example reading for one hour on each of five days.",
+     "accept": [
+      "spaced reading group",
+      "questions on one day"
+     ]
+    }
+   ],
+   "sample": "The plans differ in the method, in the spacing and in the mixing, all at once. So the causes cannot be told apart. The researchers could add a group that reads for one hour on each of five days. It would differ from plan 1 in the spacing alone."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "After his accident, Otto cannot recall the day of the accident or the day before. He learns new facts as before. Name his kind of memory loss, and explain why older facts survived.",
+   "rubric": [
+    {
+     "point": "Retrograde amnesia.",
+     "accept": [
+      "loss of memories from before the injury"
+     ]
+    },
+    {
+     "point": "Older memories had already been consolidated, while the most recent ones were not yet stable.",
+     "accept": [
+      "consolidation was interrupted for recent memories"
+     ]
+    }
+   ],
+   "sample": "He has retrograde amnesia: the time before the injury is missing. The facts from the training were weeks old and had been consolidated. The memories of the last day were not yet stable when the accident happened."
+  }
+ ]
+}

@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "species-interactions-s1": {
+   "kind": "quantitative",
+   "title": "Pods and parrots",
+   "text": "A shrub has seeds in woody pods, and a parrot cracks the pods. Pod walls and bills vary, and both traits are heritable. Researchers followed marked plants and nests on three hillsides.",
+   "invented": true,
+   "table": {
+    "caption": "Success of each type on three hillsides (invented data for practice)",
+    "cols": [
+     "Hillside",
+     "Seeds left per plant, thin walls",
+     "Seeds left per plant, thick walls",
+     "Chicks per nest, shallow bill",
+     "Chicks per nest, deep bill"
+    ],
+    "rows": [
+     [
+      "North",
+      "120",
+      "300",
+      "1.2",
+      "2.1"
+     ],
+     [
+      "Middle",
+      "280",
+      "282",
+      "1.9",
+      "1.9"
+     ],
+     [
+      "South",
+      "150",
+      "330",
+      "1.8",
+      "1.8"
+     ]
+    ]
+   }
+  },
+  "species-interactions-s2": {
+   "kind": "quantitative",
+   "title": "Two finches and a drought",
+   "text": "On the island of Daphne Major, the medium ground finch can crack the large spiny seeds of <i>Tribulus</i> if its beak is big. The large ground finch cracks them much faster. It had no breeding population there until the end of 1982.",
+   "source": "Grant and Grant 2006, Science 313:224",
+   "table": {
+    "caption": "Two droughts, with and without a competitor",
+    "cols": [
+     "Event",
+     "Large ground finch",
+     "Medium ground finch"
+    ],
+    "rows": [
+     [
+      "Drought of 1977",
+      "no breeding population",
+      "larger beaks survived better"
+     ],
+     [
+      "Start of 2004",
+      "about 150 birds",
+      "about 235 birds"
+     ],
+     [
+      "Drought of 2004",
+      "ate most of the large seeds",
+      "smaller beaks survived better: S = −1.02 SD in males, −0.92 SD in females"
+     ],
+     [
+      "2005",
+      "13 birds",
+      "83 birds; the next generation had beaks 0.70 SD smaller"
+     ]
+    ]
+   }
+  },
+  "species-interactions-s3": {
+   "kind": "text",
+   "title": "Crossbills, squirrels and pines",
+   "source": "LevlPrep summary of work by C. Benkman and others, reviewed in Evolution: Education and Outreach (2010)",
+   "passage": "<p>Red squirrels eat the seeds of lodgepole pine in most of the Rocky Mountains. They bite cones off from the base. Crossbills pry the scales apart near the tip. A few small ranges, such as the South Hills of Idaho, have no squirrels. In the South Hills, cones are larger with thicker scales near the tip, crossbills are about 20 times as dense as in the Rocky Mountains, and their bills are bigger. In cage tests, thick scales slow the birds down, and bigger bills handle thick scales better.</p>",
+   "text": "Read the passage, then answer."
+  }
+ },
+ "items": [
+  {
+   "id": "evo-species-interactions-1",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On which hillside is there reciprocal selection?",
+   "stimulus": "species-interactions-s1",
+   "options": [
+    "On the northern hillside, where both sets of types differ",
+    "On the southern hillside, where plants with thick walls do far better",
+    "On the middle hillside, where both species do well",
+    "On the northern and southern hillsides to the same degree"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reciprocal means two arrows. Check the plant columns first and then the bird columns.",
+    "options": [
+     "Right: thick walls leave more seeds, and deep bills raise more chicks. Each species selects on the other.",
+     "Selection acts on the pods there. The two bill types do equally well, so it runs one way.",
+     "The types hardly differ there, so neither species selects on the other.",
+     "The south has selection on the pods and none on the bills."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-2",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the relative fitness of thin-walled plants on the northern hillside, if thick-walled plants are set to 1?",
+   "stimulus": "species-interactions-s1",
+   "why": {
+    "correct": "$\\frac{120}{300} = 0.40$. Thin-walled plants leave 40% as many seeds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        120
+       ]
+      },
+      "why": "Upside down: divide by the best type, which is set to 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        120,
+        280
+       ]
+      },
+      "why": "Compare within one hillside. 280 comes from the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-3",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the middle hillside, fig trees feed the parrots all year. What does the table suggest about the pods there?",
+   "stimulus": "species-interactions-s1",
+   "options": [
+    "Parrots take most seeds, so both kinds of plant do badly",
+    "Parrots select for thin walls, since thin pods feed more birds",
+    "Parrots take few seeds, so wall thickness hardly matters",
+    "Parrots fail to open the pods, since the walls are too thick"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A third species can switch an interaction off.",
+    "options": [
+     "Plants there keep about 280 seeds, close to the best on the other hillsides.",
+     "Selection on a plant works through its own seeds, and thin walls gain nothing.",
+     "Right: 280 and 282 seeds are nearly the same. With other food at hand, the birds leave the pods alone.",
+     "Both wall types occur there, and thin walls do as well as thick ones."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-4",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Seeds and birds now and then cross between the hillsides. What is this whole picture an example of?",
+   "stimulus": "species-interactions-s1",
+   "options": [
+    "Character displacement in two competitors",
+    "A geographic mosaic of coevolution",
+    "Convergent evolution on three hillsides",
+    "Allopatric speciation of both partners"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Study one hillside and you would get the wrong story for the species as a whole.",
+    "options": [
+     "The shrub and the parrot do not compete for one resource.",
+     "Right: the same two species shape each other in one place, half do so in another and ignore each other in a third.",
+     "These are populations of the same species, not unrelated lineages that came to look alike.",
+     "Nothing in the text says that new species formed."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-5",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the medium ground finches present at the start of 2004 was still there in 2005?",
+   "stimulus": "species-interactions-s2",
+   "why": {
+    "correct": "$\\frac{83}{235} = 35\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        83,
+        235
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          152,
+          235
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that disappeared: 235 − 83 = 152."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-6",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Average the selection differential over the two sexes. Then use the breeder's equation to find the heritability that this response implies.",
+   "stimulus": "species-interactions-s2",
+   "why": {
+    "correct": "The average is $S = \\frac{1.02 + 0.92}{2} = 0.97$ SD. $h^2 = \\frac{R}{S} = \\frac{0.70}{0.97} = 0.72$. Both changes are toward smaller beaks, so the minus signs cancel."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.7,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1.02,
+          0.92
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.97,
+        0.7
+       ]
+      },
+      "why": "Upside down: heritability is response over selection, and it cannot exceed 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.7,
+        1.94
+       ]
+      },
+      "why": "Average the two sexes. Do not add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-7",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison best supports the idea that the competitor changed the direction of selection?",
+   "stimulus": "species-interactions-s2",
+   "options": [
+    "The large finch fell to 13 birds while the medium finch fell to 83",
+    "Selection was a little stronger in males than in females",
+    "Beaks of the next generation were smaller than those of their parents",
+    "Droughts with and without the large finch pushed beaks opposite ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The 1977 drought serves as the comparison. It is still just two events, so the authors also watched what the birds ate.",
+    "options": [
+     "That shows that both suffered. It says nothing about beak size.",
+     "Both sexes were pushed the same way, so this does not point to a cause.",
+     "That shows a response. It does not show what caused the selection.",
+     "Right: the island and the seeds were the same in kind, and the competitor was the clear difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-8",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the name for a shift like the one after 2004, away from the size of a competitor?",
+   "stimulus": "species-interactions-s2",
+   "options": [
+    "Stabilizing selection",
+    "Genetic drift in a small population",
+    "Character displacement",
+    "Mutual benefit between two finches"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Competitors that overlap less compete less.",
+    "options": [
+     "The mean moved, so selection was directional.",
+     "Survivors differed from the dead by beak size, which is selection.",
+     "Right: beaks moved away from the size range where the large finch was the better feeder.",
+     "Each finch took food that the other could have used."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-9",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did strong coevolution of pines and crossbills arise where squirrels are missing?",
+   "stimulus": "species-interactions-s3",
+   "options": [
+    "Crossbills are then the main seed eater and the main agent of selection",
+    "Crossbills learn to use pines when no squirrel teaches them otherwise",
+    "Crossbills and squirrels help each other in the Rocky Mountains",
+    "Crossbills in those ranges have more time to become perfect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The community decides who selects on whom.",
+    "options": [
+     "Right: where squirrels take most of the seeds, they do most of the selecting, and crossbills are few.",
+     "Learning does not change the scales of a cone from one pine generation to the next.",
+     "They compete for the same seeds.",
+     "Time is not the difference named. The seed eater is."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-10",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that squirrels are brought to such a range. What would you expect first?",
+   "stimulus": "species-interactions-s3",
+   "options": [
+    "Thicker scales at the tip, since there are now two seed eaters",
+    "Bigger crossbill bills, since food is harder to find",
+    "No change, since the pines are already well defended",
+    "Fewer crossbills, since squirrels take cones in bulk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ecology changes within years. Evolution of cones takes tree generations.",
+    "options": [
+     "Squirrels attack from the base. They favor other defenses.",
+     "With fewer seeds, birds may leave or starve. A bigger bill does not bring back eaten cones.",
+     "Their defense is aimed at crossbills.",
+     "Right: this is what happened in the Cypress Hills of Canada after squirrels were introduced in 1950."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-11",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding is the strongest sign that selection runs in both directions?",
+   "stimulus": "species-interactions-s3",
+   "options": [
+    "Cones are larger in the ranges that have no red squirrels",
+    "Thick scales slow the birds, and big bills handle them better",
+    "Crossbills are more common in the ranges without squirrels",
+    "Pines and crossbills have lived together for a long time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Matching traits are a clue. The effect of each trait on the partner is the test.",
+    "options": [
+     "That is one species in two kinds of place. It does not show what selects.",
+     "Right: the first half is selection by birds on cones, the second is selection by cones on birds.",
+     "Numbers are ecology. They say nothing about selection on a trait.",
+     "Living together is not enough. Each has to affect the fitness of the other."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-12",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is coevolution?",
+   "options": [
+    "Two species evolve in response to each other",
+    "Two species evolve in the same place and time",
+    "Two species evolve the same trait separately",
+    "Two species evolve from one common ancestor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for two arrows.",
+    "options": [
+     "Right: selection goes both ways, and both change.",
+     "That may happen with no effect on each other.",
+     "That is convergent evolution.",
+     "That is speciation, or shared descent."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-13",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rabbits on an island evolve better camouflage after a hawk arrives. The hawk eats mostly rats, and it does not change. What is this?",
+   "options": [
+    "Coevolution, since a predator and its prey are involved",
+    "Coevolution, since the rabbits changed because of the hawk",
+    "Evolution of one species in response to another",
+    "No evolution, since the hawk stayed the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One arrow is ordinary natural selection with a living agent.",
+    "options": [
+     "Predator and prey can coevolve. Here just one of them changed.",
+     "That is one arrow. Coevolution takes a second one, back to the hawk.",
+     "Right: the hawk selects on the rabbits. The rabbits have no measured effect on the hawk.",
+     "The rabbits did change over generations."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-14",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On islands where a small lizard lives alone, its mean head length is 14.0 mm. On islands shared with a larger competitor the mean is 12.6 mm. The standard deviation is 0.8 mm. Write the setup for the shift in standard deviations, taking it as positive. Then give the number.",
+   "why": {
+    "correct": "$\\frac{14.0 - 12.6}{0.8} = 1.75$ standard deviations."
+   },
+   "setup": {
+    "answer": "(14.0 - 12.6)/0.8",
+    "mistakes": [
+     {
+      "expr": "14.0 - 12.6",
+      "why": "That is the shift in millimeters. Divide it by the standard deviation."
+     },
+     {
+      "expr": "(14.0 - 12.6)/14.0",
+      "why": "That is a share of the mean. The question asks for standard deviations."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         14.0,
+         12.6
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "evo-species-interactions-15",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two bird species differ more in bill length where they live together than where they live apart. Which findings would support character displacement by competition? Select all that apply.",
+   "options": [
+    "Bill length is heritable in both species",
+    "The birds share food, and birds with in-between bills raise fewer young",
+    "The two species are each other's closest relatives",
+    "Bill lengths are the same when all birds are raised on one diet"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A pattern on a map can have other causes, such as different seeds on different islands. Rule them out.",
+    "options": [
+     "Right: without heritable differences there is no evolved shift.",
+     "Right: this shows both the competition and the selection.",
+     "Not needed. Competitors can be distant relatives.",
+     "Not support: that would mean that food, and not genes, makes the difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-16",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pine loses 24% of its seeds to crossbills if its scales are thin and 9% if they are thick. Thick scales cost the tree 5% of its seeds, because the material is taken from seed making. How many times as many surviving seeds does the thick-scaled tree leave, compared with the thin-scaled one?",
+   "why": {
+    "correct": "Thick: $0.95 \\times 0.91 = 0.8645$ of the full crop. Thin: $1 - 0.24 = 0.76$. The ratio is $\\frac{0.8645}{0.76} = 1.14$. The defense pays for itself while crossbills are this common."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.95,
+        0.91
+       ]
+      },
+      0.76
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.91,
+        0.76
+       ]
+      },
+      "why": "That leaves out the cost of the defense: multiply 0.91 by 0.95."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.86,
+        0.76
+       ]
+      },
+      "why": "The birds take 9% of the seeds that are made. Multiply 0.95 by 0.91 and do not subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-interactions-17",
+   "unit": "coevolution",
+   "topic": "species-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant is visited by 40 kinds of insects. Each takes a little nectar. What should you expect?",
+   "options": [
+    "Tight coevolution with each of the 40 partners",
+    "Loose coevolution, spread over many partners",
+    "No evolution in the plant or in the insects",
+    "Quick loss of 39 of the 40 visitors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tight one-to-one pairs are striking and rare. Most species deal with many others.",
+    "options": [
+     "Selection from one visitor in forty is weak, and the visitors pull in different directions.",
+     "Right: no single visitor selects strongly, so traits fit the group as a whole. This is called diffuse coevolution.",
+     "All of them still face selection from many sides.",
+     "Nothing in the case favors a single partner."
+    ]
+   }
+  }
+ ]
+}

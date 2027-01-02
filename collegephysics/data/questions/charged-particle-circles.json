@@ -1,0 +1,1037 @@
+{
+ "stimuli": {
+  "charged-particle-circles-s1": {
+   "kind": "visual",
+   "title": "Sorting breath",
+   "text": "A test for a stomach infection uses carbon dioxide from the breath. Some of it contains a heavier kind of carbon atom. In a mass spectrometer, CO<sub>2</sub><sup>+</sup> ions of charge +<i>e</i> enter a field of 0.50 T at 1.0 × 10<sup>5</sup> m/s and turn through half a circle. Use <i>e</i> = 1.60 × 10<sup>−19</sup> C and 1 u = 1.66 × 10<sup>−27</sup> kg.",
+   "invented": true,
+   "figure": "charged-particle-circles-spectrometer"
+  },
+  "charged-particle-circles-s2": {
+   "kind": "visual",
+   "title": "Four tracks",
+   "text": "A detector shows the paths of four particles that enter from below. The field points into the page. The radius is 12 cm for P and Q, and 27 cm for S.",
+   "invented": true,
+   "figure": "charged-particle-circles-tracks"
+  },
+  "charged-particle-circles-s3": {
+   "kind": "quantitative",
+   "title": "A hospital cyclotron",
+   "text": "Some hospitals make their own short-lived tracers for scans. A cyclotron sends protons onto a target. The protons start near the center and leave at the edge. Use <i>e</i> = 1.60 × 10<sup>−19</sup> C and <i>m</i> = 1.67 × 10<sup>−27</sup> kg.",
+   "invented": true,
+   "table": {
+    "caption": "A hospital cyclotron (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Magnetic field",
+      "1.3 T"
+     ],
+     [
+      "Radius of the last circle",
+      "0.45 m"
+     ],
+     [
+      "Voltage crossed, twice in each circle",
+      "50 kV"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-charged-particle-circles-1",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A charge enters a uniform magnetic field at right angles to it. Why does it move in a circle at constant speed?",
+   "options": [
+    "The force points along the velocity and slowly fades away",
+    "The force has a constant size and is always at right angles to the velocity",
+    "The field lines are circles, and the charge follows them",
+    "The force points away from the center and balances the inertia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sideways push of constant size turns the velocity at a steady rate.",
+    "options": [
+     "A force along the velocity would change the speed.",
+     "Right: that is just what a centripetal force does.",
+     "The lines are straight here. The charge moves across them.",
+     "The force points toward the center. Nothing balances it."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-2",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of the path of the 44 u ion, in cm?",
+   "stimulus": "charged-particle-circles-s1",
+   "why": {
+    "correct": "$r = \\frac{mv}{qB} = \\frac{(44)(1.66 \\times 10^{-27}\\ \\text{kg})(1.0 \\times 10^5\\ \\text{m/s})}{(1.60 \\times 10^{-19}\\ \\text{C})(0.50\\ \\text{T})} = 0.091$ m, or 9.1 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            100,
+            44
+           ]
+          },
+          1.66e-27
+         ]
+        },
+        100000.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            44,
+            1.66e-27
+           ]
+          },
+          100000.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-3",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far apart do the two ions land, in mm?",
+   "stimulus": "charged-particle-circles-s1",
+   "why": {
+    "correct": "They land one diameter from the entrance. The masses differ by 1 u, so the diameters differ by $\\frac{2(1.66 \\times 10^{-27}\\ \\text{kg})(1.0 \\times 10^5\\ \\text{m/s})}{(1.60 \\times 10^{-19}\\ \\text{C})(0.50\\ \\text{T})} = 4.2 \\times 10^{-3}$ m, or 4.2 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            2
+           ]
+          },
+          1.66e-27
+         ]
+        },
+        100000.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            1.66e-27
+           ]
+          },
+          100000.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the difference of the radii. They land a full diameter from the entrance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-4",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another ion of charge +<i>e</i> and the same speed lands 11.6 cm from the entrance. What is its mass, in u?",
+   "stimulus": "charged-particle-circles-s1",
+   "why": {
+    "correct": "The radius is half of 11.6 cm. $m = \\frac{qBr}{v} = \\frac{(1.60 \\times 10^{-19}\\ \\text{C})(0.50\\ \\text{T})(0.058\\ \\text{m})}{1.0 \\times 10^5\\ \\text{m/s}} = 4.6 \\times 10^{-26}$ kg, which is 28 u. That fits N<sub>2</sub><sup>+</sup> from the air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          0.5
+         ]
+        },
+        0.116
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          100000.0
+         ]
+        },
+        1.66e-27
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "u",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.6e-19,
+            0.5
+           ]
+          },
+          0.116
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          100000.0,
+          1.66e-27
+         ]
+        }
+       ]
+      },
+      "why": "11.6 cm is the diameter. Use half of it as the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-5",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A CO<sub>2</sub> ion that has lost two electrons (+2<i>e</i>) enters at the same speed. Where does it land?",
+   "stimulus": "charged-particle-circles-s1",
+   "options": [
+    "Twice as far from the entrance as the +<i>e</i> ion",
+    "At the same place, since the mass is the same",
+    "Half as far from the entrance as the +<i>e</i> ion",
+    "A quarter as far from the entrance as the +<i>e</i> ion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A magnetic spectrometer measures <i>m</i>/<i>q</i>. You need to know the charge to get the mass.",
+    "options": [
+     "The charge is in the denominator. A stronger push gives a tighter turn.",
+     "The radius depends on mass divided by charge.",
+     "Right: <i>r</i> = <i>mv</i>/(<i>qB</i>), and <i>q</i> is doubled.",
+     "The radius goes with 1/<i>q</i>, not 1/<i>q</i><sup>2</sup>."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-6",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which particle has a negative charge?",
+   "stimulus": "charged-particle-circles-s2",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use the right hand at the point where the particle enters.",
+    "options": [
+     "Thumb up the page, fingers into it: the palm faces left. P bends left, so it is positive.",
+     "Right: at the start the hand gives left for a positive charge, and Q goes right.",
+     "It is not pushed at all, so it has no charge.",
+     "It bends the same way as P. Both are positive."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-7",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the best explanation for track R?",
+   "stimulus": "charged-particle-circles-s2",
+   "options": [
+    "The particle has a very small speed",
+    "The particle moves along the field",
+    "The particle has equal pushes to both sides",
+    "The particle has no charge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A straight track across a magnetic field means a neutral particle.",
+    "options": [
+     "A slow charge would turn in a tight circle.",
+     "The field points into the page, and R moves up the page.",
+     "A single charge gets one push from this field.",
+     "Right: with <i>q</i> = 0 there is no magnetic force, at any speed."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-8",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "P and S have the same charge. How many times as large as the momentum of P is the momentum of S?",
+   "stimulus": "charged-particle-circles-s2",
+   "why": {
+    "correct": "From $r = \\frac{mv}{|q|B}$, the momentum is $mv = |q|Br$. With the same charge and field it goes with the radius: $\\frac{27\\ \\text{cm}}{12\\ \\text{cm}} = 2.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        27
+       ]
+      },
+      "why": "The wider circle belongs to the larger momentum."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          27,
+          12
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The radius goes with <i>mv</i> to the first power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-9",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "The field is made twice as strong. What is the radius of a track like S now, in cm?",
+   "stimulus": "charged-particle-circles-s2",
+   "why": {
+    "correct": "$r = \\frac{mv}{|q|B}$, so twice the field gives half the radius: $\\frac{27\\ \\text{cm}}{2} = 13.5$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "A stronger field pushes harder and bends the path into a tighter circle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-10",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast do the protons leave, in m/s? (Treat them with the ordinary equations.)",
+   "stimulus": "charged-particle-circles-s3",
+   "why": {
+    "correct": "$v = \\frac{qBr}{m} = \\frac{(1.60 \\times 10^{-19}\\ \\text{C})(1.3\\ \\text{T})(0.45\\ \\text{m})}{1.67 \\times 10^{-27}\\ \\text{kg}} = 5.6 \\times 10^7$ m/s, almost a fifth of the speed of light."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          1.3
+         ]
+        },
+        0.45
+       ]
+      },
+      1.67e-27
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.67e-27,
+            1.3
+           ]
+          },
+          0.45
+         ]
+        },
+        1.6e-19
+       ]
+      },
+      "why": "Solve <i>r</i> = <i>mv</i>/(<i>qB</i>) for <i>v</i>: the charge goes on top and the mass below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-11",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is their kinetic energy, in MeV? (1 MeV = 1.60 × 10<sup>−13</sup> J)",
+   "stimulus": "charged-particle-circles-s3",
+   "why": {
+    "correct": "$K = \\frac{1}{2}mv^2 = \\frac{1}{2}(1.67 \\times 10^{-27}\\ \\text{kg})(5.6 \\times 10^7\\ \\text{m/s})^2 = 2.6 \\times 10^{-12}$ J. Divide by 1.60 × 10<sup>−13</sup> J: 16 MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1.67e-27
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1.6e-19,
+                1.3
+               ]
+              },
+              0.45
+             ]
+            },
+            1.67e-27
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      1.6e-13
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.035,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.67e-27,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  1.6e-19,
+                  1.3
+                 ]
+                },
+                0.45
+               ]
+              },
+              1.67e-27
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        },
+        1.6e-13
+       ]
+      },
+      "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>. The ½ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-12",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many circles does a proton make each second? Answer in millions per second.",
+   "stimulus": "charged-particle-circles-s3",
+   "why": {
+    "correct": "$f = \\frac{qB}{2\\pi m} = \\frac{(1.60 \\times 10^{-19}\\ \\text{C})(1.3\\ \\text{T})}{2\\pi(1.67 \\times 10^{-27}\\ \\text{kg})} = 2.0 \\times 10^7$ per second: 20 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          1.3
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          1.67e-27
+         ]
+        }
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.6e-19,
+            1.3
+           ]
+          },
+          1.67e-27
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "One circle is 2π radians. Divide by 2π."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-13",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What gives the protons their energy?",
+   "stimulus": "charged-particle-circles-s3",
+   "options": [
+    "The magnetic field, which pushes them around the circle",
+    "The electric field in the gap that they cross twice in each circle",
+    "The magnetic field, which grows stronger toward the edge",
+    "Their own repulsion, which drives them outward"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Magnetic field: steers. Electric field: speeds up.",
+    "options": [
+     "That force is at right angles to the motion and does no work.",
+     "Right: each crossing adds 50 keV.",
+     "No magnetic field changes the speed of a charge, strong or weak.",
+     "Repulsion is a small nuisance here. The circles widen because the speed grows."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-14",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron (9.11 × 10<sup>−31</sup> kg, 1.60 × 10<sup>−19</sup> C) moves at 3.0 × 10<sup>6</sup> m/s at right angles to a field of 1.5 mT. What is the radius of its circle, in cm?",
+   "why": {
+    "correct": "$r = \\frac{mv}{|q|B} = \\frac{(9.11 \\times 10^{-31}\\ \\text{kg})(3.0 \\times 10^6\\ \\text{m/s})}{(1.60 \\times 10^{-19}\\ \\text{C})(1.5 \\times 10^{-3}\\ \\text{T})} = 0.011$ m, or 1.1 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          9.11e-31
+         ]
+        },
+        3000000.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        0.0015
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.045,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.11e-31,
+          3000000.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          0.0015
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. Multiply by 100 for centimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-15",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two protons circle in the same field. One is twice as fast. How do the times for one circle compare?",
+   "options": [
+    "The fast one needs half the time",
+    "They are equal",
+    "The fast one needs twice the time",
+    "The fast one needs four times as long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>T</i> = 2π<i>m</i>/(|<i>q</i>|<i>B</i>) has no speed in it. The cyclotron depends on this.",
+    "options": [
+     "Its circle is twice as wide.",
+     "Right: the fast one has twice as far to go, at twice the speed.",
+     "It has twice the distance, but also twice the speed.",
+     "The distance grows with <i>v</i>, not with <i>v</i><sup>2</sup>."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-16",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A proton’s velocity makes an angle of 60° with a uniform field. What is its path?",
+   "options": [
+    "A circle at right angles to the field",
+    "A helix that winds along the field",
+    "A straight line along the field",
+    "A parabola that opens along the field"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Split the velocity. The part along the field stays as it is. The part across it goes around.",
+    "options": [
+     "That needs a velocity at exactly 90° to the field.",
+     "Right: it circles across the field and glides along it.",
+     "That needs a velocity along the field.",
+     "That is the path in a uniform electric field."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-17",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charge circles in a magnetic field. Which changes make its circle wider? Select all that apply.",
+   "options": [
+    "A larger speed",
+    "A larger charge with the same mass and speed",
+    "A larger mass with the same charge and speed",
+    "A stronger magnetic field"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Read it from <i>r</i> = <i>mv</i>/(|<i>q</i>|<i>B</i>).",
+    "options": [
+     "Right: <i>r</i> grows in proportion to <i>v</i>.",
+     "The push is stronger, so the circle is tighter.",
+     "Right: a heavier particle is harder to turn.",
+     "The circle gets tighter."
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-18",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A C<sup>+</sup> ion (1.99 × 10<sup>−26</sup> kg, charge 1.60 × 10<sup>−19</sup> C) starts at rest, crosses 2000 V, and enters a field of 0.25 T at right angles. What is the radius of its path, in cm?",
+   "why": {
+    "correct": "Energy first: $qV = \\frac{1}{2}mv^2$ gives $v = \\sqrt{\\frac{2(1.60 \\times 10^{-19}\\ \\text{C})(2000\\ \\text{V})}{1.99 \\times 10^{-26}\\ \\text{kg}}} = 1.79 \\times 10^5$ m/s. Then $r = \\frac{mv}{qB} = 0.089$ m, or 8.9 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                1.99e-26
+               ]
+              },
+              2000
+             ]
+            },
+            1.6e-19
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1.99e-26,
+                2000
+               ]
+              },
+              1.6e-19
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>, so a 2 belongs under the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charged-particle-circles-19",
+   "unit": "magnetism",
+   "topic": "charged-particle-circles",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Protons (1.67 × 10<sup>−27</sup> kg, 1.60 × 10<sup>−19</sup> C) at 1.5 × 10<sup>6</sup> m/s must be bent into a circle of radius 0.10 m. Write the setup for the field in teslas. Then give the number.",
+   "why": {
+    "correct": "$qvB = \\frac{mv^2}{r}$, so $B = \\frac{mv}{qr} = \\frac{(1.67 \\times 10^{-27}\\ \\text{kg})(1.5 \\times 10^6\\ \\text{m/s})}{(1.60 \\times 10^{-19}\\ \\text{C})(0.10\\ \\text{m})} = 0.16$ T."
+   },
+   "setup": {
+    "answer": "1.67e-27*1.5e6/(1.60e-19*0.10)",
+    "mistakes": [
+     {
+      "expr": "1.67e-27*(1.5e6)^2/(1.60e-19*0.10)",
+      "why": "One factor of <i>v</i> cancels: <i>qvB</i> = <i>mv</i><sup>2</sup>/<i>r</i> leaves <i>mv</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1.67e-27,
+         1500000.0
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1.6e-19,
+         0.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "T",
+     "askUnit": false,
+     "rel": 0.025
+    }
+   }
+  }
+ ]
+}

@@ -503,6 +503,32 @@
      "This adds 1 only once. Each of the 4 terms has its own $+1$."
     ]
    }
+  },
+  {
+   "id": "calc-definite-integral-notation-17",
+   "type": "single",
+   "unit": "unit-6",
+   "topic": "definite-integral-notation",
+   "practice": "2.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which definite integral equals $\\lim_{n \\to \\infty} \\sum_{k=1}^{n} \\left(2 + \\frac{3k}{n}\\right)^2 \\cdot \\frac{3}{n}$?",
+   "options": [
+    "$\\int_0^3 x^2\\,dx$",
+    "$\\int_2^5 (2 + x)^2\\,dx$",
+    "$\\int_2^5 x^2\\,dx$",
+    "$\\int_2^3 x^2\\,dx$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\Delta x = \\frac{3}{n}$ gives a length of 3. With $x_k = 2 + \\frac{3k}{n}$ the interval starts at 2 and ends at 5, and each height is $x_k^2$.",
+    "options": [
+     "The interval has length 3, but the sample points start near 2, not 0.",
+     "This adds the 2 twice: once in the interval and once in the function.",
+     "Correct: the width is $\\frac{3}{n}$ and $x_k = 2 + \\frac{3k}{n}$ runs from 2 to 5.",
+     "The width $\\frac{3}{n}$ means the interval is 3 long, so it ends at $2 + 3 = 5$."
+    ]
+   }
   }
  ]
 }

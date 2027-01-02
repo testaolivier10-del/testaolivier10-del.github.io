@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "signaling-basics-s1": {
+   "kind": "quantitative",
+   "title": "Counting receptors",
+   "text": "Cells with a surface receptor are mixed with a radioactive hormone, washed, and counted. \"With excess\" means that a 500-fold excess of the same hormone without the label was added as well.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of a labeled hormone (invented data for practice)",
+    "cols": [
+     "Labeled hormone (nM)",
+     "Counts per minute",
+     "Counts per minute with excess"
+    ],
+    "rows": [
+     [
+      "1",
+      "2,870",
+      "200"
+     ],
+     [
+      "2",
+      "4,400",
+      "400"
+     ],
+     [
+      "6",
+      "7,200",
+      "1,200"
+     ],
+     [
+      "18",
+      "10,800",
+      "3,600"
+     ]
+    ]
+   }
+  },
+  "signaling-basics-s2": {
+   "kind": "quantitative",
+   "title": "Filled receptors and the answer of the cell",
+   "text": "For the same receptor, cells are given hormone and their response is measured. The share of filled receptors is computed with a <i>K</i><sub>d</sub> of 2 nM.",
+   "invented": true,
+   "table": {
+    "caption": "Binding and response (invented data for practice)",
+    "cols": [
+     "Hormone (nM)",
+     "Receptors filled (%)",
+     "Response (% of the highest)"
+    ],
+    "rows": [
+     [
+      "0.02",
+      "1",
+      "9"
+     ],
+     [
+      "0.2",
+      "9",
+      "50"
+     ],
+     [
+      "2",
+      "50",
+      "91"
+     ],
+     [
+      "20",
+      "91",
+      "99"
+     ]
+    ]
+   }
+  },
+  "signaling-basics-s3": {
+   "kind": "quantitative",
+   "title": "Where is the receptor?",
+   "text": "Hormone Q is a small protein. Hormone S is a small oily molecule. Each is given as it is, or fixed firmly to beads larger than a cell. Actinomycin D blocks the making of RNA.",
+   "invented": true,
+   "table": {
+    "caption": "Two hormones (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "Time to a response",
+     "Fixed to large beads",
+     "With actinomycin D"
+    ],
+    "rows": [
+     [
+      "Q",
+      "2 min",
+      "cells respond",
+      "cells respond"
+     ],
+     [
+      "S",
+      "70 min",
+      "no response",
+      "no response"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-signaling-basics-1",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell in the lining of the gut releases a substance that reaches cells a few micrometers away and is broken down within seconds. What kind of signaling is this?",
+   "options": [
+    "Endocrine",
+    "Autocrine",
+    "Paracrine",
+    "Contact between membranes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask how far the signal travels: to itself, to neighbors, or to the whole body.",
+    "options": [
+     "An endocrine signal travels in the blood to distant organs.",
+     "An autocrine signal acts on the cell that released it.",
+     "Right: it is local, and it spreads through the fluid between cells.",
+     "Here the substance is released and spreads. In contact signaling it stays on the membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-2",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the counts with excess unlabeled hormone measure?",
+   "stimulus": "signaling-basics-s1",
+   "options": [
+    "Label bound to the receptors, because the excess helps it to bind",
+    "Label stuck to other places, because the excess fills the receptors",
+    "Label that was taken into the cells, because washing does not remove it",
+    "Label that has decayed, because the cells were counted late"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This background keeps rising with the amount of hormone. Receptor binding levels off.",
+    "options": [
+     "The excess fills the receptors, so hardly any label is left on them.",
+     "Right: the receptors are few and get filled. Sticky spots elsewhere are so many that they do not fill.",
+     "Uptake would go through the receptor and would be blocked too.",
+     "Decay does not depend on how much unlabeled hormone is there."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-3",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many counts per minute are due to the receptor at 6 nM?",
+   "stimulus": "signaling-basics-s1",
+   "why": {
+    "correct": "Specific binding is total minus background: $7200 - 1200 = 6000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7200,
+      1200
+     ]
+    },
+    "prob": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 7200,
+      "why": "That includes label stuck to places other than the receptor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-4",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With very much hormone, specific binding levels off at 8,000 counts per minute. At which concentration is half of the receptor filled, in nM?",
+   "stimulus": "signaling-basics-s1",
+   "why": {
+    "correct": "Half of 8,000 is 4,000. At 2 nM, $4400 - 400 = 4000$. This concentration is called the dissociation constant, <i>K</i><sub>d</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.75
+         ]
+        }
+       ]
+      },
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "At 6 nM, 6,000 of 8,000 is bound. That is three quarters."
+     },
+     {
+      "value": 1,
+      "why": "At 1 nM, 2,670 of 8,000 is bound. That is one third."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-5",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the receptor is filled at 18 nM?",
+   "stimulus": "signaling-basics-s1",
+   "why": {
+    "correct": "By the data: $\\frac{10800 - 3600}{8000} = 90\\%$. By the formula: $\\frac{18}{18 + 2} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        18,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 135,
+      "why": "You used the total counts. Take the background away first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-6",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the receptors has to be filled for half of the full response?",
+   "stimulus": "signaling-basics-s2",
+   "options": [
+    "About 9%",
+    "About 50%",
+    "About 91%",
+    "About 1%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Filling a few receptors is enough, because the steps that follow enlarge the signal.",
+    "options": [
+     "Right: at 0.2 nM the response is 50% and 9% of the receptors are filled.",
+     "With half of the receptors filled, the response is already 91%.",
+     "At that point the response is almost complete.",
+     "That gives 9% of the response."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-7",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug destroys half of the receptors for good. What happens to the response?",
+   "stimulus": "signaling-basics-s2",
+   "options": [
+    "Its highest value falls to 50%, since each receptor gives the same share of the response",
+    "It is lost, since the cell needs most of its receptors to answer",
+    "It stays the same at each hormone concentration, since receptors were in excess",
+    "It needs more hormone, and with enough it still comes close to the highest value"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Extra receptors make a cell sensitive: it reacts to amounts of hormone that fill only a few of them.",
+    "options": [
+     "The table shows that response and filled receptors do not rise together.",
+     "9% filled receptors gave half of the response.",
+     "With fewer receptors, each concentration fills a smaller number.",
+     "Right: filling all of the half that is left is like filling 50% before, and that gave 91%."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-8",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the gap between the two columns on the right?",
+   "stimulus": "signaling-basics-s2",
+   "options": [
+    "The hormone acts on the cell without binding to its receptor",
+    "The receptors were counted wrongly and are far fewer in number",
+    "Steps after the receptor reach their limit first",
+    "The receptors bind more tightly once the cell has started to respond"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Binding tells you about the receptor. The response tells you about the whole path.",
+    "options": [
+     "Then the response would not follow the hormone in such a regular way at low doses.",
+     "The share that is filled does not depend on how many there are.",
+     "Right: once the later steps run at full speed, more active receptors add nothing.",
+     "The binding column follows one <i>K</i><sub>d</sub> of 2 nM throughout."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-9",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the test with beads show for hormone Q?",
+   "stimulus": "signaling-basics-s3",
+   "options": [
+    "Its receptor is in the nucleus, close to the genes",
+    "Its receptor is on the surface of the cell",
+    "Its receptor is found on the beads",
+    "It has no receptor in these cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal that works from outside has a receptor that reaches the outside.",
+    "options": [
+     "A bead larger than the cell cannot bring the hormone there.",
+     "Right: the hormone works although it cannot get in.",
+     "The beads carry the hormone.",
+     "The cells respond, so something recognizes the hormone."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-10",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says that some hormone Q came off the beads and entered the cells. Which control answers this best?",
+   "stimulus": "signaling-basics-s3",
+   "options": [
+    "Give cells the liquid from around the beads, without the beads",
+    "Give cells clean beads that have not carried hormone",
+    "Give cells twice as many of the beads that carry the hormone",
+    "Give cells free hormone Q and beads without hormone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Build the control from the exact words of the objection.",
+    "options": [
+     "Right: if loose hormone were the cause, the liquid alone would work.",
+     "That shows that beads as such do nothing. It does not test for loose hormone.",
+     "More beads would also bring more loose hormone, if there is any.",
+     "Free hormone works anyway, so this tells you nothing new."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-11",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits hormone S?",
+   "stimulus": "signaling-basics-s3",
+   "options": [
+    "It opens an ion channel in the cell membrane",
+    "It binds a receptor on the surface and changes proteins already in the cell",
+    "It enters the cell and serves as a source of energy",
+    "It enters the cell and binds a receptor that switches genes on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Four clues point the same way: chemistry, timing, beads and actinomycin D.",
+    "options": [
+     "That would take a fraction of a second and would not need RNA.",
+     "That would be fast, and beads would not stop it.",
+     "A response that needs new RNA points to genes.",
+     "Right: it is oily, slow, blocked by beads and dependent on new RNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-12",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One active receptor switches on 20 relay proteins. Each of these turns on one enzyme, and each enzyme makes 500 messenger molecules before it stops. How many messengers does one receptor give?",
+   "why": {
+    "correct": "$20 \\times 1 \\times 500 = 10{,}000$. Each step multiplies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      1,
+      500
+     ]
+    },
+    "prob": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": 520,
+      "why": "You added the steps. Each relay protein sets off its own 500, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-13",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "When a signal ends, a second messenger is broken down with a half-life of 8 s. What percent of it is left after 32 s?",
+   "why": {
+    "correct": "32 s is 4 half-lives: $\\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16} = 6.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          32,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is after 2 half-lives. Count how many times 8 s fits into 32 s."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          32
+         ]
+        }
+       ]
+      },
+      "why": "Halve once for each half-life. Do not divide the two times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-14",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A receptor has a <i>K</i><sub>d</sub> of 1.5 nM. Write the setup for the share of receptors that is filled at 6.0 nM of the signal. Then give the number.",
+   "why": {
+    "correct": "$\\frac{6.0}{6.0 + 1.5} = 0.80$."
+   },
+   "setup": {
+    "answer": "6.0 / (6.0 + 1.5)",
+    "mistakes": [
+     {
+      "expr": "1.5 / (6.0 + 1.5)",
+      "why": "That is the share that is empty. The concentration of the signal goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "bound",
+      "args": [
+       6,
+       1.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-signaling-basics-15",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells get a steady dose of a hormone. The second messenger rises within a minute and is back near its starting level after 20 minutes. You want to know if the cells have adapted or if the hormone has simply been broken down. What do you do?",
+   "options": [
+    "Measure the second messenger again after 40 minutes",
+    "Repeat the test with cells that lack the receptor",
+    "Take the liquid after 20 minutes and give it to fresh cells",
+    "Give the first cells a different hormone after 20 minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fresh cells serve as a detector for the hormone that is left.",
+    "options": [
+     "A later value would not tell the two ideas apart.",
+     "These cells would not respond in the first place.",
+     "Right: if fresh cells respond, the hormone is still there, and the first cells had adapted.",
+     "That tests whether the cells are well. It says little about the first hormone."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-16",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of a typical signal from outside.",
+   "why": {
+    "correct": "Signal, receptor, messenger, kinase, target: most pathways are versions of this line."
+   },
+   "specific": {
+    "frame": "The signal binds a ___, which changes shape. Inside the cell, a ___ is made or released and spreads. It switches on a ___, which adds phosphates to several target proteins.",
+    "slots": {
+     "a": {
+      "label": "Catches the signal",
+      "options": [
+       "receptor in the membrane",
+       "gene in the nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Genes may change later. A signal that stays outside cannot reach them."
+      }
+     },
+     "b": {
+      "label": "Spreads inside",
+      "options": [
+       "second messenger",
+       "hormone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hormone stays outside the cell."
+      }
+     },
+     "c": {
+      "label": "Adds phosphates",
+      "options": [
+       "protein kinase",
+       "protein phosphatase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A phosphatase takes phosphates off."
+      }
+     }
+    },
+    "model": "The signal binds a receptor in the membrane, which changes shape. Inside the cell, a second messenger is made or released and spreads. It switches on a protein kinase, which adds phosphates to several target proteins."
+   }
+  },
+  {
+   "id": "cel-signaling-basics-17",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Adrenaline makes heart muscle contract harder and lets the muscle around small airways relax. How can one signal do both?",
+   "options": [
+    "Adrenaline changes its shape on the way to the airways",
+    "The two cells have different proteins that act on the signal",
+    "The airways get more adrenaline, and high doses have the reverse effect",
+    "The airways get their signal later, when the heart has used most of it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal carries no instructions of its own. The meaning lies in the cell that receives it.",
+    "options": [
+     "It is the same molecule in both places.",
+     "Right: the same message is read by different machinery.",
+     "Both effects appear at the same level in the blood.",
+     "The timing does not turn a message into its opposite."
+    ]
+   }
+  },
+  {
+   "id": "cel-signaling-basics-18",
+   "unit": "cell-signaling",
+   "topic": "signaling-basics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pathway is switched on by a hormone. Which changes would end the signal inside the cell faster? Select all that apply.",
+   "options": [
+    "More of the enzyme that breaks down the second messenger",
+    "More of the enzyme that makes the second messenger",
+    "A receptor that holds on to the hormone for a longer time",
+    "More phosphatase that acts on the target proteins"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Each \"on\" step needs an \"off\" step. A cell that cannot switch off cannot hear the next signal.",
+    "options": [
+     "Right: the messenger disappears sooner.",
+     "Not right: the messenger would last longer.",
+     "Not right: the receptor would stay active for longer.",
+     "Right: the phosphates come off sooner."
+    ]
+   }
+  }
+ ]
+}

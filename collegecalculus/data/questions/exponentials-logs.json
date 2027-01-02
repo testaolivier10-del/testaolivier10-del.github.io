@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "exponentials-logs-s1": {
+   "kind": "quantitative",
+   "title": "Light in a lake",
+   "text": "A diver measures the light at several depths, as a percent of the light at the surface. Each extra meter lets the same fraction through.",
+   "invented": true,
+   "table": {
+    "caption": "Light under water (invented data for practice)",
+    "cols": [
+     "Depth $d$ (m)",
+     "Light $I$ (percent)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100"
+     ],
+     [
+      "1",
+      "64"
+     ],
+     [
+      "2",
+      "40.96"
+     ],
+     [
+      "3",
+      "26.21"
+     ]
+    ]
+   }
+  },
+  "exponentials-logs-s2": {
+   "kind": "quantitative",
+   "title": "Three known logarithms",
+   "text": "Suppose $a$, $b$ and $c$ are positive numbers with these natural logarithms.",
+   "invented": true,
+   "table": {
+    "caption": "Natural logarithms of three numbers (invented data for practice)",
+    "cols": [
+     "Number",
+     "Its natural logarithm"
+    ],
+    "rows": [
+     [
+      "$a$",
+      "$2$"
+     ],
+     [
+      "$b$",
+      "$5$"
+     ],
+     [
+      "$c$",
+      "$-1$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-exponentials-logs-1",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What question does $\\log_2 40$ answer?",
+   "options": [
+    "How much is 2 times 40?",
+    "To which power do you raise 2 to get 40?",
+    "To which power do you raise 40 to get 2?",
+    "How many times does 2 go into 40?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A logarithm is an exponent. $\\log_b x = y$ means $b^y = x$.",
+    "options": [
+     "A logarithm finds an exponent, not a product.",
+     "Right: $2^5 = 32$ and $2^6 = 64$, so the answer lies between 5 and 6.",
+     "That is $\\log_{40} 2$. The small number is the base.",
+     "That is division, which gives 20."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-2",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $I$ as a function of $d$.",
+   "stimulus": "exponentials-logs-s1",
+   "why": {
+    "correct": "Each meter multiplies the light by $\\frac{64}{100} = 0.64$, starting from 100: $I(d) = 100(0.64)^d$."
+   },
+   "expr": {
+    "answer": "100*0.64^d",
+    "lhs": "I(d) =",
+    "vars": [
+     "d"
+    ],
+    "domain": [
+     0,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "100-36d",
+      "why": "That line loses 36 each meter and would reach 28 at 2 m. The table shows a steady factor."
+     },
+     {
+      "expr": "100*0.36^d",
+      "why": "0.36 is the part that is lost. The part that gets through is 0.64."
+     },
+     {
+      "expr": "64^d",
+      "why": "Keep the starting amount in front: at $d = 0$ the light is 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-3",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what depth is 10 percent of the light left? Give meters to two decimals.",
+   "stimulus": "exponentials-logs-s1",
+   "why": {
+    "correct": "$0.64^d = 0.10$. Take logs: $d \\ln 0.64 = \\ln 0.10$, so $d = \\frac{\\ln 0.10}{\\ln 0.64} = \\frac{-2.303}{-0.446} = 5.16$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        0.1
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        0.64
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That treats the loss as 36 each meter. The loss is a steady fraction, not a steady amount."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        0.64
+       ]
+      },
+      "why": "You divided the numbers themselves. Divide their logarithms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-4",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Written with base $e$, $I(d) = 100e^{-kd}$. Find $k$ to three decimals.",
+   "stimulus": "exponentials-logs-s1",
+   "why": {
+    "correct": "$e^{-k} = 0.64$, so $-k = \\ln 0.64 = -0.446$ and $k = 0.446$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      {
+       "fn": "ln",
+       "args": [
+        0.64
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.64,
+      "why": "0.64 is $e^{-k}$. Take its logarithm to reach $k$."
+     },
+     {
+      "value": 0.36,
+      "why": "That is the fraction lost in a meter. $k$ solves $e^{-k} = 0.64$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-5",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the light lost between 0 and 1 m compare with the light lost between 2 and 3 m?",
+   "stimulus": "exponentials-logs-s1",
+   "options": [
+    "The two amounts are equal",
+    "The third meter takes away more",
+    "The first meter takes away more, but both take the same percent",
+    "The first meter takes away a larger percent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An exponential function changes by equal factors, not by equal amounts.",
+    "options": [
+     "36 is lost in the first meter, and $40.96 - 26.21 = 14.75$ in the third.",
+     "The third meter starts with less light, so there is less to lose.",
+     "Right: each takes 36 percent of what arrives.",
+     "$\\frac{14.75}{40.96}$ is 36 percent as well."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-6",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\ln\\left(\\frac{a^3}{b}\\right)$.",
+   "stimulus": "exponentials-logs-s2",
+   "why": {
+    "correct": "$3\\ln a - \\ln b = 3 \\cdot 2 - 5 = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        2
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        5
+       ]
+      },
+      "why": "A quotient turns into a difference of logs, not a quotient of logs."
+     },
+     {
+      "value": 3,
+      "why": "The power 3 becomes a factor: $3 \\cdot 2 = 6$, not $2^3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-7",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\ln\\sqrt{bc}$.",
+   "stimulus": "exponentials-logs-s2",
+   "why": {
+    "correct": "$\\frac{1}{2}(\\ln b + \\ln c) = \\frac{1}{2}(5 - 1) = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        5,
+        -1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is $\\ln(bc)$. The root is a power of $\\frac{1}{2}$, so take half."
+     },
+     {
+      "value": -2.5,
+      "why": "A product turns into a sum of logs, not a product of logs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-8",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact value of $ab$.",
+   "stimulus": "exponentials-logs-s2",
+   "why": {
+    "correct": "$\\ln(ab) = 2 + 5 = 7$, so $ab = e^7$. The same comes from $a = e^2$ and $b = e^5$."
+   },
+   "expr": {
+    "answer": "e^7",
+    "lhs": "ab =",
+    "mistakes": [
+     {
+      "expr": "10",
+      "why": "10 is the product of the logarithms. You need the product of the numbers."
+     },
+     {
+      "expr": "7",
+      "why": "7 is $\\ln(ab)$. Undo the logarithm."
+     },
+     {
+      "expr": "e^10",
+      "why": "Add the exponents: $e^2 \\cdot e^5 = e^{2+5}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-9",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which expression can <b>not</b> be found by the laws of logarithms alone?",
+   "stimulus": "exponentials-logs-s2",
+   "options": [
+    "$\\ln(a^2 b)$",
+    "$\\ln\\left(\\frac{1}{c}\\right)$",
+    "$\\ln(e\\,b)$",
+    "$\\ln(a + b)$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The laws are about products, quotients and powers. A sum inside stays as it is.",
+    "options": [
+     "$2\\ln a + \\ln b = 9$.",
+     "$-\\ln c = 1$.",
+     "$\\ln e + \\ln b = 1 + 5 = 6$.",
+     "Right: there is no law for the logarithm of a sum. You would have to compute $e^2 + e^5$ first."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-10",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $3e^{2x} = 12$. Give the exact value.",
+   "why": {
+    "correct": "$e^{2x} = 4$, so $2x = \\ln 4$ and $x = \\frac{\\ln 4}{2} = \\ln 2$."
+   },
+   "expr": {
+    "answer": "ln(2)",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "ln(12)/6",
+      "why": "Divide by 3 before you take the logarithm."
+     },
+     {
+      "expr": "ln(4)",
+      "why": "That is $2x$. Divide by 2."
+     },
+     {
+      "expr": "2",
+      "why": "Undo $e^{2x}$ with a logarithm, not by dividing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-11",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Solve $\\ln x + \\ln(x - 2) = \\ln 8$.",
+   "why": {
+    "correct": "$\\ln(x(x - 2)) = \\ln 8$ gives $x^2 - 2x - 8 = 0$, so $x = 4$ or $x = -2$. $\\ln(-2)$ does not exist, so $x = 4$ is the solution."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "Put it back: $\\ln(-2)$ has no real value. Check each root in the first equation."
+     },
+     {
+      "value": 5,
+      "why": "The sum of logs is the log of the product: $x(x - 2) = 8$, not $x + (x - 2) = 8$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-12",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the inverse of $f(x) = 2 + e^{3x}$.",
+   "why": {
+    "correct": "$y - 2 = e^{3x}$, so $3x = \\ln(y - 2)$ and $x = \\frac{1}{3}\\ln(y - 2)$. The inverse is $\\frac{1}{3}\\ln(x - 2)$ for $x > 2$."
+   },
+   "expr": {
+    "answer": "ln(x-2)/3",
+    "lhs": "f^{-1}(x) =",
+    "domain": [
+     2.1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(x)/3-2",
+      "why": "Undo the steps in reverse: subtract 2 first, and then take the logarithm."
+     },
+     {
+      "expr": "3ln(x-2)",
+      "why": "The 3 multiplies $x$, so divide by it at the end."
+     },
+     {
+      "expr": "ln((x-2)/3)",
+      "why": "The 3 sits in the exponent. Divide by it after the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-13",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Simplify $\\ln(x^3 e^{2x}) - 3\\ln x$ for $x > 0$. The answer has no logarithm.",
+   "why": {
+    "correct": "$\\ln x^3 + \\ln e^{2x} - 3\\ln x = 3\\ln x + 2x - 3\\ln x = 2x$."
+   },
+   "expr": {
+    "answer": "2x",
+    "domain": [
+     0.5,
+     4
+    ],
+    "forbid": [
+     "ln",
+     "log"
+    ],
+    "mistakes": [
+     {
+      "expr": "6x",
+      "why": "A product becomes a sum of logs: $3\\ln x + 2x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-14",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\log_5\\frac{1}{25} + \\log_5\\sqrt{5}$.",
+   "why": {
+    "correct": "$\\frac{1}{25} = 5^{-2}$ and $\\sqrt{5} = 5^{1/2}$. The sum is $-2 + 0.5 = -1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -2,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "$\\frac{1}{25}$ is less than 1, so its logarithm is negative."
+     },
+     {
+      "value": -1,
+      "why": "A sum of logs is the log of the product. Do not multiply the logs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-15",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $4^x = 2^{x + 6}$.",
+   "why": {
+    "correct": "Write both sides with base 2: $2^{2x} = 2^{x+6}$. So $2x = x + 6$ and $x = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "$4^x = (2^2)^x = 2^{2x}$, not $2^{x+2}$ or $2^{3x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-16",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the domain of $\\ln(4 - x^2)$ ?",
+   "options": [
+    "$(-2, 2)$",
+    "$[-2, 2]$",
+    "$(-\\infty, 2)$",
+    "$(0, \\infty)$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A logarithm accepts positive inputs and nothing else. Set the inside greater than 0.",
+    "options": [
+     "Right: the inside has to be positive, so $x^2 < 4$.",
+     "At the ends the inside is 0, and $\\ln 0$ does not exist.",
+     "For $x = -3$ the inside is $4 - 9 = -5$.",
+     "That is the domain of $\\ln x$. Here the inside is $4 - x^2$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-17",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to $y = 5 + e^{-x}$ far to the right?",
+   "options": [
+    "It gets close to 0",
+    "It gets close to 5 from above",
+    "It gets close to 5 from below",
+    "It grows without end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An exponential function has one end that flattens out and one that takes off.",
+    "options": [
+     "$e^{-x}$ gets close to 0, and the 5 stays.",
+     "Right: $e^{-x} = \\frac{1}{e^x}$ shrinks toward 0 but stays positive.",
+     "$e^{-x}$ is positive, so the sum is more than 5.",
+     "That happens to the left, where $-x$ is large and positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponentials-logs-18",
+   "unit": "functions-review",
+   "topic": "exponentials-logs",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true for each $x > 0$ and $y > 0$ ? Select all that apply.",
+   "options": [
+    "$\\ln(x + y) = \\ln x + \\ln y$",
+    "$x^3 = e^{3\\ln x}$",
+    "$(\\ln x)^2 = 2\\ln x$",
+    "$\\frac{\\ln x}{\\ln y} = \\ln x - \\ln y$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Test a rule you are unsure of with easy numbers such as 1 and $e$.",
+    "options": [
+     "Not true: with $x = y = 1$ the left side is $\\ln 2$ and the right side is 0.",
+     "True: $e^{3 \\ln x} = (e^{\\ln x})^3 = x^3$.",
+     "Not true: the law is about $\\ln(x^2)$, where the power is inside.",
+     "Not true: the difference equals $\\ln\\frac{x}{y}$, not a quotient of logs."
+    ]
+   }
+  }
+ ]
+}

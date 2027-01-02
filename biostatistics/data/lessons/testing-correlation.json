@@ -1,0 +1,71 @@
+{
+ "topic": "testing-correlation",
+ "hook": "Fill two columns with five random numbers each. In about 39 of 100 tries, their correlation lies beyond 0.5 or −0.5. Nothing connects them. So when a study reports <i>r</i> = 0.42, is that a pattern or luck? It depends on how many pairs there were.",
+ "prereq": [
+  {
+   "q": "What does an <i>r</i> of −0.9 describe?",
+   "options": [
+    "A tight falling linear pattern",
+    "A weak falling pattern",
+    "A steep fall of 0.9 units"
+   ],
+   "correct": 0,
+   "why": "The sign gives the direction, and the distance from 0 the strength.",
+   "review": "correlation-coefficient-r"
+  },
+  {
+   "q": "What does a t statistic compare?",
+   "options": [
+    "An estimate with its standard error",
+    "A mean with its median",
+    "A p-value with α"
+   ],
+   "correct": 0,
+   "why": "It counts how many standard errors the estimate is away from the null value.",
+   "review": "one-sample-t"
+  }
+ ],
+ "figure": {
+  "figure": "testing-correlation-critical",
+  "caption": "The same <i>r</i> can be luck in a small sample and evidence in a larger one."
+ },
+ "chain": [
+  {
+   "cause": "A sample gives <i>r</i>, not the population value ρ",
+   "effect": "<i>r</i> jumps around from sample to sample"
+  },
+  {
+   "cause": "If ρ is 0, <i>r</i> scatters around 0, more widely in small samples",
+   "effect": "divide <i>r</i> by its standard error to get <i>t</i>"
+  },
+  {
+   "cause": "<i>t</i> with <i>n</i> − 2 degrees of freedom gives a p-value",
+   "effect": "a small p-value speaks against ρ = 0"
+  },
+  {
+   "cause": "To say how strong ρ may be",
+   "effect": "make a confidence interval on the Fisher <i>z</i> scale"
+  }
+ ],
+ "ideas": [
+  "Test of ρ = 0: $t = r\\sqrt{\\frac{n - 2}{1 - r^2}}$ with <i>n</i> − 2 degrees of freedom.",
+  "Conditions: independent pairs, a linear form, no extreme outliers, both variables roughly normal.",
+  "Large samples make tiny correlations significant. Small samples miss strong ones.",
+  "Interval: go to the <i>z</i> scale, use $\\frac{1}{\\sqrt{n - 3}}$ as standard error, and turn the limits back."
+ ],
+ "misconception": {
+  "wrong": "A correlation with p = 0.001 is stronger than one with p = 0.03.",
+  "right": "p mixes strength with sample size. Compare the values of <i>r</i> and their intervals."
+ },
+ "check": [
+  "bst-testing-correlation-1",
+  "bst-testing-correlation-2",
+  "bst-testing-correlation-3",
+  "bst-testing-correlation-5",
+  "bst-testing-correlation-8",
+  "bst-testing-correlation-11",
+  "bst-testing-correlation-12",
+  "bst-testing-correlation-15"
+ ],
+ "summary": "The t-test for a correlation asks whether the population correlation could be 0. The same <i>r</i> gives a smaller p-value with more pairs. A confidence interval from the Fisher <i>z</i> scale shows how strong the correlation may be. Neither one shows a cause."
+}

@@ -1,0 +1,736 @@
+{
+ "stimuli": {
+  "protein-folding-s1": {
+   "kind": "quantitative",
+   "title": "Unfolding and refolding ribonuclease",
+   "text": "Ribonuclease has 124 residues and 4 disulfide bonds. In urea with a thiol reagent, it unfolds and all four bonds are opened. The table shows what happened next in different tests.",
+   "source": "Results described by C. B. Anfinsen, Science, 1973, rounded",
+   "table": {
+    "caption": "Four samples of ribonuclease",
+    "cols": [
+     "What was done after unfolding",
+     "Activity (% of native)"
+    ],
+    "rows": [
+     [
+      "Nothing: urea and reagent still there",
+      "0"
+     ],
+     [
+      "Urea and reagent both removed, then left in air",
+      "nearly 100"
+     ],
+     [
+      "Reagent removed and left in air, with the urea still there",
+      "about 1"
+     ],
+     [
+      "The last sample, freed of urea, with a trace of thiol reagent",
+      "nearly 100"
+     ]
+    ]
+   }
+  },
+  "protein-folding-s2": {
+   "kind": "quantitative",
+   "title": "Could a chain find its shape by trying them all?",
+   "text": "A protein of 80 residues folds in 0.02 seconds. Suppose that each residue could take 3 shapes, and that the chain tried 10<sup>13</sup> shapes every second. One year is 3.2 × 10<sup>7</sup> seconds.",
+   "invented": true,
+   "table": {
+    "caption": "An imaginary search (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Residues",
+      "80"
+     ],
+     [
+      "Shapes for each residue",
+      "3"
+     ],
+     [
+      "Shapes tried in a second",
+      "10<sup>13</sup>"
+     ],
+     [
+      "Folding time measured",
+      "0.02 s"
+     ]
+    ]
+   }
+  },
+  "protein-folding-s3": {
+   "kind": "quantitative",
+   "title": "Helping an enzyme to fold",
+   "text": "An enzyme is unfolded in urea and then diluted into five tubes. After 30 minutes its activity is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Refolding in five tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Activity (% of native)"
+    ],
+    "rows": [
+     [
+      "1: enzyme at low concentration",
+      "81"
+     ],
+     [
+      "2: enzyme at high concentration",
+      "12"
+     ],
+     [
+      "3: high concentration, with chaperonin, no ATP",
+      "2"
+     ],
+     [
+      "4: high concentration, with chaperonin and ATP",
+      "77"
+     ],
+     [
+      "5: high concentration, with an unrelated protein and ATP",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-protein-folding-1",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What decides the native shape of a small protein in water?",
+   "options": [
+    "A chaperone that has the right shape as a template",
+    "The ribosome, which folds each chain as it is made",
+    "Its sequence, together with the surroundings",
+    "The number of its residues, whatever their order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The information is in the sequence.",
+    "options": [
+     "Chaperones do not carry information about the final shape.",
+     "Many proteins can be unfolded and refolded in a tube, without a ribosome.",
+     "Right: the chain settles into its state of lowest free energy.",
+     "Two chains of equal length can have very different shapes."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-2",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Eight cysteines can pair into four disulfide bonds in many ways. The first cysteine has 7 possible partners, the next free one has 5, and so on. Write the setup for the number of ways. Then give the number.",
+   "stimulus": "protein-folding-s1",
+   "why": {
+    "correct": "$7 \\times 5 \\times 3 \\times 1 = 105$ ways, and just one of them is native."
+   },
+   "setup": {
+    "answer": "7*5*3*1",
+    "mistakes": [
+     {
+      "expr": "8*7*6*5",
+      "why": "Once two cysteines are paired, both are used up. The choices go 7, 5, 3, 1."
+     },
+     {
+      "expr": "7*6*5*4",
+      "why": "Each bond takes away two cysteines, so the choices drop by two each time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       7,
+       5,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "id": "bch-protein-folding-3",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the four bonds formed purely at random, what percent of the molecules would have the native set? Use 105 ways.",
+   "stimulus": "protein-folding-s1",
+   "why": {
+    "correct": "$\\frac{1}{105} = 0.0095$, or 0.95%. That fits the activity of about 1% in the third sample."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      105
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 105,
+      "why": "That is the number of ways. Divide 1 by it for the share."
+     },
+     {
+      "value": 25,
+      "why": "Four bonds do not mean four ways. There are 105 ways to pair 8 cysteines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-4",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the trace of thiol reagent do in the last sample?",
+   "stimulus": "protein-folding-s1",
+   "options": [
+    "It opens the four disulfide bonds and then keeps them open for good",
+    "It lets wrong bonds open and close again until the native set is found",
+    "It unfolds the protein in the same way as the urea did before",
+    "It adds new cysteines to the chain, so that more pairs can form"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wrong pairs are shuffled until the most stable arrangement is reached.",
+    "options": [
+     "A trace is not enough for that, and the native protein has all four bonds.",
+     "Right: once the native set forms, its stable fold protects it.",
+     "Without urea, the chain is driven to fold.",
+     "The sequence does not change."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-5",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main conclusion from the second sample?",
+   "stimulus": "protein-folding-s1",
+   "options": [
+    "The chain holds all the information it needs to fold",
+    "Proteins fold without any help inside a crowded cell",
+    "Disulfide bonds form first and then decide the shape",
+    "Urea is needed to guide the chain to its shape"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sequence decides shape. How easily it gets there in a cell is another question.",
+    "options": [
+     "Right: nothing else was in the tube except salt, water and air.",
+     "This is one small protein in a dilute solution. A cell is a different place.",
+     "In urea the bonds formed first, and the result was nearly inactive.",
+     "The chain folded after the urea was gone."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-6",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The number of shapes is 3<sup>80</sup>. Write it as a power of 10: what is the exponent? Give one decimal place.",
+   "stimulus": "protein-folding-s2",
+   "why": {
+    "correct": "$\\log(3^{80}) = 80 \\times \\log 3 = 80 \\times 0.477 = 38.2$. So there are about $10^{38}$ shapes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "log10",
+       "args": [
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is 80 × 3. A power means multiplying 3 by itself 80 times."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "log10",
+         "args": [
+          80
+         ]
+        }
+       ]
+      },
+      "why": "That is the log of 80 to the power of 3. Here 3 is raised to the power of 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-7",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About how many years would it take to try all 10<sup>38.2</sup> shapes? Give the exponent of the power of 10.",
+   "stimulus": "protein-folding-s2",
+   "why": {
+    "correct": "Seconds: $10^{38.2} / 10^{13} = 10^{25.2}$. Years: $10^{25.2} / 10^{7.5} = 10^{17.7}$. The universe is about $10^{10}$ years old."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "log10",
+         "args": [
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        13,
+        {
+         "fn": "log10",
+         "args": [
+          32000000.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          {
+           "fn": "log10",
+           "args": [
+            3
+           ]
+          }
+         ]
+        },
+        13
+       ]
+      },
+      "why": "That is the number of seconds. Divide by the seconds in a year, 10 to the power of 7.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-8",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the right lesson from this estimate?",
+   "stimulus": "protein-folding-s2",
+   "options": [
+    "Proteins do not fold by themselves, so a template is needed",
+    "The native state is not the most stable shape of the chain",
+    "Real chains have one shape for each residue from the start",
+    "Folding is not a random search, because good contacts are kept"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of walking downhill in fog. You need no map to reach the valley.",
+    "options": [
+     "Many do fold by themselves in a tube. The search picture is what is wrong.",
+     "The estimate says nothing about which shape is most stable.",
+     "Unfolded chains move among very many shapes.",
+     "Right: each step that lowers the free energy makes the next one more likely."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-9",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the enzyme do so much worse in tube 2 than in tube 1?",
+   "stimulus": "protein-folding-s3",
+   "options": [
+    "Unfolded chains meet more often and clump before they fold",
+    "Each chain folds more slowly when there are many around it",
+    "The native state is less stable at the higher concentration",
+    "There is too little water in the tube for so many chains"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Folding is a race against clumping. Crowding helps the wrong side.",
+    "options": [
+     "Right: clumping needs two or more chains, and folding needs one.",
+     "The speed at which one chain folds hardly depends on the others.",
+     "Its stability is nearly the same. The chains never get there.",
+     "Water is in huge excess in both tubes."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-10",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare tubes 2, 3 and 4. What does ATP seem to do for the chaperonin?",
+   "stimulus": "protein-folding-s3",
+   "options": [
+    "It gives the enzyme the energy that it needs to stay in its native state",
+    "It unfolds clumps that have formed in the tube",
+    "It lets the chaperonin close, release the chain and start again",
+    "It is copied into the enzyme and repairs its sequence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "ATP pays for the cycle of holding and letting go. It does not pay for the shape.",
+    "options": [
+     "The native state is stable by itself, as tube 1 shows.",
+     "Without the chaperonin, ATP alone would not do so, and tube 3 shows a tight hold and not a clump.",
+     "Right: without ATP the chain is held and cannot fold, so activity is even lower than in tube 2.",
+     "ATP does not change the sequence of a protein."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-11",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the purpose of tube 5?",
+   "stimulus": "protein-folding-s3",
+   "options": [
+    "To show that ATP alone unfolds the enzyme",
+    "To show that not just any protein can help",
+    "To measure how fast the unrelated protein folds",
+    "To raise the concentration of the enzyme further"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A control answers the question \"would anything have worked?\"",
+    "options": [
+     "The activity is about the same as in tube 2, so nothing was unfolded by it.",
+     "Right: added protein with ATP gives the same poor result as nothing at all.",
+     "The activity of the enzyme is measured, not that of the other protein.",
+     "The enzyme is at the same high concentration as in tubes 2 to 4."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-12",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chaperonin uses 7 ATP in each round. A chain of 500 residues needs 6 rounds to fold. Building the chain cost about 4 ATP for each residue. What percent of the building cost does the folding help add?",
+   "why": {
+    "correct": "Help: $7 \\times 6 = 42$ ATP. Building: $4 \\times 500 = 2000$ ATP. $\\frac{42}{2000} = 2.1\\%$. That is cheap, compared with throwing the chain away."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the number of ATP. Compare it with the 2000 used to build the chain."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          7,
+          2000
+         ]
+        }
+       ]
+      },
+      "why": "That is one round. The chain needs 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-13",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein in blood is a tetramer. When it comes apart, its single chains can unfold and form amyloid. A drug binds tightly to the native tetramer. Why might this help a person with the disease?",
+   "options": [
+    "The drug dissolves amyloid fibers that have already formed",
+    "The drug speeds up the folding of new chains as they are made in the liver",
+    "The drug changes the sequence, so that the chains stop forming fibers",
+    "The drug holds the tetramer together, so fewer free chains form"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Steady the native state, and there is less unfolded chain to go wrong.",
+    "options": [
+     "It binds the tetramer, not the fibers.",
+     "It acts on the finished tetramer.",
+     "A small molecule does not change a sequence.",
+     "Right: binding steadies the native state, and fibers get less material. Tafamidis works in this way on transthyretin."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-14",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe an amyloid fiber.",
+   "why": {
+    "correct": "New copies add on at the ends, so a fiber can grow without limit."
+   },
+   "specific": {
+    "frame": "It is built from ___ of many copies of a protein. The strands run ___ the length of the fiber. Compared with the native protein, it often has more ___.",
+    "slots": {
+     "a": {
+      "label": "Built from",
+      "options": [
+       "β strands",
+       "α helices"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Even proteins that are rich in helices turn into strands when they form amyloid."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "across",
+       "along"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The strands lie like the rungs of a ladder. The hydrogen bonds run along the fiber."
+      }
+     },
+     "c": {
+      "label": "More of",
+      "options": [
+       "β sheet",
+       "disulfide bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amyloid does not need disulfide bonds."
+      }
+     }
+    },
+    "model": "It is built from β strands of many copies of a protein. The strands run across the length of the fiber. Compared with the native protein, it often has more β sheet."
+   }
+  },
+  {
+   "id": "bch-protein-folding-15",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about prions are right? Select all that apply.",
+   "options": [
+    "They are made of protein",
+    "They change the DNA of the cells they enter",
+    "They make normal copies of the same protein misfold",
+    "They are killed by the same treatment that kills most bacteria"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A prion passes on a shape, not a sequence.",
+    "options": [
+     "Right: no gene of their own has been found in them.",
+     "Not right: the sequence of the protein and its gene stay the same. The fold changes.",
+     "Right: that is how the wrong shape spreads.",
+     "Not right: prions resist ordinary cooking and many ways of cleaning."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-16",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At some concentration, clumping is 4 times as fast as folding for each unfolded chain. What percent of the chains fold at first, if these are the only two things that can happen?",
+   "why": {
+    "correct": "Out of every 5 chains that react, 1 folds and 4 clump: $\\frac{1}{5} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "1 to 4 is the ratio. The share is 1 out of 1 + 4."
+     },
+     {
+      "value": 80,
+      "why": "That is the share that clumps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-folding-17",
+   "unit": "protein-structure",
+   "topic": "protein-folding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an amyloid fiber, copies of a protein are stacked 4.7 Å apart. How many copies are in one stack that is 1.0 µm long? (1 µm is 10,000 Å.)",
+   "why": {
+    "correct": "$\\frac{10000}{4.7} = 2130$ copies in a single stack, although the fiber is far too small to see with the eye."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10000,
+      4.7
+     ]
+    },
+    "prob": false,
+    "tol": 15,
+    "mistakes": [
+     {
+      "value": 47000,
+      "why": "Divide the length by the spacing. Do not multiply."
+     }
+    ]
+   }
+  }
+ ]
+}

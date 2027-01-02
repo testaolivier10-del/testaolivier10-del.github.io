@@ -1,0 +1,72 @@
+{
+ "topic": "class-switch-recombination",
+ "hook": "Two people have antibodies with the very same arms, against the very same pollen. In one of them nothing happens. The other sneezes all spring. The difference lies in the stem.",
+ "prereq": [
+  {
+   "q": "What does AID do?",
+   "options": [
+    "It turns C into U in DNA",
+    "It joins V to D and J",
+    "It cuts peptides for MHC class II"
+   ],
+   "correct": 0,
+   "why": "It acts on DNA that is being transcribed.",
+   "review": "somatic-hypermutation"
+  },
+  {
+   "q": "What sets the class of an antibody?",
+   "options": [
+    "The constant region of its heavy chain",
+    "Its CDR loops",
+    "Its light chain"
+   ],
+   "correct": 0,
+   "why": "Classes are named after the heavy chain type.",
+   "review": "antibody-isotypes"
+  }
+ ],
+ "figure": {
+  "figure": "class-switch-recombination-loop",
+  "caption": "Follow the VDJ exon. It never changes, and its neighbor does."
+ },
+ "chain": [
+  {
+   "cause": "A helper T cell gives CD40 ligand",
+   "effect": "the B cell makes AID"
+  },
+  {
+   "cause": "A cytokine opens one constant region gene",
+   "effect": "RNA is made from its switch region, and AID gets in"
+  },
+  {
+   "cause": "Uracils in two switch regions become breaks",
+   "effect": "the ends are joined and the DNA between them is lost"
+  },
+  {
+   "cause": "The VDJ exon lies next to a new constant region gene",
+   "effect": "the same target is now met by IgG, IgA or IgE"
+  }
+ ],
+ "ideas": [
+  "Class switching changes the stem and keeps the arms.",
+  "It cuts DNA. Making IgM with IgD, or the secreted form, is a matter of RNA.",
+  "CD40 ligand says \"switch\". Cytokines say \"to this class\".",
+  "It goes one way: what is cut out is gone.",
+  "AID starts both class switching and hypermutation."
+ ],
+ "misconception": {
+  "wrong": "After class switching an antibody binds a different target.",
+  "right": "It binds the same target with the same arms. Its stem, and so its place and its tools, are new."
+ },
+ "check": [
+  "imm-class-switch-recombination-1",
+  "imm-class-switch-recombination-2",
+  "imm-class-switch-recombination-4",
+  "imm-class-switch-recombination-5",
+  "imm-class-switch-recombination-8",
+  "imm-class-switch-recombination-9",
+  "imm-class-switch-recombination-11",
+  "imm-class-switch-recombination-13"
+ ],
+ "summary": "Class switch recombination joins the VDJ exon of an activated B cell to a new constant region gene. CD40 ligand makes the cell produce AID, and a cytokine opens one gene. AID puts uracil into two switch regions, repair enzymes turn it into breaks, and the DNA between them is lost as a circle. The class changes to IgG, IgA or IgE, and the target stays the same."
+}

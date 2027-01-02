@@ -1,0 +1,72 @@
+{
+ "topic": "developmental-pathways",
+ "hook": "In the 1950s, sheep in Idaho gave birth to lambs with a single eye. The ewes had eaten corn lilies. Decades later the plant compound was found to block one protein, Smoothened. A drug with the same target is now used against a skin cancer.",
+ "prereq": [
+  {
+   "q": "What marks many proteins for the proteasome?",
+   "options": [
+    "A chain of ubiquitin",
+    "A sugar tree",
+    "A GTP"
+   ],
+   "correct": 0,
+   "why": "The Wnt path works by controlling this marking for one protein.",
+   "review": "proteasome"
+  },
+  {
+   "q": "If losing a protein switches a path on, what was its job?",
+   "options": [
+    "It was a brake",
+    "It carried the signal",
+    "It was the signal"
+   ],
+   "correct": 0,
+   "why": "You met this with PTEN and the TSC complex. Patched and APC are more examples.",
+   "review": "pi3k-akt"
+  }
+ ],
+ "figure": {
+  "figure": "developmental-pathways-wnt",
+  "caption": "Left: made and thrown away. Right: made and kept."
+ },
+ "chain": [
+  {
+   "cause": "No Wnt: the destruction complex marks β-catenin",
+   "effect": "it goes to the proteasome, and target genes stay off"
+  },
+  {
+   "cause": "Wnt binds its receptor",
+   "effect": "the complex is held back, and β-catenin builds up"
+  },
+  {
+   "cause": "Delta on one cell binds Notch on the next",
+   "effect": "Notch is cut, and its inner part goes to the nucleus"
+  },
+  {
+   "cause": "Hedgehog blocks Patched",
+   "effect": "Smoothened is free and turns target genes on"
+  }
+ ],
+ "ideas": [
+  "<b>Wnt</b> saves β-catenin from destruction.",
+  "<b>Notch</b> needs contact. γ-Secretase frees its inner part.",
+  "<b>Hedgehog</b> blocks Patched, which blocks Smoothened.",
+  "Lost brakes (APC, Patched) turn a path on without a signal.",
+  "A drug helps only if it acts at or below the fault."
+ ],
+ "misconception": {
+  "wrong": "A mutation that destroys a protein turns its path off.",
+  "right": "That depends on its job. Destroy a brake, such as APC or Patched, and the path turns on."
+ },
+ "check": [
+  "cel-developmental-pathways-1",
+  "cel-developmental-pathways-2",
+  "cel-developmental-pathways-3",
+  "cel-developmental-pathways-6",
+  "cel-developmental-pathways-8",
+  "cel-developmental-pathways-9",
+  "cel-developmental-pathways-12",
+  "cel-developmental-pathways-17"
+ ],
+ "summary": "Three short paths decide what many cells become. Wnt keeps β-catenin from being destroyed. Notch is cut when a neighbor touches it, and its inner part works in the nucleus. Hedgehog lifts the brake that Patched puts on Smoothened. Losing a brake turns a path on without any signal."
+}

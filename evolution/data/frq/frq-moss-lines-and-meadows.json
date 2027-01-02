@@ -1,0 +1,206 @@
+{
+ "id": "frq-moss-lines-and-meadows",
+ "type": "problem",
+ "points": 8,
+ "title": "Moss in the lab and in the meadow",
+ "units": [
+  "genetic-variation"
+ ],
+ "topics": [
+  "mutation-rates",
+  "measuring-variation",
+  "recombination-sex-variation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two studies of one moss",
+  "invented": true,
+  "text": "A team studies a haploid moss. In the lab, six lines are each kept for 100 generations by starting every generation from one spore picked at random. In each line, 4.0 × 10<sup>8</sup> sites are sequenced. In a meadow, they read a stretch of 1,000 bases from 4 plants.",
+  "table": {
+   "caption": "Results (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "New base changes in the six lab lines together",
+     "168"
+    ],
+    [
+     "Differences between meadow plants 1 and 2",
+     "0"
+    ],
+    [
+     "1 and 3; 1 and 4",
+     "4; 5"
+    ],
+    [
+     "2 and 3; 2 and 4",
+     "4; 5"
+    ],
+    [
+     "3 and 4",
+     "3"
+    ],
+    [
+     "Haplotypes at two sites in 90 meadow plants",
+     "<i>AB</i> 41, <i>Ab</i> 22, <i>ab</i> 27"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the mutation rate per site per generation. You may type it as 1.2e-9.",
+   "rubric": [
+    {
+     "point": "Divides 168 by lines × generations × sites: 6 × 100 × 4.0 × 10<sup>8</sup>.",
+     "accept": [
+      "2.4 × 10<sup>11</sup> chances in the bottom"
+     ]
+    },
+    {
+     "point": "7.0 × 10<sup>−10</sup> per site per generation.",
+     "accept": [
+      "7e-10"
+     ]
+    }
+   ],
+   "sample": "The number of chances is $6 \\times 100 \\times 4.0 \\times 10^8 = 2.4 \\times 10^{11}$. The rate is $\\frac{168}{2.4 \\times 10^{11}} = 7.0 \\times 10^{-10}$ per site per generation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       168,
+       240000000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         168,
+         40000000000.0
+        ]
+       },
+       "why": "You left out the six lines. The 168 changes come from all of them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why each generation was started from one random spore, and say what kind of mutation the lab count still misses.",
+   "rubric": [
+    {
+     "point": "With one random parent, selection has little chance to remove or spread mutations.",
+     "accept": [
+      "chance, not fitness, decides what is passed on"
+     ]
+    },
+    {
+     "point": "Mutations that kill or sterilize the moss are not counted.",
+     "accept": [
+      "lethal mutations"
+     ]
+    }
+   ],
+   "sample": "With one spore picked at random, a harmful mutation is as likely to be passed on as any other, so the count shows mutations as they arise. Lethal mutations are still missed, because a line that carries one leaves no plant to sequence."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the nucleotide diversity of the meadow plants.",
+   "rubric": [
+    {
+     "point": "Average differences per pair: 21/6 = 3.5.",
+     "accept": [
+      "3.5 differences"
+     ]
+    },
+    {
+     "point": "Divides by 1,000 sites: 0.0035.",
+     "accept": [
+      "3.5 × 10<sup>−3</sup>"
+     ]
+    }
+   ],
+   "sample": "There are six pairs. $\\frac{0 + 4 + 5 + 4 + 5 + 3}{6} = 3.5$ differences per pair. Per site: $\\frac{3.5}{1000} = 0.0035$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         21,
+         6
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           21,
+           5
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "The pair with no differences counts too. Divide by six pairs."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What do the two-site haplotypes suggest about recombination between these sites? State one assumption.",
+   "rubric": [
+    {
+     "point": "Three of the four possible combinations are present, so there is no sign of recombination between the sites.",
+     "accept": [
+      "aB is missing",
+      "fails to show all four gametes"
+     ]
+    },
+    {
+     "point": "Assumes that each variant arose by a single mutation, or notes that a missing type may be too rare to be sampled.",
+     "accept": [
+      "no repeated mutation",
+      "limited sample"
+     ]
+    }
+   ],
+   "sample": "<i>aB</i> is missing, and two mutations on one history can make three combinations without recombination. So the data give no sign of it. This assumes that each site mutated once. Recombination may still have happened if <i>aB</i> is rare and was not sampled."
+  }
+ ]
+}

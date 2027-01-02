@@ -1,0 +1,71 @@
+{
+ "topic": "selective-precipitation",
+ "hook": "A drum of waste from a plating shop holds iron, copper and magnesium, all dissolved in the same green liquid. You can pull them out one at a time with nothing more than a base and a pH meter.",
+ "prereq": [
+  {
+   "q": "What is the molar solubility of a salt MX with <i>K</i><sub>sp</sub> = 1.0 × 10<sup>−10</sup>?",
+   "options": [
+    "1.0 × 10<sup>−5</sup> M",
+    "5.0 × 10<sup>−11</sup> M",
+    "1.0 × 10<sup>−10</sup> M"
+   ],
+   "correct": 0,
+   "why": "One of each ion: <i>s</i> = √<i>K</i><sub>sp</sub>.",
+   "review": "solubility-product"
+  },
+  {
+   "q": "For any reaction, <i>Q</i> is larger than <i>K</i>. Which way does it go?",
+   "options": [
+    "Toward reactants",
+    "Toward products",
+    "Neither way"
+   ],
+   "correct": 0,
+   "why": "It shifts until <i>Q</i> equals <i>K</i>.",
+   "review": "reaction-quotient"
+  }
+ ],
+ "figure": {
+  "figure": "selective-precipitation-ph",
+  "caption": "Each metal hydroxide has its own pH window."
+ },
+ "chain": [
+  {
+   "cause": "You mix two solutions",
+   "effect": "<i>Q</i> for each possible solid takes a value"
+  },
+  {
+   "cause": "<i>Q</i> passes <i>K</i><sub>sp</sub>",
+   "effect": "that solid begins to form"
+  },
+  {
+   "cause": "One solid has a much smaller <i>K</i><sub>sp</sub>",
+   "effect": "its ion leaves first, and you can filter it off"
+  },
+  {
+   "cause": "An acid or a complex ion uses up one of the dissolved ions",
+   "effect": "<i>Q</i> falls below <i>K</i><sub>sp</sub>, and the solid dissolves"
+  }
+ ],
+ "ideas": [
+  "<b>Test:</b> <i>Q</i> &gt; <i>K</i><sub>sp</sub>, solid forms. <i>Q</i> &lt; <i>K</i><sub>sp</sub>, none. Use concentrations <i>after</i> mixing.",
+  "<b>To begin precipitation:</b> put the known ion into <i>K</i><sub>sp</sub> and solve for the other.",
+  "<b>Acid</b> dissolves salts whose anion is a base: OH<sup>−</sup>, CO<sub>3</sub><sup>2−</sup>, F<sup>−</sup>, PO<sub>4</sub><sup>3−</sup>.",
+  "<b>Complex ions</b> dissolve solids: <i>K</i> = <i>K</i><sub>sp</sub> × <i>K</i><sub>f</sub>."
+ ],
+ "misconception": {
+  "wrong": "When a precipitate forms, all of that ion has left the solution.",
+  "right": "A little always stays: enough to keep the ion product equal to <i>K</i><sub>sp</sub>."
+ },
+ "check": [
+  "gch-selective-precipitation-1",
+  "gch-selective-precipitation-2",
+  "gch-selective-precipitation-3",
+  "gch-selective-precipitation-5",
+  "gch-selective-precipitation-8",
+  "gch-selective-precipitation-11",
+  "gch-selective-precipitation-14",
+  "gch-selective-precipitation-17"
+ ],
+ "summary": "Compare <i>Q</i> with <i>K</i><sub>sp</sub> to see whether a solid forms. Ions with very different <i>K</i><sub>sp</sub> values can be taken out one at a time. Anything that uses up a dissolved ion, such as acid or a complex ion, makes the solid dissolve."
+}

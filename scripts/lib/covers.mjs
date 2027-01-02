@@ -20,6 +20,22 @@ export const COVERS = {
   apmicro: { t1: 'AP®', t2: 'Microeconomics', hand: 'every curve, every area' },
   aphug: { t1: 'AP® Human', t2: 'Geography', hand: 'every model, every scale' },
   genetics: { t1: 'College', t2: 'Genetics', hand: 'work every cross yourself' },
+  nutrition: { t1: 'College', t2: 'Nutrition', hand: 'what does it do in the body?' },
+  developmentalpsychology: { t1: 'College', t2: 'Developmental Psychology', hand: 'from first breath to last' },
+  sociology: { t1: 'College', t2: 'Sociology', hand: 'zoom out and look again' },
+  intropsychology: { t1: 'College', t2: 'Introductory Psychology', hand: 'why did they do that?' },
+  collegecalculus: { t1: 'College', t2: 'Calculus', hand: 'one small step at a time' },
+  generalbiology: { t1: 'College', t2: 'General Biology', hand: 'from atoms to ecosystems' },
+  immunology: { t1: 'College', t2: 'Immunology', hand: 'know who does what' },
+  biostatistics: { t1: 'College', t2: 'Biostatistics', hand: 'what does the data say?' },
+  humanphysiology: { t1: 'College', t2: 'Human Physiology', hand: 'follow the feedback loop' },
+  ecology: { t1: 'College', t2: 'Ecology', hand: 'everything is connected' },
+  evolution: { t1: 'College', t2: 'Evolution', hand: 'follow the branches back' },
+  collegephysics: { t1: 'College', t2: 'Physics', hand: 'draw it, then solve it' },
+  generalchemistry: { t1: 'College', t2: 'General Chemistry', hand: 'every step, every unit' },
+  cellbiology: { t1: 'College', t2: 'Cell and Molecular Biology', hand: 'every experiment tells a story' },
+  microbiology: { t1: 'College', t2: 'Microbiology', hand: 'meet the unseen majority' },
+  biochemistry: { t1: 'College', t2: 'Biochemistry', hand: 'follow every electron' },
 };
 
 /* The banner over a course home's hero. Decorative: the course is named by the

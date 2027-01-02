@@ -263,3 +263,15 @@
 .ecv-axn{fill:#fff;}
 @media (max-width:640px){ .ecv-lines .tk2-cause{flex:1 1 100%;} }
 .ecv .ec-sunic circle{fill:#F6C343;} .ecv .ec-sunic line{stroke:#F6C343;stroke-width:2;stroke-linecap:round;}
+
+/* 2026-12-27, the look (docs/scene-fx.md): scenery from scene-fx.js, a real Earth (scripts/scene-art/globe.py) */
+.ecv-svg .ecv-sunl{fill:#7A4A00;font-weight:900;}
+.ecv-eshade{fill:#04101F;opacity:.68;}
+.ecv-dusk{filter:brightness(.42) saturate(.7);}
+.ecv-haze{fill:#8FB2CC;opacity:.55;} :root[data-theme="dark"] .ecv-haze{fill:#3F607C;}
+.ecv-gully{fill:none;stroke:#000;stroke-opacity:.13;stroke-width:3;stroke-linecap:round;}
+.ecv-air2{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:3;stroke-linecap:round;stroke-dasharray:8 18;}
+.ecv-air2.is-on{stroke:#FFF1C2;stroke-opacity:1;stroke-width:4.5;}
+.ecv-gust{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:16 28;}
+.ecv-gust.is-on{stroke:#FFF1C2;stroke-opacity:.95;stroke-width:2.4;}
+.ecv-parcel .ecv-halo{fill:#fff;stroke:none;fill-opacity:.35;}

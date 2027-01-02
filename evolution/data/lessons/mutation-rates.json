@@ -1,0 +1,71 @@
+{
+ "topic": "mutation-rates",
+ "hook": "In 1943, Salvador Luria and Max Delbrück grew bacteria in many small tubes and then met them all with the same virus. Most tubes had few resistant cells. A few had hundreds. That uneven result told them when the mutations had happened.",
+ "prereq": [
+  {
+   "q": "What does \"mutations are random\" mean?",
+   "options": [
+    "They do not arise because they are useful",
+    "They have no physical or chemical cause",
+    "They are equally likely at each base"
+   ],
+   "correct": 0,
+   "why": "Random is about usefulness. Causes exist, and some sites mutate more than others.",
+   "review": "mutation-types"
+  },
+  {
+   "q": "Among new mutations with a clear effect, most are",
+   "options": [
+    "harmful",
+    "helpful",
+    "synonymous"
+   ],
+   "correct": 0,
+   "why": "A random change to a working system more often does harm.",
+   "review": "mutation-types"
+  }
+ ],
+ "figure": {
+  "figure": "mutation-rates-early-late",
+  "caption": "Both tubes had exactly one mutation. The count of mutant cells depends on when it happened."
+ },
+ "chain": [
+  {
+   "cause": "A cell copies its genome",
+   "effect": "a few bases per billion copied are wrong"
+  },
+  {
+   "cause": "Repair fixes most of the errors",
+   "effect": "the rest become new mutations"
+  },
+  {
+   "cause": "A mutant cell divides",
+   "effect": "its descendants all carry the mutation"
+  },
+  {
+   "cause": "Lines are kept without selection and sequenced",
+   "effect": "the changes counted, divided by the chances, give the rate"
+  }
+ ],
+ "ideas": [
+  "Rate = new changes / (lines × generations × sites).",
+  "Per genome = rate per site × number of sites.",
+  "In a fluctuation test, the share of empty tubes is $e^{-m}$, so $m = -\\ln(\\text{share empty})$.",
+  "Per site rates are tiny. Large populations and large genomes still make many new mutations."
+ ],
+ "misconception": {
+  "wrong": "The virus made some of the bacteria resistant.",
+  "right": "The resistant cells were there before the virus arrived. If the virus had caused resistance, all tubes would have had similar counts."
+ },
+ "check": [
+  "evo-mutation-rates-1",
+  "evo-mutation-rates-2",
+  "evo-mutation-rates-3",
+  "evo-mutation-rates-6",
+  "evo-mutation-rates-7",
+  "evo-mutation-rates-9",
+  "evo-mutation-rates-10",
+  "evo-mutation-rates-11"
+ ],
+ "summary": "A mutation rate is new changes per site or per genome in a stated time. Mutation accumulation experiments count changes while selection is kept weak. Fluctuation tests show that mutants arise before they are needed, and give a rate from the share of tubes with none. Rates differ among sites, genotypes and species."
+}

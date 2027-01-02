@@ -1,0 +1,17 @@
+{
+ "repeated-measures-anova": {
+  "def": "An ANOVA for a study in which each person or animal is measured under every condition. Each subject acts as a block."
+ },
+ "within-subject-factor": {
+  "def": "A factor whose levels are all met by each subject. A between-subjects factor gives each subject just one level."
+ },
+ "sphericity": {
+  "def": "The condition that the differences between any two conditions vary by the same amount. Repeated measures ANOVA assumes it when there are three or more conditions."
+ },
+ "greenhouse-geisser": {
+  "def": "A correction for missing sphericity. It multiplies both degrees of freedom by a number, epsilon, between 1/(k − 1) and 1, which makes the p-value larger."
+ },
+ "friedman-test": {
+  "def": "The rank version of repeated measures ANOVA. Rank the conditions within each subject, then compare the rank sums of the conditions."
+ }
+}

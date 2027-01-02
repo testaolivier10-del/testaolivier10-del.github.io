@@ -1,0 +1,56 @@
+<p>What about $\sum \frac{n^3}{2^n}$ or $\sum \frac{100^n}{n!}$? A direct comparison is possible but fussy, and the integral of a factorial does not exist. These series have something in common, though. From one term to the next, a lot cancels. The ratio test makes use of that.</p>
+
+<h2>Almost geometric</h2>
+<p>In a geometric series the quotient of neighboring terms is always $r$. Take $a_n = n(0.8)^n$ instead. The quotient is</p>
+<p>$$\frac{a_{n+1}}{a_n} = 0.8 \cdot \frac{n + 1}{n}$$</p>
+<p>It is 1.6 at the start, 0.96 at $n = 5$, and then it goes to 0.8. So this series is not geometric, but far out it behaves almost like one with the ratio 0.8.</p>
+<figure id="fig-ceiling" data-fig="ratio-test-ceiling"><figcaption>From n = 8 on the ratios are at most 0.9. So the terms lie below a geometric series with the ratio 0.9, and that one has a finite sum.</figcaption></figure>
+<p>That is the whole proof. If the ratios go to a number $L \lt 1$, choose a number $r$ between $L$ and 1. From some place on, all ratios are below $r$. So the terms stay under a geometric series, and direct comparison gives convergence. If the ratios go to $L \gt 1$, then from some place on each term is larger than the one before. Such terms do not go to 0.</p>
+<p>This is the <b>ratio test</b>. Let $L = \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|$, with all $a_n \ne 0$.</p>
+<table class="compare">
+<thead><tr><th>Limit</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>$L \lt 1$ (also $L = 0$)</th><td>$\sum a_n$ converges absolutely</td></tr>
+<tr><th>$L \gt 1$ (also $L = \infty$)</th><td>$\sum a_n$ diverges</td></tr>
+<tr><th>$L = 1$</th><td>silent: use another test</td></tr>
+</tbody>
+</table>
+
+<h2>How to work it out</h2>
+<p>When do you think of this test? When the term contains a factorial, or a number raised to the power $n$. Those are the things that cancel when you divide neighbors.</p>
+<p>Write $a_{n+1}$ by replacing <i>each</i> $n$ with $n + 1$. Do not divide by a fraction; multiply by its reciprocal. Then put things of the same kind together: powers with powers, factorials with factorials.</p>
+<div class="worked">
+<p><b>Worked problem: a power against an exponential.</b> Does $\sum_{n=1}^\infty (-1)^n\frac{n^3}{2^n}$ converge?</p>
+<p><b>1. Ratio without signs:</b> $\frac{(n + 1)^3}{2^{n+1}} \cdot \frac{2^n}{n^3}$.</p>
+<p><b>2. Sort:</b> $\left(\frac{n + 1}{n}\right)^3 \cdot \frac{1}{2}$.</p>
+<p><b>3. Limit:</b> $1^3 \cdot \frac{1}{2} = \frac{1}{2}$.</p>
+<p><b>4. Conclusion:</b> $\frac{1}{2} \lt 1$, so the series converges absolutely.</p>
+</div>
+<p>Look at step 2 again. The power of $n$ always gives a factor that goes to 1. So $n^3$, $n^{50}$ or $\sqrt{n}$ make no difference to the limit. Only exponentials and factorials count.</p>
+<div class="worked">
+<p><b>Worked problem: factorials.</b> Does $\sum_{n=1}^\infty \frac{(n!)^2 \cdot 5^n}{(2n)!}$ converge?</p>
+<p><b>1. The new factors:</b> $(n + 1)! = (n + 1)\,n!$ and $(2n + 2)! = (2n + 2)(2n + 1)(2n)!$. Note that there are two of them below.</p>
+<p><b>2. Ratio:</b> $\frac{(n + 1)^2 \cdot 5}{(2n + 2)(2n + 1)}$. Everything else cancels.</p>
+<p><b>3. Limit:</b> $\frac{5n^2}{4n^2} \to \frac{5}{4}$.</p>
+<p><b>4. Conclusion:</b> $\frac{5}{4} \gt 1$, so the series diverges. With $3^n$ in place of $5^n$ the limit would be $\frac{3}{4}$, and it would converge.</p>
+</div>
+
+<h2>When the limit is 1</h2>
+<figure id="fig-limits" data-fig="ratio-test-limits"><figcaption>For 1/n the ratios go to 1. The first ratio of another series may be 2, and still they go to 0. Only the far end counts.</figcaption></figure>
+<p>For the harmonic series the ratios are $\frac{n}{n + 1} \to 1$. For $\sum \frac{1}{n^2}$ they are $\frac{n^2}{(n + 1)^2} \to 1$. The first series diverges, the second converges. So in this <b>borderline case</b> the test cannot help. All p-series are of this kind, and so are all terms that are built only from sums, products, quotients and roots of powers of $n$. You can see it in advance: no factorial, no $n$ in an exponent, no ratio test. Compare such a series with a p-series.</p>
+<p>Notice that for the harmonic series <i>each</i> ratio is less than 1. That is not enough. The ratios have to stay away from 1, and that is what a limit below 1 guarantees.</p>
+
+<h2>What is still missing?</h2>
+<p>The geometric ceiling also tells you how good a partial sum is. Suppose that from the first missing term on, all ratios are at most $r \lt 1$. Then the rest is at most this term divided by $1 - r$. For $\sum n(0.8)^n$ add 30 terms. The first missing one is $31(0.8)^{31} \approx 0.031$, and from there on the ratios are at most 0.826. So the rest is at most $\frac{0.031}{0.174} \approx 0.18$. The whole sum is 20, so 30 terms already give it to within one percent. Series that pass the ratio test are easy to add up, and the smaller the limit is, the faster it goes.</p>
+
+<h2>A look ahead</h2>
+<p>If the terms contain a variable, the limit does too. For $\sum \frac{x^n}{n \cdot 3^n}$ the ratios go to $\frac{|x|}{3}$ in size. So the series converges for $|x| \lt 3$ and diverges for $|x| \gt 3$. At $x = 3$ and $x = -3$ the test is silent, and you have to look at each one separately. That will be a standard task in the next chapter.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the quotient upside down.</b> The next term goes on top.</li>
+<li><b>Writing $(2n + 1)!$ for the next $(2n)!$.</b> Replace $n$ by $n + 1$: $2(n + 1) = 2n + 2$.</li>
+<li><b>Reading $L = 1$ as convergence.</b> It means "try something else".</li>
+<li><b>Taking $L$ for the sum.</b> It is the limit of ratios.</li>
+<li><b>Using the test on $\frac{n + 1}{n^3 + 2}$.</b> You will get 1 after a lot of work.</li>
+</ul>

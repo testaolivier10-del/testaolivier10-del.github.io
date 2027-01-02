@@ -1,0 +1,768 @@
+{
+ "stimuli": {
+  "eukaryotic-transcription-s1": {
+   "kind": "quantitative",
+   "title": "Three peaks of polymerase",
+   "text": "Proteins from animal nuclei are separated on a column. RNA polymerase activity comes off in three peaks. Each peak is tested with α-amanitin.",
+   "invented": true,
+   "table": {
+    "caption": "Activity left with α-amanitin (invented data for practice)",
+    "cols": [
+     "Peak",
+     "No toxin (%)",
+     "1 µg/mL (%)",
+     "100 µg/mL (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "100",
+      "98",
+      "95"
+     ],
+     [
+      "2",
+      "100",
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "100",
+      "92",
+      "6"
+     ]
+    ]
+   }
+  },
+  "eukaryotic-transcription-s2": {
+   "kind": "quantitative",
+   "title": "Leaving out one part at a time",
+   "text": "A promoter with a TATA box is cut 400 base pairs after the start site. Purified factors, RNA polymerase II and nucleotides are added, and the RNA of 400 nucleotides is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Run-off transcription with purified factors (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "400-nucleotide RNA (% of full set)"
+    ],
+    "rows": [
+     [
+      "Full set",
+      "100"
+     ],
+     [
+      "No TFIID",
+      "1"
+     ],
+     [
+      "No TFIIB",
+      "2"
+     ],
+     [
+      "No TFIIH",
+      "3"
+     ],
+     [
+      "Full set + 1 µg/mL α-amanitin",
+      "1"
+     ],
+     [
+      "Full set, TATA box changed",
+      "6"
+     ],
+     [
+      "No TFIIH, DNA already opened at the start site",
+      "88"
+     ]
+    ]
+   }
+  },
+  "eukaryotic-transcription-s3": {
+   "kind": "quantitative",
+   "title": "Who has to come first?",
+   "text": "Promoter DNA is fixed to beads. Proteins are added, the beads are washed, and whatever still holds on to the DNA is identified.",
+   "invented": true,
+   "table": {
+    "caption": "Binding to promoter DNA on beads (invented data for practice)",
+    "cols": [
+     "Proteins added",
+     "Proteins left on the DNA"
+    ],
+    "rows": [
+     [
+      "TFIIB",
+      "None"
+     ],
+     [
+      "RNA polymerase II + TFIIF",
+      "None"
+     ],
+     [
+      "TFIID",
+      "TFIID"
+     ],
+     [
+      "TFIID + TFIIB",
+      "TFIID, TFIIB"
+     ],
+     [
+      "TFIID + RNA polymerase II + TFIIF",
+      "TFIID"
+     ],
+     [
+      "TFIID + TFIIB + RNA polymerase II + TFIIF",
+      "All four"
+     ]
+    ]
+   }
+  },
+  "eukaryotic-transcription-s4": {
+   "kind": "quantitative",
+   "title": "Phosphates on the tail",
+   "text": "Antibodies tell apart RNA polymerase II with phosphate on serine 5 of its tail repeats, and with phosphate on serine 2. The amounts are measured at three places along one active gene.",
+   "invented": true,
+   "table": {
+    "caption": "RNA polymerase II along a gene (relative amounts) (invented data for practice)",
+    "cols": [
+     "Place",
+     "All RNA polymerase II",
+     "With serine 5 phosphate",
+     "With serine 2 phosphate"
+    ],
+    "rows": [
+     [
+      "Near the start",
+      "100",
+      "90",
+      "4"
+     ],
+     [
+      "Middle",
+      "20",
+      "8",
+      "12"
+     ],
+     [
+      "Near the end",
+      "22",
+      "4",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-eukaryotic-transcription-1",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which peak holds RNA polymerase II?",
+   "stimulus": "eukaryotic-transcription-s1",
+   "options": [
+    "Peak 1, because the toxin barely touches its activity",
+    "Peak 2, which a low dose shuts down",
+    "Peak 3, because it falls at the high dose",
+    "Peaks 2 and 3 together, since both are blocked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The dose at which a drug works can tell similar enzymes apart.",
+    "options": [
+     "That is the pattern of RNA polymerase I, which resists the toxin.",
+     "Right: RNA polymerase II is by far the most sensitive of the three.",
+     "That is the pattern of RNA polymerase III.",
+     "At 1 µg/mL one is dead and the other is nearly untouched, so they are different enzymes."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-2",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In untreated nuclei, 60% of new RNA comes from the enzyme in peak 1, 30% from peak 2 and 10% from peak 3. What percent of new RNA is still made at 1 µg/mL?",
+   "stimulus": "eukaryotic-transcription-s1",
+   "why": {
+    "correct": "$60 \\times 0.98 + 30 \\times 0.02 + 10 \\times 0.92 = 58.8 + 0.6 + 9.2 = 68.6\\%$. Most RNA by mass is rRNA, so the total falls by less than a third even though mRNA synthesis has stopped."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        0.98
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        0.02
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        0.92
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        98,
+        2,
+        92
+       ]
+      },
+      "why": "That is a plain average of the three. Weight each enzyme by its share of the RNA."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          0.95
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          0.01
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          0.06
+         ]
+        }
+       ]
+      },
+      "why": "Those are the values at 100 µg/mL. The question asks about 1 µg/mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-3",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells are treated with a dose that acts like 1 µg/mL. Which new RNA disappears first?",
+   "stimulus": "eukaryotic-transcription-s1",
+   "options": [
+    "The large rRNAs",
+    "The transfer RNAs",
+    "5S rRNA",
+    "The mRNAs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Existing mRNA is still translated for a while. Then proteins with short lives run out, and the cell fails.",
+    "options": [
+     "RNA polymerase I makes them, and it is not affected.",
+     "RNA polymerase III makes them, and it keeps over 90% of its activity.",
+     "This small rRNA also comes from RNA polymerase III.",
+     "Right: RNA polymerase II makes them, and it is almost fully blocked."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-4",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell line is found that keeps growing in 1 µg/mL α-amanitin. It has one changed amino acid in the largest subunit of RNA polymerase II. What does this show?",
+   "stimulus": "eukaryotic-transcription-s1",
+   "options": [
+    "Blocking this one enzyme is how the toxin stops growth",
+    "The toxin does not reach the nucleus of any cell line",
+    "RNA polymerase I now makes the mRNA instead",
+    "RNA polymerase II is not needed in these cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resistance that comes with a change in one protein points to that protein as the target.",
+    "options": [
+     "Right: when the enzyme can no longer be blocked, the cells grow. So the other effects at this dose do not matter much.",
+     "It stops the usual cells at this dose, so it gets in.",
+     "The change is in RNA polymerase II, which is still there and working.",
+     "They still need mRNA. Their version of the enzyme just resists the toxin."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-5",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The same DNA is cut 260 base pairs after the start site instead. How long is the run-off RNA, in nucleotides?",
+   "stimulus": "eukaryotic-transcription-s2",
+   "why": {
+    "correct": "The enzyme starts at the same place and falls off the cut end, so the RNA is 260 nucleotides long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      260,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That was the length with the first cut. The RNA ends where the DNA ends."
+     },
+     {
+      "value": 140,
+      "why": "That is the piece that was cut away. Count from the start site to the new end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-6",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the reaction with α-amanitin for?",
+   "stimulus": "eukaryotic-transcription-s2",
+   "options": [
+    "It tests how much of this toxin a living cell can survive",
+    "It shows that TFIID binds the toxin",
+    "It confirms that RNA polymerase II made the RNA",
+    "It shows that the toxin cuts the DNA template"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The control answers the question \"is this the enzyme I think it is?\"",
+    "options": [
+     "There are no cells in the tube.",
+     "Nothing in the table shows where the toxin binds.",
+     "Right: this dose blocks RNA polymerase II, and the band vanishes. Another polymerase would have kept working.",
+     "The toxin blocks the enzyme. Cut DNA would give shorter RNA, not less of it."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-7",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare the two reactions without TFIIH. What job of TFIIH do they reveal?",
+   "stimulus": "eukaryotic-transcription-s2",
+   "options": [
+    "It brings RNA polymerase II to the TATA box",
+    "It opens the DNA at the start site",
+    "It joins the RNA nucleotides into one long chain",
+    "It cuts the DNA 400 base pairs from the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If doing a protein's job by hand removes the need for it, you have found the job.",
+    "options": [
+     "Without it, RNA is made well on opened DNA, so the polymerase was brought there anyway.",
+     "Right: when the DNA is already open, TFIIH is hardly needed for this test.",
+     "RNA polymerase II does this, and 88% is made without TFIIH.",
+     "The cut is made by the experimenter before the test."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-8",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect if both the TATA box were changed and TFIID were left out?",
+   "stimulus": "eukaryotic-transcription-s2",
+   "options": [
+    "About 106%, because the two effects cancel",
+    "About 50%, halfway between the two losses",
+    "About 7%, the two values in the table added together",
+    "About 1%, because TFIID is the part that uses the box"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The box and the protein that reads it belong to the same step, so losing both is about as bad as losing the protein.",
+    "options": [
+     "Each change lowers the RNA. Two losses do not make a gain.",
+     "Nothing in the test averages the effects.",
+     "The values are what is left. Losing two parts cannot leave more than losing one.",
+     "Right: without TFIID almost nothing is made, and the box has nothing left to do."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-9",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what order do the proteins join?",
+   "stimulus": "eukaryotic-transcription-s3",
+   "options": [
+    "TFIID, then TFIIB, then the polymerase with TFIIF",
+    "The polymerase with TFIIF, then TFIIB, then TFIID",
+    "TFIIB, then TFIID, then the polymerase with TFIIF",
+    "TFIID, then the polymerase with TFIIF, then TFIIB"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leave each protein out in turn, and see which others fail to stay.",
+    "options": [
+     "Right: each one stays on the DNA when the ones before it are there, and is washed away otherwise.",
+     "The polymerase with TFIIF does not stay on the DNA without the others.",
+     "TFIIB alone is washed away.",
+     "With TFIID but no TFIIB, the polymerase is washed away."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-10",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which extra bead test best shows that TFIID holds the TATA box and does not just stick to any DNA?",
+   "stimulus": "eukaryotic-transcription-s3",
+   "options": [
+    "Add twice as much TFIID to the same beads",
+    "Leave out the washing step",
+    "Use beads whose DNA has a changed TATA box",
+    "Use beads that carry TFIIB and no DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To test sequence, change the sequence and keep the rest.",
+    "options": [
+     "More of the protein would bind either way.",
+     "Then loose proteins would stay as well, and the test would say less.",
+     "Right: if TFIID needs the box, little of it stays on the changed DNA.",
+     "That tests whether the two proteins touch, not what TFIID reads in the DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-11",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table suggest about TFIIB?",
+   "stimulus": "eukaryotic-transcription-s3",
+   "options": [
+    "It opens the DNA for the polymerase",
+    "It links TFIID to RNA polymerase II",
+    "It carries phosphates to the polymerase",
+    "It competes with TFIID for the same DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A bridge depends on one partner and is needed by the next.",
+    "options": [
+     "Nothing in this test measures opening.",
+     "Right: it needs TFIID to stay on the DNA, and the polymerase needs TFIIB.",
+     "No phosphates are measured here.",
+     "Then adding TFIIB would push TFIID off. Both stay."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-12",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RNA polymerase II near the end of the gene carries serine 2 phosphate?",
+   "stimulus": "eukaryotic-transcription-s4",
+   "why": {
+    "correct": "$\\frac{20}{22} = 91\\%$. Near the start it is 4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the amount, not the share. Divide by all the polymerase at that place, 22."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        100
+       ]
+      },
+      "why": "You divided by the amount near the start. Use the amount near the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-13",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which story fits the three rows?",
+   "stimulus": "eukaryotic-transcription-s4",
+   "options": [
+    "The tail loses its phosphates as the enzyme moves along",
+    "Serine 2 is marked at the start and serine 5 later on",
+    "Two different enzymes copy the two ends of the gene",
+    "Serine 5 is marked at the start and serine 2 later on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pattern on the tail tells other proteins how far along the enzyme is.",
+    "options": [
+     "Serine 2 phosphate rises along the gene.",
+     "The order is the other way round: serine 5 is high near the start.",
+     "One enzyme copies the whole gene. Its tail changes on the way.",
+     "Right: serine 5 phosphate falls along the gene while serine 2 phosphate rises."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-14",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The gene has 100 units of polymerase near its start and about 20 in the middle. What is the most likely reason?",
+   "stimulus": "eukaryotic-transcription-s4",
+   "options": [
+    "Most of the enzymes run backward from the start",
+    "The antibody fails to detect polymerase in the middle of a gene",
+    "Many enzymes wait just after the start before moving on",
+    "The middle of the gene holds less DNA to copy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Crowding means slow passage. Cars also pile up where they have to wait.",
+    "options": [
+     "Then they would be found before the start, and transcription has one direction from here.",
+     "It detects 20 units there, so it works.",
+     "Right: at many animal genes the enzyme pauses 20 to 60 nucleotides in, so it piles up there.",
+     "Every stretch of the gene has one DNA. The number of enzymes on it differs."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-15",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about the three nuclear RNA polymerases.",
+   "why": {
+    "correct": "I, II, III: rRNA, mRNA, transfer RNA. The numbers follow the order in which they came off the column."
+   },
+   "specific": {
+    "frame": "RNA polymerase ___ makes the large rRNAs. RNA polymerase ___ makes mRNA. RNA polymerase ___ makes transfer RNA.",
+    "slots": {
+     "a": {
+      "label": "Large rRNAs",
+      "options": [
+       "I",
+       "II",
+       "III"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one makes mRNA.",
+       "2": "This one makes tRNA and the small 5S rRNA."
+      }
+     },
+     "b": {
+      "label": "mRNA",
+      "options": [
+       "II",
+       "I",
+       "III"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one works in the nucleolus on the large rRNAs.",
+       "2": "This one makes short RNAs such as transfer RNA."
+      }
+     },
+     "c": {
+      "label": "Transfer RNA",
+      "options": [
+       "III",
+       "I",
+       "II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one makes the large rRNAs.",
+       "2": "This one makes mRNA."
+      }
+     }
+    },
+    "model": "RNA polymerase I makes the large rRNAs. RNA polymerase II makes mRNA. RNA polymerase III makes transfer RNA."
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-16",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The tail of human RNA polymerase II has 52 repeats of seven amino acids. Each repeat has serines at positions 2, 5 and 7. If all 52 repeats matched this pattern, how many serines could take a phosphate?",
+   "why": {
+    "correct": "$52 \\times 3 = 156$. In real life some repeats differ a little from the pattern."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      52,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        52,
+        7
+       ]
+      },
+      "why": "That is the number of amino acids in the tail, 364. Count three serines in each repeat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-17",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements compare starting transcription in bacteria and in eukaryotes correctly? Select all that apply.",
+   "options": [
+    "Sigma and TFIID both read a sequence in the promoter",
+    "Bacteria need TFIIH to open the DNA",
+    "Eukaryotic DNA is wrapped in nucleosomes, which get in the way",
+    "Most human genes have a TATA box"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The logic is shared: a protein that reads the DNA brings in the enzyme that copies it.",
+    "options": [
+     "Right: each one places its polymerase at the start.",
+     "Not right: bacterial holoenzyme opens the DNA without splitting ATP.",
+     "Right: the start site often has to be cleared before the factors can bind.",
+     "Not right: it is a minority, by most counts well under a quarter. TFIID can use other sequences."
+    ]
+   }
+  },
+  {
+   "id": "cel-eukaryotic-transcription-18",
+   "unit": "transcription-rna",
+   "topic": "eukaryotic-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "TFIIH also works in DNA repair, where it opens the helix around a damaged base. What would you predict for a person with a partly working TFIIH?",
+   "options": [
+    "Trouble with repair alone, since each protein has one job",
+    "Trouble with both repair and the starting of transcription",
+    "Trouble with rRNA and 5S rRNA and no effect on mRNA",
+    "No trouble, because RNA polymerase II opens DNA alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One helicase, two places to open DNA.",
+    "options": [
+     "TFIIH has a job in both processes.",
+     "Right: some people with changes in TFIIH are very sensitive to sunlight, and some also have problems that fit weak transcription.",
+     "mRNA is the RNA whose synthesis depends on TFIIH the most clearly.",
+     "The omission test shows that it hardly works on closed DNA without TFIIH."
+    ]
+   }
+  }
+ ]
+}

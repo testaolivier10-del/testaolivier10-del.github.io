@@ -1,0 +1,68 @@
+{
+ "topic": "gas-density-stoichiometry",
+ "hook": "A hot air balloon has no engine and no light gas in it. It is full of ordinary air. The burner only makes that air warmer, and warm air has less mass in every liter than the cold air around it.",
+ "prereq": [
+  {
+   "q": "What is <i>n</i> for 5.0 L of gas at 1.0 atm and 305 K?",
+   "options": [
+    "0.20 mol",
+    "5.0 mol",
+    "125 mol"
+   ],
+   "correct": 0,
+   "why": "<i>n</i> = <i>PV</i>/<i>RT</i>.",
+   "review": "ideal-gas-law"
+  },
+  {
+   "q": "In 2 CO + O<sub>2</sub> → 2 CO<sub>2</sub>, how many moles of O<sub>2</sub> react with 3.0 mol of CO?",
+   "options": [
+    "1.5 mol",
+    "3.0 mol",
+    "6.0 mol"
+   ],
+   "correct": 0,
+   "why": "The ratio is 1 mol of O<sub>2</sub> to 2 mol of CO.",
+   "review": "mole-ratios"
+  }
+ ],
+ "figure": {
+  "figure": "gas-density-stoichiometry-density",
+  "caption": "All these gases have the same number of molecules in a liter. The heavier the molecule, the denser the gas."
+ },
+ "chain": [
+  {
+   "cause": "Every gas has the same moles in a liter at one <i>T</i> and <i>P</i>",
+   "effect": "heavier molecules make a denser gas"
+  },
+  {
+   "cause": "Warm the gas",
+   "effect": "fewer moles in a liter, so it is less dense"
+  },
+  {
+   "cause": "<i>PV</i> = <i>nRT</i> turns a volume into moles",
+   "effect": "gases fit into any stoichiometry problem"
+  }
+ ],
+ "ideas": [
+  "<b>Density:</b> $d = \\frac{PM}{RT}$, in g/L.",
+  "<b>Molar mass:</b> $M = \\frac{dRT}{P}$, or mass ÷ moles with <i>n</i> from <i>PV</i>/<i>RT</i>.",
+  "<b>Reactions:</b> use <i>n</i> = <i>PV</i>/<i>RT</i> to go from volume to moles, then the mole ratio.",
+  "Gas to gas at the same <i>T</i> and <i>P</i>: the coefficients are a ratio of volumes.",
+  "22.4 L/mol works only at 0 °C and 1 atm."
+ ],
+ "misconception": {
+  "wrong": "The coefficients give the ratio of volumes for everything in the equation.",
+  "right": "They do so only for gases, at the same temperature and pressure. A solid or a liquid takes up far less room and has to go through moles."
+ },
+ "check": [
+  "gch-gas-density-stoichiometry-1",
+  "gch-gas-density-stoichiometry-2",
+  "gch-gas-density-stoichiometry-3",
+  "gch-gas-density-stoichiometry-4",
+  "gch-gas-density-stoichiometry-5",
+  "gch-gas-density-stoichiometry-6",
+  "gch-gas-density-stoichiometry-8",
+  "gch-gas-density-stoichiometry-11"
+ ],
+ "summary": "A gas has a density of <i>PM</i>/<i>RT</i>. Measure it and you have the molar mass. In reactions, <i>PV</i> = <i>nRT</i> turns the volume of a gas into moles, and between two gases the volumes themselves follow the coefficients."
+}

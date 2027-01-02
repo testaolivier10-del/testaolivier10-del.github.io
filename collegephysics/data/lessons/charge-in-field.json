@@ -1,0 +1,82 @@
+{
+ "topic": "charge-in-field",
+ "hook": "A DNA test, a dental X-ray and an old television all begin the same way: put charged particles in an electric field and let it push them. You already know the mathematics. It is the mathematics of a thrown ball.",
+ "prereq": [
+  {
+   "q": "A ball rolls off a table at 3 m/s. Which part of its velocity stays the same as it falls?",
+   "options": [
+    "The horizontal part",
+    "The vertical part",
+    "Neither part"
+   ],
+   "correct": 0,
+   "why": "Gravity acts downward, so nothing changes the horizontal part.",
+   "review": "projectile-launch-horizontal"
+  },
+  {
+   "q": "What force does a charge of −2 nC feel in a field of 100 N/C that points up?",
+   "options": [
+    "2 × 10<sup>−7</sup> N, down",
+    "2 × 10<sup>−7</sup> N, up",
+    "50 N, down"
+   ],
+   "correct": 0,
+   "why": "<i>F</i> = <i>qE</i>, and a negative charge is pushed against the field.",
+   "review": "electric-field"
+  },
+  {
+   "q": "An object falls at its terminal speed. What is the net force on it?",
+   "options": [
+    "Zero",
+    "Its weight",
+    "The drag force"
+   ],
+   "correct": 0,
+   "why": "Steady velocity means that drag balances the pull. A protein in a gel does the same.",
+   "review": "drag-terminal-speed"
+  }
+ ],
+ "figure": {
+  "figure": "charge-in-field-plates",
+  "caption": "Between the plates the force is the same at every point."
+ },
+ "chain": [
+  {
+   "cause": "Two plates carry opposite charge",
+   "effect": "the field between them is uniform"
+  },
+  {
+   "cause": "A charge sits in that field",
+   "effect": "it feels a constant force <i>qE</i>"
+  },
+  {
+   "cause": "Nothing else pushes on it",
+   "effect": "it has a constant acceleration <i>qE</i>/<i>m</i>"
+  },
+  {
+   "cause": "Drag acts as well",
+   "effect": "it settles at a steady speed, as in a gel"
+  }
+ ],
+ "ideas": [
+  "$a = \\frac{qE}{m}$: constant in a uniform field, so the constant acceleration equations work.",
+  "A charge that enters sideways follows a parabola. Use the sideways motion to find the time.",
+  "Work over a distance <i>d</i> along the field: $W = qEd$.",
+  "For electrons and ions, gravity is far too weak to matter."
+ ],
+ "misconception": {
+  "wrong": "A charged particle moves in the direction of the force on it.",
+  "right": "The force sets the acceleration, not the velocity. A particle that enters sideways keeps its sideways velocity and curves."
+ },
+ "check": [
+  "cph-charge-in-field-1",
+  "cph-charge-in-field-2",
+  "cph-charge-in-field-3",
+  "cph-charge-in-field-5",
+  "cph-charge-in-field-6",
+  "cph-charge-in-field-7",
+  "cph-charge-in-field-12",
+  "cph-charge-in-field-14"
+ ],
+ "summary": "Between parallel charged plates the field is uniform, so a charge feels a constant force and has a constant acceleration <i>qE</i>/<i>m</i>. Treat it like a thrown ball: one direction sets the time and the other has the acceleration. In a gel, drag balances the pull, and each molecule moves at a steady speed."
+}

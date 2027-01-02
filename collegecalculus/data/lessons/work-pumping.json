@@ -1,0 +1,71 @@
+{
+ "topic": "work-pumping",
+ "hook": "A cellar is flooded. The pump has to lift the water up to the street. The water on top has a short way, the water on the floor a longer one. So the pump works harder and harder for the same bucket of water, the closer it comes to the floor.",
+ "prereq": [
+  {
+   "q": "A piece of rope with the weight $w\\,\\Delta z$ travels the distance $z$. How much work is that?",
+   "options": [
+    "$wz\\,\\Delta z$",
+    "$w\\,\\Delta z$",
+    "$wz^2$"
+   ],
+   "correct": 0,
+   "why": "Weight times distance.",
+   "review": "work-springs-ropes"
+  },
+  {
+   "q": "What is the volume of a thin slice with the area $A(y)$?",
+   "options": [
+    "$A(y)\\,\\Delta y$",
+    "$A(y)$",
+    "$\\pi A(y)^2\\,\\Delta y$"
+   ],
+   "correct": 0,
+   "why": "Face times thickness.",
+   "review": "volume-slicing"
+  }
+ ],
+ "figure": {
+  "figure": "work-pumping-cone",
+  "caption": "Two lengths belong to the orange layer: the height y tells you how wide it is, and 3 − y tells you how far it has to go."
+ },
+ "chain": [
+  {
+   "cause": "Cut the liquid into level layers",
+   "effect": "each layer has one lifting distance"
+  },
+  {
+   "cause": "Weight density times area times thickness",
+   "effect": "you know the weight of the layer"
+  },
+  {
+   "cause": "Times the distance to the outlet",
+   "effect": "you know the work for the layer"
+  },
+  {
+   "cause": "Integrate over the liquid",
+   "effect": "you get the whole work"
+  }
+ ],
+ "ideas": [
+  "W = ∫ (weight density) · A(y) · (distance to the outlet) dy.",
+  "The limits of integration say where the liquid is. The outlet appears only in the distance.",
+  "Water: 9,800 N/m³ or 62.4 lb/ft³. For another liquid multiply its mass density by 9.8 m/s².",
+  "Check: the total work is smaller than total weight times the longest way."
+ ],
+ "misconception": {
+  "wrong": "The upper limit of the integral is the height of the outlet.",
+  "right": "The limits say where the liquid is. If a tank is half full, stop at the water level, even if the outlet is far above it."
+ },
+ "check": [
+  "ccl-work-pumping-13",
+  "ccl-work-pumping-1",
+  "ccl-work-pumping-2",
+  "ccl-work-pumping-3",
+  "ccl-work-pumping-9",
+  "ccl-work-pumping-10",
+  "ccl-work-pumping-11",
+  "ccl-work-pumping-17"
+ ],
+ "summary": "To pump out a tank, follow one level layer. Its weight is weight density times area times thickness, and it travels from its place to the outlet. The integral adds the work of all layers. The shape of the tank gives the area, the outlet gives the distance, and the liquid gives the limits."
+}

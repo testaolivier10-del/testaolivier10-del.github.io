@@ -1,0 +1,72 @@
+{
+ "topic": "galvanic-cells",
+ "hook": "Drop tin into a copper solution and the two trade electrons on the spot. You get a little heat and nothing else. Keep them in separate beakers and the electrons have to take a wire. Put a lamp on that wire and it glows.",
+ "prereq": [
+  {
+   "q": "In Sn + Cu<sup>2+</sup> → Sn<sup>2+</sup> + Cu, what is oxidized?",
+   "options": [
+    "Sn",
+    "Cu<sup>2+</sup>",
+    "Sn<sup>2+</sup>"
+   ],
+   "correct": 0,
+   "why": "Tin loses two electrons.",
+   "review": "oxidation-numbers-redox"
+  },
+  {
+   "q": "How do you make the electrons match when you add two half-reactions?",
+   "options": [
+    "Multiply each half by a whole number",
+    "Add electrons to one side of the sum",
+    "Change the charges of the ions"
+   ],
+   "correct": 0,
+   "why": "Then the electrons cancel.",
+   "review": "balancing-redox"
+  }
+ ],
+ "figure": {
+  "figure": "galvanic-cells-tin-copper",
+  "caption": "Electrons take the wire. Ions take the salt bridge. Both are needed."
+ },
+ "chain": [
+  {
+   "cause": "Tin holds its electrons more loosely than copper does",
+   "effect": "tin atoms leave the strip as ions"
+  },
+  {
+   "cause": "Their electrons stay behind and take the wire",
+   "effect": "a current flows to the copper strip"
+  },
+  {
+   "cause": "Cu<sup>2+</sup> takes up the electrons",
+   "effect": "copper builds up on the cathode"
+  },
+  {
+   "cause": "Ions move out of the salt bridge",
+   "effect": "both beakers stay neutral, and the current keeps going"
+  }
+ ],
+ "ideas": [
+  "Anode: oxidation. Cathode: reduction. In every kind of cell.",
+  "Electrons in the wire: anode to cathode.",
+  "Salt bridge: anions to the anode, cations to the cathode.",
+  "Notation: anode | its ions || cathode ions | cathode.",
+  "Use Pt when no solid in the half-reaction conducts."
+ ],
+ "misconception": {
+  "wrong": "The salt bridge carries electrons from one beaker to the other.",
+  "right": "Electrons move only in the wire and the metal strips. The bridge carries ions, which keep each beaker neutral."
+ },
+ "check": [
+  "gch-galvanic-cells-1",
+  "gch-galvanic-cells-3",
+  "gch-galvanic-cells-5",
+  "gch-galvanic-cells-6",
+  "gch-galvanic-cells-9",
+  "gch-galvanic-cells-10",
+  "gch-galvanic-cells-13",
+  "gch-galvanic-cells-14"
+ ],
+ "summary": "A galvanic cell keeps the two halves of a redox reaction apart, so that electrons must take a wire. Oxidation happens at the anode, reduction at the cathode, and a salt bridge keeps the charge even."
+}

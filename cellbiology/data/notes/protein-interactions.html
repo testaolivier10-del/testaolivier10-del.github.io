@@ -1,0 +1,50 @@
+<p>You have a protein and a hint that it matters. The next questions are nearly always the same. What does it hold on to, and where does it sit on the DNA? Both questions are answered by catching the protein and looking at what came with it.</p>
+
+<h2>Pull one, catch the others</h2>
+<p>In <b>co-immunoprecipitation</b> you break cells open, add an antibody against your <b>bait</b> protein, and attach the antibody to small beads. Spin the beads down, wash away the rest, and run what is left on a western blot. A <b>prey</b> protein that was holding the bait comes along.</p>
+<figure id="fig-coip" data-fig="protein-interactions-coip"><figcaption>Washing is the heart of the method. What survives the washing was held.</figcaption></figure>
+<p>Two controls decide whether the result means anything.</p>
+<ul>
+<li><b>A bait that should not work.</b> An antibody against something that is not in these cells. Nothing should come down.</li>
+<li><b>Cells without the prey.</b> If the band is still there, the antibody for the prey is holding something else.</li>
+</ul>
+<p>Even a clean result has a limit. Co-IP shows that two proteins are in one complex. A third protein may be holding both.</p>
+
+<h2>Binding as a switch</h2>
+<p>The <b>yeast two-hybrid</b> test turns binding into color. Recall that a transcription factor has a DNA-binding part and an activation part, and that these work as modules. Join your bait to the DNA-binding part and a candidate to the activation part. If the two proteins hold each other, the activation part is brought to a reporter gene, and the yeast makes the reporter.</p>
+<figure id="fig-hybrid" data-fig="protein-interactions-hybrid"><figcaption>The reporter answers one question: were the two halves brought together?</figcaption></figure>
+<p>Its strength is scale. One bait can be tested against thousands of candidates at once. Its weaknesses are worth knowing. The test happens in the nucleus of a yeast cell, where a human protein may fold badly or miss a partner it needs. Some baits switch the reporter on by themselves, so each one must be tested alone first. And a protein that binds nearly everything gives long lists of partners that mean little.</p>
+<table class="compare">
+<thead><tr><th></th><th>Co-IP</th><th>Two-hybrid</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>An extract of the cells you care about</td><td>The nucleus of a yeast cell</td></tr>
+<tr><th>Scale</th><td>A few proteins at a time</td><td>Thousands of candidates</td></tr>
+<tr><th>Shows</th><td>Being in one complex</td><td>Binding that is often direct</td></tr>
+<tr><th>Main trap</th><td>Compartments mix when cells are broken</td><td>Baits that work alone; proteins that fold badly</td></tr>
+</tbody>
+</table>
+
+<h2>Where does it sit on the DNA?</h2>
+<p><b>Chromatin immunoprecipitation</b>, or ChIP, asks the same kind of question about DNA. First the cells are treated so that proteins stay stuck to the DNA they are on. Then the DNA is cut into pieces of a few hundred bp, and an antibody pulls the protein down with its piece. Finally the DNA is measured: by qPCR for chosen pieces, or by sequencing for the whole genome (ChIP-seq).</p>
+<p>The result is given as <b>percent input</b>: how much of a piece came down, compared with a sample of the extract taken before the pull-down. The numbers are small, so a comparison is everything.</p>
+<div class="worked">
+<p><b>Worked problem: is this a real site?</b> A ChIP gives 3.0% of input at a promoter and 0.04% at a piece far from any gene. In cells without the protein, the promoter gives 0.05%. Is the protein there?</p>
+<p><b>1. Compare with the far piece.</b> $\frac{3.0}{0.04} = 75$ times.</p>
+<p><b>2. Compare with cells that lack the protein.</b> $\frac{3.0}{0.05} = 60$ times.</p>
+<p><b>3. Conclude.</b> Both comparisons agree, so the signal comes from the protein, not from the beads or the washing.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: percent of input.</b> You set aside 5% of the extract as input. After the pull-down, qPCR shows that a piece gives a signal 2.5 times <i>smaller</i> than the input sample. What is the percent input?</p>
+<p><b>1. What the input stands for.</b> 5% of the material.</p>
+<p><b>2. Scale it.</b> $\frac{5\%}{2.5} = 2.0\%$ of input.</p>
+<p><b>3. Sanity check.</b> It must be below 100%, and it is.</p>
+</div>
+<p>ChIP has its own limit. The protein may not touch the DNA at all. It may be held there by another protein that does.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning company into contact.</b> Co-IP and ChIP both show nearness, not a direct bond.</li>
+<li><b>Reading a white two-hybrid result as "they do not bind".</b> Many things can go wrong in yeast.</li>
+<li><b>Reading percent input alone.</b> 2% means nothing until you see the background.</li>
+<li><b>Skipping the control with cells that lack the protein.</b> Antibodies hold the wrong thing more often than you would like.</li>
+</ul>

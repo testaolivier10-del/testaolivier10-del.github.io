@@ -1,0 +1,71 @@
+{
+ "topic": "clonal-selection",
+ "hook": "Your body holds lymphocytes that fit viruses you have never met, and some that do not exist yet. Nobody planned them. They were made by chance, and they are waiting.",
+ "prereq": [
+  {
+   "q": "What does a naive lymphocyte still lack?",
+   "options": [
+    "A first meeting with its target",
+    "A receptor",
+    "A nucleus"
+   ],
+   "correct": 0,
+   "why": "It is mature and has its receptor, but it has not met what fits.",
+   "review": "lymphoid-organs"
+  },
+  {
+   "q": "What can a B cell do with its receptor that a T cell cannot?",
+   "options": [
+    "Release copies of it into body fluids",
+    "Bind a target with it",
+    "Carry it on its surface"
+   ],
+   "correct": 0,
+   "why": "T cell receptors stay on the cell.",
+   "review": "lymphocyte-types"
+  }
+ ],
+ "figure": {
+  "figure": "clonal-selection-steps",
+  "caption": "The antigen does not shape a receptor. It picks a cell that already fits."
+ },
+ "chain": [
+  {
+   "cause": "Lymphocytes are made with receptors formed by chance",
+   "effect": "for almost any antigen a few cells already fit"
+  },
+  {
+   "cause": "The antigen binds only the cells that fit",
+   "effect": "those cells are selected, and the others ignore it"
+  },
+  {
+   "cause": "The selected cells divide for days",
+   "effect": "a rare cell becomes a large clone"
+  },
+  {
+   "cause": "The clone splits into effector and memory cells",
+   "effect": "the infection is cleared now, and the next response starts from more cells"
+  }
+ ],
+ "ideas": [
+  "Antigen: what a receptor binds. Antibody: a released copy of a B cell receptor.",
+  "One cell, one receptor. The antigen chooses among cells.",
+  "Plasma cells are effector B cells that release antibody.",
+  "Primary response: days of delay, weak. Secondary: faster and stronger, for the same antigen only."
+ ],
+ "misconception": {
+  "wrong": "An antigen teaches a lymphocyte how to fit it.",
+  "right": "The receptor is made before the antigen arrives. The antigen only selects cells that already fit, and makes them multiply."
+ },
+ "check": [
+  "imm-clonal-selection-1",
+  "imm-clonal-selection-2",
+  "imm-clonal-selection-3",
+  "imm-clonal-selection-4",
+  "imm-clonal-selection-7",
+  "imm-clonal-selection-8",
+  "imm-clonal-selection-10",
+  "imm-clonal-selection-14"
+ ],
+ "summary": "Each lymphocyte is born with one kind of receptor. An antigen selects the few cells that fit and drives them to divide. Their descendants act as effector cells, such as plasma cells that release antibody, or remain as memory cells. That is why the first response is slow and the second is fast, strong and specific."
+}

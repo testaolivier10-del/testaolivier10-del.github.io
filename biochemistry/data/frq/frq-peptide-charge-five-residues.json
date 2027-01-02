@@ -1,0 +1,274 @@
+{
+ "id": "frq-peptide-charge-five-residues",
+ "type": "problem",
+ "points": 10,
+ "title": "Charge, pI and light: the peptide DKWHC",
+ "units": [
+  "amino-acids-peptides"
+ ],
+ "topics": [
+  "peptide-charge",
+  "amino-acid-charge",
+  "amino-acid-side-chains"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A five-residue peptide",
+  "invented": true,
+  "text": "A lab makes the peptide Asp–Lys–Trp–His–Cys (DKWHC) and dissolves it in water that contains no oxygen. Use these p<i>K</i><sub>a</sub> values.",
+  "table": {
+   "caption": "Ionizable groups of DKWHC (peptide invented for practice, rounded typical values)",
+   "cols": [
+    "Group",
+    "p<i>K</i><sub>a</sub>"
+   ],
+   "rows": [
+    [
+     "C-terminus",
+     "3.3"
+    ],
+    [
+     "Asp side chain",
+     "3.7"
+    ],
+    [
+     "His side chain",
+     "6.0"
+    ],
+    [
+     "N-terminus",
+     "8.0"
+    ],
+    [
+     "Cys side chain",
+     "8.2"
+    ],
+    [
+     "Lys side chain",
+     "10.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the charge of the peptide at a very low pH, where every group holds its proton? Name the groups that carry it.",
+   "rubric": [
+    {
+     "point": "The charge is +3.",
+     "accept": [
+      "three positive charges"
+     ]
+    },
+    {
+     "point": "It comes from the N-terminus and the side chains of Lys and His.",
+     "accept": [
+      "amino end, K and H"
+     ]
+    }
+   ],
+   "sample": "The charge is +3. The N-terminus, lysine and histidine are +1 each. The C-terminus, aspartate and cysteine are 0 when they hold their protons."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the pI of the peptide. Show how the charge changes as protons come off.",
+   "rubric": [
+    {
+     "point": "The first two protons to leave, at 3.3 and 3.7, take the charge from +3 to +1.",
+     "accept": [
+      "+3 to +2 to +1 at the two lowest values"
+     ]
+    },
+    {
+     "point": "The zero form lies between 6.0 and 8.0.",
+     "accept": [
+      "0 after His loses its proton, −1 after the N-terminus does"
+     ]
+    },
+    {
+     "point": "The pI is 7.0.",
+     "accept": [
+      "7.0 from the average of 6.0 and 8.0"
+     ]
+    }
+   ],
+   "sample": "+3 goes to +2 at 3.3, to +1 at 3.7, to 0 at 6.0 and to −1 at 8.0. The zero form lies between 6.0 and 8.0, so $pI = \\frac{6.0 + 8.0}{2} = 7.0$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pI",
+      "args": [
+       6.0,
+       8.0
+      ]
+     },
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pI",
+        "args": [
+         3.7,
+         6.0
+        ]
+       },
+       "why": "Between 3.7 and 6.0 the charge is +1. One more proton has to come off."
+      },
+      {
+       "from": {
+        "fn": "mean",
+        "args": [
+         3.3,
+         3.7,
+         6.0,
+         8.0,
+         8.2,
+         10.5
+        ]
+       },
+       "why": "Do not average the whole list. Use the two values on either side of the zero form."
+      }
+     ],
+     "prob": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the average charge at pH 8.0. Give the sign.",
+   "rubric": [
+    {
+     "point": "Uses fractions for the two groups close to pH 8.0: +0.5 for the N-terminus and about −0.39 for Cys.",
+     "accept": [
+      "half of the amino ends charged, and 39% of the thiols without their protons"
+     ]
+    },
+    {
+     "point": "The total is about −0.9.",
+     "accept": [
+      "−0.88",
+      "−0.9"
+     ]
+    }
+   ],
+   "sample": "C-terminus and Asp: −2. Lys: +1. N-terminus, at its p<i>K</i><sub>a</sub>: +0.5. Cys: $\\frac{1}{1 + 10^{8.2 - 8.0}} = 0.39$, so −0.39. His adds +0.01. The total is −0.88.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "netCharge",
+      "args": [
+       8.0,
+       [
+        3.3,
+        3.7,
+        8.2
+       ],
+       [
+        8.0,
+        6.0,
+        10.5
+       ]
+      ]
+     },
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "value": -0.5,
+       "why": "Cysteine is close to its pKa at pH 8.0, so about 39% of it is negative. Count that share too."
+      },
+      {
+       "value": -1.38,
+       "why": "At pH 8.0 half of the N-termini still hold their protons. Add +0.5."
+      }
+     ],
+     "prob": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The peptide is left open to the air for a day. A new product appears with almost twice the mass. Explain what formed, and compare its mass with that of two separate peptides.",
+   "rubric": [
+    {
+     "point": "Two peptides are joined by a disulfide bond between their Cys side chains.",
+     "accept": [
+      "S–S bond between two cysteines"
+     ]
+    },
+    {
+     "point": "The product is about 2 Da lighter than two peptides, because each sulfur loses a hydrogen.",
+     "accept": [
+      "two hydrogens are lost"
+     ]
+    }
+   ],
+   "sample": "Oxygen let the thiols of two peptides join in a disulfide bond. Each sulfur gave up one hydrogen, so the product weighs two peptides minus two hydrogens, about 2 Da less."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A fresh solution of the peptide has an absorbance of 0.11 at 280 nm in a 1 cm cell. Tryptophan has ε = 5500 M<sup>−1</sup> cm<sup>−1</sup>, and nothing else in the peptide absorbs there. What is the concentration, in µM?",
+   "rubric": [
+    {
+     "point": "$c = \\frac{0.11}{5500 \\times 1} = 2.0 \\times 10^{-5}$ M, which is 20 µM.",
+     "accept": [
+      "20 µM",
+      "0.020 mM"
+     ]
+    }
+   ],
+   "sample": "$c = \\frac{A}{\\varepsilon l} = \\frac{0.11}{5500} = 2.0 \\times 10^{-5}$ M = 20 µM.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000.0,
+       {
+        "fn": "beerLambert",
+        "args": [
+         0.11,
+         5500,
+         1
+        ]
+       }
+      ]
+     },
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.11,
+           5500
+          ]
+         },
+         1
+        ]
+       },
+       "why": "Divide the absorbance by ε. Do not multiply."
+      }
+     ],
+     "prob": false
+    }
+   }
+  }
+ ]
+}

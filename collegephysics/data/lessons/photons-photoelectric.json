@@ -1,0 +1,67 @@
+{
+ "topic": "photons-photoelectric",
+ "hook": "A bright red floodlight cannot free a single electron from a sheet of zinc, however long you wait. A weak ultraviolet lamp does it at once. In 1905 Einstein saw what this means: light gives up its energy in portions, and red portions are too small.",
+ "prereq": [
+  {
+   "q": "A charge <i>e</i> moves through 2.0 V. How much energy does it gain or lose?",
+   "options": [
+    "2.0 eV",
+    "2.0 J",
+    "0.5 eV"
+   ],
+   "correct": 0,
+   "why": "One electron volt for each volt. The stopping potential uses this.",
+   "review": "electric-potential-voltage"
+  },
+  {
+   "q": "What is the kinetic energy of a slow object with mass <i>m</i> and speed <i>v</i>?",
+   "options": [
+    "½<i>mv</i>²",
+    "<i>mv</i>",
+    "<i>mgv</i>"
+   ],
+   "correct": 0,
+   "why": "The freed electrons move far slower than light, so this form is fine.",
+   "review": "kinetic-energy-theorem"
+  }
+ ],
+ "figure": {
+  "figure": "photons-photoelectric-colors",
+  "caption": "The purple arrow shows the speed of the freed electron, to scale."
+ },
+ "chain": [
+  {
+   "cause": "Light arrives as photons with the energy <i>hf</i>",
+   "effect": "an electron absorbs one whole photon or none"
+  },
+  {
+   "cause": "Part of the energy, φ, pays for leaving the metal",
+   "effect": "the rest is kinetic energy: <i>K</i><sub>max</sub> = <i>hf</i> − φ"
+  },
+  {
+   "cause": "The photon has less than φ",
+   "effect": "no electron leaves, however bright the light"
+  }
+ ],
+ "ideas": [
+  "<b>Photon energy:</b> $E = hf = \\frac{hc}{\\lambda}$, with $hc = 1240$ eV·nm.",
+  "<b>Photoelectric effect:</b> $K_{\\text{max}} = hf - \\phi$.",
+  "<b>Brightness</b> sets the number of photons. <b>Frequency</b> sets the energy of each.",
+  "<b>Stopping potential:</b> $eV_s = K_{\\text{max}}$, so volts read directly as electron volts."
+ ],
+ "misconception": {
+  "wrong": "Brighter light gives each electron more energy.",
+  "right": "Brighter light of the same color holds more photons, so it frees more electrons. Each photon, and so each electron, has the same energy as before."
+ },
+ "check": [
+  "cph-photons-photoelectric-1",
+  "cph-photons-photoelectric-2",
+  "cph-photons-photoelectric-3",
+  "cph-photons-photoelectric-4",
+  "cph-photons-photoelectric-5",
+  "cph-photons-photoelectric-10",
+  "cph-photons-photoelectric-12",
+  "cph-photons-photoelectric-17"
+ ],
+ "summary": "Light is absorbed and given off in photons of energy <i>hf</i>. In the photoelectric effect one photon frees one electron, and what is left after the work function is the electron’s kinetic energy. Below the threshold frequency nothing happens, whatever the brightness. Plotted against frequency, the kinetic energy gives a straight line with the slope <i>h</i>."
+}

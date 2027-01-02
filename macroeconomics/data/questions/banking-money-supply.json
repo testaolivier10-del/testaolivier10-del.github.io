@@ -694,6 +694,45 @@
      "Right: the Federal Reserve sets reserve requirements and oversees the banking system."
     ]
    }
+  },
+  {
+   "id": "mac-banking-money-supply-19",
+   "type": "numeric",
+   "unit": "unit-4",
+   "topic": "banking-money-supply",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The required reserve ratio is 10%. Maria deposits \\$2,000 in cash in her checking account. The banking system then lends as much as it can. By how much can the money supply grow, in dollars?",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2000,
+        0.9
+       ]
+      },
+      0.1
+     ]
+    },
+    "unit": "$",
+    "mistakes": [
+     {
+      "value": 20000,
+      "why": "That is the total change in deposits. Her \\$2,000 in cash was already part of the money supply."
+     },
+     {
+      "value": 1800,
+      "why": "That is only the first loan. It is deposited and lent again through the system."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The bank keeps \\$200 and lends \\$1,800. Loans can create $1{,}800 \\times \\frac{1}{0.1} = 18{,}000$ dollars. The deposit itself only turns cash into a checking balance, so it adds nothing."
+   }
   }
  ]
 }

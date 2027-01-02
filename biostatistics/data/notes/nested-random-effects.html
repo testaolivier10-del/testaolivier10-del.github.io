@@ -1,0 +1,61 @@
+<p>Two feeds are compared in trout. There are eight tanks, and lots decide which four get feed 1 and which four get feed 2. After six weeks the lab weighs 6 fish from each tank, 48 in all (invented data). Feed 2 gives 20 g of weight gain on average, and feed 1 gives 15 g. A t-test on the 48 fish gives p = 0.00001. The right answer is p = 0.02. Where does the difference come from?</p>
+
+<h2>Nested designs: who got the treatment?</h2>
+<p>Each tank gets just one feed. Tank 3 does not appear under feed 2. We say that tanks are <b>nested</b> in feeds, and fish are nested in tanks. In a factorial design the factors are <i>crossed</i>: every level of one meets every level of the other.</p>
+<figure id="fig-crossed" data-fig="nested-crossed-or-nested"><figcaption>Follow the lines. In a nested design, no tank is reached from both feeds.</figcaption></figure>
+<p>The feed was given to tanks, so the tank is the experimental unit. The six fish are <b>subsamples</b>. They share their water, their neighbors and their luck, so they are not independent. Counting them as 24 units per feed is pseudoreplication, which you met in the chapter on study design.</p>
+<figure id="fig-tanks" data-fig="nested-tanks"><figcaption>Fish vary within tanks, and tank means (bars) vary within feeds.</figcaption></figure>
+
+<h2>The nested ANOVA</h2>
+<p>There are three layers of variation: between feeds, between tanks with the same feed, and between fish in the same tank. The question about feeds is judged against the scatter <i>of the tanks</i>.</p>
+<div class="worked">
+<p><b>Worked problem: the trout.</b> Tank means are 12, 15, 18, 15 for feed 1 and 17, 21, 22, 20 for feed 2. The mean square for fish within tanks is 9.</p>
+<p><b>1. Feeds.</b> The means are 15 and 20, and the grand mean is 17.5. Each covers 24 fish: $24(2.5^2 + 2.5^2) = 300$, with 1 df. Mean square 300.</p>
+<p><b>2. Tanks within feeds.</b> Feed 1: $9 + 0 + 9 + 0 = 18$. Feed 2: $9 + 1 + 4 + 0 = 14$. Each tank mean covers 6 fish: $6 \times 32 = 192$, with $2 \times 3 = 6$ df. Mean square 32.</p>
+<p><b>3. The right F.</b> $\frac{300}{32} = 9.4$ with 1 and 6 df, and p = 0.022. Reject at α = 0.05.</p>
+<p><b>4. The wrong F.</b> Without the tanks, a one-way ANOVA pools both kinds of scatter: $\frac{192 + 360}{6 + 40} = 12$. Then $F = \frac{300}{12} = 25$ with 46 df, and p = 0.00001. It acts as if 48 fish had been given their feed one by one.</p>
+<p><b>5. Conclude.</b> There is evidence that feed 2 gives more weight gain than feed 1, about 5 g more. The evidence rests on eight tanks.</p>
+</div>
+<p>There is a simple shortcut. Average the fish in each tank, and run a two-sample t-test on the 4 + 4 tank means. It gives <i>t</i> = 3.06 with 6 df and p = 0.022, and $3.06^2 = 9.4$. With equal numbers of fish the two ways always agree.</p>
+
+<h2>Fixed and random effects</h2>
+<p>The two feeds were chosen on purpose. The farm wants to compare exactly these two. Feed is a <b>fixed effect</b>. The eight tanks are different. Nobody cares about tank 3 as such. The tanks stand for all the tanks that might have been used, and a new study would use others. Tank is a <b>random effect</b>.</p>
+<table class="compare">
+<thead><tr><th></th><th>Fixed effect</th><th>Random effect</th></tr></thead>
+<tbody>
+<tr><th>Levels</th><td>chosen because they are of interest</td><td>a sample from many possible levels</td></tr>
+<tr><th>Question</th><td>which means differ, and by how much?</td><td>how much do the levels vary?</td></tr>
+<tr><th>Next study</th><td>same levels</td><td>new levels</td></tr>
+<tr><th>Typical</th><td>drug, dose, diet, sex</td><td>tank, litter, hospital, family, day</td></tr>
+<tr><th>Afterward</th><td>compare pairs, for example with Tukey</td><td>estimate the variance</td></tr>
+</tbody>
+</table>
+<p>An analysis with both kinds is called a <b>mixed model</b>. Today most people use software for it, since it also handles unequal numbers. Blocks and the subjects of a repeated measures study are often treated as random effects too.</p>
+
+<h2>How much comes from where?</h2>
+<p>For a random effect, the goal is to split the variance into <b>variance components</b>. Suppose that you measure each of many individuals <i>n</i> times. The mean square within estimates the variance within individuals, $\sigma^2_{within}$. The mean square between contains that and also <i>n</i> times the variance between individuals. So</p>
+<p>$$s^2_{between} = \frac{MS_{between} - MS_{within}}{n}$$</p>
+<div class="worked">
+<p><b>Worked problem: fast lizards, slow lizards.</b> Six wild lizards, picked at random, each run a track twice. Speeds in tenths of a meter per second: 31, 35; 42, 40; 36, 38; 29, 33; 45, 47; 38, 34. Is speed a steady trait of a lizard?</p>
+<p><b>1. Between lizards.</b> The means are 33, 41, 37, 31, 46 and 36. The mean square is 59.7, with 5 df.</p>
+<p><b>2. Within lizards.</b> The mean square is 5.0, with 6 df.</p>
+<p><b>3. Variance between.</b> $\frac{59.7 - 5.0}{2} = 27.4$.</p>
+<p><b>4. Share.</b> $\frac{27.4}{27.4 + 5.0} = 0.85$.</p>
+<p><b>5. Reading.</b> About 85% of the variance in speed lies between lizards. A fast lizard is fast again the next time.</p>
+</div>
+<p>This share is the <b>repeatability</b>, also called the intraclass correlation (ICC). It runs from near 0, when two runs of one lizard are no more alike than runs of two lizards, up to 1, when each lizard repeats itself exactly. It tells you whether one measurement per individual is enough.</p>
+
+<h2>What this means for planning</h2>
+<p>The variance of a treatment mean has two parts:</p>
+<p>$$\frac{\sigma^2_{tanks}}{\text{tanks}} + \frac{\sigma^2_{fish}}{\text{tanks} \times \text{fish per tank}}$$</p>
+<p>More tanks shrink both parts. More fish per tank shrink the second part alone. So if tanks differ much, spend your money on tanks. The same holds for clinics and patients, and for mice and cells.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the smallest things as units.</b> Ask what was assigned to a treatment on its own.</li>
+<li><b>Dividing by the wrong mean square.</b> Test the feeds against the tanks.</li>
+<li><b>One tank per treatment.</b> Then feed and tank cannot be told apart, however many fish you weigh.</li>
+<li><b>Throwing the subsamples away.</b> Average them. They make each tank mean more exact.</li>
+<li><b>Calling an effect random because it varies.</b> What matters is how the levels were chosen, and what you want to know.</li>
+<li><b>Confusing "random effect" with random assignment.</b> They have nothing to do with each other.</li>
+</ul>

@@ -234,3 +234,19 @@ body.ls-on .env-crumb{display:none;}
 @media (prefers-reduced-motion: reduce){ .ccv-ray polyline,.ccv-meltw{animation:none;} .ccv-oa,.ccv-mol,.ccv-co3,.ccv-cl,.ccv-coral,.ccv-oyster{transition:opacity .2s;} }
 :root[data-motion="reduce"] .ccv-ray polyline,:root[data-motion="reduce"] .ccv-meltw{animation:none;}
 @media (max-width:480px){ .ccv .tk2-tabs.is-big .tk2-tab{flex:1 1 auto;padding:0 6px;font-size:14px;gap:4px;} }
+
+/* ---- redraw 2026-12-27 (docs/scene-fx.md). The picture keeps its colors in dark mode; its labels sit on light halos or pills */
+.ccv-over{pointer-events:none;}
+.ccv-svg .ccv-tk,.ccv-svg .ccv-tickl{fill:#13202C;stroke:rgba(255,255,255,.92);stroke-width:4px;}
+.ccv-svg .ccv-band{fill:#13202C;stroke:rgba(255,255,255,.85);stroke-width:4px;} .ccv-svg .ccv-band.is-high{fill:#0B3C6E;}
+.ccv-ray polyline{stroke-width:3;stroke-dasharray:12 6;--d:-18;} .ccv-ray.is-sun polyline{stroke:#FFC21A;} .ccv-ray.is-uv polyline{stroke:#A44BD0;stroke-width:2.8;}
+.ccv-ray.is-ir polyline{stroke:#E4551A;}
+@keyframes ccv-flow{to{stroke-dashoffset:-18;}}
+/* a CO2 molecule that has caught a ray shakes */
+.ccv-vib{animation:ccv-vib .22s linear infinite alternate;} @keyframes ccv-vib{from{transform:translateY(-1px) rotate(-3deg);}to{transform:translateY(1px) rotate(3deg);}}
+.ccv-oa{fill:none;} .ccv-cl{stroke:none;}
+.ccv-oyster{fill:#E9DCC8;stroke:#7A6650;}
+.ccv-icesheet{fill:url(#ccv-iceg);stroke:#8CC4E2;stroke-width:1.4;} .ccv-seaice{fill:url(#ccv-iceg);stroke:#7FB4D6;stroke-width:1.4;}
+.ccv-searect{fill:url(#ccv-sea);}
+.ccv-meltw{stroke:#5FB7E6;stroke-width:7;stroke-dasharray:16 8;stroke-linecap:round;fill:none;--fx-d:.7s;}
+@media (prefers-reduced-motion: reduce){ .ccv-vib{animation:none;} }

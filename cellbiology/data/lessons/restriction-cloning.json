@@ -1,0 +1,72 @@
+{
+ "topic": "restriction-cloning",
+ "hook": "Most insulin for people with diabetes is made by bacteria or yeast. Someone had to cut a human sequence out, put it into a small circle of DNA, and find the few cells that took it up.",
+ "prereq": [
+  {
+   "q": "What does DNA ligase do during replication?",
+   "options": [
+    "It seals breaks in the DNA backbone",
+    "It unwinds the double helix",
+    "It adds a primer"
+   ],
+   "correct": 0,
+   "why": "In cloning, the same enzyme seals a new piece into a plasmid.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "Which enzyme makes DNA from an RNA template?",
+   "options": [
+    "Reverse transcriptase",
+    "RNA polymerase",
+    "Dicer"
+   ],
+   "correct": 0,
+   "why": "Telomerase is one. In the lab, such enzymes make DNA copies of mRNA.",
+   "review": "telomeres-telomerase"
+  }
+ ],
+ "figure": {
+  "figure": "restriction-cloning-ends",
+  "caption": "Any two ends made by the same enzyme can pair."
+ },
+ "chain": [
+  {
+   "cause": "A restriction enzyme cuts plasmid and gene",
+   "effect": "both have the same sticky ends"
+  },
+  {
+   "cause": "The ends pair, and ligase seals them",
+   "effect": "a recombinant plasmid forms"
+  },
+  {
+   "cause": "Bacteria are mixed with the DNA",
+   "effect": "a few of them take up a plasmid"
+  },
+  {
+   "cause": "They are grown with an antibiotic",
+   "effect": "the cells with the plasmid survive and copy it"
+  }
+ ],
+ "ideas": [
+  "<b>Restriction enzymes</b> cut at short sequences. A 6 bp site turns up about once in 4,096 bp by chance.",
+  "<b>Sticky ends</b> with the same overhang pair. <b>Blunt ends</b> join to any blunt end, less easily.",
+  "A <b>cloning vector</b> needs an origin, a <b>selectable marker</b> and a single cut site.",
+  "Circle: pieces = cuts. Line: pieces = cuts + 1.",
+  "Add up the pieces first. The total tells you what is in the tube."
+ ],
+ "misconception": {
+  "wrong": "Each colony on the ampicillin plate carries the gene.",
+  "right": "It carries a plasmid. Many plasmids close again without the gene, so count a control with no gene, and check the pieces."
+ },
+ "check": [
+  "cel-restriction-cloning-2",
+  "cel-restriction-cloning-3",
+  "cel-restriction-cloning-4",
+  "cel-restriction-cloning-6",
+  "cel-restriction-cloning-7",
+  "cel-restriction-cloning-9",
+  "cel-restriction-cloning-11",
+  "cel-restriction-cloning-13"
+ ],
+ "summary": "Cut the plasmid and the gene with the same enzyme, join them, and let bacteria copy the result. The antibiotic finds cells with a plasmid. Controls tell you how many plasmids are empty. A restriction map tells you what went in and which way around it lies."
+}

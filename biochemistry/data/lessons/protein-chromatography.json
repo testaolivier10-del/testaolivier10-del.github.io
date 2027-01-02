@@ -1,0 +1,72 @@
+{
+ "topic": "protein-chromatography",
+ "hook": "Break open a dish of bacteria and you have thousands of proteins in one tube. A few columns of small beads can pull out one of them, nearly pure, in an afternoon.",
+ "prereq": [
+  {
+   "q": "A protein has a pI of 5.0. What is its net charge at pH 8?",
+   "options": [
+    "Negative",
+    "Positive",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "Above its pI a protein has lost more protons than it needs to be neutral, so it is negative.",
+   "review": "amino-acid-charge"
+  },
+  {
+   "q": "What holds a positive side chain to a negative group nearby?",
+   "options": [
+    "An ionic interaction",
+    "A covalent bond",
+    "The hydrophobic effect"
+   ],
+   "correct": 0,
+   "why": "Opposite charges attract, and dissolved ions weaken that pull.",
+   "review": "noncovalent-interactions"
+  }
+ ],
+ "figure": {
+  "figure": "protein-chromatography-ion",
+  "caption": "Charge decides who sticks. Salt decides when they let go."
+ },
+ "chain": [
+  {
+   "cause": "Break the cells open",
+   "effect": "the crude extract holds thousands of proteins"
+  },
+  {
+   "cause": "Choose a property: charge, size or binding",
+   "effect": "the beads hold back or slow down some proteins"
+  },
+  {
+   "cause": "Wash away what is not held",
+   "effect": "the wanted protein is now a larger share of the total"
+  },
+  {
+   "cause": "Change the salt, the pH or add a competitor",
+   "effect": "the protein comes off and is collected"
+  }
+ ],
+ "ideas": [
+  "<b>Ion exchange</b> sorts by charge. pH above the pI: the protein is negative and binds positive beads.",
+  "<b>Size exclusion</b> sorts by size. Large proteins come out first.",
+  "<b>Affinity chromatography</b> sorts by specific binding. It often gives the largest gain in one step.",
+  "Salt releases proteins from ion-exchange beads by competing for the charges.",
+  "Plan the next column around a property that still differs."
+ ],
+ "misconception": {
+  "wrong": "In size exclusion, small proteins come out first because they slip through easily.",
+  "right": "Small proteins enter the pores and take a longer path, so they come out last. Large ones go around the beads."
+ },
+ "check": [
+  "bch-protein-chromatography-1",
+  "bch-protein-chromatography-2",
+  "bch-protein-chromatography-3",
+  "bch-protein-chromatography-5",
+  "bch-protein-chromatography-6",
+  "bch-protein-chromatography-9",
+  "bch-protein-chromatography-14",
+  "bch-protein-chromatography-15"
+ ],
+ "summary": "Every column uses one difference between proteins. Compare pH with pI to predict charge, compare sizes to predict the order from porous beads, and use a specific binding partner when you have one."
+}

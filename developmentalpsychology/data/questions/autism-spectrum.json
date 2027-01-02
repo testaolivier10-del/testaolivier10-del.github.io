@@ -1,0 +1,572 @@
+{
+ "stimuli": {
+  "autism-spectrum-s1": {
+   "kind": "quantitative",
+   "title": "One in thirty-one",
+   "text": "The CDC checks health and school records of 8-year-olds in 16 areas of the US. The numbers are for 2022.",
+   "source": "Shaw and colleagues, CDC, MMWR Surveillance Summaries, April 2025",
+   "table": {
+    "caption": "Autism among 8-year-olds, 16 US areas, 2022",
+    "cols": [
+     "Group",
+     "Identified with autism, per 1,000"
+    ],
+    "rows": [
+     [
+      "All 8-year-olds",
+      "32.2"
+     ],
+     [
+      "Boys",
+      "49.2"
+     ],
+     [
+      "Girls",
+      "14.3"
+     ],
+     [
+      "Area with the lowest rate (Laredo, Texas)",
+      "9.7"
+     ],
+     [
+      "Area with the highest rate (in California)",
+      "53.1"
+     ]
+    ]
+   }
+  },
+  "autism-spectrum-s2": {
+   "kind": "text",
+   "title": "At the water table",
+   "source": "Invented case for practice",
+   "passage": "<p>Milo is 3. In preschool he spends most of the morning at the water table. He pours, watches the drops and hums. He can name eleven kinds of pumps. When a child asks, \"Can I play?\", he does not look up. If his teacher calls him, he often goes on pouring, though his hearing is fine.</p><p>When the bell rings he covers his ears and screams. If lunch comes before the story instead of after it, he cries for a long time. He does not point things out to others. He laughs out loud when his teacher pours exactly as he does.</p>"
+  },
+  "autism-spectrum-s3": {
+   "kind": "quantitative",
+   "title": "Younger brothers and sisters",
+   "text": "A network of 18 research sites followed 1,605 babies who had at least one older autistic sibling until they were 3.",
+   "source": "Ozonoff and colleagues, Pediatrics, 2024, as summarized by UC Davis Health",
+   "table": {
+    "caption": "Autism in younger siblings",
+    "cols": [
+     "Baby",
+     "Diagnosed with autism by age 3"
+    ],
+    "rows": [
+     [
+      "All babies in the study",
+      "20.2%"
+     ],
+     [
+      "Boys",
+      "25%"
+     ],
+     [
+      "Girls",
+      "13%"
+     ],
+     [
+      "One older autistic sibling",
+      "21%"
+     ],
+     [
+      "More than one older autistic sibling",
+      "37%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-autism-spectrum-1",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many boys were identified for each girl? Compare the two rates.",
+   "stimulus": "autism-spectrum-s1",
+   "why": {
+    "correct": "$\\frac{49.2}{14.3} = 3.4$ boys for each girl."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      49.2,
+      14.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        49.2,
+        14.3
+       ]
+      },
+      "why": "That is the difference between the rates. Divide them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-2",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The rate in one area is more than five times that in another. Which explanation do the authors of the report favor?",
+   "stimulus": "autism-spectrum-s1",
+   "options": [
+    "Something in the water of some areas",
+    "Parents in some areas raise children in a colder way",
+    "Areas differ in who is tested and served",
+    "Children with autism move to California, because the rates there have been the highest for many years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rate of \"identified\" children depends on the children and on how well one looks.",
+    "options": [
+     "The authors point out that research has not shown a higher risk from living in a certain place.",
+     "This old idea was wrong and did much harm.",
+     "Right: more screening, clinics and insurance mean that more autistic children are found.",
+     "Moves on such a scale are not known."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-3",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2000 the CDC found about 7 in 1,000 children, and in 2022 it found 32. What can we safely say?",
+   "stimulus": "autism-spectrum-s1",
+   "options": [
+    "Autism has become almost five times as common",
+    "Many more children are identified",
+    "Doctors now give the diagnosis at random",
+    "Nothing, since the numbers come from a government office"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the count of maltreatment: a rising number may show more cases or better finding.",
+    "options": [
+     "This is possible in part, and the numbers cannot show it.",
+     "Right: wider definitions, more screening and more awareness explain a large part. How much of the rise is real is debated.",
+     "Trained teams follow set criteria.",
+     "They are carefully counted. The question is what they mean."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-4",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason may explain part of the gap between boys and girls?",
+   "stimulus": "autism-spectrum-s1",
+   "options": [
+    "Autism in girls is missed more often",
+    "Girls do not get autism",
+    "Girls lose the signs before the age of 8",
+    "Boys are examined at school, while girls are examined at home, where the signs are harder to see"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gap was over 4 to 1 in earlier reports. It has become smaller. Biology seems to play a part too.",
+    "options": [
+     "Right: many girls copy others and hide their difficulties, and tests were built mostly on boys.",
+     "14.3 per 1,000 girls were identified.",
+     "Autism does not simply end.",
+     "The report uses the same kinds of records for both."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-5",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two details belong to the group \"social communication\"?",
+   "stimulus": "autism-spectrum-s2",
+   "options": [
+    "He hums and names pumps",
+    "He covers his ears and cries over lunch",
+    "He pours for a long time and watches drops, which takes a lot of attention",
+    "He does not point and does not answer other children"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a diagnosis there have to be signs from both groups.",
+    "options": [
+     "These fit repeated sounds and a strong interest.",
+     "These fit sensory differences and a need for sameness.",
+     "This fits a strong interest.",
+     "Right: sharing attention and taking turns are part of social communication."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-6",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a good next step?",
+   "stimulus": "autism-spectrum-s2",
+   "options": [
+    "Tell his parents that he is autistic",
+    "Tell his parents what was seen and suggest a check",
+    "Wait until he starts school, because many children play alone at 3",
+    "Take away the water table so that he plays with others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the US, services for children from 3 on run through the public school district. A diagnosis is not needed to ask for an evaluation.",
+    "options": [
+     "A teacher cannot make a diagnosis.",
+     "Right: concrete observations help a doctor or a team to decide.",
+     "Playing alone is common. Taken together these signs call for a closer look now.",
+     "He would lose what calms him, and gain nothing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-7",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change in the room would help him most directly?",
+   "stimulus": "autism-spectrum-s2",
+   "options": [
+    "A picture plan of the day and a soft chime",
+    "A louder bell, to get him used to it",
+    "A rule that he has to look people in the eye",
+    "A seat in the middle of the largest group, so that he has as many children as possible around him"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such changes help other children too.",
+    "options": [
+     "Right: it makes changes predictable and removes the sound that hurts.",
+     "For him the sound is painful. More of it makes the day harder.",
+     "Forced eye contact is stressful and does not build communication.",
+     "More noise and more people at once raise the load."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-8",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two groups of signs are needed for a diagnosis?",
+   "options": [
+    "Late walking and late talking",
+    "Low intelligence and poor memory",
+    "Social communication differences, and repetitive behavior or interests",
+    "Fear of strangers and tantrums that go on for a long time when a parent leaves the room"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The current manual of US psychiatry, DSM-5-TR, names these two. Since 2013 older labels such as Asperger's have been part of the one spectrum.",
+    "options": [
+     "Both can have many causes, and many autistic children walk on time.",
+     "Autistic people are found at each level of ability.",
+     "Right: both, from early childhood on, and strong enough to affect daily life.",
+     "These are common in small children in general."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-9",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many of the 1,605 babies were diagnosed?",
+   "stimulus": "autism-spectrum-s3",
+   "why": {
+    "correct": "$1605 \\times 0.202 = 324$ children, about one in five."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1605,
+      0.202
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1605,
+        0.798
+       ]
+      },
+      "why": "These are the children without a diagnosis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-10",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the CDC count 3.2 of 100 children were identified. How many times as high is the share among the babies in this study?",
+   "stimulus": "autism-spectrum-s3",
+   "why": {
+    "correct": "$\\frac{20.2}{3.2} = 6.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20.2,
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20.2,
+        3.2
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide to get \"times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-11",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the general population about 3 in 100 children are identified. What do 20 in 100 among siblings suggest?",
+   "stimulus": "autism-spectrum-s3",
+   "options": [
+    "Younger children copy their older siblings",
+    "Autism is passed on by one gene, as in a simple pattern of inheritance",
+    "Parents make the same mistakes twice",
+    "Genes play a large part"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Estimates of heritability are high, about 80% in a study of five countries (2019).",
+    "options": [
+     "A diagnosis does not rest on copied habits.",
+     "Then the share would follow simple fractions. Hundreds of genes play a part.",
+     "Care does not cause autism.",
+     "Right: together with twin studies this points to strong genetic influence."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-12",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mother whose first child is autistic is expecting a second. Which sentence is correct?",
+   "stimulus": "autism-spectrum-s3",
+   "options": [
+    "\"The second child will be autistic too.\"",
+    "\"The chance is raised, and most siblings are not autistic.\"",
+    "\"The chance is the same as for any other family.\"",
+    "\"If it is a girl, there is nothing to look out for, since the condition affects boys.\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For such families, watching closely from early on makes sense, since help can start sooner.",
+    "options": [
+     "About four in five are not.",
+     "Right: about 20 in 100, so about 80 in 100 are not.",
+     "It is clearly higher.",
+     "For girls it was 13 in 100."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-13",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a famous study of 1985 most autistic children failed a false-belief task that younger children without autism passed. Later work found that many autistic people pass such tasks and still find conversation tiring. What is the fairest reading?",
+   "options": [
+    "The task catches one part of the picture",
+    "Autistic people have no theory of mind",
+    "The study of 1985 was made up",
+    "Conversation needs no understanding of other minds, so the task and daily life have nothing to do with each other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies also find that nonautistic people misread autistic people. The gap goes both ways.",
+    "options": [
+     "Right: language skills affect the result, and real talk is faster and messier than a story.",
+     "Many pass, and many think a lot about what others feel.",
+     "It has been repeated many times. Its meaning is debated.",
+     "They are related. One is just simpler than the other."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-14",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts speak against the claim that vaccines cause autism? Select all that apply.",
+   "options": [
+    "Studies of hundreds of thousands of children find no higher rate among the vaccinated",
+    "Signs are often noticed at about the age when the measles vaccine is given",
+    "The report of 1998 that started the idea was withdrawn because it was dishonest",
+    "Vaccines have no side effects of any kind"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two things that happen at the same age need not be cause and effect.",
+    "options": [
+     "Correct: one from Denmark (2019) followed more than 650,000 children.",
+     "This is true. It explains why the idea came up and is no evidence for it or against it.",
+     "Correct: the journal withdrew it in 2010.",
+     "This is false. They have side effects, and autism is not one of them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-15",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence is closest to the idea of neurodiversity?",
+   "options": [
+    "\"With enough training he will become like the others.\"",
+    "\"He is a genius in disguise, as autistic people are.\"",
+    "\"His brain works differently. What does he need, and what can he give?\"",
+    "\"He needs no support, because each brain is fine as it is and support would be an insult.\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some parents of children who need care day and night feel that this view overlooks them. Both voices belong in the discussion.",
+    "options": [
+     "This takes sameness as the goal.",
+     "Special talents exist, and most autistic people do not have one.",
+     "Right: it takes difference as normal and asks about needs and strengths alike.",
+     "The view does not deny needs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-autism-spectrum-16",
+   "unit": "early-childhood-cognitive",
+   "topic": "autism-spectrum",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the timeline for the United States.",
+   "why": {
+    "correct": "The gap between first signs and diagnosis is time in which support could start."
+   },
+   "specific": {
+    "frame": "Doctors are advised to screen each child for autism at ___ months. In the CDC report half of the identified children had a diagnosis by about ___ years. The first signs can often be seen in the ___.",
+    "slots": {
+     "a": {
+      "label": "Screening",
+      "options": [
+       "18 and 24",
+       "6 and 9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At this age the signs are not yet clear enough."
+      }
+     },
+     "b": {
+      "label": "Diagnosis",
+      "options": [
+       "4",
+       "9"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The middle age was 47 months."
+      }
+     },
+     "c": {
+      "label": "Signs",
+      "options": [
+       "second year or before",
+       "first weeks of school"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are there earlier, though school may bring them to light."
+      }
+     }
+    },
+    "model": "Doctors are advised to screen each child for autism at 18 and 24 months. In the CDC report half of the identified children had a diagnosis by about 4 years. The first signs can often be seen in the second year or before."
+   }
+  }
+ ]
+}

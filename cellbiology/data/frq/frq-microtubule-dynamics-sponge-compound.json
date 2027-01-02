@@ -1,0 +1,184 @@
+{
+ "id": "frq-microtubule-dynamics-sponge-compound",
+ "type": "problem",
+ "points": 9,
+ "title": "A compound that freezes microtubules",
+ "units": [
+  "cytoskeleton"
+ ],
+ "topics": [
+  "microtubule-dynamics",
+  "motor-proteins"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A compound from a sponge",
+  "invented": true,
+  "text": "A lab studies compound S, dissolved in DMSO. First, 20 µM tubulin with GTP is left at 37 °C for an hour, and microtubules are spun into a pellet. Second, single microtubules are filmed, and the time that they spend growing and the number of catastrophes are added up.",
+  "table": {
+   "caption": "Pelleting and filming (invented data for practice)",
+   "cols": [
+    "Added",
+    "Tubulin in the pellet (%)",
+    "Total time growing (min)",
+    "Catastrophes"
+   ],
+   "rows": [
+    [
+     "DMSO",
+     "45",
+     "90",
+     "18"
+    ],
+    [
+     "Compound S",
+     "85",
+     "120",
+     "3"
+    ],
+    [
+     "Nocodazole",
+     "7",
+     "too few to film",
+     "too few to film"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Does compound S stabilize microtubules or take them apart? Support your answer with both kinds of data.",
+   "rubric": [
+    {
+     "point": "It stabilizes them.",
+     "accept": [
+      "acts like paclitaxel"
+     ]
+    },
+    {
+     "point": "More tubulin is in the pellet (85% against 45%), and there are fewer catastrophes (3 in 120 min against 18 in 90 min).",
+     "accept": [
+      "both the pellet and the catastrophe data are used"
+     ]
+    }
+   ],
+   "sample": "Compound S stabilizes microtubules. The share of tubulin in the pellet rises from 45% to 85%, and catastrophes become rare: 3 in 120 minutes of growth instead of 18 in 90 minutes."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the catastrophe frequency with DMSO and with compound S, per minute of growth. How many times lower is it with compound S?",
+   "rubric": [
+    {
+     "point": "0.20 per minute with DMSO and 0.025 per minute with compound S.",
+     "accept": [
+      "18/90 and 3/120"
+     ]
+    },
+    {
+     "point": "8 times lower.",
+     "accept": [
+      "0.20/0.025 = 8"
+     ]
+    }
+   ],
+   "sample": "DMSO: $\\frac{18}{90} = 0.20$ per minute. Compound S: $\\frac{3}{120} = 0.025$ per minute. $\\frac{0.20}{0.025} = 8$ times lower.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         18,
+         90
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         3,
+         120
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 6,
+       "why": "That compares the raw counts. The films cover different growing times, so divide by the time first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much tubulin stays free in the DMSO tube and in the compound S tube, in µM? What does the difference suggest about where compound S acts?",
+   "rubric": [
+    {
+     "point": "11 µM with DMSO and 3 µM with compound S.",
+     "accept": [
+      "20 × 0.55 and 20 × 0.15"
+     ]
+    },
+    {
+     "point": "Less free tubulin is needed to keep microtubules going, so subunits leave the wall less easily. This fits a compound that binds the microtubule and holds the wall together.",
+     "accept": [
+      "it lowers the critical concentration",
+      "it slows the loss of subunits"
+     ]
+    }
+   ],
+   "sample": "DMSO: $20 \\times 0.55 = 11$ µM. Compound S: $20 \\times 0.15 = 3$ µM. Microtubules last with less free tubulin, so subunits must leave less easily. That fits a compound that binds along the wall."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A student says that compound S might simply make tubulin clump, and that clumps would also end up in the pellet. Name one experiment that tells clumps from microtubules, and say what each idea predicts.",
+   "rubric": [
+    {
+     "point": "A suitable experiment, such as an electron microscope picture of the pellet, or cooling the tube, which takes ordinary microtubules apart.",
+     "accept": [
+      "fluorescence microscopy of the pellet",
+      "leaving out GTP",
+      "the filming experiment, with its reason"
+     ]
+    },
+    {
+     "point": "States what each idea predicts, for example long hollow tubes against shapeless material.",
+     "accept": [
+      "a clear prediction for both ideas"
+     ]
+    }
+   ],
+   "sample": "Look at the pellet in an electron microscope. If compound S stabilizes microtubules, there will be long hollow tubes 25 nm wide. If it makes tubulin clump, there will be shapeless lumps."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Predict what happens to cell division in cells treated with compound S, and explain why.",
+   "rubric": [
+    {
+     "point": "Cells stop dividing, because moving chromosomes needs microtubules that can grow and shrink.",
+     "accept": [
+      "division is blocked because the microtubules cannot change length"
+     ]
+    }
+   ],
+   "sample": "The cells stop dividing. Chromosomes are moved by microtubules that keep growing and shrinking, and microtubules held in place cannot do that."
+  }
+ ]
+}

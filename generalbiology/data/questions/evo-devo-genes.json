@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "evo-devo-genes-s1": {
+   "kind": "quantitative",
+   "title": "Three wading birds",
+   "text": "Three related birds hatch with legs of the same length. The legs then grow at a steady speed for some days and stop.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of the legs (invented data for practice)",
+    "cols": [
+     "Species",
+     "Leg length at hatching (mm)",
+     "Growth (mm per day)",
+     "Days of growth"
+    ],
+    "rows": [
+     [
+      "P, like the ancestor",
+      "24",
+      "2",
+      "30"
+     ],
+     [
+      "Q",
+      "24",
+      "2",
+      "48"
+     ],
+     [
+      "R",
+      "24",
+      "3",
+      "30"
+     ]
+    ]
+   }
+  },
+  "evo-devo-genes-s2": {
+   "kind": "quantitative",
+   "title": "A bat’s switch in a mouse",
+   "text": "The gene <i>Prx1</i> is needed for limbs to grow. The protein is almost the same in bats and mice. Next to the gene lies an enhancer, a stretch of DNA that turns it on in the limb. Researchers replaced this enhancer in mice with that of a bat. In other mice they removed it.",
+   "source": "Cretekos and others, Genes and Development, 2008 (rounded)",
+   "table": {
+    "caption": "Front limbs of three kinds of mice",
+    "cols": [
+     "Mice",
+     "Length of the front limbs before birth (percent of ordinary mice)"
+    ],
+    "rows": [
+     [
+      "Ordinary enhancer",
+      "100"
+     ],
+     [
+      "Bat enhancer",
+      "106"
+     ],
+     [
+      "Enhancer removed",
+      "100"
+     ]
+    ]
+   }
+  },
+  "evo-devo-genes-s3": {
+   "kind": "quantitative",
+   "title": "Legs for walking, legs for eating",
+   "text": "In two shrimp-like animals each of the eight chest segments carries a pair of legs. In both, gene U is on in some of the segments. The table shows what the legs look like.",
+   "invented": true,
+   "table": {
+    "caption": "Gene U and the legs (invented data for practice)",
+    "cols": [
+     "Species",
+     "Segments with gene U on",
+     "Small legs for feeding",
+     "Large legs for walking"
+    ],
+    "rows": [
+     [
+      "V",
+      "1 to 8",
+      "none",
+      "1 to 8"
+     ],
+     [
+      "W",
+      "3 to 8",
+      "1 and 2",
+      "3 to 8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-evo-devo-genes-1",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long are the legs of species Q when they stop growing, in mm?",
+   "stimulus": "evo-devo-genes-s1",
+   "why": {
+    "correct": "$24 + 2 \\times 48 = 120$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      24,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        48
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the growth alone. Add the length at hatching."
+     },
+     {
+      "value": 84,
+      "why": "That is species P, with 30 days of growth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-2",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the final leg length of species R in mm. Then give the number.",
+   "stimulus": "evo-devo-genes-s1",
+   "why": {
+    "correct": "$24 + 3 \\times 30 = 114$ mm."
+   },
+   "setup": {
+    "answer": "24 + 3 * 30",
+    "mistakes": [
+     {
+      "expr": "3 * 30",
+      "why": "The legs were 24 mm long at hatching. Add that."
+     },
+     {
+      "expr": "24 + 2 * 30",
+      "why": "That is species P. The legs of R grow 3 mm a day."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       24,
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         30
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-3",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changed in Q and in R, compared with P?",
+   "stimulus": "evo-devo-genes-s1",
+   "options": [
+    "Q grows faster, and R grows for longer",
+    "Both hatch with longer legs",
+    "Q grows longer, R grows faster",
+    "Both have a new kind of bone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two different changes in development can lead to nearly the same adult form.",
+    "options": [
+     "It is the other way around.",
+     "All three hatch with 24 mm.",
+     "Right: more days in one, more speed in the other. The results are similar.",
+     "Nothing in the table is about bone type."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-4",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the general name for changes like those in Q and R?",
+   "stimulus": "evo-devo-genes-s1",
+   "options": [
+    "Heterochrony",
+    "Homeotic mutation",
+    "Exaptation",
+    "Convergent evolution of birds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Hetero</i> means different, <i>chronos</i> means time.",
+    "options": [
+     "Right: the timing or the speed of development changed.",
+     "That would put another body part in the place of the leg.",
+     "That is an old trait put to a new use.",
+     "The two birds are close relatives that started from the same legs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-5",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was changed in the mice with the bat enhancer?",
+   "stimulus": "evo-devo-genes-s2",
+   "options": [
+    "The amino acids of the Prx1 protein",
+    "How strongly the gene is used in the limb",
+    "The number of chromosomes in the limb cells",
+    "The mother’s diet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Regulation changed, and the protein did not.",
+    "options": [
+     "The gene itself was left alone.",
+     "Right: the enhancer controls where and how much. The protein is the mouse’s own.",
+     "A swap of one short stretch does not change that.",
+     "Diet was no part of the study."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-6",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusions fit these results? Select all that apply.",
+   "stimulus": "evo-devo-genes-s2",
+   "options": [
+    "A change in regulation alone can alter the shape of a body",
+    "This one enhancer explains the whole bat wing",
+    "Mice do not need Prx1",
+    "Bats evolved from mice"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Small steps in several switches can add up.",
+    "options": [
+     "Right: the limbs grew 6% longer with the same protein.",
+     "Not right: 6% is far from a wing. Many changes were needed.",
+     "Not right: the enhancer was removed, not the gene.",
+     "Not right: they share an ancestor. Swapped DNA shows how a gene works."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-7",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Limbs were of ordinary length even without the enhancer. What explains this best?",
+   "stimulus": "evo-devo-genes-s2",
+   "options": [
+    "Prx1 plays no part in limbs",
+    "The measurement failed",
+    "Mice made a new enhancer within one generation",
+    "Other enhancers of the gene do the same job"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Backup switches are common. They may make evolution easier.",
+    "options": [
+     "Without the gene itself, limbs do not grow well.",
+     "The groups were compared in the same way, and the bat switch gave a difference.",
+     "DNA does not respond to need like that.",
+     "Right: a spare switch leaves room for one of them to change without harm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-8",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the front limb of an ordinary mouse embryo is 12.5 mm long. How long would you expect it to be with the bat enhancer, in mm?",
+   "stimulus": "evo-devo-genes-s2",
+   "why": {
+    "correct": "106% of 12.5: $1.06 \\times 12.5 = 13.25$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12.5,
+      1.06
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        12.5,
+        6
+       ]
+      },
+      "why": "6% is a share, not 6 mm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12.5,
+        0.06
+       ]
+      },
+      "why": "That is the added length. Add it to 12.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-9",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does gene U seem to do in these animals?",
+   "stimulus": "evo-devo-genes-s3",
+   "options": [
+    "It makes legs fit for walking",
+    "It makes the segments of the chest",
+    "It makes legs of any kind grow",
+    "It turns large walking legs into feeding legs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare where the gene is on with what grows there.",
+    "options": [
+     "Right: wherever it is on, the legs are walking legs.",
+     "Segments 1 and 2 of W exist without it.",
+     "Segments 1 and 2 of W have legs without it.",
+     "Feeding legs are found where it is off."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-10",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a mutant of species W, gene U stays off in segments 3 and 4 as well. How many pairs of feeding legs do you expect in all?",
+   "stimulus": "evo-devo-genes-s3",
+   "why": {
+    "correct": "Segments 1 to 4 now lack gene U, so there are 4 pairs of feeding legs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the ordinary W. Two more segments have lost the gene’s signal."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of walking pairs in the ordinary W."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-11",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "V is like the ancestor. What is the simplest account of how W came to have feeding legs?",
+   "stimulus": "evo-devo-genes-s3",
+   "options": [
+    "W gained a new gene for feeding legs",
+    "W lost gene U from its genome",
+    "The place where gene U is on became smaller",
+    "W used its front legs for food until they changed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Changing where a gene is on can change one part and leave the rest alone.",
+    "options": [
+     "Both have the same gene U. No new gene is needed to explain this.",
+     "The gene is still on in segments 3 to 8.",
+     "Right: same gene, new pattern of use.",
+     "Use during life does not change the genes that are passed on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-12",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What would you expect from a mutation in a homeotic gene?",
+   "options": [
+    "A cell that divides without stopping",
+    "A body part in the wrong place",
+    "A protein that digests food badly",
+    "A change in the genetic code"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Homeotic genes tell a region what to become.",
+    "options": [
+     "That is typical of genes that control the cell cycle.",
+     "Right: such as legs where antennae should be.",
+     "That would be a gene for an enzyme.",
+     "The code is the same for nearly all genes and organisms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-13",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts show that the genes for building bodies are old? Select all that apply.",
+   "options": [
+    "A mouse Hox gene can work in a fly embryo",
+    "Flies and mice have legs",
+    "A fly has fewer Hox genes than a mouse",
+    "Their order on the chromosome matches the order in the body in both"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The parts list is shared. How it is used differs.",
+    "options": [
+     "Right: the gene has kept its job for over 500 million years.",
+     "Not right: their legs arose separately and are built differently.",
+     "Not right: this shows a difference. Extra copies arose in the line that led to mice.",
+     "Right: this unusual match goes back to a common ancestor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-14",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Feathers are found in dinosaurs that could not fly. They probably kept the animals warm or were used for display. Which term fits their use in flight?",
+   "options": [
+    "Paedomorphosis",
+    "Homeotic mutation",
+    "Allometric growth",
+    "Exaptation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Natural selection cannot plan ahead. Each step had a use in its own time.",
+    "options": [
+     "That is about adults that keep youthful features.",
+     "No body part is in the wrong place.",
+     "That is about parts that grow at different speeds.",
+     "Right: an old trait was put to a new use."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-15",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A young crab has a claw of 4 mm on a body 20 mm wide. While the body doubles in width, the claw becomes four times as long. The adult claw is what percent of the adult body width?",
+   "why": {
+    "correct": "The claw is $4 \\times 4 = 16$ mm and the body $2 \\times 20 = 40$ mm: $\\frac{16}{40} = 0.40$, or 40%. In the young crab it was 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the proportion in the young crab. The claw then grew faster than the body."
+     },
+     {
+      "value": 80,
+      "why": "You kept the body at 20 mm. It doubled as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-16",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Horses of 50 million years ago were as small as a dog. Living horses are large. Many side branches of the family were small to the end and died out. What is the best summary?",
+   "options": [
+    "Horses were aiming for a large body",
+    "Each horse species was larger than the one before",
+    "Small horses were mistakes that nature corrected",
+    "A branching history of which large forms are left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A trend is a pattern in the results, not a plan.",
+    "options": [
+     "Evolution has no aim. Selection works on what helps at the time.",
+     "Many side branches stayed small.",
+     "They lived well for millions of years.",
+     "Right: seen from today, a bush can look like a straight line."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-17",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mutation 1 changes the protein of a gene that is used in the brain, heart and legs. Mutation 2 changes one switch of the same gene, which works in the legs. Which one is more likely to spread as a new leg shape, and why?",
+   "options": [
+    "Mutation 2, because it leaves brain and heart as they are",
+    "Mutation 1, because proteins matter more than switches",
+    "Mutation 1, because it changes three organs at the same time",
+    "Both alike, because they are in the same gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why switches are so often where body forms change.",
+    "options": [
+     "Right: a change in one place seldom does harm elsewhere.",
+     "A changed protein acts in all three organs, and some effects will probably be harmful.",
+     "That makes harm more likely, not less.",
+     "They differ in how many organs feel the change."
+    ]
+   }
+  },
+  {
+   "id": "gbi-evo-devo-genes-18",
+   "unit": "history-of-life",
+   "topic": "evo-devo-genes",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Name what changed.",
+   "why": {
+    "correct": "Time, speed and place are three ways to change a body."
+   },
+   "specific": {
+    "frame": "A salamander breeds while it still has gills: ___. A deer’s antlers grow faster than the rest of its body: ___. A fly grows a second pair of wings where small balancers should be: ___.",
+    "slots": {
+     "a": {
+      "label": "Gills in an adult",
+      "options": [
+       "paedomorphosis",
+       "exaptation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The gills do what they always did."
+      }
+     },
+     "b": {
+      "label": "Antlers grow faster",
+      "options": [
+       "allometric growth",
+       "homeotic mutation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The antlers are in the right place."
+      }
+     },
+     "c": {
+      "label": "Extra wings",
+      "options": [
+       "homeotic mutation",
+       "allometric growth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is a different part, not a faster one."
+      }
+     }
+    },
+    "model": "The salamander shows paedomorphosis, the antlers show allometric growth, and the extra wings come from a homeotic mutation."
+   }
+  }
+ ]
+}

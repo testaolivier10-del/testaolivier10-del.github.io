@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "electric-potential-voltage-s1": {
+   "kind": "quantitative",
+   "title": "A path through four points",
+   "text": "A charge can be placed at any of four points. The electric potential at each was measured with a meter.",
+   "invented": true,
+   "table": {
+    "caption": "A path through four points (invented data for practice)",
+    "cols": [
+     "Point",
+     "Electric potential (V)"
+    ],
+    "rows": [
+     [
+      "A",
+      "+120"
+     ],
+     [
+      "B",
+      "+45"
+     ],
+     [
+      "C",
+      "0"
+     ],
+     [
+      "D",
+      "−30"
+     ]
+    ]
+   }
+  },
+  "electric-potential-voltage-s2": {
+   "kind": "quantitative",
+   "title": "An electron beam",
+   "text": "A machine speeds up electrons from rest through a potential difference. <i>e</i> = 1.60 × 10<sup>−19</sup> C, electron mass 9.11 × 10<sup>−31</sup> kg.",
+   "invented": true,
+   "table": {
+    "caption": "An electron beam (invented data for practice)",
+    "cols": [
+     "Setting",
+     "Potential difference (V)"
+    ],
+    "rows": [
+     [
+      "Low",
+      "250"
+     ],
+     [
+      "High",
+      "1000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-electric-potential-voltage-1",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a potential difference of 9 V between two points mean?",
+   "options": [
+    "9 C of charge has moved between them",
+    "A force of 9 N acts on each coulomb between them",
+    "9 J of energy is stored at the higher point",
+    "9 J of energy for each coulomb that moves between them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read “volt” as “joule per coulomb”.",
+    "options": [
+     "Volts measure energy for each coulomb, not charge.",
+     "Force for each coulomb is the electric field, in N/C.",
+     "No energy is there until a charge is. The amount depends on the charge.",
+     "Right: a volt is a joule for each coulomb."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-2",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A charge of +2.0 μC moves from A to D. By how much does its electric potential energy change, in μJ?",
+   "stimulus": "electric-potential-voltage-s1",
+   "why": {
+    "correct": "$\\Delta U = q\\Delta V = (2.0 \\times 10^{-6}\\ \\text{C})(-30\\ \\text{V} - 120\\ \\text{V}) = -3.0 \\times 10^{-4}$ J, or −300 μJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        -30,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μJ",
+    "units": [
+     "uJ"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": -180,
+      "why": "The potential at D is −30 V. The change is −30 − 120 = −150 V."
+     },
+     {
+      "value": 300,
+      "why": "The charge is positive and goes to a lower potential, so its energy falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-3",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron is let go at rest at C. Toward which potential does it move on its own?",
+   "stimulus": "electric-potential-voltage-s1",
+   "options": [
+    "Lower potential",
+    "Higher potential",
+    "It stays at 0 V, because it has no energy there",
+    "Either one, with equal chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Charges move toward lower <i>U</i>. Since <i>U</i> = <i>qV</i>, a negative charge moves to higher <i>V</i>.",
+    "options": [
+     "A positive charge does that.",
+     "Right: with a negative charge, a higher potential means a lower potential energy.",
+     "Zero is just a chosen level. If there is a field at C, the electron moves.",
+     "The field sets a direction, and the electron goes against it."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-4",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron passes B moving toward A, with 20 eV of kinetic energy. How much does it have at A, in eV?",
+   "stimulus": "electric-potential-voltage-s1",
+   "why": {
+    "correct": "It goes up by $120 - 45 = 75$ V. An electron gains 75 eV of kinetic energy on the way to a higher potential: $20 + 75 = 95$ eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      20,
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "units": [
+     "electron volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": -55,
+      "why": "A negative charge speeds up toward a higher potential."
+     },
+     {
+      "value": 140,
+      "why": "Use the change in potential, 75 V, not the potential at A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-5",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says: “The point C is at 0 V, so there is no electric field there.” What is right?",
+   "stimulus": "electric-potential-voltage-s1",
+   "options": [
+    "The student is right, since no potential means no force",
+    "The value 0 V says nothing about the field at C",
+    "The field at C points up, because C is above D",
+    "The field at C is zero, because the meter reads zero there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Zero volts is a chosen level, like sea level. A slope can pass through sea level.",
+    "options": [
+     "Force depends on differences in potential around the point.",
+     "Right: the field depends on how fast the potential changes from place to place.",
+     "The names and values do not give the direction in space.",
+     "The meter compares C with a reference point. Moving the reference changes the value."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-6",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much kinetic energy does each electron have at the low setting, in units of 10<sup>−17</sup> J?",
+   "stimulus": "electric-potential-voltage-s2",
+   "why": {
+    "correct": "$K = e\\Delta V = (1.60 \\times 10^{-19}\\ \\text{C})(250\\ \\text{V}) = 4.0 \\times 10^{-17}$ J. That is 250 eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e+17,
+      250,
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "That is the energy in eV. Multiply by 1.60 × 10<sup>−19</sup> to get joules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-7",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast do the electrons move at the low setting, in units of 10<sup>6</sup> m/s?",
+   "stimulus": "electric-potential-voltage-s2",
+   "why": {
+    "correct": "$\\frac{1}{2}mv^2 = e\\Delta V$, so $v = \\sqrt{\\frac{2(1.60 \\times 10^{-19})(250)}{9.11 \\times 10^{-31}}} = 9.4 \\times 10^6$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e-06,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            1.6e-19,
+            250
+           ]
+          },
+          9.11e-31
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-06,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.6e-19,
+              250
+             ]
+            },
+            9.11e-31
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>, so there is a 2 on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-8",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the electrons’ speed and energy at the high setting compare with those at the low setting?",
+   "stimulus": "electric-potential-voltage-s2",
+   "options": [
+    "4 times the energy, 4 times the speed",
+    "2 times the energy, 4 times the speed",
+    "4 times the energy, 2 times the speed",
+    "16 times the energy, 4 times the speed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>K</i> = <i>e</i>Δ<i>V</i> and <i>v</i> = √(2<i>K</i>/<i>m</i>).",
+    "options": [
+     "Energy goes with the speed squared.",
+     "The potential difference is 4 times as large, so the energy is too.",
+     "Right: energy goes with Δ<i>V</i>, and speed with its square root.",
+     "Energy goes with Δ<i>V</i>, not with its square."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-9",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protons are sent through the same 250 V, in the direction that speeds them up. Compare each proton with each electron.",
+   "stimulus": "electric-potential-voltage-s2",
+   "options": [
+    "Much more kinetic energy, same speed",
+    "Same kinetic energy, much lower speed",
+    "Same kinetic energy, same speed",
+    "Much less kinetic energy, much lower speed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An energy in eV depends on the charge and the voltage. The mass comes in when you find the speed.",
+    "options": [
+     "The energy is <i>q</i>Δ<i>V</i>. The mass is not in it.",
+     "Right: the size of the charge is the same, and the mass is about 1800 times larger.",
+     "With more mass, the same energy means less speed.",
+     "Both have a charge of size <i>e</i>, so both gain 250 eV."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-10",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the electric potential 5.0 cm from a point charge of −4.0 nC? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C²)",
+   "why": {
+    "correct": "$V = \\frac{kq}{r} = \\frac{(8.99 \\times 10^9)(-4.0 \\times 10^{-9})}{0.050} = -720$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "potential",
+     "args": [
+      -4e-09,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 719,
+      "why": "Keep the sign of the charge. The potential near a negative charge is negative."
+     },
+     {
+      "from": {
+       "fn": "field",
+       "args": [
+        -4e-09,
+        0.05
+       ]
+      },
+      "why": "The potential has <i>r</i> below the line, not <i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-11",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Point P is 0.20 m from a +6.0 nC charge and 0.30 m from a −5.0 nC charge. What is the electric potential at P? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C²)",
+   "why": {
+    "correct": "$V = \\frac{(8.99 \\times 10^9)(6.0 \\times 10^{-9})}{0.20} + \\frac{(8.99 \\times 10^9)(-5.0 \\times 10^{-9})}{0.30} = 270 - 150 = 120$ V. No angles are needed, because potential is not a vector."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "potential",
+       "args": [
+        6e-09,
+        0.2
+       ]
+      },
+      {
+       "fn": "potential",
+       "args": [
+        -5e-09,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "potential",
+         "args": [
+          6e-09,
+          0.2
+         ]
+        },
+        {
+         "fn": "potential",
+         "args": [
+          5e-09,
+          0.3
+         ]
+        }
+       ]
+      },
+      "why": "The second charge is negative, so its potential is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-12",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve cell pumps 3 Na<sup>+</sup> ions out in each cycle. The inside is at −70 mV compared with the outside. Write the setup for the electrical work done on the three ions in electron volts. Then give the number.",
+   "why": {
+    "correct": "Each ion has charge $+e$ and goes from −0.070 V to 0 V, so $\\Delta V = +0.070$ V. The work is $3e(0.070\\ \\text{V}) = 0.21$ eV."
+   },
+   "setup": {
+    "answer": "3 * (0 - (-0.070))",
+    "mistakes": [
+     {
+      "expr": "3 * (0 - (-70))",
+      "why": "Change −70 mV to −0.070 V."
+     },
+     {
+      "expr": "1 * (0 - (-0.070))",
+      "why": "Three ions move in each cycle."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "sub",
+        "args": [
+         0,
+         -0.07
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "eV",
+     "rel": 0.02
+    },
+    "units": [
+     "electron volts"
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-13",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A defibrillator sends 0.12 C through a patient’s chest at an average potential difference of 1500 V. How much energy is delivered?",
+   "why": {
+    "correct": "$W = q\\Delta V = (0.12\\ \\text{C})(1500\\ \\text{J/C}) = 180$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.12,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "units": [
+     "joules"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12500,
+      "why": "Multiply charge by voltage. 1500 V means 1500 J for each coulomb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-14",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A proton moving at 4.0 × 10<sup>5</sup> m/s enters a region where the potential rises. How many volts must it climb to stop? (<i>e</i> = 1.60 × 10<sup>−19</sup> C, <i>m</i> = 1.67 × 10<sup>−27</sup> kg)",
+   "why": {
+    "correct": "All of its kinetic energy becomes potential energy: $\\Delta V = \\frac{mv^2}{2e} = \\frac{(1.67 \\times 10^{-27})(4.0 \\times 10^5)^2}{2(1.60 \\times 10^{-19})} = 835$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ke",
+       "args": [
+        1.67e-27,
+        400000.0
+       ]
+      },
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1670,
+      "why": "The kinetic energy is ½<i>mv</i><sup>2</sup>. The one half is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-15",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about electric potential are right? Select all that apply.",
+   "options": [
+    "It can be zero at a point where the field is not zero",
+    "It has a direction at each point",
+    "It drops as you move along the field",
+    "It doubles at a point if you double the charge you put there"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Potential is energy for each coulomb: a number that belongs to a place.",
+    "options": [
+     "Right: halfway between equal and opposite charges, for example.",
+     "It is a number with a sign. The field is the vector.",
+     "Right: a positive charge loses potential energy that way.",
+     "It belongs to the point. The potential <i>energy</i> would double."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-potential-voltage-16",
+   "unit": "electric-potential",
+   "topic": "electric-potential-voltage",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two equal positive charges are fixed. What is true at the point halfway between them?",
+   "options": [
+    "The potential is zero and the field is not",
+    "The field is zero and the potential is not",
+    "Both are zero",
+    "Neither is zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add fields as arrows and potentials as numbers.",
+    "options": [
+     "That fits equal <i>opposite</i> charges.",
+     "Right: the field vectors cancel, and two positive numbers add.",
+     "The potentials are both positive, so they cannot cancel.",
+     "The two fields are equal and opposite there, so they cancel."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "excitation-contraction-coupling",
+ "hook": "You decide to press a key, and a finger moves about a tenth of a second later. In the last few thousandths of it, a wave of voltage dives into tunnels inside your muscle fibers, and calcium pours out next to every sarcomere.",
+ "prereq": [
+  {
+   "q": "A muscle fiber has fired an action potential. What has started it?",
+   "options": [
+    "An end-plate potential above threshold",
+    "Ca²⁺ on troponin",
+    "ATP on myosin"
+   ],
+   "correct": 0,
+   "why": "The end-plate potential brings the membrane beside it to threshold.",
+   "review": "neuromuscular-junction"
+  },
+  {
+   "q": "What keeps the free Ca²⁺ in the cytosol about 10,000 times lower than outside?",
+   "options": [
+    "Pumps that use energy",
+    "Diffusion",
+    "The negative charge of proteins"
+   ],
+   "correct": 0,
+   "why": "Ca²⁺ is moved uphill by active transport.",
+   "review": "active-transport"
+  }
+ ],
+ "figure": {
+  "figure": "excitation-contraction-coupling-triad",
+  "caption": "Five steps, and the last one resets the first four."
+ },
+ "chain": [
+  {
+   "cause": "An action potential runs down the T tubule",
+   "effect": "the DHP receptor senses the voltage and moves"
+  },
+  {
+   "cause": "It pulls the ryanodine receptor open",
+   "effect": "Ca<sup>2+</sup> floods out of the sarcoplasmic reticulum"
+  },
+  {
+   "cause": "Ca<sup>2+</sup> binds troponin",
+   "effect": "tropomyosin uncovers actin, and cross-bridges cycle"
+  },
+  {
+   "cause": "SERCA pumps Ca<sup>2+</sup> back",
+   "effect": "troponin lets go, actin is covered, the fiber relaxes"
+  }
+ ],
+ "ideas": [
+  "Ca<sup>2+</sup> is the messenger between voltage and force.",
+  "Skeletal muscle uses its own store. It needs no Ca<sup>2+</sup> from outside for a twitch.",
+  "Ca<sup>2+</sup> frees the binding places. It does not power the pull. ATP does.",
+  "Relaxation is active: ATP for SERCA, and ATP to release the heads."
+ ],
+ "misconception": {
+  "wrong": "The nerve sends calcium into the muscle.",
+  "right": "The nerve sends a voltage signal. The calcium was in the muscle all along, in the sarcoplasmic reticulum."
+ },
+ "check": [
+  "hph-excitation-contraction-coupling-1",
+  "hph-excitation-contraction-coupling-2",
+  "hph-excitation-contraction-coupling-3",
+  "hph-excitation-contraction-coupling-5",
+  "hph-excitation-contraction-coupling-6",
+  "hph-excitation-contraction-coupling-8",
+  "hph-excitation-contraction-coupling-9",
+  "hph-excitation-contraction-coupling-12"
+ ],
+ "summary": "An action potential runs along the fiber and into the T tubules. The DHP receptor senses it and opens the ryanodine receptor, and calcium leaves the sarcoplasmic reticulum. On troponin it moves tropomyosin aside, and cross-bridges cycle. SERCA pumps calcium back, and the fiber relaxes. Force comes later than calcium, and calcium later than voltage."
+}

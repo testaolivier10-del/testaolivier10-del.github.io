@@ -1,0 +1,71 @@
+{
+ "topic": "length-tension-force-velocity",
+ "hook": "Try to shut your hand into a tight fist. Now bend your wrist all the way forward and try again. Your grip has almost vanished. No nerve was blocked and nothing is tired. The muscles have simply become too short.",
+ "prereq": [
+  {
+   "q": "A sarcomere gets shorter. What happens to the overlap of its filaments?",
+   "options": [
+    "It grows",
+    "It shrinks",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Thin filaments slide deeper between thick ones.",
+   "review": "sliding-filament-crossbridge"
+  },
+  {
+   "q": "A muscle holds a load without moving it. What kind of contraction is this?",
+   "options": [
+    "Isometric",
+    "Isotonic",
+    "A twitch"
+   ],
+   "correct": 0,
+   "why": "The length stays the same.",
+   "review": "twitch-tetanus-motor-units"
+  }
+ ],
+ "figure": {
+  "figure": "length-tension-force-velocity-length",
+  "caption": "The red curve is a map of filament overlap."
+ },
+ "chain": [
+  {
+   "cause": "A muscle is set to its best length",
+   "effect": "most myosin heads can reach actin, and active force is highest"
+  },
+  {
+   "cause": "It is stretched further",
+   "effect": "fewer heads reach actin, and passive force grows"
+  },
+  {
+   "cause": "A load is added",
+   "effect": "each head stays attached longer, and shortening gets slower"
+  },
+  {
+   "cause": "The load gets larger than the isometric force",
+   "effect": "the active muscle is stretched: an eccentric contraction"
+  }
+ ],
+ "ideas": [
+  "Total force = active + passive. Measure passive force at rest.",
+  "Best sarcomere length: about 2.0 to 2.2 µm in frogs, a little longer in humans.",
+  "Power = force × speed. It peaks at about a third of the largest force.",
+  "Force order: eccentric > isometric > concentric."
+ ],
+ "misconception": {
+  "wrong": "The more a muscle is stretched, the harder it contracts.",
+  "right": "Active force falls beyond the best length. What keeps rising is the passive pull of titin and connective tissue."
+ },
+ "check": [
+  "hph-length-tension-force-velocity-1",
+  "hph-length-tension-force-velocity-2",
+  "hph-length-tension-force-velocity-4",
+  "hph-length-tension-force-velocity-5",
+  "hph-length-tension-force-velocity-8",
+  "hph-length-tension-force-velocity-9",
+  "hph-length-tension-force-velocity-12",
+  "hph-length-tension-force-velocity-13"
+ ],
+ "summary": "The active force of a muscle depends on how well its filaments overlap, so there is a best length. Stretching beyond it adds passive force from springs like titin. A muscle shortens more slowly as its load grows, and its power peaks at about a third of its largest force. If the load is too large, the active muscle is stretched."
+}

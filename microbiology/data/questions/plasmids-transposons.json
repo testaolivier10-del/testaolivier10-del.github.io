@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "plasmids-transposons-s1": {
+   "kind": "quantitative",
+   "title": "Three plasmids and a coin toss",
+   "text": "Before a cell divides, each plasmid copy ends up in one of the two daughters. If nothing guides them, each copy is like a coin toss. The table compares three plasmids of <i>E. coli</i>.",
+   "invented": true,
+   "table": {
+    "caption": "How often plasmids are lost (invented data for practice)",
+    "cols": [
+     "Plasmid",
+     "Copies at division",
+     "Divisions that give a plasmid-free cell, measured (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "12"
+     ],
+     [
+      "2",
+      "4",
+      "0.05"
+     ],
+     [
+      "3",
+      "30",
+      "less than 0.001"
+     ]
+    ]
+   }
+  },
+  "plasmids-transposons-s2": {
+   "kind": "quantitative",
+   "title": "The cost of carrying",
+   "text": "A strain of <i>E. coli</i> carries an R plasmid. In plain broth, cells with the plasmid double every 33 minutes and cells without it every 30 minutes. A flask starts with equal numbers of both. A second flask holds the antibiotic.",
+   "invented": true,
+   "table": {
+    "caption": "A race between two kinds of cells (invented data for practice)",
+    "cols": [
+     "Time (minutes)",
+     "Plain broth: cells with plasmid (%)",
+     "Antibiotic: cells with plasmid (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "50",
+      "50"
+     ],
+     [
+      "330",
+      "33",
+      "100"
+     ],
+     [
+      "660",
+      "20",
+      "100"
+     ]
+    ]
+   }
+  },
+  "plasmids-transposons-s3": {
+   "kind": "quantitative",
+   "title": "Before and after a jump",
+   "text": "A transposon jumps into a gene. The table shows one strand around the site, written 5′ to 3′. The transposon is 2,700 bp long, and its left end reads 5′-GCATTCAG.",
+   "invented": true,
+   "table": {
+    "caption": "The insertion site (invented data for practice)",
+    "cols": [
+     "",
+     "Sequence"
+    ],
+    "rows": [
+     [
+      "Before",
+      "GGATC TTAGCCATG AACCT"
+     ],
+     [
+      "After",
+      "GGATC TTAGCCATG [transposon] TTAGCCATG AACCT"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-plasmids-transposons-1",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must every plasmid have in order to be kept as a cell line grows?",
+   "options": [
+    "A gene for resistance to an antibiotic",
+    "A site where its own copying starts",
+    "A set of genes for building a pilus",
+    "A gene that the cell needs in order to live"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An origin makes a plasmid a plasmid. The rest is optional baggage.",
+    "options": [
+     "Many plasmids carry none.",
+     "Right: without an origin it would be thinned out as cells divide.",
+     "Just some plasmids can pass themselves on.",
+     "Plasmids usually carry extras. The needed genes are on the chromosome."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-2",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By chance alone, how likely is it that one particular daughter gets none of 4 copies?",
+   "stimulus": "plasmids-transposons-s1",
+   "why": {
+    "correct": "Each copy misses this daughter with a chance of 1/2, and all four must miss: $(1/2)^4 = 1/16 = 0.0625$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      4
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      },
+      "why": "That is the chance that one daughter <i>or</i> the other gets none. The question names one of them."
+     },
+     {
+      "value": 0.25,
+      "why": "That is 1 divided by 4. Multiply 1/2 by itself four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-3",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By chance alone, what percent of divisions of a cell with 4 copies give a plasmid-free daughter?",
+   "stimulus": "plasmids-transposons-s1",
+   "why": {
+    "correct": "Either daughter can be the empty one: $2 \\times 1/16 = 1/8 = 12.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6.25,
+      "why": "That is the chance for one particular daughter. Either of the two can miss out, so double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-4",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plasmid 2 has as few copies as plasmid 1 but is lost far less often. What does this suggest?",
+   "stimulus": "plasmids-transposons-s1",
+   "options": [
+    "It is smaller, so more copies fit into each daughter",
+    "It slows down the division of its cell",
+    "It has a system that places copies in both daughters",
+    "It has a gene for resistance to an antibiotic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Large plasmids with few copies usually carry such a system. Chance alone would lose them quickly.",
+    "options": [
+     "Both have 4 copies at division, so size does not change the odds.",
+     "Slow division changes how often the coins are tossed, not how they fall.",
+     "Right: 0.05% is far below the 12.5% of chance.",
+     "That would not change how the copies are shared out."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-5",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plasmid 3 has no such system. Why is it hardly ever lost?",
+   "stimulus": "plasmids-transposons-s1",
+   "options": [
+    "With 30 copies, both daughters nearly always get some",
+    "With 30 copies, the plasmid joins the chromosome",
+    "With 30 copies, the cell can no longer divide",
+    "With 30 copies, lost cells are killed by the plasmid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many copies or careful sharing: two ways to solve the same problem.",
+    "options": [
+     "Right: the chance that all 30 go one way is 2 × (1/2)<sup>30</sup>, about two in a billion.",
+     "The table counts separate copies. High numbers do not make them join.",
+     "The table reports on its divisions.",
+     "Some plasmids do carry such a system, but nothing here points to it, and chance explains the number."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-6",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many doublings do the cells with the plasmid complete in 330 minutes in plain broth?",
+   "stimulus": "plasmids-transposons-s2",
+   "why": {
+    "correct": "$\\frac{330}{33} = 10$ doublings. The other cells complete 11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      330,
+      33
+     ]
+    },
+    "prob": false,
+    "unit": "doublings",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is for the cells without the plasmid, at 30 minutes each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-7",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show that the share of cells with the plasmid at 330 minutes is 33%. Write the setup as cells with the plasmid over all cells, starting from 1 of each. Give the share as a decimal.",
+   "stimulus": "plasmids-transposons-s2",
+   "why": {
+    "correct": "$\\frac{1024}{1024 + 2048} = 0.33$."
+   },
+   "setup": {
+    "answer": "2^10 / (2^10 + 2^11)",
+    "mistakes": [
+     {
+      "expr": "2^10 / 2^11",
+      "why": "That compares the plasmid cells with the others. The share needs all cells below the line."
+     },
+     {
+      "expr": "10 / (10 + 11)",
+      "why": "The number of cells is 2 raised to the number of doublings."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         10
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           2,
+           10
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           2,
+           11
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-8",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the antibiotic flask show?",
+   "stimulus": "plasmids-transposons-s2",
+   "options": [
+    "The antibiotic makes cells take up the plasmid",
+    "The antibiotic raises the copy number of the plasmid",
+    "The antibiotic removes the cost of the plasmid",
+    "The antibiotic favors the cells with the plasmid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same plasmid is a burden in one flask and a lifeline in the other.",
+    "options": [
+     "Cells without it are stopped or killed. They are not changed.",
+     "The table counts cells, not copies.",
+     "Carrying it costs as much as before. Being without it costs far more.",
+     "Right: the plasmid is now worth more than it costs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-9",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hospital stops using this antibiotic. What is the most careful prediction?",
+   "stimulus": "plasmids-transposons-s2",
+   "options": [
+    "The plasmid will be gone within a day",
+    "The plasmid will become less common, but slowly",
+    "The plasmid will become more common than before",
+    "The plasmid will lose its resistance gene on purpose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Less use of a drug helps, but resistance can linger for years.",
+    "options": [
+     "The share falls slowly even in the flask, and other things can keep it going.",
+     "Right: the cost is small, and a plasmid can also spread to new cells or carry other useful genes.",
+     "Without the drug the balance tips against it.",
+     "Changes in DNA are not made on purpose."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-10",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many base pairs of the original DNA are now present twice?",
+   "stimulus": "plasmids-transposons-s3",
+   "why": {
+    "correct": "TTAGCCATG stands on both sides of the transposon: 9 bp. The enzyme cuts the two strands 9 bp apart, and the gaps are filled in."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      19,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Count the letters of TTAGCCATG again."
+     },
+     {
+      "value": 18,
+      "why": "That is both copies together. The question asks for the length of the repeated stretch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-11",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many base pairs has the chromosome grown?",
+   "stimulus": "plasmids-transposons-s3",
+   "why": {
+    "correct": "The transposon adds 2,700 bp, and the repeated stretch adds 9 more: 2,709 bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2700,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2700,
+      "why": "The short stretch beside the transposon was copied too. Add its 9 bp."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-12",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The two ends of the transposon are inverted repeats. How does its right end read on the same strand, 5′ to 3′?",
+   "stimulus": "plasmids-transposons-s3",
+   "options": [
+    "GCATTCAG",
+    "CGTAAGTC",
+    "CTGAATGC",
+    "GACTTACG"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The enzyme sees the same sequence whichever end it meets, because one end is the other turned around on the opposite strand.",
+    "options": [
+     "That is the same sequence in the same direction, a direct repeat.",
+     "That is the complement without turning it around.",
+     "Right: pair each base of GCATTCAG and read the result backward.",
+     "That is the left end read backward, without pairing."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-13",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The gene that was hit codes for an enzyme. What is the most likely effect?",
+   "stimulus": "plasmids-transposons-s3",
+   "options": [
+    "The cell makes no working enzyme from this gene",
+    "The cell makes a larger enzyme that works faster",
+    "The cell makes the enzyme from the transposon instead",
+    "The cell makes the enzyme as before, a little later"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is also useful: a gene that has been hit carries a tag that shows where it is.",
+    "options": [
+     "Right: 2,709 extra base pairs in the middle break the message.",
+     "The added sequence brings stop signals and nonsense, not useful protein.",
+     "The transposon carries its own genes, not this one.",
+     "Timing is not the problem. The reading frame of the gene is broken."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-14",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between a plasmid and a transposon?",
+   "options": [
+    "A plasmid is DNA, and a transposon is RNA",
+    "A plasmid carries genes, and a transposon lacks them",
+    "A plasmid is found in bacteria, and a transposon in viruses",
+    "A plasmid is copied by itself, and a transposon is not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A plasmid is a separate vehicle. A transposon is a passenger that can change vehicles.",
+    "options": [
+     "Both are DNA in bacteria.",
+     "Both can carry genes. The simplest transposon has the gene for its enzyme.",
+     "Transposons sit in the DNA of most living things, bacteria included.",
+     "Right: a transposon must sit inside a chromosome, plasmid or phage to be copied."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-15",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "specific",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A resistance gene ends up in many species. Complete the account.",
+   "why": {
+    "correct": "Each step is common by itself. Together they move genes across species."
+   },
+   "specific": {
+    "frame": "The gene sits in a ___, which jumps from the chromosome to a ___. The cell then passes it on by ___.",
+    "slots": {
+     "a": {
+      "label": "Mobile piece",
+      "options": [
+       "transposon",
+       "ribosome",
+       "promoter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A ribosome makes protein. It does not carry genes.",
+       "2": "A promoter is where transcription starts."
+      }
+     },
+     "b": {
+      "label": "Vehicle",
+      "options": [
+       "conjugative plasmid",
+       "second chromosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A chromosome is rarely passed on whole."
+      }
+     },
+     "c": {
+      "label": "Route",
+      "options": [
+       "conjugation",
+       "binary fission"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That passes it to offspring of the same species."
+      }
+     }
+    },
+    "model": "The gene sits in a transposon, which jumps from the chromosome to a conjugative plasmid. The cell then passes it on by conjugation."
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-16",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gut strain of <i>E. coli</i> resists three unrelated drugs. After growth in a way that makes it lose a plasmid, it is sensitive to all three. Which conclusions are justified? Select all that apply.",
+   "options": [
+    "The genes for all three were lost with the plasmid",
+    "The three drugs have the same target in the cell",
+    "Three separate mutations were reversed by chance",
+    "The strain no longer holds a plasmid of any kind"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "This is why the use of one drug can keep resistance to two others in place.",
+    "options": [
+     "Right: one loss, three changes, so the genes traveled together.",
+     "Not right: different genes for different drugs can sit on one plasmid.",
+     "Not right: three reversals at the same moment would be far too rare.",
+     "Not right: it may hold others. The test shows the loss of these genes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-plasmids-transposons-17",
+   "unit": "microbial-genetics",
+   "topic": "plasmids-transposons",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about transposons are right? Select all that apply.",
+   "options": [
+    "A transposon needs a pilus in order to move within a cell",
+    "Two insertion sequences can move a gene that lies between them",
+    "A transposon leaves a cell once it has jumped",
+    "A jump can switch off the gene where it lands"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Transposons move within a cell. Plasmids and phages take them to the next one.",
+    "options": [
+     "Not right: its transposase moves it. A pilus links two cells.",
+     "Right: this is how a resistance gene becomes mobile.",
+     "Not right: it moves within the DNA of the same cell.",
+     "Right: the gene is interrupted."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "electron-transport-complexes-s1": {
+   "kind": "quantitative",
+   "title": "How far do the electrons fall?",
+   "text": "Standard reduction potentials at pH 7. An electron pair moves from the lower value to the higher one. Use <i>F</i> = 96.5 kJ per volt per mole.",
+   "source": "Published standard values. The value for ubiquinone in the membrane varies between sources.",
+   "table": {
+    "caption": "Reduction potentials along the chain",
+    "cols": [
+     "Carrier pair",
+     "<i>E</i>°′ (V)"
+    ],
+    "rows": [
+     [
+      "NAD<sup>+</sup>/NADH",
+      "−0.320"
+     ],
+     [
+      "Fumarate/succinate",
+      "+0.031"
+     ],
+     [
+      "Ubiquinone/ubiquinol",
+      "+0.045"
+     ],
+     [
+      "Cytochrome c (Fe<sup>3+</sup>/Fe<sup>2+</sup>)",
+      "+0.254"
+     ],
+     [
+      "½ O<sub>2</sub>/H<sub>2</sub>O",
+      "+0.816"
+     ]
+    ]
+   }
+  },
+  "electron-transport-complexes-s2": {
+   "kind": "quantitative",
+   "title": "Counting protons",
+   "text": "For each electron pair, the complexes move this many protons from the matrix to the other side of the inner membrane.",
+   "source": "Consensus values used in most textbooks",
+   "table": {
+    "caption": "Protons moved out of the matrix",
+    "cols": [
+     "Complex",
+     "Protons moved per electron pair"
+    ],
+    "rows": [
+     [
+      "I",
+      "4"
+     ],
+     [
+      "II",
+      "0"
+     ],
+     [
+      "III",
+      "4"
+     ],
+     [
+      "IV",
+      "2"
+     ]
+    ]
+   }
+  },
+  "electron-transport-complexes-s3": {
+   "kind": "quantitative",
+   "title": "Vesicles with a missing part",
+   "text": "Small membrane vesicles are rebuilt from purified parts, and one part is left out of each batch. O<sub>2</sub> use is measured with NADH or with succinate. Values are percent of vesicles with every part.",
+   "invented": true,
+   "table": {
+    "caption": "O₂ use by four batches of vesicles (invented data for practice)",
+    "cols": [
+     "Batch",
+     "O<sub>2</sub> use with NADH",
+     "O<sub>2</sub> use with succinate"
+    ],
+    "rows": [
+     [
+      "Full set",
+      "100",
+      "100"
+     ],
+     [
+      "K",
+      "0",
+      "97"
+     ],
+     [
+      "L",
+      "102",
+      "0"
+     ],
+     [
+      "M",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-electron-transport-complexes-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which path do electrons from NADH take to O<sub>2</sub>?",
+   "options": [
+    "Complex I, Complex II, Complex III, Complex IV",
+    "Complex I, cytochrome c, Complex III, ubiquinone, Complex IV",
+    "Complex I, ubiquinone, Complex III, cytochrome c, Complex IV",
+    "Complex II, ubiquinone, Complex III, cytochrome c, Complex IV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "I → Q → III → cytochrome c → IV → O<sub>2</sub>.",
+    "options": [
+     "Complex II is a second entrance. Electrons from NADH do not pass through it.",
+     "Ubiquinone comes before Complex III, and cytochrome c after it.",
+     "Right: two mobile carriers link three fixed complexes.",
+     "That is the path from succinate."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ when two electrons go from NADH to ubiquinone, in kJ/mol?",
+   "stimulus": "electron-transport-complexes-s1",
+   "why": {
+    "correct": "Δ<i>E</i>°′ = 0.045 − (−0.320) = 0.365 V. $\\Delta G = -2 \\times 96.5 \\times 0.365 = -70$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        0.045,
+        -0.32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        1,
+        0.365
+       ]
+      },
+      "why": "That counts one electron. NADH gives two."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "redoxDG",
+         "args": [
+          2,
+          0.365
+         ]
+        }
+       ]
+      },
+      "why": "The sign: electrons move to a higher potential on their own, so the free energy change is negative."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        0.275
+       ]
+      },
+      "why": "Subtracting −0.320 means adding 0.320, so ΔE is 0.365 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for the whole trip from NADH to O<sub>2</sub>, in kJ/mol?",
+   "stimulus": "electron-transport-complexes-s1",
+   "why": {
+    "correct": "Δ<i>E</i>°′ = 0.816 + 0.320 = 1.136 V, so $\\Delta G = -2 \\times 96.5 \\times 1.136 = -219$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      1.136
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        0.496
+       ]
+      },
+      "why": "Subtracting −0.320 means adding: 0.816 + 0.320."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        4,
+        1.136
+       ]
+      },
+      "why": "One NADH carries two electrons to half an O2. Four electrons is for a whole O2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Complex II passes electrons from succinate to ubiquinone. Why does it pump no protons?",
+   "stimulus": "electron-transport-complexes-s1",
+   "options": [
+    "It floats in the matrix, too far from the membrane to pump",
+    "The drop in energy is far too small",
+    "Succinate gives up one electron instead of two",
+    "Its electrons go straight on to O<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pumping has to be paid for. The step from +0.031 to +0.045 V pays almost nothing.",
+    "options": [
+     "It sits in the inner membrane, like the other complexes.",
+     "Right: Δ<i>E</i>°′ is 0.014 V, about 3 kJ/mol. Moving one proton takes about 20.",
+     "It gives two, first to FAD.",
+     "They go to ubiquinone and then through Complexes III and IV."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many protons are moved for one succinate?",
+   "stimulus": "electron-transport-complexes-s2",
+   "why": {
+    "correct": "Electrons from succinate go through II, III and IV: 0 + 4 + 2 = 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0,
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is for NADH, which goes through Complex I. Succinate enters after it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One turn of the citric acid cycle sends 3 NADH and 1 FADH<sub>2</sub> to the chain. How many protons are moved?",
+   "stimulus": "electron-transport-complexes-s2",
+   "why": {
+    "correct": "3 × 10 + 6 = 36 protons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        10
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "FADH2 enters at Complex II, so its electrons skip the 4 protons of Complex I."
+     },
+     {
+      "value": 16,
+      "why": "That counts one NADH. There are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mitochondria use 5.0 µmol of O<sub>2</sub> while oxidizing NADH. How many µmol of protons are moved out?",
+   "stimulus": "electron-transport-complexes-s2",
+   "why": {
+    "correct": "One O<sub>2</sub> takes four electrons, or two pairs. 5.0 × 2 = 10 µmol of pairs, and 10 protons for each: 100 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      2,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That counts one electron pair for each O2. An O2 takes two pairs."
+     },
+     {
+      "value": 60,
+      "why": "That uses 6 protons, the number for succinate, and gives 5.0 × 2 × 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part is missing from batch K?",
+   "stimulus": "electron-transport-complexes-s3",
+   "options": [
+    "Complex I",
+    "Complex II",
+    "Complex III",
+    "Ubiquinone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A part used by one fuel is part of its entrance. A part used by both lies further on.",
+    "options": [
+     "Right: only the NADH entrance is closed.",
+     "Then succinate would fail and NADH would work, as in batch L.",
+     "Both kinds of electrons pass through it, so both would fail.",
+     "Both entrances hand their electrons to it, so both would fail."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which parts, if missing, would explain batch M? Select all that apply.",
+   "stimulus": "electron-transport-complexes-s3",
+   "options": [
+    "Complex II",
+    "Cytochrome c",
+    "Complex I",
+    "Complex IV"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look for parts on the shared stretch: Q, III, cytochrome c and IV.",
+    "options": [
+     "Not right: NADH would still work.",
+     "Right: it links III and IV for all electrons.",
+     "Not right: succinate would still work.",
+     "Right: it is the exit to O<sub>2</sub> for all electrons."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Batch K gets a dye that takes electrons from NADH and gives them to cytochrome c. What happens to its O<sub>2</sub> use with NADH?",
+   "stimulus": "electron-transport-complexes-s3",
+   "options": [
+    "It stays at zero, because Complex I is still missing",
+    "It returns, and 10 protons are moved for each NADH",
+    "It returns, and 6 protons are moved for each NADH",
+    "It returns, and 2 protons are moved for each NADH"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find where the electrons get back on, and count protons from there.",
+    "options": [
+     "The dye makes a way around Complex I.",
+     "The electrons skip I and III, so they cannot move those protons.",
+     "Six would need the electrons to pass through Complex III.",
+     "Right: from cytochrome c the electrons pass through Complex IV alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these carriers in order of rising tendency to take up electrons.",
+   "options": [
+    "NAD<sup>+</sup>",
+    "Ubiquinone",
+    "Cytochrome c",
+    "O<sub>2</sub>"
+   ],
+   "why": {
+    "correct": "Electrons move toward the higher reduction potential, so the order of the chain is the order of the potentials."
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What lets ubiquinone move freely inside the inner membrane?",
+   "options": [
+    "A charged head group and two fatty acid tails",
+    "A heme group bound to a small soluble protein",
+    "A long hydrophobic tail and no charge",
+    "A pump that carries it from one side to the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Q is small and hydrophobic. Even with two electrons it takes up two protons and stays uncharged.",
+    "options": [
+     "That describes a phospholipid.",
+     "That describes cytochrome c, which moves along the outer face of the membrane.",
+     "Right: the tail of isoprene units keeps it in the oily middle.",
+     "It diffuses. No pump is needed."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cytochrome c carries one electron at a time. How many cytochrome c must unload at Complex IV to turn one O<sub>2</sub> into two H<sub>2</sub>O?",
+   "why": {
+    "correct": "O<sub>2</sub> + 4 e<sup>−</sup> + 4 H<sup>+</sup> → 2 H<sub>2</sub>O. Four electrons need four cytochrome c."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two electrons reduce one oxygen atom. O2 has two atoms."
+     },
+     {
+      "value": 1,
+      "why": "Cytochrome c holds a single heme iron that takes one electron."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does Complex III need a cycle with two rounds instead of a simple handover?",
+   "options": [
+    "Cytochrome c needs two electrons at once, and QH<sub>2</sub> gives one",
+    "QH<sub>2</sub> has two electrons, and cytochrome c takes one",
+    "Ubiquinol has to be made from succinate twice",
+    "O<sub>2</sub> takes four electrons, so four rounds are shared by III and IV"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The Q cycle matches a two-electron carrier to a one-electron carrier.",
+    "options": [
+     "It is the reverse: QH<sub>2</sub> gives two and cytochrome c takes one.",
+     "Right: one electron goes to cytochrome c, and the other is parked on a second Q.",
+     "Ubiquinol comes from several places, and Complex III does not care which.",
+     "The four electrons are collected in Complex IV."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complex IV holds O<sub>2</sub> tightly between an iron and a copper until it has four electrons. Why does this matter?",
+   "options": [
+    "Partly reduced oxygen is reactive and can damage the cell",
+    "O<sub>2</sub> would otherwise take electrons from water",
+    "Free O<sub>2</sub> would turn off the citric acid cycle",
+    "Copper is lost from the enzyme when O<sub>2</sub> leaves early"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The site gives all four electrons before it lets go. Most superoxide comes from Complexes I and III instead.",
+    "options": [
+     "Right: superoxide and hydrogen peroxide form when O<sub>2</sub> gets one or two electrons.",
+     "Water does not give electrons to O<sub>2</sub> under these conditions.",
+     "O<sub>2</sub> is free in the cell all the time and does no such thing.",
+     "The copper is held by side chains and stays."
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heart mitochondria pass 8.0 µmol of electron pairs per minute to O<sub>2</sub>. Three quarters come from NADH and the rest from succinate. How many µmol of protons are moved per minute?",
+   "why": {
+    "correct": "NADH: 6.0 × 10 = 60. Succinate: 2.0 × 6 = 12. Together 72 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        0.75,
+        10
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        0.25,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "units": [
+     "µmol"
+    ],
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That treats every pair as if it came from NADH."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        8
+       ]
+      },
+      "why": "The average of 10 and 6 is right only for an equal mix. Weight each by its share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-electron-transport-complexes-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "electron-transport-complexes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between the iron in cytochrome c and the iron in hemoglobin at work?",
+   "options": [
+    "Cytochrome c iron binds O<sub>2</sub>, and hemoglobin iron does not",
+    "Cytochrome c iron sits in the protein without a heme, unlike hemoglobin iron",
+    "Both irons switch between Fe<sup>2+</sup> and Fe<sup>3+</sup> at each round",
+    "Cytochrome c iron changes its charge, and hemoglobin iron stays Fe<sup>2+</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same group does two jobs, depending on the protein around it.",
+    "options": [
+     "It is the other way around.",
+     "Both are held in a heme.",
+     "Hemoglobin has to stay Fe<sup>2+</sup> to carry O<sub>2</sub>.",
+     "Right: one carries electrons and the other carries O<sub>2</sub>."
+    ]
+   }
+  }
+ ]
+}

@@ -564,6 +564,32 @@
      "That is the average rate of change; the integral says nothing about it."
     ]
    }
+  },
+  {
+   "id": "calc-average-value-17",
+   "type": "numeric",
+   "unit": "unit-8",
+   "topic": "average-value",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The average value of $f$ on $[0, 4]$ is 3, and its average value on $[4, 10]$ is 8. What is its average value on $[0, 10]$?",
+   "numeric": {
+    "answer": 6,
+    "mistakes": [
+     {
+      "value": 5.5,
+      "why": "That averages 3 and 8 equally. The second interval is longer, so it counts more: add the integrals first."
+     },
+     {
+      "value": 60,
+      "why": "That is the integral over $[0, 10]$. Divide by the length of the interval, 10."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$\\int_0^4 f = 3 \\cdot 4 = 12$ and $\\int_4^{10} f = 8 \\cdot 6 = 48$. The total is 60 over a length of 10, so the average is 6."
+   }
   }
  ]
 }

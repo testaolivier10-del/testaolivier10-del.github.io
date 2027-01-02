@@ -1,0 +1,194 @@
+{
+ "id": "frq-rescue-hedgehogs-hay-nest",
+ "type": "problem",
+ "points": 10,
+ "title": "Rescued hedgehogs and a hay nest",
+ "units": [
+  "evidence-practice"
+ ],
+ "topics": [
+  "choosing-a-test",
+  "software-output",
+  "p-hacking-reproducibility",
+  "reading-research-papers"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two tests of the same data",
+  "invented": true,
+  "text": "A student asks if rescued hedgehogs sleep longer in a nest of hay than in one of shredded paper. Each of 16 hedgehogs spends one week with hay and one week with paper, in an order set by a coin. A camera records sleep in minutes per day. The student gives a program the mean of each hedgehog in each week and prints two tests.",
+  "table": {
+   "caption": "Output, hay minus paper (invented data for practice)",
+   "cols": [
+    "Test",
+    "Mean difference",
+    "Std. error",
+    "t",
+    "df",
+    "Sig. (2-tailed)",
+    "95% CI"
+   ],
+   "rows": [
+    [
+     "Paired samples",
+     "21.0",
+     "8.0",
+     "?",
+     "15",
+     "0.019",
+     "3.9 to 38.1"
+    ],
+    [
+     "Independent samples",
+     "21.0",
+     "20.0",
+     "1.05",
+     "30",
+     "0.302",
+     "−19.8 to 61.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which of the two tests fits the design? What is the unit of analysis, and how many units are there?",
+   "rubric": [
+    {
+     "point": "The paired test, because each hedgehog gives both values.",
+     "accept": [
+      "the two values are linked by the hedgehog"
+     ]
+    },
+    {
+     "point": "The unit is the hedgehog, so there are 16 (not 32 weeks, and not each day).",
+     "accept": [
+      "16 differences"
+     ]
+    }
+   ],
+   "sample": "The paired test fits, because each hedgehog was measured with hay and with paper. The unit of analysis is the hedgehog. There are 16 units, and each gives one difference."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the missing <i>t</i>. Then explain why the standard error is so much smaller in this row than in the other one.",
+   "rubric": [
+    {
+     "point": "t = 21.0/8.0 = 2.63.",
+     "accept": [
+      "2.6",
+      "2.625"
+     ]
+    },
+    {
+     "point": "Some hedgehogs sleep much longer than others. The differences within a hedgehog leave this variation out.",
+     "accept": [
+      "pairing removes the differences between animals"
+     ]
+    }
+   ],
+   "sample": "t = 21.0/8.0 = 2.63. Hedgehogs differ a lot in how long they sleep. The independent test counts this as noise. The paired test looks at the change within each animal, so the noise is much smaller.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       21,
+       8
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         8,
+         21
+        ]
+       },
+       "why": "The estimate goes on top and the standard error below."
+      },
+      {
+       "value": 1.05,
+       "why": "That is the t of the other test. Use the standard error of the paired row, 8.0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Write one sentence that reports the right test. Then add what it means for α = 0.05.",
+   "rubric": [
+    {
+     "point": "Direction, size with unit, and interval: the hedgehogs slept 21 minutes longer with hay (95% CI 3.9 to 38.1).",
+     "accept": [
+      "about 4 to 38 minutes"
+     ]
+    },
+    {
+     "point": "p = 0.019 is below 0.05 (paired t = 2.63, df = 15), so reject the null hypothesis of a mean difference of 0.",
+     "accept": [
+      "statistically significant at 0.05"
+     ]
+    }
+   ],
+   "sample": "Hedgehogs slept on average 21 minutes longer per day in hay than in paper (95% CI 3.9 to 38.1; paired t = 2.63, df = 15, p = 0.019). At α = 0.05 we reject the null hypothesis that the mean difference is 0."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The student had also measured food eaten, weight, distance walked, trips out of the nest and body temperature, with no significant result, and did not plan to mention this. What is wrong with that, and what should the report say?",
+   "rubric": [
+    {
+     "point": "With six outcomes, a false alarm is more likely than 5%; leaving out five of them is selective reporting.",
+     "accept": [
+      "multiple testing",
+      "p-hacking",
+      "readers cannot judge how many chances there were"
+     ]
+    },
+    {
+     "point": "Report all six outcomes, and say if sleep was named as the main outcome in advance; if not, call it exploratory or correct for six tests.",
+     "accept": [
+      "Holm or Bonferroni correction",
+      "test the idea in a new study"
+     ]
+    }
+   ],
+   "sample": "Six outcomes give six chances for a false alarm, so a single p of 0.019 is weaker evidence than it looks. Hiding the others is selective reporting. The report should list all six. If sleep was not named as the main outcome before the start, the result is exploratory, or it needs a correction: with Bonferroni the cutoff is 0.05/6 = 0.008, and 0.019 does not meet it."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "What did the coin do for this study? Name also one limit to its external validity.",
+   "rubric": [
+    {
+     "point": "It set the order at random, so that getting used to the rescue center does not favor hay or paper.",
+     "accept": [
+      "prevents confounding with time or order"
+     ]
+    },
+    {
+     "point": "One sensible limit, such as: one center, one week each, these animals, this kind of hay.",
+     "accept": [
+      "wild hedgehogs may differ"
+     ]
+    }
+   ],
+   "sample": "Hedgehogs may sleep better in their second week, because they are used to the center. With the order set by a coin, this does not favor hay on average. The result comes from 16 animals in one rescue center, so it may not hold for healthy hedgehogs in the wild."
+  }
+ ]
+}

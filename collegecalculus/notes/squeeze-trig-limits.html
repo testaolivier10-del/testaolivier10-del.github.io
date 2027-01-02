@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The squeeze theorem and trig… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Some limits resist algebra. In x²cos 9/x the cosine swings faster and faster near 0, and no factor cancels. In (sin x)/x there is nothing to factor either.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/squeeze-trig-limits.html">
+<meta property="og:title" content="The squeeze theorem and trig… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Some limits resist algebra. In x²cos 9/x the cosine swings faster and faster near 0, and no factor cancels. In (sin x)/x there is nothing to factor either.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/squeeze-trig-limits.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/squeeze-trig-limits.html#reading",
+      "name": "The squeeze theorem and trig limits",
+      "url": "https://levlprep.com/collegecalculus/notes/squeeze-trig-limits.html",
+      "description": "Some limits resist algebra. In x²cos 9/x the cosine swings faster and faster near 0, and no factor cancels. In (sin x)/x there is nothing to factor either.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the squeeze theorem and trig limits explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Limits",
+          "item": "https://levlprep.com/collegecalculus/chapters/limits.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The squeeze theorem and trig limits: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/squeeze-trig-limits.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="squeeze-trig-limits" data-unit="limits">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/limits.html">Limits</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The squeeze theorem and trig limits: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.6</p>
+<h1 class="deck bk-title" id="r3Title">The squeeze theorem <span>and trig limits</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=squeeze-trig-limits">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/squeeze-trig-limits.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="squeeze-trig-limits">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/functions-review.html"><span class="bk-toc-n">1</span>Functions you need</a>
+    <a class="bk-toc-chap" href="../chapters/limits.html"><span class="bk-toc-chap-n">2</span><span><b>Limits</b><small>9 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="limits"><div class="tb-progress-row"><span><b>0</b> of 9 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="tangent-velocity-problems"><a href="tangent-velocity-problems.html"><span class="bk-toc-n">2.1</span>The tangent and velocity problems</a></li><li data-toc-t="limit-idea"><a href="limit-idea.html"><span class="bk-toc-n">2.2</span>What a limit is</a></li><li data-toc-t="one-sided-limits"><a href="one-sided-limits.html"><span class="bk-toc-n">2.3</span>One-sided limits</a></li><li data-toc-t="limit-laws"><a href="limit-laws.html"><span class="bk-toc-n">2.4</span>Limit laws</a></li><li data-toc-t="algebraic-limits"><a href="algebraic-limits.html"><span class="bk-toc-n">2.5</span>Finding limits with algebra</a></li><li class="current" data-toc-t="squeeze-trig-limits"><a href="#main" aria-current="page"><span class="bk-toc-n">2.6</span>The squeeze theorem and trig limits</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-squeeze-theorem">The squeeze theorem</a><a href="#the-limit-that-trig-calculus-is">The limit that trig calculus is built on</a><a href="#using-the-special-limits">Using the special limits</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="infinite-limits"><a href="infinite-limits.html"><span class="bk-toc-n">2.7</span>Infinite limits and vertical asymptotes</a></li><li data-toc-t="limits-at-infinity"><a href="limits-at-infinity.html"><span class="bk-toc-n">2.8</span>Limits at infinity and horizontal asymptotes</a></li><li data-toc-t="epsilon-delta"><a href="epsilon-delta.html"><span class="bk-toc-n">2.9</span>The precise definition of a limit</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/continuity.html"><span class="bk-toc-n">3</span>Continuity</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Some <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a> resist algebra. In <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>9</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">x^2 \cos\frac{9}{x}</annotation></semantics></math> the cosine swings faster and faster near 0, and no factor cancels. In <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin x}{x}</annotation></semantics></math> there is nothing to factor either. Both give way to one idea: trap the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> between two simple ones.</p>
+
+<h2 id="the-squeeze-theorem">The squeeze theorem</h2>
+<p>However wild it gets, a cosine lies between −1 and 1. So for every <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \ne 0</annotation></semantics></math></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>≤</mo><msup><mi>x</mi><mn>2</mn></msup><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>9</mn><mi>x</mi></mfrac><mo>≤</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-x^2 \le x^2\cos\frac{9}{x} \le x^2</annotation></semantics></math></p>
+<p>Both outer functions go to 0 as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \to 0</annotation></semantics></math>. The one in the middle has no other place to go.</p>
+<figure id="fig-squeeze"  class="ccl-figure"><div class="ccl-figimg" data-fig="squeeze-trig-limits-squeeze"><img src="../figures/squeeze-trig-limits-squeeze.svg" alt="The curve x squared times cosine of 9 over x swings faster and faster near 0. It stays between the dashed parabolas x squared and negative x squared, which meet at the origin." width="640" height="512" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The room between the two parabolas closes at 0. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In general, the <b><span class="gl" tabindex="0" data-c="squeeze-theorem">squeeze theorem</span></b> says: suppose <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(x) \le f(x) \le h(x)</annotation></semantics></math> for all <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> near <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, except perhaps at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>. If <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> both have the limit <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has the limit <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> too. Some books call it the sandwich theorem.</p>
+<p>Two conditions, then: the inequality near <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, and the <i>same</i> limit on both sides. If the bounds head for 3 and 4, the theorem gives no limit. A clean proof has three lines, one for the inequality, one for the two outer limits, and one for the conclusion with the name of the theorem.</p>
+<div class="worked">
+<p><b>Worked problem: take care with the sign.</b> Show that <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mi>x</mi><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\lim_{x \to 0} x\,e^{\sin(1/x)}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>.</p>
+<p><b>1. Bound the swinging part:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>≤</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \le \sin\frac{1}{x} \le 1</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> climbs, so <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><mo>≤</mo><msup><mi>e</mi><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mo>≤</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">e^{-1} \le e^{\sin(1/x)} \le e</annotation></semantics></math>.</p>
+<p><b>2. Multiply by the size of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mo>≤</mo><mi>e</mi><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">0 \le |x|\,e^{\sin(1/x)} \le e|x|</annotation></semantics></math>. We use <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math> because multiplying by a negative <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> would turn the inequality around.</p>
+<p><b>3. Squeeze:</b> 0 and <math class="ccl-m"><semantics><mrow><mi>e</mi><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">e|x|</annotation></semantics></math> both go to 0, so <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|x|\,e^{\sin(1/x)} \to 0</annotation></semantics></math>. If the size of a function goes to 0, so does the function.</p>
+</div>
+
+<h2 id="the-limit-that-trig-calculus-is">The limit that trig calculus is built on</h2>
+<p>Substitute <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> into <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin x}{x}</annotation></semantics></math> and you get <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><mn>0</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0}{0}</annotation></semantics></math>. A table suggests 1: at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">x = 0.1</annotation></semantics></math> the quotient is 0.99833, at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">x = 0.01</annotation></semantics></math> it is 0.99998. Here is the proof, from a picture.</p>
+<figure id="fig-areas"  class="ccl-figure"><div class="ccl-figimg" data-fig="squeeze-trig-limits-areas"><img src="../figures/squeeze-trig-limits-areas.svg" alt="A circle of radius 1 with angle theta. A green triangle with height sine theta lies inside a blue slice of the circle with arc theta. The slice lies inside an orange right triangle with height tangent theta." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The green triangle fits into the blue slice, and the slice fits into the orange triangle. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The circle has radius 1. The green triangle has area <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2}\sin\theta</annotation></semantics></math>. The slice of the circle has area <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>θ</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2}\theta</annotation></semantics></math>, and this is where radians matter. The orange triangle has area <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2}\tan\theta</annotation></semantics></math>. Each is inside the next:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>≤</mo><mi>θ</mi><mo>≤</mo><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sin\theta \le \theta \le \frac{\sin\theta}{\cos\theta}</annotation></semantics></math></p>
+<p>Divide by <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\sin\theta</annotation></semantics></math>, which is positive here, and turn the fractions over. The order reverses:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>≤</mo><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><mi>θ</mi></mfrac><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\cos\theta \le \frac{\sin\theta}{\theta} \le 1</annotation></semantics></math></p>
+<p>As <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta \to 0</annotation></semantics></math> the left side goes to 1. So the middle goes to 1. For negative angles nothing changes, because <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><mi>θ</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin\theta}{\theta}</annotation></semantics></math> is even.</p>
+<p>There is a partner, which follows by multiplying with <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1 + \cos x</annotation></semantics></math>. Together they are the <b><span class="gl" tabindex="0" data-c="special-trig-limits">special trig limits</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn><mspace width="2em"></mspace><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lim_{x \to 0} \frac{\sin x}{x} = 1 \qquad \lim_{x \to 0} \frac{1 - \cos x}{x} = 0</annotation></semantics></math></p>
+
+<h2 id="using-the-special-limits">Using the special limits</h2>
+<p>The rule is: the input of the sine and the bottom have to be the same thing, and that thing has to go to 0. If they do not match, multiply and divide until they do.</p>
+<div class="worked">
+<p><b>Worked problem: match the pieces.</b> Find <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>6</mn><mi>x</mi></mrow><mrow><mi>x</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x \to 0} \frac{\sin 6x}{x\cos x + 2x}</annotation></semantics></math>.</p>
+<p><b>1. Factor the bottom:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(\cos x + 2)</annotation></semantics></math>.</p>
+<p><b>2. Match:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>6</mn><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin 6x}{x}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>6</mn><mo>⋅</mo><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>6</mn><mi>x</mi></mrow><mrow><mn>6</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= 6 \cdot \frac{\sin 6x}{6x}</annotation></semantics></math>.</p>
+<p><b>3. Put together:</b> <math class="ccl-m"><semantics><mrow><mn>6</mn><mo>⋅</mo><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>6</mn><mi>x</mi></mrow><mrow><mn>6</mn><mi>x</mi></mrow></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>→</mo><mn>6</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">6 \cdot \frac{\sin 6x}{6x} \cdot \frac{1}{\cos x + 2} \to 6 \cdot 1 \cdot \frac{1}{3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">= 2</annotation></semantics></math>.</p>
+</div>
+<p>In plain words: near 0, <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math> is almost the same as <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>6</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin 6x</annotation></semantics></math> is almost <math class="ccl-m"><semantics><mrow><mn>6</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">6x</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan 4x</annotation></semantics></math> is almost <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">4x</annotation></semantics></math>. That gives you a quick guess. Then show the steps.</p>
+
+<p>The quick guess fails in one kind of problem: when the main parts cancel each other. In <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1 - \cos x}{x^2}</annotation></semantics></math> the guess "<math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math> is almost 1" leaves <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{0}{x^2}</annotation></semantics></math>, and yet the limit is not 0. If a guess makes the whole top vanish, go back and use the <a class="gl" href="../notes/algebraic-limits.html" data-c="conjugate">conjugate</a> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1 + \cos x</annotation></semantics></math>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Pulling a number out of the sine.</b> <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>5</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin 5x</annotation></semantics></math> is not <math class="ccl-m"><semantics><mrow><mn>5</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">5\sin x</annotation></semantics></math>.</li>
+<li><b>Using the limit away from 0.</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin x}{x}</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><mi>π</mi></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{0}{\pi} = 0</annotation></semantics></math>.</li>
+<li><b>Working in degrees.</b> The limit is 1 only in radians. In degrees another number comes out.</li>
+<li><b>Bounds that do not meet.</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>≤</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>9</mn><mi>x</mi></mfrac><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \le \cos\frac{9}{x} \le 1</annotation></semantics></math> alone proves nothing.</li>
+<li><b>Multiplying an inequality by <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></b> without thinking about negative <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. Use <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:squeeze-trig-limits">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="algebraic-limits.html"><span>&larr; Previous topic</span><b>Finding limits with algebra</b></a><a class="tb-chapter-link next" href="infinite-limits.html"><span>Next topic &rarr;</span><b>Infinite limits and vertical asymptotes</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/squeeze-trig-limits.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:squeeze-trig-limits">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

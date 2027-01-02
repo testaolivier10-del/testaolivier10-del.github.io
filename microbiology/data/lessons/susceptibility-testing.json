@@ -1,0 +1,71 @@
+{
+ "topic": "susceptibility-testing",
+ "hook": "A lab report says \"zone 23 mm\" for one drug and \"zone 15 mm\" for another. The one with 15 mm may be the better choice. To see why, you need to know what a zone is, and what it is compared with.",
+ "prereq": [
+  {
+   "q": "What does a bactericidal drug do that a bacteriostatic one does not?",
+   "options": [
+    "It lowers the number of living cells",
+    "It stops growth",
+    "It works on viruses"
+   ],
+   "correct": 0,
+   "why": "Killing shows up as a falling count.",
+   "review": "sterilization-disinfection"
+  },
+  {
+   "q": "A count goes from 10<sup>6</sup> to 10<sup>3</sup>. What percentage died?",
+   "options": [
+    "99.9%",
+    "99%",
+    "30%"
+   ],
+   "correct": 0,
+   "why": "Three log reductions are three nines.",
+   "review": "heat-killing-kinetics"
+  }
+ ],
+ "figure": {
+  "figure": "mic-mbc-tubes-plates",
+  "caption": "Follow each clear tube down to its plate."
+ },
+ "chain": [
+  {
+   "cause": "Drug is diluted twofold in a row of tubes",
+   "effect": "there is one tube where growth just fails: the MIC"
+  },
+  {
+   "cause": "Clear tubes are plated without the drug",
+   "effect": "survivors form colonies, and the MBC can be read"
+  },
+  {
+   "cause": "A drug spreads out from a disk",
+   "effect": "it gets weaker with distance, and growth starts where it falls to about the MIC"
+  },
+  {
+   "cause": "A zone or an MIC is compared with a breakpoint",
+   "effect": "the strain is reported as susceptible, intermediate or resistant"
+  }
+ ],
+ "ideas": [
+  "<b>MIC</b>: lowest concentration with no visible growth. <b>MBC</b>: lowest one that kills 99.9%.",
+  "The MBC is equal to the MIC or higher.",
+  "A smaller MIC goes with a larger zone, for the same drug.",
+  "Compare a zone with the <b>breakpoints</b> of its own drug. Never rank drugs by zone size."
+ ],
+ "misconception": {
+  "wrong": "The drug with the largest zone is the best one.",
+  "right": "Drugs spread through agar at different speeds. A 15 mm zone can mean susceptible for one drug, and a 23 mm zone can fall short for another."
+ },
+ "check": [
+  "mbi-susceptibility-testing-1",
+  "mbi-susceptibility-testing-2",
+  "mbi-susceptibility-testing-3",
+  "mbi-susceptibility-testing-4",
+  "mbi-susceptibility-testing-6",
+  "mbi-susceptibility-testing-7",
+  "mbi-susceptibility-testing-8",
+  "mbi-susceptibility-testing-9"
+ ],
+ "summary": "The MIC is the lowest concentration that prevents visible growth, and the MBC is the lowest that kills 99.9% of the cells. Disk diffusion gives a zone, which is compared with breakpoints for that one drug. Results are sorted into susceptible, intermediate and resistant. A lab result helps a doctor choose, together with where the infection is and who the patient is."
+}

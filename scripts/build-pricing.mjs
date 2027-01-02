@@ -90,8 +90,10 @@ function between(src, start, end, inner, rel) {
 // on sale yet, so not on the pricing page either, and nor is a course that
 // publishes by chapter (AP® Biology) before its first chapter is out.
 const ORDER = PAID.filter((c) => isOpen(c)).map((c) => c.key);
+/* What the Premium page sells: an open course whose passes are on sale (onSale: false waits for its checkout). */
+const SALE = ORDER.filter((k) => COURSES[k].onSale !== false);
 
-const PRICES = ORDER.flatMap((k) => COURSES[k].passes.map((x) => x.price));
+const PRICES = SALE.flatMap((k) => COURSES[k].passes.map((x) => x.price));
 const LOW = Math.min(...PRICES), HIGH = Math.max(...PRICES);
 const BIO = ORDER.includes('apbio');
 const CHEM = ORDER.includes('apchem');
@@ -106,6 +108,25 @@ const MAC = ORDER.includes('apmacro');
 const MIC = ORDER.includes('apmicro');
 const HUG = ORDER.includes('aphug');
 const GEN = ORDER.includes('genetics');
+/* The three college biology courses (docs/college-bio-courses.md): one card each, after Genetics. */
+const COLLEGE = [
+  { key: 'biochemistry', name: 'Biochemistry', hand: 'follow every electron', line: 'College biochemistry in 18 chapters, from water and pH to enzymes and metabolism, with free notes for every topic.' },
+  { key: 'microbiology', name: 'Microbiology', hand: 'meet the unseen majority', line: 'College microbiology in 14 chapters, from cells and viruses to immunity and infections, with free notes for every topic.' },
+  { key: 'cellbiology', name: 'Cell and Molecular Biology', hand: 'every experiment tells a story', line: 'College cell and molecular biology in 16 chapters, from DNA and proteins to signaling and cancer, with free notes for every topic.' },
+  { key: 'generalchemistry', name: 'General Chemistry', hand: 'every step, every unit', line: 'General Chemistry 1 and 2 in 22 chapters, from atoms and moles to equilibrium, buffers and electrochemistry, with free notes for every topic.' },
+  { key: 'collegephysics', name: 'College Physics', hand: 'draw it, then solve it', line: 'College Physics 1 and 2, algebra based, in 26 chapters, from motion and forces to circuits, light and atoms, with free notes for every topic.', t: 'Physics' },
+  { key: 'evolution', name: 'Evolution', hand: 'follow the branches back', line: 'College evolution in 15 chapters, from natural selection and family trees to genetics, new species and human origins, with free notes for every topic.' },
+  { key: 'generalbiology', name: 'General Biology', hand: 'from atoms to ecosystems', line: 'General Biology 1 and 2 in 36 chapters, from atoms and cells to genetics, evolution, plants, animals and ecology, with free notes for every topic.' },
+  { key: 'biostatistics', name: 'Biostatistics', hand: 'what does the data say?', line: 'College biostatistics in 18 chapters, from describing data to tests, regression, survival and study design, with free notes for every topic.' },
+  { key: 'humanphysiology', name: 'Human Physiology', hand: 'follow the feedback loop', line: 'College human physiology in 22 chapters, from membranes and nerves to the heart, lungs, kidneys and hormones, with free notes for every topic.' },
+  { key: 'ecology', name: 'Ecology', hand: 'everything is connected', line: 'College ecology in 19 chapters, from climate and populations to food webs, nutrient cycles and conservation, with free notes for every topic.' },
+  { key: 'immunology', name: 'Immunology', hand: 'know who does what', line: 'College immunology in 20 chapters, from innate defenses and antibodies to T cells, vaccines, allergy and cancer, with free notes for every topic.' },
+  { key: 'collegecalculus', name: 'Calculus', hand: 'one small step at a time', line: 'Calculus 1 and 2 in 21 chapters, from limits and derivatives to integrals, series and polar curves, with free notes for every topic.' },
+  { key: 'intropsychology', name: 'Introductory Psychology', hand: 'why did they do that?', line: 'College introductory psychology in 15 chapters, from research methods and the brain to memory, disorders and treatment, with free notes for every topic.' },
+  { key: 'sociology', name: 'Sociology', hand: 'zoom out and look again', line: 'College sociology in 22 chapters, from theory and research to class, race, family, work and social change, with free notes for every topic.' },
+  { key: 'developmentalpsychology', name: 'Developmental Psychology', hand: 'from first breath to last', line: 'College developmental psychology in 20 chapters, from genes and prenatal growth to old age, dying and grief, with free notes for every topic.' },
+  { key: 'nutrition', name: 'Nutrition', hand: 'what does it do in the body?', line: 'College nutrition in 19 chapters, from digestion and the nutrients to life stages, food safety and food systems, with free notes for every topic.' },
+].filter((c) => ORDER.includes(c.key));
 /* Once every topic in the map is published the card stops promising more.
    "N published topics" keeps clear of check-site's ochem topic-count claim. */
 const CHEM_ALL = N.apchemTopics >= JSON.parse(readFileSync(join(ROOT, 'docs', 'apchem-dependency-map.json'), 'utf8')).topics.length;
@@ -137,7 +158,7 @@ const CONTACT_EMAIL = 'hello@levlprep.com';
 const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const listWords = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 // The courses whose pass runs through a date (the AP® passes), for the rules and terms.html#fixed-date.
-const DATED = ORDER.filter((k) => COURSES[k].passes.some((p) => p.until));
+const DATED = SALE.filter((k) => COURSES[k].passes.some((p) => p.until));
 const lowest = (c) => c.passes.reduce((a, b) => (b.price < a.price ? b : a));
 
 /* ---- 1. premium.html ----------------------------------------------------- */
@@ -153,13 +174,13 @@ function dayMonthUS(iso) {
 
 function premiumPage() {
   const title = 'Free vs Premium: Prices and Passes | LevlPrep';
-  const desc = `What is free in each LevlPrep course and what Premium adds: one-time passes from ${money(Math.min(...ORDER.map((k) => lowest(COURSES[k]).price)))}, no subscription, 7-day refunds, and Pass-or-extend for NREMT.`;
+  const desc = `What is free in each LevlPrep course and what Premium adds: one-time passes from ${money(Math.min(...SALE.map((k) => lowest(COURSES[k]).price)))}, no subscription, 7-day refunds, and Pass-or-extend for NREMT.`;
   const url = `${ORIGIN}/premium.html`;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebPage', '@id': `${url}#page`, name: 'Free vs Premium', url, description: desc, publisher: { '@id': `${ORIGIN}/#org` } },
-      ...ORDER.map((k) => ({
+      ...SALE.map((k) => ({
         '@type': 'Product', name: `${COURSES[k].name} Premium`, url: `${url}#${k}`,
         description: `Premium for ${COURSES[k].name}: ${COURSES[k].premium.join('; ')}.`,
         brand: { '@type': 'Brand', name: 'LevlPrep' },
@@ -324,10 +345,10 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, '<\\/')}
   <section class="pm-top" aria-labelledby="ppTitle"><div><h1 id="ppTitle">Free to learn. <span>Pay once</span> for more.</h1><p>Every note stays free in every course. Premium is one payment for one course, and it never renews.</p></div>
     ${founding ? `<p class="pm-offer" data-founding-until="${founding.until}">Founding price: <b>${FOUNDING.off}% off every pass</b> until ${esc(dayMonthUS(founding.until))}</p>` : ''}</section>
 
-  <nav class="pm-pick" aria-labelledby="pmPickK"><p class="pm-pick-k" id="pmPickK">Pick your course</p><ul class="pm-chips">${ORDER.map((k, i) => `${i > 0 && /^ap/.test(k) && !/^ap/.test(ORDER[i - 1]) ? '<li class="pm-sep" aria-hidden="true"></li>' : ''}<li><a class="pm-chip" href="#${k}" data-pick="${k}"><img src="assets/covers/thumb/${k}.svg" alt="" width="640" height="320" loading="lazy" decoding="async">${esc(shortName(k))}</a></li>`).join('')}</ul></nav>
+  <nav class="pm-pick" aria-labelledby="pmPickK"><p class="pm-pick-k" id="pmPickK">Pick your course</p><ul class="pm-chips">${SALE.map((k, i) => `${i > 0 && /^ap/.test(k) && !/^ap/.test(SALE[i - 1]) ? '<li class="pm-sep" aria-hidden="true"></li>' : ''}<li><a class="pm-chip" href="#${k}" data-pick="${k}"><img src="assets/covers/thumb/${k}.svg" alt="" width="640" height="320" loading="lazy" decoding="async">${esc(shortName(k))}</a></li>`).join('')}</ul></nav>
 
   <div class="pm-cards" id="courses">
-${ORDER.map((k) => cardSection(k)).join('\n')}
+${SALE.map((k) => cardSection(k)).join('\n')}
   </div>
 
   <section class="sp-faq pp-faq" aria-labelledby="ppRules">
@@ -338,7 +359,7 @@ ${ORDER.map((k) => cardSection(k)).join('\n')}
       <details class="sp-box"><summary>Do I need an account?</summary><p>Only to buy, so the pass follows you to every device. Everything free works without one.</p></details>
       <details class="sp-box"><summary>Can I get a refund?</summary><p>Yes, in full, within 7 days, from <a href="settings.html#prem">Settings</a>. Once per account.</p></details>
       <details class="sp-box"><summary>What happens when a pass ends?</summary><p>Your progress stays; only the Premium parts lock again. A second pass starts when the first one ends.${DATED.length ? ` A pass with an end date (${esc(listWords(DATED.map((k) => COURSES[k].name)))}) runs through that date <a href="terms.html#fixed-date">whenever it is bought</a>.` : ''}</p></details>
-      <details class="sp-box"><summary>I&rsquo;m a teacher. Is there anything for my class?</summary><p>Yes: <a href="teach/">teacher classes</a> for every course: AP&reg; Biology through AP&reg; Human Geography (all twelve), EMT (NREMT), organic chemistry, anatomy and physiology, and genetics. Students join with a code; you assign work and see where each student struggles. Once 5 students join, the class gets every Premium feature free for 30 days. Then Class Premium, $5 a student and never more than $99 a class, keeps you assigning; buy it in your class&rsquo;s Settings. For a bigger class or a purchase order, email hello@levlprep.com.</p></details>
+      <details class="sp-box"><summary>I&rsquo;m a teacher. Is there anything for my class?</summary><p>Yes: <a href="teach/">teacher classes</a> for every course: AP&reg; Biology through AP&reg; Human Geography (all twelve), EMT (NREMT), organic chemistry, anatomy and physiology, genetics, biochemistry, microbiology, cell and molecular biology, general chemistry, college physics, evolution, general biology, biostatistics, human physiology, ecology, immunology, calculus, introductory psychology, sociology, developmental psychology and nutrition. Students join with a code; you assign work and see where each student struggles. Once 5 students join, the class gets every Premium feature free for 30 days. Then Class Premium, $5 a student and never more than $99 a class, keeps you assigning; buy it in your class&rsquo;s Settings. For a bigger class or a purchase order, email hello@levlprep.com.</p></details>
       <details class="sp-box"><summary>I&rsquo;m under 18. Can I buy one?</summary><p>With a parent or guardian&rsquo;s permission; under 16, they should make the purchase.</p></details>
     </div>
     <p class="pp-faq-more">Every detail is in the <a href="terms.html#premium">terms</a>. Something else? Email <b>hello@levlprep.com</b>.</p>
@@ -447,7 +468,7 @@ function hubPricing() {
      story lives on premium.html. No struck-through price (FTC 16 CFR 233): the founding price with the full price and
      the day it starts, then the full price alone once it has. */
   const low = (ks) => Math.min(...ks.map((k) => lowest(COURSES[k]).price));
-  const ap = ORDER.filter((k) => COURSES[k].name.startsWith('AP')), rest = ORDER.filter((k) => !ap.includes(k));
+  const ap = SALE.filter((k) => COURSES[k].name.startsWith('AP')), rest = SALE.filter((k) => !ap.includes(k));
   const uneven = (ks) => (new Set(ks.map((k) => lowest(COURSES[k]).price)).size > 1 || ks.some((k) => COURSES[k].passes.length > 1) ? '+' : '');
   const from = founding ? dayAfterUS(founding.until).replace(/,.*/, '').replace(/^([A-Z][a-z]{2})[a-z]*/, '$1') : '';
   const price = (name, ks) => {
@@ -487,7 +508,7 @@ const AFFILIATION = MARK
 const passWords = (p) => (p.until ? `for a pass valid through ${longDate(p.until)}`
   : /^(semester|full year)/i.test(p.label) ? `a ${p.label[0].toLowerCase()}${p.label.slice(1)}` : `for ${p.label}`);
 const passList = (k) => COURSES[k].passes.map((p) => `${money(p.price)} ${passWords(p)}`).join(' or ');
-const PRICE = `Premium is a one-time pass per course, with no subscription: ${ORDER.map((k) => `${COURSES[k].name}, ${passList(k)}`).join('; ')}. Prices are in US dollars.`;
+const PRICE = `Premium is a one-time pass per course, with no subscription: ${SALE.map((k) => `${COURSES[k].name}, ${passList(k)}`).join('; ')}. Prices are in US dollars.`;
 /* On the page the price answer is one line plus the link (polish 2026-10-17,
    A7); the structured data keeps every price. */
 const PRICE_SHORT = `A one-time pass for one course, from ${money(LOW)} to ${money(HIGH)} in US dollars, with no subscription.`;
@@ -622,6 +643,12 @@ function hubGeneticsCard() {
           <span class="cmeta"><span class="cname">Genetics</span><span class="tag">Free to start</span></span>
         </a>`;
 }
+function hubCollegeCard(c) {
+  return `        <a class="ccard" href="${c.key}/" data-tint="${c.key}">
+          <span class="cover" data-cover="${c.key}"><img src="assets/covers/${c.key}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>College<span>${c.t || c.name}</span></b><em>${c.hand}</em></span></span>
+          <span class="cmeta"><span class="cname">${c.name}</span><span class="tag">Free to start</span></span>
+        </a>`;
+}
 function hubPcalcCard() {
   return apCard({ href: 'precalculus/', tint: 'apprecalc', cover: 'apprecalc', t2: 'Precalculus', hand: 'see every function move', name: 'AP® Precalculus',
     line: published(PCALC_ALL, N.apprecalcTopics, 'with every function you can drag and watch') });
@@ -644,6 +671,7 @@ function hubPcalcCard() {
   src = between(src, '<!-- hub-mac:start -->', '<!-- hub-mac:end -->', MAC ? hubMacCard() : '', rel);
   src = between(src, '<!-- hub-mic:start -->', '<!-- hub-mic:end -->', MIC ? hubMicCard() : '', rel);
   src = between(src, '<!-- hub-genetics:start -->', '<!-- hub-genetics:end -->', GEN ? hubGeneticsCard() : '', rel);
+  src = between(src, '<!-- hub-college:start -->', '<!-- hub-college:end -->', COLLEGE.map(hubCollegeCard).join('\n'), rel);
   src = between(src, '<!-- hub-hug:start -->', '<!-- hub-hug:end -->', HUG ? hubHugCard() : '', rel);
   /* The hero's course count (owner, 2026-10-12: it said "Three courses" with
      five live): every open course, from the registry. */
@@ -653,7 +681,7 @@ function hubPcalcCard() {
   /* The desktop facts row (polish 2026-10-17, A2): course-neutral, counted
      from every open course's bank, never typed. AP® Calculus BC counts only its
      own questions: its bank also serves AB's, which apcalc already counts. */
-  const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug, genetics: N.genetics };
+  const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug, genetics: N.genetics, biochemistry: N.biochemistry, microbiology: N.microbiology, cellbiology: N.cellbiology, generalchemistry: N.generalchemistry, collegephysics: N.collegephysics, evolution: N.evolution, generalbiology: N.generalbiology, biostatistics: N.biostatistics, humanphysiology: N.humanphysiology, ecology: N.ecology, immunology: N.immunology, collegecalculus: N.collegecalculus, intropsychology: N.intropsychology, sociology: N.sociology, developmentalpsychology: N.developmentalpsychology, nutrition: N.nutrition };
   const allQ = OPEN.reduce((n, c) => n + (BANK[c.key] || 0), 0);
   /* The facts strip under the hero is gone (owner comment 2026-11-02: clutter, it repeated the pill and the
      Free box); the question total sits in the one line under the headline (owner 2026-12-22). */
@@ -690,7 +718,7 @@ function hubPcalcCard() {
   const out = src.replace(/(The full )[\d,]+(-question bank[^\n]*\/\/ count:)(nremt|ochem|anp)/g,
     (_, a, b, k) => `${a}${fmt(N[k])}${b}${k}`);
   // AP® Biology and AP® Chemistry state no count while their banks grow unit by unit.
-  for (const k of ORDER.filter((x) => x !== 'apbio' && x !== 'apchem' && x !== 'apphys' && x !== 'apcalc' && x !== 'apstat' && x !== 'apenv' && x !== 'appsych' && x !== 'apprecalc' && x !== 'apcalcbc' && x !== 'apmacro' && x !== 'apmicro' && x !== 'aphug' && x !== 'genetics')) if (!out.includes(`// count:${k}`)) throw new Error(`${rel}: no line marked // count:${k}`);
+  for (const k of ORDER.filter((x) => x !== 'apbio' && x !== 'apchem' && x !== 'apphys' && x !== 'apcalc' && x !== 'apstat' && x !== 'apenv' && x !== 'appsych' && x !== 'apprecalc' && x !== 'apcalcbc' && x !== 'apmacro' && x !== 'apmicro' && x !== 'aphug' && x !== 'genetics' && !COLLEGE.some((c) => c.key === x))) if (!out.includes(`// count:${k}`)) throw new Error(`${rel}: no line marked // count:${k}`);
   put(rel, out);
 }
 
@@ -699,7 +727,7 @@ function hubPcalcCard() {
 /* Manifests never carry the AP® mark (docs/apbio-spec.md, "Trademark": no
    "AP" in meta tags or ad copy, and an install name is both): AP® Biology's
    app is "Biology". */
-const MANIFEST_NAMES = { nremt: 'NREMT-EMT exam prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'Biology', apchem: 'Chemistry', apphys: 'Physics', apcalc: 'Calculus AB', apstat: 'Statistics', apenv: 'Environmental Science', apcalcbc: 'Calculus BC', appsych: 'Psychology', apprecalc: 'Precalculus', apmacro: 'Macroeconomics', apmicro: 'Microeconomics' , aphug: 'Human Geography', genetics: 'Genetics' };
+const MANIFEST_NAMES = { nremt: 'NREMT-EMT exam prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'Biology', apchem: 'Chemistry', apphys: 'Physics', apcalc: 'Calculus AB', apstat: 'Statistics', apenv: 'Environmental Science', apcalcbc: 'Calculus BC', appsych: 'Psychology', apprecalc: 'Precalculus', apmacro: 'Macroeconomics', apmicro: 'Microeconomics' , aphug: 'Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution', generalbiology: 'General Biology', biostatistics: 'Biostatistics', humanphysiology: 'Human Physiology', ecology: 'Ecology', immunology: 'Immunology', collegecalculus: 'Calculus', intropsychology: 'Introductory Psychology', sociology: 'Sociology', developmentalpsychology: 'Developmental Psychology', nutrition: 'Nutrition' };
 const MANIFESTS = {
   'manifest.json': {
     name: 'LevlPrep — NREMT-EMT, Organic Chemistry and A&P study tools',
@@ -766,6 +794,86 @@ const MANIFESTS = {
     name: 'LevlPrep Genetics',
     short_name: 'LevlPrep Genetics',
     description: `College genetics from Mendel to genomes: every notes page is free forever and the first two chapters are fully interactive; Premium adds unlimited practice, exams, written problems, every tool and every lesson.`,
+  },
+  'biochemistry/manifest.json': {
+    name: 'LevlPrep Biochemistry',
+    short_name: 'LevlPrep Biochem',
+    description: `College biochemistry in 18 chapters, from water and pH to enzymes and metabolism, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'microbiology/manifest.json': {
+    name: 'LevlPrep Microbiology',
+    short_name: 'LevlPrep Micro',
+    description: `College microbiology in 14 chapters, from cells and viruses to immunity and infections, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'cellbiology/manifest.json': {
+    name: 'LevlPrep Cell and Molecular Biology',
+    short_name: 'LevlPrep Cell Bio',
+    description: `College cell and molecular biology in 16 chapters, from DNA and proteins to signaling and cancer, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'generalchemistry/manifest.json': {
+    name: 'LevlPrep General Chemistry',
+    short_name: 'LevlPrep Gen Chem',
+    description: `General Chemistry 1 and 2 in 22 chapters, from atoms and moles to equilibrium, buffers and electrochemistry, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'collegephysics/manifest.json': {
+    name: 'LevlPrep College Physics',
+    short_name: 'LevlPrep Physics',
+    description: `College Physics 1 and 2, algebra based, in 26 chapters, from motion and forces to circuits, light and atoms, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'evolution/manifest.json': {
+    name: 'LevlPrep Evolution',
+    short_name: 'LevlPrep Evolution',
+    description: `College evolution in 15 chapters, from natural selection and family trees to genetics, new species and human origins, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'generalbiology/manifest.json': {
+    name: 'LevlPrep General Biology',
+    short_name: 'LevlPrep Gen Bio',
+    description: `General Biology 1 and 2 in 36 chapters, from atoms and cells to genetics, evolution, plants, animals and ecology, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'biostatistics/manifest.json': {
+    name: 'LevlPrep Biostatistics',
+    short_name: 'LevlPrep Biostats',
+    description: `College biostatistics in 18 chapters, from describing data to tests, regression, survival and study design, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'humanphysiology/manifest.json': {
+    name: 'LevlPrep Human Physiology',
+    short_name: 'LevlPrep Physiology',
+    description: `College human physiology in 22 chapters, from membranes and nerves to the heart, lungs, kidneys and hormones, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'ecology/manifest.json': {
+    name: 'LevlPrep Ecology',
+    short_name: 'LevlPrep Ecology',
+    description: `College ecology in 19 chapters, from climate and populations to food webs, nutrient cycles and conservation, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'immunology/manifest.json': {
+    name: 'LevlPrep Immunology',
+    short_name: 'LevlPrep Immunology',
+    description: `College immunology in 20 chapters, from innate defenses and antibodies to T cells, vaccines, allergy and cancer, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'collegecalculus/manifest.json': {
+    name: 'LevlPrep Calculus',
+    short_name: 'LevlPrep Calculus',
+    description: `Calculus 1 and 2 in 21 chapters, from limits and derivatives to integrals, series and polar curves, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'intropsychology/manifest.json': {
+    name: 'LevlPrep Introductory Psychology',
+    short_name: 'LevlPrep Intro Psych',
+    description: `College introductory psychology in 15 chapters, from research methods and the brain to memory, disorders and treatment, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'sociology/manifest.json': {
+    name: 'LevlPrep Sociology',
+    short_name: 'LevlPrep Sociology',
+    description: `College sociology in 22 chapters, from theory and research to class, race, family, work and social change, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'developmentalpsychology/manifest.json': {
+    name: 'LevlPrep Developmental Psychology',
+    short_name: 'LevlPrep Dev Psych',
+    description: `College developmental psychology in 20 chapters, from genes and prenatal growth to old age, dying and grief, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'nutrition/manifest.json': {
+    name: 'LevlPrep Nutrition',
+    short_name: 'LevlPrep Nutrition',
+    description: `College nutrition in 19 chapters, from digestion and the nutrients to life stages, food safety and food systems, with free notes, lessons, practice, tests and interactive tools.`,
   },
   'precalculus/manifest.json': {
     name: 'LevlPrep Precalculus',
@@ -875,6 +983,11 @@ for (const [rel, fields] of Object.entries(MANIFESTS)) {
       <p>College genetics in 12 chapters, from Mendel to gene regulation and populations, with free notes for every topic.</p>
     </a>`;
   out = between(out, '<!-- nf-genetics:start -->', '<!-- nf-genetics:end -->', GEN ? gen : '', rel);
+  const college = COLLEGE.map((c) => `    <a class="card nf-card" href="/${c.key}/"><img class="sp-cv" src="/assets/covers/${c.key}.svg" alt="" width="640" height="320" loading="lazy" decoding="async">
+      <h2>${c.name}</h2>
+      <p>${c.line}</p>
+    </a>`).join('\n');
+  out = between(out, '<!-- nf-college:start -->', '<!-- nf-college:end -->', college, rel);
   put(rel, out);
 }
 

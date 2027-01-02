@@ -1,0 +1,205 @@
+{
+ "id": "frq-pulse-oximeter-warm-cold-finger",
+ "type": "problem",
+ "points": 9,
+ "title": "A warm finger and a cold finger",
+ "units": [
+  "comparing-means"
+ ],
+ "topics": [
+  "paired-t",
+  "planning-sample-size"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two readings for each person",
+  "invented": true,
+  "text": "A pulse oximeter clips onto a finger and shows the oxygen level of the blood in percent. Nurses suspect that it reads differently on cold fingers. Seven volunteers warm one hand and cool the other, with the hands chosen by coin toss. Each person is measured on both hands within a minute.",
+  "table": {
+   "caption": "Oximeter readings in percent (invented data for practice)",
+   "cols": [
+    "Person",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "rows": [
+    [
+     "Warm finger",
+     "98",
+     "97",
+     "99",
+     "96",
+     "98",
+     "99",
+     "97"
+    ],
+    [
+     "Cold finger",
+     "96",
+     "96",
+     "96",
+     "96",
+     "96",
+     "95",
+     "95"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why these data are paired. Then find the seven differences, warm minus cold, and their mean.",
+   "rubric": [
+    {
+     "point": "Both readings come from the same person, so each warm reading has a partner.",
+     "accept": [
+      "same person measured twice"
+     ]
+    },
+    {
+     "point": "The differences are 2, 1, 3, 0, 2, 4 and 2, with a mean of 2.0 percentage points.",
+     "accept": [
+      "mean 2.0"
+     ]
+    }
+   ],
+   "sample": "The data are paired because each person gives one warm and one cold reading. The differences are 2, 1, 3, 0, 2, 4 and 2. Their sum is 14, so the mean is 2.0 percentage points."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the standard deviation of the differences, the standard error and the t statistic.",
+   "rubric": [
+    {
+     "point": "The sum of squares is 10, so $s_d = \\sqrt{\\frac{10}{6}} = 1.29$.",
+     "accept": [
+      "1.29",
+      "1.3"
+     ]
+    },
+    {
+     "point": "The standard error is $\\frac{1.29}{\\sqrt{7}} = 0.49$.",
+     "accept": [
+      "0.488",
+      "0.49"
+     ]
+    },
+    {
+     "point": "$t = \\frac{2.0}{0.488} = 4.10$.",
+     "accept": [
+      "4.0 to 4.2"
+     ]
+    }
+   ],
+   "sample": "The distances from the mean are 0, −1, 1, −2, 0, 2 and 0. Their squares add up to 10, so $s_d = \\sqrt{\\frac{10}{6}} = 1.29$. The standard error is $\\frac{1.29}{\\sqrt{7}} = 0.488$, and $t = \\frac{2.0}{0.488} = 4.10$ with 6 degrees of freedom.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pairedT",
+      "args": [
+       [
+        98,
+        97,
+        99,
+        96,
+        98,
+        99,
+        97
+       ],
+       [
+        96,
+        96,
+        96,
+        96,
+        96,
+        95,
+        95
+       ]
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             10,
+             6
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That divides by the standard deviation of the differences. Divide by the standard error, 1.29/√7."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The two-sided critical value for 6 degrees of freedom is 2.447. State the conclusion at α = 0.05. Then name one thing that this study does not show.",
+   "rubric": [
+    {
+     "point": "Reject: the oximeter reads higher on warm fingers than on cold ones, by about 2 percentage points on average.",
+     "accept": [
+      "reject, with the direction, in context"
+     ]
+    },
+    {
+     "point": "One limit, such as: it does not show which reading is closer to the true oxygen level, or it may not hold for sick patients.",
+     "accept": [
+      "any sound limit"
+     ]
+    }
+   ],
+   "sample": "Since 4.10 is beyond 2.447, reject the null hypothesis. The oximeter reads about 2 percentage points higher on warm fingers on average. The study does not show which of the two readings is closer to the true oxygen level of the blood. The volunteers may also differ from patients in a hospital."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The nurses plan a study with patients, in whom the differences vary more: $s_d = 3.0$. A mean difference of 1.0 would matter. How many patients give a power of 0.80 in a two-sided test at α = 0.05? Use $1.96 + 0.842 = 2.80$. Why would two separate groups of patients need more people?",
+   "rubric": [
+    {
+     "point": "$n = \\left(\\frac{2.80 \\times 3.0}{1.0}\\right)^2 = 70.6$, so 71 patients.",
+     "accept": [
+      "71",
+      "software: 73"
+     ]
+    },
+    {
+     "point": "With separate groups, the spread between patients enters the standard error. Pairing removes it.",
+     "accept": [
+      "people differ from each other",
+      "two groups also double the number of units"
+     ]
+    }
+   ],
+   "sample": "$n = \\left(\\frac{2.80 \\times 3.0}{1.0}\\right)^2 = 8.4^2 = 70.6$. Round up to 71 patients. Two separate groups would need more people, because the oxygen level differs from patient to patient, and that spread would then count in the standard error. In the paired design each patient serves as their own comparison."
+  }
+ ]
+}

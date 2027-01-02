@@ -543,6 +543,32 @@
    "why": {
     "correct": "The starting term stays; every later term moves by the new difference."
    }
+  },
+  {
+   "id": "pcalc-sequences-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "sequences",
+   "practice": "1.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An arithmetic sequence and a geometric sequence both have first term 2 and third term 18. The geometric one has a positive ratio. How much larger is the arithmetic sequence's second term than the geometric one's?",
+   "numeric": {
+    "answer": 4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the arithmetic term. Subtract the geometric one, 6."
+     },
+     {
+      "value": 0,
+      "why": "The two sequences agree at terms 1 and 3 but not between them."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Arithmetic: the common difference is $\\frac{18 - 2}{2} = 8$, so the second term is 10. Geometric: $r^2 = 9$, so $r = 3$ and the second term is 6. The gap is 4."
+   }
   }
  ]
 }

@@ -1,0 +1,58 @@
+<p>You know how fast a cyclist covers distance: 16 km per hour. Then you also know how long a kilometer takes: $\frac{1}{16}$ of an hour. Turning a function around turns its rate around too. This small remark is a theorem, and it lets you find the slope of an inverse function without having a formula for it.</p>
+
+<h2>Look in the mirror</h2>
+<p>The graph of $f^{-1}$ is the mirror image of the graph of $f$ in the line $y = x$. A point $(a, b)$ becomes $(b, a)$. What happens to a tangent line? If it climbs 2 units for each step of 1 to the right, its mirror image climbs 1 unit for each 2 steps to the right. Rise and run have changed places.</p>
+<figure id="fig-mirror" data-fig="inverse-function-derivatives-mirror"><figcaption>$f(x) = 1 + \frac{x^2}{2}$ for $x \ge 0$ in green, its inverse in blue. The slopes 2 and $\frac{1}{2}$ belong to mirrored points.</figcaption></figure>
+<p>So the two graphs have <b>reciprocal slopes</b> at mirrored points. The sign does not change: the mirror image of a climbing line climbs.</p>
+
+<h2>The rule</h2>
+<p>Suppose $f(a) = b$. The <b>inverse function rule</b> says</p>
+<p>$$(f^{-1})'(b) = \frac{1}{f'(a)}$$</p>
+<p>Or, with a letter for the input of the inverse,</p>
+<p>$$(f^{-1})'(x) = \frac{1}{f'\big(f^{-1}(x)\big)}$$</p>
+<p>In Leibniz notation it looks like simple arithmetic with fractions: $\frac{dx}{dy} = \frac{1}{\frac{dy}{dx}}$.</p>
+<p><b>Conditions:</b> $f$ is differentiable and one-to-one on an open interval that contains $a$, and $f'(a) \ne 0$. If $f'(a) = 0$, the tangent line of $f$ is horizontal, its mirror image is vertical, and the inverse has no derivative at $b$. Many books call the full statement the inverse function theorem.</p>
+<p>The proof is one line of chain rule. Start from $f(f^{-1}(x)) = x$ and differentiate both sides: $f'(f^{-1}(x)) \cdot (f^{-1})'(x) = 1$. Now divide.</p>
+
+<h2>Using it without a formula</h2>
+<p>The real power of the rule shows when you cannot solve for the inverse.</p>
+<div class="worked">
+<p><b>Worked problem: an inverse nobody can write down.</b> Let $f(x) = x^5 + 3x - 1$. Find $(f^{-1})'(3)$.</p>
+<p><b>1. Is there an inverse?</b> $f'(x) = 5x^4 + 3$ is positive everywhere, so $f$ keeps climbing and is one-to-one.</p>
+<p><b>2. Which input gives 3?</b> Solve $x^5 + 3x - 1 = 3$. Try small whole numbers: $f(1) = 1 + 3 - 1 = 3$. So $a = 1$.</p>
+<p><b>3. Slope of $f$ at that input:</b> $f'(1) = 5 + 3 = 8$.</p>
+<p><b>4. Turn it over:</b> $(f^{-1})'(3) = \frac{1}{8}$.</p>
+</div>
+<p>Step 2 is where most mistakes happen. The number 3 is an <i>output</i> of $f$. You must not put it into $f'$. In textbook problems the matching input is nearly always a small whole number that you can find by trying.</p>
+<table class="compare">
+<thead><tr><th></th><th>For $f$</th><th>For $f^{-1}$</th></tr></thead>
+<tbody>
+<tr><th>Point</th><td>$(1, 3)$</td><td>$(3, 1)$</td></tr>
+<tr><th>Slope there</th><td>$8$</td><td>$\frac{1}{8}$</td></tr>
+<tr><th>Tangent line</th><td>$y = 3 + 8(x - 1)$</td><td>$y = 1 + \frac{1}{8}(x - 3)$</td></tr>
+</tbody>
+</table>
+
+<h2>Checking it on a known pair</h2>
+<div class="worked">
+<p><b>Worked problem: squaring and the square root.</b> Use the rule to get the derivative of $\sqrt{x}$ from the derivative of $x^2$.</p>
+<p><b>1. The pair:</b> $f(x) = x^2$ for $x \ge 0$, with $f'(x) = 2x$ and $f^{-1}(x) = \sqrt{x}$.</p>
+<p><b>2. The rule:</b> $(f^{-1})'(x) = \frac{1}{f'(\sqrt{x})} = \frac{1}{2\sqrt{x}}$ for $x \gt 0$.</p>
+<p><b>3. Compare:</b> the power rule gives $\frac{1}{2}x^{-1/2}$, which is the same.</p>
+<p><b>4. The odd point:</b> at 0 the slope of $x^2$ is 0, and indeed $\sqrt{x}$ starts straight upward.</p>
+</div>
+<p>You can check $\ln x$ in the same way. For $f(x) = e^x$ we have $f' = f$, so the slope of the inverse is $\frac{1}{f(\ln x)} = \frac{1}{e^{\ln x}} = \frac{1}{x}$. The next topic uses the same idea for the inverse trig functions.</p>
+
+<h2>Rates turned around</h2>
+<figure id="fig-vase" data-fig="inverse-function-derivatives-vase"><figcaption>Where the surface is large, a glass of water hardly raises the level. Near the narrow neck it raises it a lot.</figcaption></figure>
+<p>Pour water into a vase. The volume depends on the depth, and $\frac{dV}{dh}$ is the area of the water surface: a thin new layer has the volume "area times thickness". What you see when you pour, however, is the depth as a function of the volume. Its rate is</p>
+<p>$$\frac{dh}{dV} = \frac{1}{\frac{dV}{dh}} = \frac{1}{\text{area of the surface}}$$</p>
+<p>With a surface of 160 cm², each cm³ lifts the level by $\frac{1}{160}$ cm. The unit is turned around as well: from cm³ per cm to cm per cm³.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting the output into $f'$.</b> For $(f^{-1})'(3)$ you need the $a$ with $f(a) = 3$.</li>
+<li><b>Changing the sign.</b> $-\frac{1}{m}$ belongs to perpendicular lines. Mirrored lines have the slopes $m$ and $\frac{1}{m}$.</li>
+<li><b>Mixing up $f^{-1}$ and $\frac{1}{f}$.</b> The derivative of $\frac{1}{f}$ comes from the quotient rule and is something else.</li>
+<li><b>Forgetting the condition.</b> A slope of 0 has no reciprocal.</li>
+</ul>

@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "pressure-gas-laws-s1": {
+   "kind": "visual",
+   "title": "Two flasks on mercury",
+   "text": "Each flask of gas is joined to a U-tube of mercury whose other end is open to the air. The air pressure in the room is 748 mmHg.",
+   "invented": true,
+   "figure": "pressure-gas-laws-manometers"
+  },
+  "pressure-gas-laws-s2": {
+   "kind": "quantitative",
+   "title": "Going down",
+   "text": "A free diver takes one breath of 6.0 L at the surface and dives. Water adds about 1 atm of pressure for every 10 m. Assume that the air stays at body temperature.",
+   "source": "Rounded values for sea water, which adds 1 atm for each 10 m or so",
+   "table": {
+    "caption": "Going down",
+    "cols": [
+     "Depth (m)",
+     "Pressure (atm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0"
+     ],
+     [
+      "10",
+      "2.0"
+     ],
+     [
+      "20",
+      "3.0"
+     ],
+     [
+      "30",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "pressure-gas-laws-s3": {
+   "kind": "quantitative",
+   "title": "Warming a gas",
+   "text": "A student traps some air under a plug that can slide, so the pressure stays the same. The volume is read at several temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "Volume of trapped air (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "Volume (mL)"
+    ],
+    "rows": [
+     [
+      "10",
+      "48.2"
+     ],
+     [
+      "40",
+      "53.3"
+     ],
+     [
+      "70",
+      "58.4"
+     ],
+     [
+      "100",
+      "63.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-pressure-gas-laws-1",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes the pressure of a gas on the walls of its container?",
+   "options": [
+    "The gas particles repelling each other",
+    "The walls being pulled in by empty space",
+    "The hits of its particles on the walls",
+    "The weight of the gas pushing on the floor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pressure is force on each unit of area, and here the force comes from collisions.",
+    "options": [
+     "They hardly affect each other at normal pressures.",
+     "Empty space does not pull. The air outside pushes in.",
+     "Right: a huge number of tiny pushes adds up to a steady force.",
+     "Then the pressure would act downward. It acts equally on every wall."
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-2",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pressure of the gas in flask 1, in mmHg?",
+   "stimulus": "pressure-gas-laws-s1",
+   "why": {
+    "correct": "The mercury is lower on the gas side, so the gas pushes harder than the air: $748 \\text{ mmHg} + 120 \\text{ mmHg} = 868 \\text{ mmHg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      748,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 628,
+      "why": "The gas has pushed the mercury up on the open side, so its pressure is above that of the air. Add."
+     },
+     {
+      "value": 120,
+      "why": "That is only the difference between the gas and the air."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-3",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pressure of the gas in flask 2, in atm? (1 atm = 760 mmHg)",
+   "stimulus": "pressure-gas-laws-s1",
+   "why": {
+    "correct": "The air pushes harder here: $748 \\text{ mmHg} - 85 \\text{ mmHg} = 663 \\text{ mmHg}$. Then $\\frac{663 \\text{ mmHg}}{760 \\text{ mmHg/atm}} = 0.872 \\text{ atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        748,
+        85
+       ]
+      },
+      760
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.096,
+      "why": "The mercury is higher on the gas side, so the gas is below the air pressure. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-4",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Flask 1 is carried up a mountain, where the air pressure is 600 mmHg. The gas stays at the same temperature, and its volume hardly changes. What happens to the 120 mm gap?",
+   "stimulus": "pressure-gas-laws-s1",
+   "options": [
+    "It stays at 120 mm, since the gas is the same",
+    "It shrinks to about 90 mm, as the air is thinner",
+    "It drops to 0 mm, since there is less air",
+    "It grows to nearly 270 mm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gap = pressure of the gas − pressure of the air.",
+    "options": [
+     "The gap compares the gas with the air, and the air has changed.",
+     "Thinner air pushes back less, so the gas pushes the mercury farther.",
+     "It would be 0 only if both pressures were equal.",
+     "Right: the gas is still close to 868 mmHg, and the air is now 268 mmHg lower."
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-5",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the volume of the air at 30 m?",
+   "stimulus": "pressure-gas-laws-s2",
+   "why": {
+    "correct": "$V_2 = \\frac{1.0 \\text{ atm} \\times 6.0 \\text{ L}}{4.0 \\text{ atm}} = 1.5 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        6
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "Higher pressure squeezes the air, so the volume gets smaller."
+     },
+     {
+      "value": 2,
+      "why": "At 30 m the pressure is 4.0 atm: the air above adds 1 atm to the 3 atm of water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-6",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On which part of the way down does the volume change the most?",
+   "stimulus": "pressure-gas-laws-s2",
+   "options": [
+    "From 20 to 30 m",
+    "It changes by the same amount each time",
+    "From 0 to 10 m",
+    "From 10 to 20 m"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first 10 m doubles the pressure. The next 10 m raises it by only half.",
+    "options": [
+     "It falls by 0.5 L, from 2.0 to 1.5 L.",
+     "The pressure rises by equal steps, but the volume goes as 1/<i>P</i>.",
+     "Right: it falls by 3.0 L, from 6.0 to 3.0 L.",
+     "It falls by 1.0 L, from 3.0 to 2.0 L."
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-7",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A scuba diver fills a balloon with 2.0 L of air at 20 m and lets it rise. What volume does it have at the surface, if it does not burst?",
+   "stimulus": "pressure-gas-laws-s2",
+   "why": {
+    "correct": "$V_2 = \\frac{3.0 \\text{ atm} \\times 2.0 \\text{ L}}{1.0 \\text{ atm}} = 6.0 \\text{ L}$. This is why divers must breathe out on the way up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.667,
+      "why": "The pressure falls on the way up, so the balloon grows."
+     },
+     {
+      "value": 4,
+      "why": "At 20 m the pressure is 3.0 atm, not 2.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-8",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume would the air have at −40 °C?",
+   "stimulus": "pressure-gas-laws-s3",
+   "why": {
+    "correct": "Use kelvins: 10 °C is 283 K and −40 °C is 233 K. $V_2 = 48.2 \\text{ mL} \\times \\frac{233 \\text{ K}}{283 \\text{ K}} = 39.7 \\text{ mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48.2,
+      {
+       "fn": "div",
+       "args": [
+        233.15,
+        283.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": -192.8,
+      "why": "You used degrees Celsius. A volume cannot be negative: change to kelvins."
+     },
+     {
+      "value": 58.5,
+      "why": "Cooling makes the gas shrink. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-9",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what temperature, in °C, would the volume be twice the volume at 10 °C?",
+   "stimulus": "pressure-gas-laws-s3",
+   "why": {
+    "correct": "Twice the volume needs twice the kelvin temperature: $2 \\times 283 \\text{ K} = 566 \\text{ K}$, which is $566 - 273 = 293$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        283.15
+       ]
+      },
+      273.15
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Doubling the Celsius number does not double the temperature. Work in kelvins."
+     },
+     {
+      "value": 566.3,
+      "why": "That is in kelvins. Subtract 273 for °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-10",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 10 °C to 100 °C the Celsius number rises tenfold, but the volume rises by only 32%. Why?",
+   "stimulus": "pressure-gas-laws-s3",
+   "options": [
+    "Air expands less than other gases do",
+    "The kelvin temperature rises by only 32%",
+    "The plug holds back most of the expansion",
+    "Some of the air leaks out as it warms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "0 °C is not \"no temperature\". Kelvins count from the true zero.",
+    "options": [
+     "At ordinary pressures, all gases expand by the same share.",
+     "Right: 373/283 is 1.32.",
+     "It slides freely, so the pressure stays the same.",
+     "The data fit a straight line, so nothing is leaking."
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-11",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A weather balloon holds 3.00 m³ of helium at 1.00 atm and 20.0 °C. High up, the pressure is 0.0500 atm and it is −55.0 °C. What is its volume there, in m³?",
+   "why": {
+    "correct": "$V_2 = 3.00 \\text{ m}^{3} \\times \\frac{1.00 \\text{ atm}}{0.0500 \\text{ atm}} \\times \\frac{218 \\text{ K}}{293 \\text{ K}} = 44.6 \\text{ m}^{3}$. The low pressure makes it 20 times larger, and the cold takes back about a quarter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.05
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        218.15,
+        293.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m^3",
+    "units": [
+     "m3"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "You left out the change in temperature."
+     },
+     {
+      "value": 80.6,
+      "why": "Cooling makes the volume smaller. Put the final temperature on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-12",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A steel tank of oxygen is at 135 atm and 18 °C (291 K). It is left in the sun and warms to 52 °C (325 K). Write the setup for the new pressure. Then give the number.",
+   "why": {
+    "correct": "The volume is fixed, so pressure goes with the kelvin temperature: $135 \\text{ atm} \\times \\frac{325 \\text{ K}}{291 \\text{ K}} = 151 \\text{ atm}$."
+   },
+   "setup": {
+    "answer": "135 atm * 325 K / (291 K)",
+    "mistakes": [
+     {
+      "expr": "135 * 52 / 18",
+      "why": "Use kelvins, not degrees Celsius."
+     },
+     {
+      "expr": "135 * 291 / 325",
+      "why": "The gas got hotter, so the pressure rises. Turn the fraction over."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       135,
+       {
+        "fn": "div",
+        "args": [
+         325,
+         291
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "atm",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-13",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A balloon with 0.40 mol of air has a volume of 9.8 L. You blow in 0.15 mol more at the same temperature and pressure. What is the new volume?",
+   "why": {
+    "correct": "Now there is 0.55 mol: $9.8 \\text{ L} \\times \\frac{0.55 \\text{ mol}}{0.40 \\text{ mol}} = 13.5 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.8,
+      {
+       "fn": "div",
+       "args": [
+        0.55,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3.675,
+      "why": "0.15 mol is what you added. The balloon now holds 0.55 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-14",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pressure of a gas is doubled, and its kelvin temperature is doubled too. The amount stays the same. What happens to the volume?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It becomes four times larger",
+    "It stays the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>V</i> goes as <i>T</i>/<i>P</i>, and 2/2 is 1.",
+    "options": [
+     "That would be the effect of the temperature alone.",
+     "That would be the effect of the pressure alone.",
+     "The two effects work against each other.",
+     "Right: one change halves it and the other doubles it."
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-15",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A weather station reads 98.4 kPa. What is this in mmHg? (101.325 kPa = 760 mmHg)",
+   "why": {
+    "correct": "$98.4 \\text{ kPa} \\times \\frac{760 \\text{ mmHg}}{101.325 \\text{ kPa}} = 738 \\text{ mmHg}$. It is a little below 1 atm, so the answer should be a little below 760."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      98.4,
+      {
+       "fn": "div",
+       "args": [
+        760,
+        101.325
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 13.12,
+      "why": "The conversion factor is upside down. Let kPa cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-16",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gas is warmed in a cylinder with a sliding piston. Its pressure stays the same while its volume grows. How can faster particles give the same pressure?",
+   "options": [
+    "They hit each patch of wall less often",
+    "They hit the walls with the same force as before",
+    "They lose speed again as the piston moves out",
+    "They hit the piston and miss the other walls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pressure depends on how hard the hits are and how many land on each patch in a second.",
+    "options": [
+     "Right: the hits are harder, but in a larger volume they are fewer.",
+     "Faster particles hit harder.",
+     "The gas stays warmer, so its particles stay faster on average.",
+     "The hits are spread evenly over every wall."
+    ]
+   }
+  },
+  {
+   "id": "gch-pressure-gas-laws-17",
+   "unit": "gases",
+   "topic": "pressure-gas-laws",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes, each made on its own, double the pressure of a gas in a closed container? Select all that apply.",
+   "options": [
+    "Doubling the kelvin temperature at a fixed volume",
+    "Halving the volume at a fixed temperature",
+    "Going from 25 °C to 50 °C at a fixed volume",
+    "Doubling the volume at a fixed temperature",
+    "Swapping the gas for as many moles of a heavier one"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Check each one against the law that keeps the other quantities fixed.",
+    "options": [
+     "Right: pressure is proportional to kelvins.",
+     "Right: that is Boyle's law.",
+     "In kelvins that is 298 to 323, a rise of 8%.",
+     "That halves the pressure.",
+     "The kind of gas does not matter in these laws."
+    ]
+   }
+  }
+ ]
+}

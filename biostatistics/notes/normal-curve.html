@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The normal distribution… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="You measure the body length of 60 lizards and draw a histogram. It is lumpy. With 3,000 lizards you can use thinner bars, and the lumps smooth out.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/normal-curve.html">
+<meta property="og:title" content="The normal distribution… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="You measure the body length of 60 lizards and draw a histogram. It is lumpy. With 3,000 lizards you can use thinner bars, and the lumps smooth out.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/normal-curve.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/normal-curve.html#reading",
+      "name": "The normal distribution and density curves",
+      "url": "https://levlprep.com/biostatistics/notes/normal-curve.html",
+      "description": "You measure the body length of 60 lizards and draw a histogram. It is lumpy. With 3,000 lizards you can use thinner bars, and the lumps smooth out.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the normal distribution and density curves explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability distributions",
+          "item": "https://levlprep.com/biostatistics/chapters/distributions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The normal distribution and density curves: notes",
+          "item": "https://levlprep.com/biostatistics/notes/normal-curve.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="normal-curve" data-unit="distributions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/distributions.html">Probability distributions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The normal distribution and density curves: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.5</p>
+<h1 class="deck bk-title" id="r3Title">The normal distribution <span>and density curves</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=normal-curve">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/normal-curve.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="normal-curve">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/rates-risk-screening.html"><span class="bk-toc-n">5</span>Rates, risk and screening tests</a>
+    <a class="bk-toc-chap" href="../chapters/distributions.html"><span class="bk-toc-chap-n">6</span><span><b>Probability distributions</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="distributions"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="random-variable-mean-variance"><a href="random-variable-mean-variance.html"><span class="bk-toc-n">6.1</span>Random variables and expected value</a></li><li data-toc-t="binomial-probabilities"><a href="binomial-probabilities.html"><span class="bk-toc-n">6.2</span>The binomial distribution</a></li><li data-toc-t="poisson-counts"><a href="poisson-counts.html"><span class="bk-toc-n">6.3</span>The Poisson distribution</a></li><li data-toc-t="geometric-hypergeometric"><a href="geometric-hypergeometric.html"><span class="bk-toc-n">6.4</span>Geometric and hypergeometric distributions</a></li><li class="current" data-toc-t="normal-curve"><a href="#main" aria-current="page"><span class="bk-toc-n">6.5</span>The normal distribution and density curves</a><div class="bk-toc-onpage"><p>On this page</p><a href="#area-is-probability">Area is probability</a><a href="#the-simplest-curve-uniform">The simplest curve: uniform</a><a href="#the-normal-distribution">The normal distribution</a><a href="#why-bells-are-common-and-when">Why bells are common, and when they are not</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="z-scores-normal-areas"><a href="z-scores-normal-areas.html"><span class="bk-toc-n">6.6</span>Z-scores and areas under the normal curve</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>You measure the body length of 60 lizards and draw a <a class="gl" href="../notes/histograms-shape.html" data-c="histogram">histogram</a>. It is lumpy. With 3,000 lizards you can use thinner bars, and the lumps smooth out. Imagine more and more lizards and thinner and thinner bars. The tops of the bars melt into a smooth curve. That curve is a model of the whole <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a>.</p>
+<figure id="fig-hist"  class="bst-figure"><div class="bst-figimg" data-fig="density-curve-from-histogram"><img src="../figures/density-curve-from-histogram.svg" alt="Three panels of body lengths from 50 to 70 mm. The first is a rough histogram of 60 lizards, the second a fine histogram of 3,000, and the third a smooth bell-shaped curve with the area from 62 to 65 shaded, which is 0.20." width="640" height="438" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Three views of the same kind of lizard. The curve on the right is the model. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="area-is-probability">Area is probability</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="density-curve">density curve</span></b> describes a <a class="gl" href="../notes/random-variable-mean-variance.html" data-c="continuous-random-variable">continuous random variable</a>. It follows two rules: it is never below zero, and the whole area under it is 1. The <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> of a value between <i>a</i> and <i>b</i> is the area under the curve from <i>a</i> to <i>b</i>.</p>
+<p>This has an odd result. The probability of one exact value is 0, because a line has no area. So for a measurement, "less than 62" and "at most 62" have the same probability. For a count they do not.</p>
+<p>The height of the curve is not a probability. It is a density: chance per millimeter, or per day. It says where values are crowded.</p>
+<p>The <b><a class="gl" href="../notes/mean-median-mode.html" data-c="median">median</a></b> of a density curve splits the area into two halves. The <b>mean</b> is the point where the curve would balance. They agree when the curve is <a class="gl" href="../notes/histograms-shape.html" data-c="symmetric-distribution">symmetric</a>. With a long tail, the mean moves toward the tail.</p>
+
+<h2 id="the-simplest-curve-uniform">The simplest curve: uniform</h2>
+<p>In a <b><span class="gl" tabindex="0" data-c="uniform-distribution">uniform distribution</span></b>, equal stretches have equal chances. The curve is a flat line from <i>a</i> to <i>b</i>. For the area to be 1, its height must be 1/(<i>b</i> − <i>a</i>). The mean is the middle, (<i>a</i> + <i>b</i>)/2, and the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> is (<i>b</i> − <i>a</i>)/√12.</p>
+<div class="worked">
+<p><b>Worked problem: when does the tide pool fill?</b> A wave will reach a tide pool at some moment between 0 and 25 minutes from now, all moments being equally likely. Find the chance that it comes after minute 18.</p>
+<p><b>1. Height:</b> 1/25 = 0.04 per minute.</p>
+<p><b>2. Width:</b> 25 − 18 = 7 minutes.</p>
+<p><b>3. Area:</b> 7 × 0.04 = 0.28.</p>
+</div>
+
+<h2 id="the-normal-distribution">The normal distribution</h2>
+<p>The most used curve in statistics is the <b><span class="gl" tabindex="0" data-c="normal-distribution">normal distribution</span></b>, a symmetric bell. It is also called Gaussian. Two numbers fix it. The mean μ says where the center is. The standard deviation σ says how wide it is: the curve changes from bending down to bending up at exactly one σ on either side.</p>
+<figure id="fig-three"  class="bst-figure"><div class="bst-figimg" data-fig="normal-curves-three"><img src="../figures/normal-curves-three.svg" alt="Two tall, narrow bells of the same shape are centered at 40 and 70, both with a standard deviation of 5. A low, wide bell is centered at 70 with a standard deviation of 12. The area under each is 1." width="640" height="429" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A new mean moves the curve. A larger standard deviation makes it lower and wider, because the area stays 1. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>People write <math class="bst-m"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>μ</mi><mo>,</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(\mu, \sigma)</annotation></semantics></math> for short, such as <i>N</i>(60, 3). Some books put the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> in the second place and would write <i>N</i>(60, 9). Check which one your class uses.</p>
+<p>The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="empirical-rule">68-95-99.7 rule</a> (from Standard deviation, variance and <a class="gl" href="../notes/standard-deviation-variance.html" data-c="coefficient-of-variation">coefficient of variation</a>) comes from this curve. For a normal <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a>, about 68% of the area lies within 1σ of the mean, 95% within 2σ, and 99.7% within 3σ. And since the curve is symmetric, you can split each part in half.</p>
+<div class="worked">
+<p><b>Worked problem: pieces of the bell.</b> The lizards follow <i>N</i>(60, 3) in millimeters. About what share is between 57 and 66 mm? What share is shorter than 54 mm?</p>
+<p><b>1. Mark the distances.</b> 57 is 1σ below the mean, 66 is 2σ above, and 54 is 2σ below.</p>
+<p><b>2. From 57 to 60:</b> half of 68%, which is 34%.</p>
+<p><b>3. From 60 to 66:</b> half of 95%, which is 47.5%.</p>
+<p><b>4. Add:</b> 81.5% are between 57 and 66 mm.</p>
+<p><b>5. Below 54:</b> 5% lie outside 2σ, and half of them are at the bottom: 2.5%.</p>
+</div>
+<p>For distances that are not whole numbers of σ, you need the next topic.</p>
+
+<h2 id="why-bells-are-common-and-when">Why bells are common, and when they are not</h2>
+<p>Body length depends on many genes, on food, on temperature and more. Each adds or takes away a little. To be very long, a lizard needs almost all of them on the plus side, and that is rare. Sums of many small, independent effects tend toward a normal curve.</p>
+<p>"Normal" is only a name. It does not mean healthy or usual. Many variables have other shapes:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Variable</th><th>Shape</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><th>Hospital bills, body mass across species</th><td>long tail to the right</td><td>effects multiply, or a few values are huge</td></tr>
+<tr><th>Survival times</th><td>long tail to the right</td><td>time cannot be below zero</td></tr>
+<tr><th>Small counts</th><td>bars crowded at 0</td><td>use a <a class="gl" href="../notes/poisson-counts.html" data-c="poisson-distribution">Poisson</a> or <a class="gl" href="../notes/binomial-probabilities.html" data-c="binomial-distribution">binomial distribution</a></td></tr>
+<tr><th>Heights of women and men together</th><td>wide, sometimes two peaks</td><td>two groups are mixed</td></tr>
+</tbody>
+</table></div>
+<p>One of these shapes has a name you may meet. If events follow a Poisson distribution, the waiting time from one event to the next has an <i>exponential</i> distribution: high at zero, then falling steadily, with a long tail to the right.</p>
+<p>No real variable is exactly normal. The bell goes on forever in both directions, and no lizard is −5 mm long. That is fine for a model, as long as it is close where it matters. Chapter 10 shows how to check.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading height as probability.</b> Shade an area.</li>
+<li><b>Using the 68-95-99.7 rule on any data.</b> It belongs to the bell shape.</li>
+<li><b>Giving both tails when one is asked for.</b> Outside 2σ is 5%. Above 2σ is 2.5%.</li>
+<li><b>Thinking that more data make a variable normal.</b> More data show its true shape.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:normal-curve">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="geometric-hypergeometric.html"><span>&larr; Previous topic</span><b>Geometric and hypergeometric distributions</b></a><a class="tb-chapter-link next" href="z-scores-normal-areas.html"><span>Next topic &rarr;</span><b>Z-scores and areas under the normal curve</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/normal-curve.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:normal-curve">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

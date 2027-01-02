@@ -1,0 +1,1009 @@
+{
+ "stimuli": {
+  "stress-strain-s1": {
+   "kind": "visual",
+   "title": "Pulling a tendon until it breaks",
+   "text": "A piece of tendon is clamped in a machine and stretched slowly. It is 80.0 mm long and has a cross section of 60.0 mm² (6.00 × 10⁻⁵ m²). The graph shows the result. The part from 2% to 6% is straight.",
+   "invented": true,
+   "figure": "stress-strain-tendon"
+  },
+  "stress-strain-s2": {
+   "kind": "quantitative",
+   "title": "How stiff are materials?",
+   "text": "The table lists Young's modulus for some materials that are pulled or pressed along their length.",
+   "source": "OpenStax, College Physics 2e (2022), Table 5.3",
+   "table": {
+    "caption": "Stiffness of materials (rounded)",
+    "cols": [
+     "Material",
+     "Young's modulus (10⁹ N/m²)"
+    ],
+    "rows": [
+     [
+      "Steel",
+      "210"
+     ],
+     [
+      "Aluminum",
+      "70"
+     ],
+     [
+      "Bone, pressed",
+      "9"
+     ],
+     [
+      "Hair",
+      "10"
+     ],
+     [
+      "Nylon",
+      "5"
+     ],
+     [
+      "Tendon",
+      "1"
+     ]
+    ]
+   }
+  },
+  "stress-strain-s3": {
+   "kind": "quantitative",
+   "title": "How strong is a leg?",
+   "text": "The thinnest part of a shin bone has a cross section of 3.2 cm² (3.2 × 10⁻⁴ m²). The table gives the stress at which a leg bone breaks when it is loaded along its length.",
+   "source": "R. Lakes, Elastic anisotropy of bone, University of Wisconsin, quoted in L. Davis, Body Physics (Open Oregon); the bone size is invented",
+   "table": {
+    "caption": "Strength of human thigh bone, along its length",
+    "cols": [
+     "Kind of load",
+     "Ultimate strength (MPa)"
+    ],
+    "rows": [
+     [
+      "Squeezed (compression)",
+      "205"
+     ],
+     [
+      "Stretched (tension)",
+      "135"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-stress-strain-1",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between stress and strain?",
+   "options": [
+    "Stress is the fraction by which the length changes; strain is force per area",
+    "Stress is the force on an object; strain is the change in its length in meters",
+    "They are two names for the force inside a stretched object",
+    "Stress is force per area; strain is the fraction by which the length changes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\sigma = \\frac{F}{A}$ and $\\varepsilon = \\frac{\\Delta L}{L_0}$.",
+    "options": [
+     "It is the other way around.",
+     "Both are ratios. The size of the object has been divided out.",
+     "They measure different things and have different units.",
+     "Right: stress is what is done to the material, strain is how it responds."
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-2",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Young's modulus of the tendon, from the straight part of the graph, in GPa?",
+   "stimulus": "stress-strain-s1",
+   "why": {
+    "correct": "Young's modulus is the slope: $Y = \\frac{\\Delta\\sigma}{\\Delta\\varepsilon} = \\frac{60\\text{ MPa} - 12\\text{ MPa}}{0.06 - 0.02} = 1200\\text{ MPa} = 1.2\\text{ GPa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          60,
+          12
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          0.06,
+          0.02
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "GPa",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          0.06
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The straight part does not start at zero. Use the change between two points on it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            60,
+            12
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            6,
+            2
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "A strain of 1% is 0.01."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-3",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force pulls on the tendon at a stress of 60 MPa, in N?",
+   "stimulus": "stress-strain-s1",
+   "why": {
+    "correct": "$F = \\sigma A = (60 \\times 10^6\\text{ N/m}^2)(6.00 \\times 10^{-5}\\text{ m}^2) = 3600\\text{ N}$, the weight of about five people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        1000000
+       ]
+      },
+      6e-05
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          60
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "A megapascal is one newton on each square millimeter, so 60 × 60 is already in newtons."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        60
+       ]
+      },
+      "why": "Force is stress times area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-4",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many millimeters is the tendon stretched at a strain of 6%?",
+   "stimulus": "stress-strain-s1",
+   "why": {
+    "correct": "$\\Delta L = \\varepsilon L_0 = (0.06)(80.0\\text{ mm}) = 4.8\\text{ mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80.0,
+      0.06
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        84.8,
+        1
+       ]
+      },
+      "why": "That is the new length. The question asks for the change."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        1
+       ]
+      },
+      "why": "The 6% is a fraction of the length, 80.0 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-5",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The first part of the curve is almost flat. What does that mean?",
+   "stimulus": "stress-strain-s1",
+   "options": [
+    "A large stress is needed for the first bit of stretch",
+    "The tendon has already been damaged at the start",
+    "The tendon is stiffest when it is relaxed",
+    "A small stress is enough for the first bit of stretch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The slope of the curve is the stiffness. It rises as more fibers are pulled straight.",
+    "options": [
+     "Then the curve would start out steep.",
+     "Damage shows at the other end, where the curve bends over.",
+     "A flat curve means a low stiffness.",
+     "Right: the fibers of a relaxed tendon are wavy, and straightening them takes little force."
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-6",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nylon fishing line is 12.0 m long and 0.350 mm thick (diameter). A fish pulls with 15.0 N. By how much does the line stretch, in m?",
+   "stimulus": "stress-strain-s2",
+   "why": {
+    "correct": "$A = \\pi r^2 = \\pi(1.75 \\times 10^{-4}\\text{ m})^2 = 9.62 \\times 10^{-8}\\text{ m}^2$. $\\Delta L = \\frac{FL_0}{AY} = \\frac{(15.0\\text{ N})(12.0\\text{ m})}{(9.62 \\times 10^{-8}\\text{ m}^2)(5 \\times 10^9\\text{ N/m}^2)} = 0.37\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15.0,
+        12.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.141592653589793,
+            {
+             "fn": "pow",
+             "args": [
+              0.000175,
+              2
+             ]
+            }
+           ]
+          },
+          5
+         ]
+        },
+        1000000000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          15.0,
+          12.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              3.141592653589793,
+              {
+               "fn": "pow",
+               "args": [
+                0.00035,
+                2
+               ]
+              }
+             ]
+            },
+            5
+           ]
+          },
+          1000000000
+         ]
+        }
+       ]
+      },
+      "why": "That uses the diameter as the radius. The area comes out four times too large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-7",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A steel wire and an aluminum wire have the same length and thickness. They hold equal loads. How many times as far does the aluminum wire stretch?",
+   "stimulus": "stress-strain-s2",
+   "why": {
+    "correct": "With the same $F$, $L_0$ and $A$, the stretch goes as $\\frac{1}{Y}$: $\\frac{210}{70} = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      210,
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        210
+       ]
+      },
+      "why": "The stiffer material stretches less. Aluminum has the smaller modulus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-8",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A surgeon fixes a steel plate along a broken leg bone. Plate and bone are pressed together lengthwise and shorten by the same fraction. How many times larger is the stress in the steel than in the bone?",
+   "stimulus": "stress-strain-s2",
+   "why": {
+    "correct": "Equal strain: $\\frac{\\sigma_{steel}}{Y_{steel}} = \\frac{\\sigma_{bone}}{Y_{bone}}$. The stresses go as the moduli: $\\frac{210}{9} = 23$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      210,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1,
+        1
+       ]
+      },
+      "why": "The strains are equal. The stiffer material needs far more stress for the same strain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-9",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Living bone gets weaker if it is not loaded. What does this mean for a stiff plate that is left on a healed bone for years?",
+   "stimulus": "stress-strain-s2",
+   "options": [
+    "The bone carries most of the load, so the bone thickens",
+    "The plate carries most of the load, so the bone thins",
+    "Both carry equal loads, so nothing changes in the bone",
+    "The plate gets softer until it matches the bone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When two parts must change length together, the stiff one takes the load.",
+    "options": [
+     "The stiffer part takes the larger share.",
+     "Right: doctors call this stress shielding. It is a reason to use less stiff implants.",
+     "They have equal strains, not equal stresses.",
+     "Steel keeps its modulus under loads like these."
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-10",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What squeezing force would break this bone, in kN?",
+   "stimulus": "stress-strain-s3",
+   "why": {
+    "correct": "$F = \\sigma A = (205 \\times 10^6\\text{ N/m}^2)(3.2 \\times 10^{-4}\\text{ m}^2) = 6.6 \\times 10^4\\text{ N} = 66\\text{ kN}$, near 90 times the weight of an adult."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          205,
+          1000000
+         ]
+        },
+        0.00032
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kN",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            135,
+            1000000
+           ]
+          },
+          0.00032
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is for stretching. Bone is stronger when it is squeezed."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          205,
+          3.2
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Change the area to m² and the stress to Pa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-11",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 75 kg person jumps down 2.0 m and lands on one stiff leg. Over what distance must the body stop so that the average force stays below this limit, in cm? Use the work-energy theorem, and ignore the small drop during the stop.",
+   "stimulus": "stress-strain-s3",
+   "why": {
+    "correct": "The leg must remove $mgh = (75\\text{ kg})(9.80\\text{ m/s}^2)(2.0\\text{ m}) = 1470\\text{ J}$. $d = \\frac{1470\\text{ J}}{6.56 \\times 10^4\\text{ N}} = 0.022\\text{ m} = 2.2\\text{ cm}$. A stiff landing on concrete comes close to that. Bent knees give 50 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            75,
+            9.8
+           ]
+          },
+          2.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            205,
+            1000000
+           ]
+          },
+          0.00032
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            75,
+            9.8
+           ]
+          },
+          2.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            205,
+            1000000
+           ]
+          },
+          0.00032
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. Multiply by 100 for centimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-12",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A leg is hit from the side and bends. The side that was hit is squeezed and the far side is stretched. Where does the break begin?",
+   "stimulus": "stress-strain-s3",
+   "options": [
+    "On the far side, which is stretched",
+    "On the near side, which is squeezed",
+    "In the middle, where the bone is thinnest",
+    "At all points of the bone at the same moment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bend a dry twig and look: it opens on the outer side first.",
+    "options": [
+     "Right: bone gives way at 135 MPa in tension and at 205 MPa when squeezed.",
+     "The stresses are about equal, and bone can stand more squeezing.",
+     "The middle of the bone is neither stretched nor squeezed in a bend.",
+     "The stress differs from one side to the other."
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-13",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A steel pin 4.0 mm in diameter holds a gate hook. The hook pulls sideways with 950 N, as if to slice the pin through at one place. What is the shear stress in the pin, in MPa?",
+   "why": {
+    "correct": "$A = \\pi(2.0 \\times 10^{-3}\\text{ m})^2 = 1.26 \\times 10^{-5}\\text{ m}^2$. $\\frac{F}{A} = \\frac{950\\text{ N}}{1.26 \\times 10^{-5}\\text{ m}^2} = 7.6 \\times 10^7\\text{ Pa} = 76\\text{ MPa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        950,
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "pow",
+           "args": [
+            0.002,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          950,
+          {
+           "fn": "mul",
+           "args": [
+            3.141592653589793,
+            {
+             "fn": "pow",
+             "args": [
+              0.004,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1000000
+       ]
+      },
+      "why": "Use the radius, 2.0 mm, in the area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-14",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An engineer builds a statue twice as tall as a model, with the same shape and the same stone. How many times larger is the stress at its feet?",
+   "why": {
+    "correct": "The weight grows as the volume, $2^3 = 8$. The area of the feet grows as $2^2 = 4$. The stress is $\\frac{8}{4} = 2$ times larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        3
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        1
+       ]
+      },
+      "why": "That is the weight. The feet have grown as well."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1,
+        1
+       ]
+      },
+      "why": "Weight and area grow at different rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-15",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A straight piece of steel wire is 2.40 m long with a cross section of 0.500 mm². For small loads it acts like a spring. What is its spring constant, in N/m? Use Y = 210 × 10⁹ N/m².",
+   "why": {
+    "correct": "From $\\Delta L = \\frac{FL_0}{AY}$, the force is $F = \\frac{AY}{L_0}\\Delta L$, which is the law of a spring with $k = \\frac{AY}{L_0} = \\frac{(5.00 \\times 10^{-7}\\text{ m}^2)(210 \\times 10^9\\text{ N/m}^2)}{2.40\\text{ m}} = 4.38 \\times 10^4\\text{ N/m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          210,
+          1000000000
+         ]
+        },
+        5e-07
+       ]
+      },
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "N/m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            210,
+            1000000000
+           ]
+          },
+          5e-07
+         ]
+        },
+        2.4
+       ]
+      },
+      "why": "A longer wire is softer, so divide by the length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-16",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A strap is replaced by one of the same material and length but twice the cross section. The load is the same. Which quantities are cut in half? Select all that apply.",
+   "options": [
+    "The amount of stretch in millimeters",
+    "Young's modulus",
+    "The force the strap can hold before it breaks",
+    "The stress"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Stress and strain let you talk about the material. Force and stretch depend on the size of the piece as well.",
+    "options": [
+     "Right: half the stress gives half the strain, and the length is the same.",
+     "Not right: it belongs to the material, not to the strap.",
+     "Not right: this doubles, because the strength is a stress.",
+     "Right: the same force is spread over twice the area."
+    ]
+   }
+  },
+  {
+   "id": "cph-stress-strain-17",
+   "unit": "statics-elasticity",
+   "topic": "stress-strain",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper clip is opened a little and springs back. Opened far, it stays bent. Complete the statement.",
+   "why": {
+    "correct": "Elastic means that it comes back. It does not mean that it is easy to stretch: steel is elastic."
+   },
+   "specific": {
+    "frame": "In the first case the stress stayed ___ the elastic limit. In the second case it went ___ it, and the change in shape is ___.",
+    "slots": {
+     "a": {
+      "label": "First case",
+      "options": [
+       "below",
+       "above"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Above the limit it would not spring back fully."
+      }
+     },
+     "b": {
+      "label": "Second case",
+      "options": [
+       "above",
+       "below"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Below the limit the clip would return to its old shape."
+      }
+     },
+     "c": {
+      "label": "Kind of change",
+      "options": [
+       "plastic",
+       "elastic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An elastic change goes away when the force does."
+      }
+     }
+    },
+    "model": "In the first case the stress stayed below the elastic limit. In the second case it went above it, and the change in shape is plastic."
+   }
+  }
+ ]
+}

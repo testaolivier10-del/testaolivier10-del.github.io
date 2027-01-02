@@ -1,0 +1,219 @@
+{
+ "id": "frq-reading-help-for-bao",
+ "type": "problem",
+ "points": 9,
+ "title": "Reading help for Bao: decoding, two languages and a trial",
+ "units": [
+  "middle-childhood-physical-cognitive"
+ ],
+ "topics": [
+  "intelligence-children",
+  "reading-math",
+  "bilingualism",
+  "learning-differences"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Bao and the tutoring trial",
+  "invented": true,
+  "text": "Bao, 8, is in second grade. At home the family speaks Hmong, and he started English at 5. In English he decodes at 0.4 and understands spoken language at 0.7 (shares from 0 to 1). When a tester who speaks Hmong tells him a story in Hmong, he retells it in rich detail. He scored 81 on an intelligence test given in English. In the same district 160 second graders with weak decoding took part in a trial. By lot, half got 20 weeks of planned phonics in groups of three. The others had the usual lessons.",
+  "table": {
+   "caption": "Children who read at grade level after 20 weeks (invented data for practice)",
+   "cols": [
+    "Group",
+    "Children",
+    "At grade level"
+   ],
+   "rows": [
+    [
+     "Phonics in groups of three",
+     "80",
+     "44"
+    ],
+    [
+     "Usual lessons",
+     "80",
+     "28"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use the simple view of reading to calculate Bao's expected reading comprehension in English. Then say which part is his larger bottleneck.",
+   "rubric": [
+    {
+     "point": "0.4 × 0.7 = 0.28.",
+     "accept": [
+      "0.28",
+      "28%"
+     ]
+    },
+    {
+     "point": "Decoding is the weaker part, so it is the larger bottleneck.",
+     "accept": [
+      "decoding, since 0.4 is less than 0.7"
+     ]
+    }
+   ],
+   "sample": "The simple view multiplies the two parts: 0.4 × 0.7 = 0.28. Decoding is the weaker part, so it holds him back most.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.4,
+       0.7
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "average",
+        "args": [
+         [
+          0.4,
+          0.7
+         ]
+        ]
+       },
+       "why": "That is the average. The simple view multiplies the two parts."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         0.4,
+         0.7
+        ]
+       },
+       "why": "That is the sum. Multiply the two parts."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A colleague wants to use the score of 81 to have Bao tested for intellectual disability. Give two reasons against relying on this score.",
+   "rubric": [
+    {
+     "point": "The test was in his second language, so it partly measures his English and is not a fair measure of ability.",
+     "accept": [
+      "language bias",
+      "not valid for him",
+      "should be tested in Hmong or without words"
+     ]
+    },
+    {
+     "point": "An intellectual disability also needs marked limits in everyday skills, or: his rich retelling in Hmong speaks against a general limit, or: 81 is well above the usual line of about 70.",
+     "accept": [
+      "everyday skills were not looked at",
+      "he tells detailed stories in Hmong",
+      "81 is only a little more than one standard deviation below average"
+     ]
+    }
+   ],
+   "sample": "First, the test was in English, his second language, so it partly measured his English. Second, a diagnosis needs marked limits in everyday skills as well, and nothing of that kind is reported. His rich retelling in Hmong also speaks against it."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "For each group find the percent of children at grade level. By how many percentage points did the groups differ?",
+   "rubric": [
+    {
+     "point": "44/80 = 55% and 28/80 = 35%.",
+     "accept": [
+      "55% and 35%"
+     ]
+    },
+    {
+     "point": "A difference of 20 percentage points.",
+     "accept": [
+      "20 points"
+     ]
+    }
+   ],
+   "sample": "With phonics 44/80 = 55%, with usual lessons 28/80 = 35%. The difference is 20 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         44,
+         80
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         28,
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         44,
+         28
+        ]
+       },
+       "why": "That is the difference in children. Turn each number into a percent of 80 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "What does the trial suggest for Bao? Name one feature of the trial that supports cause and effect, and one thing the trial leaves open for him.",
+   "rubric": [
+    {
+     "point": "It suggests planned phonics in a small group, since his decoding is weak like that of the children in the trial.",
+     "accept": [
+      "small-group phonics could help him"
+     ]
+    },
+    {
+     "point": "Assignment by lot (with a comparison group) supports cause and effect.",
+     "accept": [
+      "random assignment",
+      "control group"
+     ]
+    },
+    {
+     "point": "Open point: whether it works as well for children who are learning English, for this one child, or whether the small group or the phonics made the difference.",
+     "accept": [
+      "the results are averages",
+      "not known how many children spoke another language",
+      "it could be the group size"
+     ]
+    }
+   ],
+   "sample": "Bao decodes poorly, like the children in the trial, so planned phonics in a small group is a sensible step. The groups were formed by lot, so the gain is likely due to the program. It is not known whether it works as well for children with another home language. It is also open whether the phonics or the small group did it. His Hmong should be kept up, too."
+  }
+ ]
+}

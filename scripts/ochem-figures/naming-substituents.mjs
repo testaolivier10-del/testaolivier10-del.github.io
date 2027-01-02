@@ -407,7 +407,7 @@ FIGURES.push(sized({
   const parts = [
     part('ibu', 'attached at the end of its chain: both styles', '5-(2-methylpropyl)nonane', 'the attached carbon is C1 either way'),
     part('sbuC', 'attached mid-chain, classic style', '5-(1-methylpropyl)nonane', 'the attached carbon is always C1'),
-    part('sbu', 'the same branch, IUPAC 2013 style', '5-(butan-2-yl)nonane', 'longest chain; attached carbon as low as it goes: 2'),
+    part('sbu', 'the same branch, IUPAC 2013 style', '5-(butan-2-yl)nonane', 'longest chain, attached at lowest number: 2'),
   ];
   let svg = '', h = 0;
   for (const q of parts) { svg += `<g transform="translate(0 ${h})">${q.svg}</g>`; h += q.h - 8; }

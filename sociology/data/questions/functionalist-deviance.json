@@ -1,0 +1,590 @@
+{
+ "stimuli": {
+  "functionalist-deviance-s1": {
+   "kind": "quantitative",
+   "title": "After the theft at the shrine",
+   "text": "Someone steals the bell of a mountain village. In the weeks before and after, a visiting student counts what people do.",
+   "invented": true,
+   "table": {
+    "caption": "One village, before and after a theft (invented data for practice)",
+    "cols": [
+     "Per week",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "People at the evening gathering",
+      "20",
+      "85"
+     ],
+     [
+      "Talks about \"what kind of village we are\" that the student hears",
+      "2",
+      "31"
+     ],
+     [
+      "Neighbors who say that they would report a theft (of 100 asked)",
+      "58",
+      "87"
+     ]
+    ]
+   }
+  },
+  "functionalist-deviance-s2": {
+   "kind": "text",
+   "title": "Five people, one promise",
+   "text": "Read the notes about five workers at a firm that sells solar panels. On the wall it says: EVERYONE CAN BE TOP SELLER. The top seller each month gets a car.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Ana</b> makes forty honest calls a day and dreams of the car.<br><b>Bram</b> wants the car too. He signs up customers who do not exist.<br><b>Celia</b> gave up on the car years ago. She makes exactly forty calls a day, follows the script to the letter and goes home at five.<br><b>Dov</b> no longer calls anyone. He sits in the storeroom with his headphones and does not care about cars or scripts.<br><b>Edda</b> thinks that the contest is wrong. She is getting coworkers to sign a plan for equal pay and shared targets."
+  },
+  "functionalist-deviance-s3": {
+   "kind": "quantitative",
+   "title": "Goals and means in two cities",
+   "text": "In both cities 1,000 young adults are asked whether becoming rich is very important to them, and whether they see an honest way to get there. The police count thefts for gain.",
+   "invented": true,
+   "table": {
+    "caption": "Two cities, the same average income (invented data for practice)",
+    "cols": [
+     "",
+     "Rica",
+     "Modesta"
+    ],
+    "rows": [
+     [
+      "Becoming rich is very important",
+      "800",
+      "300"
+     ],
+     [
+      "Of these, see an honest way to get there",
+      "200",
+      "120"
+     ],
+     [
+      "Thefts for gain per 1,000 people",
+      "42",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-functionalist-deviance-1",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "According to Émile Durkheim, why does every society have deviance?",
+   "options": [
+    "Each society has a share of people who are born bad",
+    "Police forces are too small to catch each offender in time",
+    "Rules mean something only if some acts are seen as breaking them",
+    "Laws are written by the rich to control the poor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He called deviance normal, meaning that it is found everywhere, not that it is good.",
+    "options": [
+     "He looked for the cause in society and not in birth.",
+     "That explains why some go free, not why rules need a line.",
+     "Right: even in a group of saints, small faults would be treated as large ones.",
+     "That is a conflict view. You will meet it in the next topic."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-2",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many people came to the gathering after the theft?",
+   "stimulus": "functionalist-deviance-s1",
+   "why": {
+    "correct": "$\\frac{85}{20} = 4.25$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      85,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the increase in people. The question asks how many times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-3",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which function of deviance do the first two rows show?",
+   "stimulus": "functionalist-deviance-s1",
+   "options": [
+    "It draws people together",
+    "It gives jobs to police and judges",
+    "It leads the way to new laws and new customs",
+    "It lets people blow off steam in a harmless way"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Durkheim thought that the crowd around a crime matters more for society than the criminal does.",
+    "options": [
+     "Right: a shared outrage reminds them of what they have in common.",
+     "No officials appear in the table.",
+     "Nothing new is proposed. An old rule is felt more strongly.",
+     "The theft did not serve the villagers as a release."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-4",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would critics say about calling the theft \"functional\"?",
+   "stimulus": "functionalist-deviance-s1",
+   "options": [
+    "It overlooks that villages have no norms",
+    "It overlooks that the bell could be found again",
+    "It overlooks the number of people at the gathering",
+    "It overlooks the victims and who bears the cost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Critics add a second point: an effect is not a cause. Nobody stole the bell in order to unite the village.",
+    "options": [
+     "They plainly have one about theft.",
+     "That would not change the argument.",
+     "The claim is built on that number.",
+     "Right: good for unity is not good for the family that guarded the bell."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-5",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of Merton's answers to strain does Bram show?",
+   "stimulus": "functionalist-deviance-s2",
+   "options": [
+    "Rebellion",
+    "Ritualism",
+    "Innovation",
+    "Conformity"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Merton's word is dry. It covers drug dealing and tax fraud as well as fake customers.",
+    "options": [
+     "Bram wants the same prize as everyone. He does not want new goals.",
+     "A ritualist keeps the rules and drops the goal. Bram does the reverse.",
+     "Right: he accepts the goal and uses means that are not approved.",
+     "He shares the goal, but not the approved way to it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-6",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What sets Celia apart from Ana?",
+   "stimulus": "functionalist-deviance-s2",
+   "options": [
+    "Celia breaks the rules of the firm in secret",
+    "Celia has let go of the goal and kept the rules",
+    "Celia wants to replace the contest with something else",
+    "Celia has given up both the goal and the rules"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is ritualism. It hardly looks deviant, and Merton listed it because the goal has been given up.",
+    "options": [
+     "She follows the script to the letter.",
+     "Right: on paper they do the same forty calls.",
+     "That is Edda.",
+     "That is Dov, the retreatist."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-7",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Edda is a rebel in Merton's sense and Dov is a retreatist. What is the difference?",
+   "stimulus": "functionalist-deviance-s2",
+   "options": [
+    "Edda puts new goals and means in place of the old",
+    "Edda is louder and Dov is quieter by temperament",
+    "Edda breaks the law and Dov does not",
+    "Edda wants the car and Dov does not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One drops out. The other tries to change the game.",
+    "options": [
+     "Right: both reject what is on the wall, but only she offers something else.",
+     "Temper is not the point. It is what each does with goals and means.",
+     "Neither has broken a law.",
+     "Neither of them wants it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-8",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fake sign-ups rise in the whole firm. A strain theorist is asked for advice. What fits best?",
+   "stimulus": "functionalist-deviance-s2",
+   "options": [
+    "Hire people with better characters than Bram's",
+    "Put up larger posters about the car",
+    "Teach the sellers to be proud of small steps",
+    "Change a contest that many cannot win"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the gap: a goal for everyone, approved means for some.",
+    "options": [
+     "That treats a pattern as the flaw of one man.",
+     "That raises the pressure and leaves the means as they were.",
+     "It might ease the mood. The gap between goal and means would stay.",
+     "Right: the pressure comes from pushing one prize on people with unequal chances."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-9",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Rica, how many of the 1,000 want to be rich and see no honest way?",
+   "stimulus": "functionalist-deviance-s3",
+   "why": {
+    "correct": "$800 - 200 = 600$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      800,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "That is all who want to be rich. Take away those who see an honest way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-10",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many people are in this position in Rica as in Modesta?",
+   "stimulus": "functionalist-deviance-s3",
+   "why": {
+    "correct": "Modesta: $300 - 120 = 180$. So $\\frac{600}{180} = 3.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        200
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        300,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        800,
+        300
+       ]
+      },
+      "why": "You compared all who want to be rich. Use those who see no honest way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-11",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The cities have the same average income. How does strain theory explain the difference in theft?",
+   "stimulus": "functionalist-deviance-s3",
+   "options": [
+    "The gap between goal and means is wider in Rica",
+    "People in Rica are poorer than people in Modesta",
+    "People in Modesta have a gene for honesty",
+    "Rica has too many honest ways to become rich"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The table fits the theory. It does not prove it: the police of Rica may simply count more carefully.",
+    "options": [
+     "Right: it is not being poor as such, but being poor among people who are told to be rich.",
+     "The average incomes are equal.",
+     "Strain theory looks to society, not to birth.",
+     "It has too few for the number who want them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-12",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two boys feel the same strain. One lives on a block where older men run a theft ring. The other lives among farms. What did Richard Cloward and Lloyd Ohlin add to Merton with such cases in mind?",
+   "options": [
+    "Crime is a matter of courage",
+    "Crime is the same in towns and in the country",
+    "Crime falls when people earn less",
+    "Crime needs opportunities too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "They called this the illegitimate opportunity structure. Closed doors come in two kinds.",
+    "options": [
+     "They looked at surroundings, not at bravery.",
+     "The example shows how surroundings differ.",
+     "They made no such claim.",
+     "Right: a chance to learn the trade and sell the goods is not open to everybody."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-13",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Boys who fail at school break windows for fun and gain nothing from it. Which idea fits better than Merton's innovation?",
+   "options": [
+    "Ritualism",
+    "Boundary setting",
+    "Status frustration",
+    "Retreatism"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Albert Cohen made this point in 1955. Much deviance by young people brings no money at all.",
+    "options": [
+     "They do not cling to the rules of the school. They smash its windows.",
+     "That describes what the reaction does for society, not why the boys act.",
+     "Right: judged by a standard that they cannot meet, they win respect by turning it upside down.",
+     "They do not withdraw. They compete for respect in another way."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-14",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are strains in Robert Agnew's general strain theory? Select all that apply.",
+   "options": [
+    "Being bullied at school month after month",
+    "Losing a parent",
+    "Having a hobby that few people share",
+    "Living in a house with a garden"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Strain brings anger or despair. Most people cope lawfully, with help from friends, sport or talk.",
+    "options": [
+     "Right: bad treatment is a strain that has nothing to do with money.",
+     "Right: the loss of something valued is a strain.",
+     "Not right: this need not hurt anyone.",
+     "Not right: nothing here is lost, blocked or painful."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-15",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is a common criticism of Merton's theory? Select all that apply.",
+   "options": [
+    "It explains crimes of the comfortable, such as fraud by managers, less well",
+    "It ignores the part that society plays",
+    "It says that poor people do not want success",
+    "It names no types of response"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Defenders answer that even the rich can feel that they fall short, since the goal has no upper limit.",
+    "options": [
+     "Right: they have the approved means and break the law anyway.",
+     "Not right: society's goals and means are the center of it.",
+     "Not right: it says that they are taught to want it like everybody else.",
+     "Not right: it names five."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-16",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1955 it was deviant in Montgomery, Alabama, for a Black passenger to refuse to give up a bus seat to a white one. Which function of deviance does Rosa Parks's refusal show?",
+   "options": [
+    "Deviance shows how weak a society has become",
+    "Deviance keeps norms exactly as they are",
+    "Deviance gives people an outlet, so nothing needs to change",
+    "Deviance can open the way to change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Durkheim gave Socrates as his example: condemned in his time, admired later.",
+    "options": [
+     "The bus boycott that followed took great strength and order.",
+     "These norms fell within a few years.",
+     "A great deal changed.",
+     "Right: what was punished then is honored now, and the law changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalist-deviance-17",
+   "unit": "deviance-crime",
+   "topic": "functionalist-deviance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete Merton's table in words.",
+   "why": {
+    "correct": "Two yes or no questions, about goals and about means, sort most of the cases."
+   },
+   "specific": {
+    "frame": "The innovator accepts the goal and rejects the ___. The ritualist gives up the ___ and keeps to the rules. The retreatist ___ both.",
+    "slots": {
+     "a": {
+      "label": "Innovator rejects",
+      "options": [
+       "approved means",
+       "goal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The innovator wants the prize badly."
+      }
+     },
+     "b": {
+      "label": "Ritualist gives up",
+      "options": [
+       "goal",
+       "approved means"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ritualist holds on to them."
+      }
+     },
+     "c": {
+      "label": "Retreatist",
+      "options": [
+       "rejects",
+       "accepts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the conformist."
+      }
+     }
+    },
+    "model": "The innovator accepts the goal and rejects the approved means. The ritualist gives up the goal and keeps to the rules. The retreatist rejects both."
+   }
+  }
+ ]
+}

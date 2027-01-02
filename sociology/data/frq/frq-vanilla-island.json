@@ -1,0 +1,224 @@
+{
+ "id": "frq-vanilla-island",
+ "type": "problem",
+ "points": 9,
+ "title": "The vanilla island",
+ "units": [
+  "global-inequality"
+ ],
+ "topics": [
+  "global-migration",
+  "modernization-dependency",
+  "world-systems",
+  "global-poverty"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Sainte-Odile, 1985 and 2025",
+  "invented": true,
+  "text": "Sainte-Odile, once a colony, sells vanilla and buys rice, fuel and pumps. One foreign firm buys nine tenths of the crop and flavors ice cream with it abroad. Many young adults now work in the port of Kessel, the old colonial capital overseas. All prices are in dollars of the year.",
+  "table": {
+   "caption": "Two years compared (invented data for practice)",
+   "cols": [
+    "",
+    "1985",
+    "2025"
+   ],
+   "rows": [
+    [
+     "Price of a kilogram of vanilla",
+     "\\$50",
+     "\\$120"
+    ],
+    [
+     "Price of a water pump",
+     "\\$600",
+     "\\$3,000"
+    ],
+    [
+     "People living on the island",
+     "200,000",
+     "300,000"
+    ],
+    [
+     "Below \\$3.00 a day (2021 PPP)",
+     "60%",
+     "45%"
+    ],
+    [
+     "Islanders arriving in Kessel in the year",
+     "100",
+     "1,800"
+    ],
+    [
+     "Of these, with a relative already there",
+     "12",
+     "1,530"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out how many kilograms of vanilla the island had to sell to buy one pump in each year. Name the idea that describes this change, and say whether it moved for or against the island.",
+   "rubric": [
+    {
+     "point": "1985: 600 ÷ 50 = 12 kg. 2025: 3,000 ÷ 120 = 25 kg.",
+     "accept": [
+      "12 and 25"
+     ]
+    },
+    {
+     "point": "The terms of trade, and they moved against the island.",
+     "accept": [
+      "its exports buy less than before",
+      "worse terms of trade"
+     ]
+    }
+   ],
+   "sample": "In 1985 a pump cost 600 ÷ 50 = 12 kilograms of vanilla. In 2025 it cost 3,000 ÷ 120 = 25 kilograms. The terms of trade have turned against the island. Vanilla brings in more dollars, but pumps went up faster.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3000,
+       120
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 2.4,
+       "why": "That compares the two prices of vanilla. Divide the price of a pump by the price of a kilogram."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A minister says, \"The poverty rate is down, so there are fewer poor islanders.\" Work out the number of people below the line in each year and judge the sentence.",
+   "rubric": [
+    {
+     "point": "1985: 60% of 200,000 is 120,000. 2025: 45% of 300,000 is 135,000.",
+     "accept": [
+      "120,000 and 135,000"
+     ]
+    },
+    {
+     "point": "The sentence is wrong: the rate fell, but the number rose by 15,000, since the population grew.",
+     "accept": [
+      "rate down, number up"
+     ]
+    }
+   ],
+   "sample": "In 1985 60% of 200,000 people, 120,000, were below the line. In 2025 it was 45% of 300,000, which is 135,000. The rate fell and the number rose by 15,000, because the population grew. The minister has mixed up rate and number.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.45,
+       300000
+      ]
+     },
+     "prob": false,
+     "unit": "people",
+     "askUnit": false,
+     "tol": 50,
+     "mistakes": [
+      {
+       "value": 90000,
+       "why": "You used the population of 1985. In 2025 there are 300,000 people."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain the island's position as a dependency theorist would, using two facts from the text or table. Then state how a modernization theorist would answer.",
+   "rubric": [
+    {
+     "point": "Dependency: ties to richer countries keep the island poor, shown by two facts such as one raw export, one foreign buyer, value added abroad, or worse prices.",
+     "accept": [
+      "colonial past plus one more fact"
+     ]
+    },
+    {
+     "point": "Modernization: the island needs investment, schooling and new industries of its own, and ties to rich countries can bring them.",
+     "accept": [
+      "causes inside, help from outside",
+      "takeoff"
+     ]
+    }
+   ],
+   "sample": "A dependency theorist would say that the island is poor because of its ties. It still lives from one raw export, and one foreign firm buys most of it and earns the larger part abroad. A modernization theorist would look inside the island: it needs savings, skills and new industries, and foreign firms and loans could help to start them."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "What percent of the arrivals in Kessel had a relative there in 2025? Explain with two ideas from the study of migration why people go, and why they go to Kessel.",
+   "rubric": [
+    {
+     "point": "1,530 ÷ 1,800 = 85%, against 12% in 1985.",
+     "accept": [
+      "85%"
+     ]
+    },
+    {
+     "point": "Why they go: push factors at home or pull factors abroad, such as poverty on the island or better pay in the port.",
+     "accept": [
+      "push and pull"
+     ]
+    },
+    {
+     "point": "Why Kessel: networks or cumulative causation, or the colonial tie.",
+     "accept": [
+      "chain migration",
+      "old colonial link"
+     ]
+    }
+   ],
+   "sample": "In 2025 1,530 of 1,800, or 85%, had a relative there. In 1985 it was 12%. Poverty and bad prices push people out, and jobs in the port pull them. They go to Kessel because of old colonial ties and because relatives can offer a bed and news of work. Each arrival makes the next one easier.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1530,
+       1800
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 12,
+       "why": "That is the figure for 1985."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

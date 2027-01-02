@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "urea-cycle-s1": {
+   "kind": "quantitative",
+   "title": "The price of one urea",
+   "text": "Count 2.5 ATP for each NADH. The fumarate of the cycle can become malate and then oxaloacetate, which makes 1 NADH. Freeing the ammonium with glutamate dehydrogenase makes 1 NADH too.",
+   "source": "Standard stoichiometry of the urea cycle",
+   "table": {
+    "caption": "Steps that use ATP",
+    "cols": [
+     "Step",
+     "ATP used"
+    ],
+    "rows": [
+     [
+      "Making carbamoyl phosphate",
+      "2 ATP to 2 ADP"
+     ],
+     [
+      "Joining aspartate to citrulline",
+      "1 ATP to AMP and PP<sub>i</sub>, and the PP<sub>i</sub> is broken down"
+     ]
+    ]
+   }
+  },
+  "urea-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Four newborns with too much ammonium",
+   "text": "Each baby became sleepy and stopped feeding within a few days of birth. Orotic acid is a compound that forms when carbamoyl phosphate builds up and leaks into the cytosol.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and urine tests (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Ammonium (µM)",
+     "Citrulline (µM)",
+     "Argininosuccinate (µM)",
+     "Arginine (µM)",
+     "Orotic acid in urine"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "40",
+      "20",
+      "0",
+      "60",
+      "low"
+     ],
+     [
+      "J",
+      "900",
+      "3",
+      "0",
+      "25",
+      "very high"
+     ],
+     [
+      "K",
+      "870",
+      "2",
+      "0",
+      "22",
+      "low"
+     ],
+     [
+      "L",
+      "650",
+      "2400",
+      "0",
+      "18",
+      "high"
+     ],
+     [
+      "O",
+      "500",
+      "210",
+      "380",
+      "20",
+      "high"
+     ]
+    ]
+   }
+  },
+  "urea-cycle-s3": {
+   "kind": "quantitative",
+   "title": "Another way out for nitrogen",
+   "text": "Two drugs help people whose urea cycle is slow. Each joins to an amino acid, and the product leaves in urine. The body then makes more of that amino acid from ammonium.",
+   "source": "Standard chemistry of the two drugs",
+   "table": {
+    "caption": "Two drugs",
+    "cols": [
+     "Drug",
+     "Joins to",
+     "Nitrogen atoms removed for each molecule"
+    ],
+    "rows": [
+     [
+      "Benzoate",
+      "glycine",
+      "1"
+     ],
+     [
+      "Phenylacetate",
+      "glutamine",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-urea-cycle-1",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP equivalents does one urea cost?",
+   "stimulus": "urea-cycle-s1",
+   "why": {
+    "correct": "2 for carbamoyl phosphate, and 2 more because the last ATP goes to AMP. The total is 4, from 3 molecules of ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Three ATP molecules are used, but one goes to AMP. That one counts as 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-2",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net cost if you count the NADH made from fumarate?",
+   "stimulus": "urea-cycle-s1",
+   "why": {
+    "correct": "Fumarate to malate to oxaloacetate gives 1 NADH, worth 2.5. $4 - 2.5 = 1.5$ ATP equivalents."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "The NADH gives ATP back, so take it away from the cost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-3",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person loses 14 g of nitrogen a day as urea. Urea has 2 nitrogen atoms (14 g/mol each). How many moles of ATP equivalents did the cycle use, before counting any NADH?",
+   "stimulus": "urea-cycle-s1",
+   "why": {
+    "correct": "$\\frac{14}{28} = 0.50$ mol of urea. At 4 each, that is 2.0 mol of ATP equivalents."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        14,
+        28
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Each urea holds 2 nitrogen atoms, so 14 g of nitrogen is 0.50 mol of urea."
+     },
+     {
+      "value": 1.5,
+      "why": "One of the 3 ATP goes to AMP. Count 4 equivalents for each urea."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-4",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme does baby L most likely lack?",
+   "stimulus": "urea-cycle-s2",
+   "options": [
+    "Arginase",
+    "Ornithine transcarbamylase",
+    "Argininosuccinate lyase",
+    "Argininosuccinate synthetase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find the compound that is high and whose next product is missing. The block lies between them.",
+    "options": [
+     "Then arginine would be high.",
+     "Then citrulline would be low, because this enzyme makes it.",
+     "Then argininosuccinate would build up.",
+     "Right: citrulline is very high, and argininosuccinate is not made."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-5",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Babies J and K both have low citrulline. What does the orotic acid tell you?",
+   "stimulus": "urea-cycle-s2",
+   "options": [
+    "J makes carbamoyl phosphate but fails to use it",
+    "K makes carbamoyl phosphate but fails to use it",
+    "J lacks arginase, and K lacks aspartate",
+    "J and K lack the same enzyme but eat different milk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both blocks come before citrulline. Orotic acid shows on which side of carbamoyl phosphate the block is.",
+    "options": [
+     "Right: it builds up and leaks out, so J lacks ornithine transcarbamylase. K does not make it.",
+     "Then orotic acid would be high in K.",
+     "Arginine is not high in J, and aspartate is made from oxaloacetate.",
+     "The difference in orotic acid is too large to come from milk."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-6",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Baby K is given a drug that acts like N-acetylglutamate. Ammonium falls to 55 µM within hours. What is the most likely defect?",
+   "stimulus": "urea-cycle-s2",
+   "options": [
+    "Carbamoyl phosphate synthetase I has been lost completely",
+    "Ornithine transcarbamylase has been lost completely",
+    "The enzyme that makes N-acetylglutamate does not work",
+    "The transporter for ornithine does not work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If replacing the activator is enough, the activator was the missing part.",
+    "options": [
+     "The drug could not switch on an enzyme that is not there.",
+     "Then orotic acid would be high, and the drug would not help.",
+     "Right: the synthetase is present but has had no activator.",
+     "The drug does not carry ornithine into the matrix."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-7",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Baby O is given arginine. Why does it help to remove nitrogen?",
+   "stimulus": "urea-cycle-s2",
+   "options": [
+    "Arginine blocks the enzymes that make ammonium",
+    "It gives ornithine, so the first steps can go on",
+    "Arginine is turned into citrulline by the missing enzyme",
+    "It binds ammonium directly in the blood and holds it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cycle cannot close by itself here, because no arginine is made. Supplying arginine keeps ornithine coming.",
+    "options": [
+     "It does not stop the release of ammonium from amino acids.",
+     "Right: each turn puts two nitrogen atoms into argininosuccinate, which the kidneys remove.",
+     "The missing enzyme cuts argininosuccinate and does not act on arginine.",
+     "Arginine does not bind ammonium in blood."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-8",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much nitrogen can 20 mmol of phenylacetate remove, in mmol?",
+   "stimulus": "urea-cycle-s3",
+   "why": {
+    "correct": "Each phenylacetate leaves with one glutamine, which holds 2 nitrogen atoms: 40 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Glutamine has two nitrogen atoms: one in the amino group and one in the side chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-9",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person takes 30 mmol of benzoate and 25 mmol of phenylacetate in a day, and all of it is used. How many grams of nitrogen leave this way? (Nitrogen is 14.0 g/mol.)",
+   "stimulus": "urea-cycle-s3",
+   "why": {
+    "correct": "$30 \\times 1 + 25 \\times 2 = 80$ mmol of nitrogen. $0.080 \\times 14.0 = 1.1$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          30,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            25
+           ]
+          }
+         ]
+        },
+        14.0
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.77,
+      "why": "Phenylacetate removes 2 nitrogen atoms for each molecule, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-10",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does removing glutamine lower ammonium in the blood?",
+   "stimulus": "urea-cycle-s3",
+   "options": [
+    "Making new glutamine takes up ammonium",
+    "Glutamine turns into ammonium in the blood",
+    "Glutamine holds back carbamoyl phosphate synthetase I",
+    "Without glutamine the body stops breaking down protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The drug pulls on an equilibrium that the body keeps refilling.",
+    "options": [
+     "Right: glutamine synthetase joins ammonium to glutamate to replace what was lost.",
+     "Glutamine is stable in blood. It is cut inside cells.",
+     "That enzyme is controlled by N-acetylglutamate.",
+     "Protein breakdown goes on."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-11",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Start with ammonium in the matrix and put the steps of the cycle in order.",
+   "options": [
+    "Carbamoyl phosphate forms, with 2 ATP",
+    "Ornithine takes the carbamoyl group and becomes citrulline",
+    "Aspartate joins citrulline to make argininosuccinate",
+    "Argininosuccinate is cut into arginine and fumarate",
+    "Arginine is cut into urea and ornithine"
+   ],
+   "why": {
+    "correct": "The first two steps are in the matrix. The other three are in the cytosol. Ornithine is back at the end."
+   }
+  },
+  {
+   "id": "bch-urea-cycle-12",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the two nitrogen atoms of urea come from?",
+   "options": [
+    "Both from ammonium",
+    "One from ornithine and one from citrulline",
+    "One from ammonium and one from aspartate",
+    "One from glutamine and one from fumarate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both began in amino acids. One was set free as ammonium, and the other was passed to aspartate by transamination.",
+    "options": [
+     "One comes from ammonium, by way of carbamoyl phosphate.",
+     "Ornithine carries the urea parts but keeps its own nitrogen.",
+     "Right: and the carbon comes from bicarbonate.",
+     "Fumarate has no nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-13",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which labeled compounds put their label into urea in one turn of the cycle? Select all that apply.",
+   "options": [
+    "Aspartate with <sup>15</sup>N in its amino group",
+    "Aspartate with <sup>14</sup>C in its four carbons",
+    "Ornithine with <sup>15</sup>N in both nitrogen atoms",
+    "Bicarbonate with <sup>14</sup>C"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Follow each atom. Aspartate gives its nitrogen and keeps its carbons.",
+    "options": [
+     "Right: this nitrogen stays on arginine and leaves in urea.",
+     "Not right: its carbons leave as fumarate.",
+     "Not right: ornithine keeps both of its nitrogen atoms.",
+     "Right: this carbon becomes the C=O of urea."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-14",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a meal rich in protein, N-acetylglutamate rises in the liver. What does this do?",
+   "options": [
+    "It slows the urea cycle to save nitrogen",
+    "It turns on the first enzyme of the cycle",
+    "It takes the place of ammonium in urea",
+    "It carries ornithine into the matrix"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Glutamate is a sign that amino acids are being broken down. The activator made from it links that sign to the first step.",
+    "options": [
+     "There is more nitrogen than the body needs, so the cycle should speed up.",
+     "Right: carbamoyl phosphate synthetase I needs this activator, so urea is made faster.",
+     "It is an activator and is not built into urea.",
+     "Ornithine has its own transporter."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-15",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ornithine cannot enter the matrix in a person who lacks its transporter. What happens?",
+   "options": [
+    "Citrulline builds up in the cytosol",
+    "Urea is made faster in the cytosol",
+    "Fumarate builds up in the matrix",
+    "Carbamoyl phosphate builds up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cycle crosses the membrane twice in each turn: ornithine goes in and citrulline comes out.",
+    "options": [
+     "Citrulline is made in the matrix from ornithine, so there is less of it.",
+     "The cytosol cannot make carbamoyl phosphate for this cycle.",
+     "Fumarate is made in the cytosol, and here less of it forms.",
+     "Right: without ornithine, the second step has nothing to join to, and ammonium rises too."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-16",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to aspartate in the urea cycle?",
+   "options": [
+    "It gives its amino group and leaves as fumarate",
+    "It gives its nitrogen and its carbons to the urea",
+    "It is an activator that leaves without a change",
+    "It gives one carbon and keeps its amino group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fumarate links the urea cycle to the citric acid cycle.",
+    "options": [
+     "Right: fumarate can go back to oxaloacetate and take up a new amino group.",
+     "Urea has one carbon, and it comes from bicarbonate.",
+     "It is changed: it goes in as aspartate and comes out as fumarate.",
+     "It is the other way round."
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-17",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person breaks down 90 g of protein, and all of its nitrogen becomes urea (60 g/mol, with 28 g of nitrogen in each mole). How many grams of urea is that? Protein is 16% nitrogen.",
+   "why": {
+    "correct": "$\\frac{90}{6.25} = 14.4$ g of nitrogen. Urea is $\\frac{28}{60}$ nitrogen, so $14.4 \\times \\frac{60}{28} = 31$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90,
+        6.25
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        60,
+        28
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 14.4,
+      "why": "That is the mass of nitrogen. Urea also has carbon, oxygen and hydrogen, so it weighs more."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          90,
+          6.25
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          28,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the share of nitrogen in urea. Do not multiply by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-urea-cycle-18",
+   "unit": "nitrogen-metabolism",
+   "topic": "urea-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a long fast, urea in the urine rises in the first days and falls after two weeks. What explains the fall?",
+   "options": [
+    "The kidneys lose the ability to remove urea",
+    "Ketone bodies feed the brain, so less muscle is used",
+    "The enzymes of the urea cycle have run out of ATP",
+    "Nitrogen now leaves as orotic acid and not as urea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Urea follows the breakdown of amino acids. The body slows this as it turns to fat and ketone bodies.",
+    "options": [
+     "Then urea would rise in the blood and make the person ill.",
+     "Right: less glucose is needed, so fewer amino acids are broken down.",
+     "Fat supplies the liver with plenty of ATP.",
+     "Orotic acid is a sign of a block in the cycle, not of fasting."
+    ]
+   }
+  }
+ ]
+}

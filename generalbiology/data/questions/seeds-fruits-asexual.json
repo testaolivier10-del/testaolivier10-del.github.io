@@ -1,0 +1,743 @@
+{
+ "stimuli": {
+  "seeds-fruits-asexual-s1": {
+   "kind": "quantitative",
+   "title": "Waking up wild cherries",
+   "text": "Seeds of a wild cherry are treated in five ways. Then all are kept moist at 20 °C for a month. Each group has 80 seeds.",
+   "invented": true,
+   "table": {
+    "caption": "Sprouting of cherry seeds (invented data for practice)",
+    "cols": [
+     "Treatment before planting",
+     "Seeds that sprouted"
+    ],
+    "rows": [
+     [
+      "None",
+      "2"
+     ],
+     [
+      "4 weeks moist at 4 °C",
+      "14"
+     ],
+     [
+      "8 weeks moist at 4 °C",
+      "46"
+     ],
+     [
+      "12 weeks moist at 4 °C",
+      "68"
+     ],
+     [
+      "12 weeks dry at 4 °C",
+      "4"
+     ]
+    ]
+   }
+  },
+  "seeds-fruits-asexual-s2": {
+   "kind": "quantitative",
+   "title": "Beans in water",
+   "text": "Twenty live beans and twenty beans that had been killed by heat are put on wet paper. They are weighed again and again.",
+   "invented": true,
+   "table": {
+    "caption": "Mass of 20 beans (invented data for practice)",
+    "cols": [
+     "Time (hours)",
+     "Live beans (g)",
+     "Dead beans (g)"
+    ],
+    "rows": [
+     [
+      "0",
+      "10.0",
+      "10.0"
+     ],
+     [
+      "6",
+      "15.2",
+      "15.3"
+     ],
+     [
+      "12",
+      "18.4",
+      "18.3"
+     ],
+     [
+      "24",
+      "20.0",
+      "20.1"
+     ],
+     [
+      "36",
+      "20.6",
+      "20.0"
+     ],
+     [
+      "48",
+      "24.5",
+      "20.0"
+     ]
+    ]
+   }
+  },
+  "seeds-fruits-asexual-s3": {
+   "kind": "quantitative",
+   "title": "Five fruits for breakfast",
+   "text": "The table describes how five fruits form.",
+   "source": "Standard botanical descriptions",
+   "table": {
+    "caption": "What the fruits come from",
+    "cols": [
+     "Fruit",
+     "It comes from"
+    ],
+    "rows": [
+     [
+      "Blueberry",
+      "one ovary of one flower, with a little of the flower base"
+     ],
+     [
+      "Raspberry",
+      "many separate carpels of one flower"
+     ],
+     [
+      "Pineapple",
+      "the ovaries of many flowers, grown together"
+     ],
+     [
+      "Strawberry",
+      "the swollen base of one flower, with many tiny dry fruits on it"
+     ],
+     [
+      "Apricot",
+      "one ovary of one flower"
+     ]
+    ]
+   }
+  },
+  "seeds-fruits-asexual-s4": {
+   "kind": "quantitative",
+   "title": "Runners or seeds?",
+   "text": "A strawberry grower starts two beds with 200 plants each. One bed comes from the runners of a single plant, the other from seeds of many crosses. In the third year a fungus that is new to the region arrives.",
+   "invented": true,
+   "table": {
+    "caption": "Two beds (invented data for practice)",
+    "cols": [
+     "Measure",
+     "From runners",
+     "From seeds"
+    ],
+    "rows": [
+     [
+      "Plants with fruit in the first summer",
+      "186",
+      "24"
+     ],
+     [
+      "Spread of fruit mass (standard deviation, g)",
+      "1.2",
+      "4.8"
+     ],
+     [
+      "Plants alive after the fungus",
+      "6",
+      "78"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-seeds-fruits-asexual-1",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the seeds sprouted after 12 weeks in moist cold?",
+   "stimulus": "seeds-fruits-asexual-s1",
+   "why": {
+    "correct": "$\\frac{68}{80} = 0.85$, or 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      68,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "That is the number of seeds. Divide by 80."
+     },
+     {
+      "value": 5,
+      "why": "That is 4 of 80, the seeds that were kept dry."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-2",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these seeds need before they will sprout?",
+   "stimulus": "seeds-fruits-asexual-s1",
+   "options": [
+    "A long rest, at whatever temperature and moisture",
+    "Cold, whether moist or dry",
+    "Many weeks that are cold and moist",
+    "Warm soil and water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two rows with 12 weeks at 4 °C. They differ in water alone.",
+    "options": [
+     "The dry seeds rested for 12 weeks as well, and just 5% sprouted.",
+     "Dry cold for 12 weeks did almost nothing.",
+     "Right: the number rises with the weeks in moist cold, and dry cold does not work.",
+     "The untreated seeds had both and stayed asleep."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-3",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why could this need for a cold spell be an advantage for a tree with ripe fruit in July?",
+   "stimulus": "seeds-fruits-asexual-s1",
+   "options": [
+    "Seedlings come up in spring instead of just before winter",
+    "Cold kills the weak seeds and leaves the strong ones to sprout later",
+    "The fruits stay fresh for longer in the cold",
+    "Seeds that wait can travel farther with the wind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Winter works like a calendar. The seed “knows” that spring follows.",
+    "options": [
+     "Right: a seed that sprouts in August has a tiny plant to face the frost.",
+     "The seeds that did not sprout were untreated or dry. The cold helped.",
+     "The need belongs to the seed, long after the fruit is gone.",
+     "Cherry seeds are carried by birds, not by wind, and a rest does not move them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-4",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says that the 34 seeds that did not sprout after 8 weeks were dead. Which finding speaks most clearly against this?",
+   "stimulus": "seeds-fruits-asexual-s1",
+   "options": [
+    "Two of the untreated seeds sprouted within a month",
+    "More sprouted after 12 weeks than after 8",
+    "The dry seeds also failed to sprout",
+    "The groups had the same number of seeds, 80 each"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A living seed that does not sprout in good conditions is dormant.",
+    "options": [
+     "That shows that a few need no cold. It says little about the 34.",
+     "Right: the groups started alike, so many of the seeds that had not yet responded were alive and needed longer.",
+     "That could mean dry seeds were dead or asleep. It does not tell you which.",
+     "That makes the comparison fair. It is not evidence for life or death."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-5",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the mass of the live beans increase in the first 24 hours?",
+   "stimulus": "seeds-fruits-asexual-s2",
+   "why": {
+    "correct": "They gained 10.0 g on a start of 10.0 g: $\\frac{10.0}{10.0} = 100\\%$. The mass doubled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        10
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "The final mass is 200% of the start. The increase is 100%."
+     },
+     {
+      "value": 50,
+      "why": "You divided the gain by the final mass. Divide by the mass at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-6",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first 24 hours tell you about the uptake of water?",
+   "stimulus": "seeds-fruits-asexual-s2",
+   "options": [
+    "It needs ATP from cellular respiration",
+    "It happens because the young root pulls water in",
+    "Live beans block it, and dead beans do not",
+    "It is physical: dead seeds soak it up too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Life shows only in the last rows of the table.",
+    "options": [
+     "The dead beans made no ATP and took up just as much.",
+     "No root had come out yet, and dead beans grow none.",
+     "The two columns are almost equal.",
+     "Right: this is imbibition. The dry inside of a seed has a very low water potential."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-7",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the live group gain mass again after 36 hours, while the dead group does not?",
+   "stimulus": "seeds-fruits-asexual-s2",
+   "options": [
+    "The live beans have made sugar by photosynthesis",
+    "Their cells grow and take in water",
+    "The dead beans have dissolved in the water",
+    "Their seed coats have become thicker"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Germination has two parts: soaking, which any dry seed does, and growth, which takes life.",
+    "options": [
+     "They are still seeds on wet paper. Their gain is water, not sugar.",
+     "Right: the young root pushes out, and its cells swell as they lengthen.",
+     "Their mass is steady at 20.0 g.",
+     "Coats split at this point."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-8",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook soaks 250 g of the same live beans for 12 hours. What will they weigh, in grams?",
+   "stimulus": "seeds-fruits-asexual-s2",
+   "why": {
+    "correct": "In 12 hours the mass becomes $\\frac{18.4}{10.0} = 1.84$ times as large: $250 \\times 1.84 = 460$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      {
+       "fn": "div",
+       "args": [
+        18.4,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        250,
+        8.4
+       ]
+      },
+      "why": "You added the gain of the 10 g sample. A larger sample takes up more, in proportion."
+     },
+     {
+      "value": 500,
+      "why": "That is the doubling after 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-9",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one is a multiple fruit?",
+   "stimulus": "seeds-fruits-asexual-s3",
+   "options": [
+    "Raspberry",
+    "Blueberry",
+    "Pineapple",
+    "Strawberry"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Aggregate: many carpels, one flower. Multiple: many flowers.",
+    "options": [
+     "It has many carpels, but they sat in one flower. It is an aggregate fruit.",
+     "It comes from one ovary.",
+     "Right: many flowers contribute to one fruit.",
+     "One flower makes it, and its flesh is the base of the flower."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-10",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the small hard dots on a strawberry?",
+   "stimulus": "seeds-fruits-asexual-s3",
+   "options": [
+    "Tiny fruits with one seed each",
+    "Seeds that have come to the surface",
+    "Pollen grains that did not germinate",
+    "Buds for new runners"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So one berry can carry 200 fruits.",
+    "options": [
+     "Right: each came from one of the carpels. The red flesh is the base of the flower.",
+     "Each dot has a dry ovary wall around the seed, so it is a fruit.",
+     "Pollen is far smaller and is gone by then.",
+     "Runners grow from the stem of the plant."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-11",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tomato, a green bean and a cucumber lie next to a carrot and a celery stalk. Which statements are right? Select all that apply.",
+   "stimulus": "seeds-fruits-asexual-s3",
+   "options": [
+    "Tomato, bean pod and cucumber are fruits",
+    "A fruit has to be sweet",
+    "A carrot is a fruit, because it stores food",
+    "The celery stalk is part of a leaf"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In botany a fruit is a ripe ovary, whatever the kitchen calls it.",
+    "options": [
+     "Right: each grew from an ovary and holds seeds.",
+     "Not right: sweetness draws animals. Many fruits are dry or bitter.",
+     "Not right: it is a root. It has no seeds inside.",
+     "Right: it is the thick stalk of a leaf."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-12",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many plants had fruit in the first summer in the runner bed as in the seed bed?",
+   "stimulus": "seeds-fruits-asexual-s4",
+   "why": {
+    "correct": "$\\frac{186}{24} = 7.75$, almost 8 times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      186,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        186
+       ]
+      },
+      "why": "That is upside down. The runner bed is the larger one."
+     },
+     {
+      "value": 162,
+      "why": "That is the difference. “Times as many” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-13",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the last row?",
+   "stimulus": "seeds-fruits-asexual-s4",
+   "options": [
+    "Runners make plants weak, because no seed was involved",
+    "Plants from seeds have a thicker skin against fungi",
+    "The fungus found the runner bed first",
+    "Clones share one genotype and its weaknesses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "78 of 200 is no triumph, but it is enough to go on with.",
+    "options": [
+     "They were strong enough to fruit in the first year.",
+     "Nothing in the table says so, and most of them died too.",
+     "Even if so, the same clone would explain why nearly all of them died.",
+     "Right: a fungus that beats one clone beats nearly all of them. In the seed bed genotypes differ, and some happened to resist."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-14",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the plants from seeds survived the fungus?",
+   "stimulus": "seeds-fruits-asexual-s4",
+   "why": {
+    "correct": "$\\frac{78}{200} = 0.39$, or 39%. In the runner bed it was 3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      78,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is 6 of 200, the runner bed."
+     },
+     {
+      "value": 78,
+      "why": "That is the number of plants. Divide by 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-15",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which grower are runners the better choice?",
+   "stimulus": "seeds-fruits-asexual-s4",
+   "options": [
+    "One who wants to breed a new variety",
+    "One who wants equal fruit soon and has healthy soil",
+    "One in a region where new plant diseases keep arriving",
+    "One who wants to save the genetic variety of an old field"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Neither way is better in general. It depends on what may change.",
+    "options": [
+     "New combinations come from crosses, so from seeds.",
+     "Right: clones bear early and are alike. The risk is a new disease.",
+     "There the variety of a seed bed is worth more.",
+     "A single clone keeps one genotype."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-16",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of the embryo breaks out of the seed first?",
+   "options": [
+    "The first leaves",
+    "The radicle",
+    "The cotyledons",
+    "The coleoptile"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water comes first, and the root supplies it.",
+    "options": [
+     "They need light and come later.",
+     "Right: the young root anchors the seedling and brings in water.",
+     "In beans they come up later, and in corn they stay in the seed.",
+     "It follows the root in grasses."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-17",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A branch of a pear variety called Bosc is grafted onto the roots of a quince. What kind of fruit will the new branch bear?",
+   "options": [
+    "Bosc pears",
+    "Quinces",
+    "A cross between pear and quince",
+    "Fruits without seeds, since two species are joined"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Grafting joins two plants, not two genomes. The roots can still affect size and health.",
+    "options": [
+     "Right: the branch keeps its own genes. The roots supply water and minerals.",
+     "Those would grow on shoots that come from the roots.",
+     "No gametes have fused. The two parts keep their own DNA.",
+     "Seeds depend on pollination of the flowers on the branch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-seeds-fruits-asexual-18",
+   "unit": "plant-reproduction-responses",
+   "topic": "seeds-fruits-asexual",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare how two seedlings come through the soil.",
+   "why": {
+    "correct": "Two solutions to one problem: soil is rough, and the growing tip is soft."
+   },
+   "specific": {
+    "frame": "A bean seedling bends its ___ into a hook and pulls the cotyledons up. A corn seedling pushes its closed ___ up. Both protect the ___.",
+    "slots": {
+     "a": {
+      "label": "Bean",
+      "options": [
+       "hypocotyl",
+       "radicle",
+       "endosperm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The radicle grows down.",
+       "2": "A ripe bean has used up its endosperm."
+      }
+     },
+     "b": {
+      "label": "Corn",
+      "options": [
+       "coleoptile",
+       "hypocotyl",
+       "ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the way of the bean.",
+       "2": "The ovary became the fruit wall long ago."
+      }
+     },
+     "c": {
+      "label": "Protected part",
+      "options": [
+       "tender shoot tip",
+       "seed coat",
+       "root hairs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The coat has done its job and stays behind.",
+       "2": "They grow in the soil, below."
+      }
+     }
+    },
+    "model": "The bean bends its hypocotyl into a hook, and the corn pushes a coleoptile. Both protect the tender shoot tip."
+   }
+  }
+ ]
+}

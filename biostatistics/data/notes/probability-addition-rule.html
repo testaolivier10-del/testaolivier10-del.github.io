@@ -1,0 +1,57 @@
+<p>A barn owl coughs up a pellet of fur and bones. Will it hold a vole? Nobody can say for this one. But take apart 200 pellets from the same barn, and you find a vole in 96 of them. Take apart 200 more, and the count will be close to that again. Single outcomes are uncertain. Long series are steady. Probability describes the steady part.</p>
+
+<h2>What a probability is</h2>
+<p>The <b>probability</b> of something is the proportion of times it happens when the same chance process is repeated many, many times. It runs from 0, for something that cannot happen, to 1, for something certain. We write P(vole) = 0.48. You can also say 48% or 48 in 100.</p>
+<figure id="fig-settle" data-fig="proportion-settles"><figcaption>Three simulated series with probability 0.3. They start wildly and end close together.</figcaption></figure>
+<p>The <b>law of large numbers</b> says that the proportion settles near the probability as the trials pile up. It does not say that luck evens out in the next few trials. If your first ten pellets hold no shrew, the eleventh is no more likely to hold one. The early gap is not paid back. It gets buried under thousands of later trials.</p>
+<p>Some books define probability in another way as well, as a degree of belief between 0 and 1. The rules on this page are the same for both.</p>
+
+<h2>Outcomes and events</h2>
+<p>The <b>sample space</b> is the list of all possible outcomes. An event is any set of outcomes that interests you. If all the outcomes are equally likely, a probability is just a count:</p>
+<p>$$P(\text{event}) = \frac{\text{outcomes in the event}}{\text{all outcomes}}$$</p>
+<div class="worked">
+<p><b>Worked problem: write the list.</b> A plant makes three buds. Suppose each opens white or purple with equal chance. What is the probability that exactly one is white?</p>
+<p><b>1. Sample space:</b> WWW, WWP, WPW, PWW, WPP, PWP, PPW, PPP. That is $2 \times 2 \times 2 = 8$ outcomes, all equally likely.</p>
+<p><b>2. The event:</b> WPP, PWP, PPW. That is 3 outcomes.</p>
+<p><b>3. Divide:</b> $\frac{3}{8} = 0.375$.</p>
+<p><b>4. A tempting error:</b> "0, 1, 2 or 3 white buds, so $\frac{1}{4}$ each." Those four are possible, but they are not equally likely. One white bud can come about in three ways, and three white buds in just one.</p>
+</div>
+<p>Whatever the outcomes, their probabilities add to 1, because one of them has to happen. This gives the <b>complement rule</b>:</p>
+<p>$$P(\text{not A}) = 1 - P(\text{A})$$</p>
+<p>It saves work whenever "not A" is short and A is long. "At least one male" among three owlets has 7 outcomes. "No male" has one.</p>
+
+<h2>The addition rule</h2>
+<p>For "A or B" you add. But first check whether both can happen together. In statistics "or" includes "both".</p>
+<p>If they cannot, the events are <b>mutually exclusive</b>, or disjoint. A pellet has one main prey, so P(shrew or mouse) = 0.22 + 0.18 = 0.40.</p>
+<p>If they can, adding counts the overlap twice. The <b>addition rule</b> takes it out once:</p>
+<p>$$P(\text{A or B}) = P(\text{A}) + P(\text{B}) - P(\text{A and B})$$</p>
+<figure id="fig-venn" data-fig="frogs-venn"><figcaption>The 20 frogs in the middle belong to both circles. Adding 60 and 45 counts them twice.</figcaption></figure>
+<p>In symbols, many classes write $P(A \cup B)$ for "A or B" and $P(A \cap B)$ for "A and B".</p>
+<div class="worked">
+<p><b>Worked problem: overlap.</b> In a survey of 400 streams, 140 hold trout, 100 hold crayfish and 60 hold both. A stream is picked at random. Find the probability of trout or crayfish, of neither, and of trout alone.</p>
+<p><b>1. Can both happen?</b> Yes, in 60 streams. So subtract.</p>
+<p><b>2. Trout or crayfish:</b> $\frac{140}{400} + \frac{100}{400} - \frac{60}{400} = 0.35 + 0.25 - 0.15 = 0.45$.</p>
+<p><b>3. Neither:</b> $1 - 0.45 = 0.55$.</p>
+<p><b>4. Trout alone:</b> $0.35 - 0.15 = 0.20$.</p>
+<p><b>5. Check:</b> trout alone 0.20, crayfish alone 0.10, both 0.15 and neither 0.55 add to 1.</p>
+</div>
+
+<h2>Which rule when?</h2>
+<table class="compare">
+<thead><tr><th>You want</th><th>Do this</th><th>Check</th></tr></thead>
+<tbody>
+<tr><th>not A</th><td>1 − P(A)</td><td>is "not A" really everything else?</td></tr>
+<tr><th>at least one</th><td>1 − P(none)</td><td>nearly always shorter</td></tr>
+<tr><th>A or B, cannot both happen</th><td>add</td><td>the result may not pass 1</td></tr>
+<tr><th>A or B, can both happen</th><td>add, then subtract the overlap once</td><td>a two by two table helps</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding without looking for an overlap.</b> If the sum passes 1, you have surely done it. Often it does not, and nothing warns you.</li>
+<li><b>Treating outcomes as equally likely because you can list them.</b> A shark attack happens or it does not. That does not make it one half.</li>
+<li><b>Expecting luck to be paid back.</b> The long run has no memory.</li>
+<li><b>Reading "or" as "one but not both".</b> For that, subtract the overlap twice.</li>
+<li><b>Answers below 0 or above 1.</b> Go back. Something was added or divided the wrong way.</li>
+</ul>

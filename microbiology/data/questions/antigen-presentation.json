@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "antigen-presentation-s1": {
+   "kind": "quantitative",
+   "title": "Which cells get killed?",
+   "text": "Cytotoxic T cells from a person who has recovered from virus V are mixed with that same person's lung cells, treated in different ways. After 4 hours the dead lung cells are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Lung cells killed in 4 hours (invented data for practice)",
+    "cols": [
+     "Lung cells",
+     "Killed (%)"
+    ],
+    "rows": [
+     [
+      "Not infected",
+      "3"
+     ],
+     [
+      "Infected with virus V",
+      "62"
+     ],
+     [
+      "Infected with an unrelated virus, W",
+      "4"
+     ],
+     [
+      "Infected with virus V, gene for MHC class I removed",
+      "5"
+     ],
+     [
+      "Not infected, coated with a 9-amino-acid piece of a V protein",
+      "58"
+     ]
+    ]
+   }
+  },
+  "antigen-presentation-s2": {
+   "kind": "quantitative",
+   "title": "Two routes to the surface",
+   "text": "Antigen-presenting cells are given a bacterial protein to swallow, and in the same dish they make a viral protein in their cytoplasm. Drugs block one step or another. Then two kinds of T cell are added, and their response is measured.",
+   "invented": true,
+   "table": {
+    "caption": "T cell responses, as a percentage of the response without a drug (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Helper T cells respond to the swallowed protein (%)",
+     "Cytotoxic T cells respond to the viral protein (%)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "100",
+      "100"
+     ],
+     [
+      "Drug F, which keeps phagolysosomes from turning acidic",
+      "8",
+      "96"
+     ],
+     [
+      "Drug G, which blocks the cell's protein-cutting machine in the cytoplasm",
+      "94",
+      "11"
+     ]
+    ]
+   }
+  },
+  "antigen-presentation-s3": {
+   "kind": "quantitative",
+   "title": "What it takes to wake a T cell",
+   "text": "A dish holds 1,000 helper T cells that have never met their antigen. They all recognize the same bacterial piece. Different partners are added, and the T cells are counted after 5 days.",
+   "invented": true,
+   "table": {
+    "caption": "T cells after 5 days (invented data for practice)",
+    "cols": [
+     "Added to the T cells",
+     "T cells after 5 days"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "940"
+     ],
+     [
+      "Dendritic cells with the right piece, not activated",
+      "1,100"
+     ],
+     [
+      "Dendritic cells activated by bacteria, with an unrelated piece",
+      "960"
+     ],
+     [
+      "Dendritic cells activated by bacteria, with the right piece",
+      "64,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-antigen-presentation-1",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a T cell receptor bind?",
+   "options": [
+    "A whole virus floating in the blood",
+    "Any protein on the surface of a bacterium",
+    "A short piece of protein held by an MHC molecule",
+    "The stem of an antibody"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "T cells look at cells, not at free antigen.",
+    "options": [
+     "B cell receptors and antibodies can do that. T cells need the antigen to be shown on a cell.",
+     "T cells do not grip bacteria directly.",
+     "Right: the receptor touches both the piece and the MHC molecule around it.",
+     "Phagocytes and natural killer cells do that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-2",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some cells die without any help from T cells. Subtract that background from both numbers: what percentage of the V-infected cells that could be killed were killed by the T cells?",
+   "stimulus": "antigen-presentation-s1",
+   "why": {
+    "correct": "$\\frac{62 - 3}{100 - 3} = 60.8\\%$. The 3% that die anyway are taken from the top and from the bottom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        62,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 59,
+      "why": "You took the background from the top and not from the 100% at the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-3",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the infected cells without MHC class I survive?",
+   "stimulus": "antigen-presentation-s1",
+   "options": [
+    "Virus V could not enter them",
+    "They had no way to show viral pieces to the T cells",
+    "They were able to kill the T cells before being killed",
+    "Cytotoxic T cells read MHC class II on these cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without a display, a cytotoxic T cell walks past an infected cell.",
+    "options": [
+     "MHC class I is not said to be the way in, and the table calls these cells infected.",
+     "Right: the virus is inside, but nothing on the surface reports it.",
+     "Lung cells do not attack T cells.",
+     "Cytotoxic T cells read class I. Lung cells carry little or no class II as a rule."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-4",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show?",
+   "stimulus": "antigen-presentation-s1",
+   "options": [
+    "The T cells kill any cell that comes from this person",
+    "The short piece is poisonous to lung cells",
+    "Live virus is needed to make a target",
+    "A piece of the protein is enough to mark a cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The piece settles on empty MHC molecules at the surface, and the cell looks infected.",
+    "options": [
+     "They left the untreated cells alone.",
+     "Nothing suggests that the piece kills by itself. The T cells do.",
+     "These cells held no virus and were killed.",
+     "Right: on MHC class I the piece looks like infection, and the virus itself is not needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-5",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some viruses make infected cells pull MHC class I off their surface. Which cells of the body can still find such a cell?",
+   "stimulus": "antigen-presentation-s1",
+   "options": [
+    "Natural killer cells",
+    "Neutrophils",
+    "Plasma cells",
+    "Red blood cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hiding from one guard draws the attention of another.",
+    "options": [
+     "Right: they check for MHC class I and attack cells that have lost it.",
+     "They hunt bacteria and fungi by shared patterns, not by missing MHC.",
+     "They release antibody and do not inspect other cells.",
+     "They carry oxygen and take no part in this."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-6",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does drug F tell you about the swallowed protein?",
+   "stimulus": "antigen-presentation-s2",
+   "options": [
+    "It has to leave the cell before a T cell can read it",
+    "It is cut into pieces in the acidic phagolysosome",
+    "It is cut by the machine in the cytoplasm",
+    "It is shown on MHC class I"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Swallowed proteins take the class II route.",
+    "options": [
+     "The pieces are shown on the surface. They are not released for this.",
+     "Right: without acid the enzymes there work poorly, and few pieces reach MHC class II.",
+     "Drug G blocks that machine, and this response stayed at 94%.",
+     "Helper T cells read MHC class II."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-7",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which molecule shows the pieces of the viral protein to the cytotoxic T cells?",
+   "stimulus": "antigen-presentation-s2",
+   "options": [
+    "MHC class I",
+    "MHC class II",
+    "An antibody",
+    "A B cell receptor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Made inside, shown on class I, read by CD8 T cells.",
+    "options": [
+     "Right: proteins made inside the cell are cut in the cytoplasm and shown on class I.",
+     "That is the route for swallowed proteins, which is read by helper T cells.",
+     "Antibodies take no part in showing pieces to T cells.",
+     "That binds whole antigen on a B cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-8",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did drug G lower the cytotoxic response?",
+   "stimulus": "antigen-presentation-s2",
+   "why": {
+    "correct": "$100 - 11 = 89$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the response that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-9",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient takes drug G for a cancer. Which infection would you worry about most, judging by this table alone?",
+   "stimulus": "antigen-presentation-s2",
+   "options": [
+    "A bacterial toxin in the blood",
+    "A worm in the gut",
+    "A virus that hides inside cells",
+    "A cut on the skin that is full of dirt"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block the class I route and infected cells go quiet.",
+    "options": [
+     "Antibodies deal with toxins, and the helper route is almost untouched here.",
+     "Worms are fought with helper T cells and IgE. The helper route still works.",
+     "Right: the infected cells would show fewer viral pieces, so cytotoxic T cells would miss them.",
+     "Neutrophils and macrophages come first there."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-10",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many rounds of division gave the 64,000 cells, if none died?",
+   "stimulus": "antigen-presentation-s3",
+   "why": {
+    "correct": "$\\frac{64{,}000}{1{,}000} = 64 = 2^6$, so 6 rounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      1000,
+      64000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is the fold increase. Count the doublings that make 64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-11",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the rows show about first activation?",
+   "stimulus": "antigen-presentation-s3",
+   "options": [
+    "The right piece is enough",
+    "An activated dendritic cell is enough",
+    "The right piece and an activated partner are both needed",
+    "The T cells divide without any help if they are left alone in the dish"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The piece says what. The second signal says that it is dangerous.",
+    "options": [
+     "The second row had the right piece, and the number hardly changed.",
+     "The third row had one, with the wrong piece, and nothing happened.",
+     "Right: only the row with both gave a large clone.",
+     "The first row shows a small loss."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-12",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might it be useful that T cells ignore a piece shown without the second signal?",
+   "stimulus": "antigen-presentation-s3",
+   "options": [
+    "It saves pieces for later infections",
+    "It lowers the chance of attacking the body's own healthy tissue",
+    "It lets T cells respond faster to an infection that has just begun",
+    "It keeps dendritic cells from being eaten"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two keys on one lock make accidents rarer.",
+    "options": [
+     "Pieces are not stored for later use.",
+     "Right: healthy cells show self pieces all the time, but without a danger signal.",
+     "A second requirement does not speed anything up.",
+     "T cells do not eat cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-13",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A viral protein is 420 amino acids long. How many different pieces of 9 neighboring amino acids could be cut from it?",
+   "why": {
+    "correct": "The first piece starts at amino acid 1 and the last at 412: $420 - 9 + 1 = 412$ pieces. Only a few of them fit the MHC molecules of any one person."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        420,
+        9
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        420,
+        9
+       ]
+      },
+      "why": "Add 1. A chain of 9 amino acids already gives one piece, not zero."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        420,
+        9
+       ]
+      },
+      "why": "That counts pieces that do not overlap. The pieces may overlap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-14",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the rule for the two kinds of T cell.",
+   "why": {
+    "correct": "Multiply to check: 4 × 2 and 8 × 1 both give 8."
+   },
+   "specific": {
+    "frame": "Helper T cells carry ___ and read MHC class ___. Cytotoxic T cells carry ___ and read the other class.",
+    "slots": {
+     "a": {
+      "label": "Marker on helper T cells",
+      "options": [
+       "CD4",
+       "CD8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD8 marks cytotoxic T cells."
+      }
+     },
+     "b": {
+      "label": "Class that helper T cells read",
+      "options": [
+       "II",
+       "I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class I is read by cytotoxic T cells."
+      }
+     },
+     "c": {
+      "label": "Marker on cytotoxic T cells",
+      "options": [
+       "CD8",
+       "CD4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD4 marks helper T cells."
+      }
+     }
+    },
+    "model": "Helper T cells carry CD4 and read MHC class II. Cytotoxic T cells carry CD8 and read MHC class I."
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-15",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these cells normally show pieces on MHC class II? Select all that apply.",
+   "options": [
+    "A dendritic cell in a lymph node",
+    "A muscle cell in the heart",
+    "A B cell that has swallowed its antigen",
+    "A red blood cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Class II belongs to the cells that show other cells what they have eaten.",
+    "options": [
+     "Right: it is the main cell that starts T cell responses.",
+     "Not right: it shows class I, like nearly every cell with a nucleus.",
+     "Right: that is how a B cell asks for help.",
+     "Not right: it has no nucleus and carries almost no MHC."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-16",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person loses most of their helper T cells. Which of these would still work close to normal? Select all that apply.",
+   "options": [
+    "Making strong antibody against a protein",
+    "Macrophages clearing bacteria that live inside them",
+    "Building a large first clone of cytotoxic T cells",
+    "Neutrophils swallowing bacteria at a fresh cut"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Helper T cells sit at the center of the adaptive response. That is why losing them does so much harm.",
+    "options": [
+     "Not right: B cells need help to respond well to a protein.",
+     "Not right: helper T cells release the cytokines that push macrophages to do this.",
+     "Not right: that usually needs help as well.",
+     "Right: that is innate, and it needs no T cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigen-presentation-17",
+   "unit": "adaptive-immunity",
+   "topic": "antigen-presentation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does a B cell get help from a helper T cell?",
+   "options": [
+    "It swallows its antigen and shows pieces of it on MHC class II",
+    "It sends antibody to the T cell, which carries it to the nucleus",
+    "It shows the whole antigen on its surface receptor for the T cell",
+    "It turns into a dendritic cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the B cell and the T cell see different parts of the same antigen.",
+    "options": [
+     "Right: a helper T cell that recognizes a piece then gives the B cell the signals to divide and mature.",
+     "T cells do not read antibodies in this way.",
+     "T cells read pieces on MHC. They do not read whole antigen.",
+     "The two are separate kinds of cell."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,747 @@
+{
+ "stimuli": {
+  "lymph-edema-s1": {
+   "kind": "quantitative",
+   "title": "One leg through the day",
+   "text": "For the whole leg of an invented adult, the table gives the net loss of fluid from the capillaries and the lymph flow out of the leg.",
+   "invented": true,
+   "table": {
+    "caption": "Fluid in one leg (invented data for practice)",
+    "cols": [
+     "Activity",
+     "Net loss from capillaries (mL/h)",
+     "Lymph flow (mL/h)"
+    ],
+    "rows": [
+     [
+      "Lying down",
+      "9",
+      "9"
+     ],
+     [
+      "Standing still",
+      "64",
+      "22"
+     ],
+     [
+      "Walking",
+      "40",
+      "38"
+     ]
+    ]
+   }
+  },
+  "lymph-edema-s2": {
+   "kind": "quantitative",
+   "title": "Protein that leaks and returns",
+   "text": "Capillary walls hold back most of the plasma protein, but not all of it. In an invented adult the plasma holds 3.0 L with 70 g of protein in each liter. Over a day 3.4 L of lymph reaches the veins, with 30 g of protein in each liter.",
+   "invented": true,
+   "table": {
+    "caption": "Protein in plasma and lymph (invented data for practice)",
+    "cols": [
+     "Fluid",
+     "Volume",
+     "Protein (g/L)"
+    ],
+    "rows": [
+     [
+      "Plasma",
+      "3.0 L",
+      "70"
+     ],
+     [
+      "Lymph",
+      "3.4 L each day",
+      "30"
+     ]
+    ]
+   }
+  },
+  "lymph-edema-s3": {
+   "kind": "quantitative",
+   "title": "Four swollen patients",
+   "text": "Albumin is the main plasma protein. The usual range is about 35 to 50 g/L. Venous pressure is given at the level of the heart.",
+   "invented": true,
+   "table": {
+    "caption": "Findings in four patients (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Where",
+     "Albumin (g/L)",
+     "Venous pressure (mmHg)",
+     "Protein in the tissue fluid"
+    ],
+    "rows": [
+     [
+      "Dee",
+      "Both legs and the face",
+      "17",
+      "4",
+      "Low"
+     ],
+     [
+      "Eli",
+      "Both legs",
+      "42",
+      "19",
+      "Low"
+     ],
+     [
+      "Fay",
+      "Left arm, after lymph nodes in the armpit were removed",
+      "44",
+      "4",
+      "High"
+     ],
+     [
+      "Gus",
+      "One ankle, an hour after a fall",
+      "45",
+      "4",
+      "High"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-lymph-edema-1",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does lymph go in the end?",
+   "options": [
+    "Into the kidneys, where it becomes urine",
+    "Into the arteries that leave the heart",
+    "Into large veins at the base of the neck",
+    "Into the capillaries that it came from"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lymph joins the blood just before it returns to the heart. The fluid that was lost to the tissue is back in the plasma.",
+    "options": [
+     "The kidneys filter blood. No lymph vessel ends there.",
+     "Arterial pressure is far too high for lymph to enter.",
+     "Right: the pressure there is close to zero.",
+     "Lymph vessels run away from the tissue, one way."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-2",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mL does the leg swell during 2.5 hours of standing still?",
+   "stimulus": "lymph-edema-s1",
+   "why": {
+    "correct": "Mass balance: 64 − 22 = 42 mL stay behind each hour. In 2.5 hours that is 105 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        22
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        64,
+        2.5
+       ]
+      },
+      "why": "Lymph carries part of it away. Subtract 22 first."
+     },
+     {
+      "value": 42,
+      "why": "That is the amount for one hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-3",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is lymph flow higher in walking than in standing still, although less fluid leaves the capillaries?",
+   "stimulus": "lymph-edema-s1",
+   "options": [
+    "Lymph vessels open valves that are shut in a person who stands",
+    "The working muscles squeeze the lymph vessels, and valves set the direction",
+    "The heart pumps more, and this draws the lymph up toward the chest",
+    "Gravity acts less on lymph in a leg that is moving than in one at rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lymph vessels have valves, as veins do. Every squeeze moves lymph one way.",
+    "options": [
+     "The valves open and close with pressure in both cases.",
+     "Right: outside squeezing adds to the pumping of the vessels themselves.",
+     "The left ventricle has no suction on lymph vessels in the leg.",
+     "Gravity is the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-4",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The person stood still for 2.5 hours. Now they lie down. The loss from the capillaries is 9 mL/h, but lymph flow stays at 30 mL/h until the extra fluid is gone. How many hours does this take?",
+   "stimulus": "lymph-edema-s1",
+   "why": {
+    "correct": "The leg loses 30 − 9 = 21 mL each hour. 105/21 = 5.0 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      105,
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "New fluid keeps leaving the capillaries. The net rate is 30 − 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-5",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which activity is the leg in a steady state for fluid?",
+   "stimulus": "lymph-edema-s1",
+   "options": [
+    "Lying down",
+    "Standing still",
+    "Walking and lying down",
+    "In each of the three, since fluid keeps moving"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fluid moves through the tissue all the time. What matters for swelling is the difference between in and out.",
+    "options": [
+     "Right: 9 in and 9 out, so the volume does not change.",
+     "It gains 42 mL each hour.",
+     "Walking is close, but the leg still gains 2 mL each hour.",
+     "A steady state means that inflow equals outflow."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-6",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the plasma protein passes through the lymph each day?",
+   "stimulus": "lymph-edema-s2",
+   "why": {
+    "correct": "Lymph returns 3.4 × 30 = 102 g a day. The plasma holds 3.0 × 70 = 210 g. 102/210 = 49%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.4,
+        30
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        70
+       ]
+      },
+      "why": "That compares the concentrations. Multiply each one by its volume."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.4,
+        3
+       ]
+      },
+      "why": "That compares the volumes. Bring in the concentrations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-7",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the protein not simply go back into the blood capillary the way it came?",
+   "stimulus": "lymph-edema-s2",
+   "options": [
+    "Its concentration is higher in tissue than in plasma",
+    "The capillary wall has pumps that push protein out",
+    "Protein outside is broken down before it can return",
+    "It would have to move against its own gradient"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Protein that has leaked out has one road home, and it leads through the lymph vessels.",
+    "options": [
+     "It is lower in tissue: 30 g/L against 70.",
+     "Protein leaks out. It is not pumped.",
+     "Most of it returns whole by way of lymph.",
+     "Right: plasma holds more than twice the concentration, so the net leak is outward."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-8",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The lymph vessels of a limb are blocked. Over the following weeks the swelling gets worse, even though the capillary pressure is normal. What keeps it going?",
+   "stimulus": "lymph-edema-s2",
+   "options": [
+    "The capillary pressure in the limb is rising step by step",
+    "Protein collects in the tissue and holds more and more water",
+    "The blood protein falls, since the limb takes up most of it",
+    "The lymph runs backward from the veins into the swollen limb"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without lymph flow the tissue loses its drain for protein as well as for water. Later the tissue also turns hard and fibrous.",
+    "options": [
+     "The question says that it is normal.",
+     "Right: the pull of the tissue fluid rises and shifts the Starling balance outward.",
+     "One limb does not hold enough to empty the plasma.",
+     "Valves prevent that."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-9",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in the Starling forces explains the swelling of Dee?",
+   "stimulus": "lymph-edema-s3",
+   "options": [
+    "A weaker protein pull in the plasma",
+    "A higher blood pressure in the capillaries",
+    "A weaker protein pull in the tissue",
+    "A higher fluid pressure in the tissue"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Low albumin acts on the whole body, so the swelling is widespread. It can come from a liver that makes too little or kidneys that lose it.",
+    "options": [
+     "Right: albumin is about half of the usual value.",
+     "The venous pressure is normal, so this is unlikely.",
+     "That would keep water in the blood. The low protein in the tissue is a result here.",
+     "This follows from swelling and works against it."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-10",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heart of Eli pumps weakly. How does this lead to swollen legs?",
+   "stimulus": "lymph-edema-s3",
+   "options": [
+    "Too little blood reaches the legs, and hungry cells take up water",
+    "The weak heart sends less protein to the legs than they lose",
+    "Blood backs up in the veins and raises the capillary pressure",
+    "Lymph nodes of the legs swell and press on the lymph vessels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gravity adds to the venous pressure in the legs, so the lowest parts swell first.",
+    "options": [
+     "The fluid is between the cells, not in them.",
+     "Albumin is normal, and the heart does not sort proteins.",
+     "Right: 19 mmHg in the veins is passed on to the capillaries almost in full.",
+     "Nothing in the table points to the nodes."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-11",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The tissue fluid of Fay and of Gus is rich in protein. What is the difference in cause?",
+   "stimulus": "lymph-edema-s3",
+   "options": [
+    "Both have a leaky capillary wall, with hers more so",
+    "Hers is from low albumin and his from venous pressure",
+    "Both have blocked lymph vessels, with his more so",
+    "In her the protein is not removed, and in him it leaks out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High protein in the fluid points to the wall or to the lymph vessels. Low protein points to pressure or to weak plasma pull.",
+    "options": [
+     "Her capillaries are not injured. The drain is gone.",
+     "Both values are normal in both patients.",
+     "An hour after a fall the injury itself is the likely cause.",
+     "Right: her drain is missing, while his injured capillaries let protein through."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-12",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a tissue the usual net filtration pressure is close to zero. Before swelling shows, three changes can push back: tissue pressure can rise by 3 mmHg, tissue protein pull can fall by 5, and faster lymph flow is worth another 6. How far can capillary pressure rise before swelling shows, in mmHg?",
+   "why": {
+    "correct": "The three act together: 3 + 5 + 6 = 14 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      5,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the largest of the three. They add up."
+     },
+     {
+      "value": 4,
+      "why": "A fall in tissue protein pull helps against swelling, so add the 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-13",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tight stocking raises the pressure of the tissue fluid at the ankle from −2 to +16 mmHg. The capillary pressure is 45 mmHg, the protein pull of plasma is 26 and that of the tissue 6, and the reflection coefficient is 1. Write the setup for the net filtration pressure with the stocking. Then give the number.",
+   "why": {
+    "correct": "(45 − 16) − (26 − 6) = 29 − 20 = 9 mmHg. Without the stocking it was 47 − 20 = 27."
+   },
+   "setup": {
+    "answer": "(45 - 16) - (26 - 6)",
+    "mistakes": [
+     {
+      "expr": "(45 + 16) - (26 - 6)",
+      "why": "A positive pressure outside pushes against the wall, so subtract it."
+     },
+     {
+      "expr": "(45 - 16) - (26 + 6)",
+      "why": "The protein pull of the tissue works against that of plasma, so subtract it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "starling",
+      "args": [
+       1,
+       45,
+       16,
+       1,
+       26,
+       6
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 0.3
+    },
+    "units": [
+     "mmHg"
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-14",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The blood pressure in the capillaries of the lung is about 8 mmHg on average. The plasma pulls with about 26 mmHg. How does this protect a person?",
+   "options": [
+    "It pulls water out of the air that is breathed in, so the blood stays full",
+    "It leaves a margin before fluid collects in the lung",
+    "It keeps blood in the lungs for longer, so that it takes up more oxygen",
+    "It closes the gaps in the capillary wall, so that nothing can cross them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lung tissue is not dry: some protein is outside too, and a little fluid leaves all the time. But low pressure and strong lymph flow leave room before trouble starts.",
+    "options": [
+     "Plasma volume does not come from the air.",
+     "Right: the pressure in the lung capillaries can rise a good deal before pulmonary edema sets in.",
+     "The time in the lung depends on the flow and the volume.",
+     "The gaps are open, and lung lymph flows all the time."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-15",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these make swelling more likely? Select all that apply.",
+   "options": [
+    "A clot in a deep vein of the leg",
+    "Arterioles that narrow in the cold",
+    "Raising the legs above the heart",
+    "Histamine released after a bee sting"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Run through the list: capillary pressure, plasma protein, leaky wall, lymph.",
+    "options": [
+     "Right: blood backs up behind it, and capillary pressure rises.",
+     "Not right: capillary pressure falls behind them.",
+     "Not right: venous pressure in the legs falls.",
+     "Right: it widens arterioles and opens gaps in the small venules."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-16",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the lymph system is right? Select all that apply.",
+   "options": [
+    "Lymph is pushed along by the pressure of the left ventricle",
+    "Lymph flow is fixed, whatever the tissue pressure is",
+    "Lymph brings absorbed fat from the gut to the blood",
+    "Lymph vessels let fluid flow both ways, like a sponge"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Three jobs: return fluid and protein, carry fat, and bring samples from the tissue to the lymph nodes.",
+    "options": [
+     "Not right: lymph vessels start with a closed end in the tissue.",
+     "Not right: more tissue fluid means more lymph, up to a limit.",
+     "Right: fat particles are too large for blood capillaries and enter lymph vessels.",
+     "Not right: flaps and valves make it one way."
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-17",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The capillaries of an arm lose 55 mL/h net while its owner digs in a garden. Its lymph vessels could once carry 100 mL/h. Since an operation they can carry 30 at most. How many mL collect in the arm in 40 minutes of digging?",
+   "why": {
+    "correct": "Before the operation nothing would collect. Now 55 − 30 = 25 mL stay behind each hour, and in 40 minutes that is 25 × 40/60 = 17 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        55,
+        30
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        40,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the amount for a whole hour. Take 40/60 of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        55,
+        {
+         "fn": "div",
+         "args": [
+          40,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "Lymph still carries 30 mL/h away. Subtract it first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-lymph-edema-18",
+   "unit": "blood-vessels",
+   "topic": "lymph-edema",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "The protein level tells you whether the wall is intact."
+   },
+   "specific": {
+    "frame": "High venous pressure causes swelling with ___ protein in the fluid. A burn causes swelling with ___ protein. Both begin when more fluid ___ than lymph can carry off.",
+    "slots": {
+     "a": {
+      "label": "High venous pressure",
+      "options": [
+       "little",
+       "a lot of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The wall is healthy, so it holds most protein back."
+      }
+     },
+     "b": {
+      "label": "Burn",
+      "options": [
+       "a lot of",
+       "little"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The wall is damaged and lets protein through."
+      }
+     },
+     "c": {
+      "label": "Start",
+      "options": [
+       "leaves the capillaries",
+       "enters the cells",
+       "enters the arteries"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Edema is fluid between the cells.",
+       "2": "The arteries are upstream of the exchange."
+      }
+     }
+    },
+    "model": "High venous pressure causes swelling with little protein in the fluid. A burn causes swelling with a lot of protein. Both begin when more fluid leaves the capillaries than lymph can carry off."
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "repeated-measures",
+ "hook": "Some people have a resting heart rate near 60, others near 80. If you play them music, the change may be 5 beats. Compare separate groups of people, and that change drowns. Compare each person with themselves, and it stands out.",
+ "prereq": [
+  {
+   "q": "How does a randomized block ANOVA deal with differences between blocks?",
+   "options": [
+    "It takes them out of the error",
+    "It adds them to the treatment effect",
+    "It leaves them in the scatter within groups"
+   ],
+   "correct": 0,
+   "why": "In this topic each person is a block.",
+   "review": "randomized-block-anova"
+  },
+  {
+   "q": "What is a carryover effect?",
+   "options": [
+    "The first treatment still acts during the second",
+    "The patients in one group talk to the other",
+    "The effect is larger than expected"
+   ],
+   "correct": 0,
+   "why": "Random order and breaks between treatments help against it.",
+   "review": "blocking-factorial-designs"
+  }
+ ],
+ "figure": {
+  "figure": "repeated-measures-lines",
+  "caption": "The lines lie far apart, but each one is highest with fast music. Each person is their own comparison."
+ },
+ "chain": [
+  {
+   "cause": "Each person goes through all the conditions",
+   "effect": "every person is a complete block"
+  },
+  {
+   "cause": "You take out the differences between people",
+   "effect": "the error holds just how unevenly people react"
+  },
+  {
+   "cause": "With three or more conditions, some pairs may vary more than others",
+   "effect": "sphericity fails, and the plain p-value is too small"
+  },
+  {
+   "cause": "Data are ordinal or strongly skewed",
+   "effect": "rank inside each person and use the Friedman test"
+  }
+ ],
+ "ideas": [
+  "Same calculation as a block design: error df = $(k - 1)(\\text{subjects} - 1)$.",
+  "Sphericity: the differences between each pair of conditions have equal variances. If not, use the Greenhouse-Geisser line.",
+  "Friedman: rank within each subject, then compare the rank sums with chi-square, df = $k - 1$.",
+  "Random order protects you from effects of practice, tiredness and time."
+ ],
+ "misconception": {
+  "wrong": "Ten people measured three times give 30 independent values.",
+  "right": "They give <b>10</b> independent units. Three values from one person resemble each other, and the analysis has to know it."
+ },
+ "check": [
+  "bst-repeated-measures-1",
+  "bst-repeated-measures-2",
+  "bst-repeated-measures-3",
+  "bst-repeated-measures-4",
+  "bst-repeated-measures-8",
+  "bst-repeated-measures-9",
+  "bst-repeated-measures-14",
+  "bst-repeated-measures-16"
+ ],
+ "summary": "When the same subjects meet every condition, treat each subject as a block. Repeated measures ANOVA takes out the differences between people and tests the conditions against a smaller error. With three or more conditions, check sphericity or use the corrected p-value. The Friedman test does the same job with ranks."
+}

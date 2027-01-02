@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "light-pigments-s1": {
+   "kind": "quantitative",
+   "title": "Pigments from three water plants",
+   "text": "A biologist takes one pigment from each of three organisms and measures which wavelengths it absorbs best. For reference: blue is about 450 to 495 nm, green 495 to 570 nm, yellow 570 to 590 nm, orange 590 to 620 nm and red 620 to 750 nm.",
+   "source": "Published absorption peaks (chlorophylls in ether or acetone); they shift by several nm inside a living cell",
+   "table": {
+    "caption": "Peaks of three pigments",
+    "cols": [
+     "Pigment",
+     "Found in",
+     "Absorbs best at (nm)"
+    ],
+    "rows": [
+     [
+      "Chlorophyll a",
+      "Pondweed",
+      "430 and 662"
+     ],
+     [
+      "Chlorophyll b",
+      "Pondweed",
+      "453 and 642"
+     ],
+     [
+      "Phycoerythrin",
+      "A red alga",
+      "565"
+     ]
+    ]
+   }
+  },
+  "light-pigments-s2": {
+   "kind": "quantitative",
+   "title": "Basil under five lamps",
+   "text": "A grower keeps basil seedlings under lamps of a single color. All lamps give the same number of photons each second, and all other conditions are the same. The rate of photosynthesis is measured by the CO<sub>2</sub> that the leaves take up.",
+   "invented": true,
+   "table": {
+    "caption": "CO₂ uptake under each lamp (invented data for practice)",
+    "cols": [
+     "Lamp (nm)",
+     "CO₂ taken up (µmol per m² each second)"
+    ],
+    "rows": [
+     [
+      "450 (blue)",
+      "7.8"
+     ],
+     [
+      "500 (blue-green)",
+      "6.0"
+     ],
+     [
+      "550 (green)",
+      "5.2"
+     ],
+     [
+      "660 (red)",
+      "10.0"
+     ],
+     [
+      "730 (far-red)",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "light-pigments-s3": {
+   "kind": "quantitative",
+   "title": "Dots on a strip of paper",
+   "text": "A student crushes a maple leaf in July and another from the same tree in October. The pigments travel up a strip of paper with a solvent and separate into bands. The size of each band is given relative to the July chlorophyll a band.",
+   "invented": true,
+   "table": {
+    "caption": "Size of each pigment band (invented data for practice)",
+    "cols": [
+     "Band",
+     "July",
+     "October"
+    ],
+    "rows": [
+     [
+      "Chlorophyll a (blue-green)",
+      "1.00",
+      "0.06"
+     ],
+     [
+      "Chlorophyll b (yellow-green)",
+      "0.35",
+      "0.02"
+     ],
+     [
+      "Carotenoids (yellow and orange)",
+      "0.30",
+      "0.24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-light-pigments-1",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a leaf look green?",
+   "options": [
+    "Its pigments absorb green light least, so more of it reaches your eye",
+    "Its pigments absorb green light and give it off again a little later, day and night",
+    "Green light is the color that its pigments use most for making sugar",
+    "The oxygen that it gives off has a pale green color"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Absorbed colors are missing from what you see. Reflected and passing colors are what you see.",
+    "options": [
+     "Right: the color you see is the light that is left.",
+     "They absorb green weakly, and a leaf does not glow green in the dark.",
+     "It is the color absorbed least, so it is used least by each layer of pigment.",
+     "Oxygen gas has no color."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-2",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where in the chloroplast is chlorophyll found?",
+   "options": [
+    "In the outer membrane, facing the cytosol",
+    "Dissolved in the fluid of the stroma",
+    "In the membranes of the thylakoids",
+    "On the DNA in the center"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The light is caught in the thylakoid membranes. The sugar is built in the stroma around them.",
+    "options": [
+     "The outer envelope has no chlorophyll.",
+     "Chlorophyll is mostly nonpolar and does not dissolve in water.",
+     "Right: it is held there by proteins.",
+     "Chloroplasts have DNA, but it holds no pigment."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-3",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the red alga look red?",
+   "stimulus": "light-pigments-s1",
+   "options": [
+    "Its pigment absorbs red light best and holds on to it",
+    "Its pigment absorbs green light and leaves red",
+    "Its pigment turns green light into red heat and gives it off",
+    "Its pigment is found in red water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look up what is absorbed, then ask what is left over.",
+    "options": [
+     "A pigment that absorbs red light would not look red.",
+     "Right: 565 nm is at the edge of green. Red passes or is reflected.",
+     "Heat has no color that the eye can see at these temperatures.",
+     "The water it lives in is not red."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-4",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In clear seawater, red light is gone within about ten meters, while green and blue light go deeper. Which organism can use the light at 30 m best?",
+   "stimulus": "light-pigments-s1",
+   "options": [
+    "Pondweed, because chlorophyll a has a strong peak at 662 nm in the red",
+    "Pondweed, because chlorophyll b absorbs green light best",
+    "Both equally, because light has the same energy at any depth and color",
+    "The red alga, because its pigment absorbs green light"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare two lists: the light that arrives and the light that is absorbed.",
+    "options": [
+     "That is red light, which does not reach 30 m.",
+     "Its peaks are at 453 and 642 nm. Neither is green.",
+     "Photons of different wavelengths carry different energy, and different ones reach the depth.",
+     "Right: a pigment helps only if its light is there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-5",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The energy of a photon is proportional to 1 ÷ wavelength. How many times more energy does a photon of 430 nm carry than one of 662 nm?",
+   "stimulus": "light-pigments-s1",
+   "why": {
+    "correct": "Shorter waves carry more energy: $\\frac{662}{430} = 1.54$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      662,
+      430
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        430,
+        662
+       ]
+      },
+      "why": "That is upside down. The shorter wavelength has the higher energy."
+     },
+     {
+      "value": 232,
+      "why": "That is the difference in nm. Divide to compare energies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-6",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What wavelength would a photon need to carry exactly twice the energy of one at 662 nm?",
+   "stimulus": "light-pigments-s1",
+   "why": {
+    "correct": "Twice the energy means half the wavelength: $\\frac{662}{2} = 331$ nm. That is ultraviolet, which the eye cannot see."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      662,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1324,
+      "why": "Doubling the wavelength halves the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-7",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of graph would these numbers make?",
+   "stimulus": "light-pigments-s2",
+   "options": [
+    "An absorption spectrum, since it shows light being taken in by a pigment",
+    "A growth curve, since the basil gets taller and heavier during the test under the lamps",
+    "An action spectrum, since it shows how well each color drives the process",
+    "A survivorship curve, since each lamp has its own plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Absorption tells you what is caught. Action tells you what it achieves.",
+    "options": [
+     "No absorption was measured here. The result is a rate of photosynthesis.",
+     "Height was not measured.",
+     "Right: wavelength on one axis, rate of photosynthesis on the other.",
+     "No deaths were counted."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-8",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the rate under green light as a percentage of the rate under red light?",
+   "stimulus": "light-pigments-s2",
+   "why": {
+    "correct": "$\\frac{5.2}{10.0} = 52\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5.2,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is how much lower it is. The question asks for the rate itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-9",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chlorophyll in a test tube absorbs very little at 550 nm, yet the leaf reaches about half of its best rate there. Which explanation fits best?",
+   "stimulus": "light-pigments-s2",
+   "options": [
+    "Green light bounces around inside a thick leaf and gets many chances to be absorbed",
+    "Green photons carry more energy than blue photons, so fewer of them are needed",
+    "Green light is turned into red light by the surface of the leaf before it enters",
+    "Green light opens the leaf so wide that it no longer needs a pigment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A leaf is not a thin film of pigment. \"Plants do not use green light\" is a common overstatement.",
+    "options": [
+     "Right: carotenoids catch little at 550 nm, but a leaf has many layers of chlorophyll, and small chances add up.",
+     "Green has a longer wavelength than blue, so each photon carries less.",
+     "Leaves do not change green light into red light.",
+     "Without absorption by a pigment, light cannot drive the reactions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-10",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The grower wants a new lamp that gives the most photosynthesis for the same number of photons. Which plan do the data support?",
+   "stimulus": "light-pigments-s2",
+   "options": [
+    "Far-red light, because it has the longest wavelength",
+    "Red light, because it gives the highest rate",
+    "Green light, because leaves are green themselves",
+    "Blue light, because each blue photon carries the most energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the column that answers the question. Here it is the uptake of CO<sub>2</sub>.",
+    "options": [
+     "The rate at 730 nm is almost zero.",
+     "Right: 10.0 is the highest. Growers often add some blue, which shapes the plant.",
+     "Leaves look green because they absorb it least.",
+     "Extra energy in a blue photon is lost as heat. The rate is what counts here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-11",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the data say about the yellow color of the October leaf?",
+   "stimulus": "light-pigments-s3",
+   "options": [
+    "New yellow pigment was made in the fall",
+    "Chlorophyll a turned into carotenoids",
+    "The leaf kept its chlorophyll but lost most of its water",
+    "The yellow pigments were there in July but hidden"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Red fall color is a different story: many trees make a red pigment, anthocyanin, in the fall.",
+    "options": [
+     "The carotenoid band did not grow. It fell a little.",
+     "Then the carotenoid band would have become much larger.",
+     "The chlorophyll bands nearly disappeared.",
+     "Right: chlorophyll broke down and the carotenoids could be seen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-12",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did chlorophyll b fall from July to October?",
+   "stimulus": "light-pigments-s3",
+   "why": {
+    "correct": "$\\frac{0.35 - 0.02}{0.35} = 94\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.35,
+          0.02
+         ]
+        },
+        0.35
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is the drop as a share of the July chlorophyll a band. Divide by the July value of chlorophyll b."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.02,
+          0.35
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-13",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutant plants without carotenoids can be grown in dim light but turn white and die in bright light. What does this tell you?",
+   "stimulus": "light-pigments-s3",
+   "options": [
+    "Carotenoids protect chlorophyll from damage by too much light",
+    "Carotenoids are the pigments that make most of the sugar in bright light",
+    "Carotenoids keep water from leaving the leaf in bright light",
+    "Carotenoids give the plant its supply of carbon dioxide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a green leaf the yellow pigments have two jobs: passing on some light energy and guarding against too much.",
+    "options": [
+     "Right: they take up extra energy and release it as harmless heat.",
+     "The mutants make sugar well enough in dim light.",
+     "That is the job of the waxy layer and the stomata.",
+     "Carbon dioxide comes from the air."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-14",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tree gains 100 kg of dry wood over several years. Where did most of that mass come from?",
+   "options": [
+    "From minerals that its roots took from the soil",
+    "From carbon dioxide in the air",
+    "From sunlight that was changed into matter",
+    "From food that its leaves took from the soil"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wood is mostly cellulose and other molecules built from sugar, and the sugar is built from air and water.",
+    "options": [
+     "Minerals are needed, but they make up only a few percent of the dry mass.",
+     "Right: the carbon and most of the oxygen in wood come from CO<sub>2</sub>. The hydrogen comes from water.",
+     "Light brings energy, not atoms.",
+     "Plants make their own sugar. Soil does not feed them sugar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-15",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these pass through open stomata of a leaf in sunlight? Select all that apply.",
+   "options": [
+    "CO<sub>2</sub>, moving in",
+    "Sugar, moving out",
+    "O<sub>2</sub>, moving out",
+    "Water vapor, moving out",
+    "Chlorophyll, moving out",
+    "Minerals, moving in"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "One set of pores for all three gases. That causes trouble on dry days, as a later topic shows.",
+    "options": [
+     "Right: the cells use it up, so it diffuses in.",
+     "Not this one. Sugar travels in the veins.",
+     "Right: it is made in the light and diffuses out.",
+     "Right: this is the price of letting CO<sub>2</sub> in.",
+     "Not this one. It stays in the membranes of the chloroplast.",
+     "Not this one. They enter through the roots."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-16",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these statements about light is true? Select all that apply.",
+   "options": [
+    "Red light has a shorter wavelength than blue light",
+    "A photon of green light carries more energy than one of violet light",
+    "A photon with a shorter wavelength carries more energy",
+    "Visible light covers most of the wavelengths that the sun and stars give off"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Short waves, strong photons.",
+    "options": [
+     "Not true. Red is about 700 nm and blue about 450 nm.",
+     "Not true. Violet has the shorter wavelength, so its photons carry more.",
+     "Right: energy goes up as wavelength goes down.",
+     "Not true. It is a narrow band, from about 380 to 750 nm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-light-pigments-17",
+   "unit": "photosynthesis",
+   "topic": "light-pigments",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of a CO<sub>2</sub> molecule into a leaf.",
+   "why": {
+    "correct": "Pore, cell, chloroplast, stroma. Each is inside the one before, after the pore."
+   },
+   "specific": {
+    "frame": "It enters through a ___, crosses the air spaces to a ___ cell, and is used in the ___ of a chloroplast.",
+    "slots": {
+     "a": {
+      "label": "Way in",
+      "options": [
+       "stoma",
+       "vein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Veins carry water and sugar, not gas from the air."
+      }
+     },
+     "b": {
+      "label": "Cell",
+      "options": [
+       "mesophyll",
+       "root hair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Root hairs are in the soil. They take in water."
+      }
+     },
+     "c": {
+      "label": "Place in the chloroplast",
+      "options": [
+       "stroma",
+       "thylakoid space"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Light energy is caught at the thylakoids. The CO₂ is built into sugar in the fluid outside them."
+      }
+     }
+    },
+    "model": "It enters through a stoma, crosses the air spaces to a mesophyll cell, and is used in the stroma of a chloroplast."
+   }
+  }
+ ]
+}

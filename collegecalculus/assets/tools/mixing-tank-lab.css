@@ -1,0 +1,36 @@
+/* Mixing Tank Lab (collegecalculus/assets/tools/mixing-tank-lab.js). OWNED BY THIS TOOL ONLY.
+   Green: salt coming in. Orange: salt leaving. Violet: the amount in the tank. */
+.mt-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .mt-stage{flex:1;}
+.mt-stage [hidden]{display:none !important;}
+.mt-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#C4D5DC;font-family:var(--font-ui);}
+:root[data-theme="dark"] .mt-scene{background:#121D24;}
+.mt-size{transition:none !important;position:absolute;left:0;top:0;pointer-events:none;}
+.mt-cv{position:absolute;left:0;top:0;display:block;touch-action:pan-y pinch-zoom;}
+.mt-bar{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:8px;z-index:3;pointer-events:none;} .mt-bar>*{pointer-events:auto;}
+.mt-sel,.mt-ib,.mt-run{box-sizing:border-box;height:44px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.mt-sel{padding:0 12px 0 15px;cursor:pointer;color-scheme:light;max-width:100%;}
+.mt-ib{display:inline-flex;align-items:center;justify-content:center;width:44px;flex:none;margin:0;padding:0;cursor:pointer;touch-action:manipulation;} .mt-ib svg{width:21px;height:21px;}
+.mt-run{display:inline-flex;align-items:center;gap:8px;margin:0 0 0 auto;padding:0 18px 0 14px;cursor:pointer;touch-action:manipulation;white-space:nowrap;background:#54475C;border-color:#2F2436;color:#fff;} .mt-run svg{width:16px;height:16px;} .mt-run:hover{background:#41354A;}
+.mt-ib:hover:not(:disabled){background:#E6EEF3;} .mt-ib:disabled{color:#66757F;cursor:default;}
+.mt-sel:focus-visible,.mt-ib:focus-visible,.mt-run:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.mt-scene .mt-knob{--white:#fff;--card:#fff;--cink:#5B3FA8;} .mt-scene .mt-time{--white:#fff;--card:#fff;--cink:#33505F;}
+:root[data-theme="dark"] .mt-scene .tk2-dot{background:#fff;}
+/* the three taps */
+.mt-taps{flex:none;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;}
+.mt-tap{display:flex;align-items:center;gap:8px;font:800 14.5px/1.2 var(--font-ui);color:var(--ink);} .mt-tap .mt-v{min-width:84px;text-align:center;font-weight:900;white-space:nowrap;}
+.mt-st{box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:2px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);font:900 20px/1 var(--font-ui);cursor:pointer;touch-action:manipulation;} .mt-st:hover:not(:disabled){border-color:var(--cink);} .mt-st:disabled{opacity:.4;cursor:default;} .mt-st:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.mt-in .mt-n{color:#1B6E3C;} .mt-out .mt-n{color:#A8480A;} :root[data-theme="dark"] .mt-in .mt-n{color:#7FE0A4;} :root[data-theme="dark"] .mt-out .mt-n{color:#FFB077;}
+.mt-why{flex:none;min-height:66px;} .mt-why .is-in{--cz-ink:#1B6E3C;} .mt-why .is-out{--cz-ink:#A8480A;}
+:root[data-theme="dark"] .mt-why .is-in{--cz-ink:#7FE0A4;} :root[data-theme="dark"] .mt-why .is-out{--cz-ink:#FFB077;}
+.mt-form{font:700 17px/1.6 var(--font-ui);color:var(--ink);} .mt-form math{font-size:1.25em;}
+.mt-ref p{margin:0 0 10px;} .mt-ref h3{margin:16px 0 8px;}
+/* With motion off the site gives everything a very short transition, so the kit measures these one frame late. */
+.mt-scene .tk2-cue,.mt-scene .tk2-tag,.mt-scene .tk2-knob{transition:none !important;}
+@media (min-width:1000px){ .ls-root .mt-scene{min-height:400px;} }
+@media (max-width:640px){
+  .mt-scene{border-radius:14px;min-height:0;} .mt-bar{left:7px;right:7px;gap:6px;} .mt-from{min-width:0;flex:0 1 auto;} .mt-sel{max-width:172px;padding:0 2px 0 11px;font-size:14px;} .mt-run{padding:0 13px 0 10px;font-size:14px;gap:6px;}
+  .mt-taps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:end;} .mt-tap{display:grid;grid-template-columns:44px 44px;justify-content:center;justify-items:center;gap:3px;font-size:13px;text-align:center;} .mt-tap .mt-n,.mt-tap .mt-v{grid-column:1 / -1;min-width:0;} .mt-tap .mt-v{order:1;} .mt-tap .mt-st{order:2;}
+  .mt-form{font-size:16px;}
+}
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root .mt-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

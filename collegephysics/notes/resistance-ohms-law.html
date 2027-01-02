@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resistance, resistivity… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Put 6 V across a resistor and 0.30 A flows. Put 3 V across it and you get 0.15 A.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/resistance-ohms-law.html">
+<meta property="og:title" content="Resistance, resistivity… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Put 6 V across a resistor and 0.30 A flows. Put 3 V across it and you get 0.15 A.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/resistance-ohms-law.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/resistance-ohms-law.html#reading",
+      "name": "Resistance, resistivity and Ohm's law",
+      "url": "https://levlprep.com/collegephysics/notes/resistance-ohms-law.html",
+      "description": "Put 6 V across a resistor and 0.30 A flows. Put 3 V across it and you get 0.15 A.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "resistance resistivity and ohm's law explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Current and circuits",
+          "item": "https://levlprep.com/collegephysics/chapters/electric-circuits.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Resistance, resistivity and Ohm's law: notes",
+          "item": "https://levlprep.com/collegephysics/notes/resistance-ohms-law.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="resistance-ohms-law" data-unit="electric-circuits">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/electric-circuits.html">Current and circuits</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Resistance, resistivity and Ohm's law: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.2</p>
+<h1 class="deck bk-title" id="r3Title">Resistance, resistivity <span>and Ohm's law</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=resistance-ohms-law">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/resistance-ohms-law.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="resistance-ohms-law">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/electric-potential.html"><span class="bk-toc-n">17</span>Electric potential and capacitance</a>
+    <a class="bk-toc-chap" href="../chapters/electric-circuits.html"><span class="bk-toc-chap-n">18</span><span><b>Current and circuits</b><small>8 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="electric-circuits"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="current-drift"><a href="current-drift.html"><span class="bk-toc-n">18.1</span>Electric current</a></li><li class="current" data-toc-t="resistance-ohms-law"><a href="#main" aria-current="page"><span class="bk-toc-n">18.2</span>Resistance, resistivity and Ohm's law</a><div class="bk-toc-onpage"><p>On this page</p><a href="#volts-for-each-amp">Volts for each amp</a><a href="#ohm-s-law">Ohm's law</a><a href="#shape-and-material">Shape and material</a><a href="#temperature">Temperature</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="electric-power"><a href="electric-power.html"><span class="bk-toc-n">18.3</span>Electric power and energy</a></li><li data-toc-t="series-parallel"><a href="series-parallel.html"><span class="bk-toc-n">18.4</span>Series and parallel resistors</a></li><li data-toc-t="kirchhoffs-rules"><a href="kirchhoffs-rules.html"><span class="bk-toc-n">18.5</span>Kirchhoff's rules</a></li><li data-toc-t="emf-internal-resistance"><a href="emf-internal-resistance.html"><span class="bk-toc-n">18.6</span>Emf and internal resistance</a></li><li data-toc-t="rc-circuits"><a href="rc-circuits.html"><span class="bk-toc-n">18.7</span>RC circuits</a></li><li data-toc-t="nerve-electricity-safety"><a href="nerve-electricity-safety.html"><span class="bk-toc-n">18.8</span>Electricity in nerves and electrical safety</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/magnetism.html"><span class="bk-toc-n">19</span>Magnetism</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Put 6 V across a <span class="gl" tabindex="0" data-c="resistor">resistor</span> and 0.30 A flows. Put 3 V across it and you get 0.15 A. <a class="gl" href="../notes/electric-potential-voltage.html" data-c="volt">Volts</a> and <a class="gl" href="../notes/current-drift.html" data-c="ampere">amps</a> go up and down together, and their ratio stays at 20 volts for each amp.</p>
+
+<h2 id="volts-for-each-amp">Volts for each amp</h2>
+<p>That ratio is the <b><span class="gl" tabindex="0" data-c="electrical-resistance">electrical resistance</span></b> <i>R</i> of the object:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mi>V</mi><mi>I</mi></mfrac><mspace width="2em"></mspace><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">R = \frac{V}{I} \qquad V = IR</annotation></semantics></math></p>
+<p>The unit is the <b><span class="gl" tabindex="0" data-c="ohm-unit">ohm</span></b> (Ω, the Greek letter omega): 1 Ω = 1 V/A. In this chapter <i>V</i> with no other mark is the <a class="gl" href="../notes/electric-potential-voltage.html" data-c="potential-difference">voltage</a> <i>across</i> the part, the difference between its two ends. The current <i>I</i> goes <i>through</i> the part.</p>
+<p>A part that is made to have a certain resistance is a <b>resistor</b>.</p>
+
+<h2 id="ohm-s-law">Ohm's law</h2>
+<p>You can always work out <i>V</i>/<i>I</i>. The question is whether you get the same number at every voltage. If so, the part obeys <b><span class="gl" tabindex="0" data-c="ohms-law">Ohm's law</span></b>, and its graph of current against voltage is a straight line through zero. Metals do this as long as their temperature is steady.</p>
+<figure id="fig-graph"  class="cph-figure"><div class="cph-figimg" data-fig="resistance-ohms-law-graph"><img src="../figures/resistance-ohms-law-graph.svg" alt="A graph of current against voltage. Part 1 is a straight line through zero that reaches 0.10 amps at 2 volts, 0.20 amps at 4 volts and 0.30 amps at 6 volts. Part 2 rises steeply at first and then bends over, with 0.16 amps at 2 volts, 0.24 amps at 4 volts and 0.30 amps at 6 volts." width="640" height="448" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Part 1 obeys Ohm's law. Part 2, a lamp, does not: its filament heats up, and its resistance rises. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Lamps, batteries and nerve membranes do not follow Ohm's law. For them, <i>R</i> = <i>V</i>/<i>I</i> gives the resistance at one voltage only.</p>
+
+<h2 id="shape-and-material">Shape and material</h2>
+<p>A wire twice as long has twice the resistance, because electrons meet twice as many obstacles. A wire with twice the cross section has half the resistance, because there is twice the room.</p>
+<figure id="fig-shape"  class="cph-figure"><div class="cph-figimg" data-fig="resistance-ohms-law-shape"><img src="../figures/resistance-ohms-law-shape.svg" alt="Three copper wires drawn to scale. The first has length L and cross section A, and resistance R. The second is twice as long and has resistance 2R. The third has twice the cross section and has resistance one half R." width="640" height="426" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Three wires of the same copper. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>L</mi></mrow><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">R = \frac{\rho L}{A}</annotation></semantics></math></p>
+<p>The Greek letter ρ (rho) is the <b><span class="gl" tabindex="0" data-c="resistivity">resistivity</span></b> of the material, in Ω·m. You used the same letter for density, so check which one is meant. Resistance belongs to an object. Resistivity belongs to a material.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Material</th><th>Resistivity at 20 °C (Ω·m)</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Copper</td><td>1.7 × 10<sup>−8</sup></td><td>Wires</td></tr>
+<tr><td>Tungsten</td><td>5.6 × 10<sup>−8</sup></td><td>Lamp filaments</td></tr>
+<tr><td>Nichrome</td><td>1.0 × 10<sup>−6</sup></td><td>Heaters</td></tr>
+<tr><td>Body fluids, roughly</td><td>1</td><td>Nerve signals</td></tr>
+<tr><td>Hard rubber</td><td>10<sup>13</sup> to 10<sup>16</sup></td><td>Protection</td></tr>
+</tbody>
+</table></div>
+<p>Few properties of matter cover such a range: more than 20 powers of ten from copper to rubber.</p>
+<div class="worked">
+<p><b>Worked problem: a long extension cord.</b> A cord has two copper wires, each 15 m long with a radius of 0.65 mm. A tool draws 11 A. How much voltage is lost along the cord?</p>
+<p><b>1. Length.</b> The current goes out and back, so <math class="cph-m"><semantics><mrow><mi>L</mi><mo>=</mo><mn>30</mn><mspace width="0.25em"></mspace><mtext>m</mtext></mrow><annotation encoding="application/x-tex">L = 30\ \text{m}</annotation></semantics></math>.</p>
+<p><b>2. Area.</b> <math class="cph-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>π</mi><mo stretchy="false">(</mo><mn>0.65</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>m</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \pi(0.65 \times 10^{-3}\ \text{m})^2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.33</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow></msup><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 1.33 \times 10^{-6}\ \text{m}^2</annotation></semantics></math>.</p>
+<p><b>3. Resistance.</b> <math class="cph-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1.72</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn></mrow></msup><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi><mtext>·m</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>30</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo></mrow><mrow><mn>1.33</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow></msup><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(1.72 \times 10^{-8}\ \Omega\text{·m})(30\ \text{m})}{1.33 \times 10^{-6}\ \text{m}^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.39</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">= 0.39\ \Omega</annotation></semantics></math>.</p>
+<p><b>4. Voltage lost.</b> <math class="cph-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">= IR</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>11</mn><mspace width="0.25em"></mspace><mtext>A</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.39</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (11\ \text{A})(0.39\ \Omega)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>4.3</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><annotation encoding="application/x-tex">= 4.3\ \text{V}</annotation></semantics></math>. From a 120 V outlet the tool gets about 116 V.</p>
+</div>
+
+<h2 id="temperature">Temperature</h2>
+<p>When a metal warms up, its atoms shake more and electrons bump into them more often. Over a moderate range the resistivity grows in a straight line:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi mathvariant="normal">Δ</mi><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho = \rho_0(1 + \alpha\Delta T)</annotation></semantics></math></p>
+<p>α is the <b><span class="gl" tabindex="0" data-c="temperature-coefficient-resistivity">temperature coefficient of resistivity</span></b>. For most pure metals it is near 0.004 for each °C, so 100 °C of warming adds about 40%. If you ignore the tiny change in shape, <i>R</i> follows the same equation. Silicon and similar materials do the opposite: heat frees more carriers, and they resist less.</p>
+<div class="worked">
+<p><b>Worked problem: a thermometer made of wire.</b> A platinum wire has 100.0 Ω at 0 °C and 113.7 Ω on a patient's skin. For platinum near these temperatures α = 3.9 × 10<sup>−3</sup> for each °C, measured from 0 °C. What is the temperature?</p>
+<p><b>1. Equation.</b> <math class="cph-m"><semantics><mrow><mn>113.7</mn><mo>=</mo><mn>100.0</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi mathvariant="normal">Δ</mi><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">113.7 = 100.0(1 + \alpha\Delta T)</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>α</mi><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mn>0.137</mn></mrow><annotation encoding="application/x-tex">\alpha\Delta T = 0.137</annotation></semantics></math>.</p>
+<p><b>2. Solve.</b> <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>0.137</mn><mrow><mn>3.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.137}{3.9 \times 10^{-3}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>35</mn><mspace width="0.25em"></mspace><mtext>°C</mtext></mrow><annotation encoding="application/x-tex">= 35\ \text{°C}</annotation></semantics></math>.</p>
+<p><b>3. Read it.</b> Starting from 0 °C, the reading is 35 °C. With only two digits in α, the answer is good to about a degree. Real instruments use a more exact value.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using mm² as if it were m².</b> 1 mm² = 10<sup>−6</sup> m².</li>
+<li><b>Taking the slope of the wrong graph.</b> With <i>I</i> on the vertical axis, the slope is 1/<i>R</i>.</li>
+<li><b>Reading <i>V</i> = <i>IR</i> as "voltage causes resistance".</b> It does not.</li>
+<li><b>Forgetting that a cord has two wires.</b></li>
+<li><b>Mixing up current and voltage words.</b> Current goes <i>through</i>. Voltage is <i>across</i>.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:resistance-ohms-law">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="current-drift.html"><span>&larr; Previous topic</span><b>Electric current</b></a><a class="tb-chapter-link next" href="electric-power.html"><span>Next topic &rarr;</span><b>Electric power and energy</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/resistance-ohms-law.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:resistance-ohms-law">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

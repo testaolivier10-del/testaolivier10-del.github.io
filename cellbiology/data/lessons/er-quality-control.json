@@ -1,0 +1,72 @@
+{
+ "topic": "er-quality-control",
+ "hook": "In most people with cystic fibrosis, at least one copy of the CFTR gene lacks the code for a single amino acid. The channel it makes could still work a little. It hardly gets the chance, because the ER inspects it, holds it back and has it destroyed.",
+ "prereq": [
+  {
+   "q": "What does ubiquitin on a protein often mean?",
+   "options": [
+    "Send it to the proteasome",
+    "Send it to the nucleus",
+    "Add sugars to it"
+   ],
+   "correct": 0,
+   "why": "The same tag is used for proteins that come out of the ER.",
+   "review": "proteasome"
+  },
+  {
+   "q": "Which mark shows that a protein has been inside the ER?",
+   "options": [
+    "A block of sugars on an asparagine",
+    "A tail of ubiquitin",
+    "A patch of lysines"
+   ],
+   "correct": 0,
+   "why": "The ER also uses these sugars to follow folding.",
+   "review": "er-translocation"
+  }
+ ],
+ "figure": {
+  "figure": "er-quality-control-paths",
+  "caption": "A glucose marks proteins that are not ready."
+ },
+ "chain": [
+  {
+   "cause": "A new protein enters the ER",
+   "effect": "BiP and calnexin hold it while it folds"
+  },
+  {
+   "cause": "It folds",
+   "effect": "it is let go and moves on to the Golgi"
+  },
+  {
+   "cause": "It keeps failing",
+   "effect": "it is moved to the cytosol, tagged and broken down: ERAD"
+  },
+  {
+   "cause": "Too many unfolded proteins build up",
+   "effect": "sensors slow translation and turn on genes for help: the UPR"
+  }
+ ],
+ "ideas": [
+  "<b>Helpers:</b> BiP (an Hsp70), calnexin (reads one glucose), and enzymes that form and swap disulfide bonds.",
+  "<b>ERAD:</b> out through the membrane, ubiquitin, proteasome.",
+  "<b>UPR sensors:</b> IRE1 (splices XBP1 mRNA), PERK (slows translation), ATF6 (is cut and goes to the nucleus).",
+  "<b>Tunicamycin</b> blocks N-linked sugars and so causes ER stress.",
+  "A mutant may be able to work and still be lost, because it fails inspection."
+ ],
+ "misconception": {
+  "wrong": "A mutant protein that never reaches the cell surface must have lost its function.",
+  "right": "It may only fold slowly. If a lower temperature or a drug helps it past inspection, it can work at the surface."
+ },
+ "check": [
+  "cel-er-quality-control-1",
+  "cel-er-quality-control-2",
+  "cel-er-quality-control-4",
+  "cel-er-quality-control-5",
+  "cel-er-quality-control-8",
+  "cel-er-quality-control-9",
+  "cel-er-quality-control-12",
+  "cel-er-quality-control-14"
+ ],
+ "summary": "The ER lets out proteins that have folded and holds back those that have not. Calnexin and BiP give them more chances. Proteins that keep failing go back to the cytosol and to the proteasome. When unfolded protein builds up, the UPR lowers the load and adds help, and if that fails the cell may die."
+}

@@ -1,0 +1,475 @@
+{
+ "id": "frq-rotation-cheetah-tail",
+ "type": "problem",
+ "points": 8,
+ "title": "How a cheetah turns with its tail",
+ "units": [
+  "rotation"
+ ],
+ "topics": [
+  "angular-momentum",
+  "moment-of-inertia",
+  "rotational-kinematics"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "How a cheetah turns with its tail",
+  "invented": true,
+  "text": "At full speed a cheetah has all four feet off the ground for part of each stride. To roll its body into a turn, it swings its tail the other way. Use a simple model. The body is a solid cylinder that rolls about its long axis, with $I = \\frac{1}{2}MR^2$. The tail is a thin rod that sticks out at a right angle to that axis and turns about one end, with $I = \\frac{1}{3}mL^2$. The feet are off the ground, and at first nothing turns. Ignore drag.",
+  "table": {
+   "caption": "How a cheetah turns with its tail (invented data for practice)",
+   "cols": [
+    "Part",
+    "Mass (kg)",
+    "Size (m)"
+   ],
+   "rows": [
+    [
+     "Body",
+     "45.0",
+     "R = 0.120"
+    ],
+    [
+     "Tail",
+     "1.20",
+     "L = 0.700"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the moment of inertia of the body and of the tail about the long axis of the body.",
+   "rubric": [
+    {
+     "point": "Body: $\\frac{1}{2}(45.0\\text{ kg})(0.120\\text{ m})^2 = 0.324\\text{ kg·m}^2$.",
+     "accept": [
+      "any value from 0.32 to 0.33"
+     ]
+    },
+    {
+     "point": "Tail: $\\frac{1}{3}(1.20\\text{ kg})(0.700\\text{ m})^2 = 0.196\\text{ kg·m}^2$.",
+     "accept": [
+      "0.20 kg·m²"
+     ]
+    }
+   ],
+   "sample": "Body: $I = \\frac{1}{2}MR^2 = \\frac{1}{2}(45.0\\text{ kg})(0.120\\text{ m})^2 = 0.324\\text{ kg·m}^2$. Tail: $I = \\frac{1}{3}mL^2 = \\frac{1}{3}(1.20\\text{ kg})(0.700\\text{ m})^2 = 0.196\\text{ kg·m}^2$. The tail has less than 3% of the mass but well over half the moment of inertia of the body.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1.2,
+         {
+          "fn": "pow",
+          "args": [
+           0.7,
+           2
+          ]
+         }
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "kg·m²",
+     "rel": 0.0234,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1.2,
+           {
+            "fn": "pow",
+            "args": [
+             0.7,
+             2
+            ]
+           }
+          ]
+         },
+         12
+        ]
+       },
+       "why": "That is a rod about its center. The tail turns about its end."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The tail swings at +12.0 rad/s. Find the angular velocity of the body. Name the principle and say why it applies.",
+   "rubric": [
+    {
+     "point": "Conservation of angular momentum, because no outside torque acts about the long axis: the feet are off the ground and gravity acts at the center of mass.",
+     "accept": [
+      "L is zero before and after"
+     ]
+    },
+    {
+     "point": "$\\omega = -\\frac{(0.196)(12.0\\text{ rad/s})}{0.324} = -7.26\\text{ rad/s}$, with the minus sign or \"the other way\".",
+     "accept": [
+      "any value from 7.1 to 7.4 rad/s, opposite to the tail"
+     ]
+    }
+   ],
+   "sample": "With the feet off the ground, no outside torque acts about the long axis, so angular momentum is conserved. It was zero: $0 = (0.196\\text{ kg·m}^2)(12.0\\text{ rad/s}) + (0.324\\text{ kg·m}^2)\\omega$. $\\omega = -7.26\\text{ rad/s}$. The body rolls against the tail.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             -1.2,
+             {
+              "fn": "pow",
+              "args": [
+               0.7,
+               2
+              ]
+             }
+            ]
+           },
+           3
+          ]
+         },
+         12.0
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           45.0
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           0.12,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "rad/s",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               1.2,
+               {
+                "fn": "pow",
+                "args": [
+                 0.7,
+                 2
+                ]
+               }
+              ]
+             },
+             3
+            ]
+           },
+           12.0
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.5,
+             45.0
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             0.12,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "The size is right. The body turns opposite to the tail, so the sign is negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "The swing lasts 0.100 s. Through what angle does the body roll, in degrees?",
+   "rubric": [
+    {
+     "point": "$\\Delta\\theta = \\omega t = 0.726\\text{ rad} = 41.6°$.",
+     "accept": [
+      "any value from 40° to 43°"
+     ]
+    }
+   ],
+   "sample": "$\\Delta\\theta = (7.26\\text{ rad/s})(0.100\\text{ s}) = 0.726\\text{ rad}$. $0.726\\text{ rad} \\times \\frac{180°}{\\pi\\text{ rad}} = 41.6°$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "div",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   1.2,
+                   {
+                    "fn": "pow",
+                    "args": [
+                     0.7,
+                     2
+                    ]
+                   }
+                  ]
+                 },
+                 3
+                ]
+               },
+               12.0
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.5,
+                 45.0
+                ]
+               },
+               {
+                "fn": "pow",
+                "args": [
+                 0.12,
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           0.1
+          ]
+         },
+         180
+        ]
+       },
+       3.141592653589793
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.726,
+         1
+        ]
+       },
+       "why": "That is in radians. Multiply by 180/π."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How much kinetic energy do the body and the tail have together during the swing? Where does it come from?",
+   "rubric": [
+    {
+     "point": "$\\frac{1}{2}(0.196)(12.0)^2 + \\frac{1}{2}(0.324)(7.26)^2 = 14.1 + 8.5 = 22.7\\text{ J}$.",
+     "accept": [
+      "any value from 22 to 23.5 J"
+     ]
+    },
+    {
+     "point": "From work done by the muscles at the base of the tail.",
+     "accept": [
+      "chemical energy in muscle"
+     ]
+    }
+   ],
+   "sample": "$K = \\frac{1}{2}(0.196\\text{ kg·m}^2)(12.0\\text{ rad/s})^2 + \\frac{1}{2}(0.324\\text{ kg·m}^2)(7.26\\text{ rad/s})^2 = 14.1\\text{ J} + 8.5\\text{ J} = 22.7\\text{ J}$. Muscles at the base of the tail do this work. Angular momentum stays zero, but kinetic energy does not.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           0.196
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           12.0,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           0.324
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               0.196,
+               12.0
+              ]
+             },
+             0.324
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           0.196
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           12.0,
+           2
+          ]
+         }
+        ]
+       },
+       "why": "That is the tail alone. The body turns too."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The cheetah stops the swing of its tail before the feet land. What happens to the roll of the body? Is the roll angle lost?",
+   "rubric": [
+    {
+     "point": "The body stops rolling too, since the total angular momentum is still zero. It keeps the angle it has reached.",
+     "accept": [
+      "the body stays tilted"
+     ]
+    }
+   ],
+   "sample": "The total angular momentum is still zero. When the tail stops, the body must stop as well. The body stays at its new angle, about 42° from where it began, and it lands ready to push into the turn."
+  }
+ ]
+}

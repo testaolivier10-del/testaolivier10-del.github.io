@@ -1,0 +1,188 @@
+{
+ "id": "frq-growth-two-tall-cousins",
+ "type": "problem",
+ "points": 9,
+ "title": "Two people with too much growth hormone",
+ "units": [
+  "growth-calcium-bone"
+ ],
+ "topics": [
+  "growth-hormone-igf",
+  "bone-remodeling"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two cousins",
+  "invented": true,
+  "text": "Two invented cousins each have a benign growth of pituitary cells that releases growth hormone all the time. Lev is 11 years old. Mika is 41. Usual growth at age 11 is about 5.5 cm a year.",
+  "table": {
+   "caption": "Two cousins (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Lev",
+    "Mika"
+   ],
+   "rows": [
+    [
+     "Height 18 months ago (cm)",
+     "152.0",
+     "176.0"
+    ],
+    [
+     "Height now (cm)",
+     "169.4",
+     "176.0"
+    ],
+    [
+     "Shoe size",
+     "up by 4",
+     "up by 2 in five years"
+    ],
+    [
+     "IGF-1 (times the upper limit for age)",
+     "2.6",
+     "2.9"
+    ],
+    [
+     "Lowest growth hormone after 75 g of glucose (ng/mL)",
+     "9",
+     "11"
+    ],
+    [
+     "Fasting glucose (mg/dL)",
+     "104",
+     "131"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find Lev's growth rate in cm per year. How many times the usual rate is it?",
+   "rubric": [
+    {
+     "point": "17.4 cm in 1.5 years = 11.6 cm/year.",
+     "accept": [
+      "11.6"
+     ]
+    },
+    {
+     "point": "11.6/5.5 = 2.1 times the usual rate.",
+     "accept": [
+      "about twice"
+     ]
+    }
+   ],
+   "sample": "169.4 − 152.0 = 17.4 cm in 1.5 years, which is 11.6 cm/year. 11.6/5.5 = 2.1, about twice the usual rate.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         169.4,
+         152
+        ]
+       },
+       1.5
+      ]
+     },
+     "prob": false,
+     "unit": "cm/yr",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 17.4,
+       "why": "That is the growth in 18 months. Divide by 1.5 years."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Both have the same hormone excess. Why does Lev get taller and Mika not? Name the structure.",
+   "rubric": [
+    {
+     "point": "Lev still has open growth plates, where cartilage cells divide and make the bone longer.",
+     "accept": [
+      "growth plates are open in Lev"
+     ]
+    },
+    {
+     "point": "Mika's plates turned to bone at the end of puberty, so bones can get thicker but not longer.",
+     "accept": [
+      "closed plates"
+     ]
+    }
+   ],
+   "sample": "Bones get longer only at the growth plates. Lev's are open, and IGF-1 has the cartilage cells divide faster. Mika's plates turned to bone at the end of puberty. New bone can still be added on the surface, so hands, feet and jaw get larger, but the height stays at 176 cm."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain what the glucose test shows.",
+   "rubric": [
+    {
+     "point": "In a healthy person, glucose lowers growth hormone to a very low level.",
+     "accept": [
+      "below about 1 ng/mL"
+     ]
+    },
+    {
+     "point": "In both cousins it stays high, so the release is not under feedback control.",
+     "accept": [
+      "the pituitary cells ignore the signal"
+     ]
+    }
+   ],
+   "sample": "A rise in glucose should turn growth hormone almost off. In the cousins it stays at 9 and 11 ng/mL. The cells of the pituitary growth do not listen to the usual signals, so the release goes on."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Mika's fasting glucose is high. Explain how growth hormone brings this about.",
+   "rubric": [
+    {
+     "point": "Growth hormone frees fatty acids and lowers the response of muscle and liver to insulin.",
+     "accept": [
+      "insulin resistance"
+     ]
+    },
+    {
+     "point": "The beta cells no longer make up for it, so glucose rises.",
+     "accept": [
+      "insulin release falls short of the need"
+     ]
+    }
+   ],
+   "sample": "Growth hormone works against insulin. Fatty acids are freed, muscle takes up less glucose, and the liver goes on making it. For a time, the beta cells answer with more insulin. When they cannot keep up, fasting glucose rises."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Name one drug target, other than the pituitary growth itself, that would lower IGF-1. Say why it would work.",
+   "rubric": [
+    {
+     "point": "For example, block the growth hormone receptor: the liver then gets no signal to make IGF-1. Or use a drug that acts like somatostatin: the pituitary then releases less growth hormone.",
+     "accept": [
+      "the growth hormone receptor",
+      "the somatostatin receptor"
+     ]
+    }
+   ],
+   "sample": "One target is the growth hormone receptor. If it is blocked, the liver gets no message and makes less IGF-1, even though growth hormone stays high. Another is the somatostatin receptor: a drug that acts like somatostatin holds back the release."
+  }
+ ]
+}

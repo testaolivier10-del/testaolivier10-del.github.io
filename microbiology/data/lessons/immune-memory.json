@@ -1,0 +1,71 @@
+{
+ "topic": "immune-memory",
+ "hook": "A person can catch chickenpox once and be protected for decades. Nothing in the blood was standing guard at full strength all that time. The body kept a small group of trained cells and called them up when needed.",
+ "prereq": [
+  {
+   "q": "How does a rare lymphocyte become a large group?",
+   "options": [
+    "It is selected by its antigen and divides",
+    "It fuses with other lymphocytes",
+    "It copies the receptors of its neighbors"
+   ],
+   "correct": 0,
+   "why": "That is clonal selection. This topic is about what the clone leaves behind.",
+   "review": "antigens-lymphocytes"
+  },
+  {
+   "q": "Which part of an antibody sets its class?",
+   "options": [
+    "The constant region",
+    "The variable region",
+    "The epitope"
+   ],
+   "correct": 0,
+   "why": "Keep the tips and change the constant region, and you have a new class with the same target.",
+   "review": "antibodies"
+  }
+ ],
+ "figure": {
+  "figure": "immune-memory-two-responses",
+  "caption": "The same antigen twice. The scale is a log scale, so one line up is ten times more."
+ },
+ "chain": [
+  {
+   "cause": "A first infection selects a few cells",
+   "effect": "a clone grows over a week or more"
+  },
+  {
+   "cause": "B cells mutate and compete in lymph nodes",
+   "effect": "later antibodies bind more tightly"
+  },
+  {
+   "cause": "Most of the clone dies when the infection ends",
+   "effect": "memory cells and some plasma cells stay for years"
+  },
+  {
+   "cause": "The same antigen returns",
+   "effect": "memory cells answer within days, often before you feel ill"
+  }
+ ],
+ "ideas": [
+  "Primary: slow, IgM first, weaker binding. Secondary: fast, large, mostly IgG, tight binding.",
+  "Class switching changes the stem and keeps the target.",
+  "Affinity maturation is mutation plus selection in the variable region.",
+  "Active immunity is made by your own cells and leaves memory. Passive immunity is borrowed and fades."
+ ],
+ "misconception": {
+  "wrong": "Being immune means that the microbe can no longer enter your body.",
+  "right": "It can enter. Memory cells and antibodies then stop it so quickly that you often do not notice."
+ },
+ "check": [
+  "mbi-immune-memory-1",
+  "mbi-immune-memory-2",
+  "mbi-immune-memory-4",
+  "mbi-immune-memory-5",
+  "mbi-immune-memory-7",
+  "mbi-immune-memory-12",
+  "mbi-immune-memory-13",
+  "mbi-immune-memory-14"
+ ],
+ "summary": "A first response is slow and led by IgM. It leaves memory cells, so the same antigen later meets a response that is faster, larger and mostly IgG with tighter binding. Class switching changes the stem, and affinity maturation improves the tips. Active immunity leaves memory. Passive immunity protects at once but fades."
+}

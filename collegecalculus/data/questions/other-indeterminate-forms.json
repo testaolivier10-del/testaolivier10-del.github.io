@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "other-indeterminate-forms-s1": {
+   "kind": "quantitative",
+   "title": "One chance in n",
+   "text": "A machine gives a prize with chance $\\frac{1}{n}$ in each round, and the rounds do not influence each other. You play $n$ rounds. The chance of winning <b>nothing</b> is $q(n) = \\left(1 - \\frac{1}{n}\\right)^n$.",
+   "invented": true,
+   "table": {
+    "caption": "The formula at four values of n (invented data for practice)",
+    "cols": [
+     "$n$",
+     "2",
+     "10",
+     "100",
+     "1,000"
+    ],
+    "rows": [
+     [
+      "$q(n)$",
+      "0.2500",
+      "0.3487",
+      "0.3660",
+      "0.3677"
+     ]
+    ]
+   }
+  },
+  "other-indeterminate-forms-s2": {
+   "kind": "visual",
+   "title": "The x-th root of x",
+   "text": "The graph shows $y = x^{1/x}$ for $x \\gt 0$. Its logarithm is $\\frac{\\ln x}{x}$.",
+   "invented": true,
+   "figure": "other-indeterminate-forms-x-root"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-other-indeterminate-forms-1",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which form does $q(n)$ have as $n \\to \\infty$?",
+   "stimulus": "other-indeterminate-forms-s1",
+   "options": [
+    "$0^0$",
+    "$\\infty^0$",
+    "$1^\\infty$",
+    "No indeterminate form, since the base is less than 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The base pulls the power toward 1, the exponent pulls it toward 0. The table shows a compromise.",
+    "options": [
+     "The base goes to 1, not to 0.",
+     "The base stays below 1.",
+     "Right: the base goes to 1 and the exponent grows without end.",
+     "The base is less than 1 but gets as close to 1 as you like."
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-2",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{n \\to \\infty} \\ln q(n) = \\lim_{n \\to \\infty} \\frac{\\ln(1 - 1/n)}{1/n}$.",
+   "stimulus": "other-indeterminate-forms-s1",
+   "why": {
+    "correct": "The form is $\\frac{0}{0}$. With $u = \\frac{1}{n}$ it is $\\frac{\\ln(1 - u)}{u}$ as $u \\to 0^+$. The rule gives $\\frac{-1/(1 - u)}{1}$, which goes to −1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The derivative of $\\ln(1 - u)$ is $\\frac{-1}{1 - u}$. The chain rule gives the minus sign."
+     },
+     {
+      "value": 0,
+      "why": "Top and bottom both go to 0. Compare how fast."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-3",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{n \\to \\infty} q(n)$. Give the exact value.",
+   "stimulus": "other-indeterminate-forms-s1",
+   "why": {
+    "correct": "The logarithm goes to −1, so $q(n)$ goes to $e^{-1} = \\frac{1}{e} \\approx 0.3679$. The table fits."
+   },
+   "expr": {
+    "answer": "e^(-1)",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "-1",
+      "why": "That is the limit of the logarithm. Raise $e$ to this number."
+     },
+     {
+      "expr": "e",
+      "why": "The logarithm goes to −1, not to 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-4",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You play $3n$ rounds on the same machine, with $n$ very large. What does the chance of winning nothing approach? Give the exact value.",
+   "stimulus": "other-indeterminate-forms-s1",
+   "why": {
+    "correct": "The chance is $\\left(1 - \\frac{1}{n}\\right)^{3n} = (q(n))^3$, which goes to $\\left(e^{-1}\\right)^3 = e^{-3} \\approx 0.05$."
+   },
+   "expr": {
+    "answer": "e^(-3)",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "3e^(-1)",
+      "why": "Three times as many rounds means the third power, not three times the chance."
+     },
+     {
+      "expr": "e^(-1)/3",
+      "why": "The factor 3 is in the exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-5",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to \\infty} x^{1/x}$.",
+   "stimulus": "other-indeterminate-forms-s2",
+   "why": {
+    "correct": "The form is $\\infty^0$. The logarithm $\\frac{\\ln x}{x}$ goes to 0, so the power goes to $e^0 = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the limit of the logarithm. The function itself goes to $e^0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-6",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which $x$ is the highest point? Give the exact value.",
+   "stimulus": "other-indeterminate-forms-s2",
+   "why": {
+    "correct": "The logarithm $\\frac{\\ln x}{x}$ has the derivative $\\frac{1 - \\ln x}{x^2}$, which changes from positive to negative at $x = e$. The function has its peak at the same place."
+   },
+   "expr": {
+    "answer": "e",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "$1 - \\ln x$ is 0 when $\\ln x = 1$, so $x = e$."
+     },
+     {
+      "expr": "e^(1/e)",
+      "why": "That is the height of the peak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-7",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "As $x \\to 0^+$ the graph goes to 0. Which statement is right?",
+   "stimulus": "other-indeterminate-forms-s2",
+   "options": [
+    "The form is $0^0$, so the logarithm rule is needed",
+    "The form is $0^\\infty$, and it is not indeterminate",
+    "The form is $1^\\infty$, and it is indeterminate",
+    "The form is $\\infty^0$, as on the right side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In logarithms: $\\frac{\\ln x}{x}$ goes to $\\frac{-\\infty}{0^+} = -\\infty$, so the power goes to 0.",
+    "options": [
+     "The exponent $\\frac{1}{x}$ goes to $\\infty$, not to 0.",
+     "Right: a base near 0 with a huge exponent. Both pull toward 0.",
+     "The base is $x$, which goes to 0.",
+     "That is the form for large $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-8",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which whole number $n$ is $\\sqrt[n]{n}$ the largest?",
+   "stimulus": "other-indeterminate-forms-s2",
+   "why": {
+    "correct": "The peak is at $e \\approx 2.72$, so the candidates are 2 and 3. $\\sqrt{2} \\approx 1.414$ and $\\sqrt[3]{3} \\approx 1.442$. The largest is at 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      2.718,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Compare: $\\sqrt{2} \\approx 1.414$ and $\\sqrt[3]{3} \\approx 1.442$."
+     },
+     {
+      "value": 1,
+      "why": "$\\sqrt[1]{1} = 1$, which is lower than its neighbors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-9",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these forms is <b>not</b> indeterminate?",
+   "options": [
+    "$0 \\cdot \\infty$",
+    "$\\infty - \\infty$",
+    "$1^\\infty$",
+    "$\\infty + \\infty$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A form is indeterminate when its two parts pull in opposite directions.",
+    "options": [
+     "$x \\cdot \\frac{5}{x}$ and $x^2 \\cdot \\frac{1}{x}$ have this form at 0 and different limits.",
+     "$(x + 3) - x$ and $x^2 - x$ have this form and different limits.",
+     "$\\left(1 + \\frac{a}{n}\\right)^n$ has this form and the limit $e^a$, whatever $a$ is.",
+     "Right: two amounts that grow without end add up to one that does so too."
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-10",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want $\\lim_{x \\to 0^+} x^3\\ln x$. Which first step leads to a quick answer?",
+   "options": [
+    "$\\frac{\\ln x}{x^{-3}}$",
+    "$\\frac{x^3}{1/\\ln x}$",
+    "$3x^2 \\cdot \\frac{1}{x}$",
+    "$0 \\cdot \\ln x = 0$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leave the logarithm on top, because its derivative is simple.",
+    "options": [
+     "Right: one step gives $\\frac{1/x}{-3x^{-4}} = -\\frac{x^3}{3}$, which goes to 0.",
+     "This is correct algebra, but the derivative of the bottom makes things worse.",
+     "You differentiated both factors of a product. The rule is for quotients.",
+     "You may not put in 0 for one factor while the other one grows without end."
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-11",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to \\infty} x\\left(e^{3/x} - 1\\right)$.",
+   "why": {
+    "correct": "Write it as $\\frac{e^{3/x} - 1}{1/x}$, form $\\frac{0}{0}$. The derivatives are $-\\frac{3}{x^2}e^{3/x}$ and $-\\frac{1}{x^2}$. Their quotient is $3e^{3/x}$, which goes to 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The second factor goes to 0, but the first grows without end."
+     },
+     {
+      "value": 1,
+      "why": "The inner derivative of $\\frac{3}{x}$ brings a factor 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-12",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to 0} \\left(\\frac{1}{x} - \\frac{1}{e^x - 1}\\right)$.",
+   "why": {
+    "correct": "One fraction: $\\frac{e^x - 1 - x}{x(e^x - 1)}$, form $\\frac{0}{0}$. First step: $\\frac{e^x - 1}{e^x - 1 + xe^x}$. Second step: $\\frac{e^x}{2e^x + xe^x}$, which goes to $\\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1/2",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "Two large terms do not have to cancel completely. Combine them first."
+     },
+     {
+      "expr": "1",
+      "why": "In the second step the bottom is $2e^x + xe^x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-13",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to \\infty} \\left(\\ln(2x + 1) - \\ln x\\right)$. Give the exact value.",
+   "why": {
+    "correct": "The difference is $\\ln\\frac{2x + 1}{x} = \\ln\\left(2 + \\frac{1}{x}\\right)$, which goes to $\\ln 2$."
+   },
+   "expr": {
+    "answer": "ln(2)",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "Both terms grow without end, and the gap between them stays."
+     },
+     {
+      "expr": "2",
+      "why": "That is the limit inside the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-14",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $a$ and $b$ be constants. Find $\\lim_{x \\to \\infty} \\left(1 + \\frac{a}{x}\\right)^{bx}$.",
+   "why": {
+    "correct": "The logarithm is $bx\\ln\\left(1 + \\frac{a}{x}\\right) = \\frac{b\\ln(1 + a/x)}{1/x}$, which goes to $ab$. So the limit is $e^{ab}$."
+   },
+   "expr": {
+    "answer": "e^(a*b)",
+    "lhs": "L =",
+    "vars": [
+     "a",
+     "b"
+    ],
+    "domain": {
+     "a": [
+      0.5,
+      2
+     ],
+     "b": [
+      0.5,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "e^a",
+      "why": "The exponent is $bx$, so $b$ counts too."
+     },
+     {
+      "expr": "1",
+      "why": "The form $1^\\infty$ is indeterminate. Take the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-15",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to \\infty} \\left(x + e^x\\right)^{1/x}$. Give the exact value.",
+   "why": {
+    "correct": "The form is $\\infty^0$. The logarithm is $\\frac{\\ln(x + e^x)}{x}$. The rule gives $\\frac{1 + e^x}{x + e^x}$, which goes to 1. So the limit is $e^1 = e$."
+   },
+   "expr": {
+    "answer": "e",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is the limit of the logarithm. The function goes to $e^1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-16",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which positive $c$ is $\\lim_{x \\to \\infty} \\left(\\frac{x + c}{x - c}\\right)^x = e^6$?",
+   "why": {
+    "correct": "Divide top and bottom by $x$: $\\frac{(1 + c/x)^x}{(1 - c/x)^x}$ goes to $\\frac{e^c}{e^{-c}} = e^{2c}$. So $2c = 6$ and $c = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The bottom contributes as well: $\\frac{e^c}{e^{-c}} = e^{2c}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-17",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the graph of $y = xe^{-x/2}$ are right? Select all that apply.",
+   "options": [
+    "The $x$-axis is an asymptote on the right",
+    "The $x$-axis is an asymptote on the left",
+    "The highest point is at $x = 2$",
+    "There is an inflection point at $x = 2$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A complete sketch needs the limits on both sides, and here one of them needs a comparison of growth.",
+    "options": [
+     "Right: $\\frac{x}{e^{x/2}}$ goes to 0, since the exponential wins.",
+     "For negative $x$ both factors grow in size, so $y$ goes to $-\\infty$.",
+     "Right: $y' = e^{-x/2}\\left(1 - \\frac{x}{2}\\right)$ changes from positive to negative at 2.",
+     "$y'' = e^{-x/2}\\left(\\frac{x}{4} - 1\\right)$ changes its sign at 4."
+    ]
+   }
+  },
+  {
+   "id": "ccl-other-indeterminate-forms-18",
+   "unit": "graph-behavior",
+   "topic": "other-indeterminate-forms",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student writes: \"$1 + \\frac{1}{n}$ goes to 1, and 1 to any power is 1. So $\\left(1 + \\frac{1}{n}\\right)^n$ goes to 1.\" Find the flaw.",
+   "why": {
+    "correct": "In a limit all parts move together. Letting one part arrive early is the classic mistake with these forms."
+   },
+   "specific": {
+    "frame": "The base is ___ for each n, so the power is not a power of 1. The exponent grows ___ the base goes to 1. The logarithm n · ln(1 + 1/n) goes to ___, so the limit is ___.",
+    "slots": {
+     "a": {
+      "label": "Base",
+      "options": [
+       "larger than 1",
+       "equal to 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It gets close to 1 and is never equal to it."
+      }
+     },
+     "b": {
+      "label": "Timing",
+      "options": [
+       "at the same time as",
+       "long after"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You may not finish one limit first and then start the other."
+      }
+     },
+     "c": {
+      "label": "Logarithm",
+      "options": [
+       "1",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ln(1 + 1/n) is close to 1/n, and n times that is close to 1."
+      }
+     },
+     "d": {
+      "label": "Limit",
+      "options": [
+       "e",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Raise e to the limit of the logarithm."
+      }
+     }
+    },
+    "model": "The base is larger than 1 for each n, so the power is not a power of 1. The exponent grows at the same time as the base goes to 1. The logarithm n · ln(1 + 1/n) goes to 1, so the limit is e."
+   }
+  }
+ ]
+}

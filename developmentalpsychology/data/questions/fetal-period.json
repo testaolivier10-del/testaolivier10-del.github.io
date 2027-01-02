@@ -1,0 +1,635 @@
+{
+ "stimuli": {
+  "fetal-period-s1": {
+   "kind": "quantitative",
+   "title": "Born very early",
+   "text": "Researchers followed 10,848 babies born between 22 and 28 weeks of pregnancy at 19 US academic centers from 2013 to 2018. The table shows how many survived until they went home, or to one year in the hospital.",
+   "source": "Bell and colleagues, JAMA, 2022",
+   "table": {
+    "caption": "Survival of babies born very early (five of the seven weeks)",
+    "cols": [
+     "Weeks of pregnancy at birth",
+     "Babies",
+     "Survived"
+    ],
+    "rows": [
+     [
+      "22",
+      "549",
+      "10.9%"
+     ],
+     [
+      "23",
+      "1,083",
+      "49.4%"
+     ],
+     [
+      "24",
+      "1,391",
+      "69.9%"
+     ],
+     [
+      "26",
+      "1,835",
+      "87.6%"
+     ],
+     [
+      "28",
+      "2,412",
+      "94.0%"
+     ]
+    ]
+   }
+  },
+  "fetal-period-s2": {
+   "kind": "quantitative",
+   "title": "Putting on weight",
+   "text": "The table shows typical weights at different weeks of pregnancy. Healthy babies vary a good deal around them.",
+   "invented": true,
+   "table": {
+    "caption": "Weight of the fetus (invented data for practice)",
+    "cols": [
+     "Weeks of pregnancy",
+     "Weight (g)"
+    ],
+    "rows": [
+     [
+      "20",
+      "330"
+     ],
+     [
+      "28",
+      "1,100"
+     ],
+     [
+      "34",
+      "2,250"
+     ],
+     [
+      "40",
+      "3,450"
+     ]
+    ]
+   }
+  },
+  "fetal-period-s3": {
+   "kind": "quantitative",
+   "title": "A tune before birth",
+   "text": "Thirty pregnant women play one short melody every day for the last month of pregnancy. Another thirty play nothing. Two days after birth, each baby hears that melody and a new one. The researchers note which melody slows the baby's heart, a sign of attention.",
+   "invented": true,
+   "table": {
+    "caption": "Reactions of 60 newborns (invented data for practice)",
+    "cols": [
+     "Group",
+     "Heart slows more to the played melody",
+     "No difference, or more to the new one"
+    ],
+    "rows": [
+     [
+      "Melody played before birth",
+      "22",
+      "8"
+     ],
+     [
+      "Nothing played",
+      "15",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-fetal-period-1",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When does the fetal period begin and end?",
+   "options": [
+    "From conception to week 2",
+    "From week 3 to week 8 after conception",
+    "From the first felt movement to birth",
+    "From week 9 after conception to birth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growth and finishing are the themes of this period.",
+    "options": [
+     "That is the germinal period.",
+     "That is the embryonic period.",
+     "Movement begins long before it can be felt.",
+     "Right: it is by far the longest of the three periods."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-2",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part is usually the last to be ready for life outside?",
+   "options": [
+    "The lungs",
+    "The heart",
+    "The fingers",
+    "The kidneys"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why babies born very early often need help with breathing.",
+    "options": [
+     "Right: they need enough surfactant, which comes only in the last weeks.",
+     "It has been beating since about week 3 after conception.",
+     "They are separate by about week 8 after conception.",
+     "They already make urine in the middle of pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-3",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points is survival higher at 24 weeks than at 22 weeks?",
+   "stimulus": "fetal-period-s1",
+   "why": {
+    "correct": "$69.9 - 10.9 = 59$ points in two weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      69.9,
+      10.9
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        94.0,
+        69.9
+       ]
+      },
+      "why": "That is the gain from 24 to 28 weeks."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        69.9,
+        10.9
+       ]
+      },
+      "why": "That is how many times higher. Subtract for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-4",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of the babies born at 23 weeks did <i>not</i> survive?",
+   "stimulus": "fetal-period-s1",
+   "why": {
+    "correct": "$100\\% - 49.4\\% = 50.6\\%$, and $0.506 \\times 1083 = 548$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1083,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.494
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1083,
+        0.494
+       ]
+      },
+      "why": "That is the number who survived."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-5",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does one more week in the uterus make the most difference in this table?",
+   "stimulus": "fetal-period-s1",
+   "options": [
+    "From 26 to 28 weeks",
+    "From 22 to 23 weeks",
+    "From 24 to 26 weeks",
+    "It is the same at each step"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The curve is steep at first and then levels off.",
+    "options": [
+     "Survival rises by 6 points in two weeks.",
+     "Right: from 10.9% to 49.4%, which is 38.5 points in one week.",
+     "That is about 18 points in two weeks.",
+     "The steps get smaller and smaller."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-6",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 22 weeks, only 200 of the 549 babies got intensive treatment at birth, and 30% of those 200 survived. What does this tell us?",
+   "stimulus": "fetal-period-s1",
+   "options": [
+    "The 10.9% in the table is a mistake",
+    "Treatment lowers the chance of survival",
+    "Survival depends on what is tried as well as on age",
+    "Age makes no difference once a baby is treated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Viability is not a fixed line in nature. It moves with care, and it has moved earlier over the past decades.",
+    "options": [
+     "60 of 549 is 10.9%, and 60 of 200 is 30%. Both are right.",
+     "More of the treated babies survived.",
+     "Right: hospitals and families decide differently at the edge, and that changes the numbers.",
+     "At 24 weeks about 71% of treated babies survived."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-7",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average gain per week, in grams, between 34 and 40 weeks?",
+   "stimulus": "fetal-period-s2",
+   "why": {
+    "correct": "$\\frac{3450 - 2250}{40 - 34} = \\frac{1200}{6} = 200$ g a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3450,
+        2250
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        34
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/week",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1200,
+      "why": "That is the gain over all six weeks."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3450,
+        40
+       ]
+      },
+      "why": "That averages over the whole pregnancy. Use the two weights given."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-8",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the weight at 40 weeks is still missing at 28 weeks?",
+   "stimulus": "fetal-period-s2",
+   "why": {
+    "correct": "$\\frac{3450 - 1100}{3450} = 68\\%$. About two thirds of the weight comes in the last twelve weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3450,
+        1100
+       ]
+      },
+      3450
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1100,
+        3450
+       ]
+      },
+      "why": "That is the part that is already there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-9",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the late gain helps the baby most to stay warm after birth?",
+   "stimulus": "fetal-period-s2",
+   "options": [
+    "Fat under the skin",
+    "The fine hair on the body",
+    "The fluid in the sac",
+    "The white coat on the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Babies born early have little fat, so they are kept in a warm incubator or on a parent's bare chest.",
+    "options": [
+     "Right: it holds in heat and serves as a store of energy for the first days.",
+     "Lanugo is mostly shed before birth.",
+     "It is not part of the baby and is lost at birth.",
+     "Vernix protects the skin in the fluid. It is thin and soon gone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-10",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the babies who had heard the melody before birth reacted more to it?",
+   "stimulus": "fetal-period-s3",
+   "why": {
+    "correct": "$\\frac{22}{30} = 73\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      22,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        22,
+        60
+       ]
+      },
+      "why": "Divide by the 30 babies in that group."
+     },
+     {
+      "value": 50,
+      "why": "That is the group that had heard nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-11",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the second group needed?",
+   "stimulus": "fetal-period-s3",
+   "options": [
+    "To make the sample large enough",
+    "To show how babies react without having heard it before",
+    "To let the mothers rest in the last month",
+    "To prove that babies can hear"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without the comparison, 73% could mean that this is simply an attractive tune.",
+    "options": [
+     "Size matters, but these babies answer a different question.",
+     "Right: the melody might be more catching for any newborn. Here half of them reacted more to it.",
+     "The group is there for the comparison.",
+     "Both groups can hear. The question is what they remember."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-12",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do these results support?",
+   "stimulus": "fetal-period-s3",
+   "options": [
+    "Playing music before birth makes children smarter",
+    "Newborns understand the feelings in a melody",
+    "Babies remember being in the uterus",
+    "Newborns can recognize a sound heard before birth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "DeCasper and Spence (1986) found something similar with a story that mothers had read aloud.",
+    "options": [
+     "Nothing about later thinking was measured.",
+     "Reacting to a sound is not the same as understanding it.",
+     "They recognized a sound. That is not a memory of an event.",
+     "Right: that is as far as the data go."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-13",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the senses before birth are supported? Select all that apply.",
+   "options": [
+    "The fetus reacts to sounds from the outside in the last trimester",
+    "Flavors from the mother's food reach the fluid",
+    "The fetus sees the mother's face",
+    "Voices sound as clear as they do after birth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Hearing, taste and touch work before birth. Vision has little to work on.",
+    "options": [
+     "Supported: loud sounds bring movement and a faster heartbeat.",
+     "Supported: garlic, anise and carrot have been shown to get through, and babies later react to them as familiar.",
+     "It is nearly dark in the uterus, and there is nothing to see at a distance.",
+     "Tissue and fluid muffle them. Rhythm and melody get through best."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-14",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pregnant woman is at 17 weeks in her first pregnancy and has felt no movement. Which statement is accurate? Select all that apply.",
+   "options": [
+    "The fetus has not started to move yet",
+    "The fetus has passed the age of viability",
+    "This is common in a first pregnancy at 17 weeks",
+    "Movement would be felt earlier if she ate more"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Less movement than usual later in pregnancy is another matter, and doctors want to hear about it.",
+    "options": [
+     "It has moved since about week 8 or 9. It is still too small to be felt.",
+     "That is about 22 to 24 weeks.",
+     "Accurate: many first feel it around 18 to 20 weeks, and later is possible.",
+     "Food does not decide when movement is felt."
+    ]
+   }
+  },
+  {
+   "id": "dvp-fetal-period-15",
+   "unit": "prenatal",
+   "topic": "fetal-period",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each word with its meaning by completing the statement.",
+   "why": {
+    "correct": "Think of varnish for vernix. The two words are related."
+   },
+   "specific": {
+    "frame": "The white coat on the skin is ___. The fine hair is ___. The substance that keeps the air sacs in the lungs open is ___.",
+    "slots": {
+     "a": {
+      "label": "Coat",
+      "options": [
+       "vernix",
+       "lanugo"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the fine hair."
+      }
+     },
+     "b": {
+      "label": "Hair",
+      "options": [
+       "lanugo",
+       "vernix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the creamy coat."
+      }
+     },
+     "c": {
+      "label": "Substance",
+      "options": [
+       "surfactant",
+       "amniotic fluid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the liquid around the fetus."
+      }
+     }
+    },
+    "model": "The white coat on the skin is vernix. The fine hair is lanugo. The substance that keeps the air sacs open is surfactant."
+   }
+  }
+ ]
+}

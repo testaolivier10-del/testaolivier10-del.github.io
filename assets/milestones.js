@@ -98,6 +98,38 @@
   // Genetics reads its path file too, but its units are chapters (docs/genetics-architecture.md).
   COURSES.genetics = { name: 'Genetics', home: '/genetics/', dash: '/genetics/dashboard.html', path: '/assets/path/genetics.json',
     blurb: 'A college genetics course, free to start: lessons from scratch, free notes, and crosses, pedigrees and probability worked by hand.' };
+  COURSES.biochemistry = { name: 'Biochemistry', home: '/biochemistry/', dash: '/biochemistry/dashboard.html', path: '/assets/path/biochemistry.json',
+    blurb: 'A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.' };
+  COURSES.microbiology = { name: 'Microbiology', home: '/microbiology/', dash: '/microbiology/dashboard.html', path: '/assets/path/microbiology.json',
+    blurb: 'A full college microbiology course, each topic taught from scratch before it is used: cells, viruses, growth, control, genetics, immunity and disease.' };
+  COURSES.cellbiology = { name: 'Cell and Molecular Biology', home: '/cellbiology/', dash: '/cellbiology/dashboard.html', path: '/assets/path/cellbiology.json',
+    blurb: 'A full college cell and molecular biology course, each topic taught from scratch before it is used, with the experiments behind the ideas.' };
+  COURSES.generalchemistry = { name: 'General Chemistry', home: '/generalchemistry/', dash: '/generalchemistry/dashboard.html', path: '/assets/path/generalchemistry.json',
+    blurb: 'Both semesters of college general chemistry in one course, each topic taught from scratch before it is used: Part 1 from atoms to solids, Part 2 from solutions to nuclear chemistry.' };
+  COURSES.collegephysics = { name: 'College Physics', home: '/collegephysics/', dash: '/collegephysics/dashboard.html', path: '/assets/path/collegephysics.json',
+    blurb: 'Both semesters of algebra based college physics in one course, each topic taught from scratch before it is used: Part 1 from motion to heat, Part 2 from charge to nuclei.' };
+  COURSES.evolution = { name: 'Evolution', home: '/evolution/', dash: '/evolution/dashboard.html', path: '/assets/path/evolution.json',
+    blurb: 'A full college evolution course, each topic taught from scratch before it is used, from natural selection and trees to population genetics, speciation and the history of life.' };
+  COURSES.ecology = { name: 'Ecology', home: '/ecology/', dash: '/ecology/dashboard.html', path: '/assets/path/ecology.json',
+    blurb: 'A full college ecology course, each topic taught from scratch before it is used, from climate and single organisms to populations, communities, ecosystems and the whole planet.' };
+  COURSES.humanphysiology = { name: 'Human Physiology', home: '/humanphysiology/', dash: '/humanphysiology/dashboard.html', path: '/assets/path/humanphysiology.json',
+    blurb: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.' };
+  COURSES.biostatistics = { name: 'Biostatistics', home: '/biostatistics/', dash: '/biostatistics/dashboard.html', path: '/assets/path/biostatistics.json',
+    blurb: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.' };
+  COURSES.immunology = { name: 'Immunology', home: '/immunology/', dash: '/immunology/dashboard.html', path: '/assets/path/immunology.json',
+    blurb: 'A full college immunology course, each topic taught from scratch before it is used, from the first minutes of an infection to memory, vaccines and what happens when immunity goes wrong.' };
+  COURSES.generalbiology = { name: 'General Biology', home: '/generalbiology/', dash: '/generalbiology/dashboard.html', path: '/assets/path/generalbiology.json',
+    blurb: 'Both semesters of college general biology in one course, each topic taught from scratch before it is used: Part 1 from molecules to genes, Part 2 from evolution to ecosystems.' };
+  COURSES.collegecalculus = { name: 'Calculus', home: '/collegecalculus/', dash: '/collegecalculus/dashboard.html', path: '/assets/path/collegecalculus.json',
+    blurb: 'Calculus 1 and 2 in one college course, each topic taught from scratch before it is used: Part 1 from limits to the integral, Part 2 from volumes to series and polar curves.' };
+  COURSES.intropsychology = { name: 'Introductory Psychology', home: '/intropsychology/', dash: '/intropsychology/dashboard.html', path: '/assets/path/intropsychology.json',
+    blurb: 'A full college introductory psychology course, each topic taught from scratch before it is used, with the evidence behind the ideas and a clear word on what later research changed.' };
+  COURSES.sociology = { name: 'Sociology', home: '/sociology/', dash: '/sociology/dashboard.html', path: '/assets/path/sociology.json',
+    blurb: 'A full college sociology course, each topic taught from scratch before it is used, from the sociological imagination to inequality, institutions and social change.' };
+  COURSES.developmentalpsychology = { name: 'Developmental Psychology', home: '/developmentalpsychology/', dash: '/developmentalpsychology/dashboard.html', path: '/assets/path/developmentalpsychology.json',
+    blurb: 'A full college developmental psychology course across the whole lifespan, each topic taught from scratch before it is used, from genes and prenatal life to late adulthood and grief.' };
+  COURSES.nutrition = { name: 'Nutrition', home: '/nutrition/', dash: '/nutrition/dashboard.html', path: '/assets/path/nutrition.json',
+    blurb: 'A full college nutrition course, each topic taught from scratch before it is used: what every nutrient does, how the body handles it, and how to judge a nutrition claim.' };
   var PATHS = {};
 
   function esc(s){

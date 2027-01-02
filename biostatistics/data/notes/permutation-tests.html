@@ -1,0 +1,57 @@
+<p>Six snails race for ten minutes. Three of them, picked by chance, smell cucumber. They cover 14, 17 and 19 cm. The other three cover 8, 11 and 15 cm (invented data). The means are 16.7 and 11.3 cm, so the cucumber group is ahead by 5.3 cm. Is that the cucumber, or did the three fastest snails happen to land in one group?</p>
+<p>There is a way to find out without a formula, a table or a normal curve.</p>
+
+<h2>Deal the cards again</h2>
+<p>Suppose that cucumber does nothing. Then the snail that covered 19 cm would have covered 19 cm in either group. The labels "cucumber" and "plain" mean nothing, and any other way to hand them out was just as likely. So hand them out in all ways, and see what luck does. This is a <b>permutation test</b>.</p>
+<div class="worked">
+<p><b>Worked problem: six snails.</b> Find the exact two-sided p-value.</p>
+<p><b>1. Real result.</b> $16.67 - 11.33 = 5.33$ cm.</p>
+<p><b>2. Count the deals.</b> Choose 3 of 6 snails for cucumber: $\frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$ ways, all equally likely.</p>
+<p><b>3. Find the extreme ones.</b> The largest gap has 15, 17 and 19 in one group: $17 - 11 = 6$ cm. Next is the real deal, 5.33 cm. No other deal reaches 5.33.</p>
+<p><b>4. Mirror images.</b> Two deals give −6 and −5.33 cm.</p>
+<p><b>5. p-value.</b> $\frac{4}{20} = 0.20$.</p>
+<p><b>6. Conclusion.</b> A gap this large comes up in 1 of 5 random deals. Six snails are not enough to tell.</p>
+</div>
+<figure id="fig-snails" data-fig="permutation-snails"><figcaption>One dot for each deal. This is the permutation distribution.</figcaption></figure>
+<p>The collection of all shuffled results is the <b>permutation distribution</b>. It does the job of the null distribution, and it comes from your own data. Notice that three against three can never give a two-sided p-value below $\frac{2}{20} = 0.10$.</p>
+
+<h2>When there are too many deals to list</h2>
+<div class="worked">
+<p><b>Worked problem: eleven hens.</b> Eleven hens live in separate pens. By chance, 5 get sand and 6 get wood chips. Minutes of dust bathing: sand 31, 36, 40, 52, 75; chips 18, 22, 25, 29, 34, 37. Does the floor matter?</p>
+<p><b>1. Real result.</b> The means are 46.8 and 27.5, so the difference is 19.3 minutes.</p>
+<p><b>2. Count the deals.</b> There are 462 ways to choose 5 of 11 hens. A computer lists them.</p>
+<p><b>3. Extreme deals.</b> 6 deals give 19.3 or more, and 2 give −19.3 or less.</p>
+<p><b>4. p-value.</b> $\frac{8}{462} = 0.017$. Reject at 0.05.</p>
+<p><b>5. Conclusion.</b> Hens on sand dust bathe longer. Since chance assigned the floor, the floor is a fair explanation.</p>
+</div>
+<figure id="fig-hens" data-fig="permutation-hens"><figcaption>With unequal groups the two tails need not match, so count each one.</figcaption></figure>
+<p>For comparison, the Welch test gives p = 0.07 here, because the hen with 75 minutes inflates the standard deviation.</p>
+<p>With 20 against 20 there are more than 100 billion deals. Then a computer shuffles at random, say 10,000 times, and counts. We did this for the hens: 174 of 10,000 shuffles were as extreme as the real result, so the <b>simulated p-value</b> is 0.0174. A second run gives a slightly different number. Some programs count the real deal as one more shuffle, $\frac{174 + 1}{10000 + 1}$. That way p can never be 0.</p>
+
+<h2>Shuffle what chance assigned</h2>
+<table class="compare">
+<thead><tr><th>Design</th><th>What to shuffle</th></tr></thead>
+<tbody>
+<tr><th>Units assigned to groups</th><td>The group labels of the units</td></tr>
+<tr><th>Pairs, or before and after</th><td>The sign of each difference. This is called <b>sign flipping</b></td></tr>
+<tr><th>Whole tanks, cages or classes assigned</th><td>The labels of the tanks, cages or classes</td></tr>
+</tbody>
+</table>
+<p>If you shuffle fish when tanks were assigned, you repeat the old mistake of counting fish as independent units. The p-value comes out far too small.</p>
+
+<h2>What it frees you from, and what not</h2>
+<ul>
+<li><b>No normal shape</b> is needed, and no large sample.</li>
+<li><b>Any statistic</b> works: a difference between medians, a ratio, a maximum. Choose it before you look.</li>
+<li><b>Fair shuffles are needed.</b> In an experiment, random assignment makes them fair. For two random samples from two populations, the null hypothesis must say that the two populations are the same in every way. If they have equal means but different spreads, a permutation test of the means can mislead, above all with unequal group sizes.</li>
+<li><b>Bias stays.</b> Shuffling says nothing about people who were never studied.</li>
+</ul>
+<p>You have used such tests already. The exact p-values of the Mann-Whitney and signed-rank tests come from shuffling ranks and signs of ranks.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the real deal.</b> It is one of the possible deals, and it counts as "at least as extreme".</li>
+<li><b>Counting one tail</b> in a two-sided test.</li>
+<li><b>Believing that more shuffles mean more evidence.</b> They make p steadier. More data make it stronger.</li>
+<li><b>Expecting an interval.</b> The basic test gives a p-value. For an interval, see the next topic.</li>
+</ul>

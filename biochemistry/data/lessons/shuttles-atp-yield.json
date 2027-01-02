@@ -1,0 +1,71 @@
+{
+ "topic": "shuttles-atp-yield",
+ "hook": "One textbook says that a glucose is worth 38 ATP. Another says 36, a third 32, and a fourth 30. None of them made a counting mistake. Once you see where the numbers come from, you can work out any of them yourself.",
+ "prereq": [
+  {
+   "q": "How many ATP does the cell get for one matrix NADH and one FADH<sub>2</sub>?",
+   "options": [
+    "2.5 and 1.5",
+    "1 and 1",
+    "10 and 6"
+   ],
+   "correct": 0,
+   "why": "10 and 6 are the protons moved. About 4 protons pay for one ATP.",
+   "review": "atp-synthase"
+  },
+  {
+   "q": "What happens in glycolysis if NAD<sup>+</sup> is not restored?",
+   "options": [
+    "It stops at the step that makes NADH",
+    "It runs faster",
+    "It makes more ATP"
+   ],
+   "correct": 0,
+   "why": "The step after the sugar is split needs NAD<sup>+</sup>.",
+   "review": "fermentation"
+  }
+ ],
+ "figure": {
+  "figure": "shuttles-atp-yield-coins",
+  "caption": "Each circle is one ATP. Most of them come from NADH in the matrix."
+ },
+ "chain": [
+  {
+   "cause": "Glycolysis makes NADH in the cytosol",
+   "effect": "it cannot cross the inner membrane"
+  },
+  {
+   "cause": "A shuttle picks up its electrons",
+   "effect": "NAD<sup>+</sup> is free again for glycolysis"
+  },
+  {
+   "cause": "Malate brings them to matrix NAD<sup>+</sup>",
+   "effect": "2.5 ATP, for a total of 32"
+  },
+  {
+   "cause": "Or glycerol 3-phosphate brings them to Q",
+   "effect": "1.5 ATP, for a total of 30"
+  }
+ ],
+ "ideas": [
+  "<b>Fixed part:</b> 2 (glycolysis) + 5 (pyruvate to acetyl-CoA) + 20 (cycle) = 27.",
+  "<b>Variable part:</b> 2 cytosolic NADH give 5 or 3. Total 32 or 30.",
+  "<b>Without O<sub>2</sub>:</b> 2.",
+  "<b>Older books:</b> with 3 and 2 the totals are 38 and 36."
+ ],
+ "misconception": {
+  "wrong": "Every glucose gives exactly 32 ATP.",
+  "right": "32 is an upper count for one shuttle. It is 30 with the other, and leaks and transport lower the real yield further."
+ },
+ "check": [
+  "bch-shuttles-atp-yield-1",
+  "bch-shuttles-atp-yield-2",
+  "bch-shuttles-atp-yield-3",
+  "bch-shuttles-atp-yield-5",
+  "bch-shuttles-atp-yield-6",
+  "bch-shuttles-atp-yield-7",
+  "bch-shuttles-atp-yield-8",
+  "bch-shuttles-atp-yield-13"
+ ],
+ "summary": "NADH from glycolysis cannot enter the matrix, so shuttles carry its electrons in. The malate-aspartate shuttle gives 2.5 ATP for each and a total of 32 per glucose. The glycerol 3-phosphate shuttle gives 1.5 and a total of 30. Without O<sub>2</sub> only 2 are left."
+}

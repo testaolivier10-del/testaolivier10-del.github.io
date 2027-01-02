@@ -1,0 +1,286 @@
+{
+ "id": "frq-clay-line-in-a-cliff",
+ "type": "problem",
+ "points": 9,
+ "title": "A clay line in a sea cliff",
+ "units": [
+  "macroevolution"
+ ],
+ "topics": [
+  "geologic-time-dating",
+  "mass-extinctions"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Snails below a clay line",
+  "invented": true,
+  "text": "A cliff has two beds of volcanic ash and a thin clay line between them. Zircon crystals from the ash were dated with uranium-235 (half-life 704 million years). Three snail species occur below the clay and none above it. Heights are measured from the lower ash. The last columns give the number of shells found per meter in rock where the species is present, and the highest find.",
+  "table": {
+   "caption": "A cliff with ash, clay and snails (invented data for practice)",
+   "cols": [
+    "Item",
+    "Height (m)",
+    "Uranium-235 left (%)",
+    "Shells per meter",
+    "Highest find (m)"
+   ],
+   "rows": [
+    [
+     "Upper ash",
+     "44",
+     "93.0",
+     "",
+     ""
+    ],
+    [
+     "Clay line",
+     "22",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Lower ash",
+     "0",
+     "92.6",
+     "",
+     ""
+    ],
+    [
+     "Snail K",
+     "",
+     "",
+     "6",
+     "21.9"
+    ],
+    [
+     "Snail L",
+     "",
+     "",
+     "0.5",
+     "19.5"
+    ],
+    [
+     "Snail M",
+     "",
+     "",
+     "0.1",
+     "11"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the age of each ash bed, in million years.",
+   "rubric": [
+    {
+     "point": "Upper ash: about 74 million years.",
+     "accept": [
+      "704 × ln(1/0.930)/ln 2"
+     ]
+    },
+    {
+     "point": "Lower ash: about 78 million years.",
+     "accept": [
+      "704 × ln(1/0.926)/ln 2"
+     ]
+    }
+   ],
+   "sample": "Upper ash: $704 \\times \\frac{\\ln(1/0.930)}{\\ln 2} = 73.7$ million years. Lower ash: $704 \\times \\frac{\\ln(1/0.926)}{\\ln 2} = 78.1$ million years. The lower one is older, as it should be.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "age",
+      "args": [
+       100,
+       92.6,
+       704
+      ]
+     },
+     "prob": false,
+     "unit": "million years",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         704,
+         0.074
+        ]
+       },
+       "why": "Decay is not a straight line. Use logarithms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Estimate the age of the clay line and name the assumption behind it.",
+   "rubric": [
+    {
+     "point": "About 76 million years, halfway between the two ash beds.",
+     "accept": [
+      "75.9"
+     ]
+    },
+    {
+     "point": "Mud settled at a steady rate, with no gap in the rock.",
+     "accept": [
+      "constant sedimentation"
+     ]
+    }
+   ],
+   "sample": "The clay lies at 22 m of 44 m, halfway. So its age is about $\\frac{78.1 + 73.7}{2} = 75.9$ million years. This assumes that mud settled at a steady rate and that no layers are missing.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "age",
+          "args": [
+           100,
+           92.6,
+           704
+          ]
+         },
+         {
+          "fn": "age",
+          "args": [
+           100,
+           93.0,
+           704
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "million years",
+     "askUnit": false,
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         704,
+         0.5
+        ]
+       },
+       "why": "Use the ages of the two ash beds and the height of the clay between them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "A student says: \"Snail M died out long before the clay formed.\" Use the finds per meter to judge this claim.",
+   "rubric": [
+    {
+     "point": "Snail M leaves 0.1 shells per meter, so about 1.1 shells are expected in the 11 m below the clay.",
+     "accept": [
+      "0.1 × 11"
+     ]
+    },
+    {
+     "point": "The chance of finding none there is about 33%.",
+     "accept": [
+      "e^−1.1"
+     ]
+    },
+    {
+     "point": "So the claim is not supported. The gap is expected for a rare species that lasted to the clay.",
+     "accept": [
+      "Signor-Lipps effect"
+     ]
+    }
+   ],
+   "sample": "From 11 m to 22 m there are 11 m of rock. At 0.1 shells per meter you expect 1.1 shells. The chance of zero is $e^{-1.1} = 0.33$. A gap like this turns up one time in three even if the snail lived until the clay formed. The data do not tell the two cases apart.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "exp",
+        "args": [
+         -1.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "sub",
+          "args": [
+           1,
+           {
+            "fn": "exp",
+            "args": [
+             -1.1
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the chance of at least one shell."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What would you do next in the field to test whether all three species ended at the clay? Say what each outcome would mean.",
+   "rubric": [
+    {
+     "point": "Search the same rock below the clay much longer, with equal effort per meter, above all for M and L.",
+     "accept": [
+      "more collecting near the clay"
+     ]
+    },
+    {
+     "point": "If the highest finds move up toward the clay, a sudden end is supported. If they stay where they are despite many more shells, those species ended earlier.",
+     "accept": [
+      "clear prediction for both outcomes"
+     ]
+    }
+   ],
+   "sample": "Collect far more shells between 10 m and 22 m, the same amount in each meter. If the last finds of L and M climb toward 22 m, they probably lasted to the clay. If hundreds of extra shells of other species turn up and still no M above 11 m, M ended earlier."
+  }
+ ]
+}

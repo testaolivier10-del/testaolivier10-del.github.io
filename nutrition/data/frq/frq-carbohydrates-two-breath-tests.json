@@ -1,0 +1,172 @@
+{
+ "id": "frq-carbohydrates-two-breath-tests",
+ "type": "problem",
+ "points": 9,
+ "title": "Two breath tests, two causes",
+ "units": [
+  "carbohydrates"
+ ],
+ "topics": [
+  "sugars",
+  "carbohydrate-digestion",
+  "lactose-intolerance"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Hydrogen in the breath",
+  "invented": true,
+  "text": "Two adults have gas and loose stool after milk. On separate days each drinks one of three test drinks with the same weight of sugar. The table shows the largest rise of hydrogen in the breath. A rise of 20 ppm or more counts as positive. A sample of the lining of the small intestine is also looked at.",
+  "table": {
+   "caption": "Largest rise in breath hydrogen, in ppm (invented data for practice)",
+   "cols": [
+    "Test",
+    "Hana",
+    "Marek"
+   ],
+   "rows": [
+    [
+     "Lactose",
+     "46",
+     "52"
+    ],
+    [
+     "Sucrose",
+     "4",
+     "31"
+    ],
+    [
+     "Glucose with galactose",
+     "3",
+     "12"
+    ],
+    [
+     "Villi under the microscope",
+     "healthy",
+     "flattened"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Hana's breath had 5 ppm of hydrogen before the lactose drink. What was the highest reading, and is the test positive? Enter the reading to check your number.",
+   "rubric": [
+    {
+     "point": "$5 + 46 = 51$ ppm.",
+     "accept": [
+      "51 ppm"
+     ]
+    },
+    {
+     "point": "Positive, because the rise of 46 ppm is above 20 ppm.",
+     "accept": [
+      "the rise, not the reading, is compared with 20"
+     ]
+    }
+   ],
+   "sample": "The highest reading was $5 + 46 = 51$ ppm. The rise of 46 ppm is above 20 ppm, so the test is positive.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       5,
+       46
+      ]
+     },
+     "prob": false,
+     "unit": "ppm",
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 46,
+       "why": "That is the rise. Add the reading at the start."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain how lactose that is not split leads to hydrogen in the breath.",
+   "rubric": [
+    {
+     "point": "Lactose that is not split cannot be absorbed and reaches the colon, where bacteria ferment it and make hydrogen.",
+     "accept": [
+      "bacteria in the colon make the gas"
+     ]
+    },
+    {
+     "point": "Some hydrogen enters the blood and leaves through the lungs.",
+     "accept": [
+      "gas passes into blood and is breathed out"
+     ]
+    }
+   ],
+   "sample": "Lactose that is not split cannot enter the lining cells, so it moves on to the colon. Bacteria there ferment it and make hydrogen. Part of the gas passes into the blood and is breathed out by the lungs."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Hana's test with glucose and galactose was negative. What does this show about the step that fails in her?",
+   "rubric": [
+    {
+     "point": "Glucose and galactose are absorbed normally, so uptake works.",
+     "accept": [
+      "the carriers for single sugars work"
+     ]
+    },
+    {
+     "point": "The failing step is the splitting of lactose: she has too little lactase.",
+     "accept": [
+      "low lactase"
+     ]
+    }
+   ],
+   "sample": "These are the two parts of lactose. They were absorbed, so uptake works. The step that fails is splitting lactose, which means that she has too little lactase."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Marek also has a rise after sucrose. Use the last row of the table to explain why more than one sugar is affected.",
+   "rubric": [
+    {
+     "point": "Lactase and sucrase both sit on the lining cells of the villi.",
+     "accept": [
+      "the enzymes are on the brush border"
+     ]
+    },
+    {
+     "point": "Flattened villi mean a loss of these cells, so several enzymes are low at once.",
+     "accept": [
+      "damage to the lining lowers all of them; secondary lactase deficiency"
+     ]
+    }
+   ],
+   "sample": "Lactase and sucrase both sit on the lining cells of the villi. His villi are flattened, so many of these cells and their enzymes are lost, and both sugars reach the colon."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "For which of the two is milk more likely to be tolerated again after treatment? Give the reason.",
+   "rubric": [
+    {
+     "point": "Marek: if the cause of the damage is treated, the villi heal and lactase returns. Hana's low lactase is the usual lasting decline.",
+     "accept": [
+      "Marek, because his lining can heal"
+     ]
+    }
+   ],
+   "sample": "Marek. If the cause of the damage is found and treated, the villi can heal and make lactase again. Hana has healthy villi, so hers is the usual decline of lactase after childhood, which lasts."
+  }
+ ]
+}

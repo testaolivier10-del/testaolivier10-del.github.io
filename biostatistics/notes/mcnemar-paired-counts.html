@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McNemar's test for paired… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Ninety people wear a strip of the old tape on one arm and a strip of a new tape on the other, with a coin toss for the arm.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/mcnemar-paired-counts.html">
+<meta property="og:title" content="McNemar's test for paired… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Ninety people wear a strip of the old tape on one arm and a strip of a new tape on the other, with a coin toss for the arm.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/mcnemar-paired-counts.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/mcnemar-paired-counts.html#reading",
+      "name": "McNemar's test for paired categories",
+      "url": "https://levlprep.com/biostatistics/notes/mcnemar-paired-counts.html",
+      "description": "Ninety people wear a strip of the old tape on one arm and a strip of a new tape on the other, with a coin toss for the arm.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "mcnemar's test for paired categories explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counts and categories",
+          "item": "https://levlprep.com/biostatistics/chapters/categorical-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "McNemar's test for paired categories: notes",
+          "item": "https://levlprep.com/biostatistics/notes/mcnemar-paired-counts.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="mcnemar-paired-counts" data-unit="categorical-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/categorical-tests.html">Counts and categories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">McNemar's test for paired categories: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.7</p>
+<h1 class="deck bk-title" id="r3Title">McNemar's test <span>for paired categories</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=mcnemar-paired-counts">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/mcnemar-paired-counts.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="mcnemar-paired-counts">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-n">10</span>Assumptions, ranks and resampling</a>
+    <a class="bk-toc-chap" href="../chapters/categorical-tests.html"><span class="bk-toc-chap-n">11</span><span><b>Counts and categories</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="categorical-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="chi-square-goodness-of-fit"><a href="chi-square-goodness-of-fit.html"><span class="bk-toc-n">11.1</span>Chi-square goodness of fit</a></li><li data-toc-t="fitting-count-models"><a href="fitting-count-models.html"><span class="bk-toc-n">11.2</span>Testing genetic ratios and Poisson counts</a></li><li data-toc-t="two-proportions"><a href="two-proportions.html"><span class="bk-toc-n">11.3</span>Comparing two proportions</a></li><li data-toc-t="contingency-chi-square"><a href="contingency-chi-square.html"><span class="bk-toc-n">11.4</span>Chi-square test for contingency tables</a></li><li data-toc-t="fisher-small-counts"><a href="fisher-small-counts.html"><span class="bk-toc-n">11.5</span>Fisher's exact test and small counts</a></li><li data-toc-t="intervals-risk-odds"><a href="intervals-risk-odds.html"><span class="bk-toc-n">11.6</span>Confidence intervals for risk ratios and odds ratios</a></li><li class="current" data-toc-t="mcnemar-paired-counts"><a href="#main" aria-current="page"><span class="bk-toc-n">11.7</span>McNemar's test for paired categories</a><div class="bk-toc-onpage"><p>On this page</p><a href="#why-the-usual-test-is-wrong">Why the usual test is wrong</a><a href="#only-the-disagreements-count">Only the disagreements count</a><a href="#exact-corrected-or-plain">Exact, corrected or plain?</a><a href="#matched-cases-and-controls">Matched cases and controls</a><a href="#what-if-there-are-more-than">What if there are more than two?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="simpson-mantel-haenszel"><a href="simpson-mantel-haenszel.html"><span class="bk-toc-n">11.8</span>Simpson's paradox and the Mantel-Haenszel test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Tape on the skin can cause a red, itchy patch. Ninety people wear a strip of the old tape on one arm and a strip of a new tape on the other, with a coin toss for the arm. After two days, 31 react to the old tape and 20 to the new one (invented data). Is the new tape kinder to the skin?</p>
+
+<h2 id="why-the-usual-test-is-wrong">Why the usual test is wrong</h2>
+<p>You might compare 31 of 90 with 20 of 90. But these are not two groups of 90. They are the same 90 people, and someone with sensitive skin is likely to react to both. The answers come in pairs. This is the yes or no version of the problem that the <a class="gl" href="../notes/paired-t.html" data-c="paired-t-test">paired t-test</a> solves for measurements.</p>
+<p>So put <i>people</i> into the table, not answers:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Old tape: reaction</th><th>Old tape: none</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>New tape: reaction</th><td>14</td><td>6</td><td>20</td></tr>
+<tr><th>New tape: none</th><td>17</td><td>53</td><td>70</td></tr>
+<tr><th>Total</th><td>31</td><td>59</td><td>90</td></tr>
+</tbody>
+</table></div>
+<p>Check: the table adds up to 90 people. If yours adds up to 180, you have counted answers.</p>
+
+<h2 id="only-the-disagreements-count">Only the disagreements count</h2>
+<p>The 14 people who react to both tapes and the 53 who react to neither are <b><span class="gl" tabindex="0" data-c="concordant-pairs">concordant pairs</span></b>. They treat the tapes alike. The others are <b><span class="gl" tabindex="0" data-c="discordant-pairs">discordant pairs</span></b>: 17 react to the old tape only, and 6 to the new tape only.</p>
+<figure id="fig-tapes"  class="bst-figure"><div class="bst-figimg" data-fig="mcnemar-two-tapes"><img src="../figures/mcnemar-two-tapes.svg" alt="A two-by-two table drawn with one dot for each person. 14 people react to both tapes and 53 to neither. 17 react to the old tape only and 6 to the new tape only. McNemar's test compares the 17 with the 6." width="640" height="506" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The question comes down to two cells: 17 against 6. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>If the tapes were equally irritating, each discordant person would be like a coin toss: old or new, 50 to 50. We would expect the 23 discordant people to split about evenly, 11.5 and 11.5. <b><span class="gl" tabindex="0" data-c="mcnemars-test">McNemar's test</span></b> is a <a class="gl" href="../notes/chi-square-goodness-of-fit.html" data-c="goodness-of-fit-test">goodness-of-fit test</a> of that even split. Call the two discordant counts <i>b</i> and <i>c</i>. The formula becomes very short:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mspace width="2em"></mspace><mtext>df</mtext><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi^2 = \frac{(b - c)^2}{b + c} \qquad \text{df} = 1</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: two tapes.</b> Test at α = 0.05 whether the tapes differ.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the proportion of people who react is the same for both tapes. <i>H</i><sub>A</sub>: it differs.</p>
+<p><b>2. Conditions.</b> The pairs are independent of each other: 90 different people. There are 23 discordant pairs.</p>
+<p><b>3. Statistic.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>17</mn><mo>−</mo><mn>6</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>17</mn><mo>+</mo><mn>6</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(17 - 6)^2}{17 + 6}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>121</mn><mn>23</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{121}{23}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>5.26</mn></mrow><annotation encoding="application/x-tex">= 5.26</annotation></semantics></math>.</p>
+<p><b>4. Decision.</b> The <a class="gl" href="../notes/significance-critical-values.html" data-c="critical-value">critical value</a> is 3.841, and p = 0.022. Reject.</p>
+<p><b>5. Exact check.</b> With 23 tosses of a fair coin, 6 or fewer of one side has a chance of 0.0173. Doubled: p = 0.035. The same decision.</p>
+<p><b>6. Size.</b> 34% react to the old tape and 22% to the new one. The difference is <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>17</mn><mo>−</mo><mn>6</mn></mrow><mn>90</mn></mfrac><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\frac{17 - 6}{90} = 12</annotation></semantics></math> percentage points, with a 95% interval from 2 to 22.</p>
+<p><b>7. Conclusion.</b> The new tape causes fewer reactions. A coin toss chose the arm, so the tape is a fair explanation. Two days say nothing about wearing it for weeks.</p>
+</div>
+<p>The interval in step 6 uses the <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><msqrt><mrow><mi>b</mi><mo>+</mo><mi>c</mi><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>n</mi></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\frac{1}{n}\sqrt{b + c - \frac{(b - c)^2}{n}}</annotation></semantics></math>, where <i>n</i> is the number of pairs. Most people leave this to software.</p>
+<p>What would the wrong test have said? An ordinary chi-square of 31 and 59 against 20 and 70 gives 3.31 and p = 0.069. Ignoring the pairs would have hidden the difference here.</p>
+
+<h2 id="exact-corrected-or-plain">Exact, corrected or plain?</h2>
+<p>Three versions are in use, and software differs in which one it prints.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Version</th><th>Formula</th><th>Tapes</th></tr></thead>
+<tbody>
+<tr><th>Plain</th><td><math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(b - c)^2}{b + c}</annotation></semantics></math></td><td>p = 0.022</td></tr>
+<tr><th>With continuity correction</th><td><math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mo stretchy="false">|</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo stretchy="false">|</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(|b - c| - 1)^2}{b + c}</annotation></semantics></math></td><td>p = 0.037</td></tr>
+<tr><th>Exact</th><td><a class="gl" href="../notes/one-proportion-tests.html" data-c="binomial-test">binomial test</a> with p = 0.5 on <i>b</i> + <i>c</i> pairs</td><td>p = 0.035</td></tr>
+</tbody>
+</table></div>
+<p>With fewer than about 25 discordant pairs, use the exact version. Note that the rule looks at the discordant pairs, not at all pairs. The exact version is the <a class="gl" href="../notes/sign-signed-rank.html" data-c="sign-test">sign test</a> applied to yes or no pairs.</p>
+
+<h2 id="matched-cases-and-controls">Matched cases and controls</h2>
+<p>In a matched <a class="gl" href="../notes/cohort-case-control.html" data-c="case-control-study">case-control study</a>, each case has a partner of the same age and sex, for example, without the disease. The pairs are analyzed in the same way. The <b><span class="gl" tabindex="0" data-c="matched-odds-ratio">matched-pairs odds ratio</span></b> is <math class="bst-m"><semantics><mrow><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{b}{c}</annotation></semantics></math>, not the cross product.</p>
+<div class="worked">
+<p><b>Worked problem: horses with colic.</b> Each of 120 horses with colic is matched to a healthy horse from the same stable. The question is whether the hay was changed in the week before. In 26 pairs just the horse with colic had new hay, in 11 pairs just the healthy horse, in 30 pairs both, and in 53 neither.</p>
+<p><b>1. Discordant pairs.</b> <i>b</i> = 26 and <i>c</i> = 11.</p>
+<p><b>2. Test.</b> <math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><msup><mn>15</mn><mn>2</mn></msup><mn>37</mn></mfrac><mo>=</mo><mn>6.08</mn></mrow><annotation encoding="application/x-tex">\chi^2 = \frac{15^2}{37} = 6.08</annotation></semantics></math>, and p = 0.014. Reject.</p>
+<p><b>3. <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">Odds ratio</a>.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>26</mn><mn>11</mn></mfrac><mo>=</mo><mn>2.4</mn></mrow><annotation encoding="application/x-tex">\frac{26}{11} = 2.4</annotation></semantics></math>. With a standard error of the log of <math class="bst-m"><semantics><mrow><msqrt><mrow><mfrac><mn>1</mn><mn>26</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>11</mn></mfrac></mrow></msqrt><mo>=</mo><mn>0.36</mn></mrow><annotation encoding="application/x-tex">\sqrt{\frac{1}{26} + \frac{1}{11}} = 0.36</annotation></semantics></math>, the 95% interval runs from 1.2 to 4.8.</p>
+<p><b>4. Conclusion.</b> A change of hay is <a class="gl" href="../notes/two-variable-graphs.html" data-c="association">associated</a> with about 2.4 times the <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">odds</a> of colic. Matching by stable takes care of differences between stables. Differences between horses in one stable remain.</p>
+</div>
+
+<h2 id="what-if-there-are-more-than">What if there are more than two?</h2>
+<p>For three or more conditions with yes or no answers from the same people, Cochran's Q test extends the idea. For answers in more than two categories there are versions of McNemar's test, often called Bowker's or Stuart-Maxwell. You will rarely need them by hand.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Counting answers instead of pairs.</b> The grand total has to be the number of pairs.</li>
+<li><b>Using the wrong cells.</b> Compare "yes, no" with "no, yes". Do not compare "yes, yes" with "no, no".</li>
+<li><b>Reading a large <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> as agreement.</b> The two answers can disagree often and still split evenly. Agreement needs its own measure.</li>
+<li><b>Trusting before and after without a <a class="gl" href="../notes/controls-blinding.html" data-c="control-group">control group</a>.</b> Things change on their own.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:mcnemar-paired-counts">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="intervals-risk-odds.html"><span>&larr; Previous topic</span><b>Confidence intervals for risk ratios and odds ratios</b></a><a class="tb-chapter-link next" href="simpson-mantel-haenszel.html"><span>Next topic &rarr;</span><b>Simpson's paradox and the Mantel-Haenszel test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/mcnemar-paired-counts.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:mcnemar-paired-counts">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

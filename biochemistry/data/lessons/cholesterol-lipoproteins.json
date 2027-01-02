@@ -1,0 +1,72 @@
+{
+ "topic": "cholesterol-lipoproteins",
+ "hook": "In the 1970s two doctors asked why some children have heart attacks before the age of 20. The answer was a missing protein on the surface of their cells. It explained how cells get their cholesterol, and why a drug that blocks one liver enzyme can clear LDL from the blood.",
+ "prereq": [
+  {
+   "q": "Where is the HMG-CoA for ketone bodies made?",
+   "options": [
+    "In liver mitochondria",
+    "In the cytosol of muscle",
+    "In red blood cells"
+   ],
+   "correct": 0,
+   "why": "The HMG-CoA for cholesterol is made in the cytosol, by a separate enzyme.",
+   "review": "ketone-bodies"
+  },
+  {
+   "q": "Which enzyme cuts the triacylglycerol inside a chylomicron?",
+   "options": [
+    "Lipoprotein lipase",
+    "Hormone-sensitive lipase",
+    "CPT1"
+   ],
+   "correct": 0,
+   "why": "It works at the vessel wall, and it acts on VLDL too.",
+   "review": "fat-mobilization"
+  }
+ ],
+ "figure": {
+  "figure": "cholesterol-lipoproteins-uptake",
+  "caption": "One receptor can bring in many LDL particles, because it returns to the surface."
+ },
+ "chain": [
+  {
+   "cause": "A statin blocks HMG-CoA reductase",
+   "effect": "the liver cell has less cholesterol inside"
+  },
+  {
+   "cause": "SREBP is cut free and enters the nucleus",
+   "effect": "more LDL receptors are made"
+  },
+  {
+   "cause": "More receptors sit on the surface",
+   "effect": "the liver takes more LDL out of the blood"
+  },
+  {
+   "cause": "LDL in the blood falls",
+   "effect": "less cholesterol collects in artery walls"
+  }
+ ],
+ "ideas": [
+  "<b>Path:</b> acetyl-CoA, HMG-CoA, mevalonate, five-carbon units, squalene, cholesterol.",
+  "<b>HMG-CoA reductase</b> is the controlled step. It uses 2 NADPH.",
+  "<b>Outward:</b> VLDL leaves the liver and becomes LDL as its fat is removed.",
+  "<b>Uptake:</b> LDL enters by its receptor, mostly in the liver.",
+  "<b>Way out:</b> the body cannot burn the rings. Cholesterol leaves in bile, as such or as bile salts."
+ ],
+ "misconception": {
+  "wrong": "\"Good\" and \"bad\" cholesterol are two kinds of cholesterol.",
+  "right": "The cholesterol molecule is the same. LDL and HDL are particles that carry it. What differs is where they take it."
+ },
+ "check": [
+  "bch-cholesterol-lipoproteins-1",
+  "bch-cholesterol-lipoproteins-2",
+  "bch-cholesterol-lipoproteins-5",
+  "bch-cholesterol-lipoproteins-6",
+  "bch-cholesterol-lipoproteins-8",
+  "bch-cholesterol-lipoproteins-9",
+  "bch-cholesterol-lipoproteins-10",
+  "bch-cholesterol-lipoproteins-13"
+ ],
+ "summary": "The liver builds cholesterol from 18 acetyl-CoA by way of mevalonate, and HMG-CoA reductase controls the rate. It sends out fat in VLDL, which becomes LDL. Cells take LDL in through a receptor. When a cell has enough cholesterol, it makes less and puts out fewer receptors. Statins reverse this, so the liver clears more LDL from the blood."
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "genetic-drift",
+ "hook": "In the 1950s Peter Buri kept 107 bottles of fruit flies, all started alike. He gave them the same food and picked 16 parents at random each time. After 19 generations, one allele had vanished from 30 bottles and had taken over in 28. Nobody had favored anything.",
+ "prereq": [
+  {
+   "q": "You take a sample of gene copies from a population. Its allele frequency will usually be",
+   "options": [
+    "close to that of the population, but not exactly equal",
+    "exactly equal to that of the population",
+    "one half"
+   ],
+   "correct": 0,
+   "why": "Samples differ from their source by chance.",
+   "review": "gene-pools"
+  },
+  {
+   "q": "In Hardy-Weinberg, allele frequencies stay the same only if the population is",
+   "options": [
+    "extremely large",
+    "extremely small",
+    "free of heterozygotes"
+   ],
+   "correct": 0,
+   "why": "With endless copies there is no sampling error.",
+   "review": "hardy-weinberg-principle"
+  }
+ ],
+ "figure": {
+  "figure": "genetic-drift-draws",
+  "caption": "Follow one arrow. Then imagine that the new population is the pool for the next draw."
+ },
+ "chain": [
+  {
+   "cause": "A generation passes on a finite number of copies",
+   "effect": "they are a random sample of the parents' copies"
+  },
+  {
+   "cause": "The sample differs a little from its source",
+   "effect": "the allele frequency moves up or down"
+  },
+  {
+   "cause": "The next draw starts from the new frequency",
+   "effect": "changes pile up and are not corrected"
+  },
+  {
+   "cause": "Separate populations draw separately",
+   "effect": "they drift apart"
+  }
+ ],
+ "ideas": [
+  "A typical step is $\\sqrt{\\frac{p(1-p)}{2N}}$: large when $N$ is small.",
+  "The average change is zero. Luck has no favorite.",
+  "Within a population variation shrinks. Between populations differences grow.",
+  "Selection leaves a mark that drift does not: the same direction in many separate populations."
+ ],
+ "misconception": {
+  "wrong": "Drift happens in small populations and selection in large ones.",
+  "right": "Both act in both. Size changes how strong drift is compared with selection."
+ },
+ "check": [
+  "evo-genetic-drift-1",
+  "evo-genetic-drift-2",
+  "evo-genetic-drift-3",
+  "evo-genetic-drift-4",
+  "evo-genetic-drift-7",
+  "evo-genetic-drift-10",
+  "evo-genetic-drift-12",
+  "evo-genetic-drift-15"
+ ],
+ "summary": "Each generation is a sample of the gene copies in the one before. So allele frequencies wander, faster in small populations, and nobody can say which way. In many separate populations the average stays put while the populations spread out toward 0 and 1. Change in one direction everywhere points to selection."
+}

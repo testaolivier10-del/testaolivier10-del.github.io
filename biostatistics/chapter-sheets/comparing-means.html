@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 9 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of comparing means: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/comparing-means.html">
+<meta property="og:title" content="Chapter 9 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of comparing means: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/comparing-means.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/comparing-means.html#sheet",
+      "name": "Comparing means summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/comparing-means.html",
+      "description": "A one-page printable summary of comparing means: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comparing means",
+          "item": "https://levlprep.com/biostatistics/chapters/comparing-means.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/comparing-means.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="comparing-means">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/comparing-means.html">Comparing means</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 9</p>
+    <h1>Comparing means: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/comparing-means.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-one-sample-t"><h2 id="s-one-sample-t"><span>9.1</span> The one-sample t-test</h2>
+      <p>A one-sample t-test asks whether a population mean equals a stated value. Compute t = (x-bar − μ_0)/(s/√n) , compare it with a t distribution with n − 1 degrees of freedom, and report the mean and its interval with the p-value.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mrow><mi>s</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}</annotation></semantics></math>: the gap, counted in standard errors.</li><li>Degrees of freedom: n − 1.</li><li>The two-sided test at 0.05 rejects a value just when the 95% t interval leaves it out.</li><li>The n values must be independent and stand for the population. Small samples also need data without strong skew or outliers.</li></ul>
+      <p class="bst-sheet-chain">s from the sample takes its place in the standard error <span aria-hidden="true">&rarr;</span> the statistic varies more than z does <span aria-hidden="true">&rarr;</span> you need a larger t than 1.96 to reject <span aria-hidden="true">&rarr;</span> the t distribution comes close to the normal curve</p>
+      <dl class="bst-sheet-terms"><div><dt>one-sample t-test</dt><dd>A test of whether a population mean equals one stated value, used when the population standard deviation is unknown and s from the sample stands in for it.</dd></div><div><dt>t statistic</dt><dd>The distance between an estimate and its null value, counted in estimated standard errors. For one mean it is the sample mean minus the hypothesized mean, divided by s/√n.</dd></div><div><dt>hypothesized mean</dt><dd>The value of the population mean that the null hypothesis states. Software may call it the test value.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-paired-t"><h2 id="s-paired-t"><span>9.2</span> The paired t-test</h2>
+      <p>In a paired design, take one difference per pair, always in the same order. The paired t-test is a one-sample t-test on those differences with n − 1 degrees of freedom, n being the number of pairs. It removes the spread between units and so finds smaller effects.</p>
+      <ul><li>Turn each pair into one difference. Then run a one-sample t-test on the differences.</li><li><math class="bst-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>d</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>−</mo><mn>0</mn></mrow><mrow><msub><mi>s</mi><mi>d</mi></msub><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{\bar{d} - 0}{s_d/\sqrt{n}}</annotation></semantics></math>, where n is the number of pairs and df = n − 1.</li><li>Pairs come from the design. Equal group sizes do not make pairs.</li><li>Check the shape of the differences, not of the raw values.</li></ul>
+      <p class="bst-sheet-chain">what makes that unit special is in both of them <span aria-hidden="true">&rarr;</span> what they share cancels <span aria-hidden="true">&rarr;</span> the standard error is smaller <span aria-hidden="true">&rarr;</span> a real effect is easier to find</p>
+      <dl class="bst-sheet-terms"><div><dt>paired data</dt><dd>Two lists in which each value in one belongs with one value in the other: the same person twice, two sides of one body, or two matched units.</dd></div><div><dt>paired difference</dt><dd>One value minus its partner, always taken in the same order. A paired analysis works on these differences and forgets the original values.</dd></div><div><dt>paired t-test</dt><dd>A one-sample t-test on the paired differences, usually of the null hypothesis that their population mean is 0.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-two-sample-t-pooled"><h2 id="s-two-sample-t-pooled"><span>9.3</span> The two-sample t-test</h2>
+      <p>A two-sample t-test compares the means of two independent groups. Pool the two variances if the spreads are about equal, find the standard error of the difference, and compare t with a t distribution with n1 + n2 − 2 degrees of freedom. Report the difference with its interval.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mn>2</mn></msub></mrow><mrow><msub><mi>s</mi><mi>p</mi></msub><msqrt><mrow><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\bar{x}_1 - \bar{x}_2}{s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}</annotation></semantics></math> with <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n_1 + n_2 - 2</annotation></semantics></math> degrees of freedom.</li><li><math class="bst-m"><semantics><mrow><msubsup><mi>s</mi><mi>p</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">s_p^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}</annotation></semantics></math>: the pooled variance lies between the two sample variances.</li><li>The null value for a difference is 0. Say which way you subtract.</li><li>The test compares means. Random assignment is what lets you name a cause.</li></ul>
+      <p class="bst-sheet-chain">the difference between them carries both <span aria-hidden="true">&rarr;</span> you can pool them into one better estimate of it <span aria-hidden="true">&rarr;</span> you can count how many standard errors the gap is <span aria-hidden="true">&rarr;</span> luck alone is a poor explanation</p>
+      <dl class="bst-sheet-terms"><div><dt>independent samples</dt><dd>Two groups of different units, where no unit in one group is tied to a unit in the other.</dd></div><div><dt>pooled variance</dt><dd>One estimate of variance made from two groups that are taken to have equal spread. It adds the two sums of squares and divides by the total degrees of freedom.</dd></div><div><dt>standard error of a difference</dt><dd>How much the difference between two sample means varies from study to study. It combines the uncertainty of both means.</dd></div><div><dt>two-sample t-test</dt><dd>A test of whether two population means are equal, based on two independent samples. This version pools the two variances.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-welch-t"><h2 id="s-welch-t"><span>9.4</span> Welch's t-test for unequal variances</h2>
+      <p>When two groups differ in spread, do not pool. The Welch test uses √((s_1²)/(n_1) + (s_2²)/(n_2)) and fewer degrees of freedom. It keeps false alarms near α whether or not the spreads are equal, and so many statisticians use it by default.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mn>2</mn></msub></mrow><msqrt><mrow><mfrac><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}</annotation></semantics></math>: no pooling.</li><li>Software works out the degrees of freedom. By hand, use the smaller of <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_1 - 1</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_2 - 1</annotation></semantics></math>.</li><li>With equal group sizes both tests give the same t.</li><li>If you are unsure about the spreads, use Welch. It costs almost nothing when they are equal.</li></ul>
+      <p class="bst-sheet-chain">one pooled variance fits neither of them <span aria-hidden="true">&rarr;</span> the doubt from a small, scattered group is hidden <span aria-hidden="true">&rarr;</span> the standard error is honest <span aria-hidden="true">&rarr;</span> the critical value is larger and false alarms stay near α</p>
+      <dl class="bst-sheet-terms"><div><dt>unequal variances</dt><dd>Two populations that differ in spread. One pooled variance then describes neither of them.</dd></div><div><dt>Welch's t-test</dt><dd>A two-sample t-test that keeps the two sample variances apart, so the groups may differ in spread.</dd></div><div><dt>Welch degrees of freedom</dt><dd>The degrees of freedom of the Welch test, worked out from both variances and both sample sizes. Usually not a whole number, and never more than n1 + n2 − 2.</dd></div><div><dt>conservative degrees of freedom</dt><dd>A shortcut by hand for the Welch test: the smaller of n1 − 1 and n2 − 1. It makes the p-value a little too large, not too small.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-comparing-variances"><h2 id="s-comparing-variances"><span>9.5</span> Tests and intervals for variances</h2>
+      <p>Spread can be the question or a condition for another test. Use χ² = ((n − 1)s²)/(σ_0²) for one variance and F = (s_1²)/(s_2²) for two, both for normal data. Levene's test is the safer choice when the shape is in doubt.</p>
+      <ul><li>One variance: <math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>s</mi><mn>2</mn></msup></mrow><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2}</annotation></semantics></math> with n − 1 degrees of freedom.</li><li>Two variances: <math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{s_1^2}{s_2^2}</annotation></semantics></math> with <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_1 - 1</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_2 - 1</annotation></semantics></math> degrees of freedom. The null value is 1.</li><li>Levene's test compares the mean distance from the center of each group.</li><li>Not finding a difference in spread does not show that the spreads are equal.</li></ul>
+      <p class="bst-sheet-chain">it can never fall below 0, but it can be very large <span aria-hidden="true">&rarr;</span> the normal curve and t do not fit them <span aria-hidden="true">&rarr;</span> they give critical values and intervals for variances <span aria-hidden="true">&rarr;</span> with other shapes, Levene's test is the safer choice</p>
+      <dl class="bst-sheet-terms"><div><dt>chi-square distribution</dt><dd>A right-skewed distribution of values that cannot be negative. It describes how sample variances vary when the population is normal. Its shape depends on the degrees of freedom.</dd></div><div><dt>chi-square test for a variance</dt><dd>A test of whether a population variance equals a stated value, with (n − 1)s²/σ₀² as the statistic. It needs a normal population.</dd></div><div><dt>F distribution</dt><dd>The distribution of the ratio of two sample variances from normal populations with equal variances. It has two degrees of freedom, one for the top and one for the bottom.</dd></div><div><dt>F-test for two variances</dt><dd>A test of whether two populations have equal variances, based on the ratio of the sample variances. It is easily misled by data that are not normal.</dd></div><div><dt>Fmax test</dt><dd>A test of equal variances in several groups of equal size: the largest sample variance divided by the smallest.</dd></div><div><dt>Levene's test</dt><dd>A test of equal spread that asks whether the distances from the center of each group have the same mean. It holds up well when data are not normal.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-effect-size-practical"><h2 id="s-effect-size-practical"><span>9.6</span> Effect size and practical significance</h2>
+      <p>Report an effect size with its confidence interval next to every p-value. Use the original unit when readers know it, and Cohen's d = (x-bar_1 − x-bar_2)/(s_p) to compare studies on different scales. A result matters in practice when it is at least as large as the minimal important difference.</p>
+      <ul><li>An effect size tells how much. A p-value tells how surprising.</li><li>Cohen's <math class="bst-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mn>2</mn></msub></mrow><msub><mi>s</mi><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\bar{x}_1 - \bar{x}_2}{s_p}</annotation></semantics></math> counts the gap in standard deviations, so it has no unit and does not grow with n.</li><li>Compare the interval with 0 <i>and</i> with the smallest difference that matters.</li><li>Small, medium and large (0.2, 0.5, 0.8) are rough guides, not rules.</li></ul>
+      <p class="bst-sheet-chain">the standard error becomes tiny <span aria-hidden="true">&rarr;</span> the p-value is tiny too <span aria-hidden="true">&rarr;</span> you need the estimate and its interval <span aria-hidden="true">&rarr;</span> that number comes from the field, not from the data</p>
+      <dl class="bst-sheet-terms"><div><dt>effect size</dt><dd>A number that says how large a difference or a link is, apart from how sure we are of it. It can be in the unit of the data or in standard deviations.</dd></div><div><dt>Cohen's d</dt><dd>The difference between two means divided by a standard deviation, usually the pooled one. A value of 0.5 means that the means lie half a standard deviation apart.</dd></div><div><dt>practical significance</dt><dd>Being large enough to matter in real life. It is judged from the size of the effect and from knowledge of the field, not from a p-value.</dd></div><div><dt>minimal important difference</dt><dd>The smallest change that people in the field agree is worth having, set before the data are seen.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-planning-sample-size"><h2 id="s-planning-sample-size"><span>9.7</span> Planning a study: power and sample size</h2>
+      <p>Before a study, choose the smallest difference that matters, a likely standard deviation, α and the power. For two groups, n = 2((2.80 σ)/(δ))² per group gives a power of 0.80 at α = 0.05, two-sided. Round up, and enroll extra people for dropouts.</p>
+      <ul><li>Two groups: <math class="bst-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mo>/</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy="false">)</mo><mi>σ</mi></mrow><mi>δ</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 2 \left(\frac{(z_{\alpha/2} + z_{\beta}) \sigma}{\delta}\right)^2</annotation></semantics></math> <i>per group</i>. For α = 0.05 and power 0.80 the z-values add up to 2.80.</li><li>Half the difference needs four times the units.</li><li>Always round up, and then add people for dropouts: divide by the share who will finish.</li><li>If n is fixed, turn the formula around and ask which difference you could find.</li></ul>
+      <p class="bst-sheet-chain">the study has a target <span aria-hidden="true">&rarr;</span> you know how blurred the target will look <span aria-hidden="true">&rarr;</span> you know how sure you want to be <span aria-hidden="true">&rarr;</span> the study is neither too small to answer nor larger than needed</p>
+      <dl class="bst-sheet-terms"><div><dt>power analysis</dt><dd>Working out, before a study starts, how many units it needs to have a good chance of finding an effect of a stated size.</dd></div><div><dt>minimum detectable difference</dt><dd>The smallest true difference that a study of a given size would find with the chosen power, often 0.80.</dd></div><div><dt>allowance for dropouts</dt><dd>Extra people enrolled at the start, because some will leave the study before it ends.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:comparing-means">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

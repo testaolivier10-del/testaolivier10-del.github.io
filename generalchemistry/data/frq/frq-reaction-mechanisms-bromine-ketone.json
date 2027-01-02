@@ -1,0 +1,235 @@
+{
+ "id": "frq-reaction-mechanisms-bromine-ketone",
+ "type": "problem",
+ "points": 10,
+ "title": "Timing the end of a color",
+ "units": [
+  "kinetics"
+ ],
+ "topics": [
+  "rate-laws-initial-rates",
+  "integrated-rate-laws",
+  "reaction-mechanisms"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Bromine and cyclohexanone",
+  "invented": true,
+  "text": "In acidic water, orange bromine reacts with cyclohexanone, called the ketone here, and the color fades: `C6H10O(aq) + Br2(aq) -> C6H9BrO(aq) + H^+(aq) + Br^-(aq)`. A student mixes four flasks at 25 °C and times how long it takes until the last trace of orange is gone. The ketone and `H^+` are in such excess that they hardly change.",
+  "table": {
+   "caption": "Time until the color is gone (invented data for practice)",
+   "cols": [
+    "Flask",
+    "[Ketone] (M)",
+    "[`H^+`] (M)",
+    "[`Br2`] at the start (M)",
+    "Time (s)"
+   ],
+   "rows": [
+    [
+     "1",
+     "0.20",
+     "0.10",
+     "0.0015",
+     "300"
+    ],
+    [
+     "2",
+     "0.20",
+     "0.10",
+     "0.0030",
+     "600"
+    ],
+    [
+     "3",
+     "0.50",
+     "0.10",
+     "0.0015",
+     "120"
+    ],
+    [
+     "4",
+     "0.20",
+     "0.25",
+     "0.0030",
+     "240"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Use flasks 1 and 2 to show that the rate does not depend on [Br<sub>2</sub>]. Then calculate the rate in flask 1, in M/s.",
+   "rubric": [
+    {
+     "point": "Says that twice as much Br<sub>2</sub> takes twice as long, so Br<sub>2</sub> is used up at the same steady rate.",
+     "accept": [
+      "0.0015/300 and 0.0030/600 are equal"
+     ]
+    },
+    {
+     "point": "States that the reaction is zero order in Br<sub>2</sub>.",
+     "accept": [
+      "order 0"
+     ]
+    },
+    {
+     "point": "Gets 0.0015 M ÷ 300 s = 5.0 × 10<sup>−6</sup> M/s.",
+     "accept": [
+      "5.0 × 10<sup>−6</sup>"
+     ]
+    }
+   ],
+   "sample": "Flask 2 has twice the Br<sub>2</sub> of flask 1 and takes twice as long. So Br<sub>2</sub> is used up at the same steady rate in both, however much there is: zero order. The rate is $\\frac{0.0015 \\text{ M}}{300 \\text{ s}} = 5.0 \\times 10^{-6}$ M/s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.0015,
+       300
+      ]
+     },
+     "prob": false,
+     "unit": "M/s",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 0.00231,
+       "why": "That is 0.693/300, which is for first order. Divide the concentration by the time."
+      },
+      {
+       "value": 200000,
+       "why": "Upside down. A rate is concentration divided by time."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the orders in the ketone and in H<sup>+</sup>. Name the flasks you compare.",
+   "rubric": [
+    {
+     "point": "Flasks 1 and 3: 2.5 times the ketone cuts the time from 300 s to 120 s, so the rate is 2.5 times as large. First order in the ketone.",
+     "accept": [
+      "order 1 with a reason"
+     ]
+    },
+    {
+     "point": "Flasks 2 and 4: 2.5 times the H<sup>+</sup> cuts the time from 600 s to 240 s, so the rate is 2.5 times as large. First order in H<sup>+</sup>.",
+     "accept": [
+      "order 1 with a reason"
+     ]
+    }
+   ],
+   "sample": "Flasks 1 and 3 differ only in the ketone. It is 2.5 times as large, and the same Br<sub>2</sub> is gone in 120 s and not 300 s, so the rate is 2.5 times as large: first order. Flasks 2 and 4 differ only in H<sup>+</sup>. It is 2.5 times as large, and the time falls from 600 s to 240 s, again 2.5 times as fast: first order."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The student wants 0.0015 M Br<sub>2</sub> to last exactly 100 s with 0.20 M ketone. What [H<sup>+</sup>] is needed, in M?",
+   "rubric": [
+    {
+     "point": "Finds <i>k</i> = 5.0 × 10<sup>−6</sup>/(0.20 × 0.10) = 2.5 × 10<sup>−4</sup> M<sup>−1</sup> s<sup>−1</sup>, or says that the rate has to be 3 times that of flask 1.",
+     "accept": [
+      "the needed rate, 1.5 × 10<sup>−5</sup> M/s"
+     ]
+    },
+    {
+     "point": "Gets 0.30 M.",
+     "accept": [
+      "3 × 0.10 M"
+     ]
+    }
+   ],
+   "sample": "rate = <i>k</i>[ketone][H<sup>+</sup>], and flask 1 gives $k = \\frac{5.0 \\times 10^{-6}}{0.20 \\times 0.10} = 2.5 \\times 10^{-4}$ M<sup>−1</sup> s<sup>−1</sup>. The new rate has to be $\\frac{0.0015}{100} = 1.5 \\times 10^{-5}$ M/s. $[\\text{H}^+] = \\frac{1.5 \\times 10^{-5}}{2.5 \\times 10^{-4} \\times 0.20} = 0.30$ M. That is 3 times flask 1, for one third of the time.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.0015,
+         100
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.0015,
+             300
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             0.2,
+             0.1
+            ]
+           }
+          ]
+         },
+         0.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "value": 0.0333,
+       "why": "A shorter time needs a faster reaction, so more H+, not less."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Two mechanisms are proposed. Both start with ketone + H<sup>+</sup> ⇌ KH<sup>+</sup>, fast both ways. Mechanism 1 goes on with KH<sup>+</sup> + Br<sub>2</sub> → products, slow. Mechanism 2 goes on with KH<sup>+</sup> → E + H<sup>+</sup>, slow, and then E + Br<sub>2</sub> → products, fast. (E is a second form of the ketone.) Find the rate law of each and decide which one the data rule out.",
+   "rubric": [
+    {
+     "point": "Uses the fast first step to write [KH<sup>+</sup>] = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[ketone][H<sup>+</sup>].",
+     "accept": [
+      "equal forward and reverse rates in the first step"
+     ]
+    },
+    {
+     "point": "Mechanism 1 gives rate = <i>k</i>[ketone][H<sup>+</sup>][Br<sub>2</sub>]. The data rule it out, since the rate does not depend on Br<sub>2</sub>.",
+     "accept": [
+      "first order in Br<sub>2</sub>, which does not fit"
+     ]
+    },
+    {
+     "point": "Mechanism 2 gives rate = <i>k</i>[ketone][H<sup>+</sup>], which fits, because Br<sub>2</sub> comes in after the slow step.",
+     "accept": [
+      "fits the rate law"
+     ]
+    }
+   ],
+   "sample": "In the first step the two directions are equally fast: <i>k</i><sub>1</sub>[ketone][H<sup>+</sup>] = <i>k</i><sub>−1</sub>[KH<sup>+</sup>], so [KH<sup>+</sup>] = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[ketone][H<sup>+</sup>]. In mechanism 1 the slow step has rate = <i>k</i><sub>2</sub>[KH<sup>+</sup>][Br<sub>2</sub>], which becomes <i>k</i>[ketone][H<sup>+</sup>][Br<sub>2</sub>]. That is first order in Br<sub>2</sub>, and the data show zero order, so mechanism 1 is ruled out. In mechanism 2 the slow step has rate = <i>k</i><sub>2</sub>[KH<sup>+</sup>], which becomes <i>k</i>[ketone][H<sup>+</sup>]. That fits: Br<sub>2</sub> comes in after the slow step. The fit does not prove mechanism 2, but it survives the test."
+  }
+ ]
+}

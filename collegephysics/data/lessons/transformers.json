@@ -1,0 +1,71 @@
+{
+ "topic": "transformers",
+ "hook": "A gray can hums on a pole at the end of your street. Nothing in it moves. Yet 7200 volts go in and 240 volts come out, all day long. Without it, the power plant would have to stand in your neighborhood.",
+ "prereq": [
+  {
+   "q": "What induces an emf in a coil?",
+   "options": [
+    "A changing flux through it",
+    "A strong steady flux through it",
+    "A battery at rest beside it"
+   ],
+   "correct": 0,
+   "why": "The primary makes the changing flux. The secondary feels it.",
+   "review": "magnetic-flux-faraday"
+  },
+  {
+   "q": "A wire of 2 Ω carries 3 A. How much power does it turn into heat?",
+   "options": [
+    "18 W",
+    "6 W",
+    "12 W"
+   ],
+   "correct": 0,
+   "why": "<i>I</i><sup>2</sup><i>R</i>. The square is the reason for high voltage lines.",
+   "review": "electric-power"
+  }
+ ],
+ "figure": {
+  "figure": "transformers-core",
+  "caption": "Follow the dashed line: the flux of one coil runs through the other."
+ },
+ "chain": [
+  {
+   "cause": "An alternating current flows in the primary",
+   "effect": "the flux in the iron core keeps changing"
+  },
+  {
+   "cause": "The same flux passes through the secondary",
+   "effect": "each turn there gets the same emf as a turn of the primary"
+  },
+  {
+   "cause": "The secondary has more turns",
+   "effect": "its voltage is higher and its current is lower"
+  },
+  {
+   "cause": "Power travels at a high voltage and a small current",
+   "effect": "little is lost as heat in the wires"
+  }
+ ],
+ "ideas": [
+  "Voltages go with the turns: $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$.",
+  "Ideal transformer: same power on both sides, $I_pV_p = I_sV_s$. Higher voltage, smaller current.",
+  "Transformers need a <i>changing</i> current. Steady DC gives nothing.",
+  "Line loss is <i>I</i><sup>2</sup><i>R</i>. Ten times the voltage means a hundredth of the loss."
+ ],
+ "misconception": {
+  "wrong": "A step-up transformer makes extra energy.",
+  "right": "It raises the voltage and lowers the current by the same factor. The power stays the same, less a little heat."
+ },
+ "check": [
+  "cph-transformers-1",
+  "cph-transformers-2",
+  "cph-transformers-3",
+  "cph-transformers-4",
+  "cph-transformers-7",
+  "cph-transformers-8",
+  "cph-transformers-11",
+  "cph-transformers-16"
+ ],
+ "summary": "A transformer is two coils on one iron core. An alternating current in the primary makes a changing flux, and the flux induces an emf in every turn of the secondary. So voltages go with the number of turns, and currents go the opposite way. Power lines use very high voltage because a small current wastes little heat in the wires."
+}

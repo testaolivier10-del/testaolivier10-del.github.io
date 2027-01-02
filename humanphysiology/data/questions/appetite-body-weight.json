@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "appetite-body-weight-s1": {
+   "kind": "quantitative",
+   "title": "Two strains and one hormone",
+   "text": "Two invented strains of hamster eat much more than usual hamsters and store much fat. Each group got daily injections of leptin for ten days.",
+   "invented": true,
+   "table": {
+    "caption": "Leptin injections in three strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Leptin in plasma before (ng/mL)",
+     "Food before (g/day)",
+     "Food on day 10 (g/day)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "4",
+      "8.0",
+      "6.8"
+     ],
+     [
+      "Strain F",
+      "0",
+      "14.0",
+      "7.7"
+     ],
+     [
+      "Strain G",
+      "62",
+      "14.5",
+      "14.4"
+     ]
+    ]
+   }
+  },
+  "appetite-body-weight-s2": {
+   "kind": "visual",
+   "title": "Hunger hormone over a day",
+   "text": "The graph shows plasma ghrelin in an invented volunteer who eats at 8, 13 and 19 o'clock.",
+   "invented": true,
+   "figure": "appetite-body-weight-day"
+  },
+  "appetite-body-weight-s3": {
+   "kind": "quantitative",
+   "title": "Listening to two kinds of neuron",
+   "text": "Electrodes and light sensors recorded two groups of neurons in the arcuate nucleus of invented mice.",
+   "invented": true,
+   "table": {
+    "caption": "Firing in the arcuate nucleus (invented data for practice)",
+    "cols": [
+     "Moment",
+     "AgRP neurons (spikes per s)",
+     "POMC neurons (spikes per s)"
+    ],
+    "rows": [
+     [
+      "After a night without food",
+      "22",
+      "2"
+     ],
+     [
+      "Food is shown, not yet eaten",
+      "9",
+      "5"
+     ],
+     [
+      "After the meal",
+      "3",
+      "8"
+     ],
+     [
+      "After the meal, MC4R blocked",
+      "3",
+      "8"
+     ]
+    ]
+   }
+  },
+  "appetite-body-weight-s4": {
+   "kind": "quantitative",
+   "title": "Smaller meals",
+   "text": "Rats were given CCK, a gut hormone, or salt water just before a meal. In some, the vagus nerve had been cut below the diaphragm. The data are invented and follow published patterns.",
+   "invented": true,
+   "table": {
+    "caption": "CCK and the size of a meal (invented data for practice)",
+    "cols": [
+     "Group",
+     "Meal after salt water (g)",
+     "Meal after CCK (g)",
+     "Time to the next meal after CCK"
+    ],
+    "rows": [
+     [
+      "Vagus intact",
+      "5.0",
+      "2.6",
+      "shorter than usual"
+     ],
+     [
+      "Vagus cut",
+      "5.1",
+      "4.9",
+      "as usual"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-appetite-body-weight-1",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the level of leptin in the blood mainly report to the brain?",
+   "options": [
+    "How full the stomach is",
+    "How sweet the last meal was",
+    "How much glycogen the liver and muscles hold",
+    "How much fat the body has in store"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leptin is a slow signal about stores. Signals about a single meal come from the gut.",
+    "options": [
+     "Stretch of the stomach is reported by the vagus nerve.",
+     "Taste reaches the brain through nerves of the mouth.",
+     "Leptin comes from fat cells, not from the liver.",
+     "Right: larger stores release more leptin."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-2",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did food intake fall in strain F?",
+   "stimulus": "appetite-body-weight-s1",
+   "why": {
+    "correct": "(14.0 − 7.7)/14.0 = 45%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        14,
+        7.7
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7.7,
+        14
+       ]
+      },
+      "why": "That is what is left. The question asks for the fall."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          14,
+          7.7
+         ]
+        },
+        7.7
+       ]
+      },
+      "why": "Divide by the value before the injections."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-3",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the likely fault in each strain?",
+   "stimulus": "appetite-body-weight-s1",
+   "options": [
+    "F lacks the receptor, and G lacks the hormone",
+    "F lacks the hormone, and G lacks a working receptor",
+    "Both lack the hormone, but G breaks it down much faster",
+    "Both lack the receptor, but F has more fat to lose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No hormone but a good response: the hormone is the problem. High hormone and no response: look at the receptor or beyond it.",
+    "options": [
+     "G has a very high level of the hormone, so it can make it.",
+     "Right: F has none and responds when it gets some. G has plenty and does not respond.",
+     "G has 62 ng/mL in its plasma.",
+     "F would then not respond to the injections."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-4",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hamster of strain F is joined to one of strain G so that they share some blood. What would you expect?",
+   "stimulus": "appetite-body-weight-s1",
+   "options": [
+    "F eats much less, while G goes on as before",
+    "G eats much less, while F goes on as before",
+    "Both eat much less, since they now share leptin",
+    "Neither changes, as hormones stay in one animal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Joined animals show that a signal travels in blood, and which partner can read it.",
+    "options": [
+     "Right: leptin from G reaches F, which can respond to it. G gets nothing that it lacks.",
+     "F has no leptin to give, and G could not respond to it.",
+     "G had leptin all along without any effect.",
+     "The shared blood carries them across."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-5",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ghrelin level just before lunch, as a percent of the average of the whole day?",
+   "stimulus": "appetite-body-weight-s2",
+   "why": {
+    "correct": "The curve peaks at about 138% just before 13 o'clock."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      138,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the average of the day. Read the peak just before the dashed line at 13."
+     },
+     {
+      "value": 70,
+      "why": "That is the low point about two hours after lunch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-6",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The peak comes before the meal, not after it. What does this fit?",
+   "stimulus": "appetite-body-weight-s2",
+   "options": [
+    "A signal that ends a meal when the stomach is filling up",
+    "A signal that reports fat stores",
+    "A signal that helps to start a meal",
+    "A signal that is set off by glucose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The timing suggests a role. To prove it, the hormone must also be given: injected ghrelin makes people eat more.",
+    "options": [
+     "Such a signal would rise during the meal.",
+     "Fat stores do not change much within hours.",
+     "Right: it climbs with the time since the last food and at the usual hours.",
+     "It falls when nutrients arrive."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-7",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice that cannot make ghrelin eat nearly normal amounts. What does this tell you?",
+   "stimulus": "appetite-body-weight-s2",
+   "options": [
+    "Ghrelin has no effect on eating in any animal",
+    "Other signals can take over when one is missing",
+    "Mice without it can get enough of it from their food",
+    "Eating is not under the control of hormones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal can be able to do something and yet not be needed for it. The two experiments ask different questions.",
+    "options": [
+     "Injected ghrelin raises food intake clearly.",
+     "Right: control of eating has many inputs that overlap.",
+     "A peptide would be digested in the gut.",
+     "The strains without leptin show how strong a hormone can be."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-8",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the firing of AgRP neurons fall when food is only shown?",
+   "stimulus": "appetite-body-weight-s3",
+   "why": {
+    "correct": "(22 − 9)/22 = 59%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        9
+       ]
+      },
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        22
+       ]
+      },
+      "why": "That is the part that is left."
+     },
+     {
+      "value": 13,
+      "why": "That is the fall in spikes per second. Divide it by 22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-9",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The firing falls before a single calorie has been absorbed. What kind of control is this?",
+   "stimulus": "appetite-body-weight-s3",
+   "options": [
+    "Negative feedback from plasma glucose",
+    "Positive feedback from the full stomach",
+    "Local control by the tissue that lies around the neurons",
+    "Feedforward, based on what usually follows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real feedback from the gut and blood then confirms the prediction or corrects it.",
+    "options": [
+     "Glucose has not changed yet.",
+     "The stomach is still empty.",
+     "The cue comes from the eyes and nose.",
+     "Right: the brain predicts the food and adjusts early."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-10",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With MC4R blocked, the mice go on eating after the meal, although firing looks the same. Why?",
+   "stimulus": "appetite-body-weight-s3",
+   "options": [
+    "The next cells no longer receive the message of the POMC neurons",
+    "The POMC neurons have run out of the messenger that they release",
+    "The AgRP neurons fire faster and drive the mice to eat much more",
+    "The blocked receptor sits on the stomach, which now empties faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Block the last step of a chain and the steps before it look normal.",
+    "options": [
+     "Right: the neurons fire and release α-MSH, but its receptor is blocked.",
+     "The drug acts on the receptor, not on the supply.",
+     "They fire at 3 per second, as after any meal.",
+     "The receptor that matters here is in the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-11",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent does CCK shrink the meal when the vagus is intact?",
+   "stimulus": "appetite-body-weight-s4",
+   "why": {
+    "correct": "(5.0 − 2.6)/5.0 = 48%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        2.6
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is the change in grams. Divide it by 5.0 g."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.6,
+        5
+       ]
+      },
+      "why": "That is the size of the meal that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-12",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does CCK reach the brain in this experiment?",
+   "stimulus": "appetite-body-weight-s4",
+   "options": [
+    "It is carried by the blood to the fat cells, which release leptin",
+    "It crosses into the brain and acts on the arcuate nucleus itself",
+    "It excites sensory endings of the vagus, which lead to the brainstem",
+    "It stretches the stomach wall, which then signals through the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most fibers of the vagus carry messages from the organs to the brain.",
+    "options": [
+     "This would not depend on the vagus nerve.",
+     "Then cutting the vagus would make little difference.",
+     "Right: with the nerve cut, the effect is almost gone.",
+     "CCK slows emptying, but the signal runs along the nerve."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-13",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Given CCK before each meal for weeks, the rats weigh hardly less than others. Which entry in the table helps to explain this?",
+   "stimulus": "appetite-body-weight-s4",
+   "options": [
+    "The meal after salt water is 5.0 g",
+    "The next meal comes sooner than usual",
+    "The meal after CCK is 4.9 g without the vagus",
+    "The vagus was cut below the diaphragm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal about one meal does not change the slow control of stores.",
+    "options": [
+     "This is the comparison and does not explain it.",
+     "Right: smaller meals are made up for by more of them.",
+     "This concerns the other group.",
+     "This tells how the test was done."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-14",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After invented voles lost 10% of their mass, their energy use fell by 18%. By Kleiber's rule (mass<sup>0.75</sup>), write the setup for the fraction of the old energy use that you would expect. Then give the number.",
+   "why": {
+    "correct": "0.90<sup>0.75</sup> = 0.92, a fall of about 8%. The measured value is 0.82. So the voles use less than their new size explains."
+   },
+   "setup": {
+    "answer": "(1 - 0.10)^0.75",
+    "mistakes": [
+     {
+      "expr": "0.10^0.75",
+      "why": "Start from the mass that is left, 0.90 of the old."
+     },
+     {
+      "expr": "(1 - 0.18)^0.75",
+      "why": "18% is the fall in energy use. Mass fell by 10%."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.9,
+       0.75
+      ]
+     },
+     "prob": false,
+     "tol": 0.008
+    }
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-15",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What usually follows when a body loses much of its fat store? Select all that apply.",
+   "options": [
+    "Leptin falls, and hunger increases",
+    "Ghrelin falls, and hunger decreases",
+    "AgRP neurons fall silent for months",
+    "Energy use drops, partly beyond the loss of tissue"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Several systems push back toward the earlier weight. This is physiology, not a lack of will.",
+    "options": [
+     "Right: the brain reads the drop as a sign of shortage.",
+     "Not right: ghrelin tends to rise.",
+     "Not right: less leptin makes them more active.",
+     "Right: thyroid and sympathetic activity go down."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-16",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most people with obesity have high leptin. What follows from this? Select all that apply.",
+   "options": [
+    "Their fat cells have lost the gene for leptin",
+    "Extra leptin works as well in them as in strain F",
+    "Their brains respond less to the leptin that is there",
+    "Their leptin comes from the stomach, not from fat"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Compare it with insulin resistance: a high level with a weak response.",
+    "options": [
+     "Not right: then the level would be close to zero. That condition is very rare.",
+     "Not right: adding more has little effect when the level is high already.",
+     "Right: this is called leptin resistance.",
+     "Not right: it comes from fat cells, and more fat gives more of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-appetite-body-weight-17",
+   "unit": "metabolism-temperature",
+   "topic": "appetite-body-weight",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person has not eaten since yesterday. Complete the statement.",
+   "why": {
+    "correct": "Leptin and insulin fall too. All of these signals push in the same direction."
+   },
+   "specific": {
+    "frame": "Ghrelin is ___, AgRP neurons fire ___, and hunger ___.",
+    "slots": {
+     "a": {
+      "label": "Ghrelin",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It falls after food and rises again as time passes."
+      }
+     },
+     "b": {
+      "label": "AgRP neurons",
+      "options": [
+       "faster",
+       "more slowly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These neurons are the ones that drive eating."
+      }
+     },
+     "c": {
+      "label": "Hunger",
+      "options": [
+       "increases",
+       "decreases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "AgRP blocks the receptor that would reduce eating."
+      }
+     }
+    },
+    "model": "Ghrelin is high, AgRP neurons fire faster, and hunger increases."
+   }
+  }
+ ]
+}

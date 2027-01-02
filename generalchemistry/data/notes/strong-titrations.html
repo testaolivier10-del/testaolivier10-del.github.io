@@ -1,0 +1,57 @@
+<p>You have done titrations as a counting problem: moles of base equal moles of acid. Now put a pH meter in the flask and watch the whole trip. The graph of pH against the volume added is a <b>titration curve</b>. Its shape tells you how strong the acid is, how concentrated it is, and when to stop.</p>
+
+<h2>The shape of the curve</h2>
+<figure id="fig-curve" data-fig="strong-titrations-curve"><figcaption>25.0 mL of 0.120 M HNO<sub>3</sub> with 0.150 M KOH. Points A to D show the four stages.</figcaption></figure>
+<p>The pH creeps up, leaps, and levels off. The leap is the <b>pH jump</b>, and its middle is the equivalence point.</p>
+<p>Why so sudden? A log only notices factors of ten. Take 100 units of acid. To raise the pH by 1, you must use up 90 of them. For the next unit you need only 9 more, and for the one after that 0.9. The steps get smaller and smaller, until a single drop is worth several units.</p>
+
+<p>So do not trust the feeling that you are "nearly there" because the pH has begun to move. When it begins to move fast, you are there. In the lab you can run the base in quickly at first and then go drop by drop.</p>
+
+<h2>One question for each stage</h2>
+<p>A strong acid and a strong base react completely. So at every point, ask: <b>what is left over?</b></p>
+<table class="compare">
+<thead><tr><th>Stage</th><th>What is left over</th><th>How to get the pH</th></tr></thead>
+<tbody>
+<tr><th>Start</th><td>All of the acid</td><td>−log of its molarity</td></tr>
+<tr><th>Before the equivalence point</th><td>Some acid</td><td>(mol acid − mol base) / total volume</td></tr>
+<tr><th>Equivalence point</th><td>Neither</td><td>7.00 at 25 °C</td></tr>
+<tr><th>After it</th><td>Some base</td><td>(mol base − mol acid) / total volume, then pOH, then pH</td></tr>
+</tbody>
+</table>
+<p>It helps to work in millimoles (mmol) and milliliters. Molarity is the same in mmol/mL as in mol/L.</p>
+<div class="worked">
+<p><b>Worked problem: four points on a curve.</b> You titrate 40.0 mL of 0.0900 M HI with 0.120 M NaOH. Find the pH after 0, 20.0, 30.0 and 35.0 mL.</p>
+<p><b>1. Acid at the start.</b> $40.0\ \text{mL} \times 0.0900\ \text{M} = 3.60\ \text{mmol}$. The equivalence point is at $\frac{3.60\ \text{mmol}}{0.120\ \text{M}} = 30.0\ \text{mL}$.</p>
+<p><b>2. 0 mL.</b> $-\log(0.0900) = 1.046$</p>
+<p><b>3. 20.0 mL.</b> Base added: 2.40 mmol. Acid left: 1.20 mmol in 60.0 mL, or 0.0200 M. pH = 1.70.</p>
+<p><b>4. 30.0 mL.</b> Nothing is left over. pH = 7.00.</p>
+<p><b>5. 35.0 mL.</b> Base added: 4.20 mmol. Excess: 0.60 mmol in 75.0 mL, or 0.0080 M. pOH = 2.10 and pH = 11.90.</p>
+</div>
+<p>Look at step 3. Two thirds of the acid was gone, and the pH had moved from 1.05 to 1.70.</p>
+
+<h2>Why the equivalence point is at pH 7</h2>
+<p>At the equivalence point of HI with NaOH, the flask holds NaI in water. Neither Na<sup>+</sup> nor I<sup>−</sup> reacts with water. So the pH is that of pure water, 7.00 at 25 °C. This is true only when both the acid and the base are strong. With a weak partner, the salt itself is an acid or a base, as the next topic shows.</p>
+
+<h2>Starting with a base</h2>
+<p>If the base is in the flask and the acid in the buret, the curve is upside down. It starts high, falls steeply through 7 and levels off low. The arithmetic is the same.</p>
+<div class="worked">
+<p><b>Worked problem: base in the flask.</b> 25.0 mL of 0.0600 M Ba(OH)<sub>2</sub> is titrated with 0.100 M HCl. What is the pH after 20.0 mL?</p>
+<p><b>1. OH<sup>−</sup> at the start.</b> $2 \times 25.0\ \text{mL} \times 0.0600\ \text{M} = 3.00\ \text{mmol}$</p>
+<p><b>2. H<sub>3</sub>O<sup>+</sup> added.</b> $20.0\ \text{mL} \times 0.100\ \text{M} = 2.00\ \text{mmol}$</p>
+<p><b>3. What is left.</b> 1.00 mmol of OH<sup>−</sup> in 45.0 mL: 0.0222 M</p>
+<p><b>4. Logs.</b> pOH = 1.65, so pH = 12.35.</p>
+</div>
+
+<h2>What concentration does</h2>
+<p>Dilute both solutions a hundredfold and the equivalence point stays where it was. The jump shrinks, though.</p>
+<figure id="fig-dilute" data-fig="strong-titrations-dilute"><figcaption>At 0.100 M, the jump runs from about pH 4 to 10. At 0.00100 M, it is only from about 6 to 8.</figcaption></figure>
+<p>A large jump is a gift. Any indicator that changes color somewhere inside it gives the right volume to within a drop. With a small jump you have to choose with care.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the added volume.</b> The flask fills up as you go. Divide by sample + titrant.</li>
+<li><b>Using molarities in the subtraction.</b> Subtract moles or millimoles.</li>
+<li><b>Taking the log of a zero.</b> At the equivalence point the difference is 0. Use pH 7.00.</li>
+<li><b>Forgetting pOH after the equivalence point.</b> When base is left over, the first log is pOH.</li>
+<li><b>Forgetting the 2</b> in Ba(OH)<sub>2</sub> or Sr(OH)<sub>2</sub>.</li>
+</ul>

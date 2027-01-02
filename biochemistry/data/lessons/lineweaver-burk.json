@@ -1,0 +1,72 @@
+{
+ "topic": "lineweaver-burk",
+ "hook": "Before computers, finding the top of a curve that never quite reaches its top was guesswork. In 1934 Hans Lineweaver and Dean Burk offered a trick: turn everything upside down, and the curve becomes a straight line you can draw with a ruler.",
+ "prereq": [
+  {
+   "q": "What is the rate when the substrate concentration equals the Km?",
+   "options": [
+    "Half of the maximum rate",
+    "The maximum rate",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "Put [S] = Km into the equation and Vmax/2 comes out.",
+   "review": "michaelis-menten"
+  },
+  {
+   "q": "In covalent catalysis, where is part of the substrate for a moment?",
+   "options": [
+    "Bonded to the enzyme",
+    "Free in the water",
+    "Inside the product"
+   ],
+   "correct": 0,
+   "why": "You will meet this again in the ping-pong mechanism.",
+   "review": "catalytic-strategies"
+  }
+ ],
+ "figure": {
+  "figure": "lineweaver-burk-line",
+  "caption": "The line crosses one axis at 1/Vmax and the other at −1/Km."
+ },
+ "chain": [
+  {
+   "cause": "Turn the equation over",
+   "effect": "1/<i>v</i><sub>0</sub> depends on 1/[S] in a straight line"
+  },
+  {
+   "cause": "Extend the line to 1/[S] = 0",
+   "effect": "you read 1/<i>V</i><sub>max</sub>"
+  },
+  {
+   "cause": "Extend it to 1/<i>v</i><sub>0</sub> = 0",
+   "effect": "you read −1/<i>K</i><sub>m</sub>"
+  },
+  {
+   "cause": "Low rates are turned over too",
+   "effect": "their errors grow, so use curve fitting for the numbers"
+  }
+ ],
+ "ideas": [
+  "1/<i>v</i><sub>0</sub> = (<i>K</i><sub>m</sub>/<i>V</i><sub>max</sub>)(1/[S]) + 1/<i>V</i><sub>max</sub>",
+  "<b>Upright axis:</b> 1/<i>V</i><sub>max</sub>. <b>Horizontal axis:</b> −1/<i>K</i><sub>m</sub>. <b>Slope:</b> <i>K</i><sub>m</sub>/<i>V</i><sub>max</sub>.",
+  "Everything is upside down: higher on the axis means a smaller <i>V</i><sub>max</sub>.",
+  "The points far to the right have the least substrate and the largest errors.",
+  "With two substrates: parallel lines suggest <b>ping-pong</b>, and lines that meet suggest <b>sequential</b>."
+ ],
+ "misconception": {
+  "wrong": "A line that crosses higher on the upright axis means a faster enzyme.",
+  "right": "The axis shows 1/<i>V</i><sub>max</sub>, so a higher crossing point means a lower maximum rate."
+ },
+ "check": [
+  "bch-lineweaver-burk-1",
+  "bch-lineweaver-burk-2",
+  "bch-lineweaver-burk-3",
+  "bch-lineweaver-burk-6",
+  "bch-lineweaver-burk-8",
+  "bch-lineweaver-burk-10",
+  "bch-lineweaver-burk-15",
+  "bch-lineweaver-burk-16"
+ ],
+ "summary": "Turn the Michaelis-Menten equation upside down and it becomes a straight line. The line crosses the axes at 1/<i>V</i><sub>max</sub> and −1/<i>K</i><sub>m</sub>. It is a fine way to see patterns, such as the kind of inhibitor or the order in which two substrates work. For exact numbers, let a computer fit the curve to the raw rates."
+}

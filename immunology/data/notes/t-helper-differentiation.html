@@ -1,0 +1,60 @@
+<p>In 1986 Tim Mosmann, Robert Coffman and their colleagues grew many clones of helper T cells from mice and listed what each one released. They expected a jumble. Most clones fell into two groups. One made interferon gamma. The other made IL-4. No clone was wrong. There were two kinds of help, and later research found more.</p>
+
+<h2>Why one kind of help is not enough</h2>
+<p>A helper T cell does not kill microbes itself. It tells other cells what to do, and the right order depends on the enemy. A bacterium that lives inside a macrophage calls for stronger macrophages. A worm the length of your finger cannot be eaten by any cell, so it has to be driven out. A yeast on the tongue calls for neutrophils. So the body needs helpers with different orders.</p>
+<figure id="fig-four" data-fig="t-helper-differentiation-four"><figcaption>Read each column from top to bottom: the signal that comes in, the switch inside, the cytokines that go out, the job. Interferon γ is interferon gamma.</figcaption></figure>
+
+<h2>Three signals during activation</h2>
+<p>A naive helper T cell is activated by a dendritic cell in a lymph node. You know the first two signals from Chapter 9.</p>
+<ol>
+<li><b>Antigen.</b> The T cell receptor recognizes a peptide on MHC class II.</li>
+<li><b>Permission.</b> The dendritic cell shows that it has met danger.</li>
+<li><b>Direction.</b> Cytokines from the dendritic cell and from cells nearby push the T cell toward one kind. These are <b>polarizing cytokines</b>.</li>
+</ol>
+<p>The dendritic cell can choose the third signal because its pattern recognition receptors have already read the microbe. Many bacteria and viruses lead it to release IL-12. Many fungi lead it to release IL-6 and IL-23. For worms, cells of the lining and other innate cells help to supply the signals.</p>
+
+<h2>Inside the T cell: a messenger and a switch</h2>
+<p>Each polarizing cytokine acts through a STAT protein (from the topic JAK-STAT signaling). The STATs raise one <b>master transcription factor</b>, a gene switch that sets the fate of the cell.</p>
+<table class="compare">
+<thead><tr><th>Kind</th><th>Main signals</th><th>STAT</th><th>Switch</th><th>Releases</th><th>Suits</th></tr></thead>
+<tbody>
+<tr><th>Th1</th><td>IL-12, interferon gamma</td><td>STAT4, STAT1</td><td>T-bet</td><td>interferon gamma, IL-2, TNF</td><td>microbes inside cells</td></tr>
+<tr><th>Th2</th><td>IL-4</td><td>STAT6</td><td>GATA3</td><td>IL-4, IL-5, IL-13</td><td>worms</td></tr>
+<tr><th>Th17</th><td>IL-6 with TGF-β, then IL-23</td><td>STAT3</td><td>RORγt</td><td>IL-17, IL-22</td><td>bacteria and fungi outside cells</td></tr>
+<tr><th>Tfh</th><td>IL-6, IL-21</td><td>STAT3</td><td>BCL6</td><td>IL-21</td><td>whatever needs antibody</td></tr>
+</tbody>
+</table>
+<p>Most of this table was worked out in mice. Human cells follow the same plan with some changes. For example, IL-1β and IL-23 matter more for human Th17 cells, and IL-12 helps to form human <b>Tfh</b> cells. Tfh stands for follicular helper T cell.</p>
+<p>A further group of CD4 T cells holds responses back. TGF-β <i>without</i> IL-6 favors it. It has its own topic in Chapter 12.</p>
+
+<h2>Locking the choice</h2>
+<p>Early on, a T cell may carry a little T-bet and a little GATA3. Then small differences grow. T-bet switches on interferon gamma, interferon gamma raises T-bet further, and T-bet holds GATA3 down. IL-4 does the same for the other side.</p>
+<figure id="fig-lock" data-fig="t-helper-differentiation-lock"><figcaption>Each switch supports itself and blocks its rival. A small lead becomes a firm choice.</figcaption></figure>
+<p>The switches also change how DNA is packed. Useful cytokine genes are opened, and others are closed. Daughter cells inherit this pattern, so a whole clone keeps its job.</p>
+<p>The lock is not perfect. Some cells, Th17 cells above all, can later add interferon gamma or turn into cells much like Th1. This is called <b>T helper plasticity</b>. In a real infection you also find mixed cells. The four kinds are strong tendencies, not four sealed boxes.</p>
+<div class="worked">
+<p><b>Worked problem: name the kind.</b> A clone from a patient makes much IL-13 and IL-5, no interferon gamma and no IL-17. Name its kind and its switch. Which cytokine most likely steered it, and through which STAT?</p>
+<p><b>1. Products:</b> IL-5 and IL-13 are the mark of Th2 cells.</p>
+<p><b>2. Switch:</b> GATA3.</p>
+<p><b>3. Go back one step:</b> GATA3 rises through STAT6, which carries the signal of IL-4.</p>
+<p><b>4. Check:</b> no interferon gamma and no IL-17 fits a switch that holds the others down.</p>
+</div>
+
+<h2>Why the choice can decide an illness</h2>
+<p>The best known example comes from mice and <i>Leishmania major</i>, a parasite that sand flies pass on. It lives inside macrophages. Mice of the inbred strain C57BL/6 answer with Th1 cells, and their skin sores heal. BALB/c mice lean toward Th2 cells, and the parasite spreads. When BALB/c mice are given IL-12 at the start, or when their IL-4 is blocked, many of them heal.</p>
+<p>The story is less tidy than it was once told. With some strains of the parasite, BALB/c mice without IL-4 are still not protected, and a strong Th1 response does not heal each sore. The main point holds: T cells that recognize the right antigen can still give the wrong order.</p>
+<div class="worked">
+<p><b>Worked problem: how much help is there?</b> A mouse has 200 naive helper T cells that recognize a parasite. Each divides 8 times. In mouse 1, 60% of the daughter cells become Th1. In mouse 2, 10% do. How many Th1 cells does each have, if no cells die?</p>
+<p><b>1. All daughter cells:</b> $200 \times 2^8 = 200 \times 256 = 51{,}200$.</p>
+<p><b>2. Mouse 1:</b> 0.60 × 51,200 = 30,720 Th1 cells.</p>
+<p><b>3. Mouse 2:</b> 0.10 × 51,200 = 5,120 Th1 cells.</p>
+<p><b>4. Read it:</b> the total number of T cells against the parasite is the same. The useful help differs 6 times. A count of T cells alone would miss that.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that the antigen sets the kind.</b> The same receptor can sit on a Th1 cell or a Th2 cell.</li>
+<li><b>Mixing up signals in and products out.</b> IL-12 makes Th1 cells. Interferon gamma is what they release. IL-4 is on both sides for Th2.</li>
+<li><b>Linking BCL6 to the wrong cell.</b> It belongs to Tfh cells.</li>
+<li><b>Calling Th1 good and Th2 bad.</b> Each is useful against its own enemy and harmful in the wrong place.</li>
+</ul>

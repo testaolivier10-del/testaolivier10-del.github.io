@@ -1,0 +1,324 @@
+{
+ "id": "frq-momentum-force-plate-jump",
+ "type": "problem",
+ "points": 8,
+ "title": "A jump on a force plate",
+ "units": [
+  "momentum"
+ ],
+ "topics": [
+  "momentum-impulse",
+  "conservation-momentum",
+  "conservation-of-energy"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A jump on a force plate",
+  "invented": true,
+  "text": "In a sports lab, a 62.0 kg athlete crouches at rest on a plate that measures force, then jumps straight up and lands on it again. Take up as positive and use g = 9.80 m/s². Ignore drag.",
+  "table": {
+   "caption": "Averages from the plate (invented data for practice)",
+   "cols": [
+    "Phase",
+    "Average net force on the athlete (N)",
+    "Time (s)"
+   ],
+   "rows": [
+    [
+     "Pushing off",
+     "+640",
+     "0.280"
+    ],
+    [
+     "In the air",
+     "?",
+     "?"
+    ],
+    [
+     "Landing, until at rest",
+     "?",
+     "0.150"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the net impulse on the athlete during the push and the speed at takeoff.",
+   "rubric": [
+    {
+     "point": "$J = F_{net}\\Delta t = 179\\text{ N·s}$.",
+     "accept": [
+      "180 N·s"
+     ]
+    },
+    {
+     "point": "$v = \\frac{J}{m} = 2.89\\text{ m/s}$.",
+     "accept": [
+      "any value from 2.85 to 2.93 m/s"
+     ]
+    }
+   ],
+   "sample": "$J = (640\\text{ N})(0.280\\text{ s}) = 179\\text{ N·s}$. The athlete starts at rest, so $mv = 179\\text{ kg·m/s}$ and $v = \\frac{179.2}{62.0}\\text{ m/s} = 2.89\\text{ m/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         640,
+         0.28
+        ]
+       },
+       62
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 179.2,
+       "why": "That is the impulse. Divide by the mass."
+      }
+     ],
+     "unit": "m/s",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "Find the average force of the plate on the athlete during the push.",
+   "rubric": [
+    {
+     "point": "$F_{plate} = 640\\text{ N} + 608\\text{ N} = 1250\\text{ N}$: the plate gives the net force and balances the weight.",
+     "accept": [
+      "any value from 1230 to 1260 N"
+     ]
+    }
+   ],
+   "sample": "The net force is the push of the plate minus the weight. $F_{plate} = 640\\text{ N} + (62.0\\text{ kg})(9.80\\text{ m/s}^2) = 640\\text{ N} + 608\\text{ N} = 1250\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       640,
+       {
+        "fn": "weight",
+        "args": [
+         62
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 640,
+       "why": "That is the net force. The plate also has to hold up the weight."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How high does the body rise after takeoff? Name the principle you use.",
+   "rubric": [
+    {
+     "point": "Conservation of mechanical energy, or constant acceleration, in the air.",
+     "accept": [
+      "½mv² = mgh",
+      "v² = 2gh"
+     ]
+    },
+    {
+     "point": "$h = \\frac{v^2}{2g} = 0.426\\text{ m}$.",
+     "accept": [
+      "any value from 0.41 to 0.44 m"
+     ]
+    }
+   ],
+   "sample": "In the air only gravity does work, so mechanical energy is conserved: $\\frac{1}{2}mv^2 = mgh$. $h = \\frac{(2.89\\text{ m/s})^2}{2(9.80\\text{ m/s}^2)} = 0.426\\text{ m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             640,
+             0.28
+            ]
+           },
+           62
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             640,
+             0.28
+            ]
+           },
+           62
+          ]
+         }
+        ]
+       },
+       19.6
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               640,
+               0.28
+              ]
+             },
+             62
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               640,
+               0.28
+              ]
+             },
+             62
+            ]
+           }
+          ]
+         },
+         9.8
+        ]
+       },
+       "why": "The ½ in the kinetic energy puts a 2 below."
+      }
+     ],
+     "unit": "m",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The athlete lands at the takeoff speed and stops in 0.150 s. Find the average net force, and explain how bending the knees more would change it.",
+   "rubric": [
+    {
+     "point": "$F_{net} = \\frac{179\\text{ N·s}}{0.150\\text{ s}} = 1190\\text{ N}$, upward.",
+     "accept": [
+      "1195 N",
+      "any value from 1170 to 1220 N"
+     ]
+    },
+    {
+     "point": "More bending makes the stop longer. The change in momentum is the same, so the force is smaller.",
+     "accept": [
+      "F = Δp/Δt with a larger Δt"
+     ]
+    }
+   ],
+   "sample": "The momentum changes from −179 kg·m/s to 0, which needs +179 N·s. $F_{net} = \\frac{179\\text{ N·s}}{0.150\\text{ s}} = 1190\\text{ N}$, upward. Bending the knees more gives a longer stop. The change in momentum stays the same, so the average net force goes down.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       179.2,
+       0.15
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           179.2,
+           0.15
+          ]
+         },
+         {
+          "fn": "weight",
+          "args": [
+           62
+          ]
+         }
+        ]
+       },
+       "why": "That is the push of the plate. The question asks for the net force."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The athlete was at rest and then had an upward momentum of 179 kg·m/s. Explain why this does not break the conservation of momentum.",
+   "rubric": [
+    {
+     "point": "The athlete alone is not isolated: the plate pushes from outside. The athlete and the Earth together have a constant total, and the Earth gets 179 kg·m/s downward.",
+     "accept": [
+      "the Earth recoils with equal and opposite momentum"
+     ]
+    }
+   ],
+   "sample": "The athlete alone is pushed by an outside force, so the athlete's momentum may change. Take the athlete and the Earth as the system. The athlete pushes the Earth down as hard and as long as the Earth pushes up, so the Earth gains 179 kg·m/s downward and the total stays zero. The mass of the Earth is so large that its speed cannot be noticed."
+  }
+ ]
+}

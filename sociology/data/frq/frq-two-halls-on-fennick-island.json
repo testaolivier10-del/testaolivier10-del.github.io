@@ -1,0 +1,220 @@
+{
+ "id": "frq-two-halls-on-fennick-island",
+ "type": "problem",
+ "points": 10,
+ "title": "Two halls on Fennick Island",
+ "units": [
+  "religion"
+ ],
+ "topics": [
+  "secularization",
+  "religious-organizations",
+  "classical-religion"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Fennick Island, 1995 and 2025",
+  "invented": true,
+  "text": "On Fennick Island the Island Church is paid by the island council, and every baby is entered in its book. In 1996 forty members left it, since they found it \"asleep\", and founded the Open Hall. They asked for a tenth of each member's income and three evenings a week. Today the Open Hall has 600 members, two paid ministers and one evening a week. Each March the whole island stands on the quay, silent, while the names of the drowned are read. Then all sing. A survey in 1995 found that 81% of adults called themselves religious. A survey in 2025 found 47%.",
+  "table": {
+   "caption": "Adults of Fennick Island by cohort, with the share who were religious when each cohort turned 25 (invented data for practice)",
+   "cols": [
+    "Cohort",
+    "Religious at 25",
+    "Part of adults in 1995",
+    "Part of adults in 2025"
+   ],
+   "rows": [
+    [
+     "Born before 1950",
+     "90%",
+     "70%",
+     "20%"
+    ],
+    [
+     "Born 1950 to 1970",
+     "60%",
+     "30%",
+     "40%"
+    ],
+    [
+     "Born after 1970",
+     "25%",
+     "0%",
+     "40%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Suppose that no one changed after the age of 25. What percent of adults would be religious in 2025? Show your work.",
+   "rubric": [
+    {
+     "point": "Weights each cohort by its part of the adults: 0.20 × 90 + 0.40 × 60 + 0.40 × 25.",
+     "accept": [
+      "18 + 24 + 10"
+     ]
+    },
+    {
+     "point": "Result: 52%.",
+     "accept": [
+      "52"
+     ]
+    }
+   ],
+   "sample": "0.20 × 90 = 18, 0.40 × 60 = 24, and 0.40 × 25 = 10. Together 52% of adults would be religious.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           90,
+           0.2
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           60,
+           0.4
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         25,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "average",
+        "args": [
+         [
+          90,
+          60,
+          25
+         ]
+        ]
+       },
+       "why": "The cohorts differ in size. Weight each share by its part of the adults in 2025."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The survey found 47%. Name the process that explains most of the fall from 81%, and explain what the difference between 52% and 47% suggests.",
+   "rubric": [
+    {
+     "point": "Cohort replacement: older, more religious cohorts died and less religious ones took their place.",
+     "accept": [
+      "generational replacement",
+      "older people died, younger ones came in"
+     ]
+    },
+    {
+     "point": "The further 5 points suggest that some adults became less religious after the age of 25 (or that religious people moved away, or that the survey was off).",
+     "accept": [
+      "some people changed",
+      "religious people left the island",
+      "sampling error"
+     ]
+    }
+   ],
+   "sample": "Most of the fall, from 81% to 52%, comes from cohort replacement: the oldest cohort shrank from 70% to 20% of adults, and a much less religious cohort came of age. The other 5 points suggest that some people gave up religion as adults. It could also be that religious people moved away, or that the survey missed some."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What type of religious organization was the Open Hall in 1996, and what type is it becoming? Give one piece of evidence for each.",
+   "rubric": [
+    {
+     "point": "1996: a sect, since it broke away and asked for much time and money.",
+     "accept": [
+      "sect",
+      "split off, high demands"
+     ]
+    },
+    {
+     "point": "Today: moving toward a denomination, since it has paid ministers and asks for less.",
+     "accept": [
+      "denomination",
+      "paid ministers, fewer evenings, larger"
+     ]
+    }
+   ],
+   "sample": "In 1996 it was a sect: it split from an older church and asked for a tenth of income and three evenings a week. Today it is becoming a denomination, with 600 members, paid ministers and only one evening a week."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The founders said that competition would bring the island back to religion. Which theory is this, and does the table with the two surveys support it? Explain.",
+   "rubric": [
+    {
+     "point": "Religious economy theory: groups that compete for members keep religion lively.",
+     "accept": [
+      "religious economy",
+      "religious market"
+     ]
+    },
+    {
+     "point": "Not supported here: the religious share fell after 1996 although there were two groups (or: it cannot be settled, since the share might have fallen further without the Open Hall).",
+     "accept": [
+      "fell from 81 to 47 despite competition",
+      "no comparison island"
+     ]
+    }
+   ],
+   "sample": "This is religious economy theory. The island had two groups after 1996, and the religious share still fell from 81% to 47%, so the figures do not support it. One island is not a full test: without the Open Hall the fall might have been larger."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Explain the gathering on the quay with Durkheim's ideas. Then give one question that a follower of Marx would ask about it.",
+   "rubric": [
+    {
+     "point": "Durkheim: a ritual around something sacred (the names of the dead) that renews the bond of the group, with the shared feeling of collective effervescence.",
+     "accept": [
+      "ritual",
+      "sacred",
+      "binds the island together"
+     ]
+    },
+    {
+     "point": "Marx: a question on who gains or what is left unsaid, for example whether the ceremony turns eyes away from unsafe boats or from the owners.",
+     "accept": [
+      "who owned the boats",
+      "does it calm anger about unsafe work"
+     ]
+    }
+   ],
+   "sample": "Durkheim would see a ritual. The names are treated as sacred, and in the silence and the song people feel that they belong to one island. A follower of Marx might ask who owned the boats, and whether the ceremony comforts people so well that nobody asks why so many drowned."
+  }
+ ]
+}

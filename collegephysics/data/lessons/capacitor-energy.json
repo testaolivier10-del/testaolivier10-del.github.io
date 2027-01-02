@@ -1,0 +1,71 @@
+{
+ "topic": "capacitor-energy",
+ "hook": "A defibrillator needs tens of kilowatts for a few thousandths of a second. No battery that fits in a case can do that. A capacitor can: it fills slowly, and it empties all at once.",
+ "prereq": [
+  {
+   "q": "A 3 μF capacitor has 10 V across it. What is its charge?",
+   "options": [
+    "30 μC",
+    "0.3 μC",
+    "13 μC"
+   ],
+   "correct": 0,
+   "why": "<i>Q</i> = <i>CV</i>.",
+   "review": "capacitors-dielectrics"
+  },
+  {
+   "q": "How is the energy of a stretched spring related to the stretch <i>x</i>?",
+   "options": [
+    "It goes with <i>x</i><sup>2</sup>",
+    "It goes with <i>x</i>",
+    "It does not depend on <i>x</i>"
+   ],
+   "correct": 0,
+   "why": "½<i>kx</i><sup>2</sup>. A capacitor follows the same pattern, ½<i>CV</i><sup>2</sup>, for the same reason: it gets harder as you go.",
+   "review": "potential-energy"
+  }
+ ],
+ "figure": {
+  "figure": "capacitor-energy-graph",
+  "caption": "The first charge is easy to move and the last is hard. The average voltage is half of the final one."
+ },
+ "chain": [
+  {
+   "cause": "The first bit of charge is moved between the plates",
+   "effect": "it takes almost no energy, because there is no voltage yet"
+  },
+  {
+   "cause": "Charge builds up",
+   "effect": "each new bit has to climb a higher voltage"
+  },
+  {
+   "cause": "The average climb is <i>V</i>/2",
+   "effect": "the total energy is ½<i>QV</i>"
+  },
+  {
+   "cause": "The plates are joined by a wire",
+   "effect": "the energy comes out, often very quickly"
+  }
+ ],
+ "ideas": [
+  "$U = \\frac{1}{2}QV = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$. Pick the form with the quantity that stays fixed.",
+  "<b>Parallel:</b> same voltage, $C = C_1 + C_2$.",
+  "<b>Series:</b> same charge, $\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$. The result is smaller than the smallest.",
+  "For a network, reduce it step by step, then work back out."
+ ],
+ "misconception": {
+  "wrong": "The energy is <i>QV</i>, because the charge moved through the voltage <i>V</i>.",
+  "right": "The voltage grew from 0 to <i>V</i> while the charge was moving, so the average is <i>V</i>/2 and the energy is ½<i>QV</i>."
+ },
+ "check": [
+  "cph-capacitor-energy-1",
+  "cph-capacitor-energy-2",
+  "cph-capacitor-energy-3",
+  "cph-capacitor-energy-6",
+  "cph-capacitor-energy-7",
+  "cph-capacitor-energy-8",
+  "cph-capacitor-energy-10",
+  "cph-capacitor-energy-14"
+ ],
+ "summary": "A charged capacitor stores ½<i>CV</i><sup>2</sup>. In parallel, capacitors share a voltage and their capacitances add. In series, they carry the same charge and their reciprocals add. When a charged capacitor is changed, decide whether its charge or its voltage is fixed before you choose an equation."
+}

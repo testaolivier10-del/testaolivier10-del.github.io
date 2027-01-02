@@ -1043,6 +1043,40 @@ const PASSES = {
   // Not sold until both are in the POLAR_PRODUCTS setting (launch steps); the course is hidden.
   'genetics-semester': { course: 'genetics', days: 150 },
   'genetics-year':     { course: 'genetics', days: 365 },
+  // The three college biology courses, as Genetics. Their product ids are in LIVE_PRODUCTS below (docs/college-bio-courses.md).
+  'biochemistry-semester': { course: 'biochemistry', days: 150 },
+  'biochemistry-year': { course: 'biochemistry', days: 365 },
+  'microbiology-semester': { course: 'microbiology', days: 150 },
+  'microbiology-year': { course: 'microbiology', days: 365 },
+  'cellbiology-semester': { course: 'cellbiology', days: 150 },
+  'cellbiology-year': { course: 'cellbiology', days: 365 },
+  // General Chemistry, College Physics, Evolution, the same way (docs/college-science-courses.md).
+  'generalchemistry-semester': { course: 'generalchemistry', days: 150 },
+  'generalchemistry-year': { course: 'generalchemistry', days: 365 },
+  'collegephysics-semester': { course: 'collegephysics', days: 150 },
+  'collegephysics-year': { course: 'collegephysics', days: 365 },
+  'evolution-semester': { course: 'evolution', days: 150 },
+  'evolution-year': { course: 'evolution', days: 365 },
+  'generalbiology-semester': { course: 'generalbiology', days: 150 },
+  'generalbiology-year': { course: 'generalbiology', days: 365 },
+  'biostatistics-semester': { course: 'biostatistics', days: 150 },
+  'biostatistics-year': { course: 'biostatistics', days: 365 },
+  'humanphysiology-semester': { course: 'humanphysiology', days: 150 },
+  'humanphysiology-year': { course: 'humanphysiology', days: 365 },
+  'ecology-semester': { course: 'ecology', days: 150 },
+  'ecology-year': { course: 'ecology', days: 365 },
+  'immunology-semester': { course: 'immunology', days: 150 },
+  'immunology-year': { course: 'immunology', days: 365 },
+  'collegecalculus-semester': { course: 'collegecalculus', days: 150 },
+  'collegecalculus-year': { course: 'collegecalculus', days: 365 },
+  'intropsychology-semester': { course: 'intropsychology', days: 150 },
+  'intropsychology-year': { course: 'intropsychology', days: 365 },
+  'sociology-semester': { course: 'sociology', days: 150 },
+  'sociology-year': { course: 'sociology', days: 365 },
+  'developmentalpsychology-semester': { course: 'developmentalpsychology', days: 150 },
+  'developmentalpsychology-year': { course: 'developmentalpsychology', days: 365 },
+  'nutrition-semester': { course: 'nutrition', days: 150 },
+  'nutrition-year': { course: 'nutrition', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -1120,12 +1154,51 @@ function successUrl(returnTo, course) {
   return u.href + '&checkout_id={CHECKOUT_ID}';
 }
 
+/* Production product ids that ship with the code (a product id is public: it is in every checkout link).
+   Used only against the real Polar, never the sandbox, and an id in POLAR_PRODUCTS wins. */
+const LIVE_PRODUCTS = {
+  'biochemistry-semester': 'ee034dd1-823f-458f-acb6-5f117c03140c',
+  'biochemistry-year': 'fc59f102-285a-4758-a508-d086d266cdfb',
+  'microbiology-semester': '608bb2d8-d311-4e18-8fea-d2fd904f2799',
+  'microbiology-year': 'b42556ac-f589-4e4c-9451-b924daf2eaf0',
+  'cellbiology-semester': 'a11f1aed-f288-4a8c-9827-c1f7ea95fa4b',
+  'cellbiology-year': '12ab1115-a10b-4084-970e-b86dda7c3716',
+  'generalchemistry-semester': '16c9cbb7-2ca9-4518-83fd-998ecfdbf638',
+  'generalchemistry-year': '124a3846-c5a6-4d1a-8749-c19812a2319a',
+  'collegephysics-semester': 'ad29ed86-f8fa-49b0-ab41-3be47a482f77',
+  'collegephysics-year': '3c28109d-a719-4b83-9705-d9991aa3e361',
+  'evolution-semester': '5a2a0990-7288-4559-9de5-c4e0b99f62c2',
+  'evolution-year': '5f80a23c-df0d-40cb-9357-eedfdaa0c54c',
+  'biostatistics-semester': '266916a4-19ca-492f-b946-729a3baacb87',
+  'biostatistics-year': '32131590-5f14-45dc-95cd-39d8dd1bfdbc',
+  'generalbiology-semester': '74449ef0-de6e-4e00-95a3-d8054954d0bc',
+  'generalbiology-year': '8ee28898-fd3f-494d-a47c-0fd7ec76671e',
+  'humanphysiology-semester': '0fee9df4-eb4e-4749-a644-11e9fe9b9af9',
+  'humanphysiology-year': 'd180a034-863d-4695-a55d-5cd7cdea0b30',
+  'ecology-semester': '2d1cd9c3-3242-484f-809a-1c8eb9e00db3',
+  'ecology-year': '7e7a834c-f27b-40bb-978f-773a6691bf1d',
+  'immunology-semester': '89011cf5-7e4a-4f96-a4e7-a33152cf5bdf',
+  'immunology-year': '93f0aab0-e69c-4632-a5d7-1d01defc9301',
+  'collegecalculus-semester': '66eb9d53-ad9f-4a9f-a73b-2a9343bd5db4',
+  'collegecalculus-year': '355ae596-7589-4253-b761-526862c2da6f',
+  'intropsychology-semester': 'f9e03f08-de06-472d-bc78-0840d0184e77',
+  'intropsychology-year': 'e7555f84-f9a2-4369-a640-f117cf181d4b',
+  'sociology-semester': 'e53c64a0-e73b-40ec-ba7c-f62c3e4051b7',
+  'sociology-year': '66e104ad-ef72-4492-8933-8b41a3b099ba',
+  'developmentalpsychology-semester': '3af7cfc7-9b93-46b0-aa96-7767cc7573e5',
+  'developmentalpsychology-year': 'b2aca9ef-6540-4d63-9ee7-c8d8bf7b1e97',
+  'nutrition-semester': '75ecf096-567c-438b-9e9f-0add70bf6d4c',
+  'nutrition-year': '0f6cca5f-9ae4-4a4c-8fdd-55ab9cb3095d',
+};
+
 /* POLAR_PRODUCTS is JSON, passId -> Polar product id. Kept in a variable
-   rather than in this file so sandbox and production can differ. */
+   so sandbox and production can differ. With the variable unset, Premium is
+   not set up and nothing is sold. */
 function productMap(env) {
   try {
     const m = JSON.parse(env.POLAR_PRODUCTS || '{}');
-    return m && typeof m === 'object' ? m : {};
+    if (!m || typeof m !== 'object' || !Object.keys(m).length) return {};
+    return polarApi(env) === 'https://api.polar.sh' ? { ...LIVE_PRODUCTS, ...m } : m;
   } catch {
     return {};
   }
@@ -1795,7 +1868,7 @@ async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics' };
+const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution', generalbiology: 'General Biology', biostatistics: 'Biostatistics', humanphysiology: 'Human Physiology', ecology: 'Ecology', immunology: 'Immunology', collegecalculus: 'Calculus', intropsychology: 'Introductory Psychology', sociology: 'Sociology', developmentalpsychology: 'Developmental Psychology', nutrition: 'Nutrition' };
 
 const ENDING_NOTICE_DAYS = 3;
 
@@ -5236,13 +5309,15 @@ async function classPublicRoute(request, env, path) {
    only). Nothing about the person is stored: the daily count is keyed by ChatGPT's anonymous subject id in the
    edge cache for one day. */
 
-const APP_VERSION = '1.3.0';
-const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v1.html';
+const APP_VERSION = '1.4.0';
+const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v2.html';
+// The address OpenAI approved with 1.3.0. Still served: ChatGPT keeps asking for it until its scan takes the new one.
+const APP_WIDGET_OLD = 'ui://widget/levlprep-practice-v1.html';
 const APP_WIDGET_MIME = 'text/html;profile=mcp-app';
 const APP_FREE_PER_DAY = 15;
 const APP_MAX_PER_CALL = 5;
 const APP_PH_KEY = 'phc_kj6qUemB9mJAmPtpLF7TqAubBYksUsc5aTs2vXEg685x';   // public project key (assets/analytics.js)
-const APP_COURSE_KEYS = ['nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug'];
+const APP_COURSE_KEYS = ['nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics'];
 const APP_COURSE_WORDS = {
   nremt: ['nremt', 'emt', 'ems', 'paramedic', 'emergency medical', 'prehospital'],
   ochem: ['ochem', 'organic chemistry', 'organic chem', 'orgo', 'o chem'],
@@ -5258,6 +5333,8 @@ const APP_COURSE_WORDS = {
   apcalcbc: ['calc bc', 'calculus bc', 'ap calc bc'],
   apmacro: ['macro', 'macroeconomics', 'ap macro', 'macroecon'],
   apmicro: ['micro', 'microeconomics', 'ap micro', 'microecon'],
+  // Not the bare word: "AP Bio genetics" is AP Biology, and "genetics" alone should offer every course that has it.
+  genetics: ['college genetics', 'genetics course', 'genetics class', 'intro genetics', 'introductory genetics'],
   aphug: ['aphg', 'aphug', 'human geography', 'ap human geo', 'ap hug'],
 };
 /* Words students use that the notes do not (seen in the 2026-12-14 search test). Each adds words to the query. */
@@ -5524,8 +5601,8 @@ function appPick(pool, n, seen, diff) {
   return { picked: out, reset };
 }
 
-function appPool(bank, topic, v2) {
-  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || [], v2 ? bank.q[topic.t + '#pic'] || [] : []];
+function appPool(bank, topic, pics) {
+  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || [], pics ? bank.q[topic.t + '#pic'] || [] : []];
   let pool = lists.flat();
   if (topic.ids) { const ids = new Set(topic.ids); pool = pool.filter((q) => ids.has(q.id)); }
   return pool;
@@ -5539,7 +5616,7 @@ function appTrack(ctx, user, event, props) {
   ctx.waitUntil(fetch('https://us.i.posthog.com/i/v0/e/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {}));
 }
 
-/* Tools. The reviewed set (version 1.0.0) stays as it was until OpenAI approves; with CHATGPT_APP_V2 = "on" the
+/* Tools. OpenAI approved 1.3.0 on 2026-12-24; with CHATGPT_APP_V2 = "on" (1.4.0) the
    practice tool also takes a difficulty and specific question ids, and the card can ask for more (docs/chatgpt-app.md). */
 function appTools(v2) {
   const practice = {
@@ -5576,7 +5653,7 @@ function appTools(v2) {
     {
       name: 'search_topics',
       title: 'Find LevlPrep topics',
-      description: 'Find topics in LevlPrep\'s free courses (NREMT-EMT, Organic Chemistry, Anatomy & Physiology, and AP Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics, Human Geography). Use it when a student names a subject or topic to study, to get the course and topic ids that get_notes and practice_questions take.',
+      description: 'Find topics in LevlPrep\'s free courses (NREMT-EMT, Organic Chemistry, Anatomy & Physiology, college Genetics, and AP Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics, Human Geography). Use it when a student names a subject or topic to study, to get the course and topic ids that get_notes and practice_questions take.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', minLength: 1, description: 'What the student wants to study, e.g. "SN1 vs SN2" or "AP Bio cellular respiration".' }, course: { type: 'string', enum: APP_COURSE_KEYS, description: 'Optional course key when it is known.' } }, required: ['query'], additionalProperties: false },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
@@ -5605,6 +5682,7 @@ function appMin(s) { const m = Math.round((s || 0) / 60); return m ? m + ' min' 
 async function appCall(env, name, args, reqMeta, ctx, session) {
   args = args || {};
   const v2 = env.CHATGPT_APP_V2 === 'on';
+  const pics = v2 && env.CHATGPT_APP_PICS === 'on';
   const index = await appIndex(env);
   const user = await appUserKey(reqMeta, session);
   const findTopic = (c, t) => index.topics.find((x) => x.c === c && x.t === t);
@@ -5612,7 +5690,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     const course = appGuessCourse(args.course, args.query);
     const found = appSearch(index, args.query, course, 8);
     appTrack(ctx, user, 'app_search', { course: course || 'any', results: found.length, top_course: found[0] ? found[0].c : null, top_topic: found[0] ? found[0].t : null });
-    if (!found.length) return appText('No LevlPrep topic matched. LevlPrep covers NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses: try the course name with the topic, or answer from your own knowledge without LevlPrep.', { topics: [] });
+    if (!found.length) return appText('No LevlPrep topic matched. LevlPrep covers NREMT-EMT, Organic Chemistry, Anatomy & Physiology, college Genetics and 12 AP courses: try the course name with the topic, or answer from your own knowledge without LevlPrep.', { topics: [] });
     const topics = found.slice(0, 6).map((t) => ({ course: t.c, course_name: (appCourse(index, t.c) || {}).name, topic: t.t, title: t.n, questions: t.q, notes_url: appLink(t.u, 'search'), video: t.v ? true : undefined }));
     const courses = [...new Set(topics.map((t) => t.course))];
     const note = !course && courses.length > 1 ? `\n\nThese match in ${courses.length} courses. If you do not know which course the student is taking, ask before choosing.` : '';
@@ -5698,7 +5776,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     if (topic.x) return appText(`That is ${topic.n}, an information page. Use get_notes with course ${topic.c} and topic ${topic.t} to explain it, or practice a topic of the course.`, null);
     const c = appCourse(index, course);
     const bank = await appBank(env, course);
-    const pool = appPool(bank, topic, v2);
+    const pool = appPool(bank, topic, pics);
     const links = { notes: appLink(topic.u, 'practice'), practice: appLink(topic.p || c.practice, 'practice'), path: appLink(c.path, 'practice'), report: 'mailto:hello@levlprep.com' };
     if (topic.v) links.video = appLink('https://www.youtube.com/watch?v=' + topic.v.id, 'practice');
     const next = (topic.nx || []).map((id) => findTopic(course, id)).filter(Boolean).map((x) => ({ topic: x.t, title: x.n, url: appLink(x.u, 'practice') }));
@@ -5708,7 +5786,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     if (wantIds && wantIds.length) {
       const all = Object.values(bank.q).flat();
       const byId = new Map(all.map((q) => [q.id, q]));
-      chosen = wantIds.map((id) => byId.get(id)).filter((q) => q && (v2 || !q.f)).slice(0, count);
+      chosen = wantIds.map((id) => byId.get(id)).filter((q) => q && (pics || !q.f)).slice(0, count);
       if (reviewRows) { base.review = true; base.topic_title = 'Review: questions you missed'; }
     }
     const quota = await appQuota(user, Math.min(count, (chosen || pool).length));
@@ -5730,7 +5808,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
       if (q.a) o.a = q.a;
       if (q.v) o.v = q.v;
       if (q.x) { o.x = q.x; o.g = q.g; }
-      if (q.f && v2) o.f = q.f;
+      if (q.f && pics) o.f = q.f;
       if (q.sk && bank.s && bank.s[q.sk]) o.st = bank.s[q.sk];
       return o;
     });
@@ -5766,7 +5844,7 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .top{background:var(--band);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .top b{font-size:14px}.top span{font-size:12px;opacity:.85}.brand{font-weight:800;letter-spacing:.01em}
 .bar{height:4px;background:rgba(255,255,255,.18)}.bar i{display:block;height:100%;background:var(--gold);transition:width .25s}
-.body{padding:16px}.stim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;overflow-x:auto;max-height:420px;overflow-y:auto}
+.body{padding:16px}.stim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;overflow-x:auto;max-height:560px;overflow-y:auto}
 .stim table{border-collapse:collapse;font-size:13px}.stim td,.stim th{border:1px solid var(--line);padding:4px 8px;text-align:left}
 .stim svg{display:block;max-width:100%;height:auto;margin:6px auto;font:600 12px system-ui,sans-serif;--s1:#B0123A;--s2:#0072B2;--s3:#009E73;--s4:#D55E00;--s5:#7A4F9E}
 @media (prefers-color-scheme:dark){.stim svg{--s1:#F590AC;--s2:#6BB4E8;--s3:#52CFA6;--s4:#F29A5C;--s5:#C3A3E0}}
@@ -5779,6 +5857,9 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .stim svg .s1.s1{stroke:var(--s1);color:var(--s1)}.stim svg .s2.s2{stroke:var(--s2);color:var(--s2)}.stim svg .s3.s3{stroke:var(--s3);color:var(--s3)}.stim svg .s4.s4{stroke:var(--s4);color:var(--s4)}.stim svg .s5.s5{stroke:var(--s5);color:var(--s5)}
 .stim svg [class*=-pt].s1,.stim svg .pt.s1,.stim svg .bar.s1{fill:var(--s1)}.stim svg [class*=-pt].s2,.stim svg .pt.s2,.stim svg .bar.s2{fill:var(--s2)}.stim svg [class*=-pt].s3,.stim svg .pt.s3,.stim svg .bar.s3{fill:var(--s3)}.stim svg [class*=-pt].s4,.stim svg .pt.s4{fill:var(--s4)}
 .stim svg .is-open{fill:var(--card)!important}.stim svg text.s1,.stim svg text.s2,.stim svg text.s3,.stim svg text.s4{stroke:none;fill:currentColor}
+.stim svg{min-width:0!important;max-width:100%!important}.stim svg .gen-ped-off.gen-ped-off,.stim svg .gen-ped-on.gen-ped-on,.stim svg .gen-ped-mark.gen-ped-mark{stroke:var(--ink);stroke-width:2;fill:var(--card)}.stim svg .gen-ped-on.gen-ped-on,.stim svg .gen-ped-mark.gen-ped-mark{fill:#7A4F9E}
+.stim li svg{display:inline-block;vertical-align:middle;margin:0 6px 0 0;width:22px}.stim li:has(>svg){list-style:none;margin-left:-20px}
+.stim pre{margin:8px 0;overflow-x:auto;font:600 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .res:focus{outline:none}
 .ord{display:grid;gap:8px}.ord li{list-style:none;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}.ord{padding:0;margin:0}
 .ord li.ok{border-color:var(--ok);background:var(--okbg)}.ord li.no{border-color:var(--no);background:var(--nobg)}.ord .pos{font-weight:800;color:var(--muted);min-width:18px}.ord .txt{flex:1}
@@ -5787,7 +5868,7 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .pred .pn{font-weight:600;margin-bottom:6px}.pred .seg{display:flex;gap:6px;flex-wrap:wrap}.pred .seg button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
 .pred .seg button[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}.pred .seg button[disabled]{cursor:default}
 .fig{position:relative;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.fig img{display:block;width:100%;height:auto}
-.fig .cov{position:absolute;background:#fff;border-radius:3px}.fig .pin{position:absolute;border:3px solid #e8590c;border-radius:6px;background:rgba(232,89,12,.18);display:flex;align-items:center;justify-content:center;font-weight:900;color:#e8590c}
+.fig .cov{position:absolute;background:#fff;border-radius:3px}.fig .pin{position:absolute;border:3px solid #e8590c;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#e8590c}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}.expr .lhs{color:var(--muted);margin-right:6px}.expr input{width:min(100%,360px)}.err{color:var(--no);font-size:13px;margin-top:6px}.stim>b:first-child{display:block;margin-bottom:6px}
 .q{font-weight:600;margin:0 0 6px}.kind{font-size:12px;color:var(--muted);margin:0 0 10px}.opts{display:grid;gap:8px}
 button.o{all:unset;box-sizing:border-box;display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 10px 40px;cursor:pointer;background:var(--card);color:var(--ink);position:relative}
@@ -6024,7 +6105,7 @@ async function appHandle(env, msg, ctx, session) {
         protocolVersion: typeof p.protocolVersion === 'string' ? p.protocolVersion : '2025-06-18',
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'levlprep', title: 'LevlPrep', version: APP_VERSION },
-        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.' +
+        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology, college Genetics and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.' +
           (v2 ? ' When the card reports a score, offer to explain the missed questions or to repeat them with practice_questions and their question_ids.' : ''),
       });
     case 'ping':
@@ -6043,7 +6124,7 @@ async function appHandle(env, msg, ctx, session) {
     case 'resources/templates/list':
       return appRpcResult(id, { resourceTemplates: [] });
     case 'resources/read': {
-      if (p.uri !== APP_WIDGET_URI) return appRpcError(id, -32602, 'Unknown resource');
+      if (p.uri !== APP_WIDGET_URI && p.uri !== APP_WIDGET_OLD) return appRpcError(id, -32602, 'Unknown resource');
       // The site's own expression graders (calculus, precalculus) for typed answers, read from the app data.
       let graders = '';
       try { graders = (await Promise.all(['calc-expr.js', 'pcalc-expr.js'].map((f) => env.VAULT.fetch(new Request('https://vault.internal/_app/' + f)).then((r) => (r.ok ? r.text() : ''))))).join('\n'); } catch { /* typed expressions then say they need the site */ }
@@ -6051,7 +6132,7 @@ async function appHandle(env, msg, ctx, session) {
       const csp = { connectDomains: [], resourceDomains: v2 ? ['https://levlprep.com'] : [] };
       const meta = { ui: { prefersBorder: false, csp }, 'openai/widgetDescription': 'An interactive LevlPrep practice card: the student picks an answer, checks it and reads why each choice is right or wrong.', 'openai/widgetPrefersBorder': false };
       if (v2) meta['openai/widgetCSP'] = { connect_domains: [], resource_domains: ['https://levlprep.com'] };
-      return appRpcResult(id, { contents: [{ uri: APP_WIDGET_URI, mimeType: APP_WIDGET_MIME, text, _meta: meta }] });
+      return appRpcResult(id, { contents: [{ uri: p.uri, mimeType: APP_WIDGET_MIME, text, _meta: meta }] });
     }
     default:
       if (id === undefined) return null;   // a notification we do not need
@@ -6354,6 +6435,166 @@ const COURSE_RULES = {
     '- Dominant does not mean common, stronger or better. Homologous chromosomes are not sister chromatids. A ratio is an expectation, not a promise for a small family.',
     '- In a chi-square test, state the hypothesis first, use counts and never percentages, and say "consistent with" or "not consistent with" the hypothesis, never that it is proven.',
     '- Do not give medical, reproductive or genetic-counseling advice about a real person or family; explain the concept and suggest a genetic counselor or doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  nutrition: [
+    '',
+    'This student is taking a college nutrition course. Additional guidance:',
+    '- Teach general science only. Never give the student a personal calorie target, diet, weight goal, fasting plan or supplement dose, and never comment on their body; suggest a doctor or registered dietitian.',
+    '- Give intake values as the published reference values for a group, with the source and date, not as advice.',
+    '- Never call a food good or bad. Say how strong the evidence behind a claim is and who was studied.',
+    '- If a student describes restricting, bingeing, purging or fear of eating, stop giving any numbers, respond with care, and suggest talking to a doctor or a person they trust.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  developmentalpsychology: [
+    '',
+    'This student is taking a college developmental psychology course. Additional guidance:',
+    '- Give ages as typical ranges, and say that healthy children and adults vary.',
+    '- Say which domain (physical, cognitive or social) and which period a claim is about, and which culture the evidence comes from.',
+    '- Do not diagnose or give parenting, medical or medication advice about a real child or adult; explain the concept and suggest a pediatrician or doctor.',
+    '- If a student mentions abuse, danger or thoughts of suicide, stop teaching, tell them to contact emergency services or, in the US, call or text 988, and suggest a person they trust.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  sociology: [
+    '',
+    'This student is taking a college sociology course. Additional guidance:',
+    '- Explain what sociologists find and how they know it. Date and source every statistic.',
+    '- Give each theory its strongest form and its main criticism. On a contested political question, describe the positions fairly and take no side.',
+    '- Describe patterns in groups without turning them into claims about any one person. Use respectful, current names for groups.',
+    '- Keep an individual explanation and a structural one apart, and show how both can apply.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  intropsychology: [
+    '',
+    'This student is taking a college introductory psychology course. Additional guidance:',
+    '- Name the evidence behind a claim, and say when a famous study has been criticized or has not replicated.',
+    '- Keep correlation and cause apart, and keep a term from psychology apart from its everyday meaning.',
+    '- Speak of disorders with person first, respectful wording. Never diagnose the student or anyone they describe.',
+    '- If a student says they or someone else may be in danger or thinking of suicide, stop teaching, tell them to call or text 988 in the US or local emergency services, and suggest a person they trust.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  collegecalculus: [
+    '',
+    'This student is taking a college calculus course. Additional guidance:',
+    '- Show every step, name the rule or theorem used, and check that its conditions hold before using it.',
+    '- Accept any equivalent form of an answer. Include the constant of integration, and use radians.',
+    '- For an applied problem, draw and label a picture, define the variables with units, and answer the question in a sentence.',
+    '- Give the idea in words or on a graph before the symbols.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  generalbiology: [
+    '',
+    'This student is taking a college general biology course. Additional guidance:',
+    '- Assume no college biology or chemistry: define a term the first time and give a familiar example.',
+    '- Connect structure to function, and say which level (molecule, cell, organism, population) a claim is about.',
+    '- When an experiment comes up, name the variable that was changed, the one that was measured and the control.',
+    '- Never say that organisms change because they need to. Do not give medical advice about a real person.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  immunology: [
+    '',
+    'This student is taking a college immunology course. Additional guidance:',
+    '- Name the cell, the receptor and what it binds, then the signal and the result. Say where in the body and when it happens.',
+    '- Keep innate and adaptive, B and T, and class I and class II apart.',
+    '- Teach infection and vaccines at the level of a general college course. Never explain how a microbe could be made to escape immunity or become more dangerous.',
+    '- Do not diagnose or give medical or vaccine advice for a real person; suggest a doctor or pharmacist.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  biostatistics: [
+    '',
+    'This student is taking a college biostatistics course. Additional guidance:',
+    '- Ask what was measured, on what units, and how they were assigned or sampled before naming a test.',
+    '- State hypotheses about parameters, check conditions, and give the conclusion in the words of the study.',
+    '- A p-value is the chance of data at least this extreme if the null hypothesis is true, never the chance that the null is true. Say fail to reject, never accept.',
+    '- Keep statistical significance and practical importance apart, and claim cause only from random assignment. Do not give medical advice about a real person.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  humanphysiology: [
+    '',
+    'This student is taking a college human physiology course. Additional guidance:',
+    '- Explain a mechanism as a chain: what changes, what senses it, what responds, and what that does to the first change.',
+    '- For flow down a gradient, name the gradient and the resistance. Show units in every calculation.',
+    '- Keep a cause and its compensation apart, and say what happens first and what happens later.',
+    '- Do not diagnose or give medical, diet or drug advice about a real person; explain the concept and suggest a doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  ecology: [
+    '',
+    'This student is taking a college ecology course. Additional guidance:',
+    '- Say which level a claim is about: organism, population, community, ecosystem or landscape.',
+    '- For a population model, define every symbol with its units and state the assumptions before using the equation.',
+    '- Keep a pattern apart from the process that explains it, and say whether the evidence is an observation or an experiment.',
+    '- Give dates and sources for changing figures such as carbon dioxide, and keep policy questions neutral.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  evolution: [
+    '',
+    'This student is taking a college evolution course. Additional guidance:',
+    '- Selection acts on variation that is already there. Never say that organisms change because they need to, or that evolution has a goal.',
+    '- Read a tree by its most recent common ancestors, never by the order of the tips. No living species is more evolved than another.',
+    '- In a population problem, write the genotype frequencies, state the assumptions, and check that they add to 1.',
+    '- Speak of people and human variation accurately and with respect; most human genetic variation is within populations.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  collegephysics: [
+    '',
+    'This student is taking a college college physics course. Additional guidance:',
+    '- Start with a diagram and a choice of positive direction, name the principle, solve in symbols, then put in numbers with units.',
+    '- Use algebra and trigonometry only, no calculus, with angles in degrees and g = 9.80 m/s squared unless the problem says otherwise.',
+    '- Keep vectors and scalars apart, and say what each sign means. Check the size and the units of the answer.',
+    '- Do not give medical, radiation or electrical safety advice about a real situation; explain the concept and suggest a professional.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  generalchemistry: [
+    '',
+    'This student is taking a college general chemistry course. Additional guidance:',
+    '- Work every calculation with units on every number, and round only at the end to the right number of significant figures.',
+    '- Balance the equation before any stoichiometry, and convert to moles before using mole ratios.',
+    '- For an equilibrium problem, write the balanced reaction and the K expression first, then an ICE table, and check any small x approximation.',
+    '- Say what happens at the particle level, not only which formula to use. Never give instructions for making explosives, toxic gases or drugs.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  cellbiology: [
+    '',
+    'This student is taking a college cell and molecular biology course. Additional guidance:',
+    '- When an experiment comes up, say what was changed, what was measured, what the control shows and what the result does and does not prove.',
+    '- Keep necessary and sufficient apart, and correlation and cause.',
+    '- Keep gene names and protein names apart, and say which compartment and which side of a membrane a step happens on.',
+    '- Do not give medical advice about a real person; explain the concept and suggest a doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  microbiology: [
+    '',
+    'This student is taking a college microbiology course. Additional guidance:',
+    '- Keep bacteria, archaea, fungi, protozoa and viruses apart, and say which one a claim is about. Write genus and species names correctly.',
+    '- For a growth or dilution problem, show the exponents and the units step by step.',
+    '- Teach disease at the level of a general college course: what the microbe is, how it spreads, how it is recognized, treated and prevented. Never explain how to grow, enhance, stabilize or spread a dangerous agent.',
+    '- Do not diagnose or give treatment advice for a real person; suggest a doctor or pharmacist.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  biochemistry: [
+    '',
+    'This student is taking a college biochemistry course. Additional guidance:',
+    '- Work a calculation step by step with units, and say whether a free energy is standard (delta G prime naught) or actual (delta G).',
+    '- In a buffer problem, let strong acid or base react in moles first, then use the Henderson-Hasselbalch equation, and check the direction against the pKa.',
+    '- For a pathway, name the enzyme, the substrate and the product, and say where electrons, carbons and phosphate go. Say which steps are regulated and by what.',
+    '- Do not give medical, diet or drug advice about a real person; explain the concept and suggest a doctor or pharmacist.',
     '- Do not state a value that is not in the passages; say it is not in their material instead.',
     '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),

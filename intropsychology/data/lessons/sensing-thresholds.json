@@ -1,0 +1,71 @@
+{
+ "topic": "sensing-thresholds",
+ "hook": "Lift a bag with one book in it, add a second book, and you feel the change at once. Slip the same book into a heavy moving box and you notice nothing. It is the same book. Why does your body report it once and not the other time?",
+ "prereq": [
+  {
+   "q": "What does a sensory neuron do?",
+   "options": [
+    "It carries signals from the body toward the brain and spinal cord",
+    "It carries commands to the muscles",
+    "It links the two hemispheres"
+   ],
+   "correct": 0,
+   "why": "Sensory neurons bring news in.",
+   "review": "neurons-glia"
+  },
+  {
+   "q": "A neuron fires an action potential. What happens to the signal's size if the stimulus gets stronger?",
+   "options": [
+    "It stays the same, but signals come more often",
+    "Each signal gets taller",
+    "The neuron stops"
+   ],
+   "correct": 0,
+   "why": "Strength is coded by the number of signals, not by their size.",
+   "review": "neural-signals"
+  }
+ ],
+ "figure": {
+  "figure": "thresholds-weber-dots",
+  "caption": "The same ten dots are added in both rows. You notice them easily in the upper row."
+ },
+ "chain": [
+  {
+   "cause": "Energy from the world reaches a receptor",
+   "effect": "transduction turns it into neural signals"
+  },
+  {
+   "cause": "The signal is above threshold",
+   "effect": "you are likely to detect it"
+  },
+  {
+   "cause": "The stimulus stays the same",
+   "effect": "the response falls: sensory adaptation"
+  },
+  {
+   "cause": "The brain organizes the signals",
+   "effect": "you perceive a hand, a voice, an owl"
+  }
+ ],
+ "ideas": [
+  "Sensation detects. Perception gives meaning.",
+  "Absolute threshold: detected half of the time. Difference threshold: change noticed half of the time.",
+  "Weber's law: the change you can notice is a constant share of the start.",
+  "Signal detection theory: ability and willingness to say yes are two different things."
+ ],
+ "misconception": {
+  "wrong": "Your senses record the world as it is, like a camera.",
+  "right": "They report what is strong enough and what changes. Your expectations and the cost of an error help decide what you say you noticed."
+ },
+ "check": [
+  "ips-sensing-thresholds-1",
+  "ips-sensing-thresholds-2",
+  "ips-sensing-thresholds-5",
+  "ips-sensing-thresholds-6",
+  "ips-sensing-thresholds-8",
+  "ips-sensing-thresholds-10",
+  "ips-sensing-thresholds-12",
+  "ips-sensing-thresholds-13"
+ ],
+ "summary": "Receptors turn energy into neural signals, and the brain makes sense of them. A faint stimulus is caught on some tries and missed on others, so the absolute threshold is set at half. The change you can notice is a share of the starting amount. What you report also depends on what a wrong answer would cost."
+}

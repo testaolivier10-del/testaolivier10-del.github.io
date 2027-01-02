@@ -1,0 +1,59 @@
+<p>Two enzymes in a cell clear the same compound. When there is little of it, the first does nearly all the work. When there is a lot, the second does. No switch is thrown. The two enzymes simply have different numbers, and one equation tells you what each will do at any concentration.</p>
+
+<h2>Why the curve levels off</h2>
+<p>Measure the initial rate at many substrate concentrations, with the same amount of enzyme each time. At low [S] most active sites are empty, so doubling the substrate nearly doubles the rate. At high [S] nearly every site is full. Extra substrate has to wait, and the rate approaches a limit, <b><i>V</i><sub>max</sub></b>.</p>
+<figure id="fig-curve" data-fig="michaelis-menten-curve"><figcaption>Computed from the equation with a maximum rate of 90 μM/min and a <i>K</i><sub>m</sub> of 3 mM. Find half of the height, go across to the curve and read down.</figcaption></figure>
+
+<h2>The equation</h2>
+<p>The curve follows the <b>Michaelis-Menten equation</b>:</p>
+<p>$$v_0 = \frac{V_{max}[S]}{K_m + [S]}$$</p>
+<p>It has the same form as the binding equation, because the rate depends on the share of sites that are full. It comes from three ideas:</p>
+<ol>
+<li>The rate is <i>v</i><sub>0</sub> = <i>k</i><sub>2</sub>[ES], and the maximum comes when all enzyme is ES: <i>V</i><sub>max</sub> = <i>k</i><sub>2</sub>[E]<sub>t</sub>.</li>
+<li>In the steady state, ES forms as fast as it breaks down: <i>k</i><sub>1</sub>[E][S] = (<i>k</i><sub>−1</sub> + <i>k</i><sub>2</sub>)[ES].</li>
+<li>Total enzyme is free enzyme plus ES: [E]<sub>t</sub> = [E] + [ES].</li>
+</ol>
+<p>Solve for [ES] and collect the three rate constants into one:</p>
+<p>$$K_m = \frac{k_{-1} + k_2}{k_1}$$</p>
+<p>The conditions matter: initial rates, much more substrate than enzyme, one substrate that varies and no cooperativity.</p>
+
+<h2>What Km means, and what it does not</h2>
+<p>Put [S] = <i>K</i><sub>m</sub> into the equation and the rate is <i>V</i><sub>max</sub>/2. So <b><i>K</i><sub>m</sub></b> is the substrate concentration at half of the maximum rate. A <i>low</i> <i>K</i><sub>m</sub> means that the enzyme gets half full with little substrate.</p>
+<table class="compare">
+<thead><tr><th>[S]</th><th>Share of <i>V</i><sub>max</sub></th><th>What limits the rate</th></tr></thead>
+<tbody>
+<tr><th>1/9 of <i>K</i><sub>m</sub></th><td>10%</td><td>Substrate</td></tr>
+<tr><th>Equal to <i>K</i><sub>m</sub></th><td>50%</td><td>Both</td></tr>
+<tr><th>4 times <i>K</i><sub>m</sub></th><td>80%</td><td>Mostly enzyme</td></tr>
+<tr><th>9 times <i>K</i><sub>m</sub></th><td>90%</td><td>Enzyme</td></tr>
+<tr><th>99 times <i>K</i><sub>m</sub></th><td>99%</td><td>Enzyme</td></tr>
+</tbody>
+</table>
+<p>Is <i>K</i><sub>m</sub> the same as the <i>K</i><sub>d</sub> of the substrate? Compare them: <i>K</i><sub>d</sub> = <i>k</i><sub>−1</sub>/<i>k</i><sub>1</sub>, while <i>K</i><sub>m</sub> has an extra <i>k</i><sub>2</sub> in the top. They are nearly equal if ES falls apart far more often than it reacts. Otherwise <i>K</i><sub>m</sub> is larger.</p>
+
+<div class="worked">
+<p><b>Worked problem: read the constants, then predict.</b> An enzyme gives 16 μM/min at 2 mM, 32 at 8 mM and 46.8 at 152 mM. At very high substrate the rate settles at 48. Find <i>K</i><sub>m</sub> and the rate at 24 mM.</p>
+<p><b>1. <i>V</i><sub>max</sub>.</b> The limit is 48 μM/min.</p>
+<p><b>2. <i>K</i><sub>m</sub>.</b> No tube gave exactly 24, so use one point. At 2 mM: $16 = \frac{48 \times 2}{K_m + 2}$, so $K_m + 2 = 6$ and <i>K</i><sub>m</sub> is 4 mM.</p>
+<p><b>3. Check with another point.</b> At 8 mM: $\frac{48 \times 8}{4 + 8} = 32$. It fits.</p>
+<p><b>4. Predict.</b> At 24 mM: $\frac{48 \times 24}{4 + 24} = 41$ μM/min.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: how much substrate do you need?</b> An enzyme has a <i>K</i><sub>m</sub> of 0.30 mM. What [S] gives 75% of the maximum?</p>
+<p><b>1. Write the share.</b> $0.75 = \frac{S}{0.30 + S}$.</p>
+<p><b>2. Solve.</b> $0.75 \times 0.30 = S - 0.75S = 0.25S$, so $S = 0.90$ mM.</p>
+<p><b>3. Look for the pattern.</b> 75% full is 3 parts full to 1 part empty, and [S] is 3 times <i>K</i><sub>m</sub>. The ratio of full to empty sites is always [S]/<i>K</i><sub>m</sub>.</p>
+</div>
+
+<h2>Using the numbers in a cell</h2>
+<p>Many enzymes work at substrate concentrations near or below their <i>K</i><sub>m</sub>. There the rate rises and falls with the supply, which keeps the substrate from piling up. An enzyme far above its <i>K</i><sub>m</sub> runs at a constant pace whatever the supply does.</p>
+<p>The two constants also help you read a mutation. If <i>K</i><sub>m</sub> has gone up, the enzyme needs more substrate, and a higher concentration can help. If <i>V</i><sub>max</sub> has gone down, there is less working enzyme or each site is slower. More substrate will not repair that.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking the highest rate in a table as <i>V</i><sub>max</sub>.</b> Check that the rate has stopped rising. If not, the true maximum is higher.</li>
+<li><b>Halving the highest [S] to get <i>K</i><sub>m</sub>.</b> Halve the rate, then read the concentration.</li>
+<li><b>Saying that more enzyme changes <i>K</i><sub>m</sub>.</b> It raises <i>V</i><sub>max</sub> and leaves <i>K</i><sub>m</sub> alone.</li>
+<li><b>Mixing units.</b> [S] and <i>K</i><sub>m</sub> must share a unit, or the fraction means nothing.</li>
+</ul>

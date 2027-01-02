@@ -192,20 +192,42 @@ function buildAnp(c) {
 }
 
 /* Genetics: a college course on the AP® engine. Chapters like A&P, the exam links like Org Chem (x3). */
-function buildGenetics(c) {
-  const cur = runBrowser('genetics/assets/gen-curriculum.js').GenCurriculum;
-  const free = freeChapters('genetics');
+// File prefix, browser global, free chapters while the course is unpaid (then premium.js says).
+const COLLEGE = {
+  genetics: ['gen', 'Gen'],
+  nutrition: ['ntr', 'Ntr', ['nutrition-science', 'diet-planning']],
+  developmentalpsychology: ['dvp', 'Dvp', ['studying-development', 'development-theories']],
+  sociology: ['sgy', 'Sgy', ['sociological-perspective', 'theories']],
+  intropsychology: ['ips', 'Ips', ['psychology-science', 'research-methods']],
+  collegecalculus: ['ccl', 'Ccl', ['functions-review', 'limits']],
+  generalbiology: ['gbi', 'Gbi', ['science-of-life', 'atoms-water']],
+  immunology: ['imm', 'Imm', ['immune-overview', 'innate-immune-recognition']],
+  biostatistics: ['bst', 'Bst', ['data-samples', 'graphs-summaries']],
+  humanphysiology: ['hph', 'Hph', ['physiology-foundations', 'cells-molecules']],
+  ecology: ['eco', 'Eco', ['ecology-science', 'climate-soils']],
+  evolution: ['evo', 'Evo', ['evidence-evolution', 'natural-selection']],
+  collegephysics: ['cph', 'Cph', ['measurement-vectors', 'motion-one-dimension']],
+  generalchemistry: ['gch', 'Gch', ['matter-measurement', 'atoms-molecules-ions']],
+  cellbiology: ['cel', 'Cel', ['cells-and-methods', 'molecules-of-cells']],
+  microbiology: ['mbi', 'Mbi', ['microbial-world', 'prokaryotic-cells']],
+  biochemistry: ['bch', 'Bch', ['water-ph-buffers', 'amino-acids-peptides']],
+};
+function buildCollege(c) {
+  const cur = runBrowser(`${c.dir}/assets/${COLLEGE[c.key][0]}-curriculum.js`)[`${COLLEGE[c.key][1]}Curriculum`];
+  const free = c.paid ? freeChapters(c.key) : COLLEGE[c.key][2];
   const units = cur.units.filter((u) => cur.topics.some((t) => t.unit === u.id && t.built));
   const uIdx = {}; units.forEach((u, i) => { uIdx[u.id] = i; });
   const topics = cur.topics.filter((t) => t.built);
   const order = {}; topics.forEach((t, i) => { order[t.id] = i; });
-  const concepts = json('docs/genetics-dependency-map.json').concepts || [];
+  const map = json(`docs/${c.key}-dependency-map.json`), concepts = map.concepts || [];
+  // A two semester course (General Chemistry, College Physics): where each part starts, for the setup's "Where do you start?".
+  const parts = map.parts.length > 1 ? map.parts.map((p) => ({ t: p.title, u: units.findIndex((u) => (map.chapters.find((x) => x.id === u.id) || {}).part === p.id) })).filter((p) => p.u >= 0) : [];
   const pre = prereqsFromConcepts(concepts, order);
   const words = wordsFromConcepts(concepts);
-  const frqs = has('genetics/assets/frq/index.json') ? json('genetics/assets/frq/index.json') : [];
+  const frqs = has(`${c.dir}/assets/frq/index.json`) ? json(`${c.dir}/assets/frq/index.json`) : [];
   return {
-    kind: 'anp', x3: 1, wp: units.map((u) => u.id).filter((id) => frqs.some((f) => f.units.includes(id))),
-    exam: { date: null, label: 'final exam' }, progress: 'genetics_progress_v1',
+    kind: 'anp', x3: 1, ...(parts.length > 1 ? { parts } : {}), wp: units.map((u) => u.id).filter((id) => frqs.some((f) => f.units.includes(id))),
+    exam: { date: null, label: 'final exam' }, progress: `${c.storagePrefix}progress_v1`,
     units: units.map((u) => ({ id: u.id, label: `Chapter ${u.n}`, title: u.title, w: '', f: free.includes(u.id) ? 1 : 0 })),
     topics: topics.map((t) => ({ id: t.id, n: t.ced || '', t: t.title, u: uIdx[t.unit], f: t.free ? 1 : 0,
       l: page(c.dir, `lessons/${t.id}.html`), o: page(c.dir, `notes/${t.id}.html`), p: pre[t.id] || [], s: words[t.id] || [] })),
@@ -254,7 +276,7 @@ function buildNremt(c) {
 
 let stale = 0;
 for (const c of COURSES) {
-  const body = c.key in AP ? buildAp(c) : c.key === 'anp' ? buildAnp(c) : c.key === 'genetics' ? buildGenetics(c) : c.key === 'ochem' ? buildOchem(c) : c.key === 'nremt' ? buildNremt(c) : null;
+  const body = c.key in AP ? buildAp(c) : c.key === 'anp' ? buildAnp(c) : c.key === 'genetics' || c.key === 'biochemistry' || c.key === 'microbiology' || c.key === 'cellbiology' || c.key === 'generalchemistry' || c.key === 'collegephysics' || c.key === 'evolution' || c.key === 'ecology' || c.key === 'humanphysiology' || c.key === 'biostatistics' || c.key === 'immunology' || c.key === 'generalbiology' || c.key === 'collegecalculus' || c.key === 'intropsychology' || c.key === 'sociology' || c.key === 'developmentalpsychology' || c.key === 'nutrition' ? buildCollege(c) : c.key === 'ochem' ? buildOchem(c) : c.key === 'nremt' ? buildNremt(c) : null;
   if (!body) throw new Error(`build-paths: no builder for course ${c.key}`);
   const data = { v: 1, key: c.key, name: c.name, dir: c.dir, prefix: c.storagePrefix, ...body,
     review: page(c.dir, 'review.html'), exams: page(c.dir, 'exams.html'), practice: page(c.dir, 'practice.html') };

@@ -1,0 +1,760 @@
+{
+ "stimuli": {
+  "nernst-equilibrium-potential-s1": {
+   "kind": "quantitative",
+   "title": "Two chambers",
+   "text": "A thin membrane separates two chambers at 37 °C. The left holds 200 mM KCl and the right holds 5 mM KCl. At first nothing can cross. Then a channel is added that lets K<sup>+</sup> through and nothing else. The voltage is read as left minus right.",
+   "invented": true,
+   "table": {
+    "caption": "The two solutions (invented data for practice)",
+    "cols": [
+     "Chamber",
+     "K<sup>+</sup> (mM)",
+     "Cl<sup>−</sup> (mM)"
+    ],
+    "rows": [
+     [
+      "Left",
+      "200",
+      "200"
+     ],
+     [
+      "Right",
+      "5",
+      "5"
+     ]
+    ]
+   }
+  },
+  "nernst-equilibrium-potential-s2": {
+   "kind": "quantitative",
+   "title": "Ions in a kidney cell",
+   "text": "Free ion concentrations were estimated for one cell of the kidney at 37 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Free ions (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Outside (mM)",
+     "Inside (mM)"
+    ],
+    "rows": [
+     [
+      "K<sup>+</sup>",
+      "5.0",
+      "130"
+     ],
+     [
+      "Na<sup>+</sup>",
+      "138",
+      "15"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "110",
+      "22"
+     ],
+     [
+      "Ca<sup>2+</sup>",
+      "1.1",
+      "0.00010"
+     ]
+    ]
+   }
+  },
+  "nernst-equilibrium-potential-s3": {
+   "kind": "quantitative",
+   "title": "A cell that reads potassium",
+   "text": "A support cell from the brain is held in a dish at 37 °C while K<sup>+</sup> in the bath is changed. Its membrane potential is measured each time. The last column is the Nernst value, if the cell holds 130 mM K<sup>+</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "Membrane potential and potassium outside (invented data for practice)",
+    "cols": [
+     "K<sup>+</sup> outside (mM)",
+     "Measured (mV)",
+     "Nernst value for K<sup>+</sup> (mV)"
+    ],
+    "rows": [
+     [
+      "2",
+      "−96",
+      "−112"
+     ],
+     [
+      "4",
+      "−88",
+      "−93"
+     ],
+     [
+      "8",
+      "−73",
+      "−74"
+     ],
+     [
+      "20",
+      "−50",
+      "−50"
+     ],
+     [
+      "60",
+      "−21",
+      "−21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-nernst-equilibrium-potential-1",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What happens in the first instant after the channel is added?",
+   "stimulus": "nernst-equilibrium-potential-s1",
+   "options": [
+    "K<sup>+</sup> and Cl<sup>−</sup> flow to the right together",
+    "K<sup>+</sup> flows to the right, and the left side turns negative",
+    "K<sup>+</sup> flows to the left, and the left side turns positive",
+    "K<sup>+</sup> flows to the right, and the left side turns positive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Positive ions leave without a partner, so charge separates across the membrane.",
+    "options": [
+     "Cl<sup>−</sup> has no way through this membrane.",
+     "Right: K<sup>+</sup> runs down its gradient and leaves Cl<sup>−</sup> behind.",
+     "The left already has more K<sup>+</sup>, so the net flow is away from it.",
+     "Positive charge is leaving the left, so the left becomes negative."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-2",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what voltage, left minus right, does the net flow of K<sup>+</sup> stop? Answer in mV, with its sign.",
+   "stimulus": "nernst-equilibrium-potential-s1",
+   "why": {
+    "correct": "Take the left as \"inside\": $E_K = 61.5 \\times \\log\\frac{5}{200} = 61.5 \\times (-1.60) = -98.5$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      5,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        200,
+        5
+       ]
+      },
+      "why": "The size is right and the sign is not. Put the outside, here the right chamber, on top."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4342945,
+        {
+         "fn": "equilibriumMv",
+         "args": [
+          1,
+          5,
+          200
+         ]
+        }
+       ]
+      },
+      "why": "Check the log. With 61.5 you need log base 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-3",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When the voltage has settled, how have the two K<sup>+</sup> concentrations changed?",
+   "stimulus": "nernst-equilibrium-potential-s1",
+   "options": [
+    "They have become equal at about 100 mM",
+    "The left has fallen to about half of 200 mM",
+    "The left has risen, because the voltage pulls K<sup>+</sup> back",
+    "They are almost exactly what they were at the start"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the most useful surprise in the topic: the voltage changes, and the concentrations hardly do.",
+    "options": [
+     "That would need a path for Cl<sup>−</sup> as well. The voltage stops K<sup>+</sup> long before this.",
+     "The voltage that stops K<sup>+</sup> needs very few ions.",
+     "The pull only cancels the outward flow. It does not add K<sup>+</sup>.",
+     "Right: a tiny number of ions makes a large voltage, because the charges sit right at the membrane."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-4",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The channel is swapped for one that passes Cl<sup>−</sup> and nothing else. What is the voltage now, left minus right?",
+   "stimulus": "nernst-equilibrium-potential-s1",
+   "options": [
+    "Still about −98 mV",
+    "Zero, because Cl<sup>−</sup> is negative",
+    "About +98 mV",
+    "About +49 mV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same ratio, opposite charge, opposite sign.",
+    "options": [
+     "The ion that moves now has the opposite charge.",
+     "Any ion with a gradient and a path can make a voltage.",
+     "Right: Cl<sup>−</sup> leaves the left and takes negative charge with it, so the left turns positive.",
+     "Halving is for an ion with a charge of 2. Here <i>z</i> is −1."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-5",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the equilibrium potential for Na<sup>+</sup>, in mV?",
+   "stimulus": "nernst-equilibrium-potential-s2",
+   "why": {
+    "correct": "$E_{Na} = 61.5 \\times \\log\\frac{138}{15} = 61.5 \\times 0.964 = +59$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      138,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        15,
+        138
+       ]
+      },
+      "why": "The ratio is upside down. It is outside over inside."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-6",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the equilibrium potential of Cl<sup>−</sup>. Use 61.5. Then give the number in mV.",
+   "stimulus": "nernst-equilibrium-potential-s2",
+   "why": {
+    "correct": "Cl<sup>−</sup> has <i>z</i> = −1: $\\frac{61.5}{-1} \\times \\log 5 = -61.5 \\times 0.699 = -43$ mV."
+   },
+   "setup": {
+    "answer": "61.5 / (-1) * log(110 / 22)",
+    "mistakes": [
+     {
+      "expr": "61.5 * log(110 / 22)",
+      "why": "That treats chloride as a positive ion. Its charge is −1, so divide by −1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "equilibriumMv",
+      "args": [
+       -1,
+       110,
+       22
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-7",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium potential for Ca<sup>2+</sup>, in mV?",
+   "stimulus": "nernst-equilibrium-potential-s2",
+   "why": {
+    "correct": "$E_{Ca} = \\frac{61.5}{2} \\times \\log\\frac{1.1}{0.00010} = 30.8 \\times 4.04 = +124$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      2,
+      1.1,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        1.1,
+        0.0001
+       ]
+      },
+      "why": "Calcium carries two charges, so divide 61.5 by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-8",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ca<sup>2+</sup> has by far the steepest gradient in the table, a ratio of 11,000. Why is its equilibrium potential only about twice that of Na<sup>+</sup>?",
+   "stimulus": "nernst-equilibrium-potential-s2",
+   "options": [
+    "The equation takes a log of the ratio and divides by the charge of 2",
+    "Ca<sup>2+</sup> channels are open less often than Na<sup>+</sup> channels are",
+    "The free Ca<sup>2+</sup> is so low that few ions are there to push",
+    "Ca<sup>2+</sup> is bound to proteins, and this cancels half of its charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A log turns a factor of ten into one fixed step of 61.5 mV, or 30.8 mV for a charge of 2.",
+    "options": [
+     "Right: 11,000 becomes 4.04, and the 2 halves what is left.",
+     "The number of open channels is not in the equation.",
+     "What counts is the ratio, not the amount.",
+     "The table gives free ions, and each has its full charge of 2."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-9",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The cell is held at −43 mV. Which ion has no net movement, even with its channels wide open?",
+   "stimulus": "nernst-equilibrium-potential-s2",
+   "options": [
+    "K<sup>+</sup>",
+    "Na<sup>+</sup>",
+    "Cl<sup>−</sup>",
+    "Ca<sup>2+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Open channels are a path. Whether anything flows depends on how far the voltage is from the equilibrium potential.",
+    "options": [
+     "At −43 mV K<sup>+</sup> still leaves, because its equilibrium potential is about −87 mV.",
+     "It enters strongly, since its equilibrium potential is about +59 mV.",
+     "Right: −43 mV is its equilibrium potential.",
+     "It enters strongly, since its equilibrium potential is about +124 mV."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-10",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mV should the equilibrium potential for K<sup>+</sup> change when K<sup>+</sup> outside rises from 2 to 20 mM?",
+   "stimulus": "nernst-equilibrium-potential-s3",
+   "why": {
+    "correct": "A tenfold rise is one step of the log: 61.5 mV. The table agrees: −50 − (−112) = 62 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        20,
+        130
+       ]
+      },
+      {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        2,
+        130
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the change in concentration. The equation needs the log of the ratio."
+     },
+     {
+      "value": 46,
+      "why": "That is the measured change, −50 − (−96). The question asks about the equilibrium potential."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-11",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last three rows suggest about this membrane?",
+   "stimulus": "nernst-equilibrium-potential-s3",
+   "options": [
+    "It lets K<sup>+</sup> and Na<sup>+</sup> through equally well",
+    "It lets K<sup>+</sup> through far better than other ions",
+    "It has no open channels while K<sup>+</sup> is high",
+    "It pumps K<sup>+</sup> in faster as K<sup>+</sup> outside rises"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When a voltage tracks the equilibrium potential of one ion, that ion has the easiest path.",
+    "options": [
+     "Then the voltage would not follow the Nernst value for K<sup>+</sup>.",
+     "Right: the voltage sits where K<sup>+</sup> alone would put it.",
+     "With no path for any ion, the voltage would not follow the bath.",
+     "A faster pump would not put the voltage exactly on the Nernst line."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-12",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 2 mM the cell is 16 mV less negative than the Nernst value. What is the best explanation?",
+   "stimulus": "nernst-equilibrium-potential-s3",
+   "options": [
+    "The Nernst equation fails at low concentration",
+    "K<sup>+</sup> outside is too low to pass through its channels",
+    "The cell has lost most of its 130 mM K<sup>+</sup>",
+    "A little positive charge leaks in with another ion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A real membrane is never perfect for one ion. The next topics show how to add up several.",
+    "options": [
+     "It works well here. It describes one ion, and the cell has several.",
+     "K<sup>+</sup> is leaving the cell, where there is plenty.",
+     "Then the ratio, and with it the voltage, would fall at 20 mM too.",
+     "Right: a small Na<sup>+</sup> leak counts for more when there is so little K<sup>+</sup> outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-13",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second cell of this kind reads −34 mV in 40 mM K<sup>+</sup>, exactly on its Nernst value. What is its K<sup>+</sup> inside, in mM?",
+   "stimulus": "nernst-equilibrium-potential-s3",
+   "why": {
+    "correct": "Undo the log. $\\log\\frac{out}{in} = \\frac{-34}{61.5} = -0.553$, so out/in = 0.28 and in = 40/0.28 = 143 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          34,
+          61.54
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          {
+           "fn": "div",
+           "args": [
+            34,
+            61.54
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by the ratio out/in. The inside must hold more, because the voltage is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-14",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an equilibrium potential of −90 mV for K<sup>+</sup> mean?",
+   "options": [
+    "The membrane potential of the cell is −90 mV",
+    "At −90 mV, as much K<sup>+</sup> enters as leaves",
+    "At −90 mV, K<sup>+</sup> channels close and flow stops",
+    "The K<sup>+</sup> concentrations are equal at −90 mV"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the voltage at which that ion would be at equilibrium.",
+    "options": [
+     "A cell can sit at another voltage. This number belongs to the ion.",
+     "Right: the electrical pull inward matches the concentration push outward.",
+     "The channels stay open. The two forces cancel.",
+     "They stay very unequal. That is why a voltage is needed to balance them."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-15",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell 20 μm across holds about 3.7 × 10<sup>11</sup> K<sup>+</sup>. About 7.5 × 10<sup>6</sup> of them must leave to make its voltage of −96 mV. What percent of its K<sup>+</sup> is that?",
+   "why": {
+    "correct": "$\\frac{7.5 \\times 10^6}{3.7 \\times 10^{11}} \\times 100 = 0.0020\\%$, or 1 ion in about 50,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7500000.0,
+      370000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 2.027e-05,
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-16",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would change the equilibrium potential of Na<sup>+</sup>? Select all that apply.",
+   "options": [
+    "A fall in Na<sup>+</sup> outside the cell",
+    "Twice as many open Na<sup>+</sup> channels",
+    "A larger cell with the same concentrations",
+    "A fall in body temperature"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Only the charge, the two concentrations and the temperature are in the equation.",
+    "options": [
+     "Right: the ratio changes.",
+     "The path is wider, but the balance point is the same.",
+     "Size is not in the equation.",
+     "Right: the factor 61.5 is for 37 °C. It is about 58 mV at 20 °C."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-17",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Every K<sup>+</sup> channel in a membrane is open, and the membrane potential equals the equilibrium potential for K<sup>+</sup>. Which statements are right? Select all that apply.",
+   "options": [
+    "No K<sup>+</sup> crosses the membrane",
+    "The cell is spending ATP to hold K<sup>+</sup> still",
+    "A small rise in K<sup>+</sup> outside would make K<sup>+</sup> enter",
+    "The concentration gradient for K<sup>+</sup> has gone"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Equilibrium means no <i>net</i> flow. Both forces are still acting.",
+    "options": [
+     "Not right: ions cross both ways at equal rates.",
+     "Not right: the two forces hold it, with no ATP.",
+     "Right: the balance point moves up, so for a moment the inside is too negative and K<sup>+</sup> is drawn in.",
+     "Not right: it is still there, balanced by the voltage."
+    ]
+   }
+  },
+  {
+   "id": "hph-nernst-equilibrium-potential-18",
+   "unit": "electrical-signals",
+   "topic": "nernst-equilibrium-potential",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for K<sup>+</sup> in a cell with open K<sup>+</sup> channels.",
+   "why": {
+    "correct": "A chemical push outward builds the electrical pull that stops it."
+   },
+   "specific": {
+    "frame": "K⁺ leaves down its ___ gradient. The inside becomes more ___. This pulls K⁺ back, and at the ___ the two flows match.",
+    "slots": {
+     "a": {
+      "label": "Gradient",
+      "options": [
+       "concentration",
+       "pressure",
+       "temperature"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No pressure difference is at work here.",
+       "2": "Both sides are at the same temperature."
+      }
+     },
+     "b": {
+      "label": "Sign",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive ions are leaving, so the inside loses positive charge."
+      }
+     },
+     "c": {
+      "label": "Balance point",
+      "options": [
+       "equilibrium potential",
+       "set point",
+       "steady state of the pump"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A set point belongs to a control system. No sensor is involved here.",
+       "2": "No pump is needed for this balance."
+      }
+     }
+    },
+    "model": "K⁺ leaves down its concentration gradient. The inside becomes more negative. This pulls K⁺ back, and at the equilibrium potential the two flows match."
+   }
+  }
+ ]
+}

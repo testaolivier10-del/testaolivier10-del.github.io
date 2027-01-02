@@ -1,0 +1,67 @@
+{
+ "topic": "hydrogen-energy-levels",
+ "hook": "Look at a neon sign through a grating, and you see separate lines of color, not a rainbow. Each element has its own set. In 1868 astronomers found a line in sunlight that fit no known element. They had discovered helium, 93 million miles away.",
+ "prereq": [
+  {
+   "q": "What is the energy of a photon with a wavelength of 620 nm? Use <i>hc</i> = 1240 eV·nm.",
+   "options": [
+    "2.00 eV",
+    "0.50 eV",
+    "620 eV"
+   ],
+   "correct": 0,
+   "why": "<i>E</i> = <i>hc</i>/λ = 1240/620.",
+   "review": "photons-photoelectric"
+  },
+  {
+   "q": "What is the sign of the potential energy of an electron near a proton, if it is zero far away?",
+   "options": [
+    "Negative",
+    "Positive",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "It takes work to pull them apart. That is why the levels are below zero.",
+   "review": "potential-energy-charges"
+  }
+ ],
+ "figure": {
+  "figure": "hydrogen-energy-levels-diagram",
+  "caption": "The levels crowd together toward 0 eV, where the electron is free."
+ },
+ "chain": [
+  {
+   "cause": "An electron bound to a nucleus is a wave in a small space",
+   "effect": "just certain waves fit, so just certain energies occur"
+  },
+  {
+   "cause": "The electron drops from a higher to a lower level",
+   "effect": "a photon carries away exactly the difference"
+  },
+  {
+   "cause": "Each element has its own levels",
+   "effect": "its lines tell you that it is there, in a lamp or in a star"
+  }
+ ],
+ "ideas": [
+  "<b>Levels of hydrogen:</b> $E_n = -\\frac{13.6\\ \\text{eV}}{n^2}$. Zero means that the electron is free.",
+  "<b>Photon from a jump:</b> $hf = E_{\\text{high}} - E_{\\text{low}}$, then $\\lambda = \\frac{1240}{E}$.",
+  "<b>Jumps down</b> give emission lines. <b>Jumps up</b> take the same wavelengths out of white light.",
+  "<b>One electron, nuclear charge <i>Z</i>:</b> multiply the energies by <i>Z</i>²."
+ ],
+ "misconception": {
+  "wrong": "A higher level has a larger number in front, so <i>n</i> = 1 has the most energy.",
+  "right": "The energies are negative. −1.5 eV is higher than −13.6 eV. The energy goes up as <i>n</i> goes up, and it gets closer to zero."
+ },
+ "check": [
+  "cph-hydrogen-energy-levels-1",
+  "cph-hydrogen-energy-levels-2",
+  "cph-hydrogen-energy-levels-3",
+  "cph-hydrogen-energy-levels-4",
+  "cph-hydrogen-energy-levels-10",
+  "cph-hydrogen-energy-levels-11",
+  "cph-hydrogen-energy-levels-14",
+  "cph-hydrogen-energy-levels-17"
+ ],
+ "summary": "The electron in a hydrogen atom can have just the energies −13.6 eV/<i>n</i>². When it drops to a lower level, a photon takes the difference, so hydrogen gives off sharp lines. It absorbs the same wavelengths on the way up. It takes 13.6 eV to free the electron from the ground state."
+}

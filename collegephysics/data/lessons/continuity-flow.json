@@ -1,0 +1,72 @@
+{
+ "topic": "continuity-flow",
+ "hook": "Blood rushes out of your heart at a third of a meter each second. A few seconds later it creeps through your capillaries slower than a snail. Then, back in the large veins, it is fast again. No pump sits in between. One simple balance sheet explains it.",
+ "prereq": [
+  {
+   "q": "A tube has a radius of 3.0 mm. What is its cross section?",
+   "options": [
+    "28 mm²",
+    "9.4 mm²",
+    "19 mm²"
+   ],
+   "correct": 0,
+   "why": "πr² = π(3.0 mm)².",
+   "review": "physics-scaling"
+  },
+  {
+   "q": "What does a density of 1.06 g/cm³ mean?",
+   "options": [
+    "Each cm³ has a mass of 1.06 g",
+    "Each gram has a volume of 1.06 cm³",
+    "Each cm² carries 1.06 g"
+   ],
+   "correct": 0,
+   "why": "Density is mass per volume.",
+   "review": "density-pressure-depth"
+  }
+ ],
+ "figure": {
+  "figure": "continuity-flow-slugs",
+  "caption": "Half the radius, a quarter of the area, four times the speed."
+ },
+ "chain": [
+  {
+   "cause": "A liquid cannot be squeezed",
+   "effect": "equal volumes enter and leave each stretch in each second"
+  },
+  {
+   "cause": "The cross section gets smaller",
+   "effect": "the speed has to go up"
+  },
+  {
+   "cause": "A vessel splits into many branches",
+   "effect": "the total cross section counts"
+  },
+  {
+   "cause": "The total cross section grows",
+   "effect": "the flow slows down"
+  }
+ ],
+ "ideas": [
+  "<b>Flow rate:</b> $Q = \\frac{V}{t} = Av$.",
+  "<b>Continuity:</b> $A_1v_1 = A_2v_2$, for steady flow of a liquid with no leaks.",
+  "<b>Round pipes:</b> $v_2 = v_1\\left(\\frac{d_1}{d_2}\\right)^2$.",
+  "<b>Branches:</b> use the sum of the areas.",
+  "<b>Units:</b> 1 m³ = 1000 L, 1 mL = 1 cm³, 1 L/min = 16.7 cm³/s."
+ ],
+ "misconception": {
+  "wrong": "Blood is slowest in the capillaries because each one is so narrow.",
+  "right": "A single narrow pipe would speed it up. It is slow because billions of capillaries side by side have a huge total cross section."
+ },
+ "check": [
+  "cph-continuity-flow-1",
+  "cph-continuity-flow-2",
+  "cph-continuity-flow-3",
+  "cph-continuity-flow-4",
+  "cph-continuity-flow-7",
+  "cph-continuity-flow-9",
+  "cph-continuity-flow-12",
+  "cph-continuity-flow-15"
+ ],
+ "summary": "The flow rate Q is the area times the speed. In steady flow of a liquid, Q is the same at every cross section. So narrow means fast and wide means slow. When a vessel branches, add up the areas of all the branches."
+}

@@ -1,0 +1,254 @@
+{
+ "id": "frq-organic-materials-corn-cup",
+ "type": "problem",
+ "points": 9,
+ "title": "A cup made from corn",
+ "units": [
+  "organic-materials"
+ ],
+ "topics": [
+  "polymers-biomolecules",
+  "functional-groups",
+  "hydrocarbons"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Polylactic acid",
+  "invented": true,
+  "text": "Some clear cups are made of polylactic acid (PLA). The sugar in corn is turned into lactic acid, CH<sub>3</sub>CH(OH)COOH (90.08 g/mol), and this is made into the polymer. Water is 18.02 g/mol. Each chain has one –COOH at one end, which can be titrated with NaOH.",
+  "table": {
+   "caption": "Measurements for one batch (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Lactic acid used",
+     "250. kg"
+    ],
+    [
+     "PLA obtained",
+     "176 kg"
+    ],
+    [
+     "Sample of PLA for the titration",
+     "2.40 g"
+    ],
+    [
+     "0.0100 M NaOH needed for the sample",
+     "4.80 mL"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the two functional groups of lactic acid. Explain why it can form a polymer without a second monomer.",
+   "rubric": [
+    {
+     "point": "An alcohol (–OH) and a carboxylic acid (–COOH)",
+     "accept": [
+      "hydroxyl and carboxyl"
+     ]
+    },
+    {
+     "point": "The OH of one molecule can react with the COOH of the next, so each molecule can be joined on both sides.",
+     "accept": [
+      "two groups that react with each other in one molecule"
+     ]
+    }
+   ],
+   "sample": "Lactic acid has an alcohol group and a carboxylic acid group. The OH of one molecule forms an ester with the COOH of the next, and each molecule has one of each, so the chain can go on at both ends."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write the repeat unit of PLA and give its molar mass. Is PLA an addition or a condensation polymer?",
+   "rubric": [
+    {
+     "point": "–O–CH(CH<sub>3</sub>)–CO–, 72.06 g/mol",
+     "accept": [
+      "C<sub>3</sub>H<sub>4</sub>O<sub>2</sub>",
+      "90.08 − 18.02"
+     ]
+    },
+    {
+     "point": "Condensation polymer, because water leaves at each new ester link",
+     "accept": [
+      "condensation, with the loss of water"
+     ]
+    }
+   ],
+   "sample": "Each link takes away one water: $90.08 - 18.02 = 72.06\\ \\text{g/mol}$. The repeat unit is –O–CH(CH<sub>3</sub>)–CO–. PLA is a condensation polymer, a polyester.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       90.078,
+       18.015
+      ]
+     },
+     "prob": false,
+     "unit": "g/mol",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         90.078,
+         36.03
+        ]
+       },
+       "why": "One water leaves for each unit, not two."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the percent yield of the batch.",
+   "rubric": [
+    {
+     "point": "Greatest possible mass: 250. × 72.06/90.08 = 200. kg",
+     "accept": [
+      "200 kg"
+     ]
+    },
+    {
+     "point": "88%",
+     "accept": [
+      "176/200"
+     ]
+    }
+   ],
+   "sample": "$250. \\times \\frac{72.06}{90.08} = 200.\\ \\text{kg}$ is the most you could get. $\\frac{176}{200.} \\times 100 = 88\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       176,
+       {
+        "fn": "mul",
+        "args": [
+         250,
+         {
+          "fn": "div",
+          "args": [
+           72.063,
+           90.078
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         176,
+         250
+        ]
+       },
+       "why": "Water leaves when the polymer forms, so 250 kg of lactic acid cannot give 250 kg of PLA."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use the titration to find the average molar mass of the chains and the average number of units in a chain.",
+   "rubric": [
+    {
+     "point": "4.80 × 10<sup>−5</sup> mol of NaOH, so as many chains: 2.40/(4.80 × 10<sup>−5</sup>) = 5.00 × 10<sup>4</sup> g/mol",
+     "accept": [
+      "50,000 g/mol"
+     ]
+    },
+    {
+     "point": "50,000/72.06 = about 694 units",
+     "accept": [
+      "690 to 700 units"
+     ]
+    }
+   ],
+   "sample": "$0.00480\\ \\text{L} \\times 0.0100\\ \\text{M} = 4.80 \\times 10^{-5}\\ \\text{mol}$ of ends, one for each chain. $\\frac{2.40}{4.80 \\times 10^{-5}} = 5.00 \\times 10^4\\ \\text{g/mol}$. $\\frac{50000}{72.06} = 694$ units.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2.4,
+       {
+        "fn": "mul",
+        "args": [
+         0.0048,
+         0.01
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g/mol",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2.4,
+         {
+          "fn": "mul",
+          "args": [
+           4.8,
+           0.01
+          ]
+         }
+        ]
+       },
+       "why": "Turn 4.80 mL into liters first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "In hot, damp compost a PLA cup falls apart into lactic acid. A polyethylene cup does not. Explain the difference.",
+   "rubric": [
+    {
+     "point": "Water can split the ester links of PLA. Polyethylene has only C–C and C–H bonds in its chain, which water does not attack.",
+     "accept": [
+      "ester groups react with water",
+      "no polar bonds in polyethylene"
+     ]
+    }
+   ],
+   "sample": "PLA is held together by ester links, and water can split them, the reverse of the way they formed. The chain of polyethylene is made of C–C bonds, which are strong and not polar, so water and most microbes cannot break them."
+  }
+ ]
+}

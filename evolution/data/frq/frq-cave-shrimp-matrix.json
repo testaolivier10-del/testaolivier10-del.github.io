@@ -1,0 +1,208 @@
+{
+ "id": "frq-cave-shrimp-matrix",
+ "type": "problem",
+ "points": 9,
+ "title": "Five shrimp and a matrix",
+ "units": [
+  "phylogenetic-trees"
+ ],
+ "topics": [
+  "parsimony",
+  "homology-homoplasy",
+  "clades-groups"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Shrimp of rivers and caves",
+  "invented": true,
+  "text": "Four species of shrimp and an outgroup were scored for six traits. 0 is absent and 1 is present.",
+  "table": {
+   "caption": "Traits of shrimp (invented data for practice)",
+   "cols": [
+    "Taxon",
+    "1 long feelers",
+    "2 split tail",
+    "3 brood pouch",
+    "4 no eyes",
+    "5 red band",
+    "6 hooked claw"
+   ],
+   "rows": [
+    [
+     "Outgroup",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Species J",
+     "1",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Species K",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "Species L",
+     "1",
+     "0",
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Species M",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Sort the six traits: which support a clade within the four species, which do not help, and why?",
+   "rubric": [
+    {
+     "point": "Traits 2, 3 and 4 can support a pair, because the new state is shared by two species.",
+     "accept": [
+      "2, 3 and 4 are informative"
+     ]
+    },
+    {
+     "point": "Traits 1, 5 and 6 do not help: trait 1 is in all four, and traits 5 and 6 are each in one species.",
+     "accept": [
+      "1 is shared by all; 5 and 6 are unique"
+     ]
+    }
+   ],
+   "sample": "Compared with the outgroup, 1 is the new state of each trait. Traits 2, 3 and 4 are each shared by two species, so they can support a pair. Trait 1 is in all four, and traits 5 and 6 are in one species each, so they group nobody inside the four."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the most parsimonious tree of the four species and write it in parentheses with the outgroup.",
+   "rubric": [
+    {
+     "point": "J and K are sisters (trait 2), and L and M are sisters (trait 3).",
+     "accept": [
+      "J + K and L + M"
+     ]
+    },
+    {
+     "point": "(outgroup, ((J,K),(L,M))), in any order that keeps the same groups.",
+     "accept": [
+      "the same tree drawn another way"
+     ]
+    }
+   ],
+   "sample": "Trait 2 joins J and K, and trait 3 joins L and M. Trait 4 joins J and L, but it stands alone against two traits. The tree is (outgroup, ((J,K),(L,M)))."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give the parsimony score of your tree. Show how much each trait adds.",
+   "rubric": [
+    {
+     "point": "Traits 1, 2, 3, 5 and 6 need 1 change each.",
+     "accept": [
+      "5 changes for five traits"
+     ]
+    },
+    {
+     "point": "Trait 4 needs 2, so the score is 7.",
+     "accept": [
+      "7"
+     ]
+    }
+   ],
+   "sample": "Traits 1, 2, 3, 5 and 6 fit with one change each, which makes 5. Trait 4 needs two changes, so the score is 7.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         1
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 6,
+       "why": "Trait 4 does not fit this tree with a single change. It needs two."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What is trait 4 on this tree? J and L live in separate caves, and their close relatives K and M live in rivers. Suggest an explanation and one way to test it.",
+   "rubric": [
+    {
+     "point": "Trait 4 is a homoplasy: eyes were lost twice, by convergence in two caves.",
+     "accept": [
+      "convergent loss of eyes"
+     ]
+    },
+    {
+     "point": "Test: compare the eye genes of J and L. Different breaks would show separate losses.",
+     "accept": [
+      "look for different mutations",
+      "compare how the eyes break down in the embryo"
+     ]
+    }
+   ],
+   "sample": "It is a homoplasy. The eyes were probably lost separately in two cave lineages, where eyes bring no benefit. If so, the eye genes of J and L should carry different breaks."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Would \"shrimp without eyes\" be a good name for a natural group? Explain.",
+   "rubric": [
+    {
+     "point": "No. J and L do not form a clade: their most recent common ancestor also gave rise to K and M and probably had eyes, so the group is polyphyletic.",
+     "accept": [
+      "polyphyletic",
+      "not a clade"
+     ]
+    }
+   ],
+   "sample": "No. The most recent common ancestor of J and L is also the ancestor of K and M, and it probably had eyes. The group is held together by a loss that happened twice, so it is polyphyletic."
+  }
+ ]
+}

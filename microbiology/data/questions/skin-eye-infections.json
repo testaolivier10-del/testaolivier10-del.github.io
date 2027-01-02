@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "skin-eye-infections-s1": {
+   "kind": "quantitative",
+   "title": "Four people at a skin clinic",
+   "text": "Each person has one skin problem. A laboratory tested a sample from each.",
+   "invented": true,
+   "table": {
+    "caption": "Skin findings (invented data for practice)",
+    "cols": [
+     "Person",
+     "What is seen",
+     "Laboratory result"
+    ],
+    "rows": [
+     [
+      "Lee, 5",
+      "Sores around the nose with a honey-colored crust",
+      "Gram-positive cocci in clusters; coagulase positive"
+     ],
+     [
+      "Noor, 17, a wrestler",
+      "Itchy ring on the arm, scaly at the edge and clearer in the middle",
+      "Skin scraping in KOH: long branching threads"
+     ],
+     [
+      "Ana, 66",
+      "Painful blisters in a band on the left side of the chest",
+      "PCR of blister fluid: varicella-zoster virus DNA"
+     ],
+     [
+      "Sam, 48",
+      "Red, warm, swollen lower leg without a sharp edge",
+      "No blister or pus to sample; blood culture negative"
+     ]
+    ]
+   }
+  },
+  "skin-eye-infections-s2": {
+   "kind": "quantitative",
+   "title": "One person with measles, four contacts",
+   "text": "A person gets the measles rash on May 20. People with measles are contagious from 4 days before the rash to 4 days after it. The rash usually comes about 14 days after a person breathed in the virus. The health department lists the contacts.",
+   "invented": true,
+   "table": {
+    "caption": "Contacts (invented data for practice)",
+    "cols": [
+     "Contact",
+     "Only day in the same room",
+     "Vaccine doses"
+    ],
+    "rows": [
+     [
+      "Coach",
+      "May 14",
+      "0"
+     ],
+     [
+      "Cousin",
+      "May 17",
+      "0"
+     ],
+     [
+      "Bus driver",
+      "May 19",
+      "2"
+     ],
+     [
+      "Neighbor",
+      "May 26",
+      "0"
+     ]
+    ]
+   }
+  },
+  "skin-eye-infections-s3": {
+   "kind": "quantitative",
+   "title": "Four sore eyes",
+   "text": "Four people have red, sore eyes. Swabs were sent to a laboratory. A NAAT is a test that copies and detects a microbe's DNA or RNA; PCR is one kind.",
+   "invented": true,
+   "table": {
+    "caption": "Eye findings (invented data for practice)",
+    "cols": [
+     "Person",
+     "Eye",
+     "Laboratory result"
+    ],
+    "rows": [
+     [
+      "Iris",
+      "Watery discharge; the second eye followed 2 days later",
+      "PCR: adenovirus DNA; no bacteria grew"
+     ],
+     [
+      "Marek",
+      "Thick yellow discharge glues the lids shut",
+      "Gram-positive cocci in pairs; stopped by optochin"
+     ],
+     [
+      "Baby Jo, 9 days old",
+      "Swollen lids with pus",
+      "Gram stain: many white blood cells, no bacteria; NAAT: <i>Chlamydia trachomatis</i>"
+     ],
+     [
+      "Dana, wears contact lenses",
+      "Severe pain and a white spot on the cornea",
+      "Gram-negative rods; oxidase positive; blue-green pigment"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-skin-eye-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which microbe caused the sores on Lee's face?",
+   "stimulus": "skin-eye-infections-s1",
+   "options": [
+    "<i>Streptococcus pyogenes</i>",
+    "<i>Staphylococcus epidermidis</i>",
+    "<i>Staphylococcus aureus</i>",
+    "<i>Trichophyton rubrum</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The crust says impetigo. The arrangement and the coagulase test say which of its two usual bacteria is there.",
+    "options": [
+     "It can cause the same crusts, but its cocci sit in chains and it is coagulase negative.",
+     "It also grows in clusters. A positive coagulase test rules it out.",
+     "Right: clusters of gram-positive cocci with a positive coagulase test.",
+     "That is a mold. It would show threads, not cocci."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of drug fits the cause of Noor's ring?",
+   "stimulus": "skin-eye-infections-s1",
+   "options": [
+    "An antifungal drug",
+    "A beta-lactam antibiotic",
+    "An antiviral drug such as acyclovir",
+    "A drug against intestinal worms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "KOH dissolves the skin cells and leaves the fungal walls, so the hyphae stand out.",
+    "options": [
+     "Right: branching threads in KOH are fungal hyphae, so this is ringworm.",
+     "It blocks peptidoglycan synthesis, and fungal walls have no peptidoglycan.",
+     "No virus was found. Threads that you can see under a light microscope are not viruses.",
+     "Ringworm has a misleading name. No worm is involved."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are Ana's blisters limited to a band on one side of the body?",
+   "stimulus": "skin-eye-infections-s1",
+   "options": [
+    "The virus entered through a scratch in that band",
+    "Antibodies protect the skin on the other side",
+    "The virus grows in the warmest strip of skin",
+    "The virus came out along one sensory nerve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is shingles: chickenpox virus that wakes up years later.",
+    "options": [
+     "The virus was already in the body, since a childhood infection.",
+     "Antibodies circulate in the blood and reach both sides.",
+     "The band follows a nerve, not a temperature.",
+     "Right: it had stayed dormant in the nerve cells near the spinal cord, and one nerve supplies one strip of skin on one side."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sam's tests found no microbe. What is the best reading?",
+   "stimulus": "skin-eye-infections-s1",
+   "options": [
+    "The leg is not infected, because the culture is negative",
+    "Cellulitis is still likely, because the signs carry the diagnosis",
+    "A virus is the cause, because bacteria would have grown",
+    "A fungus is the cause, because fungi do not grow in blood culture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A negative test means something only if the test would usually be positive.",
+    "options": [
+     "Blood cultures are negative in most people with this infection. The bacteria are in the tissue.",
+     "Right: there is rarely anything to sample, so doctors rely on examination.",
+     "Viruses are not the usual cause of a hot, spreading red leg.",
+     "Some fungi do grow in blood culture, and a scaly ring would be expected."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On which day of May did the person become contagious?",
+   "stimulus": "skin-eye-infections-s2",
+   "why": {
+    "correct": "Four days before May 20 is May 16. The person probably thought it was a cold: fever, cough and red eyes come before the rash."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the day of the rash. Spread starts 4 days earlier."
+     },
+     {
+      "value": 24,
+      "why": "That is the last contagious day. The question asks for the first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has the highest risk of getting measles?",
+   "stimulus": "skin-eye-infections-s2",
+   "options": [
+    "The coach",
+    "The cousin",
+    "The bus driver",
+    "The neighbor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two questions decide it: was the person contagious on that day, and is the contact immune? Up to 9 in 10 contacts who are not immune get measles.",
+    "options": [
+     "May 14 is before the contagious period began.",
+     "Right: May 17 lies inside May 16 to May 24, and the cousin has no vaccine doses.",
+     "The date fits, but 2 doses protect about 97% of people.",
+     "May 26 is after the contagious period."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the cousin was infected on May 17, on which day of May would the rash be expected?",
+   "stimulus": "skin-eye-infections-s2",
+   "why": {
+    "correct": "$17 + 14 = 31$, so about May 31. The cousin could spread the virus from about May 27, before anyone sees a rash."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      17,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        20,
+        14
+       ]
+      },
+      "why": "You counted from the first person's rash. Count from the day the cousin was infected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On May 18 the person sat in a waiting room and left at 10:00. A visitor who has never had measles or a vaccine came in at 11:00 and found the room empty. Was the visitor at risk?",
+   "stimulus": "skin-eye-infections-s2",
+   "options": [
+    "No, because the two of them did not meet",
+    "No, because the rash had not appeared yet",
+    "Yes, because the virus can stay in the air for up to 2 hours",
+    "Yes, because measles spreads mainly by doorknobs and chairs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A vaccine dose within 3 days of the contact, or antibodies within 6 days, can still protect a contact who is not immune.",
+    "options": [
+     "They do not have to meet. The virus was in the air of the room.",
+     "People are contagious for days before the rash.",
+     "Right: measles spreads through the air, so an empty room can still hold it.",
+     "Air is the main route. Touch matters far less."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose eye infection would antibiotic drops do nothing for?",
+   "stimulus": "skin-eye-infections-s3",
+   "options": [
+    "Iris",
+    "Marek",
+    "Baby Jo",
+    "Dana"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Viral pink eye is the most common infectious kind, and it needs clean hands, not antibiotics.",
+    "options": [
+     "Right: adenovirus has no cell wall, ribosomes or other target for an antibiotic. It clears on its own.",
+     "The gram-positive cocci in pairs are bacteria, <i>Streptococcus pneumoniae</i>.",
+     "<i>Chlamydia</i> is a bacterium. Newborns need an antibiotic by mouth, which works on it.",
+     "The rods are <i>Pseudomonas aeruginosa</i>, a bacterium that needs strong antibiotic drops fast."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the Gram stain of Baby Jo's sample show no bacteria?",
+   "stimulus": "skin-eye-infections-s3",
+   "options": [
+    "The antibodies of the mother had killed them",
+    "The sample was taken from the wrong eye",
+    "It is acid-fast, so the stain washes off",
+    "It lives inside cells and is very small"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For microbes that hide in cells, a test for their DNA beats a stain. The baby met the bacterium during birth, so the parents are offered testing and treatment too.",
+    "options": [
+     "Then the baby would not be ill, and the NAAT found the bacterium.",
+     "The NAAT on the same sample was positive.",
+     "That describes <i>Mycobacterium</i>.",
+     "Right: <i>Chlamydia</i> grows inside human cells, is tiny and takes the Gram stain poorly."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which microbe infected Dana's eye?",
+   "stimulus": "skin-eye-infections-s3",
+   "options": [
+    "<i>Neisseria gonorrhoeae</i>",
+    "<i>Escherichia coli</i>",
+    "<i>Pseudomonas aeruginosa</i>",
+    "<i>Haemophilus influenzae</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lenses left in water or worn overnight raise the risk. This infection can scar the cornea in days.",
+    "options": [
+     "It is oxidase positive too, but it is a coccus in pairs and makes no pigment.",
+     "It is a gram-negative rod that is oxidase negative.",
+     "Right: an oxidase-positive gram-negative rod with blue-green pigment. It thrives in water and on wet lenses.",
+     "It is a tiny rod with no blue-green pigment."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which sign should raise the thought of necrotizing fasciitis?",
+   "options": [
+    "An itchy patch that has kept its size for weeks",
+    "Pain far worse than the skin looks",
+    "A golden crust on a child's upper lip",
+    "Small blisters that appear after a new soap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a surgical emergency. Drugs reach dead tissue poorly, so surgeons remove it while strong antibiotics run.",
+    "options": [
+     "That is slow and mild. This infection moves in hours.",
+     "Right: the damage runs under the skin first, so the surface can look almost unharmed.",
+     "That is impetigo, in the outer layer of the skin.",
+     "That suggests a reaction to a substance."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two rashes.",
+   "why": {
+    "correct": "Stage, direction and other signs separate the two rashes."
+   },
+   "specific": {
+    "frame": "In chickenpox, spots at one time are ___. In measles, the rash usually starts on the ___ and moves down. Both viruses spread ___.",
+    "slots": {
+     "a": {
+      "label": "Chickenpox spots",
+      "options": [
+       "at different stages",
+       "at one same stage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Crops keep appearing in chickenpox, so bumps, blisters and scabs are seen together."
+      }
+     },
+     "b": {
+      "label": "Start of the measles rash",
+      "options": [
+       "face",
+       "feet",
+       "palms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The measles rash moves from the head down to the feet.",
+       "2": "The palms are not where it begins."
+      }
+     },
+     "c": {
+      "label": "Spread",
+      "options": [
+       "through the air",
+       "by mosquito bite",
+       "in drinking water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No insect is involved in either disease.",
+       "2": "Neither virus spreads in water."
+      }
+     }
+    },
+    "model": "Chickenpox spots are at different stages. Measles starts on the face and moves down. Both spread through the air."
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A red ring on the skin was treated with a steroid cream, and it grew. Which facts fit ringworm? Select all that apply.",
+   "options": [
+    "A KOH scraping shows hyphae",
+    "Coagulase-positive cocci cover the skin",
+    "The person has a pet kitten with bald patches",
+    "The ring appeared an hour after eating nuts"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Steroid creams quiet the immune response and let the fungus spread. That is why a scraping before treatment is worth the effort.",
+    "options": [
+     "Right: this is direct evidence of a fungus.",
+     "Not right: <i>S. aureus</i> can sit on healthy skin, and it does not form rings.",
+     "Right: these fungi also live on animals, and kittens are a common source.",
+     "Not right: that timing fits an allergy."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which measure would protect a person against shingles? Select all that apply.",
+   "options": [
+    "Daily antibiotic cream on the chest",
+    "Staying away from people with measles",
+    "Washing off the virus after chickenpox",
+    "The recombinant zoster vaccine"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The virus stays for life. Strong T cell immunity keeps it quiet, and the vaccine restores that strength.",
+    "options": [
+     "Not right: a virus causes shingles, and it sits in nerve cells.",
+     "Not right: measles is a different virus.",
+     "Not right: the virus is already in the nerve cells.",
+     "Right: it boosts immunity against the dormant virus. In the United States it is advised from age 50, and from 19 with a weakened immune system."
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The World Health Organization counted 1.5 billion people in need of measures against trachoma in 2002 and 97.1 million in November 2025. By what percentage did the number fall?",
+   "why": {
+    "correct": "97.1 million is $\\frac{97.1}{1500} = 0.065$ of 1.5 billion, so the number fell by about 93.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          97.1,
+          1500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        97.1,
+        1500
+       ]
+      },
+      "why": "That is the share that remains. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-skin-eye-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "skin-eye-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A village hands out one round of antibiotic for trachoma but changes nothing else. Three years later, infection is back. Why?",
+   "options": [
+    "Flies, shared cloths and unwashed faces kept passing it on",
+    "The antibiotic turned the bacteria into a virus",
+    "The children had become immune to the antibiotic",
+    "Scars on the eyelids gave rise to new bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why the program is called SAFE: surgery, antibiotics, facial cleanliness and environmental improvement.",
+    "options": [
+     "Right: the antibiotic cleared the bacteria of that day. The routes of spread stayed open.",
+     "Bacteria do not turn into viruses.",
+     "People do not become immune to a drug. Bacteria can become resistant, which is a different claim.",
+     "Scars are damage. New infection comes from another person."
+    ]
+   }
+  }
+ ]
+}

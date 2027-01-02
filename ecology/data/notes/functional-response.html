@@ -1,0 +1,59 @@
+<p>Every 13 or 17 years, periodical cicadas climb out of the ground in parts of the eastern United States, millions at once. Birds feast on them. Richard Karban (1982) collected the wings that birds had dropped at sites with few and with many cicadas. Birds at the crowded sites did not eat more. They were full. So a cicada in a huge crowd was much safer than one in a small crowd. A predator can only eat so much, and that changes everything.</p>
+
+<h2>What one predator eats</h2>
+<p>The <b>functional response</b> is the number of prey that one predator eats per unit of time, plotted against prey density. In the Lotka-Volterra model it is <i>aN</i>, a straight line. In 1959 the Canadian ecologist C. S. Holling described three shapes.</p>
+<figure id="fig-types" data-fig="functional-response-types"><figcaption>Look at the right graph as well. The share eaten is what matters to the prey.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Type</th><th>Shape</th><th>Reason</th><th>Often seen in</th></tr></thead>
+<tbody>
+<tr><th>I</th><td>Straight line, sometimes up to a sudden limit</td><td>Handling takes almost no time</td><td>Some filter feeders</td></tr>
+<tr><th>II</th><td>Rises, then levels off</td><td>Each prey takes time to handle</td><td>Many insects, spiders and wolves</td></tr>
+<tr><th>III</th><td>S-shaped</td><td>Rare prey are ignored, well hidden or not yet learned</td><td>Some birds and mammals with several foods</td></tr>
+</tbody>
+</table>
+
+<h2>Type II: time runs out</h2>
+<p>A predator divides its time between searching and handling. When prey are rare, nearly all time is search. When prey are everywhere, nearly all time is handling. That gives Holling's disc equation:</p>
+<p>$$\text{eaten per predator} = \frac{aN}{1 + ahN}$$</p>
+<p>Here <i>a</i> is the attack rate, <i>h</i> is the handling time, and <i>N</i> is prey density. (The name comes from an experiment in which a blindfolded assistant searched a table for discs of sandpaper.) The curve never passes 1/<i>h</i>. It reaches half of that at <i>N</i> = 1/(<i>ah</i>).</p>
+<figure id="fig-hour" data-fig="functional-response-time-budget"><figcaption>An invented mantis with <i>a</i> = 0.50 m² per hour and <i>h</i> = 0.20 hours. Sixteen times as many flies give fewer than three times as many meals.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: use the disc equation.</b> A spider has <i>a</i> = 0.20 m² per hour and <i>h</i> = 0.50 hours. How many moths does it catch per hour at 5 and at 20 moths per m²? What is its limit?</p>
+<p><b>1. At 5:</b> 0.20 × 5 = 1.0, and 1 + 1.0 × 0.50 = 1.5. So 1.0/1.5 = 0.67 per hour.</p>
+<p><b>2. At 20:</b> 0.20 × 20 = 4.0, and 1 + 4.0 × 0.50 = 3.0. So 4.0/3.0 = 1.33 per hour.</p>
+<p><b>3. Limit:</b> 1/0.50 = 2 per hour.</p>
+<p><b>4. Read it:</b> four times the moths, twice the catch. For a single moth the risk was cut in half.</p>
+</div>
+<p>Some classes write the same curve as (top rate × <i>N</i>)/(<i>D</i> + <i>N</i>), where <i>D</i> is the density at half of the top rate. For wolves hunting moose, François Messier (1994) found a top rate of 3.36 moose per wolf in 100 days, with half of it at about 0.46 moose per km².</p>
+
+<h2>Type III: a slow start</h2>
+<p>In a Type III response, a predator takes few prey while they are rare. There can be several reasons:</p>
+<ul>
+<li>The first few prey have the best hiding places.</li>
+<li>The predator has had no practice at finding or catching them.</li>
+<li>It eats something else and turns to this prey when it becomes common. This is <b>prey switching</b>.</li>
+</ul>
+<p>Holling saw such a curve in deer mice that dug up sawfly cocoons.</p>
+<p>The difference from Type II shows best in the share eaten. If the share rises with density, each prey runs a higher risk in a crowd. That is density dependence, and it can hold prey steady at a low number. Under Type II, the rarer the prey, the higher the risk for each one. That can push a small population to extinction.</p>
+
+<h2>How many predators there are</h2>
+<p>More food also means more predators. This is the <b>numerical response</b>. It has two sources. Predators gather where food is rich, which can take hours or days. And they raise more young, which takes a season or longer. Birds may gather fast, but their number is often limited by territories or by the food of other seasons.</p>
+<p>The total kill is the product: prey per predator × number of predators.</p>
+<div class="worked">
+<p><b>Worked problem: can the owls hold the voles?</b> At 50 voles per hectare, an owl eats 2 a day, and there are 0.010 owls per hectare. At 400 voles per hectare, an owl eats 6 a day, and there are 0.030 owls per hectare. What share is eaten per day?</p>
+<p><b>1. Low density:</b> 2 × 0.010 = 0.020 voles per hectare per day. Share: 0.020/50 = 0.0004, or 0.04%.</p>
+<p><b>2. High density:</b> 6 × 0.030 = 0.18. Share: 0.18/400 = 0.00045, or 0.045%.</p>
+<p><b>3. Compare:</b> owls eat 9 times as many voles, and there are 8 times as many. The share rises a little, so the owls do push back harder at high density.</p>
+<p><b>4. Is that enough?</b> If voles grow by 1% a day, a share of 0.045% will not stop them.</p>
+</div>
+
+<h2>Safety in numbers</h2>
+<p>Some prey make use of the limit. If they all appear in the same few days, predators fill up and most prey live. This is <b>predator satiation</b>. The cicadas do it, and so do corals and mayflies that breed in a single night. It works just as long as the prey are rare in between, so that the number of predators stays low.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two responses.</b> Functional is about one predator. Numerical is about the number of predators.</li>
+<li><b>Telling Type II from Type III by the top.</b> Both level off. Look at the start, or at the shares.</li>
+<li><b>Mixing up the types of curves.</b> Survivorship curves also have Types I, II and III. They have nothing to do with these.</li>
+<li><b>Mixing units.</b> If <i>a</i> is per hour, <i>h</i> has to be in hours.</li>
+</ul>

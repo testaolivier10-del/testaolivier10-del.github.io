@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "vitamin-e-s1": {
+   "kind": "quantitative",
+   "title": "Vitamin E on the plate",
+   "text": "Values for alpha-tocopherol. The RDA for adults is 15 mg a day.",
+   "source": "NIH Office of Dietary Supplements, vitamin E fact sheet for health professionals (updated October 2026)",
+   "table": {
+    "caption": "Vitamin E in six foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Vitamin E (mg)"
+    ],
+    "rows": [
+     [
+      "Sunflower seeds, dry roasted",
+      "1 oz",
+      "7.4"
+     ],
+     [
+      "Almonds, dry roasted",
+      "1 oz",
+      "6.8"
+     ],
+     [
+      "Sunflower oil",
+      "1 tbsp",
+      "5.6"
+     ],
+     [
+      "Peanut butter",
+      "2 tbsp",
+      "2.9"
+     ],
+     [
+      "Spinach, boiled",
+      "1/2 cup",
+      "1.9"
+     ],
+     [
+      "Tomato, raw",
+      "1 medium",
+      "0.7"
+     ]
+    ]
+   }
+  },
+  "vitamin-e-s2": {
+   "kind": "quantitative",
+   "title": "Three capsules in a store",
+   "text": "One IU of the natural form is 0.67 mg of vitamin E that counts. One IU of the synthetic form is 0.45 mg.",
+   "invented": true,
+   "table": {
+    "caption": "Three vitamin E capsules (invented data for practice)",
+    "cols": [
+     "Capsule",
+     "Label",
+     "Form"
+    ],
+    "rows": [
+     [
+      "1",
+      "400 IU",
+      "Natural (d-alpha)"
+     ],
+     [
+      "2",
+      "400 IU",
+      "Synthetic (dl-alpha)"
+     ],
+     [
+      "3",
+      "1,000 IU",
+      "Synthetic (dl-alpha)"
+     ]
+    ]
+   }
+  },
+  "vitamin-e-s3": {
+   "kind": "quantitative",
+   "title": "A stroke has two faces",
+   "text": "In an invented trial, 20,000 adults take a high dose of vitamin E or a placebo for ten years, 10,000 in each group.",
+   "invented": true,
+   "table": {
+    "caption": "Strokes in ten years (invented data for practice)",
+    "cols": [
+     "Kind of stroke",
+     "Vitamin E",
+     "Placebo"
+    ],
+    "rows": [
+     [
+      "From a blocked vessel",
+      "190",
+      "210"
+     ],
+     [
+      "From a bleeding vessel (hemorrhagic)",
+      "52",
+      "40"
+     ],
+     [
+      "All strokes",
+      "242",
+      "250"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vitamin-e-1",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where in the body does vitamin E do its main work?",
+   "options": [
+    "In the watery part of the blood plasma",
+    "In the acid of the stomach",
+    "In membranes, among the fatty acids",
+    "In the hard part of bone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Solubility decides the place, and the place decides the job.",
+    "options": [
+     "It is fat-soluble. Vitamin C works there.",
+     "It passes through on its way to the small intestine.",
+     "Right: a fat-soluble antioxidant sits where the fat is.",
+     "That part is mineral, without fatty acids."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-2",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RDA is in 1 oz of almonds?",
+   "stimulus": "vitamin-e-s1",
+   "why": {
+    "correct": "$\\frac{6.8}{15} \\times 100 = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6.8,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7.4,
+        15
+       ]
+      },
+      "why": "You used the sunflower seeds. Almonds have 6.8 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-3",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A salad has 1/2 cup of boiled spinach, one tomato and 1 tablespoon of sunflower oil. How many milligrams are still missing to reach the RDA? Write the calculation.",
+   "stimulus": "vitamin-e-s1",
+   "why": {
+    "correct": "The salad has $1.9 + 0.7 + 5.6 = 8.2$ mg. Missing are $15 - 8.2 = 6.8$ mg, as much as an ounce of almonds."
+   },
+   "setup": {
+    "answer": "15 - (1.9 + 0.7 + 5.6)",
+    "mistakes": [
+     {
+      "expr": "1.9 + 0.7 + 5.6",
+      "why": "That is what the salad gives. Subtract it from 15 mg."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       15,
+       {
+        "fn": "add",
+        "args": [
+         1.9,
+         {
+          "fn": "add",
+          "args": [
+           0.7,
+           5.6
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-4",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the foods with the most vitamin E have in common?",
+   "stimulus": "vitamin-e-s1",
+   "options": [
+    "They hold much plant oil",
+    "They come from animals that eat grass",
+    "They are high in water",
+    "They are high in protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A plant puts vitamin E where its fat could turn rancid.",
+    "options": [
+     "Right: seeds, nuts and oils carry vitamin E, which protects their unsaturated fat.",
+     "None of the six comes from an animal.",
+     "Seeds, nuts and oils have very little water.",
+     "Sunflower oil has none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-5",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person cuts nearly all fat from the diet for a year. Why can vitamin E run low?",
+   "stimulus": "vitamin-e-s1",
+   "options": [
+    "The body burns vitamin E as a fuel when fat is scarce",
+    "Vegetables lose their vitamin E when eaten without fat",
+    "The kidneys clear vitamin E faster",
+    "The main sources are gone, and absorption falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is absorbed in micelles and travels in chylomicrons, like dietary fat.",
+    "options": [
+     "Vitamins are not fuel.",
+     "The vitamin stays in the food. Less of it is absorbed.",
+     "It does not leave with the urine like vitamin C.",
+     "Right: seeds, nuts and oils are cut, and the vitamin is absorbed with fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-6",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams are in capsule 1?",
+   "stimulus": "vitamin-e-s2",
+   "why": {
+    "correct": "$400 \\times 0.67 = 268$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      0.67
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        0.67
+       ]
+      },
+      "why": "You divided. One IU is less than one milligram, so the number has to get smaller."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.45
+       ]
+      },
+      "why": "That is the factor for the synthetic form. This one is natural."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-7",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times the RDA of 15 mg is capsule 3?",
+   "stimulus": "vitamin-e-s2",
+   "why": {
+    "correct": "$1000 \\times 0.45 = 450$ mg, and $\\frac{450}{15} = 30$ times the RDA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.45
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        15
+       ]
+      },
+      "why": "IU and milligrams are different units. Turn IU into milligrams first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-8",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the same number of IU not mean the same number of milligrams?",
+   "stimulus": "vitamin-e-s2",
+   "options": [
+    "The synthetic form weighs half as much for each molecule",
+    "The body uses only half of the synthetic mix",
+    "IU measures the kcal in a capsule",
+    "The natural form is mixed with vitamin C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Labels now have to give milligrams, which already takes care of the difference.",
+    "options": [
+     "The weight of the molecule is the same. Its use in the body is not.",
+     "Right: the liver keeps the natural shape and lets the others go.",
+     "IU has nothing to do with energy.",
+     "The factor is about vitamin E alone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-9",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for hemorrhagic stroke, vitamin E compared with placebo?",
+   "stimulus": "vitamin-e-s3",
+   "why": {
+    "correct": "$\\frac{52/10000}{40/10000} = 1.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      52,
+      10000,
+      40,
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        242,
+        10000,
+        250,
+        10000
+       ]
+      },
+      "why": "That is for all strokes. The question asks about bleeding strokes."
+     },
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        40,
+        10000,
+        52,
+        10000
+       ]
+      },
+      "why": "You divided the placebo group by the vitamin E group. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-10",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A report says: \"Vitamin E had almost no effect on strokes.\" What does it hide?",
+   "stimulus": "vitamin-e-s3",
+   "options": [
+    "One kind went down and the other went up",
+    "That nobody in the placebo group had a stroke",
+    "That the groups had different sizes",
+    "That strokes are not a disease of the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two opposite effects can look like no effect. Look at the parts.",
+    "options": [
+     "Right: the two changes nearly cancel in the total.",
+     "There were 250.",
+     "Both had 10,000 people.",
+     "They are, whatever the cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-11",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could a high dose of vitamin E lead to more bleeding?",
+   "stimulus": "vitamin-e-s3",
+   "options": [
+    "It makes red blood cells burst inside the vessels",
+    "It raises blood pressure within minutes",
+    "It slows the forming of clots",
+    "It dissolves collagen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For this reason high doses are risky for people who take medicine against clots.",
+    "options": [
+     "It protects their membranes.",
+     "The dose does not act like that.",
+     "Right: it works against vitamin K and makes platelets less sticky. Clots form less easily, so a small leak bleeds for longer.",
+     "Vitamin E does not do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-12",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the handover between two vitamins.",
+   "why": {
+    "correct": "The fat-soluble and the water-soluble vitamin meet where membrane and water meet."
+   },
+   "specific": {
+    "frame": "In a membrane, vitamin E gives an electron to ___. It is then used up, until ___ at the edge of the membrane gives it a new electron. So one molecule of vitamin E can work ___.",
+    "slots": {
+     "a": {
+      "label": "Vitamin E gives to",
+      "options": [
+       "a radical",
+       "a glucose molecule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose is not the attacker here."
+      }
+     },
+     "b": {
+      "label": "It is renewed by",
+      "options": [
+       "vitamin C",
+       "vitamin D"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin D acts as a hormone and does not renew vitamin E."
+      }
+     },
+     "c": {
+      "label": "It works",
+      "options": [
+       "many times",
+       "a single time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then a membrane with one vitamin E for a thousand fatty acids would soon be bare."
+      }
+     }
+    },
+    "model": "In a membrane, vitamin E gives an electron to a radical. It is then used up, until vitamin C at the edge of the membrane gives it a new electron. So one molecule of vitamin E can work many times."
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-13",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is at risk of a true vitamin E deficiency? Select all that apply.",
+   "options": [
+    "A baby born very early",
+    "A healthy adult who eats less than the RDA",
+    "A person who eats almonds each day",
+    "A person with cystic fibrosis who absorbs fat poorly"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In otherwise healthy people a clear lack is rare. Look for early birth or poor absorption of fat.",
+    "options": [
+     "Right: little vitamin E crosses to the baby before the last weeks of pregnancy.",
+     "Not right: many people do, and clear signs of a lack are very rare.",
+     "Not right: almonds are among the best sources.",
+     "Right: without fat absorption, vitamin E is lost too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-14",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby born ten weeks early has pale skin, and many of its red blood cells burst. Vitamin E helps. Why are red blood cells hit?",
+   "options": [
+    "They have no membrane",
+    "They meet much oxygen, and their membrane is fragile",
+    "They store vitamin E for the other cells of the body",
+    "They make vitamin E in the marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called hemolytic anemia.",
+    "options": [
+     "The membrane is just what is damaged.",
+     "Right: without vitamin E, chains of damage break the membrane.",
+     "Stores are mainly in fat tissue.",
+     "The body cannot make it anywhere."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-15",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the SELECT trial, 35,533 men took selenium, vitamin E, both or placebo. Later, those on vitamin E alone had 17% more prostate cancer. What should a careful reader conclude?",
+   "options": [
+    "Foods with vitamin E cause prostate cancer",
+    "Vitamin E pills lower the risk of prostate cancer",
+    "Selenium doubled the harm of vitamin E",
+    "The pills did not protect these men"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The dose was about 12 times the RDA.",
+    "options": [
+     "The trial tested 400 IU pills, not foods.",
+     "The result points in the other direction.",
+     "The text says nothing of that kind.",
+     "Right: the trial was made to test protection and found none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-16",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about needs and limits fit the data for vitamin E? Select all that apply.",
+   "options": [
+    "The upper limit of 1,000 mg applies to vitamin E in food",
+    "Most vitamin E in US diets is alpha-tocopherol",
+    "On average, people in the US eat less than the RDA",
+    "A person who eats 9 mg a day will soon have anemia"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Intake below an RDA is a reason to look more closely. It is not a diagnosis.",
+    "options": [
+     "Not right: it applies to supplements and fortified food.",
+     "Not right: soybean, canola and corn oil bring mostly gamma-tocopherol.",
+     "Right: about 9 mg a day from food, against 15 mg.",
+     "Not right: an RDA covers nearly everyone, and signs of a lack are rare."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-e-17",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-e",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman takes warfarin and wants to add 800 IU of vitamin E a day \"for her skin\". What is the best first step?",
+   "options": [
+    "Asking her doctor or pharmacist",
+    "Starting now, since vitamins do not affect medicines",
+    "Stopping warfarin so that the two do not meet",
+    "Eating more leafy greens to balance the vitamin E"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Combining supplements with medicine is a question for the care team.",
+    "options": [
+     "Right: at this dose the two can add up, and the risk of bleeding rises.",
+     "High doses of vitamin E do.",
+     "Stopping on her own could lead to a dangerous clot.",
+     "A sudden change in vitamin K also changes how warfarin works."
+    ]
+   }
+  }
+ ]
+}

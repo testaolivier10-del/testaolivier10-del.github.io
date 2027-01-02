@@ -664,6 +664,87 @@
      "Normal profit is not a loss; economic profit is exactly zero."
     ]
    }
+  },
+  {
+   "id": "mic-types-of-profit-19",
+   "type": "numeric",
+   "unit": "unit-3",
+   "topic": "types-of-profit",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Rosa left a \\$60,000 job to open a studio with \\$100,000 of her savings, which had earned 4% a year. Yearly revenue is \\$150,000 and explicit costs are \\$80,000. What is her economic profit, in dollars?",
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          150000,
+          80000
+         ]
+        },
+        60000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        100000,
+        0.04
+       ]
+      }
+     ]
+    },
+    "unit": "$",
+    "mistakes": [
+     {
+      "value": 70000,
+      "why": "That is accounting profit. Subtract the salary and interest she gave up."
+     },
+     {
+      "value": 10000,
+      "why": "Include the interest her savings no longer earn: \\$4,000."
+     },
+     {
+      "value": -94000,
+      "why": "The \\$100,000 is not a yearly cost. Its cost is the 4% it could have earned."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Accounting profit: \\$70,000. Implicit costs: \\$60,000 salary plus \\$4,000 interest. Economic profit: $70{,}000 - 64{,}000 = 6{,}000$ dollars."
+   }
+  },
+  {
+   "id": "mic-types-of-profit-20",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "types-of-profit",
+   "practice": "2.A",
+   "level": "recall",
+   "diff": 1,
+   "q": "How is economic profit different from accounting profit?",
+   "options": [
+    "It leaves out explicit costs",
+    "It adds back the taxes a firm pays",
+    "It counts only the profit on the last unit",
+    "It also subtracts implicit costs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Accounting profit is revenue minus explicit costs. Economic profit also subtracts implicit costs, so it is never larger.",
+    "options": [
+     "Both kinds of profit subtract explicit costs.",
+     "Taxes are not what separates the two.",
+     "That describes a marginal idea, not economic profit.",
+     "Right: such as the owner's forgone salary."
+    ]
+   }
   }
  ]
 }

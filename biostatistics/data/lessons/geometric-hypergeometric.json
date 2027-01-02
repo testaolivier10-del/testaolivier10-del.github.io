@@ -1,0 +1,71 @@
+{
+ "topic": "geometric-hypergeometric",
+ "hook": "Your study needs a salamander, and 1 log in 5 hides one. How many logs will you turn before lunch? The average is easy. The unlucky days are the interesting part.",
+ "prereq": [
+  {
+   "q": "What has to be fixed in advance for a binomial count?",
+   "options": [
+    "The number of trials",
+    "The number of successes",
+    "The time spent"
+   ],
+   "correct": 0,
+   "why": "Today we drop that rule: we go on until something happens.",
+   "review": "binomial-probabilities"
+  },
+  {
+   "q": "How many ways are there to choose 2 of 5 things, if order does not matter?",
+   "options": [
+    "10",
+    "20",
+    "7"
+   ],
+   "correct": 0,
+   "why": "(5 × 4)/(2 × 1) = 10.",
+   "review": "binomial-probabilities"
+  }
+ ],
+ "figure": {
+  "figure": "geometric-first-salamander",
+  "caption": "The most likely day is the lucky one, and the tail is long."
+ },
+ "chain": [
+  {
+   "cause": "Trials go on until the first success",
+   "effect": "the number of trials varies, and its distribution is geometric"
+  },
+  {
+   "cause": "Each further trial needs one more failure first",
+   "effect": "the bars shrink by the same factor each time"
+  },
+  {
+   "cause": "You draw from a small group without putting back",
+   "effect": "each draw changes the chances for the next"
+  },
+  {
+   "cause": "You count ways to pick from each kind",
+   "effect": "you get the hypergeometric distribution"
+  }
+ ],
+ "ideas": [
+  "Geometric: $P(X = k) = (1 - p)^{k - 1}p$, mean $1/p$.",
+  "More than <i>k</i> trials needed: $(1 - p)^k$.",
+  "Hypergeometric: ways to pick the successes × ways to pick the rest / all ways to pick.",
+  "A sample below 10% of the group: use the binomial instead."
+ ],
+ "misconception": {
+  "wrong": "After five empty logs, the next one is more likely to hide a salamander.",
+  "right": "If logs are independent, its chance is still 1 in 5. The past has no pull."
+ },
+ "check": [
+  "bst-geometric-hypergeometric-1",
+  "bst-geometric-hypergeometric-2",
+  "bst-geometric-hypergeometric-3",
+  "bst-geometric-hypergeometric-5",
+  "bst-geometric-hypergeometric-6",
+  "bst-geometric-hypergeometric-7",
+  "bst-geometric-hypergeometric-10",
+  "bst-geometric-hypergeometric-16"
+ ],
+ "summary": "The geometric distribution gives the number of independent trials up to the first success. Its bars shrink steadily, its mean is 1/p, and it has no memory. The hypergeometric distribution gives the number of successes in a sample drawn from a small group without putting back. For a large group it is almost the same as the binomial."
+}

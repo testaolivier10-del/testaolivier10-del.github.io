@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculating entropy… — General Chemistry Notes | LevlPrep</title>
+<meta name="description" content="You can often guess whether entropy rises or falls in a reaction. A guess gives you a sign.">
+<link rel="canonical" href="https://levlprep.com/generalchemistry/notes/entropy-changes.html">
+<meta property="og:title" content="Calculating entropy… — General Chemistry Notes | LevlPrep">
+<meta property="og:description" content="You can often guess whether entropy rises or falls in a reaction. A guess gives you a sign.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/generalchemistry/notes/entropy-changes.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/generalchemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/generalchemistry/notes/entropy-changes.html#reading",
+      "name": "Calculating entropy changes",
+      "url": "https://levlprep.com/generalchemistry/notes/entropy-changes.html",
+      "description": "You can often guess whether entropy rises or falls in a reaction. A guess gives you a sign.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "calculating entropy changes explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/generalchemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "General Chemistry",
+          "item": "https://levlprep.com/generalchemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Entropy and free energy",
+          "item": "https://levlprep.com/generalchemistry/chapters/free-energy.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Calculating entropy changes: notes",
+          "item": "https://levlprep.com/generalchemistry/notes/entropy-changes.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gch" data-topic="entropy-changes" data-unit="free-energy">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="generalchemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gch-crumb gch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">General Chemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/free-energy.html">Entropy and free energy</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Calculating entropy changes: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.2</p>
+<h1 class="deck bk-title" id="r3Title">Calculating entropy <span>changes</span></h1>
+<p class="hand gch-nav-ref">every step, every unit</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=entropy-changes">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/generalchemistry/notes/entropy-changes.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gch-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="entropy-changes">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/generalchemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="generalchemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="gch-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail gch-nav-ref bk-rail" id="gch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/buffers-solubility.html"><span class="bk-toc-n">17</span>Buffers, titrations and solubility</a>
+    <a class="bk-toc-chap" href="../chapters/free-energy.html"><span class="bk-toc-chap-n">18</span><span><b>Entropy and free energy</b><small>5 topics</small></span></a>
+    <div class="gch-toc-prog" data-toc-prog="free-energy"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="spontaneity-entropy"><a href="spontaneity-entropy.html"><span class="bk-toc-n">18.1</span>Spontaneity and entropy</a></li><li class="current" data-toc-t="entropy-changes"><a href="#main" aria-current="page"><span class="bk-toc-n">18.2</span>Calculating entropy changes</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-third-law-a-real-zero">The third law: a real zero</a><a href="#standard-molar-entropies">Standard molar entropies</a><a href="#phase-changes">Phase changes</a><a href="#the-surroundings">The surroundings</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="gibbs-free-energy"><a href="gibbs-free-energy.html"><span class="bk-toc-n">18.3</span>Gibbs free energy</a></li><li data-toc-t="free-energy-temperature"><a href="free-energy-temperature.html"><span class="bk-toc-n">18.4</span>Free energy and temperature</a></li><li data-toc-t="free-energy-equilibrium"><a href="free-energy-equilibrium.html"><span class="bk-toc-n">18.5</span>Free energy and equilibrium</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/electrochemistry.html"><span class="bk-toc-n">19</span>Electrochemistry</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gch-prose bk-prose">
+<p>You can often guess whether <a class="gl" href="../notes/spontaneity-entropy.html" data-c="entropy">entropy</a> rises or falls in a reaction. A guess gives you a sign. To decide whether a reaction can run, you often need a number, for the system and for <a class="gl" href="../notes/energy-heat-work.html" data-c="system-surroundings">the surroundings</a>. Both take only a line or two.</p>
+
+<h2 id="the-third-law-a-real-zero">The third law: a real zero</h2>
+<p>Cool a substance toward 0 K, and its particles move less and less. In a perfect crystal at 0 K, there is only one arrangement left. Then <i>W</i> = 1, and <i>S</i> = <i>k</i> ln 1 = 0. This is the <b><span class="gl" tabindex="0" data-c="third-law">third law of thermodynamics</span></b>.</p>
+<p>So entropy has a natural starting point. By measuring the heat needed to warm a substance from near 0 K to 25 °C, chemists can find its entropy, not just a change in it.</p>
+<figure id="fig-water"  class="gch-figure"><div class="gch-figimg" data-fig="entropy-changes-water"><img src="../figures/entropy-changes-water.svg" alt="A curve that starts at zero at 0 kelvin. It climbs slowly for ice, jumps by 22 joules per kelvin at 273 kelvin when ice melts, climbs for the liquid, jumps by 109 at 373 kelvin when it boils, and climbs slowly for the vapor." width="640" height="512" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Entropy climbs as water warms and jumps at each phase change. Boiling is the big step. (Real ice keeps a little disorder at 0 K, about 3 J/(mol K), too small to show here.) <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="standard-molar-entropies">Standard molar entropies</h2>
+<p>Tables list this value for 1 mol of a substance at 1 bar, nearly always at 25 °C, and call it the <b><span class="gl" tabindex="0" data-c="standard-molar-entropy">standard molar entropy</span></b>, <i>S</i>°. It comes in J/(mol K), while the <a class="gl" href="../notes/enthalpy-reactions.html" data-c="enthalpy">enthalpies</a> in the next column come in kilojoules.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Pattern</th><th>Lower <i>S</i>°</th><th>Higher <i>S</i>°</th></tr></thead>
+<tbody>
+<tr><th>Phase</th><td>H<sub>2</sub>O(l), 70.0</td><td>H<sub>2</sub>O(g), 188.8</td></tr>
+<tr><th>Size of the molecule</th><td>CH<sub>4</sub>(g), 186.3</td><td>C<sub>2</sub>H<sub>6</sub>(g), 229.2</td></tr>
+<tr><th>Molar mass, similar particles</th><td>Cl<sub>2</sub>(g), 223.1</td><td>Br<sub>2</sub>(g), 245.5</td></tr>
+<tr><th>Hardness of a solid</th><td>diamond, 2.4</td><td>Ag, 42.6</td></tr>
+</tbody>
+</table></div>
+<p>Look at chlorine. It is an <a class="gl" href="../notes/matter-classification.html" data-c="element">element</a>, and its value is not zero. The rule that elements get zero belongs to <a class="gl" href="../notes/enthalpies-formation.html" data-c="standard-enthalpy-formation">enthalpies of formation</a>. It does not hold here.</p>
+<p>For a reaction, take products minus <a class="gl" href="../notes/balancing-equations.html" data-c="reactant">reactants</a>, each times its <a class="gl" href="../notes/balancing-equations.html" data-c="coefficient">coefficient</a>:</p>
+<p><math class="gch-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msup><mi>S</mi><mo>∘</mo></msup><mo>=</mo><mo largeop="true" movablelimits="false">∑</mo><mi>n</mi><msubsup><mi>S</mi><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>d</mi><mi>u</mi><mi>c</mi><mi>t</mi><mi>s</mi></mrow><mo>∘</mo></msubsup><mo>−</mo><mo largeop="true" movablelimits="false">∑</mo><mi>n</mi><msubsup><mi>S</mi><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>t</mi><mi>a</mi><mi>n</mi><mi>t</mi><mi>s</mi></mrow><mo>∘</mo></msubsup></mrow><annotation encoding="application/x-tex">\Delta S^{\circ} = \sum n S^{\circ}_{products} - \sum n S^{\circ}_{reactants}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: a reaction from the table.</b> Find Δ<i>S</i>° for 4NH<sub>3</sub>(g) + 5O<sub>2</sub>(g) → 4NO(g) + 6H<sub>2</sub>O(g). <i>S</i>° values in J/(mol K): NH<sub>3</sub> 192.8, O<sub>2</sub> 205.2, NO 210.8, H<sub>2</sub>O(g) 188.8.</p>
+<p><b>1. Products.</b> <math class="gch-m"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>210.8</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4(210.8)</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">+</mo><mn>6</mn><mo stretchy="false">(</mo><mn>188.8</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">+ 6(188.8)</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>843.2</mn></mrow><annotation encoding="application/x-tex">= 843.2</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">+</mo><mn>1132.8</mn></mrow><annotation encoding="application/x-tex">+ 1132.8</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>1976.0</mn><mspace width="0.25em"></mspace><mtext>J/K</mtext></mrow><annotation encoding="application/x-tex">= 1976.0\ \text{J/K}</annotation></semantics></math></p>
+<p><b>2. Reactants.</b> <math class="gch-m"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>192.8</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4(192.8)</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">+</mo><mn>5</mn><mo stretchy="false">(</mo><mn>205.2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">+ 5(205.2)</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>771.2</mn></mrow><annotation encoding="application/x-tex">= 771.2</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">+</mo><mn>1026.0</mn></mrow><annotation encoding="application/x-tex">+ 1026.0</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>1797.2</mn><mspace width="0.25em"></mspace><mtext>J/K</mtext></mrow><annotation encoding="application/x-tex">= 1797.2\ \text{J/K}</annotation></semantics></math></p>
+<p><b>3. Subtract.</b> <math class="gch-m"><semantics><mrow><mn>1976.0</mn><mo>−</mo><mn>1797.2</mn></mrow><annotation encoding="application/x-tex">1976.0 - 1797.2</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mn>178.8</mn><mspace width="0.25em"></mspace><mtext>J/K</mtext></mrow><annotation encoding="application/x-tex">= +178.8\ \text{J/K}</annotation></semantics></math></p>
+<p><b>4. Check the sign.</b> 9 mol of gas become 10. A rise makes sense.</p>
+</div>
+
+<p>When the moles of gas do not change, Δ<i>S</i>° is usually below about 25 J/K in size, and its sign is hard to guess. The burning of sulfur in the practice problems is a case like that. When gas is made or used up, expect a change of roughly 100 to 200 J/K for each <a class="gl" href="../notes/mole-molar-mass.html" data-c="mole">mole</a> of gas. If your answer does not fit this rule of thumb, look for a missing coefficient.</p>
+
+<h2 id="phase-changes">Phase changes</h2>
+<p>At its boiling point a liquid is in balance with its vapor. The heat flows in at one steady temperature, and then a simple formula holds:</p>
+<p><math class="gch-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>H</mi></mrow><mi>T</mi></mfrac></mrow><annotation encoding="application/x-tex">\Delta S = \frac{\Delta H}{T}</annotation></semantics></math></p>
+<p>For water at 373.15 K: <math class="gch-m"><semantics><mrow><mfrac><mrow><mn>40</mn><mo>,</mo><mn>700</mn><mspace width="0.25em"></mspace><mtext>J/mol</mtext></mrow><mrow><mn>373.15</mn><mspace width="0.25em"></mspace><mtext>K</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{40{,}700\ \text{J/mol}}{373.15\ \text{K}}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>109</mn><mspace width="0.25em"></mspace><mtext>J/(mol K)</mtext></mrow><annotation encoding="application/x-tex">= 109\ \text{J/(mol K)}</annotation></semantics></math>. Use it only at the temperature where the two phases are in balance.</p>
+
+<h2 id="the-surroundings">The surroundings</h2>
+<p>The surroundings are huge, so heat from a reaction hardly warms them. At constant temperature and pressure, the heat they gain is −Δ<i>H</i>, and</p>
+<p><math class="gch-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi>s</mi><mi>u</mi><mi>r</mi><mi>r</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">Δ</mi><mi>H</mi></mrow><mi>T</mi></mfrac></mrow><annotation encoding="application/x-tex">\Delta S_{surr} = \frac{-\Delta H}{T}</annotation></semantics></math></p>
+<p>An <a class="gl" href="../notes/enthalpy-reactions.html" data-c="exothermic">exothermic</a> reaction raises the entropy of the surroundings. The temperature on the bottom matters too. The same heat makes more difference to cold surroundings than to hot ones, just as a coin means more to someone with an empty purse.</p>
+<div class="worked">
+<p><b>Worked problem: will it run?</b> For N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2NO(g), Δ<i>H</i>° = +180.5 kJ and Δ<i>S</i>° = +24.8 J/K. Is it <a class="gl" href="../notes/spontaneity-entropy.html" data-c="spontaneous-process">spontaneous</a> at 298 K under <a class="gl" href="../notes/enthalpies-formation.html" data-c="standard-state">standard conditions</a>?</p>
+<p><b>1. Surroundings.</b> <math class="gch-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>180</mn><mo>,</mo><mn>500</mn><mspace width="0.25em"></mspace><mtext>J</mtext></mrow><mrow><mn>298</mn><mspace width="0.25em"></mspace><mtext>K</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{-180{,}500\ \text{J}}{298\ \text{K}}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>606</mn><mspace width="0.25em"></mspace><mtext>J/K</mtext></mrow><annotation encoding="application/x-tex">= -606\ \text{J/K}</annotation></semantics></math></p>
+<p><b>2. Universe.</b> <math class="gch-m"><semantics><mrow><mn>24.8</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>606</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>581</mn><mspace width="0.25em"></mspace><mtext>J/K</mtext></mrow><annotation encoding="application/x-tex">24.8 + (-606) = -581\ \text{J/K}</annotation></semantics></math></p>
+<p><b>3. Decide.</b> The sum is negative, so it is not spontaneous. That is good news: the air around you does not turn into nitrogen oxide.</p>
+</div>
+<figure id="fig-account"  class="gch-figure"><div class="gch-figimg" data-fig="entropy-changes-account"><img src="../figures/entropy-changes-account.svg" alt="Three bars for the reaction of sulfur dioxide with oxygen at 298 kelvin. The system loses 188 joules per kelvin, the surroundings gain 664, and the universe gains 476." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Another case. Here the system loses entropy, but the heat it gives off more than pays for it. <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Mixing J and kJ.</b> Change Δ<i>H</i> to joules before you divide by <i>T</i>.</li>
+<li><b>Setting <i>S</i>° of an element to zero.</b> Look it up.</li>
+<li><b>Losing the minus sign in −Δ<i>H</i>/<i>T</i>.</b> Heat that leaves the system enters the surroundings.</li>
+<li><b>Using Celsius.</b> <i>T</i> is always in kelvin.</li>
+<li><b>Using the wrong phase.</b> Liquid water and water vapor differ by 119 J/(mol K).</li>
+</ul>
+
+    </article>
+    <p class="gch-report-page gch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="notes:entropy-changes">Report a problem</button></p>
+    <nav class="tb-chapter-nav gch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="spontaneity-entropy.html"><span>&larr; Previous topic</span><b>Spontaneity and entropy</b></a><a class="tb-chapter-link next" href="gibbs-free-energy.html"><span>Next topic &rarr;</span><b>Gibbs free energy</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/entropy-changes.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="gch-foot xshell">
+  <p class="gch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="notes:entropy-changes">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GchSection = 'learn'; window.GchBase = '../';</script>
+<script src="../assets/gch-curriculum.js" defer></script>
+<script src="../assets/gch-core.js" defer></script>
+<script src="../assets/gch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

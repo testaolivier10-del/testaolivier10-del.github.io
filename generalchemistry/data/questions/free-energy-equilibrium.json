@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "free-energy-equilibrium-s1": {
+   "kind": "quantitative",
+   "title": "Making hydrogen from carbon monoxide",
+   "text": "Much of the world's hydrogen passes through this step: CO(g) + H<sub>2</sub>O(g) ⇌ CO<sub>2</sub>(g) + H<sub>2</sub>(g).",
+   "source": "Calculated from published standard thermodynamic data at 25 °C",
+   "table": {
+    "caption": "Data for the reaction",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Δ<i>G</i>° at 298 K",
+      "−28.6 kJ"
+     ],
+     [
+      "Δ<i>H</i>°",
+      "−41.2 kJ"
+     ],
+     [
+      "Δ<i>S</i>°",
+      "−42.0 J/K"
+     ]
+    ]
+   }
+  },
+  "free-energy-equilibrium-s2": {
+   "kind": "visual",
+   "title": "A valley of free energy",
+   "text": "The curve shows the total free energy of a mixture for A(g) ⇌ B(g) at 298 K, from pure A on the left to pure B on the right.",
+   "invented": true,
+   "figure": "free-energy-equilibrium-valley"
+  },
+  "free-energy-equilibrium-s3": {
+   "kind": "quantitative",
+   "title": "Three constants from three free energies",
+   "text": "All values are for 298 K.",
+   "source": "Calculated from published standard thermodynamic data at 25 °C",
+   "table": {
+    "caption": "Free energy and equilibrium",
+    "cols": [
+     "Change",
+     "Δ<i>G</i>° (kJ)",
+     "<i>K</i>"
+    ],
+    "rows": [
+     [
+      "H<sub>2</sub>O(l) ⇌ H<sup>+</sup>(aq) + OH<sup>−</sup>(aq)",
+      "+79.9",
+      "?"
+     ],
+     [
+      "AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)",
+      "+55.7",
+      "1.7 × 10<sup>−10</sup>"
+     ],
+     [
+      "PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g)",
+      "+37.2",
+      "3.0 × 10<sup>−7</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-free-energy-equilibrium-1",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i> at 298 K?",
+   "stimulus": "free-energy-equilibrium-s1",
+   "why": {
+    "correct": "$\\ln K = \\frac{-\\Delta G^{\\circ}}{RT} = \\frac{28{,}600}{8.314 \\times 298} = 11.5$, so $K = e^{11.5} = 1.0 \\times 10^{5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kFromG",
+     "args": [
+      -28.6,
+      298
+     ]
+    },
+    "prob": false,
+    "rel": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "kFromG",
+       "args": [
+        28.6,
+        298
+       ]
+      },
+      "why": "Watch the sign. A negative Δ<i>G</i>° gives a <i>K</i> above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-2",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mixture at 298 K has 2.0 bar each of CO and H<sub>2</sub>O and 0.10 bar each of CO<sub>2</sub> and H<sub>2</sub>. What is Δ<i>G</i>, in kJ?",
+   "stimulus": "free-energy-equilibrium-s1",
+   "why": {
+    "correct": "$Q = \\frac{0.10 \\times 0.10}{2.0 \\times 2.0} = 0.0025$. $\\Delta G = -28.6 + (0.008314)(298)\\ln(0.0025) = -28.6 - 14.8 = -43.4\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dGq",
+     "args": [
+      -28.6,
+      0.0025,
+      298
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.4,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dGq",
+       "args": [
+        -28.6,
+        400,
+        298
+       ]
+      },
+      "why": "<i>Q</i> is products over reactants. You have it upside down."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -28.6,
+        {
+         "fn": "mul",
+         "args": [
+          0.008314,
+          298,
+          {
+           "fn": "log10",
+           "args": [
+            0.0025
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The equation needs the natural log, ln."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-3",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A plant runs the reaction at 700 K. What is <i>K</i> there? Use Δ<i>H</i>° and Δ<i>S</i>°.",
+   "stimulus": "free-energy-equilibrium-s1",
+   "why": {
+    "correct": "$\\Delta G^{\\circ} = -41.2 + 700(0.0420) = -11.8\\ \\text{kJ}$. $\\ln K = \\frac{11{,}800}{8.314 \\times 700} = 2.03$, so $K = 7.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kFromG",
+     "args": [
+      {
+       "fn": "gibbs",
+       "args": [
+        -41.2,
+        -0.042,
+        700
+       ]
+      },
+      700
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "kFromG",
+       "args": [
+        -28.6,
+        700
+       ]
+      },
+      "why": "That uses the Δ<i>G</i>° of 298 K. Work out Δ<i>G</i>° at 700 K first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-4",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "<i>K</i> falls from 10<sup>5</sup> to under 10. Why does the plant run hot all the same?",
+   "stimulus": "free-energy-equilibrium-s1",
+   "options": [
+    "At 700 K the reaction gives off more heat",
+    "At 700 K more hydrogen forms at equilibrium",
+    "At 298 K the reaction is far too slow",
+    "At 298 K the reaction runs in reverse"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real plants often use a hot step for speed and then a cooler one for a better yield.",
+    "options": [
+     "Δ<i>H</i>° is nearly the same at both temperatures.",
+     "Less forms, because <i>K</i> is smaller.",
+     "Right: a favorable Δ<i>G</i>° is of no use if equilibrium is never reached.",
+     "Δ<i>G</i>° is negative there, so products are favored."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-5",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At equilibrium, 67% of the mixture is B. What is <i>K</i>?",
+   "stimulus": "free-energy-equilibrium-s2",
+   "why": {
+    "correct": "$K = \\frac{[B]}{[A]} = \\frac{0.67}{0.33} = 2.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.667,
+      0.333
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 0.67,
+      "why": "That is the share of B. <i>K</i> is the ratio of B to A."
+     },
+     {
+      "value": 0.5,
+      "why": "Products go on top: B over A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-6",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>° for A ⇌ B, in kJ/mol? Use <i>K</i> = 2.0.",
+   "stimulus": "free-energy-equilibrium-s2",
+   "why": {
+    "correct": "$-RT\\ln K = -(0.008314)(298)(0.693) = -1.7\\ \\text{kJ/mol}$. A small negative value goes with a <i>K</i> just above 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG0",
+     "args": [
+      2,
+      298
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "units": [
+     "kJ",
+     "kJ/mole"
+    ],
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "dG0",
+         "args": [
+          2,
+          298
+         ]
+        }
+       ]
+      },
+      "why": "<i>K</i> is above 1, so Δ<i>G</i>° is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-7",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pure B lies lower than pure A. Why does the reaction not go all the way to B?",
+   "stimulus": "free-energy-equilibrium-s2",
+   "options": [
+    "The reaction runs out of energy on the way",
+    "A mixture has more entropy than either pure gas",
+    "The activation energy is too high for the last part",
+    "B is less stable than A"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each reversible reaction in one phase ends in a mixture, though it may be a very lopsided one.",
+    "options": [
+     "It runs downhill in free energy until it reaches the bottom.",
+     "Right: so the lowest free energy lies at a mixture and not at an end.",
+     "A barrier affects how fast equilibrium comes, not where it is.",
+     "B lies lower, so it is the more stable one."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-8",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flask starts with 90% B and 10% A. What happens?",
+   "stimulus": "free-energy-equilibrium-s2",
+   "options": [
+    "The rest of A turns into B",
+    "Nothing, because Δ<i>G</i>° is negative",
+    "It turns into pure A",
+    "Some B turns into A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both sides of the valley lead down to the same point.",
+    "options": [
+     "That would be uphill from this side of the valley.",
+     "Δ<i>G</i>° is for a standard mixture. This one has its own Δ<i>G</i>.",
+     "It stops at the bottom, with 33% A.",
+     "Right: <i>Q</i> = 9 is above <i>K</i> = 2, so Δ<i>G</i> for the forward reaction is positive."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-9",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing <i>K</i>?",
+   "stimulus": "free-energy-equilibrium-s3",
+   "why": {
+    "correct": "$\\ln K = \\frac{-79{,}900}{8.314 \\times 298} = -32.2$, so $K = 1.0 \\times 10^{-14}$. This is <i>K</i><sub>w</sub>. Two very different experiments give the same number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kFromG",
+     "args": [
+      79.9,
+      298.15
+     ]
+    },
+    "prob": false,
+    "rel": 0.15,
+    "mistakes": [
+     {
+      "value": -32.2,
+      "why": "That is ln <i>K</i>. Raise <i>e</i> to this power."
+     },
+     {
+      "from": {
+       "fn": "kFromG",
+       "args": [
+        -79.9,
+        298.15
+       ]
+      },
+      "why": "Δ<i>G</i>° is positive, so <i>K</i> has to be far below 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-10",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is Δ<i>G</i>, in kJ, for AgCl dissolving when [Ag<sup>+</sup>] and [Cl<sup>−</sup>] are both 1.0 × 10<sup>−6</sup> M at 298 K?",
+   "stimulus": "free-energy-equilibrium-s3",
+   "why": {
+    "correct": "$Q = (1.0 \\times 10^{-6})^2 = 1.0 \\times 10^{-12}$. $\\Delta G = 55.7 + (0.008314)(298)\\ln(1.0 \\times 10^{-12}) = 55.7 - 68.5 = -12.8\\ \\text{kJ}$. More AgCl dissolves, although Δ<i>G</i>° is positive."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dGq",
+     "args": [
+      55.7,
+      1e-12,
+      298
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.4,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dGq",
+       "args": [
+        55.7,
+        1e-06,
+        298
+       ]
+      },
+      "why": "<i>Q</i> is the product of both ion concentrations."
+     },
+     {
+      "value": 55.7,
+      "why": "That is Δ<i>G</i>°, for 1 M of each ion. This water is far more dilute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-11",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "PCl<sub>5</sub> has Δ<i>G</i>° = +37.2 kJ for falling apart. A flask is filled with pure PCl<sub>5</sub>. What happens at first?",
+   "stimulus": "free-energy-equilibrium-s3",
+   "options": [
+    "Nothing, because Δ<i>G</i>° is positive",
+    "A little PCl<sub>5</sub> falls apart",
+    "The whole sample falls apart, because gas is formed",
+    "More PCl<sub>5</sub> forms from the products"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A positive Δ<i>G</i>° means that equilibrium lies near the reactants. It does not mean that nothing happens.",
+    "options": [
+     "Δ<i>G</i>° describes a mixture with 1 bar of each gas.",
+     "Right: with no products <i>Q</i> is 0, so Δ<i>G</i> is negative, whatever Δ<i>G</i>° is.",
+     "It stops when <i>Q</i> reaches 3.0 × 10<sup>−7</sup>, which is very soon.",
+     "There are no products in the flask yet."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-12",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between Δ<i>G</i> and Δ<i>G</i>°?",
+   "options": [
+    "Δ<i>G</i> is for the forward and Δ<i>G</i>° for the reverse reaction",
+    "Δ<i>G</i> is measured and Δ<i>G</i>° is an estimate that may be wrong",
+    "Δ<i>G</i> is for the mixture you have, Δ<i>G</i>° for a standard one",
+    "Δ<i>G</i> is zero for elements and Δ<i>G</i>° is not zero"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At equilibrium Δ<i>G</i> is zero. Δ<i>G</i>° is zero only if <i>K</i> happens to be 1.",
+    "options": [
+     "Both are for the reaction as written.",
+     "Δ<i>G</i>° is found from careful measurements.",
+     "Right: Δ<i>G</i> changes as the reaction goes on. Δ<i>G</i>° is fixed at one temperature.",
+     "It is Δ<i>G</i>°<sub>f</sub> that is zero for elements."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-13",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reaction has <i>K</i> = 4.0 × 10<sup>−3</sup> at 350 K. Write the setup for Δ<i>G</i>° in kJ. Then give the value.",
+   "why": {
+    "correct": "$\\Delta G^{\\circ} = -RT\\ln K = -(0.008314)(350)(-5.52) = +16.1\\ \\text{kJ}$. <i>K</i> is below 1, so Δ<i>G</i>° is positive."
+   },
+   "setup": {
+    "answer": "-0.008314 * 350 * ln(4.0*10^(-3))",
+    "mistakes": [
+     {
+      "expr": "0.008314 * 350 * ln(4.0*10^(-3))",
+      "why": "The formula has a minus sign. A <i>K</i> below 1 must give a positive Δ<i>G</i>°."
+     },
+     {
+      "expr": "-0.008314 * 350 * log(4.0*10^(-3))",
+      "why": "Use the natural log, ln."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "dG0",
+      "args": [
+       0.004,
+       350
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.02,
+     "units": [
+      "kJ/mol",
+      "kilojoules"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-14",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "<i>K</i> of a reaction is 0.050 at 300 K and 0.80 at 350 K. What is Δ<i>H</i>°, in kJ?",
+   "why": {
+    "correct": "$\\ln\\frac{0.80}{0.050} = 2.773$ and $\\frac{1}{350} - \\frac{1}{300} = -4.762 \\times 10^{-4}\\ \\text{K}^{-1}$. $\\Delta H^{\\circ} = -8.314 \\times \\frac{2.773}{-4.762 \\times 10^{-4}} = 48{,}400\\ \\text{J}$, or +48.4 kJ. <i>K</i> grows with <i>T</i>, so the reaction takes in heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clausiusH",
+     "args": [
+      0.05,
+      300,
+      0.8,
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "units": [
+     "kJ/mol",
+     "kilojoules"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "clausiusH",
+         "args": [
+          0.05,
+          300,
+          0.8,
+          350
+         ]
+        }
+       ]
+      },
+      "why": "<i>K</i> rises with temperature, so Δ<i>H</i>° has to be positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-15",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A graph of ln <i>K</i> against 1/<i>T</i> for a reaction is a straight line that climbs from left to right. What does this say?",
+   "options": [
+    "The reaction gives off heat",
+    "The reaction takes in heat",
+    "The reaction has a high activation energy",
+    "The reaction has a <i>K</i> that grows with <i>T</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the axis with care: warm is on the left.",
+    "options": [
+     "Right: the slope is −Δ<i>H</i>°/<i>R</i>, so a positive slope means a negative Δ<i>H</i>°.",
+     "Then <i>K</i> would grow with <i>T</i>, and the line would fall toward larger 1/<i>T</i>.",
+     "That comes from a graph of ln <i>k</i>, the rate constant, not ln <i>K</i>.",
+     "To the right, 1/<i>T</i> is larger, so <i>T</i> is lower. <i>K</i> is large where it is cold."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-16",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reaction is at equilibrium at 298 K, and its <i>K</i> is 50. Which statements are right? Select all that apply.",
+   "options": [
+    "The forward and reverse reactions have stopped",
+    "Δ<i>G</i>° is negative",
+    "<i>Q</i> = 1",
+    "Δ<i>G</i> = 0",
+    "Δ<i>G</i>° = 0"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Keep the two symbols apart. The circle means standard conditions.",
+    "options": [
+     "Not right: both go on at the same rate.",
+     "Right: <i>K</i> is above 1, so −<i>RT</i> ln <i>K</i> is below zero.",
+     "Not right: <i>Q</i> equals <i>K</i>, which is 50.",
+     "Right: that is what equilibrium means.",
+     "Not right: that would need <i>K</i> = 1."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-equilibrium-17",
+   "unit": "free-energy",
+   "topic": "free-energy-equilibrium",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the sign of Δ<i>G</i>° to describe <i>K</i>. Complete the statement.",
+   "why": {
+    "correct": "Every 5.7 kJ changes <i>K</i> by a factor of 10 at 298 K."
+   },
+   "specific": {
+    "frame": "If Δ<i>G</i>° is negative, <i>K</i> is ___. If Δ<i>G</i>° is zero, <i>K</i> is ___. If Δ<i>G</i>° is +100 kJ at 298 K, the mixture at equilibrium is ___.",
+    "slots": {
+     "a": {
+      "label": "Negative Δ<i>G</i>°",
+      "options": [
+       "above 1",
+       "below 1",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ln <i>K</i> = −Δ<i>G</i>°/<i>RT</i> is then positive.",
+       "2": "An equilibrium constant is never negative."
+      }
+     },
+     "b": {
+      "label": "Zero",
+      "options": [
+       "1",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ln 1 = 0, so <i>K</i> = 1."
+      }
+     },
+     "c": {
+      "label": "+100 kJ",
+      "options": [
+       "nearly all reactants",
+       "nearly all products",
+       "half and half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs a large negative Δ<i>G</i>°.",
+       "2": "That needs a Δ<i>G</i>° near zero. Here <i>K</i> is about 10<sup>−18</sup>."
+      }
+     }
+    },
+    "model": "If Δ<i>G</i>° is negative, <i>K</i> is above 1. If Δ<i>G</i>° is zero, <i>K</i> is 1. If Δ<i>G</i>° is +100 kJ at 298 K, the mixture at equilibrium is nearly all reactants."
+   }
+  }
+ ]
+}

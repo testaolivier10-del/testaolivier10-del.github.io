@@ -1,0 +1,72 @@
+{
+ "topic": "homologous-recombination",
+ "hook": "In the 2000s, two laboratories tried a drug on cells that lacked BRCA2. It hardly touched other cells, yet killed these at low doses. The cells had been living with one repair path missing. The drug took away the one they were leaning on.",
+ "prereq": [
+  {
+   "q": "In excision repair, what serves as the template?",
+   "options": [
+    "The undamaged strand",
+    "An RNA",
+    "The broken strand"
+   ],
+   "correct": 0,
+   "why": "After a break in both strands there is no such template at that place.",
+   "review": "dna-damage-repair"
+  },
+  {
+   "q": "Which protein complex holds the two copies of a chromosome together?",
+   "options": [
+    "Cohesin",
+    "Shelterin",
+    "Helicase"
+   ],
+   "correct": 0,
+   "why": "That keeps the best template close to a break.",
+   "review": "nucleosomes"
+  }
+ ],
+ "figure": {
+  "figure": "homologous-recombination-paths",
+  "caption": "Joining is quick and rough. Copying needs a partner and restores the sequence."
+ },
+ "chain": [
+  {
+   "cause": "Both strands break",
+   "effect": "no intact strand is left to copy at that place"
+  },
+  {
+   "cause": "Ku can hold the ends for joining",
+   "effect": "the break closes fast, often with a small change"
+  },
+  {
+   "cause": "Or the ends are trimmed and coated with RAD51",
+   "effect": "they search for a matching sequence"
+  },
+  {
+   "cause": "A 3′ end pairs with the sister and is extended",
+   "effect": "the lost sequence is copied back"
+  }
+ ],
+ "ideas": [
+  "<b>End joining</b> (NHEJ): no template, any time, small errors.",
+  "<b>Homologous recombination</b>: copies a matching molecule, best after DNA has been copied, nearly exact.",
+  "The best template is the <b>sister chromatid</b>. It is identical and close by.",
+  "<b>BRCA2</b> loads <b>RAD51</b>. Without them, repair by copying fails.",
+  "<b>Synthetic lethality</b>: lose one path and live, lose both and die. PARP inhibitors use this."
+ ],
+ "misconception": {
+  "wrong": "BRCA genes cause cancer.",
+  "right": "Working BRCA proteins protect against it by repairing breaks. What raises the risk is a broken copy, followed by loss of the good one in some cell."
+ },
+ "check": [
+  "cel-homologous-recombination-1",
+  "cel-homologous-recombination-2",
+  "cel-homologous-recombination-3",
+  "cel-homologous-recombination-5",
+  "cel-homologous-recombination-6",
+  "cel-homologous-recombination-8",
+  "cel-homologous-recombination-9",
+  "cel-homologous-recombination-12"
+ ],
+ "summary": "A break in both strands can be joined end to end, fast and with small errors, or repaired by copying a matching molecule, usually the sister chromatid. RAD51 and BRCA2 are needed for copying. Cells without that path can be killed by blocking a second one."
+}

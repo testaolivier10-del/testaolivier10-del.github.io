@@ -34,7 +34,7 @@ const T = {
     if (tab !== 'half') { const y = Math.floor(p.t + 1e-9); if (!sg('is-n').startsWith('Year ' + y + ':')) out.push('sign year ' + sg('is-n')); const i = +[...document.querySelectorAll('.pg2-time input')].find(e => e.getClientRects().length).value; if (i !== y) out.push('time bar ' + i + ' for year ' + y); }
     const c = document.querySelector('.pg2 .tk2-cause'), t = c.textContent;
     if (!c.classList.contains('is-take')) {
-      if (!t.includes(n(p.N))) out.push('cause line without N ' + p.N + ': ' + t);
+      if (p.N > 0 && !t.includes(n(p.N))) out.push('cause line without N ' + p.N + ': ' + t);
       if (Math.abs(p.dNdt) >= 1 && Math.abs(p.perCap) >= 0.005 && !t.includes(n(Math.abs(p.dNdt)) + ' a year')) out.push('cause line without dN/dt ' + p.dNdt + ': ' + t);
       if (tab !== 'exp' && p.N > p.K * 1.02 && !/shrinking/.test(t)) out.push('above K but not shrinking: ' + t);
     }

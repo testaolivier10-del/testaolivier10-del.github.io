@@ -1,0 +1,213 @@
+{
+ "id": "frq-energy-weight-two-rangers",
+ "type": "problem",
+ "points": 9,
+ "title": "Two park rangers and a formula",
+ "units": [
+  "energy-weight"
+ ],
+ "topics": [
+  "energy-expenditure",
+  "estimating-energy",
+  "energy-balance"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two rangers of the same size",
+  "invented": true,
+  "text": "Ines and Paul work for the same national park. They have the same age, height and weight, and their weight has been steady for a year. Total energy use was measured for two weeks with doubly labeled water. Both also kept a food diary.",
+  "table": {
+   "caption": "Measurements in two rangers (invented data for practice)",
+   "cols": [
+    "Measure (kcal a day)",
+    "Ines, trail crew",
+    "Paul, ticket office"
+   ],
+   "rows": [
+    [
+     "Basal metabolic rate",
+     "1,500",
+     "1,500"
+    ],
+    [
+     "Total energy use",
+     "3,000",
+     "2,175"
+    ],
+    [
+     "Energy in the food diary",
+     "2,610",
+     "1,740"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the physical activity level (PAL) of both rangers. To check your number, type the one for Paul.",
+   "rubric": [
+    {
+     "point": "Ines: $\\frac{3000}{1500} = 2.0$.",
+     "accept": [
+      "2.0"
+     ]
+    },
+    {
+     "point": "Paul: $\\frac{2175}{1500} = 1.45$.",
+     "accept": [
+      "1.45",
+      "1.5"
+     ]
+    }
+   ],
+   "sample": "Ines has a PAL of $\\frac{3000}{1500} = 2.0$ and Paul of $\\frac{2175}{1500} = 1.45$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2175,
+       1500
+      ]
+     },
+     "prob": false,
+     "tol": 0.051,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1500,
+         2175
+        ]
+       },
+       "why": "PAL is the total divided by the basal rate. You turned it around."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Take 10% of the total as the thermic effect of food. How much energy does Ines use for movement?",
+   "rubric": [
+    {
+     "point": "Food: $0.10 \\times 3000 = 300$ kcal.",
+     "accept": [
+      "300 kcal"
+     ]
+    },
+    {
+     "point": "Movement: $3000 - 1500 - 300 = 1200$ kcal a day.",
+     "accept": [
+      "1,200 kcal"
+     ]
+    }
+   ],
+   "sample": "Handling food takes $0.10 \\times 3000 = 300$ kcal. What is left for movement is $3000 - 1500 - 300 = 1200$ kcal a day.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       3000,
+       {
+        "fn": "add",
+        "args": [
+         1500,
+         300
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         3000,
+         1500
+        ]
+       },
+       "why": "Take off the thermic effect of food as well, 300 kcal."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Neither of them does planned exercise. Name the part of energy use that explains the difference between them.",
+   "rubric": [
+    {
+     "point": "NEAT, movement that is not planned exercise (here, work on the trails).",
+     "accept": [
+      "NEAT",
+      "nonexercise activity",
+      "movement at work"
+     ]
+    }
+   ],
+   "sample": "It is NEAT, the energy for movement that is not planned exercise. Ines walks and carries tools all day."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How much did Paul eat per day on average, and how do you know? What does this say about his diary?",
+   "rubric": [
+    {
+     "point": "About 2,175 kcal a day, since his weight was steady, so energy in equals energy out.",
+     "accept": [
+      "energy in = energy out at steady weight"
+     ]
+    },
+    {
+     "point": "The diary shows too little (1,740 kcal, or 80%): underreporting.",
+     "accept": [
+      "the diary misses about 435 kcal",
+      "underreporting"
+     ]
+    }
+   ],
+   "sample": "His weight was steady, so he must have eaten about as much as he used, 2,175 kcal a day. The diary shows 1,740 kcal, just 80% of that. This is underreporting, which is common and mostly not on purpose."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A formula predicts 2,560 kcal a day for both. Explain why it can be useful for the park kitchen and still wrong for each of them.",
+   "rubric": [
+    {
+     "point": "It gives the average for people with the same traits, so it works for planning for a group.",
+     "accept": [
+      "good for groups",
+      "average of many people"
+     ]
+    },
+    {
+     "point": "Single people differ from the average, for example in movement and muscle.",
+     "accept": [
+      "individual differences",
+      "does not know the work of each person"
+     ]
+    }
+   ],
+   "sample": "The formula gives the average for people of this age, height and weight. For the food of a whole crew that is good enough, because high and low needs even out. Ines and Paul differ in how much they move, so each of them is far from the average."
+  }
+ ]
+}

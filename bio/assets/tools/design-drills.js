@@ -1119,7 +1119,7 @@
       var o = '';
       [0, 1].forEach(function(g){ o += '<g class="dd2-mean" data-g="' + g + '"><path class="dd2-mline"/><path class="dd2-conn"/></g>'; });
       [0, 1].forEach(function(g){ o += '<g class="dd2-err" data-g="' + g + '"><path class="dd2-ebar"/><circle class="dd2-edot" r="3.2"/></g>'; });
-      o += '<text class="dd2-se" data-lab="se" text-anchor="start">±2 SE</text>';
+      o += '<text class="dd2-se" data-lab="se" text-anchor="start" visibility="hidden">±2 SE</text>';
       o += '<g class="dd2-br"><path class="dd2-brl"/><rect class="dd2-pillr" rx="9"/><text class="dd2-pillt" data-lab="diff" text-anchor="middle"></text></g>';
       [0, 1].forEach(function(g){ o += '<g class="dd2-mp" data-g="' + g + '"><rect class="dd2-pillr" rx="9"/><text class="dd2-pillt" data-lab="mean" text-anchor="middle"></text></g>'; });
       return o;

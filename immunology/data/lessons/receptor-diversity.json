@@ -1,0 +1,72 @@
+{
+ "topic": "receptor-diversity",
+ "hook": "Give two locksmiths the same box of key blanks and they will make many of the same keys. Now let each of them file the edge at random. Suddenly hardly any two keys match. Your lymphocytes do both.",
+ "prereq": [
+  {
+   "q": "What is at the tip of each coding end just after RAG has cut?",
+   "options": [
+    "A closed hairpin",
+    "A strand of RNA",
+    "A circle of DNA"
+   ],
+   "correct": 0,
+   "why": "The two strands are joined to each other at the tip.",
+   "review": "rag-recombination"
+  },
+  {
+   "q": "Heavy chain: 10 V, 4 D and 3 J segments. How many combinations?",
+   "options": [
+    "120",
+    "17",
+    "52"
+   ],
+   "correct": 0,
+   "why": "Multiply the choices: 10 × 4 × 3.",
+   "review": "vdj-gene-segments"
+  }
+ ],
+ "figure": {
+  "figure": "receptor-diversity-seam",
+  "caption": "Red bases mirror the end of a segment. Gold bases are random."
+ },
+ "chain": [
+  {
+   "cause": "Segments are chosen and two chains pair",
+   "effect": "millions of combinations are possible"
+  },
+  {
+   "cause": "Hairpins open off center, ends are trimmed, and TdT adds bases",
+   "effect": "almost every seam is different"
+  },
+  {
+   "cause": "The number of bases at the seam is random",
+   "effect": "about two joints in three are out of frame and useless"
+  },
+  {
+   "cause": "The seams that work code for CDR3, at the center of the binding site",
+   "effect": "receptors differ most where they touch the antigen"
+  }
+ ],
+ "ideas": [
+  "<b>Combinatorial:</b> choice of V, D and J, and the pairing of two chains.",
+  "<b>Junctional:</b> trimming, P nucleotides and N nucleotides at the seam. This adds the most.",
+  "P mirrors the end of a segment. N is random and comes from TdT.",
+  "In frame means that the bases at the seam add up to whole codons. The chance is about 1 in 3.",
+  "All of this happens before the cell meets an antigen."
+ ],
+ "misconception": {
+  "wrong": "Most receptor variety comes from having many V segments.",
+  "right": "Choosing segments gives millions of receptors. Changes at the seams multiply that number many millions of times more."
+ },
+ "check": [
+  "imm-receptor-diversity-1",
+  "imm-receptor-diversity-3",
+  "imm-receptor-diversity-5",
+  "imm-receptor-diversity-6",
+  "imm-receptor-diversity-7",
+  "imm-receptor-diversity-11",
+  "imm-receptor-diversity-14",
+  "imm-receptor-diversity-18"
+ ],
+ "summary": "Receptor variety has two sources. Combinatorial diversity comes from choosing segments and pairing chains. Junctional diversity comes from trimming ends and from adding P and N nucleotides at the seam, and it is by far the larger. The seam codes for CDR3, at the center of the binding site. The price is waste: about two joints in three are out of frame."
+}

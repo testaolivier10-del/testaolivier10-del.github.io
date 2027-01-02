@@ -1,0 +1,71 @@
+{
+ "topic": "population-cycles",
+ "hook": "On the Scottish island of Hirta, wild Soay sheep have no wolves and no shepherd. Numbers climb for a few years. Then comes a bad winter in which up to 70% of them can die. Soon the climb begins again. Why does this population not simply settle at its carrying capacity?",
+ "prereq": [
+  {
+   "q": "A population is above <i>K</i>. What does the logistic equation say?",
+   "options": [
+    "It shrinks",
+    "It keeps growing slowly",
+    "It stays where it is"
+   ],
+   "correct": 0,
+   "why": "The bracket (1 − <i>N/K</i>) is negative above <i>K</i>.",
+   "review": "logistic-growth"
+  },
+  {
+   "q": "What does density dependence do to births per head as a population gets crowded?",
+   "options": [
+    "It lowers them",
+    "It raises them",
+    "It leaves them as they are"
+   ],
+   "correct": 0,
+   "why": "Each one gets less food or space, so births per head fall.",
+   "review": "density-dependence"
+  }
+ ],
+ "figure": {
+  "figure": "population-cycles-late-brake",
+  "caption": "A population with a brake that acts 1.5 years late (computed from the delayed logistic equation)."
+ },
+ "chain": [
+  {
+   "cause": "A population grows toward <i>K</i>",
+   "effect": "the effects of crowding are on their way but have not arrived"
+  },
+  {
+   "cause": "Births still reflect an earlier, lower density",
+   "effect": "numbers overshoot <i>K</i>"
+  },
+  {
+   "cause": "The effects of crowding arrive in full",
+   "effect": "deaths exceed births, and numbers fall below <i>K</i>"
+  },
+  {
+   "cause": "Food recovers late, and births pick up late",
+   "effect": "numbers climb again, and the swing repeats"
+  }
+ ],
+ "ideas": [
+  "A time lag turns a pull toward <i>K</i> into swings around <i>K</i>.",
+  "What counts is speed times delay, <i>rτ</i>. Small: smooth. Middle: swings that fade. Large: a lasting cycle.",
+  "In a yearly model the step itself is the delay. As <i>R</i> passes 2, damped swings turn into cycles, and above about 2.57 into chaos.",
+  "Chaos is irregular but not random. The rule is fixed, and small differences at the start grow."
+ ],
+ "misconception": {
+  "wrong": "Numbers that jump around without a pattern must be driven by random weather.",
+  "right": "A fixed rule with strong density dependence can make the same picture. Experiments and long records are needed to tell them apart."
+ },
+ "check": [
+  "eco-population-cycles-2",
+  "eco-population-cycles-3",
+  "eco-population-cycles-4",
+  "eco-population-cycles-8",
+  "eco-population-cycles-9",
+  "eco-population-cycles-10",
+  "eco-population-cycles-14",
+  "eco-population-cycles-16"
+ ],
+ "summary": "Density dependence pulls a population toward <i>K</i>, but the pull often comes late. Young born in a time of plenty grow up in a time of hunger. With a short delay or slow growth, numbers settle. With more delay or faster growth they overshoot, swing and may cycle for good. In models with yearly steps, very fast growth gives chaos: irregular numbers from a simple rule."
+}

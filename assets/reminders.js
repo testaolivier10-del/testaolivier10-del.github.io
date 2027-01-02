@@ -85,6 +85,22 @@
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', storagePrefix: 'apmicro_' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', storagePrefix: 'aphug_' },
     { key: 'genetics', name: 'Genetics', path: '/genetics/', storagePrefix: 'genetics_' },
+    { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', storagePrefix: 'biochemistry_' },
+    { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', storagePrefix: 'microbiology_' },
+    { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', storagePrefix: 'cellbiology_' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', storagePrefix: 'generalchemistry_' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', storagePrefix: 'collegephysics_' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/', storagePrefix: 'evolution_' },
+    { key: 'generalbiology', name: 'General Biology', path: '/generalbiology/', storagePrefix: 'generalbiology_' },
+    { key: 'biostatistics', name: 'Biostatistics', path: '/biostatistics/', storagePrefix: 'biostatistics_' },
+    { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/', storagePrefix: 'humanphysiology_' },
+    { key: 'ecology', name: 'Ecology', path: '/ecology/', storagePrefix: 'ecology_' },
+    { key: 'immunology', name: 'Immunology', path: '/immunology/', storagePrefix: 'immunology_' },
+    { key: 'collegecalculus', name: 'Calculus', path: '/collegecalculus/', storagePrefix: 'collegecalculus_' },
+    { key: 'intropsychology', name: 'Introductory Psychology', path: '/intropsychology/', storagePrefix: 'intropsychology_' },
+    { key: 'sociology', name: 'Sociology', path: '/sociology/', storagePrefix: 'sociology_' },
+    { key: 'developmentalpsychology', name: 'Developmental Psychology', path: '/developmentalpsychology/', storagePrefix: 'developmentalpsychology_' },
+    { key: 'nutrition', name: 'Nutrition', path: '/nutrition/', storagePrefix: 'nutrition_' },
   ];
   // courses:end
 

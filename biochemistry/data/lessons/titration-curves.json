@@ -1,0 +1,71 @@
+{
+ "topic": "titration-curves",
+ "hook": "Someone hands you a clear liquid and says that it is an acid. With a bottle of base and a pH meter you can find out how much acid is in it, how strong it is, and where it will work as a buffer.",
+ "prereq": [
+  {
+   "q": "A buffer holds equal amounts of HA and A<sup>−</sup>. What is its pH?",
+   "options": [
+    "The same as its p<i>K</i><sub>a</sub>",
+    "7",
+    "One unit above its p<i>K</i><sub>a</sub>"
+   ],
+   "correct": 0,
+   "why": "The log of 1 is zero.",
+   "review": "buffers"
+  },
+  {
+   "q": "Where does a buffer hold pH best?",
+   "options": [
+    "Within about one unit of its p<i>K</i><sub>a</sub>",
+    "At pH 7",
+    "As far from its p<i>K</i><sub>a</sub> as possible"
+   ],
+   "correct": 0,
+   "why": "That is where both forms are plentiful.",
+   "review": "buffers"
+  }
+ ],
+ "figure": {
+  "figure": "titration-curves-phosphate",
+  "caption": "Phosphoric acid has flat parts at its p<i>K</i><sub>a</sub> values and climbs steeply between them."
+ },
+ "chain": [
+  {
+   "cause": "Added base turns HA into A<sup>−</sup>",
+   "effect": "the ratio changes slowly while both are plentiful, so the curve is flat"
+  },
+  {
+   "cause": "Half of the acid has reacted",
+   "effect": "[A<sup>−</sup>] equals [HA], and the pH equals the p<i>K</i><sub>a</sub>"
+  },
+  {
+   "cause": "The last HA is used up",
+   "effect": "nothing takes up the base, and the pH jumps: the equivalence point"
+  },
+  {
+   "cause": "A second proton starts to come off",
+   "effect": "the curve flattens again at the next p<i>K</i><sub>a</sub>"
+  }
+ ],
+ "ideas": [
+  "<b>Flat</b> means buffered: you are near a p<i>K</i><sub>a</sub>.",
+  "<b>Steep</b> means one form has run out: you are near an equivalence point.",
+  "Volume at the equivalence point tells you <b>how much</b> acid. pH at half that volume tells you <b>how strong</b> it is.",
+  "A polyprotic acid loses its protons in order, lowest p<i>K</i><sub>a</sub> first."
+ ],
+ "misconception": {
+  "wrong": "The p<i>K</i><sub>a</sub> is the pH at the equivalence point.",
+  "right": "The p<i>K</i><sub>a</sub> is the pH <b>halfway</b> to the equivalence point, where the curve is flattest."
+ },
+ "check": [
+  "bch-titration-curves-1",
+  "bch-titration-curves-2",
+  "bch-titration-curves-3",
+  "bch-titration-curves-6",
+  "bch-titration-curves-8",
+  "bch-titration-curves-10",
+  "bch-titration-curves-13",
+  "bch-titration-curves-14"
+ ],
+ "summary": "A titration curve shows pH as strong base is added. It is flat near each p<i>K</i><sub>a</sub>, where both forms of a pair are plentiful, and steep at each equivalence point, where one has run out. Read the amount of acid from the equivalence volume and its strength from the halfway point. Polyprotic acids repeat the pattern once for each proton."
+}

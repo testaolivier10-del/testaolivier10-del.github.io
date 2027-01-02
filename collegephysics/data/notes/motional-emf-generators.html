@@ -1,0 +1,54 @@
+<p>We can change the flux by moving something. That turns motion into electricity, and it is how nearly every power plant works. Start with the simplest machine: one bar and two rails.</p>
+
+<h2>A bar that moves</h2>
+<figure id="fig-rails" data-fig="motional-emf-generators-rails"><figcaption>The bar, the rails and the resistor form one closed loop.</figcaption></figure>
+<p>Pull the bar to the right. Its charges move right with it, across the field. Each positive charge feels a force <i>qvB</i> along the bar, toward the top. Along the length <i>L</i> this force does the work $qvBL$. Divide by <i>q</i>, and you have the <b>motional emf</b>:</p>
+<p>$$\text{emf} = BLv$$</p>
+<p>Faraday's law gives the same answer. In a time Δ<i>t</i> the loop gains the area $Lv\Delta t$, so the flux grows by $BLv\Delta t$. Divide by Δ<i>t</i>.</p>
+<p>The equation holds when the bar, the field and the motion are at right angles to each other. If not, use just the parts that are.</p>
+
+<h2>Who pays?</h2>
+<p>The current in the bar flows across the field, so the field pushes on the bar with <i>BIL</i>. By Lenz's law this push is against the motion. To keep the bar moving you must pull. Your work becomes electrical energy, and the resistor turns it into heat.</p>
+<div class="worked">
+<p><b>Worked problem: follow the energy.</b> Rails 0.40 m apart lie in a field of 0.75 T. A bar is pulled along them at 5.0 m/s. The circuit has a resistance of 3.0 Ω. Find the emf, the current, the pull and both powers.</p>
+<p><b>1. Emf.</b> $BLv = (0.75\ \text{T})(0.40\ \text{m})(5.0\ \text{m/s}) = 1.5\ \text{V}$.</p>
+<p><b>2. Current.</b> $I = \frac{1.5\ \text{V}}{3.0\ \Omega} = 0.50\ \text{A}$.</p>
+<p><b>3. Pull.</b> $F = BIL = (0.75\ \text{T})(0.50\ \text{A})(0.40\ \text{m}) = 0.15\ \text{N}$.</p>
+<p><b>4. Power in.</b> $Fv = (0.15\ \text{N})(5.0\ \text{m/s}) = 0.75\ \text{W}$.</p>
+<p><b>5. Power out.</b> $I^2R = (0.50\ \text{A})^2(3.0\ \Omega) = 0.75\ \text{W}$. They match.</p>
+</div>
+
+<h2>A coil that turns</h2>
+<p>A bar on rails soon reaches the end. A coil can turn forever. In an <b>electric generator</b> a coil of <i>N</i> turns and area <i>A</i> turns at an angular speed ω in a field <i>B</i>. The angle between the field and the normal is ωt, so the flux goes as $BA\cos(\omega t)$. The emf turns out to be</p>
+<p>$$\text{emf} = NBA\omega\sin(\omega t)$$</p>
+<p>The largest value, <i>NBA</i>ω, is the <b>peak emf</b>. If the coil makes <i>f</i> turns each second, then $\omega = 2\pi f$.</p>
+<figure id="fig-turning" data-fig="motional-emf-generators-turning"><figcaption>The red dot marks one side of the coil. Compare the two curves: when one is at its top, the other is at zero.</figcaption></figure>
+<p>Look at the coil when it stands across the field. The flux is at its largest, but for a moment it does not change. The emf is zero. A quarter turn later the coil lies along the field. No flux passes, but it is changing at its fastest. The emf is at its peak.</p>
+<p>Every half turn the emf changes sign. The current it drives flows back and forth. This is <b>alternating current</b>, AC. A battery gives direct current, DC, which always flows the same way. The outlets in North America deliver AC of 60 Hz. In Europe it is 50 Hz.</p>
+<div class="worked">
+<p><b>Worked problem: a bicycle lamp.</b> A coil of 250 turns with an area of 4.0 cm² turns 25 times each second in a field of 0.35 T. What is the peak emf?</p>
+<p><b>1. Angular speed.</b> $\omega = 2\pi(25\ \text{s}^{-1}) = 157\ \text{rad/s}$.</p>
+<p><b>2. Area.</b> $4.0\ \text{cm}^2 = 4.0 \times 10^{-4}\ \text{m}^2$.</p>
+<p><b>3. Peak.</b> $NBA\omega = (250)(0.35\ \text{T})(4.0 \times 10^{-4}\ \text{m}^2)(157\ \text{rad/s}) = 5.5\ \text{V}$.</p>
+</div>
+
+<h2>A motor is a generator too</h2>
+<p>Send a current through the coil, and it turns: a motor. But a coil that turns in a field has an induced emf, whoever turns it. In a motor this <b>back emf</b> works against the battery. The current is</p>
+<p>$$I = \frac{V - \text{back emf}}{R}$$</p>
+<p>At the start the coil is at rest, there is no back emf, and the current is large. That is why the lights may dim for a moment when a refrigerator starts. As the motor speeds up, the back emf grows and the current drops.</p>
+<table class="compare">
+<thead><tr><th></th><th>Generator</th><th>Motor</th></tr></thead>
+<tbody>
+<tr><th>Energy in</th><td>Motion</td><td>Electrical</td></tr>
+<tr><th>Energy out</th><td>Electrical</td><td>Motion</td></tr>
+<tr><th>Lenz's law shows up as</th><td>a force that makes it hard to turn</td><td>a back emf that limits the current</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using turns per second for ω.</b> Multiply by 2π.</li>
+<li><b>Peak emf at peak flux.</b> They are a quarter turn apart.</li>
+<li><b>Free electricity.</b> If a current flows, something has to push.</li>
+<li><b>The full field for a wing or a car.</b> Just the part at right angles to the motion and the wing counts.</li>
+</ul>

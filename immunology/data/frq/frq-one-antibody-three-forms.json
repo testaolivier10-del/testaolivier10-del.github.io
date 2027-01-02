@@ -1,0 +1,186 @@
+{
+ "id": "frq-one-antibody-three-forms",
+ "type": "problem",
+ "points": 9,
+ "title": "One antibody, three forms",
+ "units": [
+  "antibodies-complement"
+ ],
+ "topics": [
+  "antibody-structure",
+  "affinity-avidity",
+  "antibody-isotypes",
+  "antibody-effector-functions"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An antibody against a mold protein",
+  "invented": true,
+  "text": "An IgG antibody binds a protein that covers the spores of a mold. The lab tests the whole antibody and two pieces of it. It measures the <i>K</i><sub>d</sub> for the free protein, the concentration that gives half of the maximum binding to whole spores, and how many spores macrophages take up.",
+  "table": {
+   "caption": "Three forms of one antibody (invented data for practice)",
+   "cols": [
+    "Form",
+    "Mass (kDa)",
+    "<i>K</i><sub>d</sub>, free protein (nM)",
+    "Half of the maximum on spores (nM)",
+    "Spores taken up (% of whole IgG)"
+   ],
+   "rows": [
+    [
+     "whole IgG",
+     "150",
+     "8",
+     "0.2",
+     "100"
+    ],
+    [
+     "piece made by pepsin",
+     "100",
+     "8",
+     "0.2",
+     "4"
+    ],
+    [
+     "piece made by papain",
+     "50",
+     "8",
+     "8",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many binding sites does each of the two pieces have? Explain from the place where each enzyme cuts.",
+   "rubric": [
+    {
+     "point": "Pepsin piece: 2. The cut is below the disulfide bonds of the hinge, so both arms stay joined.",
+     "accept": [
+      "F(ab′)<sub>2</sub>, two arms held by the hinge bonds"
+     ]
+    },
+    {
+     "point": "Papain piece: 1. The cut is above these bonds, so each arm comes free.",
+     "accept": [
+      "Fab, a single arm"
+     ]
+    }
+   ],
+   "sample": "The pepsin piece has two binding sites, because pepsin cuts below the hinge disulfide bonds and leaves the arms joined. The papain piece has one, because papain cuts above these bonds and sets each arm free."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Free protein is present at 2 nM. What percentage of the binding sites is filled? Does the answer differ between the three forms?",
+   "rubric": [
+    {
+     "point": "2/(2 + 8) = 0.20, so 20%.",
+     "accept": [
+      "20%"
+     ]
+    },
+    {
+     "point": "It is the same for the three forms, because the <i>K</i><sub>d</sub> is the same (the binding sites are identical).",
+     "accept": [
+      "no difference, same affinity"
+     ]
+    }
+   ],
+   "sample": "The share filled is 2/(2 + 8) = 0.20, or 20%. It is the same for the three forms, because each site is identical and has a <i>K</i><sub>d</sub> of 8 nM.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "bound",
+        "args": [
+         2,
+         8
+        ]
+       }
+      ]
+     },
+     "unit": "%",
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "You divided 2 by 8. The free protein also belongs in the bottom: 2/(2 + 8)."
+      },
+      {
+       "value": 80,
+       "why": "That is the empty share. Put the free protein on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "On spores, the pepsin piece binds at a concentration 40 times lower than the papain piece. Name the reason and explain it.",
+   "rubric": [
+    {
+     "point": "Avidity (two sites holding at once), not a higher affinity.",
+     "accept": [
+      "it is bivalent and the papain piece is monovalent"
+     ]
+    },
+    {
+     "point": "The spore shows many copies close together, so when one arm lets go the other still holds and the first binds again.",
+     "accept": [
+      "both arms must be off at the same moment for the piece to leave"
+     ]
+    }
+   ],
+   "sample": "The reason is avidity. The spore carries many copies of the protein close together, so the pepsin piece can hold on with both arms. When one arm lets go, the other still holds, and the loose arm soon binds again. The papain piece has one arm and is gone when it lets go."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The pepsin piece binds spores as well as the whole IgG, but macrophages take up hardly any of these spores. Explain.",
+   "rubric": [
+    {
+     "point": "The pepsin piece has no Fc region (stem).",
+     "accept": [
+      "pepsin destroys the stem"
+     ]
+    },
+    {
+     "point": "Macrophages hold coated targets with Fc receptors, which bind the stem.",
+     "accept": [
+      "without a stem there is no handle or signal for the macrophage"
+     ]
+    }
+   ],
+   "sample": "Pepsin has removed the Fc region. Macrophages take up coated spores by holding the stems of the antibodies with their Fc receptors. The piece still coats the spore but offers no stem."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The same variable regions are built into an IgM. What do you predict for its <i>K</i><sub>d</sub> per site with the free protein?",
+   "rubric": [
+    {
+     "point": "About 8 nM, unchanged, because affinity depends on the variable regions.",
+     "accept": [
+      "the same as for the IgG"
+     ]
+    }
+   ],
+   "sample": "It should stay near 8 nM. The affinity of a site depends on the variable regions, and these are the same. What would rise is the avidity for spores."
+  }
+ ]
+}

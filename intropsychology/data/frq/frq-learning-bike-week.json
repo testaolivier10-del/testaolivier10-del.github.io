@@ -1,0 +1,196 @@
+{
+ "id": "frq-learning-bike-week",
+ "type": "problem",
+ "points": 10,
+ "title": "Getting students onto bikes",
+ "units": [
+  "learning"
+ ],
+ "topics": [
+  "reinforcement-schedules",
+  "observational-learning",
+  "biology-cognition-learning"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three dorms, one parking problem",
+  "invented": true,
+  "text": "A college wants more students to ride bikes to class. It tries three plans in three dorms for eight weeks. In dorm A, each ride earns a ticket worth one dollar. In dorm B, each ride is entered in a draw, and on average one ride in ten wins ten dollars. In dorm C, well-liked students ride each day and tell others in the dining hall how much time they save. Then all payments and talks stop. The table gives the rides per 100 students a day.",
+  "table": {
+   "caption": "Bike rides per 100 students a day (invented data for practice)",
+   "cols": [
+    "Dorm",
+    "Before",
+    "Week 8",
+    "Four weeks after the end"
+   ],
+   "rows": [
+    [
+     "A: one dollar for each ride",
+     "20",
+     "50",
+     "22"
+    ],
+    [
+     "B: one ride in ten wins on average",
+     "20",
+     "48",
+     "36"
+    ],
+    [
+     "C: students as models",
+     "20",
+     "40",
+     "34"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the schedule of reinforcement in dorm A and in dorm B.",
+   "rubric": [
+    {
+     "point": "A: continuous reinforcement.",
+     "accept": [
+      "each ride is paid"
+     ]
+    },
+    {
+     "point": "B: variable-ratio (a kind of partial reinforcement).",
+     "accept": [
+      "variable ratio",
+      "VR 10"
+     ]
+    }
+   ],
+   "sample": "In dorm A each ride pays, so it is continuous reinforcement. In dorm B the number of rides before a win changes around an average of ten. This is a variable-ratio schedule."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the gain that dorm B had made by week 8 was still there four weeks after the end? Compare it with dorm A.",
+   "rubric": [
+    {
+     "point": "B gained 28 rides and kept 16: 16/28 = 57%.",
+     "accept": [
+      "about 57 percent"
+     ]
+    },
+    {
+     "point": "A gained 30 and kept 2: about 7%, so B kept far more.",
+     "accept": [
+      "2/30",
+      "6.7%"
+     ]
+    }
+   ],
+   "sample": "Dorm B rose from 20 to 48, a gain of 28. Four weeks after the end it had 36, so 16 were left: $16/28 = 57\\%$. Dorm A had gained 30 and kept 2, about 7%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       16,
+       28
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         36,
+         48
+        ]
+       },
+       "why": "You compared all the rides. The gain is what lies above the 20 rides of the start: 16 of 28."
+      },
+      {
+       "value": 16,
+       "why": "That is the number of rides kept. Divide it by the gain of 28."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain the difference between A and B with an idea from this chapter.",
+   "rubric": [
+    {
+     "point": "The partial reinforcement effect: behavior that was paid only some of the time lasts longer after the payoff ends.",
+     "accept": [
+      "partial reinforcement extinction effect",
+      "resistance to extinction"
+     ]
+    },
+    {
+     "point": "In B, rides without a win were normal, so the end was hard to notice. In A, the first unpaid ride was a clear change.",
+     "accept": [
+      "students in B were used to unpaid rides"
+     ]
+    }
+   ],
+   "sample": "This is the partial reinforcement effect. In dorm B most rides had never paid, so a ride without a win was nothing new. In dorm A each ride had paid, and the end was obvious at once."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Some students in dorm A already loved cycling. After the end they ride less than before the plan. Name the effect, and explain why dorm C runs less risk of it.",
+   "rubric": [
+    {
+     "point": "The overjustification effect: an expected reward for something they enjoyed lowered their interest.",
+     "accept": [
+      "extrinsic reward undermined intrinsic motivation"
+     ]
+    },
+    {
+     "point": "In C nobody was paid. Students saw others gain from cycling, so their reasons lay in the cycling itself.",
+     "accept": [
+      "vicarious reinforcement instead of payment",
+      "no expected reward from outside"
+     ]
+    }
+   ],
+   "sample": "This is the overjustification effect. They had cycled for pleasure and came to see the dollar as the reason, so without it the reason was gone. In dorm C no payment was offered. The models showed that cycling itself pays off by saving time."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The college concludes that dorm B had the best plan. Give one weakness of the design and one way to repair it.",
+   "rubric": [
+    {
+     "point": "A real weakness: one dorm for each plan, so dorms and plans cannot be told apart; or the plans were not assigned at random; or there was no dorm without a plan.",
+     "accept": [
+      "dorm B may be farther from campus",
+      "no control group",
+      "confounded"
+     ]
+    },
+    {
+     "point": "A repair that fits: several dorms for each plan, chosen at random, with some dorms that get no plan.",
+     "accept": [
+      "random assignment of dorms",
+      "add a control dorm"
+     ]
+    }
+   ],
+   "sample": "Each plan was tried in one dorm. If dorm B lies farther from campus, its students may have had more reason to go on cycling. The college should use several dorms for each plan, choose them at random and leave some without a plan."
+  }
+ ]
+}

@@ -143,8 +143,30 @@ storage `genetics_`), with Organic Chemistry's three tests instead of AP® exams
 `docs/genetics-dependency-map.json`; open points: `docs/genetics-needs-author.md`; reviews: `docs/genetics-reviews/`.
 Live since 2026-12-16 (owner's word): registered `live`, migration `2026-12e-genetics.sql` applied to the live
 database that day as Supabase migration `2026_12e_genetics` (its header still reads NOT APPLIED, as every applied
-migration's does). Premium on sale since 2026-12-16 (spec section 8: Polar products, Worker setting and the flag all done). Out of the sitemap (`scripts/sitemap-hold.json`) and out of the ChatGPT app (`docs/chatgpt-app.md`).
+migration's does). Premium on sale since 2026-12-16 (spec section 8: Polar products, Worker setting and the flag all done). Out of the sitemap (`scripts/sitemap-hold.json`).
 Topic 8.5 `phage-genetics` is not written: see `docs/genetics-needs-author.md`.
+
+## Biochemistry, Microbiology, Cell and Molecular Biology (college, started 2026-12-27)
+
+`docs/college-bio-courses.md` is the status file for all three (owner brief, how a course is forked and registered, next
+steps); read it first. All 264 topics and nine tools (`docs/college-bio-tools.md`) are written; reviews in `docs/college-bio-reviews/`. Specs: `docs/<key>-spec.md`. Live and on sale since 2026-12-27 (launch record there); in the sitemap since 2026-12-28, out of the ChatGPT app. Eight tools each since 2026-12-28 (`docs/college-bio-tools.md`, "Round two").
+
+## General Chemistry, College Physics, Evolution (college, started 2026-12-27)
+
+`docs/college-science-courses.md` is the status file for all three (owner brief, status, what launch needs); read it first. Live and on sale since
+2026-12-28 (launch record there); out of the sitemap. Tools: `docs/college-science-tools.md`; writing rules:
+`docs/college-science-author.md`; open points: `docs/college-science-needs-author.md`; reviews: `docs/college-science-reviews/`.
+
+## General Biology, Biostatistics, Human Physiology, Ecology, Immunology (college, started 2026-12-28)
+
+`docs/college-courses-3.md` is the status file for all five (owner brief, status, what is left); read it first. Written, read twice and source checked, 34 tools built and reviewed
+(2026-12-31, `docs/college-courses-3-tools.md`); live and on sale since 2027-01-01 (launch record there); out of the sitemap. See every page with `scripts/trial-college-3.sh`. Author and reader briefs:
+`docs/college-courses-3-author.md`, `docs/college-courses-3-reviewer.md`; reviews: `docs/college-courses-3-reviews/`.
+
+## Calculus, Introductory Psychology, Sociology, Developmental Psychology, Nutrition (college, started 2026-12-30)
+
+`docs/college-courses-4.md` is the status file for all five; read it first. Written and read twice, 34 tools built and reviewed (2026-12-30, `docs/college-courses-4-tools.md`); live and on sale since 2027-01-01 (launch record there); out of the sitemap. Keys `collegecalculus` and
+`intropsychology`: `calculus/` and `psychology/` are the AP® courses. Author brief: `docs/college-courses-4-author.md`.
 
 ## AI FRQ grader (AP® courses)
 
@@ -264,6 +286,11 @@ the concept; no blocks or bare charts), what is done (Country A drawn as a count
 
 `docs/econ-art.md`: the shared drawn town (`assets/course/econ-art.js`) used by the economics tools and five others.
 
+## The look of the tools (2026-12-27)
+
+`docs/scene-fx.md` is the status file: the owner's ask (better visuals and motion, same tools), `assets/course/scene-fx.js`,
+the people (drawn flat since 2027-01-01, `scripts/people/drawn/`; only the EMT patients are rendered), the rendered animals (`scripts/scene-art/`) and which tools are redrawn.
+
 ## Database backups
 
 `docs/backups.md` is the status file: the nightly copy the Worker makes itself (`worker/src/backup.js`, its own
@@ -283,6 +310,10 @@ or the deploy fails.
 
 `docs/site-health.md` is the status file: why Google indexes slowly, the sitemap rules (no Premium stubs, `<lastmod>`
 from page text in `scripts/sitemap-dates.json`), cache headers, plan limits and the owner's open steps.
+
+## Free Anki decks (2026-12-24)
+
+`docs/anki-decks.md` is the status file: the decks in `anki/`, `scripts/anki/build.py` and `pages.py`, and when to rerun them.
 
 ## Study reminders
 

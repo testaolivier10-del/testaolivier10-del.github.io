@@ -489,6 +489,33 @@
      }
     ]
    }
+  },
+  {
+   "id": "stat-random-variables-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "random-variables",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A game pays 10 dollars with probability 0.2, 3 dollars with probability 0.5, and nothing otherwise. It costs 4 dollars to play. What is the expected net gain per game, in dollars?",
+   "numeric": {
+    "answer": -0.5,
+    "kind": "stat",
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is the expected payout. Subtract the 4 dollars paid to play."
+     },
+     {
+      "value": 0.3333,
+      "why": "Weight each payout by its probability; do not average the three payouts equally."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Expected payout: $10(0.2) + 3(0.5) + 0(0.3) = 3.5$. Subtract the 4 dollar cost: $-0.5$ dollars per game."
+   }
   }
  ]
 }

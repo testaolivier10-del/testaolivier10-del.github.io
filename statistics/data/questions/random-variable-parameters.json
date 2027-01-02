@@ -520,6 +520,37 @@
      }
     ]
    }
+  },
+  {
+   "id": "stat-random-variable-parameters-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "random-variable-parameters",
+   "practice": "3.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$X$ and $Y$ are independent with standard deviations 6 and 8. What is the standard deviation of $X - Y$?",
+   "numeric": {
+    "answer": 10,
+    "kind": "stat",
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Standard deviations do not subtract. Add the variances, then take the square root."
+     },
+     {
+      "value": 14,
+      "why": "Add the variances, not the standard deviations."
+     },
+     {
+      "value": 5.2915,
+      "why": "Variances add even when the variables are subtracted, because both add uncertainty."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Variances add for independent variables, even for a difference: $36 + 64 = 100$, and $\\sqrt{100} = 10$."
+   }
   }
  ]
 }

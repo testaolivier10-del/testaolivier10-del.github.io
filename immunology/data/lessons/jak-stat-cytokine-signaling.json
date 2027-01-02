@@ -1,0 +1,76 @@
+{
+ "topic": "jak-stat-cytokine-signaling",
+ "hook": "Give a T cell IL-2, and within 15 minutes a protein that was idling in its cytoplasm is sitting on its DNA. There is no long relay in between. Two kinds of protein do the whole job.",
+ "prereq": [
+  {
+   "q": "What do the receptors for IL-2, IL-4 and IL-7 share?",
+   "options": [
+    "The common gamma chain",
+    "The cytokine that binds them",
+    "The same alpha chain"
+   ],
+   "correct": 0,
+   "why": "One chain appears in all of them.",
+   "review": "cytokines-receptors"
+  },
+  {
+   "q": "What decides whether a cell responds to a cytokine?",
+   "options": [
+    "Whether it carries the receptor",
+    "Whether it has the cytokine gene",
+    "Whether it has met the cytokine before"
+   ],
+   "correct": 0,
+   "why": "No receptor, no response.",
+   "review": "cytokines-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "jak-stat-steps",
+  "caption": "Yellow P marks are phosphate groups. The cytokine never enters the cell."
+ },
+ "chain": [
+  {
+   "cause": "A cytokine pulls two receptor chains together",
+   "effect": "the JAKs on their inner ends come close and switch each other on"
+  },
+  {
+   "cause": "JAKs add phosphates to the receptor tails",
+   "effect": "STATs find a place to dock"
+  },
+  {
+   "cause": "Each STAT receives a phosphate and lets go",
+   "effect": "two of them pair up and enter the nucleus"
+  },
+  {
+   "cause": "The pair binds DNA",
+   "effect": "the genes of the response are read, and so is the gene for SOCS"
+  },
+  {
+   "cause": "SOCS blocks the JAKs",
+   "effect": "the signal fades"
+  }
+ ],
+ "ideas": [
+  "Four JAKs: JAK1, JAK2, JAK3, TYK2. Each receptor uses its own pair.",
+  "Seven STATs. Which one docks sets which genes are read.",
+  "JAK3 works with the common gamma chain, so losing either has nearly the same effect.",
+  "SOCS is a brake made by the signal itself: negative feedback.",
+  "JAK inhibitors weaken many cytokines at once."
+ ],
+ "misconception": {
+  "wrong": "The cytokine travels into the nucleus and switches the genes on.",
+  "right": "The cytokine stays outside. A STAT with a phosphate makes the trip."
+ },
+ "check": [
+  "imm-jak-stat-cytokine-signaling-1",
+  "imm-jak-stat-cytokine-signaling-2",
+  "imm-jak-stat-cytokine-signaling-4",
+  "imm-jak-stat-cytokine-signaling-6",
+  "imm-jak-stat-cytokine-signaling-9",
+  "imm-jak-stat-cytokine-signaling-10",
+  "imm-jak-stat-cytokine-signaling-15",
+  "imm-jak-stat-cytokine-signaling-17"
+ ],
+ "summary": "In the JAK-STAT pathway a cytokine brings two receptor chains together. The JAKs on their inner ends add phosphates to each other and to the receptor, STATs dock and receive a phosphate, pair up, enter the nucleus and switch genes on. Different receptors use different JAKs and STATs. SOCS proteins end the signal. Losing a part, or having one stuck on, causes disease, and drugs that block JAKs calm inflammation."
+}

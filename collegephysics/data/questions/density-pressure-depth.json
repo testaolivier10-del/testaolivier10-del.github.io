@@ -1,0 +1,929 @@
+{
+ "stimuli": {
+  "density-pressure-depth-s1": {
+   "kind": "quantitative",
+   "title": "Who sinks into the snow?",
+   "text": "Soft snow gives way when the pressure on it goes above about 6.0 kPa. The table gives the mass of three walkers and the total area of the feet that carry them while they stand.",
+   "invented": true,
+   "table": {
+    "caption": "Three walkers (invented data for practice)",
+    "cols": [
+     "Walker",
+     "Mass (kg)",
+     "Total area of the feet (cm²)"
+    ],
+    "rows": [
+     [
+      "Lynx",
+      "11.0",
+      "420"
+     ],
+     [
+      "Coyote",
+      "13.0",
+      "190"
+     ],
+     [
+      "Hiker in boots",
+      "72.0",
+      "430"
+     ]
+    ]
+   }
+  },
+  "density-pressure-depth-s2": {
+   "kind": "visual",
+   "title": "Blood pressure from head to toe",
+   "text": "In a person who stands still, the average pressure in the large arteries at the level of the heart is 13.0 kPa above the pressure of the air. Treat the blood in the arteries as a fluid at rest with a density of 1060 kg/m³.",
+   "invented": true,
+   "figure": "density-pressure-depth-body"
+  },
+  "density-pressure-depth-s3": {
+   "kind": "visual",
+   "title": "Oil on top of water",
+   "text": "A tank at a repair shop holds a layer of waste oil (870 kg/m³) 0.40 m deep on 0.30 m of water (1000 kg/m³). The graph shows the pressure that the liquids add to that of the air.",
+   "invented": true,
+   "figure": "density-pressure-depth-layers"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-density-pressure-depth-1",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A swimmer hangs still under water. In which direction does the water push on the skin?",
+   "options": [
+    "Straight down at each place",
+    "At a right angle to the skin at each place",
+    "Straight up at each place",
+    "Along the skin at each place"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pressure is a scalar. The force it causes is perpendicular to the surface.",
+    "options": [
+     "Water pushes up on the feet and sideways on the ribs as well.",
+     "Right: a fluid at rest pushes straight into any surface, whichever way it faces.",
+     "The sum of all the pushes points up. Each push does not.",
+     "A fluid at rest cannot drag along a surface."
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-2",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What pressure does the lynx put on the snow, in kPa?",
+   "stimulus": "density-pressure-depth-s1",
+   "why": {
+    "correct": "$P = \\frac{F}{A} = \\frac{mg}{A} = \\frac{(11.0\\text{ kg})(9.80\\text{ m/s}^2)}{0.0420\\text{ m}^2} = 2570\\text{ Pa} = 2.57\\text{ kPa}$. The snow holds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          11.0,
+          9.8
+         ]
+        },
+        0.042
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kPa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          11.0,
+          0.042
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Pressure needs the weight, mg, not the mass."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            11.0,
+            9.8
+           ]
+          },
+          4.2
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "There are 10,000 cm² in 1 m², so 420 cm² = 0.0420 m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-3",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the three sink in?",
+   "stimulus": "density-pressure-depth-s1",
+   "options": [
+    "The coyote and the hiker",
+    "The hiker, but not the coyote",
+    "The coyote, but not the hiker",
+    "The lynx, the coyote and the hiker"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Weight and area both count. Wide paws let the lynx hunt where the coyote cannot.",
+    "options": [
+     "Right: they press with 6.7 kPa and 16.4 kPa. The lynx stays below 6.0 kPa.",
+     "The coyote presses with (13.0)(9.80)/0.0190 = 6.7 kPa, just over the limit.",
+     "The hiker has the feet of the lynx and over six times its weight.",
+     "The lynx presses with 2.6 kPa."
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-4",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What total area of snowshoes does the hiker need to stay at 4.0 kPa, in m²?",
+   "stimulus": "density-pressure-depth-s1",
+   "why": {
+    "correct": "$A = \\frac{F}{P} = \\frac{(72.0\\text{ kg})(9.80\\text{ m/s}^2)}{4000\\text{ Pa}} = 0.176\\text{ m}^2$, about four times the area of the boots."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        72.0,
+        9.8
+       ]
+      },
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "m²",
+    "rel": 0.0234,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          72.0,
+          9.8
+         ]
+        },
+        4
+       ]
+      },
+      "why": "A kilopascal is 1000 Pa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-5",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much is the pressure in the feet higher than at the heart, in kPa?",
+   "stimulus": "density-pressure-depth-s2",
+   "why": {
+    "correct": "$\\Delta P = \\rho g h = (1060\\text{ kg/m}^3)(9.80\\text{ m/s}^2)(1.25\\text{ m}) = 1.30 \\times 10^4\\text{ Pa} = 13.0\\text{ kPa}$. The pressure in the feet is twice that at the heart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1060,
+          9.8
+         ]
+        },
+        1.25
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kPa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1060,
+            9.8
+           ]
+          },
+          1.65
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The height difference between heart and feet is 1.25 m."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1060,
+          1.25
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Multiply by g as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-6",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An astronaut faints if the pressure in the head falls to 3.0 kPa. In a rocket, the seat gives an upward acceleration, so that g is in effect larger. At how many times g does this happen, sitting upright, with the same 13.0 kPa at the heart?",
+   "stimulus": "density-pressure-depth-s2",
+   "why": {
+    "correct": "The drop from heart to head may be 10.0 kPa: $\\rho g_{eff}h = 10{,}000\\text{ Pa}$, so $g_{eff} = \\frac{10{,}000\\text{ Pa}}{(1060\\text{ kg/m}^3)(0.40\\text{ m})} = 23.6\\text{ m/s}^2 = 2.4g$. So astronauts lie on their backs at launch."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          13.0,
+          3.0
+         ]
+        },
+        1000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1060,
+          9.8
+         ]
+        },
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          13.0,
+          1000
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1060,
+            9.8
+           ]
+          },
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "The pressure in the head falls to 3.0 kPa, not to zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-7",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The person lies down flat. What happens to the pressure in the feet?",
+   "stimulus": "density-pressure-depth-s2",
+   "options": [
+    "It falls to about the pressure at the heart",
+    "It rises, because the blood flows to the feet",
+    "It stays the same, because the blood is the same",
+    "It falls to zero, because gravity no longer acts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Swollen feet get better when you put them up.",
+    "options": [
+     "Right: heart and feet are now at the same height, so ρgh is zero.",
+     "Lying down takes away the column of blood above the feet.",
+     "The pressure depends on the height difference, and that is gone.",
+     "Gravity acts as before. The heart still keeps up its 13.0 kPa."
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-8",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the pressure that the two liquids cause at the bottom of the tank, in Pa. Then give the number.",
+   "stimulus": "density-pressure-depth-s3",
+   "why": {
+    "correct": "Each layer adds its own $\\rho gh$: $(870)(9.80)(0.40) + (1000)(9.80)(0.30) = 3410\\text{ Pa} + 2940\\text{ Pa} = 6350\\text{ Pa}$."
+   },
+   "setup": {
+    "answer": "870*9.80*0.40 + 1000*9.80*0.30",
+    "mistakes": [
+     {
+      "expr": "1000*9.80*0.70",
+      "why": "The upper layer is oil, with a lower density."
+     },
+     {
+      "expr": "(870+1000)*9.80*0.70",
+      "why": "Each density goes with the depth of its own layer."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           870,
+           9.8
+          ]
+         },
+         0.4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000,
+           9.8
+          ]
+         },
+         0.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "Pa",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-9",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bottom has an area of 0.85 m². With what force do the liquids press on it, in N?",
+   "stimulus": "density-pressure-depth-s3",
+   "why": {
+    "correct": "$F = PA = (6350\\text{ Pa})(0.85\\text{ m}^2) = 5400\\text{ N}$. For a tank with straight walls this is the weight of the two liquids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            870,
+            9.8
+           ]
+          },
+          0.4
+         ]
+        },
+        2940
+       ]
+      },
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              870,
+              9.8
+             ]
+            },
+            0.4
+           ]
+          },
+          2940
+         ]
+        },
+        0.85
+       ]
+      },
+      "why": "Force is pressure times area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-10",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the line on the graph bend at 0.40 m?",
+   "stimulus": "density-pressure-depth-s3",
+   "options": [
+    "The liquid below is deeper, so pressure rises faster with depth",
+    "The liquid below is denser, so pressure rises faster with depth",
+    "The tank is narrower there, so the pressure is larger",
+    "The oil no longer presses on the liquid below it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A straight line on this graph means one liquid of constant density.",
+    "options": [
+     "Within one liquid each meter adds the same amount.",
+     "Right: each meter adds ρg, and ρ goes from 870 to 1000 kg/m³.",
+     "The walls are straight, and the width does not matter anyway.",
+     "It does. The line goes on from 3.4 kPa, it does not start again."
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-11",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lab reports a specific gravity of 1.024 for a urine sample of 60.0 mL. What is the mass of the sample, in g?",
+   "why": {
+    "correct": "The density is 1.024 times that of water: 1.024 g/mL. $m = \\rho V = (1.024\\text{ g/mL})(60.0\\text{ mL}) = 61.4\\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.024,
+      60.0
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60.0,
+        1.024
+       ]
+      },
+      "why": "Mass is density times volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-12",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Weddell seal dives to 450 m in seawater (1025 kg/m³). What is the total pressure on it, in atm? Use 1 atm = 101.3 kPa for the air above.",
+   "why": {
+    "correct": "$P = P_0 + \\rho gh = 1.013 \\times 10^5\\text{ Pa} + (1025\\text{ kg/m}^3)(9.80\\text{ m/s}^2)(450\\text{ m}) = 4.62 \\times 10^6\\text{ Pa}$. Divide by $1.013 \\times 10^5\\text{ Pa}$: 45.6 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1025,
+            9.8
+           ]
+          },
+          450
+         ]
+        },
+        101300
+       ]
+      },
+      101300
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "rel": 0.012,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1025,
+            9.8
+           ]
+          },
+          450
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is in kPa, and the air above is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-13",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person of 70.0 kg has 14.0 kg of body fat with a density of 900 kg/m³. The other tissues have a density of 1100 kg/m³. What is the average density of the body, in kg/m³?",
+   "why": {
+    "correct": "Volumes add: $V = \\frac{14.0\\text{ kg}}{900\\text{ kg/m}^3} + \\frac{56.0\\text{ kg}}{1100\\text{ kg/m}^3} = 0.01556\\text{ m}^3 + 0.05091\\text{ m}^3 = 0.0665\\text{ m}^3$. $\\rho = \\frac{70.0\\text{ kg}}{0.0665\\text{ m}^3} = 1053\\text{ kg/m}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      70.0,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          14.0,
+          900
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          56.0,
+          1100
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg/m³",
+    "rel": 0.004,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          900
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          1100
+         ]
+        }
+       ]
+      },
+      "why": "That averages the densities by mass. Find the two volumes and divide the total mass by the total volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-14",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A hospital room is 5.0 m long, 4.0 m wide and 2.8 m high. What is the mass of the air in it, in kg? Use 1.20 kg/m³.",
+   "why": {
+    "correct": "$V = (5.0\\text{ m})(4.0\\text{ m})(2.8\\text{ m}) = 56\\text{ m}^3$. $m = \\rho V = (1.20\\text{ kg/m}^3)(56\\text{ m}^3) = 67\\text{ kg}$, as much as an adult."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.0,
+          4.0
+         ]
+        },
+        2.8
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5.0,
+            4.0
+           ]
+          },
+          2.8
+         ]
+        },
+        1.2
+       ]
+      },
+      "why": "Mass is density times volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-15",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two dams of the same shape hold back water of the same depth. Behind one, the lake is 1 km long. Behind the other, it is 20 km long. How do the forces on the dams compare?",
+   "options": [
+    "They are equal",
+    "The one with the long lake has 20 times the force",
+    "The one with the long lake has √20 times the force",
+    "The one with the short lake has the larger force"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A dam is thicker at the bottom, because the water presses harder there.",
+    "options": [
+     "Right: the pressure on each part of a dam depends on the depth there, and on nothing farther back.",
+     "The extra water is held up by the ground under it.",
+     "The length of the lake does not enter at all.",
+     "Equal depths give equal pressures."
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-16",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Three open vessels are filled with water to the same depth: a narrow glass, a wide bowl and a vase that gets wider at the top. What is the same for all three? Select all that apply.",
+   "options": [
+    "The force on the bottom",
+    "The weight of the water",
+    "The force on the side walls",
+    "The pressure at the bottom"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The walls of the vase hold up the extra water.",
+    "options": [
+     "Not right: force is pressure times area, and the bottoms differ.",
+     "Not right: they hold different amounts.",
+     "Not right: the walls have different sizes and slopes.",
+     "Right: it depends on depth, density and g, not on the shape."
+    ]
+   }
+  },
+  {
+   "id": "cph-density-pressure-depth-17",
+   "unit": "fluids",
+   "topic": "density-pressure-depth",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You climb from sea level to a mountain hut at 3000 m. Complete the statement about the air.",
+   "why": {
+    "correct": "Liquids barely change their density with depth. Gases do."
+   },
+   "specific": {
+    "frame": "The pressure of the air is ___ at the hut. The reason is that ___. The rule ΔP = ρgh with one value of ρ is ___ for this climb.",
+    "slots": {
+     "a": {
+      "label": "Pressure at the hut",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pressure grows with the amount of fluid above, and there is less above the hut."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "less air lies above you",
+       "the air is moving faster there"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Moving air is not needed to explain it. The weight of the air above is."
+      }
+     },
+     "c": {
+      "label": "Use of ΔP = ρgh",
+      "options": [
+       "just an estimate",
+       "exact"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Air gets thinner as you go up, so ρ is not constant."
+      }
+     }
+    },
+    "model": "The pressure of the air is lower at the hut. The reason is that less air lies above you. The rule ΔP = ρgh with one value of ρ is just an estimate for this climb."
+   }
+  }
+ ]
+}

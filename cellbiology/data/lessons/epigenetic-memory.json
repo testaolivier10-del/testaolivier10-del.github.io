@@ -1,0 +1,72 @@
+{
+ "topic": "epigenetic-memory",
+ "hook": "A calico cat has patches of orange and black fur. All of its cells have the same genes. Early on, each cell silenced one X chromosome, and its descendants never forgot which one.",
+ "prereq": [
+  {
+   "q": "DNA replication leaves each new double strand with what?",
+   "options": [
+    "One old strand and one new strand",
+    "Two new strands",
+    "Two old strands"
+   ],
+   "correct": 0,
+   "why": "That is why a mark on the old strand can guide the marking of the new one.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "What does tightly packed chromatin usually mean for a gene?",
+   "options": [
+    "It is silent",
+    "It is copied faster",
+    "It has been deleted"
+   ],
+   "correct": 0,
+   "why": "Proteins that start transcription cannot reach it easily.",
+   "review": "chromatin-states"
+  }
+ ],
+ "figure": {
+  "figure": "epigenetic-memory-copy",
+  "caption": "The old strand is the pattern for the new one."
+ },
+ "chain": [
+  {
+   "cause": "A promoter gets methyl groups",
+   "effect": "the gene is silent"
+  },
+  {
+   "cause": "The DNA is copied",
+   "effect": "each new double strand has marks on one strand"
+  },
+  {
+   "cause": "DNMT1 finds the half-marked sites",
+   "effect": "it marks the new strand to match"
+  },
+  {
+   "cause": "The cell divides",
+   "effect": "both daughter cells keep the gene silent"
+  }
+ ],
+ "ideas": [
+  "<b>Epigenetic:</b> passed on when cells divide, with no change in the sequence.",
+  "<b>DNA methylation</b> at a promoter usually goes with a silent gene. Most <b>CpG islands</b> carry no methyl groups.",
+  "<b>Maintenance methylation</b> copies the pattern after replication. Block it, and the marks halve with each division.",
+  "<b>X inactivation:</b> random choice in the early embryo, then kept.",
+  "<b>Genomic imprinting:</b> the copy from one parent is silent. The marks are reset in eggs and sperm."
+ ],
+ "misconception": {
+  "wrong": "X inactivation gives a female two kinds of cells because the silent X loses its genes.",
+  "right": "The genes are still there. They are packed away, and the packing is copied at each division."
+ },
+ "check": [
+  "cel-epigenetic-memory-2",
+  "cel-epigenetic-memory-3",
+  "cel-epigenetic-memory-4",
+  "cel-epigenetic-memory-6",
+  "cel-epigenetic-memory-7",
+  "cel-epigenetic-memory-10",
+  "cel-epigenetic-memory-11",
+  "cel-epigenetic-memory-13"
+ ],
+ "summary": "A cell can remember which genes to use. Methyl groups on DNA are copied after each replication because the old strand shows where they were. X inactivation and imprinting use such marks. To test for memory, remove the cause and see if the state stays through many divisions."
+}

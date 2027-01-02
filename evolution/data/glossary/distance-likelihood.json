@@ -1,0 +1,26 @@
+{
+ "distance-matrix": {
+  "def": "A table of how different each pair of taxa is, for example the share of DNA sites that differ or an estimate of the changes per site."
+ },
+ "multiple-hits": {
+  "def": "Two or more changes at the same site. The later ones hide the earlier ones, so the count of differences is lower than the number of changes."
+ },
+ "substitution-model": {
+  "def": "A set of rules that gives the chance of each kind of DNA change over time. The simplest, Jukes-Cantor, treats all changes as equally likely."
+ },
+ "neighbor-joining": {
+  "def": "A quick method that builds a tree from distances by joining pairs step by step, and allows lineages to change at different rates."
+ },
+ "upgma": {
+  "def": "A simple method that joins the two closest groups again and again and averages their distances. It assumes that all lineages change at the same rate."
+ },
+ "maximum-likelihood": {
+  "def": "A method that picks the tree and branch lengths under which the observed data would be most probable."
+ },
+ "bayesian-tree": {
+  "def": "A method that combines the likelihood with prior assumptions and gives a probability for each tree or clade."
+ },
+ "posterior-probability": {
+  "def": "In a Bayesian analysis, the probability of a tree or clade given the data, the model and the prior."
+ }
+}

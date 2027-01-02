@@ -1,0 +1,71 @@
+{
+ "topic": "doppler-effect",
+ "hook": "Close your eyes at the side of a road. You can tell the moment a car passes, because the hum drops. A scanner in a clinic uses the same drop in pitch to measure how fast blood runs through an artery, from outside the body.",
+ "prereq": [
+  {
+   "q": "Sound has v = 343 m/s and f = 1000 Hz. What is λ?",
+   "options": [
+    "0.343 m",
+    "2.9 m",
+    "343 m"
+   ],
+   "correct": 0,
+   "why": "λ = v/f.",
+   "review": "wave-properties"
+  },
+  {
+   "q": "A pipe narrows to half its area. What happens to the speed of the liquid?",
+   "options": [
+    "It doubles",
+    "It is cut in half",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The same volume must pass each second.",
+   "review": "continuity-flow"
+  }
+ ],
+ "figure": {
+  "figure": "doppler-circles",
+  "caption": "The source has moved between one crest and the next, so the crests crowd together ahead of it."
+ },
+ "chain": [
+  {
+   "cause": "A source moves toward you",
+   "effect": "each crest starts closer to you than the one before"
+  },
+  {
+   "cause": "The crests are closer together",
+   "effect": "more of them reach you each second, so the pitch is higher"
+  },
+  {
+   "cause": "Sound meets a change in impedance",
+   "effect": "part of it is reflected as an echo"
+  },
+  {
+   "cause": "The echo comes from moving blood",
+   "effect": "its frequency is shifted, and the shift gives the speed"
+  }
+ ],
+ "ideas": [
+  "<b>Formula:</b> $f' = f\\frac{v \\pm v_o}{v \\mp v_s}$. Choose the signs so that coming together raises $f'$.",
+  "<b>Echo:</b> $d = \\frac{vt}{2}$, since the pulse goes there and back.",
+  "<b>Reflection:</b> large where the impedance changes a lot, such as at air or bone.",
+  "<b>Blood:</b> $\\Delta f = \\frac{2fv\\cos\\theta}{c}$."
+ ],
+ "misconception": {
+  "wrong": "The pitch rises as a siren gets closer and closer.",
+  "right": "At a steady speed straight toward you, the pitch is high but steady. The <i>loudness</i> grows. The pitch drops as the source passes."
+ },
+ "check": [
+  "cph-doppler-effect-1",
+  "cph-doppler-effect-2",
+  "cph-doppler-effect-3",
+  "cph-doppler-effect-6",
+  "cph-doppler-effect-9",
+  "cph-doppler-effect-10",
+  "cph-doppler-effect-13",
+  "cph-doppler-effect-15"
+ ],
+ "summary": "Motion toward each other raises the frequency that is received, and motion apart lowers it. Ultrasound pulses find depths from the time of their echoes, and the echoes come from places where the acoustic impedance changes. The Doppler shift of echoes from red blood cells gives the speed of the blood."
+}

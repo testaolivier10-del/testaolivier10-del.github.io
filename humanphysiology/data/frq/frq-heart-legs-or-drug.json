@@ -1,0 +1,226 @@
+{
+ "id": "frq-heart-legs-or-drug",
+ "type": "problem",
+ "points": 10,
+ "title": "Raised legs or a drug: what made the heart pump more?",
+ "units": [
+  "heart-physiology"
+ ],
+ "topics": [
+  "cardiac-output",
+  "frank-starling",
+  "contractility-afterload",
+  "pressure-volume-loops"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One heart, three conditions",
+  "invented": true,
+  "text": "An invented volunteer lies on a table while ultrasound measures the left ventricle. First at rest, then a minute after both legs are lifted, and later, with the legs down, during an infusion of a drug. The end-systolic pressure-volume line of this heart meets zero pressure at 10 mL.",
+  "table": {
+   "caption": "Left ventricle in three conditions (invented data for practice)",
+   "cols": [
+    "Condition",
+    "Heart rate (beats/min)",
+    "End-diastolic volume (mL)",
+    "End-systolic volume (mL)",
+    "End-systolic pressure (mmHg)"
+   ],
+   "rows": [
+    [
+     "Rest",
+     "70",
+     "124",
+     "54",
+     "96"
+    ],
+    [
+     "Legs lifted",
+     "70",
+     "142",
+     "56",
+     "100"
+    ],
+    [
+     "Drug",
+     "84",
+     "118",
+     "36",
+     "104"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "For the resting heart, find the stroke volume, the ejection fraction and the cardiac output.",
+   "rubric": [
+    {
+     "point": "Stroke volume is 124 − 54 = 70 mL.",
+     "accept": [
+      "70 mL"
+     ]
+    },
+    {
+     "point": "Ejection fraction is 70/124 = 56%.",
+     "accept": [
+      "0.56",
+      "56 to 57%"
+     ]
+    },
+    {
+     "point": "Cardiac output is 70 × 70 = 4900 mL/min = 4.9 L/min.",
+     "accept": [
+      "4.9 L/min",
+      "4900 mL/min"
+     ]
+    }
+   ],
+   "sample": "Stroke volume = 124 − 54 = 70 mL. Ejection fraction = 70/124 = 0.56, or 56%. Cardiac output = 70 beats/min × 70 mL = 4900 mL/min = 4.9 L/min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "cardiacOutput",
+      "args": [
+       70,
+       {
+        "fn": "strokeVolume",
+        "args": [
+         124,
+         54
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "L/min",
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "cardiacOutput",
+        "args": [
+         70,
+         124
+        ]
+       },
+       "why": "That uses the end-diastolic volume. Only the stroke volume, 70 mL, leaves in each beat."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Lifting the legs raised stroke volume. Name the influence on stroke volume that changed most, and explain the effect at the level of the sarcomeres.",
+   "rubric": [
+    {
+     "point": "Preload rose: end-diastolic volume went from 124 to 142 mL as blood moved from the legs toward the heart.",
+     "accept": [
+      "more filling",
+      "higher end-diastolic volume"
+     ]
+    },
+    {
+     "point": "Longer sarcomeres respond more strongly to the same calcium, so more cross-bridges form and the beat is stronger.",
+     "accept": [
+      "length-dependent activation",
+      "higher calcium sensitivity with stretch"
+     ]
+    }
+   ],
+   "sample": "Preload rose. Blood from the legs filled the ventricle more, so the end-diastolic volume went from 124 to 142 mL. The stretched sarcomeres respond more strongly to the same amount of calcium. More cross-bridges form, and stroke volume rises from 70 to 86 mL."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the slope of the end-systolic pressure-volume line at rest, with the legs lifted and with the drug. What do the three slopes say about contractility?",
+   "rubric": [
+    {
+     "point": "Rest: 96/(54 − 10) = 2.2, and legs lifted: 100/(56 − 10) = 2.2 mmHg per mL.",
+     "accept": [
+      "about 2.2 for both"
+     ]
+    },
+    {
+     "point": "Drug: 104/(36 − 10) = 4.0 mmHg per mL.",
+     "accept": [
+      "4.0",
+      "4"
+     ]
+    },
+    {
+     "point": "Contractility did not change when the legs were lifted, and it rose with the drug.",
+     "accept": [
+      "same slope means same strength, steeper means stronger"
+     ]
+    }
+   ],
+   "sample": "The line starts at 10 mL, so slope = pressure/(ESV − 10). Rest: 96/44 = 2.2. Legs lifted: 100/46 = 2.2. Drug: 104/26 = 4.0 mmHg per mL. Lifting the legs left contractility unchanged. The drug raised it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       104,
+       {
+        "fn": "sub",
+        "args": [
+         36,
+         10
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg/mL",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         104,
+         36
+        ]
+       },
+       "why": "The line starts at 10 mL, not at zero. Divide by 36 − 10."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The drug acts on β1 receptors. Explain how it can make the heart beat faster and also contract more strongly.",
+   "rubric": [
+    {
+     "point": "In SA node cells cAMP rises, more inward current flows through HCN and calcium channels, and the drift to threshold is steeper.",
+     "accept": [
+      "steeper pacemaker potential",
+      "the node reaches threshold sooner"
+     ]
+    },
+    {
+     "point": "In muscle cells more calcium enters through L-type channels and more is stored and released, so more cross-bridges form.",
+     "accept": [
+      "more calcium per beat",
+      "phospholamban releases the calcium pump, so the store fills more"
+     ]
+    }
+   ],
+   "sample": "β1 receptors raise cAMP. In the SA node, HCN and calcium channels then carry more inward current, so the pacemaker potential climbs faster and the rate rises. In ventricular muscle, L-type channels let in more calcium and the store takes up and releases more. More calcium reaches troponin, more cross-bridges form and the beat is stronger."
+  }
+ ]
+}

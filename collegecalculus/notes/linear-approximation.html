@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear approximation — Calculus Notes | LevlPrep</title>
+<meta name="description" content="How can you find √49.7 without a calculator? You know √49 = 7 , and you know how steep the square root is there.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/linear-approximation.html">
+<meta property="og:title" content="Linear approximation — Calculus Notes | LevlPrep">
+<meta property="og:description" content="How can you find √49.7 without a calculator? You know √49 = 7 , and you know how steep the square root is there.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/linear-approximation.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/linear-approximation.html#reading",
+      "name": "Linear approximation",
+      "url": "https://levlprep.com/collegecalculus/notes/linear-approximation.html",
+      "description": "How can you find √49.7 without a calculator? You know √49 = 7 , and you know how steep the square root is there.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "linear approximation explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates and approximation",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-applications.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Linear approximation: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/linear-approximation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="linear-approximation" data-unit="derivative-applications">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-applications.html">Rates and approximation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Linear approximation: notes</span></nav>
+<p class="issue">Chapter 7 <i></i> Topic 7.2</p>
+<h1 class="deck bk-title" id="r3Title">Linear <span>approximation</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=linear-approximation">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/linear-approximation.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="linear-approximation">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 7 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/more-derivatives.html"><span class="bk-toc-n">6</span>Implicit, inverse and logarithmic derivatives</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-applications.html"><span class="bk-toc-chap-n">7</span><span><b>Rates and approximation</b><small>4 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-applications"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="related-rates"><a href="related-rates.html"><span class="bk-toc-n">7.1</span>Related rates</a></li><li class="current" data-toc-t="linear-approximation"><a href="#main" aria-current="page"><span class="bk-toc-n">7.2</span>Linear approximation</a><div class="bk-toc-onpage"><p>On this page</p><a href="#curves-are-straight-up-close">Curves are straight up close</a><a href="#too-high-or-too-low">Too high or too low?</a><a href="#short-formulas-for-small-x">Short formulas for small x</a><a href="#when-you-have-no-formula">When you have no formula</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="differentials-error"><a href="differentials-error.html"><span class="bk-toc-n">7.3</span>Differentials and error</a></li><li data-toc-t="growth-decay"><a href="growth-decay.html"><span class="bk-toc-n">7.4</span>Exponential growth and decay</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/graph-behavior.html"><span class="bk-toc-n">8</span>What derivatives say about a graph</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>How can you find <math class="ccl-m"><semantics><mrow><msqrt><mn>49.7</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{49.7}</annotation></semantics></math> without a calculator? You know <math class="ccl-m"><semantics><mrow><msqrt><mn>49</mn></msqrt><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\sqrt{49} = 7</annotation></semantics></math>, and you know how steep the square root is there. For a small step, "start height plus slope times step" is nearly perfect. This is one of the most practical uses of the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a>, and engineers rely on it every day.</p>
+
+<h2 id="curves-are-straight-up-close">Curves are straight up close</h2>
+<p>Zoom in on a smooth curve and it straightens out. The line it turns into is the <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a>.</p>
+<figure id="fig-zoom"  class="ccl-figure"><div class="ccl-figimg" data-fig="linear-approximation-zoom"><img src="../figures/linear-approximation-zoom.svg" alt="Three windows around the point 2, 2 of a parabola with its tangent line. In the widest window the curve clearly bends away from the line. In the narrowest one the two lie on top of each other." width="640" height="384" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The parabola <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{x^2}{2}</annotation></semantics></math> and its tangent line at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2, 2)</annotation></semantics></math>. The last window is twenty times narrower than the first. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So near <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x = a</annotation></semantics></math> you can use the line in place of the curve. Its height at <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(x) = f(a) + f'(a)(x - a)</annotation></semantics></math></p>
+<p>The <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> is the <b><span class="gl" tabindex="0" data-c="linearization">linearization</span></b> of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>. The estimate <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>L</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x) \approx L(x)</annotation></semantics></math> is called the <b><span class="gl" tabindex="0" data-c="linear-approximation">linear approximation</span></b>, or tangent line approximation. The one condition is that <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has a derivative at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</p>
+<p>To use it, choose <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> with care. It should be close to the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> you want, and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(a)</annotation></semantics></math> should be easy to find.</p>
+<div class="worked">
+<p><b>Worked problem: a root.</b> Estimate <math class="ccl-m"><semantics><mrow><mroot><mn>82</mn><mn>4</mn></mroot></mrow><annotation encoding="application/x-tex">\sqrt[4]{82}</annotation></semantics></math>.</p>
+<p><b>1. A good neighbor:</b> <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">a = 81</annotation></semantics></math>, because <math class="ccl-m"><semantics><mrow><mroot><mn>81</mn><mn>4</mn></mroot><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sqrt[4]{81} = 3</annotation></semantics></math>.</p>
+<p><b>2. The slope:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">f(x) = x^{1/4}</annotation></semantics></math> has <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">f'(x) = \frac{1}{4}x^{-3/4}</annotation></semantics></math>. At 81 this is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>27</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>108</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4} \cdot \frac{1}{27} = \frac{1}{108}</annotation></semantics></math>.</p>
+<p><b>3. The line:</b> <math class="ccl-m"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mo>+</mo><mfrac><mn>1</mn><mn>108</mn></mfrac><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>81</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 3 + \frac{1}{108}(x - 81)</annotation></semantics></math>.</p>
+<p><b>4. The estimate:</b> <math class="ccl-m"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mn>82</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(82)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mo>+</mo><mfrac><mn>1</mn><mn>108</mn></mfrac></mrow><annotation encoding="application/x-tex">= 3 + \frac{1}{108}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>3.00926</mn></mrow><annotation encoding="application/x-tex">\approx 3.00926</annotation></semantics></math>. A calculator gives 3.00922.</p>
+</div>
+
+<h2 id="too-high-or-too-low">Too high or too low?</h2>
+<figure id="fig-root"  class="ccl-figure"><div class="ccl-figimg" data-fig="linear-approximation-cube-root"><img src="../figures/linear-approximation-cube-root.svg" alt="The curve of the cube root with its tangent line at the point 8, 2. The line lies above the curve on both sides. Near 8 they can hardly be told apart, and at 18 there is a visible gap." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> This curve bends down from its tangent line, so each estimate is a little too large. The gap grows with the distance from 8. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>If the curve bends down, away from the line, the line is above it and the estimate is too large. Roots and logarithms behave like this. If the curve bends up, as <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> does, the estimate is too small. For the size of the error there is a handy rule of thumb: on a smooth curve, half the step means about a quarter of the error. With <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a = 1</annotation></semantics></math> you can see it exactly. There <math class="ccl-m"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">L(1 + h) = 1 + 2h</annotation></semantics></math>, the true value is <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1 + 2h + h^2</annotation></semantics></math>, and the error is <math class="ccl-m"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h^2</annotation></semantics></math>.</p>
+
+<h2 id="short-formulas-for-small-x">Short formulas for small x</h2>
+<p>The tangent lines at 0 are used so often that they are worth knowing. All of them hold for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> close to 0.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Function</th><th>Height at 0</th><th>Slope at 0</th><th>Estimate</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">(1 + x)^k</annotation></semantics></math></th><td>1</td><td><math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">1 + kx</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></th><td>1</td><td>1</td><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1 + x</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(1 + x)</annotation></semantics></math></th><td>0</td><td>1</td><td><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math></th><td>0</td><td>1</td><td><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math></th><td>1</td><td>0</td><td><math class="ccl-m"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p><math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>≈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x \approx x</annotation></semantics></math> is the <b><span class="gl" tabindex="0" data-c="small-angle-approximation">small-angle approximation</span></b>. Physics uses it for swinging pendulums and for light that passes through a lens. At 0.1 <a class="gl" href="../notes/trig-review.html" data-c="radian">radian</a>, almost 6 degrees, it is off by less than 0.2 percent. It works in radians and not in degrees, because the slope of the sine at 0 is 1 in radians alone.</p>
+<p>The first line of the table explains quick mental arithmetic. A price that goes up by 3% five times is multiplied by <math class="ccl-m"><semantics><mrow><msup><mn>1.03</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">1.03^5</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>1</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mn>0.03</mn></mrow><annotation encoding="application/x-tex">\approx 1 + 5 \cdot 0.03</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1.15</mn></mrow><annotation encoding="application/x-tex">= 1.15</annotation></semantics></math>. The true factor is 1.159. The difference is interest on interest.</p>
+
+<h2 id="when-you-have-no-formula">When you have no formula</h2>
+<div class="worked">
+<p><b>Worked problem: two numbers from a report.</b> At noon a reservoir holds 640 million liters and loses 5 million liters per hour. Estimate the amount at 14:30 and say what could go wrong.</p>
+<p><b>1. Known:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>12</mn><mo stretchy="false">)</mo><mo>=</mo><mn>640</mn></mrow><annotation encoding="application/x-tex">f(12) = 640</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mn>12</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f'(12) = -5</annotation></semantics></math>.</p>
+<p><b>2. Step:</b> <math class="ccl-m"><semantics><mrow><mn>14.5</mn><mo>−</mo><mn>12</mn><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">14.5 - 12 = 2.5</annotation></semantics></math> hours.</p>
+<p><b>3. Estimate:</b> <math class="ccl-m"><semantics><mrow><mn>640</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>⋅</mo><mn>2.5</mn><mo>=</mo><mn>627.5</mn></mrow><annotation encoding="application/x-tex">640 + (-5) \cdot 2.5 = 627.5</annotation></semantics></math> million liters.</p>
+<p><b>4. Trust:</b> the estimate assumes that the rate stays near <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math>. If a valve is opened at 13:00, it is worthless.</p>
+</div>
+<p>That is the honest way to read a tangent line: "if things go on at the present rate". It is a fine answer for a short time and a poor one for a long time.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> as the step.</b> The step is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x - a</annotation></semantics></math>.</li>
+<li><b>Leaving <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> in the slope.</b> Put <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> into <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>. If powers of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> remain, it is not a line.</li>
+<li><b>Losing the sign of the step.</b> To the left of <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> it is negative.</li>
+<li><b>Choosing a poor center.</b> To estimate <math class="ccl-m"><semantics><mrow><msqrt><mn>49.7</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{49.7}</annotation></semantics></math>, 36 is a perfect square too, but it is much too far away.</li>
+<li><b>Using degrees</b> in <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>≈</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x \approx x</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:linear-approximation">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="related-rates.html"><span>&larr; Previous topic</span><b>Related rates</b></a><a class="tb-chapter-link next" href="differentials-error.html"><span>Next topic &rarr;</span><b>Differentials and error</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/linear-approximation.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:linear-approximation">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

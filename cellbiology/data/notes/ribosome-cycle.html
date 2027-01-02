@@ -1,0 +1,58 @@
+<p>Change four bases in front of a bacterial gene and its protein vanishes, although the protein code is untouched. Now change the matching bases in the ribosome's own RNA, and the protein comes back. This pair of experiments shows how a bacterial ribosome knows where to start: it reads the place with its rRNA.</p>
+
+<h2>The parts</h2>
+<p>A ribosome has a small and a large subunit, each made of rRNA and many proteins. They are named by how fast they sink in a centrifuge, in S units: 30S and 50S in bacteria (70S together), 40S and 60S in the cytosol of eukaryotes (80S together). S units do not add up, because shape counts as well as mass.</p>
+<p>The small subunit checks codon against anticodon. The large subunit joins the amino acids. Between them are three places for tRNA: the <b>A site</b> for the newcomer, the <b>P site</b> for the tRNA with the chain, and the <b>E site</b> for the exit.</p>
+
+<h2>Starting is different in bacteria and eukaryotes</h2>
+<figure id="fig-start" data-fig="ribosome-cycle-start"><figcaption>Bacteria mark the start codon itself. Eukaryotes mark the end of the mRNA and search from there.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Bacteria</th><th>Eukaryotes</th></tr></thead>
+<tbody>
+<tr><th>Finding the AUG</th><td>Shine-Dalgarno sequence, 5 to 10 bases before it, pairs with rRNA</td><td>Small subunit binds near the cap and scans</td></tr>
+<tr><th>First amino acid</th><td>Methionine with a formyl group</td><td>Methionine</td></tr>
+<tr><th>Proteins on one mRNA</th><td>Often several, each with its own start</td><td>Usually one</td></tr>
+<tr><th>Helpers</th><td>Three initiation factors</td><td>A dozen or so, among them eIF4E on the cap and eIF2 with the first tRNA</td></tr>
+</tbody>
+</table>
+<p>A scanning subunit does not take just any AUG. An A or G three bases before it and a G right after it make it a good one. An AUG in poor surroundings is often passed by. A few mRNAs, many of them from viruses, let ribosomes in at an <b>internal ribosome entry site</b> and need no cap.</p>
+<div class="worked">
+<p><b>Worked problem: predict the start.</b> A eukaryotic mRNA begins: cap, 40 bases, AUG in poor surroundings, 30 bases, AUG in good surroundings, coding part. Where do ribosomes start, and what if the cap is missing?</p>
+<p><b>1. Get on.</b> The small subunit binds at the cap and scans toward the 3′ end.</p>
+<p><b>2. First AUG.</b> Poor surroundings: most subunits pass it, and some start there.</p>
+<p><b>3. Second AUG.</b> Good surroundings: most of the rest start here. So the second AUG gives most of the protein.</p>
+<p><b>4. Without a cap,</b> few subunits get on at all, and little protein is made from either AUG.</p>
+</div>
+
+<h2>Elongation: one round for each amino acid</h2>
+<figure id="fig-round" data-fig="ribosome-cycle-elongation"><figcaption>The beads are amino acids. Each round adds one and moves the ribosome by one codon.</figcaption></figure>
+<ol>
+<li><b>Bring.</b> An elongation factor (EF-Tu in bacteria) carries a loaded tRNA and GTP to the A site. If the codon and anticodon fit well, GTP is split and the factor leaves. If not, the tRNA usually falls out first.</li>
+<li><b>Join.</b> The <b>peptidyl transferase center</b> moves the whole chain onto the new amino acid. This place is made of rRNA. The ribosome is an RNA enzyme.</li>
+<li><b>Move.</b> A second factor (EF-G in bacteria, eEF2 in eukaryotes) splits another GTP, and the ribosome moves by three bases.</li>
+</ol>
+<p>Bacteria add up to about 20 amino acids per second at 37 °C. Animal cells add about 5 or 6.</p>
+
+<h2>Stopping</h2>
+<p>No usual tRNA fits UAA, UAG or UGA. A <b>release factor</b>, a protein shaped a bit like a tRNA, enters the A site and lets water cut the chain off. The subunits then come apart and can start again.</p>
+
+<h2>Many ribosomes on one mRNA</h2>
+<p>As soon as one ribosome has cleared the start, the next can get on. An mRNA with several ribosomes is a <b>polysome</b>. In a sugar gradient, spun in a centrifuge, polysomes sink farther the more ribosomes they carry.</p>
+<div class="worked">
+<p><b>Worked problem: ribosomes and output.</b> An mRNA has 360 codons. Ribosomes move at 6 codons per second, and a new one starts every 5 seconds. How many ribosomes does it carry, and how many proteins does it give per minute?</p>
+<p><b>1. Time to cross:</b> $\frac{360}{6} = 60$ seconds.</p>
+<p><b>2. Ribosomes on it:</b> one gets on every 5 seconds and stays 60, so $\frac{60}{5} = 12$.</p>
+<p><b>3. Output:</b> one finishes every 5 seconds, so 12 per minute.</p>
+<p><b>4. Which change would help more?</b> If ribosomes moved twice as fast, the output would not change. There would be 6 ribosomes instead of 12, still finishing one every 5 seconds. Starting more often raises the output. That is why cells control translation mostly at the start.</p>
+</div>
+
+<h2>What it costs</h2>
+<p>Loading a tRNA takes the equal of 2 ATP, and each round on the ribosome takes 2 GTP. So each amino acid costs about 4 high-energy phosphates. Protein synthesis is one of the largest bills that a growing cell pays.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Moving the new amino acid onto the chain.</b> The chain moves onto the new amino acid.</li>
+<li><b>Putting the first tRNA into the A site.</b> It is the one that starts in the P site.</li>
+<li><b>Adding S units.</b> 30S and 50S make 70S.</li>
+<li><b>Looking for a Shine-Dalgarno sequence in a human mRNA.</b> Our ribosomes scan from the cap.</li>
+</ul>

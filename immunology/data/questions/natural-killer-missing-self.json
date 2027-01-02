@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "natural-killer-missing-self-s1": {
+   "kind": "quantitative",
+   "title": "Two killers, four targets",
+   "text": "One human tumor cell line is changed in three ways. Each version is mixed with CD8 T cells that recognize a peptide of the tumor, or with NK cells.",
+   "invented": true,
+   "table": {
+    "caption": "Targets killed in four hours (invented data for practice)",
+    "cols": [
+     "Target cells",
+     "Killed by CD8 T cells (%)",
+     "Killed by NK cells (%)"
+    ],
+    "rows": [
+     [
+      "original, with class I",
+      "57",
+      "6"
+     ],
+     [
+      "TAP gene removed",
+      "3",
+      "46"
+     ],
+     [
+      "TAP gene removed, then put back",
+      "54",
+      "7"
+     ],
+     [
+      "original, with much added MICA",
+      "58",
+      "39"
+     ]
+    ]
+   }
+  },
+  "natural-killer-missing-self-s2": {
+   "kind": "quantitative",
+   "title": "Which brake fits which molecule?",
+   "text": "A human cell line has no HLA genes of its own. The lab adds back one HLA molecule at a time. Two pure lines of NK cells, K and N, are tested against each version.",
+   "invented": true,
+   "table": {
+    "caption": "Killing by two lines of NK cells (invented data for practice)",
+    "cols": [
+     "HLA molecule on the target",
+     "Killed by NK line K (%)",
+     "Killed by NK line N (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "53",
+      "48"
+     ],
+     [
+      "HLA-C",
+      "8",
+      "47"
+     ],
+     [
+      "HLA-E with a fitting peptide",
+      "51",
+      "6"
+     ],
+     [
+      "both",
+      "7",
+      "5"
+     ]
+    ]
+   }
+  },
+  "natural-killer-missing-self-s3": {
+   "kind": "quantitative",
+   "title": "Adding it up",
+   "text": "A simple model scores the signals that an NK cell gets from a target. Net score = activating − inhibitory. In this model the NK cell kills if the net score is 10 or more.",
+   "invented": true,
+   "table": {
+    "caption": "Signals from four targets (invented data for practice)",
+    "cols": [
+     "Target",
+     "Activating score",
+     "Inhibitory score"
+    ],
+    "rows": [
+     [
+      "healthy lining cell",
+      "14",
+      "32"
+     ],
+     [
+      "red blood cell",
+      "1",
+      "0"
+     ],
+     [
+      "infected cell that has lost most class I",
+      "25",
+      "5"
+     ],
+     [
+      "stressed tumor cell with class I",
+      "44",
+      "28"
+     ]
+    ]
+   }
+  },
+  "natural-killer-missing-self-s4": {
+   "kind": "quantitative",
+   "title": "Marked with antibody",
+   "text": "NK cells are mixed with tumor cells that carry normal class I. An antibody that binds the tumor is added in different forms.",
+   "invented": true,
+   "table": {
+    "caption": "Killing with and without antibody (invented data for practice)",
+    "cols": [
+     "Added",
+     "Tumor cells killed (%)"
+    ],
+    "rows": [
+     [
+      "no antibody",
+      "7"
+     ],
+     [
+      "whole antibody",
+      "63"
+     ],
+     [
+      "antibody without its Fc region",
+      "8"
+     ],
+     [
+      "whole antibody, and a blocker of CD16 on the NK cells",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-natural-killer-missing-self-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the loss of TAP turn both numbers around?",
+   "stimulus": "natural-killer-missing-self-s1",
+   "options": [
+    "Little class I reaches the surface",
+    "The cells without TAP divide much faster",
+    "The tumor peptide now binds MHC class II",
+    "NK cells recognize the tumor peptide on class I"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "TAP feeds class I with peptides. Without peptides hardly any class I leaves the ER.",
+    "options": [
+     "Right: the T cells lose their target, and the NK cells lose the signal that holds them back.",
+     "Growth over four hours does not explain opposite effects on two killers.",
+     "CD8 T cells and NK cells do not read class II here, and TAP feeds class I.",
+     "Then the original cells would be the ones that they kill."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the purpose of the third row?",
+   "stimulus": "natural-killer-missing-self-s1",
+   "options": [
+    "To show that TAP can kill tumor cells",
+    "To show that NK cells carry the gene for TAP too",
+    "To show that TAP loss caused the change",
+    "To show that class I works without peptides"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding the missing part back is the best check of a cause.",
+    "options": [
+     "TAP is a pump for peptides. These cells die less from NK cells than those without it.",
+     "The change was made in the targets.",
+     "Right: putting the gene back restores both numbers.",
+     "With TAP back, peptides are back too."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The cells in the last row carry normal class I, and yet NK cells kill 39% of them. Why?",
+   "stimulus": "natural-killer-missing-self-s1",
+   "options": [
+    "MICA blocks the peptide, so the T cells do the killing",
+    "A strong activating signal outweighs the brake",
+    "NK cells take MICA for a foreign HLA type and reject it",
+    "MICA removes class I from the surface of the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NK cells weigh signals. No single one decides in all cases.",
+    "options": [
+     "The column is for NK cells, and the T cells kill these targets as before.",
+     "Right: MICA binds NKG2D and tips the balance.",
+     "NK cells do not read HLA types in this way. MICA is a stress ligand.",
+     "The T cells still kill 58%, so class I is present."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does killing by NK cells rise when TAP is removed from the original cells?",
+   "stimulus": "natural-killer-missing-self-s1",
+   "why": {
+    "correct": "$46 - 6 = 40$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      46,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the fall in killing by the CD8 T cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which receptor does NK line K most likely use as its brake?",
+   "stimulus": "natural-killer-missing-self-s2",
+   "options": [
+    "A KIR that binds HLA-C",
+    "A T cell receptor for HLA-C",
+    "NKG2A, which binds HLA-E",
+    "NKG2D, which binds HLA-C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The molecule that protects shows which brake the cell has.",
+    "options": [
+     "Right: HLA-C alone protects the targets from line K.",
+     "NK cells do not carry T cell receptors.",
+     "HLA-E does not protect against line K. It protects against line N.",
+     "NKG2D is an activating receptor and binds stress ligands such as MICA."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tumor loses HLA-C and keeps HLA-E. NK cells of a person are a mixture of cells like K and cells like N. What do you expect?",
+   "stimulus": "natural-killer-missing-self-s2",
+   "options": [
+    "The CD8 T cells are held back by the loss of HLA-C",
+    "The whole mixture attacks, since one molecule is gone",
+    "A part of the NK cells attacks the tumor",
+    "No NK cell attacks, since HLA-E is present"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Since different NK cells carry different brakes, the loss of even one class I molecule can be noticed.",
+    "options": [
+     "T cells are not braked by HLA-C in this test. They may miss peptides shown on it.",
+     "Cells like N are still held back by HLA-E.",
+     "Right: cells like K have lost their brake signal, and cells like N still get theirs.",
+     "HLA-E holds back the cells with NKG2A. Cells like K do not read it."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "HLA-E mostly shows a small piece that is cut from other class I molecules as they are made. Why is this useful for NK cells?",
+   "stimulus": "natural-killer-missing-self-s2",
+   "options": [
+    "One molecule can show the peptides of any virus",
+    "One molecule is enough to start stress in a cell",
+    "One molecule can replace the T cell receptor",
+    "One molecule tells whether the others are being made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "NKG2A reads a summary report.",
+    "options": [
+     "Its groove prefers these few pieces and does not show peptides of all viruses.",
+     "HLA-E reports. It does not cause stress.",
+     "HLA-E is on the target cell. The T cell receptor is on T cells.",
+     "Right: if a virus stops the production of HLA-A, -B and -C, HLA-E lacks its peptide and leaves the surface too."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net score for the infected cell?",
+   "stimulus": "natural-killer-missing-self-s3",
+   "why": {
+    "correct": "$25 - 5 = 20$, which is above 10, so the cell is killed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "You added the two scores. The inhibitory score counts against killing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which targets does the NK cell kill in this model? Select all that apply.",
+   "stimulus": "natural-killer-missing-self-s3",
+   "options": [
+    "Healthy lining cell",
+    "Red blood cell",
+    "Infected cell that has lost most class I",
+    "Stressed tumor cell with class I"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Work out each net score, then compare with 10.",
+    "options": [
+     "14 − 32 = −18, far below 10.",
+     "1 − 0 = 1, below 10.",
+     "25 − 5 = 20.",
+     "44 − 28 = 16. The strong activating signal wins."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mature human red blood cells have hardly any class I. Why do NK cells spare them?",
+   "stimulus": "natural-killer-missing-self-s3",
+   "options": [
+    "They carry a very strong inhibitory signal",
+    "They are killed, but replaced too fast to notice",
+    "They are too small for an NK cell to touch",
+    "They give almost no activating signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Missing self makes killing easier. It still takes an activating signal.",
+    "options": [
+     "Their inhibitory score is 0.",
+     "Red blood cells live about 120 days, so they are not being killed in this way.",
+     "NK cells meet them in the blood all the time.",
+     "Right: a missing brake does not move a car if nobody presses the gas pedal."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the inhibitory receptors, so the inhibitory score of each target becomes 0. Which warning does the model give?",
+   "stimulus": "natural-killer-missing-self-s3",
+   "options": [
+    "The infected cell now drops below 10 and is spared",
+    "The healthy lining cell now reaches 14 and is killed",
+    "The red blood cell now reaches 10 and is killed",
+    "The tumor cell now drops below 10 and is spared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take the brake off, and it comes off for all cells. Drugs of this kind are being tested against cancer.",
+    "options": [
+     "Its net score rises from 20 to 25.",
+     "Right: a brake protects healthy cells as well, so side effects are possible.",
+     "Its score stays at 1, because it has no activating signal to speak of.",
+     "Its net score rises from 16 to 44."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the antibody lead to killing?",
+   "stimulus": "natural-killer-missing-self-s4",
+   "options": [
+    "Its Fc region binds CD16 on the NK cell",
+    "Its arms bind the NK cell and the tumor at once",
+    "Its Fc region kills the tumor cell directly",
+    "Its arms cover class I, so self is missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is antibody-dependent killing, ADCC, from the topic on antibody functions.",
+    "options": [
+     "Right: without the Fc region or with CD16 blocked, the effect is gone.",
+     "Both arms bind the tumor. The Fc region is the part that the NK cell holds.",
+     "Then blocking CD16 on the NK cell would make no difference.",
+     "The antibody without Fc has the same arms and does nothing here."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the whole antibody raise killing compared with no antibody?",
+   "stimulus": "natural-killer-missing-self-s4",
+   "why": {
+    "correct": "$\\frac{63}{7} = 9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      63,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "That is the difference in percentage points. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect from T cells without CD16 in place of the NK cells, if their receptors do not recognize the tumor?",
+   "stimulus": "natural-killer-missing-self-s4",
+   "options": [
+    "About 63% killed, with or without antibody",
+    "About 7% killed, with or without antibody",
+    "About 63% killed with antibody, 7% without",
+    "About 7% killed with antibody, 63% without"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The antibody is a bridge. A bridge needs both banks.",
+    "options": [
+     "Nothing would tell them to kill.",
+     "Right: they cannot hold the Fc region and do not recognize a peptide.",
+     "This needs CD16, which these cells lack.",
+     "The antibody would not protect the tumor, and nothing else would make them kill."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"missing self\" mean?",
+   "options": [
+    "An NK cell that has lost its granules",
+    "A microbe that carries foreign proteins",
+    "A cell that has lost its MHC class I",
+    "A cell that has lost its nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CD8 T cells look for something foreign that is present. NK cells also notice something of our own that is absent.",
+    "options": [
+     "The words describe the target, not the killer.",
+     "That would be \"foreign\", which other receptors detect.",
+     "Right: the usual sign of a healthy body cell is gone.",
+     "Class I is the point, and a nucleus is not checked."
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "KIR genes are on chromosome 19 and HLA genes on chromosome 6. What is the chance that two full siblings got the same two copies of both regions? Give a fraction or decimal.",
+   "why": {
+    "correct": "The same two copies of one region: 1/4. The two chromosomes are passed on independently, so $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16} = 0.0625$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the chance for one of the two regions."
+     },
+     {
+      "value": 0.5,
+      "why": "You added the two chances. For \"and\", multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-natural-killer-missing-self-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "natural-killer-missing-self",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these do NK cells and CD8 T cells have in common? Select all that apply.",
+   "options": [
+    "Release of interferon gamma",
+    "Perforin and granzymes in granules",
+    "A need for several days of division before they can act",
+    "A receptor put together by RAG"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The weapons are the same. The way they find a target is different.",
+    "options": [
+     "Both make it. NK cells do so in the first days.",
+     "Both kill by the same granule route.",
+     "NK cells are ready at once. Naive CD8 T cells first have to divide.",
+     "NK cells do not join gene segments for their receptors."
+    ]
+   }
+  }
+ ]
+}

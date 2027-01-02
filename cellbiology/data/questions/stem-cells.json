@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "stem-cells-s1": {
+   "kind": "quantitative",
+   "title": "A mark that is passed on",
+   "text": "In mice, one injection switches on a permanent color in a few cells of the gut lining. In one group of mice the color goes on in cells at the bottom of the pits (crypts). In another it goes on in dividing cells halfway up.",
+   "invented": true,
+   "table": {
+    "caption": "Where colored cells are found (modeled on work from 2007) (invented data for practice)",
+    "cols": [
+     "Days after the injection",
+     "Colored at the bottom: what is seen",
+     "Colored halfway up: what is seen"
+    ],
+    "rows": [
+     [
+      "1",
+      "Single cells at the bottom",
+      "Single cells halfway up"
+     ],
+     [
+      "5",
+      "Stripes from the bottom to the top",
+      "Small groups near the top"
+     ],
+     [
+      "60",
+      "Stripes from the bottom to the top",
+      "No colored cells"
+     ]
+    ]
+   }
+  },
+  "stem-cells-s2": {
+   "kind": "quantitative",
+   "title": "How many stem cells in the sample?",
+   "text": "Mice whose own blood-forming cells have been removed get different numbers of bone marrow cells. Four months later the researchers check whether all types of blood cells have come back from the donor cells.",
+   "invented": true,
+   "table": {
+    "caption": "Recovery of blood (invented data for practice)",
+    "cols": [
+     "Marrow cells given",
+     "Mice tested",
+     "Mice without donor blood"
+    ],
+    "rows": [
+     [
+      "3,000",
+      "40",
+      "36"
+     ],
+     [
+      "10,000",
+      "40",
+      "28"
+     ],
+     [
+      "30,000",
+      "40",
+      "15"
+     ],
+     [
+      "100,000",
+      "40",
+      "1"
+     ]
+    ]
+   }
+  },
+  "stem-cells-s3": {
+   "kind": "quantitative",
+   "title": "Turning the clock back",
+   "text": "Mouse skin cells are given genes for transcription factors with a virus. Three weeks later the researchers count colonies that look like embryonic stem cells. Each dish starts with 50,000 cells.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies per dish (modeled on work from 2006 to 2008) (invented data for practice)",
+    "cols": [
+     "Factors added",
+     "Colonies"
+    ],
+    "rows": [
+     [
+      "None (virus alone)",
+      "0"
+     ],
+     [
+      "Oct4, Sox2, Klf4 and c-Myc",
+      "40"
+     ],
+     [
+      "The same without Oct4",
+      "0"
+     ],
+     [
+      "The same without Sox2",
+      "0"
+     ],
+     [
+      "The same without c-Myc",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-stem-cells-1",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What two abilities make a cell a stem cell?",
+   "options": [
+    "It divides quickly and lives a very long time",
+    "It can form each cell type and is found in embryos",
+    "It can renew itself and can form specialized cells",
+    "It has more genes than the other cells and no fixed shape"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A test for one ability does not show the other. Keep them apart.",
+    "options": [
+     "Many stem cells divide slowly, and fast division alone does not make a stem cell.",
+     "That describes pluripotent cells. Most stem cells in an adult form a few types.",
+     "Right: both are needed, and each has its own test.",
+     "Nearly all of your cells hold the same genes."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-2",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells behave as stem cells of the gut lining?",
+   "stimulus": "stem-cells-s1",
+   "options": [
+    "Those at the bottom",
+    "Those halfway up",
+    "Both groups to the same degree",
+    "Neither, because the color fades"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dividing is not enough. Stem cells are still there at the end.",
+    "options": [
+     "Right: their colored offspring are still being made after 60 days, and they fill the whole stripe.",
+     "They divide a few times, move up and are lost. No color is left at 60 days.",
+     "They look alike on day 1. By day 60 they differ completely.",
+     "The color is permanent and is passed on when cells divide."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-3",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the color have to be a change in the DNA and not an injected dye?",
+   "stimulus": "stem-cells-s1",
+   "options": [
+    "A dye would color the mouse and not the cells",
+    "A dye would turn each cell it enters into a stem cell",
+    "A change in DNA makes the cells divide faster",
+    "A dye is diluted at each division, and DNA is copied"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Seven divisions leave less than 1% of a dye in each cell.",
+    "options": [
+     "Dyes can be put into single cells. That is not the problem.",
+     "A dye does not change what kind of cell it is in.",
+     "It is chosen because it does not change the cells.",
+     "Right: after 60 days a dye would be too weak to see."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-4",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After several months, many crypts are either fully colored or not colored at all. What is the likely reason?",
+   "stimulus": "stem-cells-s1",
+   "options": [
+    "The color spreads from cell to cell through gap junctions",
+    "The stem cells of a crypt replace one another by chance",
+    "The injection is still switching on color in new cells",
+    "Colored cells are killed by the immune system"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This drift happens without any advantage. It matters when you ask how a mutation can take over a crypt.",
+    "options": [
+     "The mark is in the DNA. It passes only to daughter cells.",
+     "Right: one line takes over the crypt, colored or not.",
+     "It was given once, months before.",
+     "Then the colored crypts would be gone too."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-5",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the mice given 30,000 cells had no donor blood?",
+   "stimulus": "stem-cells-s2",
+   "why": {
+    "correct": "$\\frac{15}{40} = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      15,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 62.5,
+      "why": "That is the percent that did recover."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-6",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By chance alone, when the average dose holds one stem cell, 37% of the mice get none. About how common are blood stem cells in this marrow?",
+   "stimulus": "stem-cells-s2",
+   "options": [
+    "1 in 3,000 cells",
+    "1 in 10,000 cells",
+    "1 in 30,000 cells",
+    "1 in 100,000 cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The method is called limiting dilution. It counts cells that cannot be told apart by looking.",
+    "options": [
+     "At that dose 90% of the mice failed, so most got no stem cell.",
+     "At that dose 70% failed. The average dose held less than one.",
+     "Right: 37.5% failed at 30,000, so that dose holds about one stem cell on average.",
+     "At that dose nearly all mice recovered, so it holds more than one."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-7",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At that rate, about how many blood stem cells are there in 60 million marrow cells?",
+   "stimulus": "stem-cells-s2",
+   "why": {
+    "correct": "$\\frac{6 \\times 10^7}{3 \\times 10^4} = 2 \\times 10^3$, or 2,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60000000.0,
+      30000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60000000.0,
+        0.375
+       ]
+      },
+      "why": "You took the share of mice without donor blood. Use one stem cell for each 30,000 cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-8",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Marrow from the recovered mice is given to a second set of mice, and blood comes back again. What does this add?",
+   "stimulus": "stem-cells-s2",
+   "options": [
+    "It shows that the stem cells had renewed themselves",
+    "It shows that the cells can form more than one type of blood cell",
+    "It shows that the first mice had blood stem cells of their own left",
+    "It shows that stem cells do not need a niche"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One transfer tests what the cells can form. A second one tests self-renewal.",
+    "options": [
+     "Right: the donor cells rebuilt the blood and also made new stem cells.",
+     "The first transfer already showed that.",
+     "The blood in both sets carries the mark of the first donor.",
+     "The second mice supply a niche in their own marrow."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-9",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the starting cells gave a colony with all four factors?",
+   "stimulus": "stem-cells-s3",
+   "why": {
+    "correct": "$\\frac{40}{50{,}000} = 0.08\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      50000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.0008,
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     },
+     {
+      "value": 0.8,
+      "why": "Check the zeros: 1% of 50,000 is 500, and 40 is much less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-10",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the rows with one factor left out show?",
+   "stimulus": "stem-cells-s3",
+   "options": [
+    "Any three of the four factors are enough",
+    "Oct4 and Sox2 are needed here, and c-Myc mainly helps",
+    "c-Myc is the factor that matters the most of the four",
+    "Oct4 alone would turn skin cells into stem cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leaving out one at a time tells you what is needed. Adding one at a time would tell you what is enough.",
+    "options": [
+     "Without Oct4 or Sox2 there are no colonies.",
+     "Right: leaving out c-Myc lowers the number but does not bring it to zero.",
+     "It is the one that can be left out.",
+     "That was not tested. Being needed is not the same as being enough."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-11",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Colonies that look right are not proof. Which result would show best that the cells are pluripotent?",
+   "stimulus": "stem-cells-s3",
+   "options": [
+    "They grow in a dish for many weeks without stopping",
+    "They contain the four added genes in their DNA",
+    "They have the round shape of embryonic stem cells",
+    "Put into an early mouse embryo, they form all tissues"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For human cells the test is done in a dish or in mice with other methods, for example by guiding them to form cells of all three layers of the embryo.",
+    "options": [
+     "That shows self-renewal. Many cell lines do it.",
+     "That shows that the virus worked.",
+     "Shape is what made the colonies look right in the first place.",
+     "Right: this tests what the cells can become."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-12",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Skin cells and pluripotent cells made from them have the same DNA sequence, apart from what was added. What has to change?",
+   "stimulus": "stem-cells-s3",
+   "options": [
+    "Genes for other tissues have to be brought back in",
+    "The genetic code has to be read in a different way",
+    "Chromatin marks and the set of active genes",
+    "The number of chromosomes has to be cut in half"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is epigenetic memory being erased. It is rare, which fits the low number of colonies.",
+    "options": [
+     "They were never lost. That is why the experiment can work.",
+     "The code is the same in all of your cells.",
+     "Right: genes that were packed away open, and skin genes close.",
+     "Pluripotent cells have the full number."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-13",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tissue has 200 stem cells. In one round each divides once: 25% give two stem cells, 60% give one stem cell and one specialized cell, and 15% give two specialized cells. How many stem cells are there afterward?",
+   "why": {
+    "correct": "$200 \\times (0.25 \\times 2 + 0.60 \\times 1) = 220$. The pool grows because 25% is more than 15%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          2
+         ]
+        },
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.85
+       ]
+      },
+      "why": "You counted the stem cells that left at least one stem cell. The 25% leave two each."
+     },
+     {
+      "value": 200,
+      "why": "The pool would hold steady only if as many divisions gave two stem cells as gave none."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-14",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell is loaded with a dye and divides 5 times. Each division shares the dye equally. What percent of the dye is in each of the final cells?",
+   "why": {
+    "correct": "Halve it five times: $0.5^5 = 0.031$, or 3.1%. A cell that divides rarely keeps its dye, and that is one way to look for resting stem cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "You divided by 5. Each division cuts the amount in half."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is after four divisions. Halve once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-15",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the fly ovary, a stem cell divides next to a group of niche cells that send a short-range signal. One daughter is pushed one cell away from the niche. What usually happens to it?",
+   "options": [
+    "It dies, because it has no signal to live on",
+    "It starts to specialize, because the signal is too weak there",
+    "It stays a stem cell, because it has the same DNA",
+    "It becomes a niche cell and sends out the signal itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the stem cell is removed, a daughter that moves back into the empty niche can become a stem cell again.",
+    "options": [
+     "It lives and takes up a new role.",
+     "Right: the place decides, and the signal reaches about one cell.",
+     "Both daughters have the same DNA. What differs is where they are.",
+     "Niche cells are a different, settled cell type."
+    ]
+   }
+  },
+  {
+   "id": "cel-stem-cells-16",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort cells by what they can become.",
+   "why": {
+    "correct": "Totipotent, pluripotent, multipotent: from more choices to fewer."
+   },
+   "specific": {
+    "frame": "A fertilized egg can form ___. An embryonic stem cell can form ___, so it is called ___. A blood stem cell is multipotent.",
+    "slots": {
+     "a": {
+      "label": "Fertilized egg",
+      "options": [
+       "the body and the placenta",
+       "blood cells and nothing else"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits a blood stem cell."
+      }
+     },
+     "b": {
+      "label": "Embryonic stem cell",
+      "options": [
+       "all cell types of the body",
+       "one tissue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits most stem cells of an adult."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "pluripotent",
+       "totipotent",
+       "unipotent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the fertilized egg, which can also form the placenta.",
+       "2": "That is a cell that can form one type."
+      }
+     }
+    },
+    "model": "A fertilized egg can form the body and the placenta. An embryonic stem cell can form all cell types of the body, so it is called pluripotent. A blood stem cell is multipotent."
+   }
+  },
+  {
+   "id": "cel-stem-cells-17",
+   "unit": "cells-in-tissues",
+   "topic": "stem-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about stem cells in an adult are right? Select all that apply.",
+   "options": [
+    "Each tissue has about the same number of them",
+    "They can replace cells that are lost, as in blood and gut",
+    "They can be used in place of embryonic stem cells for any tissue",
+    "They divide faster than the cells that they give rise to"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A few careful divisions at the top, many fast ones below. That limits how often the stem cells copy their DNA.",
+    "options": [
+     "Not right: gut and blood have active ones, and heart muscle has very few if any.",
+     "Right: the gut lining is renewed about once in 3 to 5 days.",
+     "Not right: most form the types of one tissue.",
+     "Not right: their early offspring usually divide faster and make most of the cells."
+    ]
+   }
+  }
+ ]
+}

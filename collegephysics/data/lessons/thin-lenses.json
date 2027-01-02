@@ -1,0 +1,72 @@
+{
+ "topic": "thin-lenses",
+ "hook": "A drop of water on a phone screen shows you the red, green and blue dots that make up the picture. The drop is thicker in the middle than at the edge, and that is all it takes to be a lens.",
+ "prereq": [
+  {
+   "q": "A concave mirror has f = +10 cm. An object stands 30 cm away. Where is the image?",
+   "options": [
+    "15 cm in front of the mirror",
+    "15 cm behind the mirror",
+    "40 cm in front of the mirror"
+   ],
+   "correct": 0,
+   "why": "1/10 − 1/30 = 1/15, and a positive image distance means a real image.",
+   "review": "curved-mirrors"
+  },
+  {
+   "q": "Light goes from air into glass at a slant. Which way does it bend?",
+   "options": [
+    "Toward the normal",
+    "Away from the normal",
+    "Not at all"
+   ],
+   "correct": 0,
+   "why": "Glass is slower, so the angle from the normal gets smaller.",
+   "review": "refraction-snell"
+  }
+ ],
+ "figure": {
+  "figure": "thin-lenses-converging-real",
+  "caption": "Light passes through a lens, so a real image lies on the far side."
+ },
+ "chain": [
+  {
+   "cause": "Light bends toward the normal as it enters glass and away as it leaves",
+   "effect": "each edge of a lens acts like a small prism"
+  },
+  {
+   "cause": "The lens is thicker in the middle",
+   "effect": "both surfaces bend the rays toward the axis"
+  },
+  {
+   "cause": "The object is beyond the focal point",
+   "effect": "the rays meet: a real, inverted image on the far side"
+  },
+  {
+   "cause": "The object is inside the focal point",
+   "effect": "the rays still spread: a virtual, upright, larger image"
+  }
+ ],
+ "ideas": [
+  "<b>Thin lens equation:</b> $\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}$ and $m = -\\frac{d_i}{d_o}$, just as for mirrors.",
+  "<b>Signs:</b> $f$ is positive for a converging lens and negative for a diverging one. $d_i$ is positive for a real image, on the far side.",
+  "<b>Power:</b> $P = \\frac{1}{f}$ in diopters, with $f$ in meters.",
+  "<b>Easy rays:</b> parallel in, through F. Through the middle, straight on. Through F, parallel out.",
+  "<b>A diverging lens alone</b> never makes a real image of a real object."
+ ],
+ "misconception": {
+  "wrong": "If you cover half of a lens, half of the image disappears.",
+  "right": "The whole image stays and gets dimmer. Every point of the object sends light through every part of the lens."
+ },
+ "check": [
+  "cph-thin-lenses-1",
+  "cph-thin-lenses-2",
+  "cph-thin-lenses-3",
+  "cph-thin-lenses-5",
+  "cph-thin-lenses-9",
+  "cph-thin-lenses-10",
+  "cph-thin-lenses-13",
+  "cph-thin-lenses-15"
+ ],
+ "summary": "A lens bends light at its two surfaces. A converging lens, thicker in the middle, has a positive focal length and can make real images on its far side. A diverging lens has a negative focal length and makes small, upright, virtual images. The equations and the sign rules are the same as for mirrors. Opticians state the power, 1/f, in diopters."
+}

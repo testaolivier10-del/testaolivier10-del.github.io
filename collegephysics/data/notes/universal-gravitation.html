@@ -1,0 +1,55 @@
+<p>An apple falls and the Moon does not, or so it seems. In the 1680s Isaac Newton argued that the Moon <i>is</i> falling, all the time, and that one rule covers both. The rule holds for apples, moons, planets and the two of you in a lecture hall.</p>
+
+<h2>One law for every pair of masses</h2>
+<p>Any two masses attract each other. The force is along the line between them, and its size is</p>
+<p>$$F = \frac{Gm_1m_2}{r^2}$$</p>
+<p>This is the <b>law of universal gravitation</b>. Here $r$ is the distance between the <b>centers</b>. The <b>gravitational constant</b> is $G = 6.674 \times 10^{-11}\text{ N·m}^2/\text{kg}^2$. It is tiny, so you notice gravity only when at least one mass is huge.</p>
+<p>The two bodies pull on each other equally. The Earth pulls you down with your weight, and you pull the Earth up with the same force. The Earth hardly responds, because its mass is so large.</p>
+
+<h2>The inverse square</h2>
+<p>The force depends on the distance through $\frac{1}{r^2}$. This is an <b>inverse square law</b>. Go twice as far and the force falls to a quarter. Go three times as far and it falls to a ninth. It never reaches zero.</p>
+<figure id="fig-three" data-fig="universal-gravitation-three-distances"><figcaption>The pull on a 1000 kg satellite at 2, 3 and 4 Earth radii from the center. The arrows are to scale.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a satellite in a high orbit.</b> A 850 kg satellite is 20,200 km above the ground, the height of the GPS satellites. How hard does the Earth pull on it?</p>
+<p><b>1. Distance between centers.</b> $r = 6371\text{ km} + 20{,}200\text{ km} = 26{,}571\text{ km}$. The height alone is not $r$.</p>
+<p><b>2. Use a ratio.</b> On the ground the pull is $mg = (850\text{ kg})(9.80\text{ m/s}^2) = 8330\text{ N}$, at one Earth radius. Now the distance is $\frac{26{,}571}{6371} = 4.17$ times larger.</p>
+<p><b>3. Square it.</b> $F = \frac{8330\text{ N}}{4.17^2} = 479\text{ N}$.</p>
+<p><b>4. Check with the law.</b> $\frac{(6.674 \times 10^{-11})(5.97 \times 10^{24})(850)}{(2.657 \times 10^7)^2} = 480\text{ N}$. The small difference comes from rounding.</p>
+</div>
+
+<h2>Where g comes from</h2>
+<p>Drop an object of mass $m$ at the surface of a planet with mass $M$ and radius $R$. Gravity is the only force, so $\frac{GMm}{R^2} = ma$. The mass $m$ cancels:</p>
+<p>$$g = \frac{GM}{R^2}$$</p>
+<p>That is why all objects fall alike. The value also has a second meaning. It is the force on each kilogram at that place, 9.80 N/kg on Earth. We call it the <b>gravitational field</b>. It exists around a mass whether or not anything is there to feel it.</p>
+<figure id="fig-curve" data-fig="universal-gravitation-inverse-square"><figcaption>The field of the Earth outside its surface. At the height of the Space Station, 1.06 radii, it has hardly dropped.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>G</th><th>g</th></tr></thead>
+<tbody>
+<tr><th>What it is</th><td>A constant of nature</td><td>The field at one place</td></tr>
+<tr><th>Value</th><td>6.674 × 10<sup>−11</sup> N·m²/kg²</td><td>9.80 m/s² on Earth, 3.7 on Mars, 1.6 on the Moon</td></tr>
+<tr><th>Changes with place?</th><td>No</td><td>Yes: with M and with r</td></tr>
+</tbody>
+</table>
+
+<div class="worked">
+<p><b>Worked problem: gravity on a new planet.</b> Astronomers find a planet with 5.0 times the mass of the Earth and 1.6 times its radius. What is the free fall acceleration at its surface? What would a 65 kg person weigh there?</p>
+<p><b>1. Use ratios.</b> $g$ goes as $\frac{M}{R^2}$. So $\frac{g}{g_E} = \frac{5.0}{1.6^2} = 1.95$.</p>
+<p><b>2. Multiply.</b> $g = 1.95(9.80\text{ m/s}^2) = 19.1\text{ m/s}^2$.</p>
+<p><b>3. Weight.</b> $(65\text{ kg})(19.1\text{ m/s}^2) = 1240\text{ N}$, against 637 N on Earth. The mass is still 65 kg.</p>
+<p>You never needed G, or the mass of the Earth in kilograms. When a problem compares two places, work with ratios.</p>
+</div>
+
+<h2>Weighing the Earth</h2>
+<p>Newton knew $g$ and the radius of the Earth, but not G or M. In 1798 Henry Cavendish measured the pull between lead spheres in a quiet room. The force was about a ten millionth of a newton, far below anything you can feel. From results like his we get G, and then $M = \frac{gR^2}{G} = 5.96 \times 10^{24}\text{ kg}$. The accepted value is $5.97 \times 10^{24}$ kg.</p>
+
+<h2>Where the simple picture ends</h2>
+<p>The rule $\frac{GM}{r^2}$ holds outside a round body. Inside the Earth the pull does not keep growing as $r$ shrinks, because part of the mass is then above you. Real values of $g$ on the ground also differ a little, from about 9.78 m/s² at the equator to 9.83 m/s² at the poles, because the Earth spins and bulges.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the height for r.</b> Add the radius of the planet.</li>
+<li><b>Forgetting to square the distance</b>, or squaring the mass.</li>
+<li><b>Leaving kilometers in the law.</b> G needs meters.</li>
+<li><b>Mixing up G and g.</b></li>
+<li><b>Thinking that gravity stops above the air.</b></li>
+</ul>

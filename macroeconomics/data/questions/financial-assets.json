@@ -568,6 +568,39 @@
      "Right: selling a house takes weeks and its price is uncertain, so it is the least liquid."
     ]
    }
+  },
+  {
+   "id": "mac-financial-assets-19",
+   "type": "numeric",
+   "unit": "unit-4",
+   "topic": "financial-assets",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bond pays \\$60 a year forever and sells for \\$1,000. New bonds of the same risk now pay 8%. At what price, in dollars, would the old bond give the same 8% return?",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      0.08
+     ]
+    },
+    "unit": "$",
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "At \\$1,000 the old bond returns only 6%, so nobody would buy it."
+     },
+     {
+      "value": 1333.33,
+      "why": "That raises the price. A buyer who wants a higher return pays less, not more."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$\\frac{60}{0.08} = 750$ dollars. Bond prices and interest rates move in opposite directions."
+   }
   }
  ]
 }

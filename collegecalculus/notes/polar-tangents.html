@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tangents to polar curves — Calculus Notes | LevlPrep</title>
+<meta name="description" content="How steep is a polar curve at one of its points? It is tempting to answer: dr/dθ . A circle around the pole shows at once that this is wrong.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/polar-tangents.html">
+<meta property="og:title" content="Tangents to polar curves — Calculus Notes | LevlPrep">
+<meta property="og:description" content="How steep is a polar curve at one of its points? It is tempting to answer: dr/dθ . A circle around the pole shows at once that this is wrong.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/polar-tangents.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/polar-tangents.html#reading",
+      "name": "Tangents to polar curves",
+      "url": "https://levlprep.com/collegecalculus/notes/polar-tangents.html",
+      "description": "How steep is a polar curve at one of its points? It is tempting to answer: dr/dθ . A circle around the pole shows at once that this is wrong.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "tangents to polar curves explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Parametric and polar curves",
+          "item": "https://levlprep.com/collegecalculus/chapters/parametric-polar.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Tangents to polar curves: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/polar-tangents.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="polar-tangents" data-unit="parametric-polar">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/parametric-polar.html">Parametric and polar curves</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Tangents to polar curves: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.6</p>
+<h1 class="deck bk-title" id="r3Title">Tangents <span>to polar curves</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=polar-tangents">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/polar-tangents.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="polar-tangents">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+    <a class="bk-toc-chap" href="../chapters/parametric-polar.html"><span class="bk-toc-chap-n">19</span><span><b>Parametric and polar curves</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="parametric-polar"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parametric-curves"><a href="parametric-curves.html"><span class="bk-toc-n">19.1</span>Parametric curves</a></li><li data-toc-t="parametric-calculus"><a href="parametric-calculus.html"><span class="bk-toc-n">19.2</span>Slopes and areas of parametric curves</a></li><li data-toc-t="parametric-length"><a href="parametric-length.html"><span class="bk-toc-n">19.3</span>Length and speed of parametric curves</a></li><li data-toc-t="polar-coordinates"><a href="polar-coordinates.html"><span class="bk-toc-n">19.4</span>Polar coordinates</a></li><li data-toc-t="polar-graphs"><a href="polar-graphs.html"><span class="bk-toc-n">19.5</span>Graphing polar curves</a></li><li class="current" data-toc-t="polar-tangents"><a href="#main" aria-current="page"><span class="bk-toc-n">19.6</span>Tangents to polar curves</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-angle-as-the-parameter">The angle as the parameter</a><a href="#highest-lowest-farthest-right">Highest, lowest, farthest right</a><a href="#tangents-at-the-pole">Tangents at the pole</a><a href="#how-does-the-curve-cut-the">How does the curve cut the ray?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="polar-area"><a href="polar-area.html"><span class="bk-toc-n">19.7</span>Area in polar coordinates</a></li><li data-toc-t="polar-length"><a href="polar-length.html"><span class="bk-toc-n">19.8</span>Length of polar curves</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>How steep is a <a class="gl" href="../notes/polar-graphs.html" data-c="polar-curve">polar curve</a> at one of its points? It is tempting to answer: <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dr}{d\theta}</annotation></semantics></math>. A circle around the pole shows at once that this is wrong. On <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r = 5</annotation></semantics></math> the distance never changes, so <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{dr}{d\theta} = 0</annotation></semantics></math>. But the tangent of a circle turns all the time. We need the slope in the plane, and that is still <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>.</p>
+
+<h2 id="the-angle-as-the-parameter">The angle as the parameter</h2>
+<p>You have already done the work. For <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = f(\theta)</annotation></semantics></math> write</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>,</mo><mspace width="2em"></mspace><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">x = f(\theta)\cos\theta, \qquad y = f(\theta)\sin\theta.</annotation></semantics></math></p>
+<p>These are <a class="gl" href="../notes/parametric-curves.html" data-c="parametric-equations">parametric equations</a> with the parameter <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math>. So the slope is the quotient of the two derivatives. Both are products, so use the <a class="gl" href="../notes/product-rule.html" data-c="product-rule">product rule</a>, with <math class="ccl-m"><semantics><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r' = \frac{dr}{d\theta}</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi><mo>/</mo><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>x</mi><mo>/</mo><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>+</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta} = \frac{r'\sin\theta + r\cos\theta}{r'\cos\theta - r\sin\theta}</annotation></semantics></math></p>
+<p>You can keep this formula in mind, or build it each time in two lines. For a circle, <math class="ccl-m"><semantics><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r' = 0</annotation></semantics></math>, and it gives <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">-\frac{\cos\theta}{\sin\theta}</annotation></semantics></math>. That is the negative reciprocal of the slope <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tan\theta</annotation></semantics></math> of the ray, so the tangent is perpendicular to the radius. That is what you know from geometry.</p>
+<div class="worked">
+<p><b>Worked problem: a <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a>.</b> Find the tangent to <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 3 - \sin\theta</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta = \pi</annotation></semantics></math>.</p>
+<p><b>1. Values:</b> <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r = 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>π</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r' = -\cos\pi = 1</annotation></semantics></math>.</p>
+<p><b>2. Point:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>π</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3\cos\pi = -3</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math>.</p>
+<p><b>3. Rates:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{d\theta}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 1 \cdot 0 + 3 \cdot (-1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= -3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dx}{d\theta}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mn>3</mn><mo>⋅</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 1 \cdot (-1) - 3 \cdot 0</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= -1</annotation></semantics></math>.</p>
+<p><b>4. Slope and line:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{-3}{-1} = 3</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = 3(x + 3)</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="highest-lowest-farthest-right">Highest, lowest, farthest right</h2>
+<p>For a horizontal tangent, solve <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{d\theta} = 0</annotation></semantics></math> and check that <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{dx}{d\theta} \ne 0</annotation></semantics></math>. For a vertical one it is the other way around. It is often quicker to simplify <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> before you <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a>.</p>
+<figure id="fig-oval"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-tangents-oval"><img src="../figures/polar-tangents-oval.svg" alt="An egg-like closed curve around the pole. Blue tangents: horizontal at the highest and the lowest point, vertical at 3, 0. An orange tangent touches the curve at 0, 2, where theta is pi over 2. It rises to the right." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Blue: horizontal and vertical tangents. Orange: the tangent at θ = π/2. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the farthest left point of a <a class="gl" href="../notes/polar-graphs.html" data-c="cardioid">cardioid</a>.</b> The curve <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 1 + \cos\theta</annotation></semantics></math> reaches a little to the left of the pole. How far?</p>
+<p><b>1. Write <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">x = \cos\theta + \cos^2\theta</annotation></semantics></math>.</p>
+<p><b>2. Differentiate:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dx}{d\theta}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">= -\sin\theta - 2\cos\theta\sin\theta</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mspace width="0.1667em"></mspace><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= -\sin\theta\,(1 + 2\cos\theta)</annotation></semantics></math>.</p>
+<p><b>3. Zeros:</b> <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sin\theta = 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>. <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\cos\theta = -\frac{1}{2}</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{2\pi}{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{4\pi}{3}</annotation></semantics></math>.</p>
+<p><b>4. Compare:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta = 0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta = \pi</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">x = -\frac{1}{2} + \frac{1}{4} = -\frac{1}{4}</annotation></semantics></math> at the other two. So the curve reaches <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4}</annotation></semantics></math> to the left.</p>
+<p><b>5. What about <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta = \pi</annotation></semantics></math>?</b> There <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{d\theta}</annotation></semantics></math> is 0 too. This is the sharp point at the pole. A <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> shows that the tangent there is horizontal.</p>
+</div>
+
+<h2 id="tangents-at-the-pole">Tangents at the pole</h2>
+<p>At the pole the formula becomes very short. If <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r' \ne 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\theta = \alpha</annotation></semantics></math>, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi></mrow><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi></mrow></mfrac><mo>=</mo><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \frac{r'\sin\alpha}{r'\cos\alpha} = \tan\alpha.</annotation></semantics></math></p>
+<p>That is the slope of the ray <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\theta = \alpha</annotation></semantics></math> itself. So the curve enters the pole along this line. (If <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\cos\alpha = 0</annotation></semantics></math>, the tangent is vertical.) To find all <span class="gl" tabindex="0" data-c="tangent-at-the-pole">tangents at the pole</span>, solve <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(\theta) = 0</annotation></semantics></math>. For a rose these lines separate the <a class="gl" href="../notes/polar-graphs.html" data-c="rose-curve">petals</a>, and they are a great help when you draw.</p>
+<figure id="fig-pole"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-tangents-pole"><img src="../figures/polar-tangents-pole.svg" alt="Left: a rose with three petals. The three dashed lines at 30, 90 and 150 degrees touch the petals at the pole. Right: a spiral with a ray from the pole to a point of the curve. The angle psi lies between the ray and the tangent." width="640" height="438" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Left: the zeros of cos 3θ give three lines, and the petals nestle between them. Right: the angle ψ tells how the curve cuts the ray. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="how-does-the-curve-cut-the">How does the curve cut the ray?</h2>
+<p>Sometimes the slope is not what you want to know, but the angle <math class="ccl-m"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math> between the ray from the pole and the tangent. In a tiny turn <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math> the point moves outward by <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">dr</annotation></semantics></math> and sideways by the arc <math class="ccl-m"><semantics><mrow><mi>r</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\,d\theta</annotation></semantics></math>. So</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>ψ</mi><mo>=</mo><mfrac><mrow><mi>r</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mi>r</mi><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">\tan\psi = \frac{r\,d\theta}{dr} = \frac{r}{r'}.</annotation></semantics></math></p>
+<p>If <math class="ccl-m"><semantics><mrow><mrow><mi>r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r' = 0</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mi>ψ</mi><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\psi = \frac{\pi}{2}</annotation></semantics></math>: the curve is perpendicular to the ray. That happens where <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> has a largest or smallest value (other than 0). For <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>θ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">r = e^{a\theta}</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>ψ</mi><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\tan\psi = \frac{1}{a}</annotation></semantics></math>, the same angle everywhere. This property gave the curve its name, equiangular spiral.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dr}{d\theta}</annotation></semantics></math> for the slope.</b> It tells you about the distance only.</li>
+<li><b>Forgetting the product rule.</b> <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> is not a constant. The <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\cos\theta</annotation></semantics></math> has two parts.</li>
+<li><b>Looking for the highest point at <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{2}</annotation></semantics></math>.</b> That is the point straight above the pole. It is the highest one only by luck or by symmetry.</li>
+<li><b>Counting a line twice.</b> <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\theta = \alpha</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>α</mi><mo>+</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta = \alpha + \pi</annotation></semantics></math> are the same line.</li>
+<li><b>Stopping at zero over zero.</b> If both rates are 0, take a limit.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-tangents">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="polar-graphs.html"><span>&larr; Previous topic</span><b>Graphing polar curves</b></a><a class="tb-chapter-link next" href="polar-area.html"><span>Next topic &rarr;</span><b>Area in polar coordinates</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/polar-tangents.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-tangents">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

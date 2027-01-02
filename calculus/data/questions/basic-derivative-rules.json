@@ -547,6 +547,32 @@
      "Nothing is being subtracted."
     ]
    }
+  },
+  {
+   "id": "calc-basic-derivative-rules-17",
+   "type": "single",
+   "unit": "unit-2",
+   "topic": "basic-derivative-rules",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The line $y = 5x + b$ is tangent to the graph of $f(x) = x^3 - 7x + 4$ at a point with $x > 0$. What is $b$?",
+   "options": [
+    "$-2$",
+    "$20$",
+    "$2$",
+    "$-12$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$f'(x) = 3x^2 - 7 = 5$ gives $x^2 = 4$, so $x = 2$. Then $f(2) = 8 - 14 + 4 = -2$, and $b = -2 - 10 = -12$.",
+    "options": [
+     "That is $f(2)$, the height of the point. Put the point into $y = 5x + b$ to find $b$.",
+     "That is $b$ for the other point, $x = -2$: $10 = -10 + b$. The question asks for $x > 0$.",
+     "That is the $x$-coordinate where the slope is 5, not the intercept.",
+     "Correct: the point is $(2, -2)$, and $-2 = 5(2) + b$."
+    ]
+   }
   }
  ]
 }

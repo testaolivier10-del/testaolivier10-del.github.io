@@ -1,0 +1,49 @@
+<p>Water treatment plants, metal refiners and chemistry students with an unknown sample all face the same task: several metal ions in one solution, and you want them apart. The trick is to turn one of them into a solid and leave the rest. This page shows how to plan it, and how to bring a stubborn solid back into solution.</p>
+
+<h2>Will a solid form? Compare Q with Ksp</h2>
+<p><i>K</i><sub>sp</sub> describes a saturated solution. For any other mixture, put the concentrations you have into the same expression and call the result <i>Q</i>. This is the <b>ion product test</b>:</p>
+<table class="compare">
+<thead><tr><th>Result</th><th>Meaning</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><th><i>Q</i> &lt; <i>K</i><sub>sp</sub></th><td>Room for more ions</td><td>No solid forms</td></tr>
+<tr><th><i>Q</i> = <i>K</i><sub>sp</sub></th><td>Just saturated</td><td>Balance</td></tr>
+<tr><th><i>Q</i> &gt; <i>K</i><sub>sp</sub></th><td>Too many ions</td><td>Solid forms until <i>Q</i> = <i>K</i><sub>sp</sub></td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: does it form?</b> 30.0 mL of 0.0040 M AgNO<sub>3</sub> is mixed with 90.0 mL of 0.0020 M K<sub>2</sub>CrO<sub>4</sub>. Does Ag<sub>2</sub>CrO<sub>4</sub> (<i>K</i><sub>sp</sub> = 1.1 × 10<sup>−12</sup>) form?</p>
+<p><b>1. Concentrations after mixing.</b> The volume is 120.0 mL. $[Ag^+] = 0.0040 \times \frac{30.0}{120.0} = 0.0010\ \text{M}$ and $[CrO_4^{2-}] = 0.0020 \times \frac{90.0}{120.0} = 0.0015\ \text{M}$.</p>
+<p><b>2. <i>Q</i>.</b> $[Ag^+]^2[CrO_4^{2-}] = (0.0010)^2(0.0015) = 1.5 \times 10^{-9}$</p>
+<p><b>3. Compare.</b> <i>Q</i> is over 1000 times larger than <i>K</i><sub>sp</sub>, so a red solid forms.</p>
+</div>
+
+<h2>One ion at a time</h2>
+<p>In <b>selective precipitation</b> you add something that forms solids with several ions, slowly. The ion that needs the least of it goes first. Find that amount by solving <i>K</i><sub>sp</sub> for the ion you add.</p>
+<p>Hydroxide is a favorite, because you can set [OH<sup>−</sup>] exactly by choosing the pH.</p>
+<figure id="fig-ph" data-fig="selective-precipitation-ph"><figcaption>All three metals start at 0.010 M. Hold the pH at 4, and iron falls out while copper and magnesium stay. (Iron and copper also form other particles in water, so real curves are a little less sharp.)</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a pH window.</b> A solution holds 0.050 M Ni<sup>2+</sup> and 0.050 M Mg<sup>2+</sup>. In what pH range can nickel be removed? (<i>K</i><sub>sp</sub>: Ni(OH)<sub>2</sub> 5.5 × 10<sup>−16</sup>, Mg(OH)<sub>2</sub> 5.6 × 10<sup>−12</sup>)</p>
+<p><b>1. Upper end.</b> Mg(OH)<sub>2</sub> starts at $[OH^-] = \sqrt{\frac{5.6 \times 10^{-12}}{0.050}} = 1.06 \times 10^{-5}\ \text{M}$, which is pH 9.02. Stay below that.</p>
+<p><b>2. Nickel left at that pH.</b> $[Ni^{2+}] = \frac{5.5 \times 10^{-16}}{(1.06 \times 10^{-5})^2} = 4.9 \times 10^{-6}\ \text{M}$</p>
+<p><b>3. How complete?</b> $\frac{4.9 \times 10^{-6}}{0.050} \times 100\% = 0.01\%$ is left. The separation works if the pH is held just below 9.0.</p>
+</div>
+
+<h2>Acid dissolves some solids</h2>
+<p>Marble fizzes in acid, but silver chloride does not care. What decides is the anion. CO<sub>3</sub><sup>2−</sup> is a base. When H<sub>3</sub>O<sup>+</sup> takes it away, a product of the dissolving reaction is gone, and more solid dissolves. The same goes for hydroxides, fluorides and phosphates. Cl<sup>−</sup>, Br<sup>−</sup> and I<sup>−</sup> are not bases in water, so acid makes no difference to their salts.</p>
+
+<h2>Complex ions dissolve others</h2>
+<p>A metal ion is a Lewis acid. Molecules or ions with a lone pair can attach to it and make a <b>complex ion</b>. The equilibrium constant is the <b>formation constant</b>, <i>K</i><sub>f</sub>:</p>
+<p>Ag<sup>+</sup>(aq) + 2NH<sub>3</sub>(aq) ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>(aq), <i>K</i><sub>f</sub> = 1.7 × 10<sup>7</sup></p>
+<p>Add ammonia to solid AgCl, and the free Ag<sup>+</sup> is tied up. The solid keeps dissolving to replace it.</p>
+<figure id="fig-complex" data-fig="selective-precipitation-complex"><figcaption>The whole reaction is dissolving plus binding, so <i>K</i> = <i>K</i><sub>sp</sub> × <i>K</i><sub>f</sub> = 1.8 × 10<sup>−10</sup> × 1.7 × 10<sup>7</sup> = 0.0031.</figcaption></figure>
+<p>In 1.0 M ammonia this gives a solubility of 0.050 M, about 3700 times more than in water.</p>
+<p>Hydroxide can do it too. Al(OH)<sub>3</sub> and Zn(OH)<sub>2</sub> dissolve in acid, like any hydroxide. They also dissolve in excess NaOH, as Al(OH)<sub>4</sub><sup>−</sup> and Zn(OH)<sub>4</sub><sup>2−</sup>. Such a hydroxide is <b>amphoteric</b>.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the concentrations from the bottles.</b> Mixing dilutes both. Use the total volume.</li>
+<li><b>Taking the square root when one ion is fixed.</b> $\sqrt{K_{sp}}$ is for pure water only.</li>
+<li><b>Comparing only <i>K</i><sub>sp</sub> values.</b> The starting concentrations count too.</li>
+<li><b>Adding constants.</b> When reactions add, their constants multiply.</li>
+<li><b>Expecting acid to dissolve every salt.</b> Look for an anion that is a base.</li>
+</ul>

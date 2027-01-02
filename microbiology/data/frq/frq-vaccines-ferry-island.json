@@ -1,0 +1,230 @@
+{
+ "id": "frq-vaccines-ferry-island",
+ "type": "problem",
+ "points": 10,
+ "title": "An outbreak on a ferry island",
+ "units": [
+  "adaptive-immunity"
+ ],
+ "topics": [
+  "vaccines",
+  "immune-memory",
+  "antibodies"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "A virus arrives by ferry",
+  "text": "A respiratory virus with an <i>R</i><sub>0</sub> of 6 reaches an island of 4,000 people. Nobody there has met it before. Two years earlier, 3,000 of them were vaccinated against it. The table shows the outbreak when it is over.",
+  "table": {
+   "caption": "The outbreak (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "Cases"
+   ],
+   "rows": [
+    [
+     "Vaccinated",
+     "3,000",
+     "60"
+    ],
+    [
+     "Not vaccinated",
+     "1,000",
+     "400"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the attack rate in each group and the vaccine effectiveness, in percent.",
+   "rubric": [
+    {
+     "point": "Attack rates of 2% (vaccinated) and 40% (not vaccinated).",
+     "accept": [
+      "60/3000 and 400/1000"
+     ]
+    },
+    {
+     "point": "Effectiveness of 95%, from (40 − 2)/40.",
+     "accept": [
+      "0.95"
+     ]
+    }
+   ],
+   "sample": "The attack rates are $\\frac{60}{3000} = 2\\%$ and $\\frac{400}{1000} = 40\\%$. The effectiveness is $\\frac{40 - 2}{40} = 95\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         40,
+         2
+        ]
+       },
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 38,
+       "why": "That is the drop in points. Divide it by the 40% attack rate without the vaccine."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percentage of the people would have to be vaccinated to keep this virus from spreading? Assume that people mix evenly and that the effectiveness from part (a) applies to infection.",
+   "rubric": [
+    {
+     "point": "The threshold is 1 − 1/6 = 83.3% immune.",
+     "accept": [
+      "5/6"
+     ]
+    },
+    {
+     "point": "Divides by the effectiveness: 83.3/0.95 = 87.7% vaccinated.",
+     "accept": [
+      "about 88%"
+     ]
+    }
+   ],
+   "sample": "The immune share must reach $1 - \\frac{1}{6} = 83.3\\%$. Each 100 vaccinations give 95 immune people, so $\\frac{83.3}{0.95} = 87.7\\%$ must be vaccinated.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "herd",
+        "args": [
+         6
+        ]
+       },
+       0.95
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "herd",
+          "args": [
+           6
+          ]
+         }
+        ]
+       },
+       "why": "That is the immune share. The vaccine does not protect everyone, so more people than that must be vaccinated."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         95,
+         {
+          "fn": "herd",
+          "args": [
+           6
+          ]
+         }
+        ]
+       },
+       "why": "You multiplied by the effectiveness. Divide by it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use numbers to explain why the virus could spread even though three quarters of the people were vaccinated.",
+   "rubric": [
+    {
+     "point": "The immune share was about 0.75 × 0.95 = 71%.",
+     "accept": [
+      "71%",
+      "about 2,850 of 4,000 people"
+     ]
+    },
+    {
+     "point": "That is below the 83% threshold, so at the start each case led to more than one new case.",
+     "accept": [
+      "6 × 0.29 = 1.7 new cases for each case"
+     ]
+    }
+   ],
+   "sample": "About $0.75 \\times 0.95 = 71\\%$ of the people were immune, which is less than the 83% needed. At the start each case led to about $6 \\times 0.29 = 1.7$ new ones, so the outbreak grew."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A vaccinated person who caught the virus had a high level of IgG against it 4 days after the first symptoms. An unvaccinated patient had none on the same day. Explain the difference.",
+   "rubric": [
+    {
+     "point": "The vaccinated person had memory cells, which divide and make plasma cells within a few days.",
+     "accept": [
+      "secondary response"
+     ]
+    },
+    {
+     "point": "The unvaccinated person was in a primary response, which takes a week or more and starts with IgM.",
+     "accept": [
+      "few cells that fit at the start, so clonal selection takes time"
+     ]
+    }
+   ],
+   "sample": "The vaccine had left memory cells, so this was a secondary response: many matching cells became plasma cells within days, and they made IgG. The unvaccinated person had only a few matching cells. A primary response needs a week or more, and IgM comes first."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Babies under 3 months of age were too young for the vaccine. Babies of vaccinated mothers rarely fell ill, and babies of unvaccinated mothers often did. Explain why, and predict what happens to this protection by the age of one year.",
+   "rubric": [
+    {
+     "point": "IgG from the mother crossed the placenta, which is passive immunity.",
+     "accept": [
+      "antibodies from the mother before birth",
+      "IgA in milk as an addition"
+     ]
+    },
+    {
+     "point": "The antibody breaks down over months and leaves no memory, so the baby needs a vaccine of its own.",
+     "accept": [
+      "the protection is gone by one year"
+     ]
+    }
+   ],
+   "sample": "The mothers' IgG crossed the placenta and protected the babies. This is passive immunity. The antibody halves about every three weeks and leaves no memory cells, so by one year it is gone, and the child needs its own vaccination."
+  }
+ ]
+}

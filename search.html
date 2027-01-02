@@ -11,11 +11,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Search All Courses | LevlPrep</title>
-<meta name="description" content="Search all sixteen LevlPrep courses: NREMT, ochem, A&amp;P, genetics, bio, chem, physics, precalc, calculus, stats, env sci, psych, econ and human geography.">
+<meta name="description" content="Search all thirty-two LevlPrep courses: NREMT, A&amp;P, gen chem, ochem, physics, genetics, biochem, evolution and twelve AP subjects.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://levlprep.com/search.html">
 <meta property="og:title" content="Search All Courses | LevlPrep">
-<meta property="og:description" content="Search all sixteen LevlPrep courses: NREMT, ochem, A&amp;P, genetics, bio, chem, physics, precalc, calculus, stats, env sci, psych, econ and human geography.">
+<meta property="og:description" content="Search all thirty-two LevlPrep courses: NREMT, A&amp;P, gen chem, ochem, physics, genetics, biochem, evolution and twelve AP subjects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levlprep.com/search.html">
 <meta property="og:site_name" content="LevlPrep">
@@ -24,7 +24,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/theme.css">
-<script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add("ss-embed");</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site-pages.css">
 <style>
@@ -45,7 +44,7 @@
   .ss-help kbd{font:800 11.5px var(--font-ui);background:var(--white);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--muted);}
   @media (hover:none) and (pointer:coarse){.ss-help{display:none;}}
   /* Wide screens: no key hints at all (owner 2026-12-12 removed the Keys panel); the keys still work. */
-  @media (min-width:901px){html:not(.ss-embed) .ss-help{display:none;}}
+  @media (min-width:901px){.ss-help{display:none;}}
   .ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
   .ss-chip{min-height:40px;padding:8px 14px;border-radius:var(--radius-pill);border:0;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
   .ss-chip span{color:var(--muted);font-weight:700;margin-left:4px;font-size:12.5px;}
@@ -92,6 +91,12 @@
   [data-c="apmicro"]{--c-tint:#F8E6F1;--c-ink:#7E1A5E;}
   [data-c="aphug"]{--c-tint:#E1F1F4;--c-ink:#094953;}
   [data-c="genetics"]{--c-tint:#F0EBF2;--c-ink:#574A5E;}
+  [data-c="biochemistry"]{--c-tint:#EEEFF2;--c-ink:#3D3F47;}
+  [data-c="microbiology"]{--c-tint:#E2F4F0;--c-ink:#0A5549;}
+  [data-c="cellbiology"]{--c-tint:#E6F1FA;--c-ink:#1F5B8F;}
+  [data-c="generalchemistry"]{--c-tint:#E1F3F5;--c-ink:#00616F;}
+  [data-c="collegephysics"]{--c-tint:#FCEDE6;--c-ink:#9C3412;}
+  [data-c="evolution"]{--c-tint:#F6EEDF;--c-ink:#6B4A1F;}
   :root[data-theme="dark"] [data-c="nremt"]{--c-tint:rgba(63,194,169,0.16);--c-ink:#9FE6D6;}
   :root[data-theme="dark"] [data-c="ochem"]{--c-tint:rgba(156,143,224,0.2);--c-ink:#C9C0F2;}
   :root[data-theme="dark"] [data-c="anp"]{--c-tint:rgba(236,132,108,0.2);--c-ink:#F2B9A9;}
@@ -105,13 +110,12 @@
   :root[data-theme="dark"] [data-c="apmicro"]{--c-tint:rgba(230,120,190,0.16);--c-ink:#F3B9DD;}
   :root[data-theme="dark"] [data-c="aphug"]{--c-tint:rgba(80,190,205,0.16);--c-ink:#A8DEE6;}
   :root[data-theme="dark"] [data-c="genetics"]{--c-tint:rgba(190,160,210,0.16);--c-ink:#DDCFE4;}
-  /* ?embed=1: this page inside the "/" search overlay every page opens
-     (site-chrome.js), so only the box, chips and results show. */
-  .ss-embed #site-header,.ss-embed .skip-link,.ss-embed .ss-hero,.ss-embed .ss-help,.ss-embed .xsection:has(> footer),.ss-embed .ss-side{display:none;}
-  .ss-embed .ss-layout{display:block;}
-  .ss-embed body{background-image:none;}
-  .ss-embed body{background:var(--white);}
-  .ss-embed .xshell{padding-top:6px;padding-bottom:24px;}.ss-embed .xsection{margin-top:0;padding-top:0;}
+  :root[data-theme="dark"] [data-c="biochemistry"]{--c-tint:rgba(200,208,220,0.12);--c-ink:#D5DAE2;}
+  :root[data-theme="dark"] [data-c="microbiology"]{--c-tint:rgba(110,210,190,0.12);--c-ink:#A3E2D5;}
+  :root[data-theme="dark"] [data-c="cellbiology"]{--c-tint:rgba(120,180,235,0.12);--c-ink:#A9D3F5;}
+  :root[data-theme="dark"] [data-c="generalchemistry"]{--c-tint:rgba(100,205,220,0.12);--c-ink:#9ADFE9;}
+  :root[data-theme="dark"] [data-c="collegephysics"]{--c-tint:rgba(255,140,100,0.12);--c-ink:#FFC2A8;}
+  :root[data-theme="dark"] [data-c="evolution"]{--c-tint:rgba(225,185,120,0.12);--c-ink:#EBCF9C;}
 </style>
 </head>
 <body class="sp-page">
@@ -143,7 +147,7 @@
       <div class="ss-chips" id="ssChips" role="group" aria-label="Course"></div>
       <div class="ss-status" id="ssStatus" role="status" aria-live="polite"></div>
       <div id="ssResults"></div>
-      <noscript><p class="ss-none">Search runs in your browser and needs JavaScript. Each course&rsquo;s notes and glossary work without it: <a href="nremt/">NREMT</a>, <a href="ochem/">Organic Chemistry</a>, <a href="anatomy-physiology/">Anatomy &amp; Physiology</a>, <a href="genetics/">Genetics</a>, <a href="bio/">AP&reg; Biology</a>, <a href="chem/">AP&reg; Chemistry</a>, <a href="physics/">AP&reg; Physics 1</a>, <a href="calculus/">AP&reg; Calculus AB</a>, <a href="statistics/">AP&reg; Statistics</a>, <a href="environmental-science/">AP&reg; Environmental Science</a>, <a href="psychology/">AP&reg; Psychology</a>, <a href="precalculus/">AP&reg; Precalculus</a>, <a href="calculus-bc/">AP&reg; Calculus BC</a>, <a href="macroeconomics/">AP&reg; Macroeconomics</a>, <a href="microeconomics/">AP&reg; Microeconomics</a> and <a href="human-geography/">AP&reg; Human Geography</a>.</p></noscript>
+      <noscript><p class="ss-none">Search runs in your browser and needs JavaScript. Each course&rsquo;s notes and glossary work without it: <a href="nremt/">NREMT</a>, <a href="ochem/">Organic Chemistry</a>, <a href="anatomy-physiology/">Anatomy &amp; Physiology</a>, <a href="genetics/">Genetics</a>, <a href="biochemistry/">Biochemistry</a>, <a href="microbiology/">Microbiology</a>, <a href="cellbiology/">Cell and Molecular Biology</a>, <a href="generalchemistry/">General Chemistry</a>, <a href="collegephysics/">College Physics</a>, <a href="evolution/">Evolution</a>, <a href="generalbiology/">General Biology</a>, <a href="biostatistics/">Biostatistics</a>, <a href="humanphysiology/">Human Physiology</a>, <a href="ecology/">Ecology</a>, <a href="immunology/">Immunology</a>, <a href="collegecalculus/">Calculus</a>, <a href="intropsychology/">Introductory Psychology</a>, <a href="sociology/">Sociology</a>, <a href="developmentalpsychology/">Developmental Psychology</a>, <a href="nutrition/">Nutrition</a>, <a href="bio/">AP&reg; Biology</a>, <a href="chem/">AP&reg; Chemistry</a>, <a href="physics/">AP&reg; Physics 1</a>, <a href="calculus/">AP&reg; Calculus AB</a>, <a href="statistics/">AP&reg; Statistics</a>, <a href="environmental-science/">AP&reg; Environmental Science</a>, <a href="psychology/">AP&reg; Psychology</a>, <a href="precalculus/">AP&reg; Precalculus</a>, <a href="calculus-bc/">AP&reg; Calculus BC</a>, <a href="macroeconomics/">AP&reg; Macroeconomics</a>, <a href="microeconomics/">AP&reg; Microeconomics</a> and <a href="human-geography/">AP&reg; Human Geography</a>.</p></noscript>
     </div>
     </div>
   </div>
@@ -175,11 +179,6 @@ document.addEventListener('DOMContentLoaded', function(){
   // wait for data-content-ready: results arrive over the network.
   document.documentElement.setAttribute('data-content-async', '');
   var S = window.LevlSearch, A = window.LevlSearchAll;
-  // In the overlay, a result opens in the page that opened the overlay, and
-  // Esc from an empty box closes the overlay.
-  var EMBED = document.documentElement.classList.contains('ss-embed') && window.parent !== window;
-  if(EMBED){ var baseEl = document.createElement('base'); baseEl.target = '_top'; document.head.appendChild(baseEl); }
-  function closeEmbed(){ try{ window.parent.postMessage({ levl: 'close-search' }, location.origin); }catch(e){} }
   var box = document.getElementById('ssQ');
   var chipsEl = document.getElementById('ssChips');
   var statusEl = document.getElementById('ssStatus');
@@ -360,9 +359,8 @@ document.addEventListener('DOMContentLoaded', function(){
   function focusables(){ return Array.prototype.slice.call(resultsEl.querySelectorAll('.ss-hit, .ss-more')); }
   box.addEventListener('keydown', function(e){
     if(e.key === 'ArrowDown'){ var h = focusables(); if(h[0]){ e.preventDefault(); h[0].focus(); } }
-    else if(e.key === 'Enter'){ clearTimeout(timer); run(); var f = focusables()[0]; if(f && f.tagName === 'A'){ e.preventDefault(); (EMBED ? window.top : window).location.href = f.href; } }
+    else if(e.key === 'Enter'){ clearTimeout(timer); run(); var f = focusables()[0]; if(f && f.tagName === 'A'){ e.preventDefault(); window.location.href = f.href; } }
     else if(e.key === 'Escape' && box.value){ e.preventDefault(); box.value = ''; run(); }
-    else if(e.key === 'Escape' && EMBED){ e.preventDefault(); closeEmbed(); }
   });
   resultsEl.addEventListener('keydown', function(e){
     var h = focusables(), i = h.indexOf(document.activeElement);

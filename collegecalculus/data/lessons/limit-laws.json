@@ -1,0 +1,71 @@
+{
+ "topic": "limit-laws",
+ "hook": "You could make a table for every limit you meet. With laws you need no table: know the limits of the simplest pieces, and you can put the rest together like building blocks.",
+ "prereq": [
+  {
+   "q": "Which limits have to agree so that $\\lim_{x \\to a} f(x)$ exists?",
+   "options": [
+    "The left-hand and the right-hand limit",
+    "The limit and the value $f(a)$",
+    "The limits of the top and the bottom"
+   ],
+   "correct": 0,
+   "why": "Both sides have to head for the same number.",
+   "review": "one-sided-limits"
+  },
+  {
+   "q": "What is $x^3$ at $x = -2$ ?",
+   "options": [
+    "−8",
+    "8",
+    "−6"
+   ],
+   "correct": 0,
+   "why": "An odd power keeps the minus sign.",
+   "review": "function-families"
+  }
+ ],
+ "figure": {
+  "figure": "limit-laws-sum",
+  "caption": "Near x = 2, f is close to 2 and g is close to 2, so the sum is close to 4."
+ },
+ "chain": [
+  {
+   "cause": "$f(x)$ is close to $L$ and $g(x)$ is close to $M$",
+   "effect": "their sum is close to $L + M$, and their product to $LM$"
+  },
+  {
+   "cause": "A polynomial is built from sums and products of $x$ and numbers",
+   "effect": "its limit at $a$ is its value at $a$"
+  },
+  {
+   "cause": "A quotient has a bottom that does not go to 0",
+   "effect": "you may divide the limits"
+  },
+  {
+   "cause": "The bottom goes to 0",
+   "effect": "the quotient law is silent, and you have to look closer"
+  }
+ ],
+ "ideas": [
+  "If both limits exist: sums, differences, products, powers and roots pass through the limit.",
+  "Quotient law: the limit of the bottom may not be 0.",
+  "Direct substitution works for polynomials, rational functions, roots, trig, exponential and log functions at points inside their domains.",
+  "For a function inside another, take the limit of the inside first, and then apply the outer function."
+ ],
+ "misconception": {
+  "wrong": "If $\\lim f$ and $\\lim g$ do not exist, then $\\lim (f + g)$ cannot exist.",
+  "right": "The laws say nothing in that case. Two jumps can cancel each other, and then the sum has a limit."
+ },
+ "check": [
+  "ccl-limit-laws-1",
+  "ccl-limit-laws-2",
+  "ccl-limit-laws-3",
+  "ccl-limit-laws-4",
+  "ccl-limit-laws-5",
+  "ccl-limit-laws-9",
+  "ccl-limit-laws-12",
+  "ccl-limit-laws-15"
+ ],
+ "summary": "The limit laws let you take a limit apart: sum by sum, factor by factor, top and bottom. They need the limits of the parts to exist, and a quotient needs a bottom that does not go to 0. For polynomials and for the other basic functions inside their domains, the limit is the value, so you just substitute. When that gives 0 at the bottom, you need the methods of the next topic."
+}

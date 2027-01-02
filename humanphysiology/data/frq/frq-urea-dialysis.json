@@ -1,0 +1,192 @@
+{
+ "id": "frq-urea-dialysis",
+ "type": "problem",
+ "points": 9,
+ "title": "An artificial kidney does the bookkeeping",
+ "units": [
+  "physiology-foundations"
+ ],
+ "topics": [
+  "mass-balance",
+  "gradients-flow-resistance"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A session on an artificial kidney",
+  "invented": true,
+  "text": "The body makes urea, a waste substance, all the time. A patient whose kidneys have failed is treated every second day. Blood flows through thin tubes with a wall that lets urea pass. A clean fluid without urea flows along the outside of the tubes. The body makes 336 mmol of urea a day.",
+  "table": {
+   "caption": "One treatment (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Blood flow through the machine",
+     "0.30 L/min"
+    ],
+    [
+     "Urea in blood going in, at the start",
+     "24 mM"
+    ],
+    [
+     "Urea in blood coming out, at the start",
+     "10 mM"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate how much urea the machine removes per minute at the start.",
+   "rubric": [
+    {
+     "point": "Uses the difference in concentration: 24 − 10 = 14 mM.",
+     "accept": [
+      "in minus out"
+     ]
+    },
+    {
+     "point": "Multiplies by the blood flow: 0.30 × 14 = 4.2 mmol/min.",
+     "accept": [
+      "4.2"
+     ]
+    }
+   ],
+   "sample": "What goes in minus what comes out has been removed: 0.30 L/min × (24 − 10) mmol/L = 4.2 mmol/min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.3,
+       14
+      ]
+     },
+     "prob": false,
+     "unit": "mmol/min",
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.3,
+         24
+        ]
+       },
+       "why": "That is all the urea that enters. Some of it returns to the patient."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How long would a session have to last to remove the urea made in two days, if the machine kept working at this rate?",
+   "rubric": [
+    {
+     "point": "Two days of urea: 2 × 336 = 672 mmol.",
+     "accept": [
+      "672 mmol"
+     ]
+    },
+    {
+     "point": "672/4.2 = 160 minutes.",
+     "accept": [
+      "2 hours 40 minutes",
+      "about 2.7 hours"
+     ]
+    }
+   ],
+   "sample": "In two days the body makes 672 mmol. At 4.2 mmol/min this takes 672/4.2 = 160 minutes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       672,
+       4.2
+      ]
+     },
+     "prob": false,
+     "unit": "min",
+     "askUnit": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "value": 80,
+       "why": "That covers one day of urea. The patient is treated every second day."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In fact the rate of removal falls during the session, although the blood flow does not change. Explain why.",
+   "rubric": [
+    {
+     "point": "The urea level of the blood falls during the session.",
+     "accept": [
+      "less urea is left in the blood"
+     ]
+    },
+    {
+     "point": "So the concentration gradient across the wall of the tubes gets smaller, and less urea passes per minute.",
+     "accept": [
+      "flow = gradient / resistance, with a smaller gradient"
+     ]
+    }
+   ],
+   "sample": "As urea is removed, its concentration in the blood goes down. The gradient between blood and clean fluid shrinks, and with it the flow of urea through the wall."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The clean fluid is replaced all the time. What would happen if the same small amount of fluid stayed around the tubes?",
+   "rubric": [
+    {
+     "point": "Urea would build up in the fluid until its concentration equals that in the blood.",
+     "accept": [
+      "the gradient would fade"
+     ]
+    },
+    {
+     "point": "Then no more net movement of urea would take place.",
+     "accept": [
+      "removal would stop"
+     ]
+    }
+   ],
+   "sample": "Urea would collect in the fluid. Once its concentration there matched the blood, there would be no gradient, and removal would stop. Fresh fluid keeps the gradient up."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The patient has been treated in this way for months, and the urea level is about the same before each session. Is the urea in a steady state? Explain in one or two sentences.",
+   "rubric": [
+    {
+     "point": "Over weeks, yes: gain and loss are equal on average, although the amount rises between sessions and falls during them.",
+     "accept": [
+      "not from hour to hour, but on average"
+     ]
+    }
+   ],
+   "sample": "On average over weeks it is, because the urea removed in each session equals the urea made since the last one. From hour to hour it is not: the level climbs between sessions and drops during them."
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "frq-coral-fragments-two-tiles",
+ "type": "problem",
+ "points": 10,
+ "title": "Coral fragments on two kinds of tile",
+ "units": [
+  "comparing-means"
+ ],
+ "topics": [
+  "welch-t",
+  "two-sample-t-pooled",
+  "effect-size-practical"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Growth of coral fragments",
+  "invented": true,
+  "text": "A reef nursery takes one small fragment from each of 24 coral colonies. By chance, 9 fragments are fixed to rough tiles and 15 to smooth tiles, each on its own tile. After six months the nursery measures how much area each fragment has gained. The data show no strong skew and no outliers.",
+  "table": {
+   "caption": "Area gained in six months (invented data for practice)",
+   "cols": [
+    "Tile",
+    "n",
+    "Mean (mm²)",
+    "SD (mm²)"
+   ],
+   "rows": [
+    [
+     "Rough",
+     "9",
+     "21.5",
+     "8.4"
+    ],
+    [
+     "Smooth",
+     "15",
+     "13.2",
+     "3.1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "State the null and the alternative hypothesis. Then explain why a paired t-test does not fit this design.",
+   "rubric": [
+    {
+     "point": "H0: the population mean gain is the same on rough and smooth tiles. HA: the two means differ.",
+     "accept": [
+      "μ1 = μ2 against μ1 ≠ μ2, with the groups named"
+     ]
+    },
+    {
+     "point": "Each fragment comes from its own colony and has no partner in the other group.",
+     "accept": [
+      "independent groups",
+      "different colonies, so no pairs"
+     ]
+    }
+   ],
+   "sample": "H0: the mean gain in area is the same on rough and on smooth tiles. HA: the means differ. A paired test does not fit, because each fragment comes from a different colony. No fragment on a rough tile has a partner on a smooth tile."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "The nursery decides not to pool the variances. Give one reason from the table. Then find the standard error of the difference and the t statistic, rough minus smooth.",
+   "rubric": [
+    {
+     "point": "The spreads differ a lot (8.4 against 3.1), and the group sizes are unequal.",
+     "accept": [
+      "unequal variances",
+      "the smaller group has the larger spread"
+     ]
+    },
+    {
+     "point": "The standard error is $\\sqrt{\\frac{8.4^2}{9} + \\frac{3.1^2}{15}} = 2.91$ mm².",
+     "accept": [
+      "2.9",
+      "2.91"
+     ]
+    },
+    {
+     "point": "$t = \\frac{21.5 - 13.2}{2.91} = 2.85$.",
+     "accept": [
+      "2.8 to 2.9"
+     ]
+    }
+   ],
+   "sample": "The standard deviations are very different, 8.4 and 3.1, and the smaller group has the larger one. The standard error is $\\sqrt{\\frac{8.4^2}{9} + \\frac{3.1^2}{15}} = \\sqrt{7.84 + 0.64} = 2.91$ mm². So $t = \\frac{8.3}{2.91} = 2.85$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "t2",
+      "args": [
+       21.5,
+       8.4,
+       9,
+       13.2,
+       3.1,
+       15
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pooledT",
+        "args": [
+         21.5,
+         8.4,
+         9,
+         13.2,
+         3.1,
+         15
+        ],
+        "pick": "t"
+       },
+       "why": "That pools the variances. Keep the two groups apart: 8.4²/9 + 3.1²/15."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Use the smaller of n − 1 for the degrees of freedom. The critical value is then 2.306. Give the decision at α = 0.05 and a conclusion. May the nursery say that the tile caused the difference? Explain.",
+   "rubric": [
+    {
+     "point": "There are 8 degrees of freedom, and 2.85 is beyond 2.306, so reject the null hypothesis.",
+     "accept": [
+      "reject"
+     ]
+    },
+    {
+     "point": "Fragments on rough tiles gain more area on average than those on smooth tiles.",
+     "accept": [
+      "conclusion in context, with the direction"
+     ]
+    },
+    {
+     "point": "Yes, because chance decided which fragment got which tile.",
+     "accept": [
+      "random assignment"
+     ]
+    }
+   ],
+   "sample": "The smaller group has 9 fragments, so df = 8. Since 2.85 is larger than 2.306, reject the null hypothesis. Coral fragments gain more area on rough tiles than on smooth ones, on average. The nursery may name the tile as the cause, because the tiles were assigned by chance."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Rough tiles cost more. The nursery would pay for them if the mean gain were at least 3 mm² larger. Find the 95% confidence interval for the difference, and say what it means for this choice.",
+   "rubric": [
+    {
+     "point": "$8.3 \\pm 2.306 \\times 2.91$ gives about 1.6 to 15.0 mm².",
+     "accept": [
+      "1.6 to 15.0",
+      "software: 1.7 to 14.9"
+     ]
+    },
+    {
+     "point": "The interval holds values below 3 as well as values far above it, so the data do not settle whether the gain is worth the cost.",
+     "accept": [
+      "likely worth it but not certain",
+      "cannot rule out a gain below 3"
+     ]
+    }
+   ],
+   "sample": "The interval is 8.3 ± 2.306(2.91) = 8.3 ± 6.7, or 1.6 to 15.0 mm². The estimate of 8.3 is well above 3, so rough tiles look worth the cost. But the interval also holds values below 3 mm². The result is statistically significant, and it is still not certain that the effect is large enough to matter."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "lotka-volterra-competition",
+ "hook": "A pasture can feed 900 rabbits. Then 100 goats arrive. You cannot just add rabbits and goats, since a goat eats far more. First you need an exchange rate: how many rabbits is one goat worth? In the 1920s Alfred Lotka and Vito Volterra built this idea into the logistic equation.",
+ "prereq": [
+  {
+   "q": "In the logistic model, what does the bracket (1 − <i>N/K</i>) stand for?",
+   "options": [
+    "The share of <i>K</i> still free",
+    "The share of <i>K</i> already filled",
+    "The growth per head without crowding"
+   ],
+   "correct": 0,
+   "why": "At <i>N</i> = 0 it is 1, and at <i>K</i> it is 0.",
+   "review": "logistic-growth"
+  },
+  {
+   "q": "When is competition asymmetric?",
+   "options": [
+    "When one species is harmed much more than the other",
+    "When two species never meet",
+    "When both species are harmed equally"
+   ],
+   "correct": 0,
+   "why": "The harm need not be shared evenly.",
+   "review": "types-of-competition"
+  }
+ ],
+ "figure": {
+  "figure": "lotka-volterra-competition-room",
+  "caption": "For each species, the rival fills part of its room. One goby 2 counts for 2 of goby 1. One goby 1 counts for 0.25 of goby 2."
+ },
+ "chain": [
+  {
+   "cause": "Take the logistic equation",
+   "effect": "a species is slowed by its own numbers, <i>N</i><sub>1</sub>"
+  },
+  {
+   "cause": "A rival uses the same resource",
+   "effect": "it fills room as well: α<sub>12</sub><i>N</i><sub>2</sub>"
+  },
+  {
+   "cause": "Add the two and compare with <i>K</i><sub>1</sub>",
+   "effect": "below it species 1 grows, above it species 1 declines"
+  },
+  {
+   "cause": "Do the same for species 2",
+   "effect": "the two equations together tell how the contest goes"
+  }
+ ],
+ "ideas": [
+  "<i>dN</i><sub>1</sub>/<i>dt</i> = <i>r</i><sub>1</sub><i>N</i><sub>1</sub>(1 − (<i>N</i><sub>1</sub> + α<sub>12</sub><i>N</i><sub>2</sub>)/<i>K</i><sub>1</sub>).",
+  "α<sub>12</sub>: the effect <i>on</i> species 1 <i>of</i> one individual of species 2.",
+  "α above 1: the rival is a heavier burden than its own kind. Below 1: a lighter one.",
+  "Species 1 can grow when rare if <i>K</i><sub>1</sub> is larger than α<sub>12</sub><i>K</i><sub>2</sub>."
+ ],
+ "misconception": {
+  "wrong": "The species with the higher <i>r</i> wins.",
+  "right": "<i>r</i> sets how fast things move. Who can hold on depends on the <i>K</i> values and the α values."
+ },
+ "check": [
+  "eco-lotka-volterra-competition-2",
+  "eco-lotka-volterra-competition-3",
+  "eco-lotka-volterra-competition-4",
+  "eco-lotka-volterra-competition-6",
+  "eco-lotka-volterra-competition-7",
+  "eco-lotka-volterra-competition-10",
+  "eco-lotka-volterra-competition-12",
+  "eco-lotka-volterra-competition-13"
+ ],
+ "summary": "The competition model adds a rival to the logistic equation. The coefficient α turns each rival into a number of your own kind. Add up the room used by both species and compare it with <i>K</i>: below it a species grows, above it the species declines. The two α values are usually not equal. To see whether a species can hold on, ask whether a few of them would increase among a full population of the rival."
+}

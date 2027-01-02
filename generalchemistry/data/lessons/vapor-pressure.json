@@ -1,0 +1,72 @@
+{
+ "topic": "vapor-pressure",
+ "hook": "Spill nail polish remover and you smell it across the room within a minute. Spill cooking oil and you never do. At the same temperature, one liquid sends out many molecules and the other hardly any.",
+ "prereq": [
+  {
+   "q": "What happens to the fraction of fast molecules when you heat a sample?",
+   "options": [
+    "It grows a lot",
+    "It stays the same",
+    "It shrinks"
+   ],
+   "correct": 0,
+   "why": "The speed distribution shifts and spreads to higher speeds.",
+   "review": "kinetic-molecular-theory"
+  },
+  {
+   "q": "Which has the stronger attractions between its molecules, water or H<sub>2</sub>S?",
+   "options": [
+    "Water",
+    "H<sub>2</sub>S",
+    "Both the same"
+   ],
+   "correct": 0,
+   "why": "Water forms hydrogen bonds.",
+   "review": "intermolecular-forces"
+  }
+ ],
+ "figure": {
+  "figure": "vapor-pressure-curves",
+  "caption": "Weak attractions put the curve high and to the left. Where it crosses 1 atm, you read the normal boiling point."
+ },
+ "chain": [
+  {
+   "cause": "Fast molecules leave the surface",
+   "effect": "vapor collects above the liquid"
+  },
+  {
+   "cause": "More vapor molecules hit the surface",
+   "effect": "more of them return to the liquid"
+  },
+  {
+   "cause": "The two rates become equal",
+   "effect": "the pressure is constant: this is the vapor pressure"
+  },
+  {
+   "cause": "Vapor pressure reaches the pressure outside",
+   "effect": "bubbles can form inside the liquid, and it boils"
+  }
+ ],
+ "ideas": [
+  "Vapor pressure depends on the liquid and the temperature. It does not depend on the amount or the surface.",
+  "Weak attractions: high vapor pressure, low boiling point, low enthalpy of vaporization.",
+  "Boiling: vapor pressure = outside pressure. Normal boiling point: at 1 atm.",
+  "ln(<i>P</i>₂/<i>P</i>₁) = −(Δ<i>H</i>/<i>R</i>)(1/<i>T</i>₂ − 1/<i>T</i>₁). Kelvin, and <i>R</i> = 8.314.",
+  "Check: higher temperature, higher pressure."
+ ],
+ "misconception": {
+  "wrong": "Water always boils at 100 °C.",
+  "right": "It boils when its vapor pressure equals the pressure around it. At 400 torr that happens near 83 °C, and at 2 atm near 121 °C."
+ },
+ "check": [
+  "gch-vapor-pressure-1",
+  "gch-vapor-pressure-2",
+  "gch-vapor-pressure-3",
+  "gch-vapor-pressure-4",
+  "gch-vapor-pressure-5",
+  "gch-vapor-pressure-6",
+  "gch-vapor-pressure-10",
+  "gch-vapor-pressure-12"
+ ],
+ "summary": "Molecules escape from a liquid until as many return as leave. The pressure of the vapor is then the vapor pressure. It rises steeply with temperature. When it equals the pressure outside, the liquid boils."
+}

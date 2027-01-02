@@ -1,0 +1,225 @@
+{
+ "id": "frq-soybeans-by-the-highway",
+ "type": "problem",
+ "points": 10,
+ "title": "Soybeans by the highway",
+ "units": [
+  "plant-reproduction-responses"
+ ],
+ "topics": [
+  "plants-light-seasons",
+  "flowers-double-fertilization",
+  "seeds-fruits-asexual"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A bright strip in the field",
+  "text": "A farmer grows one soybean variety beside a highway interchange. In September the rows nearest the lamps are still tall and green, and the rest of the field is ripe. She counts pods in four strips. The strips have the same soil, water and planting date.",
+  "table": {
+   "caption": "Soybeans at harvest time (invented data for practice)",
+   "cols": [
+    "Distance from the lamps (m)",
+    "Plants with ripe pods (%)",
+    "Pods per plant"
+   ],
+   "rows": [
+    [
+     "5",
+     "4",
+     "6"
+    ],
+    [
+     "15",
+     "38",
+     "21"
+    ],
+    [
+     "30",
+     "90",
+     "44"
+    ],
+    [
+     "60",
+     "96",
+     "48"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What kind of photoperiod plant is this soybean? Support your answer with the data.",
+   "rubric": [
+    {
+     "point": "It is a short-day plant, which needs long, unbroken nights.",
+     "accept": [
+      "long-night plant"
+     ]
+    },
+    {
+     "point": "Plants near the lamps have lit nights and mostly did not ripen (4%), and plants 60 m away have dark nights and did (96%).",
+     "accept": [
+      "fewer pods where nights are lit"
+     ]
+    }
+   ],
+   "sample": "It is a short-day plant. It needs long dark nights to flower. At 60 m, where nights are dark, 96% of the plants had ripe pods. At 5 m, where lamps light the night, 4% had."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent is the number of pods per plant at 5 m lower than at 60 m? Show your work.",
+   "rubric": [
+    {
+     "point": "Difference divided by the number at 60 m: (48 − 6) ÷ 48.",
+     "accept": [
+      "1 − 6/48"
+     ]
+    },
+    {
+     "point": "0.875, or about 88%.",
+     "accept": [
+      "87.5%"
+     ]
+    }
+   ],
+   "sample": "(48 − 6) ÷ 48 = 42 ÷ 48 = 0.875. The number is about 88% lower.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         48,
+         6
+        ]
+       },
+       48
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 12.5,
+       "why": "That is what is left. The question asks for the drop."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         42,
+         6
+        ]
+       },
+       "why": "Divide by the number at 60 m, which is the comparison."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "A student grows the same variety in a growth room with 9 hours of light and 15 hours of dark. Group 1 gets no light at night. Group 2 gets a short flash of red light in the middle of the night. Group 3 gets the red flash and right after it a flash of far-red light. Predict which groups flower, and name the receptor and its form after each flash.",
+   "rubric": [
+    {
+     "point": "Group 1 flowers and group 2 does not.",
+     "accept": [
+      "the red flash breaks the night"
+     ]
+    },
+    {
+     "point": "Group 3 flowers, since far-red undoes the effect of red.",
+     "accept": [
+      "the last flash decides"
+     ]
+    },
+    {
+     "point": "Phytochrome: red light makes Pfr, and far-red light turns it back into Pr.",
+     "accept": [
+      "Pfr after red, Pr after far-red"
+     ]
+    }
+   ],
+   "sample": "Group 1 has a long night and flowers. In group 2 the red flash turns phytochrome into Pfr, the night counts as short, and the plants do not flower. In group 3 the far-red flash turns Pfr back into Pr, so the plants flower as in group 1."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A body cell of soybean has 40 chromosomes. How many chromosomes are in the zygote and in the first endosperm cell? Explain the difference.",
+   "rubric": [
+    {
+     "point": "Zygote 40 and endosperm 60.",
+     "accept": [
+      "2n = 40, 3n = 60"
+     ]
+    },
+    {
+     "point": "The zygote forms from egg and sperm (20 + 20). The endosperm forms from two polar nuclei and a sperm (20 + 20 + 20).",
+     "accept": [
+      "one sperm joins two nuclei"
+     ]
+    }
+   ],
+   "sample": "One set is 20. The zygote comes from one egg and one sperm: 20 + 20 = 40. The endosperm comes from two polar nuclei and the second sperm: 3 × 20 = 60.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "div",
+        "args": [
+         40,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 40,
+       "why": "That is the zygote. The endosperm has three sets."
+      },
+      {
+       "value": 120,
+       "why": "You tripled 40. One set is 20."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A ripe soybean has almost no endosperm. Where is the food for the seedling?",
+   "rubric": [
+    {
+     "point": "In the two cotyledons, which took up the endosperm while the seed ripened.",
+     "accept": [
+      "in the seed leaves"
+     ]
+    }
+   ],
+   "sample": "The cotyledons absorbed it while the seed was ripening. They are now the food store."
+  }
+ ]
+}

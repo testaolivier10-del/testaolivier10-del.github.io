@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "standard-deviation-variance-s1": {
+   "kind": "quantitative",
+   "title": "Nectar in five flowers",
+   "text": "A student measures the nectar in five trumpet flowers.",
+   "invented": true,
+   "table": {
+    "caption": "Nectar per flower (invented data for practice)",
+    "cols": [
+     "Flower",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "Nectar (μL)",
+      "6",
+      "14",
+      "4",
+      "9",
+      "7"
+     ]
+    ]
+   }
+  },
+  "standard-deviation-variance-s2": {
+   "kind": "quantitative",
+   "title": "How steady are three lab tests?",
+   "text": "A lab runs the same blood sample 20 times through each of three tests.",
+   "invented": true,
+   "table": {
+    "caption": "Twenty runs of one sample (invented data for practice)",
+    "cols": [
+     "Test",
+     "Mean",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Sodium",
+      "140 mmol/L",
+      "1.4 mmol/L"
+     ],
+     [
+      "Cortisol",
+      "300 nmol/L",
+      "24 nmol/L"
+     ],
+     [
+      "Troponin",
+      "20 ng/L",
+      "1.8 ng/L"
+     ]
+    ]
+   }
+  },
+  "standard-deviation-variance-s3": {
+   "kind": "quantitative",
+   "title": "Wings of 1,000 finches",
+   "text": "A bird station has measured 1,000 adult finches. The wing lengths form a bell-shaped histogram.",
+   "invented": true,
+   "table": {
+    "caption": "Wing length (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Birds",
+      "1,000"
+     ],
+     [
+      "Mean wing length",
+      "72 mm"
+     ],
+     [
+      "Standard deviation",
+      "2 mm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-standard-deviation-variance-1",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the standard deviation describe?",
+   "options": [
+    "The distance between the largest and the smallest value",
+    "How far a typical value lies from the mean",
+    "How far the sample mean lies from the population mean",
+    "How many values lie above the mean"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small standard deviation means that the values huddle around the mean.",
+    "options": [
+     "That is the range.",
+     "Right: roughly speaking, in the unit of the data.",
+     "That is the sampling error of the mean. The standard deviation is about single values.",
+     "It is a distance, not a count."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-2",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sum of squares (the squared deviations from the mean, added up)?",
+   "stimulus": "standard-deviation-variance-s1",
+   "why": {
+    "correct": "The mean is $\\frac{40}{5} = 8$. The deviations are −2, 6, −4, 1 and −1. Their squares are 4, 36, 16, 1 and 1, which add to 58."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "variance",
+       "args": [
+        [
+         6,
+         14,
+         4,
+         9,
+         7
+        ]
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "You added the deviations without squaring them. They cancel, as they do for any data."
+     },
+     {
+      "value": 1600,
+      "why": "You squared the sum of the values. Subtract the mean first, then square, then add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-3",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sample variance, in μL<sup>2</sup>?",
+   "stimulus": "standard-deviation-variance-s1",
+   "why": {
+    "correct": "$s^2 = \\frac{58}{5 - 1} = 14.5$ μL<sup>2</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "variance",
+     "args": [
+      [
+       6,
+       14,
+       4,
+       9,
+       7
+      ]
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        58,
+        5
+       ]
+      },
+      "why": "You divided by <i>n</i>. For a sample, divide by $n - 1 = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-4",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sample standard deviation, in μL?",
+   "stimulus": "standard-deviation-variance-s1",
+   "why": {
+    "correct": "$s = \\sqrt{14.5} = 3.81$ μL. A typical flower holds about 4 μL more or less than the mean of 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sd",
+     "args": [
+      [
+       6,
+       14,
+       4,
+       9,
+       7
+      ]
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 14.5,
+      "why": "That is the variance. Take its square root to get back to μL."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          58,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "You divided by <i>n</i>. For a sample, divide by $n - 1$ before taking the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-5",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the deviations squared before they are added?",
+   "stimulus": "standard-deviation-variance-s1",
+   "options": [
+    "To make the answer larger and easier to read",
+    "To turn microliters into a percent",
+    "To make up for the small size of the sample",
+    "Without squares the plus and minus deviations cancel to zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mean is the balance point, so the deviations on its two sides are equal in total.",
+    "options": [
+     "Size is not the goal, and the root is taken at the end.",
+     "Squaring gives μL<sup>2</sup>. The root brings back μL.",
+     "That is the job of $n - 1$.",
+     "Right: −2 + 6 − 4 + 1 − 1 = 0, and this happens with any data."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-6",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coefficient of variation of the cortisol test, in percent?",
+   "stimulus": "standard-deviation-variance-s2",
+   "why": {
+    "correct": "$CV = \\frac{24}{300} \\times 100\\% = 8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is the mean divided by the standard deviation. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-7",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which test is the least steady for its size?",
+   "stimulus": "standard-deviation-variance-s2",
+   "options": [
+    "Cortisol, with the largest standard deviation",
+    "Sodium, with the largest number of digits",
+    "Troponin, with 1.8 on a mean of 20",
+    "Nobody can say, since the units differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The size of a standard deviation means little until you know the mean and the unit.",
+    "options": [
+     "24 nmol/L is 8% of its mean.",
+     "Its coefficient of variation is just 1%.",
+     "Right: 9% of the mean, against 8% and 1%.",
+     "That is what the coefficient of variation is for. It has no unit."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-8",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sodium test is reported in mmol/dL, so each value is divided by 10. What happens to its standard deviation and its coefficient of variation?",
+   "stimulus": "standard-deviation-variance-s2",
+   "options": [
+    "The standard deviation is divided by 10, and the CV stays at 1%",
+    "Both of them are divided by 10",
+    "The standard deviation stays, and the CV is divided by 10",
+    "Neither of them changes, because the blood is the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A change of unit rescales the standard deviation. A ratio does not notice.",
+    "options": [
+     "Right: $\\frac{0.14}{14.0}$ is still 1%.",
+     "The CV is a ratio. The 10 cancels.",
+     "The spread is measured in the new unit too, so it shrinks.",
+     "The number for the spread depends on the unit."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-9",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which data would a coefficient of variation be misleading?",
+   "stimulus": "standard-deviation-variance-s2",
+   "options": [
+    "Masses of beetles in mg",
+    "Water temperatures in °C",
+    "Heights of seedlings in cm",
+    "Concentrations of a drug in mg/L"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A percent of the mean needs a scale on which zero means none, a ratio scale.",
+    "options": [
+     "Mass has a true zero, so percents of the mean make sense.",
+     "Right: 0 °C is not \"no heat\", so a percent of the mean depends on the scale. In °F it would come out differently.",
+     "Height has a true zero.",
+     "A concentration has a true zero."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-10",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "About what percent of the birds have wings between 70 and 74 mm?",
+   "stimulus": "standard-deviation-variance-s3",
+   "why": {
+    "correct": "70 and 74 mm are 1 standard deviation below and above the mean, so about 68% of the birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      68,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "That is for 2 standard deviations on each side, 68 to 76 mm."
+     },
+     {
+      "value": 34,
+      "why": "That is one side alone. The question covers both sides of the mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-11",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how many of the 1,000 birds have wings longer than 76 mm?",
+   "stimulus": "standard-deviation-variance-s3",
+   "why": {
+    "correct": "76 mm is 2 standard deviations above the mean. About 95% lie within 2, so 5% lie outside, half of them on the long side: 2.5% of 1,000 is 25 birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        0.05,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is both ends together. The question asks for the long side alone."
+     },
+     {
+      "value": 160,
+      "why": "That is the number beyond 1 standard deviation on the long side, 74 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-12",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bird with wings of 80 mm turns up. What is the best response?",
+   "stimulus": "standard-deviation-variance-s3",
+   "options": [
+    "It is ordinary, since 80 is close to 72",
+    "It is a mistake and should be deleted",
+    "The standard deviation has to be larger than 2 mm",
+    "It is very unusual, so check the measurement and the species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The standard deviation is a ruler for what counts as unusual.",
+    "options": [
+     "It lies $\\frac{80 - 72}{2} = 4$ standard deviations above the mean.",
+     "It is unusual, not impossible. Check first.",
+     "One bird in 1,000 hardly changes it.",
+     "Right: about 99.7% of the birds lie between 66 and 78 mm."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-13",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The body temperatures of a group of dogs have a standard deviation of 0.50 °C. What is it in °F? (°F = 1.8 × °C + 32)",
+   "why": {
+    "correct": "Multiplying each value by 1.8 multiplies the spread by 1.8: $0.50 \\times 1.8 = 0.90$ °F. Adding 32 moves all values together and leaves the spread alone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "°F",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 32.9,
+      "why": "You added 32. A shift moves the mean and does not change the distances between values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-14",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A scale reads 3 g too heavy for each of 40 mice. How does this affect the mean and the standard deviation?",
+   "options": [
+    "Both are 3 g too large",
+    "The mean is right, and the standard deviation is 3 g too large",
+    "The mean is 3 g too large, and the standard deviation is right",
+    "Both are right, because the error is the same each time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bias moves the center. A small standard deviation is no proof that the values are right.",
+    "options": [
+     "The distances between the mice do not change, so the spread is right.",
+     "It is the other way around.",
+     "Right: all values slide together.",
+     "A steady error is still an error. It moves the mean."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-15",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without a calculator: which data set has the largest standard deviation?",
+   "options": [
+    "2, 2, 10, 10",
+    "5, 6, 6, 7",
+    "102, 103, 104, 105",
+    "2, 6, 6, 10"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at distances from the mean, not at the size of the numbers.",
+    "options": [
+     "Right: each value is 4 away from the mean of 6.",
+     "The values lie within 1 of the mean, 6.",
+     "The numbers are large, but they lie close together.",
+     "The mean is 6, and two of the values sit right on it."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-16",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the standard deviation are right? Select all that apply.",
+   "options": [
+    "It has the same unit as the data",
+    "It can be negative when most values lie below the mean",
+    "It is zero when the values are equal to each other",
+    "It gets smaller and smaller as more individuals are measured"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A larger sample gives a better <i>estimate</i> of the spread. It does not shrink the spread.",
+    "options": [
+     "Right: the square root undoes the squaring of the unit.",
+     "It is a square root of a sum of squares, so it is zero or more.",
+     "Right: then nothing lies away from the mean.",
+     "It settles near the spread of the population. More birds do not make birds more alike."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-deviation-variance-17",
+   "unit": "graphs-summaries",
+   "topic": "standard-deviation-variance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample of 12 seeds gives a variance of 0.36 mg<sup>2</sup>. Complete the statement.",
+   "why": {
+    "correct": "Divide by n − 1, then take the root."
+   },
+   "specific": {
+    "frame": "The sum of squares was divided by ___, the degrees of freedom. The standard deviation is ___. It is written with the symbol ___.",
+    "slots": {
+     "a": {
+      "label": "Divisor",
+      "options": [
+       "11",
+       "12",
+       "10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is <i>n</i>. One degree of freedom is used up by the sample mean.",
+       "2": "Just one mean was estimated, so just one is lost."
+      }
+     },
+     "b": {
+      "label": "Value",
+      "options": [
+       "0.6 mg",
+       "0.18 mg",
+       "0.6 mg<sup>2</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Take the square root of 0.36. Do not halve it.",
+       "2": "The root also turns mg<sup>2</sup> back into mg."
+      }
+     },
+     "c": {
+      "label": "Symbol",
+      "options": [
+       "s",
+       "σ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "σ is for a whole population. These are 12 seeds."
+      }
+     }
+    },
+    "model": "The sum of squares was divided by 11, the degrees of freedom. The standard deviation is 0.6 mg. It is written with the symbol s."
+   }
+  }
+ ]
+}

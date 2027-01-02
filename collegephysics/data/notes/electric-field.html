@@ -1,0 +1,65 @@
+<p>You want to know what a charged bead would do to any other charge you might bring near it. You could use Coulomb's law again for each new charge. There is a shorter way: work out once what the bead does to the space around it.</p>
+
+<h2>Force on each coulomb</h2>
+<p>Put a small positive <b>test charge</b> of 2 nC at a point and measure 6 μN. Try 4 nC at the same point and you find 12 μN. The force changes, and the force <i>divided by the charge</i> is the same both times: 3000 newtons for each coulomb. That number belongs to the point. It is the size of the <b>electric field</b> there:</p>
+<p>$$E = \frac{F}{q}$$</p>
+<p>The unit is N/C. The field is a vector. It points the way a <i>positive</i> charge would be pushed.</p>
+<p>Once you know the field, you know the force on any charge at that point:</p>
+<p>$$F = qE$$</p>
+<p>A positive charge is pushed along the field. A negative charge is pushed against it.</p>
+
+<h2>The field of a point charge</h2>
+<p>A charge that makes a field is called a <b>source charge</b>. Take Coulomb's law for a source charge $q$ and a test charge, and divide by the test charge. The test charge cancels:</p>
+<p>$$E = \frac{k|q|}{r^2}$$</p>
+<p>Here <i>r</i> is the distance from the source to the point. The field points away from a positive source and toward a negative one.</p>
+<figure id="fig-point" data-fig="electric-field-point"><figcaption>Each arrow starts at the point where the field is measured. The outer points are twice as far away, so their arrows are a quarter as long.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: field first, then force.</b> A bead carries +7.0 nC. What is the field 15 cm away, and what force does it put on an electron there?</p>
+<p><b>1. Field.</b> $E = \frac{(8.99 \times 10^9\ \text{N·m²/C²})(7.0 \times 10^{-9}\ \text{C})}{(0.15\ \text{m})^2} = 2.8 \times 10^3\ \text{N/C}$, away from the bead.</p>
+<p><b>2. Force.</b> $F = eE = (1.60 \times 10^{-19}\ \text{C})(2.8 \times 10^3\ \text{N/C}) = 4.5 \times 10^{-16}\ \text{N}$.</p>
+<p><b>3. Direction.</b> The electron is negative, so the force is against the field: toward the bead.</p>
+</div>
+
+<h2>Why use a field at all?</h2>
+<p>Often you do not know the sources. A nerve cell, a storm cloud or a wall outlet has far too many charges to list. You can still measure the field at a point with one test charge, and that single number tells you the force on anything else you put there. The field splits a hard problem into two easier ones: first what the sources do to the space, then what the space does to a charge.</p>
+
+<h2>Some sizes to compare</h2>
+<table class="compare">
+<thead><tr><th>Place</th><th>Field (N/C), rounded</th></tr></thead>
+<tbody>
+<tr><td>Near the ground in fair weather</td><td>10<sup>2</sup></td></tr>
+<tr><td>Dry air just before a spark</td><td>3 × 10<sup>6</sup></td></tr>
+<tr><td>Across a cell membrane at rest</td><td>10<sup>7</sup></td></tr>
+<tr><td>0.5 nm from a single ion</td><td>6 × 10<sup>9</sup></td></tr>
+</tbody>
+</table>
+<p>A cell membrane holds a field stronger than the one that makes lightning. The membrane is so thin that a modest push is enough, as the next chapter shows.</p>
+
+<h2>Several sources</h2>
+<p>Fields add as vectors. At the point you care about, draw one arrow for each source. Then add the horizontal parts and the vertical parts.</p>
+<figure id="fig-super" data-fig="electric-field-superposition"><figcaption>Two equal charges. The sideways parts cancel, and the upward parts add.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two equal charges.</b> Find the field at point P in the picture. Each +5.0 nC charge is 5.0 cm from P, and P is 4.0 cm above the line between them.</p>
+<p><b>1. Each field.</b> $E_1 = E_2 = \frac{(8.99 \times 10^9)(5.0 \times 10^{-9})}{(0.050)^2} = 1.80 \times 10^4\ \text{N/C}$.</p>
+<p><b>2. Horizontal parts.</b> They are equal and opposite, so they cancel.</p>
+<p><b>3. Vertical parts.</b> The slanted line rises 4.0 cm over a length of 5.0 cm, so each vertical part is $\frac{4.0}{5.0}$ of the field: $0.80(1.80 \times 10^4) = 1.44 \times 10^4\ \text{N/C}$.</p>
+<p><b>4. Add.</b> $E = 2(1.44 \times 10^4) = 2.9 \times 10^4\ \text{N/C}$, straight up.</p>
+</div>
+<p>Look for symmetry like this before you calculate. It often removes half of the work.</p>
+
+<h2>Where is the field zero?</h2>
+<p>Two fields cancel only where they point in opposite directions and have equal size.</p>
+<ul>
+<li><b>Two like charges:</b> somewhere between them, closer to the smaller charge.</li>
+<li><b>Two unlike charges of different size:</b> outside, on the far side of the smaller charge.</li>
+<li><b>Two unlike charges of equal size:</b> nowhere nearby.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting the test charge into $\frac{k|q|}{r^2}$.</b> That <i>q</i> is the source.</li>
+<li><b>Drawing the field in the direction of the force on an electron.</b> It is opposite.</li>
+<li><b>Adding sizes when the arrows are not parallel.</b> Add parts.</li>
+<li><b>Using the distance between the sources.</b> Use the distance from each source to the point.</li>
+<li><b>Giving a field in newtons.</b> The unit is N/C.</li>
+</ul>

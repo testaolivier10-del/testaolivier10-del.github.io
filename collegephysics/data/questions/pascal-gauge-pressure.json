@@ -1,0 +1,876 @@
+{
+ "stimuli": {
+  "pascal-gauge-pressure-s1": {
+   "kind": "visual",
+   "title": "A foot pump lifts a hospital bed",
+   "text": "A nurse raises a bed with a foot pump. The pump pushes a small piston of 4.0 cm² down into oil. The oil pushes a large piston of 200 cm² up. The bed and the patient press on the large piston with 1800 N. Ignore friction, and the small height difference between the pistons.",
+   "invented": true,
+   "figure": "pascal-gauge-pressure-press"
+  },
+  "pascal-gauge-pressure-s2": {
+   "kind": "visual",
+   "title": "How hard can you blow?",
+   "text": "A patient blows steadily into one side of a U-shaped tube that holds water. The other side is open to the air. The water comes to rest with a height difference of 46 cm. Use 1 mmHg = 133.3 Pa and 101.3 kPa for the air.",
+   "invented": true,
+   "figure": "pascal-gauge-pressure-utube"
+  },
+  "pascal-gauge-pressure-s3": {
+   "kind": "quantitative",
+   "title": "A blood pressure cuff at the wrong height",
+   "text": "The pressure in the arteries of a patient at heart level is 124 mmHg at each beat. The cuff measures the pressure at the height of the cuff. The table lists where the arm was. Use 1060 kg/m³ for blood and 1 mmHg = 133.3 Pa.",
+   "invented": true,
+   "table": {
+    "caption": "Three readings (invented data for practice)",
+    "cols": [
+     "Reading",
+     "Height of the cuff"
+    ],
+    "rows": [
+     [
+      "1",
+      "at the heart"
+     ],
+     [
+      "2",
+      "18 cm above the heart"
+     ],
+     [
+      "3",
+      "30 cm below the heart"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-pascal-gauge-pressure-1",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A tire gauge reads zero on a flat tire that is open to the air. What is the absolute pressure in the tire?",
+   "options": [
+    "Zero, as the gauge shows",
+    "Twice the pressure of the air outside",
+    "Unknown, since the gauge shows nothing",
+    "The pressure of the air outside, about 101 kPa"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Absolute = gauge + atmospheric.",
+    "options": [
+     "Zero absolute pressure would be a vacuum. There is still air in the tire.",
+     "That would be a gauge reading of 101 kPa.",
+     "Add the pressure of the air to the reading.",
+     "Right: the gauge shows just the difference from the air around it."
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-2",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What force on the small piston holds the bed up, in N?",
+   "stimulus": "pascal-gauge-pressure-s1",
+   "why": {
+    "correct": "The pressure is the same under both pistons: $\\frac{F_1}{4.0\\text{ cm}^2} = \\frac{1800\\text{ N}}{200\\text{ cm}^2}$. $F_1 = 36\\text{ N}$. The areas may stay in cm², since they form a ratio."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1800,
+        4.0
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1800,
+          200
+         ]
+        },
+        4.0
+       ]
+      },
+      "why": "The small piston needs the small force."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1800,
+        1
+       ]
+      },
+      "why": "Equal pressures, not equal forces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-3",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One stroke pushes the small piston down by 12 cm. How far does the bed rise, in cm?",
+   "stimulus": "pascal-gauge-pressure-s1",
+   "why": {
+    "correct": "The oil that leaves the small cylinder enters the large one: $(4.0\\text{ cm}^2)(12\\text{ cm}) = (200\\text{ cm}^2)h$. $h = 0.24\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        4.0
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        1
+       ]
+      },
+      "why": "The large cylinder is 50 times wider in area, so the same oil fills it 50 times less high."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          200
+         ]
+        },
+        4.0
+       ]
+      },
+      "why": "What is gained in force is lost in distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-4",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much work does the nurse do to raise the bed by 15 cm, in J?",
+   "stimulus": "pascal-gauge-pressure-s1",
+   "why": {
+    "correct": "With no friction, the work put in equals the work on the bed: $W = Fd = (1800\\text{ N})(0.15\\text{ m}) = 270\\text{ J}$. At the pedal piston it is $(36\\text{ N})(7.5\\text{ m})$, spread over 62.5 strokes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1800,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        36,
+        0.15
+       ]
+      },
+      "why": "The small piston has to move 50 times as far as the bed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-5",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A little air gets into the oil. The nurse finds that the pedal goes down but the bed hardly moves. Why?",
+   "stimulus": "pascal-gauge-pressure-s1",
+   "options": [
+    "The air does not pass on any pressure to the oil around it",
+    "The air makes the oil heavier, so it is harder to push",
+    "The air gets squeezed, so little oil is pushed into the large cylinder",
+    "The air makes the large piston smaller in area"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same happens in a car: air in the brake lines makes the brake pedal feel soft.",
+    "options": [
+     "It does. Gases obey the principle too.",
+     "Air makes it lighter, and the weight hardly matters.",
+     "Right: gases shrink under pressure. The stroke is used up in squeezing the bubble.",
+     "The piston has not changed."
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-6",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the gauge pressure in the patient's mouth, in kPa?",
+   "stimulus": "pascal-gauge-pressure-s2",
+   "why": {
+    "correct": "At the level of the lower surface, the pressures on both sides are equal. The right side has 46 cm of water above that level: $P_g = \\rho gh = (1000)(9.80)(0.46)\\text{ Pa} = 4.5\\text{ kPa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          9.8
+         ]
+        },
+        0.46
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kPa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            9.8
+           ]
+          },
+          0.23
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The full height difference counts, 46 cm."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000,
+              9.8
+             ]
+            },
+            0.46
+           ]
+          },
+          1000
+         ]
+        },
+        101.3
+       ]
+      },
+      "why": "That is the absolute pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-7",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is that in mmHg?",
+   "stimulus": "pascal-gauge-pressure-s2",
+   "why": {
+    "correct": "$\\frac{4508\\text{ Pa}}{133.3\\text{ Pa/mmHg}} = 33.8\\text{ mmHg}$. So 46 cm of water equals 34 mm of mercury, which is 13.6 times denser."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          9.8
+         ]
+        },
+        0.46
+       ]
+      },
+      133.3
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        460,
+        1
+       ]
+      },
+      "why": "That is the height in millimeters of water. Mercury is 13.6 times denser."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-8",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tube is now filled with a light oil of 820 kg/m³. What height difference would the same breath give, in cm?",
+   "stimulus": "pascal-gauge-pressure-s2",
+   "why": {
+    "correct": "The pressure $\\rho gh$ is the same, so $h = \\frac{(1000)(46\\text{ cm})}{820} = 56\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        46,
+        1000
+       ]
+      },
+      820
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          46,
+          820
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "A lighter liquid has to stand higher to give the same pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-9",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the cuff show in reading 2, in mmHg?",
+   "stimulus": "pascal-gauge-pressure-s3",
+   "why": {
+    "correct": "The drop is $\\rho gh = (1060)(9.80)(0.18)\\text{ Pa} = 1870\\text{ Pa} = 14.0\\text{ mmHg}$. The reading is $124 - 14 = 110\\text{ mmHg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      124,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1060,
+            9.8
+           ]
+          },
+          0.18
+         ]
+        },
+        133.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "rel": 0.012,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        124,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1060,
+              9.8
+             ]
+            },
+            0.18
+           ]
+          },
+          133.3
+         ]
+        }
+       ]
+      },
+      "why": "Above the heart the pressure is lower."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        124,
+        18
+       ]
+      },
+      "why": "A centimeter of blood is not a millimeter of mercury. Find ρgh in pascals first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-10",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many mmHg is reading 3 too high?",
+   "stimulus": "pascal-gauge-pressure-s3",
+   "why": {
+    "correct": "$\\rho gh = (1060)(9.80)(0.30)\\text{ Pa} = 3120\\text{ Pa}$. $\\frac{3120}{133.3} = 23.4\\text{ mmHg}$. A healthy person would look ill."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1060,
+          9.8
+         ]
+        },
+        0.3
+       ]
+      },
+      133.3
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1060,
+          9.8
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "That is in pascals. Divide by 133.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-11",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the height of the patient's bed in the building not matter for the reading?",
+   "stimulus": "pascal-gauge-pressure-s3",
+   "options": [
+    "The blood in the arteries has no weight compared with the air",
+    "The pressure of the air is the same at each height on the Earth",
+    "The heart changes its beat to match the pressure of the air",
+    "The cuff shows a gauge pressure, and the air presses on body and gauge alike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cuff works the same in Denver and at the beach.",
+    "options": [
+     "Blood is almost 900 times denser than air.",
+     "It is lower on higher floors, but it changes by the same amount for patient and gauge.",
+     "Nothing like that is needed.",
+     "Right: what counts is the difference from the air around the patient."
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-12",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A road bike tire is pumped to a gauge pressure of 620 kPa. What is the absolute pressure in the tire, in kPa, if the air has 98 kPa?",
+   "why": {
+    "correct": "$P_{abs} = P_g + P_{atm} = 620\\text{ kPa} + 98\\text{ kPa} = 718\\text{ kPa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      620,
+      98
+     ]
+    },
+    "prob": false,
+    "unit": "kPa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        620,
+        98
+       ]
+      },
+      "why": "The gauge starts at the pressure of the air, so add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-13",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nurse hangs a bag of salt solution (1010 kg/m³) above a patient. The gauge pressure in the vein is 1.8 kPa. How high above the needle must the surface of the liquid be, at least, for the solution to flow in, in cm?",
+   "why": {
+    "correct": "The column has to beat the vein: $\\rho gh = 1800\\text{ Pa}$. $h = \\frac{1800\\text{ Pa}}{(1010\\text{ kg/m}^3)(9.80\\text{ m/s}^2)} = 0.18\\text{ m} = 18\\text{ cm}$. Bags are hung much higher, so that the flow is fast enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1800,
+        {
+         "fn": "mul",
+         "args": [
+          1010,
+          9.8
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.8,
+          {
+           "fn": "mul",
+           "args": [
+            1010,
+            9.8
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      },
+      "why": "A kilopascal is 1000 Pa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-14",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With a strong pump, how high can you suck water up through a pipe that stands in an open well at sea level?",
+   "options": [
+    "As high as you like, with a strong enough pump",
+    "About 0.76 m, as in a mercury barometer",
+    "About 100 m, since the air presses with 101 kPa",
+    "About 10 m, since the air pushes the water up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Deep wells have their pump at the bottom, where it can push.",
+    "options": [
+     "Suction does not pull. It takes away the air above, and there is no less than none.",
+     "Mercury is 13.6 times denser than water.",
+     "$h = \\frac{P}{\\rho g} = \\frac{101{,}300}{9800}\\text{ m}$, which is 10.3 m.",
+     "Right: a vacuum above the water would leave 101 kPa below it, which holds up 10.3 m."
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-15",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nurse pushes on the plunger of a syringe with 12 N. The syringe is 1.50 cm wide inside. A thinner one is 0.45 cm wide. How many times higher is the pressure in the thinner one, for the same push?",
+   "why": {
+    "correct": "$P = \\frac{F}{A}$, and the area goes as the diameter squared: $\\left(\\frac{1.50}{0.45}\\right)^2 = 11$. The gauge pressures are 68 kPa and 750 kPa. This is why small syringes can burst a blocked catheter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.45
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.45
+       ]
+      },
+      "why": "That is the ratio of the diameters. The areas go as its square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-16",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You breathe in through your nose. Complete the statement.",
+   "why": {
+    "correct": "A drop of about 0.1 kPa is enough for a quiet breath."
+   },
+   "specific": {
+    "frame": "Your chest gets wider, and the gauge pressure in your lungs becomes ___. The absolute pressure in your lungs is then ___. Air flows in because ___.",
+    "slots": {
+     "a": {
+      "label": "Gauge pressure",
+      "options": [
+       "slightly negative",
+       "slightly positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then air would flow out."
+      }
+     },
+     "b": {
+      "label": "Absolute pressure",
+      "options": [
+       "a little below 101 kPa",
+       "below zero",
+       "a little above 101 kPa"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An absolute pressure counts from a vacuum and cannot be negative.",
+       "2": "That is so when you breathe out."
+      }
+     },
+     "c": {
+      "label": "Cause of the flow",
+      "options": [
+       "the pressure outside is higher",
+       "the lungs pull on the air"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing pulls on the air. The higher pressure outside pushes it in."
+      }
+     }
+    },
+    "model": "Your chest gets wider, and the gauge pressure in your lungs becomes slightly negative. The absolute pressure in your lungs is then a little below 101 kPa. Air flows in because the pressure outside is higher."
+   }
+  },
+  {
+   "id": "cph-pascal-gauge-pressure-17",
+   "unit": "fluids",
+   "topic": "pascal-gauge-pressure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You squeeze a closed plastic bottle full of water. Which statements are right? Select all that apply.",
+   "options": [
+    "The pressure rises by the same amount at each point in the water",
+    "The pressure at the bottom is still a little higher than at the top",
+    "The pressure rises just at the place where your fingers press",
+    "The pressure rises more near the cap, far from your fingers"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Poke a hole anywhere in the bottle and the water squirts out harder when you squeeze.",
+    "options": [
+     "Right: this is the principle of Pascal.",
+     "Right: ρgh is still there. The squeeze adds the same to both.",
+     "Not right: an enclosed fluid passes the change on to all of it.",
+     "Not right: the change is the same everywhere."
+    ]
+   }
+  }
+ ]
+}

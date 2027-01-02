@@ -1,0 +1,72 @@
+{
+ "topic": "glycogen-regulation",
+ "hook": "Something startles you, and before you have worked out what it was, your muscles and liver are breaking down glycogen. A few molecules of epinephrine outside each cell release millions of glucose units inside it. Then the whole system resets.",
+ "prereq": [
+  {
+   "q": "Which molecule turns on protein kinase A?",
+   "options": [
+    "cAMP",
+    "Calcium",
+    "Glucose 6-phosphate"
+   ],
+   "correct": 0,
+   "why": "It binds the regulatory subunits and frees the active ones.",
+   "review": "g-protein-coupled-receptors"
+  },
+  {
+   "q": "What does insulin do to protein kinase B in liver and muscle?",
+   "options": [
+    "Turns it on",
+    "Turns it off",
+    "Breaks it down"
+   ],
+   "correct": 0,
+   "why": "Insulin acts through its receptor and PIP<sub>3</sub> to turn this kinase on.",
+   "review": "receptor-tyrosine-kinases"
+  }
+ ],
+ "figure": {
+  "figure": "glycogen-regulation-switches",
+  "caption": "One phosphate on each enzyme flips the cell from storing to spending."
+ },
+ "chain": [
+  {
+   "cause": "Glucagon or epinephrine binds its receptor",
+   "effect": "cAMP rises and PKA turns on"
+  },
+  {
+   "cause": "PKA adds a phosphate to phosphorylase kinase",
+   "effect": "that kinase turns phosphorylase b into the active a form"
+  },
+  {
+   "cause": "PKA also adds phosphate to glycogen synthase",
+   "effect": "building stops while breakdown runs"
+  },
+  {
+   "cause": "Insulin arrives after a meal",
+   "effect": "protein phosphatase 1 takes the phosphates off, and both switches flip back"
+  }
+ ],
+ "ideas": [
+  "<b>With phosphate:</b> phosphorylase on, synthase off. <b>Without:</b> phosphorylase off, synthase on.",
+  "<b>Glucagon</b> acts on the liver. <b>Epinephrine</b> acts on muscle and liver.",
+  "<b>Calcium</b> turns on phosphorylase kinase through calmodulin, so contraction and fuel start together.",
+  "<b>Local signals in muscle:</b> AMP turns phosphorylase b on. ATP and glucose 6-phosphate hold it back.",
+  "<b>Insulin</b> turns on protein kinase B, which turns off glycogen synthase kinase 3. Synthase then keeps fewer phosphates."
+ ],
+ "misconception": {
+  "wrong": "Adding a phosphate turns an enzyme on.",
+  "right": "It depends on the enzyme. The phosphate turns phosphorylase on and turns glycogen synthase off."
+ },
+ "check": [
+  "bch-glycogen-regulation-1",
+  "bch-glycogen-regulation-2",
+  "bch-glycogen-regulation-3",
+  "bch-glycogen-regulation-5",
+  "bch-glycogen-regulation-7",
+  "bch-glycogen-regulation-8",
+  "bch-glycogen-regulation-11",
+  "bch-glycogen-regulation-16"
+ ],
+ "summary": "Phosphate on both enzymes means breakdown, and no phosphate means storage. Glucagon and epinephrine add the phosphates by way of cAMP and PKA. Insulin helps take them off by way of protein phosphatase 1 and by turning off glycogen synthase kinase 3. In muscle, AMP and calcium add fast local control."
+}

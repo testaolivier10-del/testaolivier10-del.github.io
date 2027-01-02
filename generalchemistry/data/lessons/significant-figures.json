@@ -1,0 +1,72 @@
+{
+ "topic": "significant-figures",
+ "hook": "Two students find the mass of the same ring. One writes 5 g and the other writes 5.00 g. The second student is claiming to know it 100 times better. In science the digits you write are a promise.",
+ "prereq": [
+  {
+   "q": "Which is the larger mass?",
+   "options": [
+    "0.5 g",
+    "50 mg",
+    "500 µg"
+   ],
+   "correct": 0,
+   "why": "0.5 g is 500 mg. The others are 50 mg and 0.5 mg.",
+   "review": "units-prefixes"
+  },
+  {
+   "q": "What is 0.00720 in scientific notation?",
+   "options": [
+    "7.20 × 10<sup>−3</sup>",
+    "7.20 × 10<sup>3</sup>",
+    "72.0 × 10<sup>−2</sup>"
+   ],
+   "correct": 0,
+   "why": "Move the point three places to the right, so the power is −3.",
+   "review": "units-prefixes"
+  }
+ ],
+ "figure": {
+  "figure": "significant-figures-targets",
+  "caption": "Precision is about the cluster. Accuracy is about the center."
+ },
+ "chain": [
+  {
+   "cause": "Every reading ends in an estimated digit",
+   "effect": "each measurement carries an uncertainty"
+  },
+  {
+   "cause": "Numbers with different uncertainties are combined",
+   "effect": "the least certain one limits the result"
+  },
+  {
+   "cause": "Errors scatter both ways",
+   "effect": "repeating and averaging brings you closer to the true value"
+  },
+  {
+   "cause": "Errors all push one way",
+   "effect": "averaging does not help, and the instrument must be corrected"
+  }
+ ],
+ "ideas": [
+  "Zeros in front never count. Zeros between digits count. Zeros at the end count if there is a decimal point.",
+  "<b>Multiply or divide:</b> keep the smallest number of significant figures.",
+  "<b>Add or subtract:</b> keep the smallest number of decimal places.",
+  "Counts and definitions are exact and set no limit.",
+  "Round once, at the end."
+ ],
+ "misconception": {
+  "wrong": "More digits make an answer more accurate.",
+  "right": "Digits only claim precision. Writing 3.198076923 from a volume of 2.6 cm<sup>3</sup> claims knowledge that nobody has. Report 3.2."
+ },
+ "check": [
+  "gch-significant-figures-1",
+  "gch-significant-figures-2",
+  "gch-significant-figures-4",
+  "gch-significant-figures-6",
+  "gch-significant-figures-7",
+  "gch-significant-figures-9",
+  "gch-significant-figures-12",
+  "gch-significant-figures-14"
+ ],
+ "summary": "Every measurement ends in an uncertain digit, and significant figures show where that digit is. Products and quotients keep the fewest significant figures, and sums and differences keep the fewest decimal places. Precision is agreement among readings, and accuracy is closeness to the truth. Averaging helps with random error but not with systematic error."
+}

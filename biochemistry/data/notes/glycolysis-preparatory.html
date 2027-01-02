@@ -1,0 +1,53 @@
+<p>Follow one glucose into a muscle cell. It has six carbons, no charge, and it could slip back out the way it came. Five reactions later it is two identical pieces of three carbons, each with a phosphate, and the cell is two ATP poorer. That spending is the <b>preparatory phase</b> of <b>glycolysis</b>, the ten step path in the cytosol from glucose to pyruvate.</p>
+
+<h2>The five steps</h2>
+<figure id="fig-steps" data-fig="glycolysis-prep-steps"><figcaption>Six carbons stay six carbons until step 4. Each orange P arrives from an ATP.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Step</th><th>Enzyme</th><th>What changes</th><th>Δ<i>G</i>′° (kJ/mol)</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Hexokinase</td><td>ATP puts a phosphate on C6: glucose 6-phosphate</td><td>−16.7</td></tr>
+<tr><th>2</th><td>Phosphoglucose isomerase</td><td>The carbonyl moves from C1 to C2: fructose 6-phosphate</td><td>+1.7</td></tr>
+<tr><th>3</th><td>Phosphofructokinase-1 (PFK-1)</td><td>ATP puts a phosphate on C1: fructose 1,6-bisphosphate</td><td>−14.2</td></tr>
+<tr><th>4</th><td>Aldolase</td><td>The chain is cut into DHAP and GAP</td><td>+23.8</td></tr>
+<tr><th>5</th><td>Triose phosphate isomerase</td><td>DHAP becomes GAP</td><td>+7.5</td></tr>
+</tbody>
+</table>
+<p>DHAP is dihydroxyacetone phosphate, and GAP is glyceraldehyde 3-phosphate. Both are <b>triose phosphates</b>: three carbons and one phosphate.</p>
+<p><b>Step 1</b> traps the sugar. The phosphate is charged, so glucose 6-phosphate cannot cross the membrane, and glucose transporters do not carry it. <b>Step 2</b> looks minor and sets up the cut. <b>Step 3</b> is the point of commitment. Glucose 6-phosphate can go several ways, but fructose 1,6-bisphosphate mostly goes down glycolysis. This makes <b>PFK-1</b> the best place to control the pathway.</p>
+
+<h2>Why the sugar is rearranged before it is cut</h2>
+<p><b>Aldolase</b> breaks the bond that sits two away from a carbonyl. In fructose the carbonyl is C2, so the cut falls between C3 and C4 and gives two pieces of three carbons. In glucose the carbonyl is C1. The same chemistry would cut between C2 and C3 and leave pieces of two and four carbons, which would need two different pathways.</p>
+<p>In animals, a lysine of aldolase forms a covalent bond with C2 during the reaction. This makes the carbon a better place to park electrons while the bond breaks.</p>
+
+<h2>A carbon trace</h2>
+<p>A <b>carbon trace</b> follows numbered atoms through each step. It looks like a memory test and is really two rules. Aldolase gives C1 to C3 to DHAP and C4 to C6 to GAP. Then the isomerase turns DHAP into GAP without moving its phosphate.</p>
+<figure id="fig-carbons" data-fig="glycolysis-prep-carbons"><figcaption>C3 and C4 were neighbors at the cut, and both end up as the aldehyde of GAP.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: follow a label.</b> Glucose is labeled at C5. Where is the label in GAP, and what share of the GAP carries it after step 5?</p>
+<p><b>1. Which half?</b> C5 is in the C4 to C6 half, which leaves aldolase as GAP.</p>
+<p><b>2. Which position?</b> In that GAP, C4 is the aldehyde (carbon 1), C5 is the middle (carbon 2) and C6 holds the phosphate (carbon 3). The label is on carbon 2.</p>
+<p><b>3. What about the other half?</b> DHAP came from C1 to C3 and has no label. It becomes GAP without a label.</p>
+<p><b>4. Share.</b> One of the two GAP from each glucose: 50%.</p>
+</div>
+
+<h2>How a step at +23.8 can run forward</h2>
+<p>A standard value assumes 1 M of everything. Cells hold micromolar amounts of these sugars. For aldolase that matters even more than usual, because one molecule becomes two.</p>
+<div class="worked">
+<p><b>Worked problem: aldolase in a cell.</b> A cell at 37 °C holds 0.020 mM fructose 1,6-bisphosphate, 0.12 mM DHAP and 0.0060 mM GAP. What is Δ<i>G</i>?</p>
+<p><b>1. Write <i>Q</i> in M.</b> $Q = \frac{(1.2 \times 10^{-4})(6.0 \times 10^{-6})}{2.0 \times 10^{-5}} = 3.6 \times 10^{-5}$ M.</p>
+<p><b>2. Find the correction.</b> $RT\ln Q = (2.58)(-10.2) = -26.4$ kJ/mol.</p>
+<p><b>3. Add.</b> $\Delta G = 23.8 - 26.4 = -2.6$ kJ/mol.</p>
+<p><b>4. Read it.</b> The step runs forward, but only gently. If GAP piled up a few times over, it would run backward.</p>
+</div>
+<p>So the pull comes from below. The next enzymes keep using GAP, which draws DHAP through the isomerase and fructose 1,6-bisphosphate through aldolase. At equilibrium the isomerase alone would leave about 21 DHAP for each GAP.</p>
+
+<h2>Which steps are one way</h2>
+<p>In most cells hexokinase and PFK-1 run far from equilibrium, with an actual Δ<i>G</i> of roughly −20 to −35 kJ/mol. They go one way. Steps 2, 4 and 5 stay near equilibrium and can run either way as concentrations shift. Keep that split in mind, because the path back to glucose reuses the reversible steps and needs new enzymes for the others.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up bisphosphate and diphosphate.</b> A bisphosphate has two phosphates in separate places. In a diphosphate, such as ADP, they are joined.</li>
+<li><b>Leaving concentrations in mM.</b> When the number of molecules changes, as for aldolase, <i>Q</i> must be in M.</li>
+<li><b>Cutting between C2 and C3.</b> The carbonyl is C2. The cut is one bond further on.</li>
+<li><b>Counting one GAP for each glucose.</b> From here on, everything happens twice.</li>
+</ul>

@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "who-rules-s1": {
+   "kind": "quantitative",
+   "title": "Forty votes in Calder",
+   "text": "A student went through the last 40 disputed decisions of an invented town council. For each she noted what four groups had wanted and if they got it.",
+   "invented": true,
+   "table": {
+    "caption": "Who got their way? (invented data for practice)",
+    "cols": [
+     "Group",
+     "Decisions it took a side on",
+     "Got what it wanted"
+    ],
+    "rows": [
+     [
+      "Shop owners",
+      "20",
+      "12"
+     ],
+     [
+      "Teachers' union",
+      "16",
+      "8"
+     ],
+     [
+      "Homeowners near the park",
+      "10",
+      "6"
+     ],
+     [
+      "Builders",
+      "24",
+      "21"
+     ]
+    ]
+   }
+  },
+  "who-rules-s2": {
+   "kind": "text",
+   "title": "The smell on Mill Lane",
+   "text": "Read about an invented town. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "For eleven years people on Mill Lane have smelled the tannery at night. The tannery employs 600 of the town's 5,000 workers. The council has never voted on the smell.<br>A reporter asks why. \"No one brought it up,\" says the mayor. A council member says, \"We all know that they could move to the next state. You don't poke a bear.\" The owner says, \"I have never called the mayor about it. I would not know what to say.\"<br>On Mill Lane she meets Mrs. Oduya, who says, \"A smell is just part of living here. My mother said so too.\" Her neighbor disagrees: \"I wrote twice. They sent me a brochure on recycling.\""
+  },
+  "who-rules-s3": {
+   "kind": "quantitative",
+   "title": "Who gets the laws they want?",
+   "text": "For 200 proposed laws in the invented country of Ostrava Bay, researchers asked citizens with average incomes and the richest tenth whether they were in favor. Then they noted which became law.",
+   "invented": true,
+   "table": {
+    "caption": "Support and success of 200 proposals (invented data for practice)",
+    "cols": [
+     "Average earners",
+     "Richest tenth",
+     "Proposals",
+     "Became law"
+    ],
+    "rows": [
+     [
+      "in favor",
+      "in favor",
+      "80",
+      "36"
+     ],
+     [
+      "in favor",
+      "against",
+      "30",
+      "6"
+     ],
+     [
+      "against",
+      "in favor",
+      "30",
+      "13"
+     ],
+     [
+      "against",
+      "against",
+      "60",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-who-rules-1",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the pluralist model say?",
+   "options": [
+    "A small circle at the top makes the large decisions",
+    "Many groups share power and none wins each time",
+    "The owners of capital set the limits for any government",
+    "Each citizen has the same influence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Robert Dahl gave the classic study in 1961. He looked at who got their way on several issues in New Haven, Connecticut, and found different people on top each time.",
+    "options": [
+     "That is the power elite model.",
+     "Right: rivals keep one another in check.",
+     "That is the view of Marxist writers.",
+     "Pluralists know that groups differ in strength. They say that the advantage shifts from issue to issue."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-2",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the time did the teachers' union get what it wanted when it took a side?",
+   "stimulus": "who-rules-s1",
+   "why": {
+    "correct": "$\\frac{8}{16} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        40
+       ]
+      },
+      "why": "You divided by all 40 decisions. The union took a side on 16."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        40
+       ]
+      },
+      "why": "That is how often it took a side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-3",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points is the builders' rate of success higher than that of the shop owners?",
+   "stimulus": "who-rules-s1",
+   "why": {
+    "correct": "Builders: $\\frac{21}{24} = 87.5\\%$. Shop owners: $\\frac{12}{20} = 60\\%$. Gap: 27.5 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        21,
+        24
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        12,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        21,
+        12
+       ]
+      },
+      "why": "That is the difference in decisions. Turn both into percents first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        24
+       ]
+      },
+      "why": "That is the builders' rate. Take off the shop owners' rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-4",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a pluralist and a follower of the power elite model each stress in this table?",
+   "stimulus": "who-rules-s1",
+   "options": [
+    "First: one wins nearly each time. Second: four groups win some",
+    "First: the council is corrupt. Second: the council is honest",
+    "First: four groups win some. Second: one wins nearly each time",
+    "First: groups are bad for a town. Second: groups are good for it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The dispute between the two models is partly on how to read such facts: is 87.5% a passing advantage or a structure?",
+    "options": [
+     "These are swapped.",
+     "The table says nothing on bribes, and neither model depends on them.",
+     "Right: both read the same numbers.",
+     "Both models describe who has power and do not grade groups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-5",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the table overstate the power of the builders?",
+   "stimulus": "who-rules-s1",
+   "options": [
+    "They took part in more decisions than the others, which lowers their rate",
+    "They may take a side when they expect to win",
+    "The student counted 40 decisions",
+    "Builders are few in number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It might also understate it. A plan that the builders would hate may never reach the council. The next question set looks at that.",
+    "options": [
+     "More decisions do not lower a rate.",
+     "Right: groups choose their battles.",
+     "It is a fair number for a small study, and it affects all groups alike.",
+     "How many they are has no effect on the count."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-6",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of power does the case show most clearly?",
+   "stimulus": "who-rules-s2",
+   "options": [
+    "Agenda control",
+    "Winning an open vote",
+    "Charismatic authority",
+    "Coercion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bachrach and Baratz (1962) spoke of nondecisions. If you study only the votes, you will report that the tannery has no influence on the council.",
+    "options": [
+     "Right: the question never comes up for a vote.",
+     "There has been no vote.",
+     "No one admires the owner for special gifts here.",
+     "The owner made no threat, by all accounts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-7",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The owner never called the mayor. How would a structural Marxist explain why the council is silent?",
+   "stimulus": "who-rules-s2",
+   "options": [
+    "He did call and is hiding it",
+    "The mayor and he are members of one circle and meet at the same club each week",
+    "The council is not aware of the smell",
+    "The town depends on his capital, so he need not ask"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the debate between Ralph Miliband, who looked at who sits in office, and Nicos Poulantzas, who looked at what any officeholder has to reckon with.",
+    "options": [
+     "It may be. The argument works without this, and that is its point.",
+     "This is a power elite argument, and the text does not mention a club.",
+     "The member's answer shows that they know.",
+     "Right: fear of losing 600 jobs does the work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-8",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Steven Lukes added a third side of power: shaping what people want or expect. Who in the text is the best example?",
+   "stimulus": "who-rules-s2",
+   "options": [
+    "The neighbor",
+    "The council member",
+    "Mrs. Oduya",
+    "The reporter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is hard to prove. Mrs. Oduya might have weighed the jobs against the smell and made peace with it. Lukes's critics ask who gets to say what her real interests are.",
+    "options": [
+     "This person sees a problem, complains and is ignored.",
+     "He sees the problem and keeps quiet on purpose.",
+     "Right: she takes the smell for a fact of life and has no complaint.",
+     "She asks the questions that others leave out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-9",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the town's workers are employed by the tannery?",
+   "stimulus": "who-rules-s2",
+   "why": {
+    "correct": "$\\frac{600}{5000} = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      600,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        600
+       ]
+      },
+      "why": "That says one worker in about eight. Turn the fraction around for a percent."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        600,
+        5600
+       ]
+      },
+      "why": "The 600 are already part of the 5,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-10",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the proposals became law when only the richest tenth were in favor?",
+   "stimulus": "who-rules-s3",
+   "why": {
+    "correct": "Average earners against, richest tenth in favor: $\\frac{13}{30} = 43.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        30
+       ]
+      },
+      "why": "That is the row where only average earners were in favor."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        200
+       ]
+      },
+      "why": "Divide by the 30 proposals of this kind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-11",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion do the four rows support best?",
+   "stimulus": "who-rules-s3",
+   "options": [
+    "Average earners do not get what they want",
+    "The two groups disagree on most proposals",
+    "The rich cause a law to pass whenever they favor it",
+    "When the two disagree, the rich get their way more often"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Martin Gilens and Benjamin Page (2014) found a pattern of this kind in 1,779 real US cases. Critics replied that the two groups agree on most issues, so average citizens often get what they want anyway.",
+    "options": [
+     "They got 36 laws that both groups favored, and 6 against the wish of the rich.",
+     "They agree on 140 of 200.",
+     "More than half of the proposals they favored failed.",
+     "Right: 43% against 20%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-12",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do these numbers not yet prove that the rich buy laws?",
+   "stimulus": "who-rules-s3",
+   "options": [
+    "The study looked at 200 proposals, which is far too few to see any pattern",
+    "The rich were asked for their opinion",
+    "Officials may simply think as the rich do",
+    "Some proposals had support from both groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Money, shared background, dependence on investors and better organization could each produce the same table. To tell them apart we need other kinds of evidence.",
+    "options": [
+     "A gap of 43% to 20% on 30 cases each is not proof, but it is a pattern worth a second look.",
+     "So were average earners. Asking does not cause a law.",
+     "Right: many come from the same circles, so no money need change hands.",
+     "This was taken into account by the separate rows."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-13",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A general retires and joins the board of a firm that builds jets. The firm's former director now runs the office that buys them. What would Mills see here?",
+   "options": [
+    "Pluralism, since three institutions are involved",
+    "A power elite whose members trade places",
+    "State autonomy",
+    "Direct democracy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "President Eisenhower, himself a general, warned in 1961 of the influence of a military-industrial complex. The movement between such posts is known as the revolving door.",
+    "options": [
+     "Three institutions with the same few people are not three rivals.",
+     "Right: the tops of business, military and government overlap.",
+     "That would mean that officials follow aims of their own, apart from business.",
+     "No citizens vote in this story."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-14",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plan for a train line fails three times. Once the farmers stop it, once the truckers, once the owners of villas. None of these groups has ever passed a plan of its own. What are they?",
+   "options": [
+    "Veto groups",
+    "A ruling class",
+    "Voters who are not registered",
+    "A state with great autonomy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "David Riesman used the term in 1950. Where many can block, power is spread and little gets done.",
+    "options": [
+     "Right: each can block and none can lead.",
+     "They have no common interest and no common plan.",
+     "The case is about organized groups.",
+     "The state wanted the line and failed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-15",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which findings would count against the power elite model? Select all that apply.",
+   "options": [
+    "On ten large decisions, ten different sets of people got their way",
+    "Leaders of firms, army and government went to many different schools and rarely meet",
+    "A local bake sale was planned without any general or banker",
+    "Two members of the circle disagree on the color of a flag"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A theory is worth more if we can say what would prove it wrong. This is the test to put to all three models.",
+    "options": [
+     "Right: the model expects one circle to win the large ones.",
+     "Right: the model expects shared background and close ties.",
+     "Not right: the model speaks of the largest decisions and leaves small ones to others.",
+     "Not right: some quarrels are expected. Agreement on basic interests is what counts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-16",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Farid writes a letter to his senator and gets no answer. \"My letter must have been bad,\" he says. Which view links his case to structure?",
+   "options": [
+    "He should have used better paper",
+    "Senators do not like people named Farid as a rule",
+    "Officials hear more from the organized and the wealthy",
+    "He writes too seldom to be good at it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pluralists would tell him to join a group. Elite theorists would ask which groups can afford an office near the capitol.",
+    "options": [
+     "This stays with the person and the letter.",
+     "It might be so in one office. The case gives no sign of it, and it is no pattern that the topic has shown.",
+     "Right: one letter competes with groups that are there every day.",
+     "Again the cause is placed in him."
+    ]
+   }
+  },
+  {
+   "id": "sgy-who-rules-17",
+   "unit": "politics-power",
+   "topic": "who-rules",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about three models.",
+   "why": {
+    "correct": "The models are answers to one question: who gets their way on the things that matter most?"
+   },
+   "specific": {
+    "frame": "Dahl found many competing groups and is a ___. Mills described a small linked circle, the ___. Skocpol showed that officials may follow plans of their own, which is called state ___.",
+    "slots": {
+     "a": {
+      "label": "Dahl",
+      "options": [
+       "pluralist",
+       "monarchist"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He studied a city in a democracy, with elected leaders."
+      }
+     },
+     "b": {
+      "label": "Mills's circle",
+      "options": [
+       "power elite",
+       "veto group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A veto group can stop others. Mills's circle decides."
+      }
+     },
+     "c": {
+      "label": "Skocpol's idea",
+      "options": [
+       "autonomy",
+       "coercion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The point is independence from groups and classes and not the use of force."
+      }
+     }
+    },
+    "model": "Dahl found many competing groups and is a pluralist. Mills described a small linked circle, the power elite. Skocpol showed that officials may follow plans of their own, which is called state autonomy."
+   }
+  }
+ ]
+}

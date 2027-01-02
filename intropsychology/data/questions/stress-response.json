@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "stress-response-s1": {
+   "kind": "quantitative",
+   "title": "The same news for four people",
+   "text": "A store tells its staff that a new computer system will start on Monday. That evening four of them rate two things from 0 to 10: how much is at stake for them, and how well they can handle it. Their stress is rated as well.",
+   "invented": true,
+   "table": {
+    "caption": "Ratings from 0 to 10 (invented data for practice)",
+    "cols": [
+     "Person",
+     "How much is at stake",
+     "Can handle it",
+     "Stress"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "8",
+      "3",
+      "8"
+     ],
+     [
+      "Paul",
+      "8",
+      "9",
+      "3"
+     ],
+     [
+      "Kemal",
+      "2",
+      "3",
+      "2"
+     ],
+     [
+      "Ruth",
+      "9",
+      "2",
+      "9"
+     ]
+    ]
+   }
+  },
+  "stress-response-s2": {
+   "kind": "quantitative",
+   "title": "Big events and small troubles",
+   "text": "For a year, 400 adults note big life events, such as a move or a death in the family, and small daily troubles, such as noise or a broken printer. They are sorted into four groups. The table shows the days a month with headache, stomachache or a cold.",
+   "invented": true,
+   "table": {
+    "caption": "Days a month with symptoms (invented data for practice)",
+    "cols": [
+     "",
+     "Few daily troubles",
+     "Many daily troubles"
+    ],
+    "rows": [
+     [
+      "No big event",
+      "1.8",
+      "4.4"
+     ],
+     [
+      "A big event",
+      "2.6",
+      "5.8"
+     ]
+    ]
+   }
+  },
+  "stress-response-s3": {
+   "kind": "text",
+   "title": "Notes from a long flood",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Day 1.</b> The river came over the wall at night. I ran, carried sandbags and shouted. My heart was pounding, and I did not feel the cold.</p><p><b>Day 12.</b> We have a routine now: sandbags, soup, four hours of sleep. I am surprised how well I function. I am short with people, though, and I have not laughed since Sunday.</p><p><b>Day 40.</b> The water still does not go down. I have had two infections in a row. This morning I sat on the stairs for an hour and could not get up to put on my boots.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-stress-response-1",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which column shows the secondary appraisal?",
+   "stimulus": "stress-response-s1",
+   "options": [
+    "Can handle it",
+    "It is missing, as the staff rated each thing once",
+    "How much is at stake",
+    "Stress"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two judgments can happen at the same moment. The names do not mean that one has to wait for the other.",
+    "options": [
+     "Right: it asks about one’s own means and options.",
+     "\"Secondary\" does not mean a second rating. It names another question.",
+     "This is the primary appraisal: does it matter to me?",
+     "This is the result of the two judgments."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-2",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of Ines and Paul show?",
+   "stimulus": "stress-response-s1",
+   "options": [
+    "With the same stakes, the sense of being able to cope matters",
+    "The stress in the store is caused by the computer system alone",
+    "With the same stakes, stress is the same",
+    "People with much at stake have much stress"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The event is on Monday. The stress is in the meeting between event and person.",
+    "options": [
+     "Right: both rated 8, and their stress is 8 and 3.",
+     "It is the same system for each of them. The judgments differ.",
+     "It is 8 for one and 3 for the other.",
+     "Paul has much at stake and little stress."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-3",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kemal feels no more able to handle it than Ines does. Why is he calm?",
+   "stimulus": "stress-response-s1",
+   "options": [
+    "He has judged that he can handle it well",
+    "He is in the phase of resistance",
+    "He has a stronger body",
+    "Little is at stake for him"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both answers are needed: it matters, and I may not manage.",
+    "options": [
+     "He gave a 3.",
+     "That describes a body under a lasting stressor.",
+     "Nothing in the table measures this.",
+     "Right: without a threat, the lack of means hardly matters. Perhaps he is about to change jobs."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-4",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The store wants to lower the stress of Ines and Ruth. Which step follows from the table?",
+   "stimulus": "stress-response-s1",
+   "options": [
+    "Silence, so that nobody starts to worry",
+    "A letter that says how much depends on Monday",
+    "A test on Monday with the results put on the wall",
+    "Training before Monday"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can lower a threat or raise the means. Here the means are the open door.",
+    "options": [
+     "They are worried already, and silence gives them no means.",
+     "This raises the stakes, which are high already.",
+     "This adds a new threat.",
+     "Right: it raises the sense of being able to handle the system."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-5",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among people without a big event, how many more days with symptoms go along with many daily troubles?",
+   "stimulus": "stress-response-s2",
+   "why": {
+    "correct": "$4.4 - 1.8 = 2.6$ days a month. A big event, with few daily troubles, goes along with $0.8$ more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4.4,
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the difference for a big event. Stay in the first row and compare the columns."
+     },
+     {
+      "value": 4.0,
+      "why": "You compared opposite corners of the table. Change one thing at a time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-6",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among people with few daily troubles, by what percent are the days with symptoms higher when there was a big event?",
+   "stimulus": "stress-response-s2",
+   "why": {
+    "correct": "$(2.6 - 1.8)/1.8 = 0.44$, about 44%. In days it is less than one a month, so give both numbers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      1.8,
+      2.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.6,
+          1.8
+         ]
+        },
+        2.6
+       ]
+      },
+      "why": "Divide by the group without a big event, 1.8."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        1.8,
+        4.4
+       ]
+      },
+      "why": "You used the group with many daily troubles. Stay in the first column of numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-7",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four numbers suggest?",
+   "stimulus": "stress-response-s2",
+   "options": [
+    "Small troubles matter just for people who also have a big event behind them",
+    "Big events have no link with symptoms",
+    "Small troubles go along with symptoms more than big events do",
+    "Big events protect people from the small troubles of the day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A big event may also work through small ones: after a divorce come new keys, bills and trips.",
+    "options": [
+     "They matter in the first row as well.",
+     "Each row with a big event is higher.",
+     "Right: 2.6 and 3.2 days for the small troubles, 0.8 and 1.4 for the big events.",
+     "With both, the number is the highest of the four."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-8",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"So the noise makes them ill.\" Which other explanation do these data leave open?",
+   "stimulus": "stress-response-s2",
+   "options": [
+    "The symptoms were counted wrongly in each of the groups",
+    "People who feel ill notice and note more troubles",
+    "There were too many people in the study",
+    "People were assigned at random to noisy streets"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Measure troubles in one month and symptoms in the next, and you get a little closer to the direction.",
+    "options": [
+     "An equal error in all groups would not create the differences.",
+     "Right: with a headache, the same street seems louder.",
+     "A large sample is a strength.",
+     "They were not. That would be an experiment and would support the reader."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-9",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the three notes with the phases of the general adaptation syndrome.",
+   "stimulus": "stress-response-s3",
+   "why": {
+    "correct": "Hans Selye described this order in the 1930s from work with rats."
+   },
+   "specific": {
+    "frame": "Day 1 is {a}, day 12 is {b}, and day 40 is {c}.",
+    "slots": {
+     "a": {
+      "label": "Day 1",
+      "options": [
+       "alarm",
+       "resistance",
+       "exhaustion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Resistance is the long middle phase in which the body holds out.",
+       "2": "He is full of energy at this point."
+      }
+     },
+     "b": {
+      "label": "Day 12",
+      "options": [
+       "resistance",
+       "alarm",
+       "exhaustion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first shock is over, and there is a routine.",
+       "2": "He still functions well."
+      }
+     },
+     "c": {
+      "label": "Day 40",
+      "options": [
+       "exhaustion",
+       "resistance",
+       "alarm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He is no longer holding out.",
+       "2": "Nothing is speeding up. He has no strength left."
+      }
+     }
+    },
+    "model": "Day 1 is alarm, day 12 is resistance, and day 40 is exhaustion."
+   }
+  },
+  {
+   "id": "ips-stress-response-10",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Selye held that the body answers to every stressor in the same way. What has later research changed?",
+   "stimulus": "stress-response-s3",
+   "options": [
+    "Rats do not have adrenal glands",
+    "The pattern depends on the stressor and the person",
+    "The phases come in the reverse order",
+    "The body does not react to lasting stressors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "His lasting achievement is the idea that very different troubles can wear down the body in similar ways.",
+    "options": [
+     "They do, and Selye saw them grow under stress.",
+     "Right: a threat to one’s standing raises cortisol more reliably than, for example, some physical strains.",
+     "The order was not the problem.",
+     "It does. That part of his work has held up."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-11",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 3 the writer and two neighbors looked after the children of the whole street and cooked together. Which response is this?",
+   "stimulus": "stress-response-s3",
+   "options": [
+    "Exhaustion",
+    "Primary appraisal",
+    "Tend and befriend",
+    "Fight or flight"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shelley Taylor and colleagues described it in 2000. They thought of women first, but men do it as well.",
+    "options": [
+     "They had strength to give.",
+     "This is a judgment, and what they did was an action.",
+     "Right: caring for others and moving closer under threat.",
+     "They neither attacked nor ran."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-12",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between stress and a stressor?",
+   "options": [
+    "Stress is in the mind, and a stressor is in the body",
+    "A stressor is large, and stress is small",
+    "The stressor is the cause, stress the response",
+    "They are two words for the same thing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"I have a lot of stress at work\" usually means a lot of stressors.",
+    "options": [
+     "Stress involves both, and most stressors are outside.",
+     "Size has nothing to do with it.",
+     "Right: the deadline is the stressor, and what it does to you is stress.",
+     "In everyday talk, yes. In psychology they are kept apart."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-13",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which order does the HPA axis work?",
+   "options": [
+    "Hypothalamus, amygdala, pituitary, epinephrine",
+    "Pituitary, hypothalamus, cortisol, adrenal glands",
+    "Adrenal glands, pituitary, hypothalamus, cortisol",
+    "Hypothalamus, pituitary, adrenal glands, cortisol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cortisol then tells the first two stations to stop. You know this as negative feedback.",
+    "options": [
+     "The amygdala can sound the alarm, but it is not a station of this axis, which ends in cortisol.",
+     "The hypothalamus gives the first signal, and the adrenal glands release the cortisol.",
+     "This runs the chain backward.",
+     "Right: H, P and A stand for the three stations."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-14",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dog barks at you. Within two seconds your heart races. Twenty minutes later your blood still holds more sugar than usual. Which systems explain the two effects?",
+   "options": [
+    "The parasympathetic division in both cases",
+    "First the sympathetic nerves, later cortisol",
+    "First cortisol, later the sympathetic nerves",
+    "The HPA axis in both cases"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Speed first, supplies afterward.",
+    "options": [
+     "It slows the heart and helps you recover.",
+     "Right: nerves act within seconds, and the HPA axis takes minutes and lasts longer.",
+     "Cortisol is far too slow for the first two seconds.",
+     "The first jump of the heart comes too early for it."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-15",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of chronic stress? Select all that apply.",
+   "options": [
+    "A job interview on Thursday",
+    "A near miss on the highway",
+    "Not knowing each month whether the rent can be paid",
+    "Caring for a parent with dementia for three years"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "The body is built for sprints with a rest afterward. It is the missing rest that does the damage.",
+    "options": [
+     "This has a date on which it ends.",
+     "This is acute. It is over in a moment.",
+     "Right: the same worry returns again and again.",
+     "Right: there is no clear end."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-16",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A scale from 1967 gives points for life events: 100 for the death of a spouse, 50 for a marriage. High totals went along with more illness. What are fair criticisms? Select all that apply.",
+   "options": [
+    "It includes happy events, and these need no adjustment",
+    "It gives an event the same weight for everyone",
+    "Some items may already be signs of illness",
+    "It found no link with illness"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Thomas Holmes and Richard Rahe asked how much a life has to be rearranged. Later work asks what the event meant.",
+    "options": [
+     "They do need adjustment. A wedding is work. Whether happy events harm health is another question.",
+     "Right: a divorce can be a disaster or a relief.",
+     "Right: a change in sleep or eating is on the list, and it can be a symptom.",
+     "It did find one, though a weak one."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-response-17",
+   "unit": "stress-health",
+   "topic": "stress-response",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a match, two swimmers have the same pulse. One thinks, \"This is my chance.\" The other thinks, \"This will end badly.\" How would researchers describe them?",
+   "options": [
+    "One feels a challenge, the other a threat",
+    "One is in alarm, the other in exhaustion",
+    "One has stress, the other is relaxed",
+    "One uses the HPA axis, the other does not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stress that feels like a challenge can be welcome. It is sometimes called eustress.",
+    "options": [
+     "Right: the same event and the same stakes, but another view of their own means.",
+     "Neither has been under a lasting stressor.",
+     "Both bodies are activated.",
+     "Both do, though a threat tends to raise cortisol more."
+    ]
+   }
+  }
+ ]
+}

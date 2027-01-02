@@ -1,0 +1,49 @@
+<p>You have the sequence of a new receptor. A hydropathy plot shows one peak near the start and four more after it. Does the receptor cross the membrane four times or five? Is its start outside the cell, where a hormone could reach it, or in the cytosol? The plot cannot tell you. This page shows how the cell decides, and how you can find out.</p>
+
+<h2>Start, stop, start</h2>
+<p>The path of a protein through a membrane is its <b>topology</b>. It is set in the ER, while the ribosome is still at work. The translocon checks each stretch that enters it. A stretch that is hydrophobic enough leaves through the side door into the bilayer and stays there as a helix.</p>
+<figure id="fig-four" data-fig="membrane-topology-four"><figcaption>N marks the start of each protein and C its end. Red helices started a transfer and blue ones stopped it.</figcaption></figure>
+<ul>
+<li><b>Cut signal, then a stop.</b> The signal sequence starts the transfer and is removed. Later a <b>stop-transfer sequence</b> ends it. The start of the protein is inside the ER, and the rest stays in the cytosol.</li>
+<li><b>Signal anchor.</b> A hydrophobic stretch further inside the protein brings the ribosome to the ER, just as a signal sequence does. It is not cut. It stays as the helix. This is a <b>signal-anchor sequence</b>.</li>
+<li><b>Several in a row.</b> In a <b>multipass protein</b>, stretches start and stop the transfer in turn, and the chain weaves in and out.</li>
+<li><b>Tail anchor.</b> When the only stretch lies at the very end, the protein is finished before the stretch leaves the ribosome. SRP has no chance. A separate set of proteins catches the finished protein and sets its tail into the membrane.</li>
+</ul>
+
+<h2>Which way round?</h2>
+<p>A signal anchor could sit in the membrane either way. What decides? Look at the charges beside it. The side with more lysine and arginine usually stays in the cytosol. This is the <b>positive-inside rule</b>, and "inside" means inside the cell. Move the charges to the other side, and most copies turn around.</p>
+<p>Once made, the direction is kept. Proteins do not flip over later, and the small sacs that carry them bud and fuse without turning them. What is inside the ER ends up outside the cell.</p>
+
+<h2>How to map a protein</h2>
+<p>Make the protein with microsomes. Their cytosolic face is outside, so a protease can cut everything on the cytosolic side and nothing inside.</p>
+<table class="compare">
+<thead><tr><th>Test</th><th>What it marks</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><th>Protease added outside</th><td>Parts on the cytosolic side are cut away</td><td>Tight folds and short loops may resist, so use a detergent control</td></tr>
+<tr><th>Sugar sites placed in each loop</th><td>Parts inside the ER gain 2.5 kDa for each site</td><td>A site has to be about 12 or more amino acids from the membrane</td></tr>
+<tr><th>Hydropathy plot</th><td>Likely helices</td><td>A cut signal sequence also gives a peak</td></tr>
+</tbody>
+</table>
+<figure id="fig-sugars" data-fig="membrane-topology-sugars"><figcaption>One new sugar site at a time. Two sites gain sugar, so those two loops have been inside the ER.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: use the protease.</b> A protein of 50 kDa with tags at both ends is made with microsomes. It has no sugars. After protease, an antibody to the end tag shows a piece of 31 kDa, and an antibody to the start tag shows nothing. With detergent, both show nothing. Describe the protein.</p>
+<p><b>1. Which end is protected?</b> The end. So the end is inside the ER and the start is in the cytosol.</p>
+<p><b>2. How large is each part?</b> 31 kDa is protected, including the helix. $50 - 31 = 19$ kDa was cut away, about $\frac{19{,}000}{110} = 173$ amino acids.</p>
+<p><b>3. Which signal fits?</b> A signal anchor that starts about 170 amino acids into the protein. A cut signal sequence would leave the start inside the ER.</p>
+<p><b>4. Which charges do you expect?</b> More lysine and arginine before the helix than after it.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: count the crossings.</b> A protein has a cut signal sequence and then 4 hydrophobic stretches of about 21 amino acids. Sugar sites give: just after the cut, yes; loop 1, no; loop 2, yes; loop 3, no; end, yes. Do all four stretches cross?</p>
+<p><b>1. Write the sides in order.</b> ER, cytosol, ER, cytosol, ER.</p>
+<p><b>2. Count the changes.</b> Four, one for each stretch. All four cross.</p>
+<p><b>3. Check with the odd and even rule.</b> Four is even, so the start and the end of the finished protein lie on the same side. Both are inside the ER, as found.</p>
+<p><b>4. Compare with the plot.</b> The plot shows five peaks. The first is the signal sequence, and it is gone from the finished protein.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting the cut signal as a helix.</b> It is not in the finished protein.</li>
+<li><b>Reading "positive-inside" as inside the ER.</b> It means the cytosol.</li>
+<li><b>Forgetting that microsomes are inside out compared with cells.</b> A protease outside a microsome cuts cytosolic parts. A protease outside a whole cell cuts the parts that were inside the ER.</li>
+<li><b>Trusting one missing sugar.</b> Look for a second line of evidence.</li>
+</ul>

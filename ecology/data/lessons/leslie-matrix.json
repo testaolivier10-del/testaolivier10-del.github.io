@@ -1,0 +1,71 @@
+{
+ "topic": "leslie-matrix",
+ "hook": "For years, people who wanted to save sea turtles dug up nests and guarded the eggs. Then three ecologists put what was known into a small table of numbers. It said that even if every egg hatched and every hatchling lived through its first year, the turtles would go on declining. The help was needed somewhere else.",
+ "prereq": [
+  {
+   "q": "A class has 80 females with 1.5 daughters each. How many daughters is that?",
+   "options": [
+    "120",
+    "53",
+    "81.5"
+   ],
+   "correct": 0,
+   "why": "80 × 1.5 = 120.",
+   "review": "net-reproductive-rate"
+  },
+  {
+   "q": "When the shares of the ages are stable, how does each class change?",
+   "options": [
+    "By the same factor as the whole population",
+    "The young classes grow and the old ones shrink",
+    "No class changes in number"
+   ],
+   "correct": 0,
+   "why": "Shares stay the same only if all classes change by one factor, λ.",
+   "review": "population-age-structure"
+  }
+ ],
+ "figure": {
+  "figure": "leslie-matrix-life-cycle",
+  "caption": "A bird with three classes. Each arrow in the life cycle is one number in the matrix."
+ },
+ "chain": [
+  {
+   "cause": "Each class has its own births and survival",
+   "effect": "write them in a table: rows are \"to\", columns are \"from\""
+  },
+  {
+   "cause": "Multiply the table by the numbers now",
+   "effect": "you get the numbers in each class next year"
+  },
+  {
+   "cause": "Do it again and again",
+   "effect": "the shares of the classes settle, and λ becomes steady"
+  },
+  {
+   "cause": "Change one rate and find λ again",
+   "effect": "you see which rate matters most"
+  }
+ ],
+ "ideas": [
+  "Top row: daughters added to class 0. Just below the diagonal: survival to the next class.",
+  "To find a class next year, go along its row: rate × number, added up.",
+  "λ of the matrix is the growth factor once the shares are stable. Computers find it as the \"dominant eigenvalue\".",
+  "Elasticity: the percent change in λ for a 1% change in one rate."
+ ],
+ "misconception": {
+  "wrong": "To save a species, protect the stage in which most individuals die.",
+  "right": "Protect the stage whose survival moves λ the most. For long-lived animals that is often the older juveniles and adults."
+ },
+ "check": [
+  "eco-leslie-matrix-2",
+  "eco-leslie-matrix-3",
+  "eco-leslie-matrix-4",
+  "eco-leslie-matrix-5",
+  "eco-leslie-matrix-10",
+  "eco-leslie-matrix-11",
+  "eco-leslie-matrix-12",
+  "eco-leslie-matrix-13"
+ ],
+ "summary": "A Leslie matrix holds births by age in its top row and survival below its diagonal. Multiplying it by the numbers now gives the numbers next year. Repeating this shows where present rates lead: steady shares and a steady λ. By changing one rate at a time you learn which stage of life matters most, and that has changed how species are protected."
+}

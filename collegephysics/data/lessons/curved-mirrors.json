@@ -1,0 +1,72 @@
+{
+ "topic": "curved-mirrors",
+ "hook": "Look at both sides of a shiny spoon. On the back you are small and upright. On the inside you are upside down, and if you bring the spoon close to one eye, that eye turns upright and huge. One rule, equal angles on a curved surface, makes all three pictures.",
+ "prereq": [
+  {
+   "q": "What is a virtual image?",
+   "options": [
+    "One from which rays only seem to come",
+    "One that shows up on a screen",
+    "One that is upside down"
+   ],
+   "correct": 0,
+   "why": "No light really meets at a virtual image.",
+   "review": "reflection-plane-mirrors"
+  },
+  {
+   "q": "A ray strikes a mirror at 20° from the normal. At what angle from the normal does it leave?",
+   "options": [
+    "20°",
+    "70°",
+    "40°"
+   ],
+   "correct": 0,
+   "why": "The law of reflection: equal angles from the normal.",
+   "review": "reflection-plane-mirrors"
+  }
+ ],
+ "figure": {
+  "figure": "curved-mirrors-concave-real",
+  "caption": "Three easy rays from the tip of the object meet at the tip of the image."
+ },
+ "chain": [
+  {
+   "cause": "A concave mirror curves toward the object",
+   "effect": "rays parallel to the axis meet at the focal point"
+  },
+  {
+   "cause": "The object stands beyond the focal point",
+   "effect": "its rays meet in front of the mirror: a real, inverted image"
+  },
+  {
+   "cause": "The object moves inside the focal point",
+   "effect": "its rays spread after the mirror: a virtual, upright, larger image"
+  },
+  {
+   "cause": "The mirror bulges outward instead",
+   "effect": "rays spread for every real object: a virtual, upright, smaller image"
+  }
+ ],
+ "ideas": [
+  "<b>Focal length:</b> $f = \\frac{R}{2}$, positive for concave, negative for convex.",
+  "<b>Mirror equation:</b> $\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}$.",
+  "<b>Magnification:</b> $m = \\frac{h_i}{h_o} = -\\frac{d_i}{d_o}$.",
+  "<b>Signs:</b> $d_i$ is positive for a real image and negative for a virtual one. $m$ is positive for upright and negative for inverted.",
+  "<b>Check with a sketch.</b> Two rays are enough to see whether your signs make sense."
+ ],
+ "misconception": {
+  "wrong": "A concave mirror always enlarges.",
+  "right": "It enlarges only when the object is closer than twice the focal length. Far away it makes a small, upside down image, as the inside of a spoon does with your face."
+ },
+ "check": [
+  "cph-curved-mirrors-1",
+  "cph-curved-mirrors-2",
+  "cph-curved-mirrors-3",
+  "cph-curved-mirrors-4",
+  "cph-curved-mirrors-6",
+  "cph-curved-mirrors-7",
+  "cph-curved-mirrors-10",
+  "cph-curved-mirrors-15"
+ ],
+ "summary": "A concave mirror brings parallel rays to its focal point, half a radius away. The mirror equation then gives the image distance, and −d<sub>i</sub>/d<sub>o</sub> gives the magnification. Positive d<sub>i</sub> means a real image that a screen can catch. Negative d<sub>i</sub> means a virtual one behind the mirror. A convex mirror has a negative focal length and makes small, upright, virtual images."
+}

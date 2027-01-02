@@ -1,0 +1,72 @@
+{
+ "topic": "light-energy",
+ "hook": "Clip a small sensor to your fingertip and it reads the oxygen in your blood. It does this by counting light of two colors. To see how, you need to know what light is made of, and the answer surprised the people who found it.",
+ "prereq": [
+  {
+   "q": "How many joules does it take to warm 10 g of water by 5.0 °C?",
+   "options": [
+    "209 J",
+    "50 J",
+    "8.4 J"
+   ],
+   "correct": 0,
+   "why": "10 × 4.184 × 5.0 = 209 J.",
+   "review": "calorimetry"
+  },
+  {
+   "q": "How many nanometers are in one meter?",
+   "options": [
+    "10<sup>9</sup>",
+    "10<sup>6</sup>",
+    "10<sup>−9</sup>"
+   ],
+   "correct": 0,
+   "why": "Nano means 10<sup>−9</sup>, so a billion nanometers make a meter.",
+   "review": "units-prefixes"
+  }
+ ],
+ "figure": {
+  "figure": "light-energy-waves",
+  "caption": "Both waves move at the same speed. The one with shorter waves passes more crests each second."
+ },
+ "chain": [
+  {
+   "cause": "All light moves at the same speed in a vacuum",
+   "effect": "a shorter wavelength means a higher frequency"
+  },
+  {
+   "cause": "Light arrives in packets, called photons",
+   "effect": "it can give up energy only one packet at a time"
+  },
+  {
+   "cause": "The energy of a photon is <i>h</i>ν",
+   "effect": "blue photons carry more than red ones"
+  },
+  {
+   "cause": "A brighter lamp sends more photons",
+   "effect": "the total energy rises, but each photon stays the same"
+  }
+ ],
+ "ideas": [
+  "<i>c</i> = λν, with <i>c</i> = 2.998 × 10<sup>8</sup> m/s.",
+  "<i>E</i> = <i>h</i>ν = <i>hc</i>/λ for one photon. Use λ in meters.",
+  "Multiply by 6.022 × 10<sup>23</sup> for one mole of photons.",
+  "Number of photons = total energy ÷ energy of one photon.",
+  "Color tells you the energy per photon. Brightness tells you how many."
+ ],
+ "misconception": {
+  "wrong": "Bright light has high energy photons.",
+  "right": "Bright light has many photons. A dim ultraviolet lamp has photons with more energy each than a dazzling red one."
+ },
+ "check": [
+  "gch-light-energy-2",
+  "gch-light-energy-3",
+  "gch-light-energy-4",
+  "gch-light-energy-5",
+  "gch-light-energy-7",
+  "gch-light-energy-8",
+  "gch-light-energy-9",
+  "gch-light-energy-12"
+ ],
+ "summary": "Light is a wave with a wavelength and a frequency tied together by its speed. It is also a stream of photons, and each one carries energy <i>h</i>ν. Shorter waves mean higher frequency and more energy in each photon."
+}

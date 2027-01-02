@@ -1,0 +1,777 @@
+{
+ "stimuli": {
+  "comparing-variances-s1": {
+   "kind": "quantitative",
+   "title": "An incubator that will not sit still",
+   "text": "An incubator for bird eggs is sold with the promise that its temperature has a standard deviation of 0.30 °C. A technician reads it at 12 random times and finds a standard deviation of 0.42 °C. The readings look normal. The worry is that the incubator varies <i>more</i> than promised.",
+   "invented": true,
+   "table": {
+    "caption": "Data and table values (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "n",
+      "12"
+     ],
+     [
+      "Sample standard deviation",
+      "0.42 °C"
+     ],
+     [
+      "Promised standard deviation",
+      "0.30 °C"
+     ],
+     [
+      "Chi-square critical value, upper 5%, df 11",
+      "19.68"
+     ],
+     [
+      "Chi-square values that cut off 2.5% on each side, df 11",
+      "3.816 and 21.92"
+     ]
+    ]
+   }
+  },
+  "comparing-variances-s2": {
+   "kind": "quantitative",
+   "title": "Clones and seedlings",
+   "text": "A nursery grows 16 strawberry plants from one clone and 21 from seed, and notes the day on which each plant first flowers. Clones are expected to be more alike.",
+   "invented": true,
+   "table": {
+    "caption": "Spread of the first flowering day (invented data for practice)",
+    "cols": [
+     "Group",
+     "n",
+     "SD (days)"
+    ],
+    "rows": [
+     [
+      "Seedlings",
+      "21",
+      "6.0"
+     ],
+     [
+      "Clone",
+      "16",
+      "3.1"
+     ]
+    ]
+   }
+  },
+  "comparing-variances-s3": {
+   "kind": "quantitative",
+   "title": "Levene by hand",
+   "text": "Two groups of five patients wait for a nurse in two wards, one with a bell and one with an app. Distances are taken from the median of each group, which is 16 minutes in both.",
+   "invented": true,
+   "table": {
+    "caption": "Waiting times and their distances from the median (invented data for practice)",
+    "cols": [
+     "Ward",
+     "Waiting times (min)",
+     "Distances from the median"
+    ],
+    "rows": [
+     [
+      "Bell",
+      "12, 15, 16, 18, 24",
+      "4, 1, 0, 2, 8"
+     ],
+     [
+      "App",
+      "14, 15, 16, 17, 18",
+      "2, 1, 0, 1, 2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-comparing-variances-1",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the chi-square statistic. Then give its value.",
+   "stimulus": "comparing-variances-s1",
+   "why": {
+    "correct": "$\\chi^2 = \\frac{(12 - 1) \\times 0.42^2}{0.30^2} = \\frac{1.940}{0.09} = 21.6$."
+   },
+   "setup": {
+    "answer": "(12 - 1) * 0.42^2 / 0.30^2",
+    "mistakes": [
+     {
+      "expr": "(12 - 1) * 0.42 / 0.30",
+      "why": "The statistic compares variances. Square both standard deviations."
+     },
+     {
+      "expr": "12 * 0.42^2 / 0.30^2",
+      "why": "Use the degrees of freedom, n − 1 = 11, not n."
+     },
+     {
+      "expr": "(12 - 1) * 0.30^2 / 0.42^2",
+      "why": "The sample variance goes on top and the promised one below."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         11,
+         {
+          "fn": "pow",
+          "args": [
+           0.42,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         0.3,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "bst-comparing-variances-2",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the conclusion of the one-sided test at α = 0.05?",
+   "stimulus": "comparing-variances-s1",
+   "options": [
+    "Fail to reject, since 0.42 is close to 0.30",
+    "Reject: the temperature seems to vary more than promised",
+    "Reject: the mean temperature seems to be higher than promised",
+    "Reject: the readings do not seem to be normal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A variance far above the promised one makes the statistic large, so the evidence sits in the upper tail.",
+    "options": [
+     "The statistic decides. 21.6 lies above the critical value of 19.68.",
+     "Right: p = 0.028.",
+     "This test is about spread. It says nothing about the mean.",
+     "Normal data are a condition here, not the claim under test."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-3",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the <i>upper</i> end of the 95% confidence interval for the standard deviation.",
+   "stimulus": "comparing-variances-s1",
+   "why": {
+    "correct": "For the variance: $\\frac{11 \\times 0.42^2}{3.816} = 0.508$. The square root is 0.71 °C. The small chi-square value gives the upper end."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          11,
+          {
+           "fn": "pow",
+           "args": [
+            0.42,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "chiCrit",
+         "args": [
+          0.975,
+          11
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          11,
+          {
+           "fn": "pow",
+           "args": [
+            0.42,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "chiCrit",
+         "args": [
+          0.975,
+          11
+         ]
+        }
+       ]
+      },
+      "why": "That is the upper end for the variance. Take the square root for the standard deviation."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            11,
+            {
+             "fn": "pow",
+             "args": [
+              0.42,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "chiCrit",
+           "args": [
+            0.025,
+            11
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Dividing by the larger table value, 21.92, gives the lower end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-4",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The interval for the standard deviation runs from 0.298 to 0.713 °C. Why is 0.42 not in the middle?",
+   "stimulus": "comparing-variances-s1",
+   "options": [
+    "Because the mean temperature was not in the middle of its range",
+    "Because the sample was not picked at random",
+    "Because the chi-square distribution is skewed",
+    "Because a standard deviation is measured in °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An interval of the form \"estimate ± margin\" does not work for a variance.",
+    "options": [
+     "The mean plays no part in this interval.",
+     "The lack of symmetry would be there for any sample.",
+     "Right: so the interval reaches further up than down.",
+     "The unit has nothing to do with the shape."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-5",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the <i>F</i> statistic, with the larger variance on top.",
+   "stimulus": "comparing-variances-s2",
+   "why": {
+    "correct": "$F = \\frac{6.0^2}{3.1^2} = \\frac{36}{9.61} = 3.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        6,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        3.1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        3.1
+       ]
+      },
+      "why": "Square the standard deviations first. <i>F</i> is a ratio of variances."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-6",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which degrees of freedom go with this <i>F</i>?",
+   "stimulus": "comparing-variances-s2",
+   "options": [
+    "20 for the top and 15 for the bottom",
+    "15 for the top and 20 for the bottom",
+    "21 for the top and 16 for the bottom",
+    "35 for the top and 1 for the bottom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order matters: F with 20 and 15 is a different curve from F with 15 and 20.",
+    "options": [
+     "Right: n − 1 for each group, in the order of the ratio.",
+     "The seedlings are on top, and they have 21 plants.",
+     "Subtract 1 from each group size.",
+     "35 would be the pooled degrees of freedom. An <i>F</i> keeps the two apart."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-7",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The upper 2.5% point of this F distribution is 2.76. Why is 2.5% used for a two-sided test at α = 0.05?",
+   "stimulus": "comparing-variances-s2",
+   "options": [
+    "Because there are two groups, and each of them gets half of α",
+    "Because variances are squared, and so α is halved",
+    "Because the F distribution has one tail that is thinner",
+    "Because the larger variance was put on top on purpose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "3.75 is above 2.76, so reject equal variances (p = 0.012). The flowering day varies more among seedlings.",
+    "options": [
+     "The split has to do with two tails, not with two groups.",
+     "Squaring does not change α.",
+     "The two tails each get the same area.",
+     "Right: either group could have been larger, so the other 2.5% belongs to that case."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-8",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The flowering days of the seedlings turn out to be strongly skewed. What should the nursery do?",
+   "stimulus": "comparing-variances-s2",
+   "options": [
+    "Keep the F-test, since it compares variances and not means",
+    "Use Levene's test, which copes better with skewed data",
+    "Swap the two groups in the ratio",
+    "Compare the means instead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With skewed data the F-test may reject because of the skew and not because of a difference in spread.",
+    "options": [
+     "That is the problem: the F-test for variances depends heavily on normal data.",
+     "Right: it works with distances from the center of each group.",
+     "The order does not repair the condition.",
+     "The question is about spread."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-9",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the mean distance for the bell ward.",
+   "stimulus": "comparing-variances-s3",
+   "why": {
+    "correct": "$\\frac{4 + 1 + 0 + 2 + 8}{5} = 3.0$ minutes. For the app it is 1.2 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       4,
+       1,
+       0,
+       2,
+       8
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        4
+       ]
+      },
+      "why": "The median has a distance of 0, and it counts. Divide by all 5 patients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-10",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Levene's test do with these distances?",
+   "stimulus": "comparing-variances-s3",
+   "options": [
+    "It asks whether their means differ between the wards",
+    "It divides the larger distance by the smaller one",
+    "It pairs them, first with first and last with last",
+    "It checks whether each of them is below 1.96"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A larger mean distance from the center means more spread.",
+    "options": [
+     "Right: with two groups that is a pooled two-sample t-test on the distances.",
+     "That idea belongs to the F-test, with variances.",
+     "The patients in the two wards are not paired.",
+     "1.96 is a critical value for <i>z</i>."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-11",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Levene's test on these ten patients gives p = 0.25. What follows?",
+   "stimulus": "comparing-variances-s3",
+   "options": [
+    "The two wards have the same spread of waiting times",
+    "The bell ward has a longer mean wait",
+    "Ten patients are too few to tell whether the spreads differ",
+    "The pooled t-test is now known to be safe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small samples rarely detect unequal spread, however large it looks.",
+    "options": [
+     "A large p-value does not show that.",
+     "Levene's test compares spread, not means.",
+     "Right: the mean distances are 3.0 and 1.2, but the test has very little power.",
+     "Not finding a difference in spread is weak support for equal spreads."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-12",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A clinic wants waiting times that are <i>predictable</i>. Which results would show directly that the app makes them more predictable? Select all that apply.",
+   "stimulus": "comparing-variances-s3",
+   "options": [
+    "A lower mean wait with the app, p = 0.01",
+    "A smaller spread with the app in a Levene test, p = 0.01, with 80 patients assigned at random",
+    "A lower median wait with the app",
+    "A larger sample in the app ward than in the bell ward"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Sometimes the spread is the question, and not just a condition to check.",
+    "options": [
+     "That is about the typical wait, not about how much it varies.",
+     "Right: less spread means that waits are more alike.",
+     "The median is a center, not a measure of spread.",
+     "The group sizes say nothing about the waits."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-13",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question is about a variance?",
+   "options": [
+    "Do two brands of insulin pump deliver the same mean dose?",
+    "Do more than 10% of pumps fail in a year?",
+    "Is the mean dose of one pump 2.0 units?",
+    "Does one pump deliver doses that are more alike than another?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Words such as consistent, precise, steady and uniform point to spread.",
+    "options": [
+     "That compares two means.",
+     "That is about a proportion.",
+     "That is about one mean.",
+     "Right: \"more alike\" means less spread."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-14",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four groups of 13 plants have standard deviations of 2.0, 2.6, 3.1 and 4.4 cm. Find F<sub>max</sub>, the largest variance divided by the smallest.",
+   "why": {
+    "correct": "$\\frac{4.4^2}{2.0^2} = \\frac{19.36}{4.00} = 4.84$. The critical value for 4 groups with 12 degrees of freedom each is about 4.79, so equal variances are rejected, just barely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        4.4,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.4,
+        2
+       ]
+      },
+      "why": "Square the standard deviations before you divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          4.4,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          2.6,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Use the smallest of the four, 2.0, not the second smallest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-15",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A machine should fill capsules with a standard deviation of at most 2.0 mg. A sample of 16 capsules has a standard deviation of 2.9 mg, and the chi-square test gives p = 0.007. Complete the conclusion.",
+   "why": {
+    "correct": "For means, large samples soften the need for normal data. For variances they do not."
+   },
+   "specific": {
+    "frame": "We ___ the null hypothesis. The capsules seem to vary ___. The test is trustworthy only if the capsule contents are ___.",
+    "slots": {
+     "a": {
+      "label": "Decision",
+      "options": [
+       "reject",
+       "fail to reject"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.007 is far below 0.05."
+      }
+     },
+     "b": {
+      "label": "Meaning",
+      "options": [
+       "more than allowed",
+       "less than allowed",
+       "around the wrong mean"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2.9 mg is above 2.0 mg.",
+       "2": "The test is about spread. The mean may be right."
+      }
+     },
+     "c": {
+      "label": "Condition",
+      "options": [
+       "close to normal",
+       "equal to 2.0 mg"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the promised standard deviation, not a condition on the data."
+      }
+     }
+    },
+    "model": "We reject the null hypothesis. The capsules seem to vary more than allowed. The test is trustworthy only if the capsule contents are close to normal."
+   }
+  },
+  {
+   "id": "bst-comparing-variances-16",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 95% interval for the ratio of two variances runs from 0.70 to 8.57. What does this say about a test of equal variances at α = 0.05?",
+   "options": [
+    "It rejects, since 0 is not in the interval",
+    "It does not reject, since 1 is in the interval",
+    "It rejects, since the interval is so wide",
+    "It does not reject, since both ends are above 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The null value of a ratio is 1. The rule about tests and intervals holds here too.",
+    "options": [
+     "For a ratio, \"no difference\" is 1, not 0.",
+     "Right: equal variances have a ratio of 1.",
+     "A wide interval shows that little is known.",
+     "A ratio of variances is above 0 in any case."
+    ]
+   }
+  },
+  {
+   "id": "bst-comparing-variances-17",
+   "unit": "comparing-means",
+   "topic": "comparing-variances",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab doubles all of its readings by mistake, in both of its groups. What happens to <i>F</i>, the ratio of the two sample variances?",
+   "options": [
+    "It stays the same",
+    "It doubles",
+    "It becomes 4 times as large",
+    "It becomes half as large"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\frac{4 s_1^2}{4 s_2^2} = \\frac{s_1^2}{s_2^2}$. The ratio has no unit.",
+    "options": [
+     "Right: both variances become 4 times as large, and the factor cancels.",
+     "Each variance changes by the square of 2, and in both groups.",
+     "The top does, but so does the bottom.",
+     "Nothing in the ratio is divided by 2 alone."
+    ]
+   }
+  }
+ ]
+}

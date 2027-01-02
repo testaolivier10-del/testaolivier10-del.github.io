@@ -1,0 +1,189 @@
+{
+ "about": "The General Chemistry app pages (docs/generalchemistry-spec.md). Free or Premium is set here and only here. tools[] lists the tools that are built or being built (docs/college-science-tools.md).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "General Chemistry practice by chapter, topic or skill: stoichiometry, gases, bonding, equilibrium and acids, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with calculations and data sets.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "General Chemistry chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "General Chemistry problems in several parts, from limiting reactants to buffers and cells, each with a rubric, a full answer and a check for your numbers.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition general chemistry flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Interactive general chemistry tools, each built around one idea that is hard to picture, with problems to check yourself.",
+   "card": "Build crosses, test ratios, solve pedigrees and map genes.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your general chemistry mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every general chemistry lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "limiting-reactant-lab",
+   "kind": "simulator",
+   "name": "Limiting Reactant Lab",
+   "title": "Limiting Reactant Lab",
+   "topic": "limiting-reactants",
+   "blurb": "Mix molecules, watch them react, and see which kind runs out.",
+   "lede": "Mix molecules, watch them react, and see which kind runs out.",
+   "desc": "Add molecules to a box and watch them react until one kind runs out, weigh them in grams, and see why adding more of one reactant stops helping.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "precipitation-lab",
+   "kind": "simulator",
+   "name": "Precipitation Lab",
+   "title": "Precipitation Lab",
+   "premium": "tools",
+   "topic": "precipitation-net-ionic",
+   "blurb": "Pour two clear solutions together and see which ions stick.",
+   "lede": "Pour two clear solutions together and see which ions stick.",
+   "desc": "Dissolve a salt and watch its ions move apart, mix two solutions to see which pair makes a solid, then write the net ionic equation for it.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "line-spectra-lab",
+   "kind": "simulator",
+   "name": "Line Spectra Lab",
+   "title": "Line Spectra Lab",
+   "premium": "tools",
+   "topic": "bohr-line-spectra",
+   "blurb": "Drop an electron from level to level and catch the color it gives off.",
+   "lede": "Drop an electron from level to level and catch the color it gives off.",
+   "desc": "Move an electron between energy levels and watch each jump down leave its own line, compare gas lamps with a hot bulb, and shine light in to see what fits.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "reaction-rate-lab",
+   "kind": "simulator",
+   "name": "Reaction Rate Lab",
+   "title": "Reaction Rate Lab",
+   "premium": "tools",
+   "topic": "arrhenius-activation",
+   "blurb": "See which collisions react, and what heat and a catalyst change.",
+   "lede": "See which hits react and what heat and catalysts do.",
+   "desc": "Fire two molecules at each other, watch a whole gas roll at one energy hill, heat it or add a catalyst, and find the barrier from a plot.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "molecular-shape-lab",
+   "kind": "simulator",
+   "name": "Molecular Shape Lab",
+   "title": "Molecular Shape Lab",
+   "topic": "vsepr-shapes",
+   "blurb": "Push atoms and lone pairs apart, name the shape, and see if it is polar.",
+   "lede": "Push atoms and lone pairs apart, name the shape, and see if it is polar.",
+   "desc": "Add atoms and lone pairs around a central atom, watch them push each other into a shape, then add up the bond arrows of real molecules to see which are polar.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "titration-lab",
+   "kind": "simulator",
+   "name": "Titration Lab",
+   "title": "Titration Lab",
+   "topic": "weak-titrations",
+   "blurb": "Watch what is in the flask and see why the curve bends.",
+   "lede": "Watch what is in the flask and see why the curve bends.",
+   "desc": "Add base drop by drop, watch single particles react, and see how what is in the flask at each point sets the pH and the shape of the curve.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "galvanic-cell-lab",
+   "kind": "simulator",
+   "name": "Galvanic Cell Lab",
+   "title": "Galvanic Cell Lab",
+   "premium": "tools",
+   "topic": "galvanic-cells",
+   "blurb": "Run a battery atom by atom, then pick its metals.",
+   "lede": "Run a battery atom by atom, then pick its metals.",
+   "desc": "Watch electrons take the wire and ions take the salt bridge, pull the bridge out to see why the lamp dies, and set the voltage by picking two metals.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "intermolecular-forces-lab",
+   "kind": "simulator",
+   "name": "Intermolecular Forces Lab",
+   "title": "Intermolecular Forces Lab",
+   "premium": "tools",
+   "topic": "intermolecular-forces",
+   "blurb": "Pull molecules apart and see which attractions set the boiling point.",
+   "lede": "Pull molecules apart and see which attractions set the boiling point.",
+   "desc": "Bring two molecules together, compare the energy to separate them with the energy to break them, and heat two liquids to see which boils first.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

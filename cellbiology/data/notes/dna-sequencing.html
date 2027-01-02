@@ -1,0 +1,52 @@
+<p>A doctor suspects that a change in one gene explains a child's illness. A biologist wants the whole genome of a new lizard. Both need the order of the bases. The first can be done one stretch at a time. The second needs hundreds of millions of reads.</p>
+
+<h2>Stop the copy, read the end</h2>
+<p>In <b>Sanger sequencing</b> you copy a DNA strand from a primer, with a trick. Along with the normal nucleotides, you add a few <b>dideoxynucleotides</b>. They pair normally but lack the 3′ OH, so nothing can be added after them. Each of the four carries its own color.</p>
+<p>Most of the time the polymerase takes a normal nucleotide and goes on. Now and then it takes a stopper. With billions of copies in the tube, some end at each position. Sort them by length, and read the color at the end of each one.</p>
+<figure id="fig-sanger" data-fig="dna-sequencing-sanger"><figcaption>Shortest copy first: G, A, T, T, C, A, C. That is the new strand from 5′ to 3′.</figcaption></figure>
+<p>The method reads up to about 800 to 1,000 bases from one primer. It is still the usual way to check a cloned gene or confirm a change in a patient.</p>
+<div class="worked">
+<p><b>Worked problem: from the trace to the template.</b> The colors, from the shortest copy to the longest, are C, C, A, G, T. What is the template, written from its 5′ end?</p>
+<p><b>1. New strand.</b> 5′ CCAGT 3′.</p>
+<p><b>2. Complement.</b> 3′ GGTCA 5′. The two strands run in opposite directions.</p>
+<p><b>3. Turn it around.</b> 5′ ACTGG 3′.</p>
+</div>
+
+<h2>Millions at once</h2>
+<p>In <b>short-read sequencing</b> the DNA is broken into small pieces, and millions of them are attached to a glass surface. Each piece is copied one base at a time, and a camera records the color added at each spot. The result is a huge number of <b>sequencing reads</b>, usually 100 to 300 bases long.</p>
+<p>The pieces come from random places, so some positions are read often and others less often. The average is the <b>read depth</b>:</p>
+<p>$$depth = \frac{reads \times length}{genome}$$</p>
+<div class="worked">
+<p><b>Worked problem: how many reads do you need?</b> You want an average depth of 40× for a yeast genome of 1.2 × 10<sup>7</sup> bp, with reads of 150 bases. How many reads is that?</p>
+<p><b>1. Bases needed.</b> $40 \times 1.2 \times 10^7 = 4.8 \times 10^8$.</p>
+<p><b>2. Divide by the length of a read.</b> $\frac{4.8 \times 10^8}{150} = 3.2 \times 10^6$ reads.</p>
+<p><b>3. Check.</b> $3.2 \times 10^6 \times 150 / 1.2 \times 10^7 = 40$. Good.</p>
+</div>
+
+<h2>Why read a place 30 times?</h2>
+<p>A single read has an error now and then. If 29 reads say T and one says C, the C is almost surely a mistake. Depth also shows whether a person has two alleles. Reads come at random from both copies of the chromosome, so a position with two alleles gives about half and half.</p>
+<table class="compare">
+<thead><tr><th>Reads that differ from the reference</th><th>Best reading</th></tr></thead>
+<tbody>
+<tr><th>1 of 30</th><td>An error in one read</td></tr>
+<tr><th>About half</th><td>Two different alleles</td></tr>
+<tr><th>Nearly all</th><td>Both alleles differ from the reference</td></tr>
+</tbody>
+</table>
+<p>With very few reads you can be fooled. Four reads from a place with two alleles will all come from the same one $\frac{1}{8}$ of the time.</p>
+
+<p>Depth has one more use. It counts copies. If one stretch of a genome has half the usual number of reads, one of its two copies may be missing. If it has more than usual, there may be extra copies.</p>
+
+<h2>Putting the pieces together</h2>
+<p>If a reference genome exists, a computer finds where each read fits. For a new species there is none. Then overlapping reads are joined into longer stretches called <b>contigs</b>.</p>
+<p>Repeats get in the way. More than half of the human genome is made of sequences that occur many times. A short read from inside a repeat fits all the copies, and the contig ends there.</p>
+<figure id="fig-reads" data-fig="dna-sequencing-reads"><figcaption>The length of a read matters more than the number of reads when it comes to repeats.</figcaption></figure>
+<p><b>Long-read sequencing</b> solves much of this. Some machines read single molecules tens of thousands of bases long. With their help, a complete human genome with no gaps was published in 2022, about 20 years after the first draft.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a Sanger result as the template.</b> The colors belong to the new strand. Take the complement and turn it around.</li>
+<li><b>Taking depth for length.</b> 30× says how often a place was read. It does not say how long the reads were.</li>
+<li><b>Treating an average as a promise.</b> With a mean of 30×, some places have 10 reads and some have 50.</li>
+<li><b>Thinking that more short reads will close a gap at a repeat.</b> More of the same reads fit in the same many places.</li>
+</ul>

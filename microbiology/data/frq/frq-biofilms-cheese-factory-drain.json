@@ -1,0 +1,168 @@
+{
+ "id": "frq-biofilms-cheese-factory-drain",
+ "type": "problem",
+ "points": 8,
+ "title": "The drain in the cheese factory",
+ "units": [
+  "microbial-growth"
+ ],
+ "topics": [
+  "growth-requirements",
+  "culture-media",
+  "biofilms"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An isolate from a floor drain",
+  "invented": true,
+  "text": "A rod-shaped bacterium keeps turning up in the floor drain of a cold room at 4 °C. The lab tests it.",
+  "table": {
+   "caption": "Results for the isolate (invented data for practice)",
+   "cols": [
+    "Test",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Rich broth, 37 °C, air",
+     "1.2 doublings per hour"
+    ],
+    [
+     "Rich broth, 37 °C, no oxygen",
+     "0.7 doublings per hour"
+    ],
+    [
+     "Rich broth, 20 °C, air",
+     "0.50 doublings per hour"
+    ],
+    [
+     "Rich broth, 4 °C, air",
+     "0.060 doublings per hour"
+    ],
+    [
+     "MacConkey agar, 37 °C",
+     "no growth"
+    ],
+    [
+     "Broth with 10% salt, 37 °C",
+     "slow growth"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "What type is the isolate with respect to oxygen? Is it a psychrophile? What does MacConkey agar suggest about its cell wall? Give a reason for each answer.",
+   "rubric": [
+    {
+     "point": "Facultative anaerobe: it grows with and without oxygen, and faster with it.",
+     "accept": [
+      "grows both ways, better in air"
+     ]
+    },
+    {
+     "point": "Not a psychrophile: it grows best at 37 °C, although it can also grow at 4 °C.",
+     "accept": [
+      "a mesophile that tolerates cold"
+     ]
+    },
+    {
+     "point": "Probably gram-positive: bile salts and crystal violet hold back cells with no outer membrane.",
+     "accept": [
+      "no growth on a medium that selects gram-negatives"
+     ]
+    }
+   ],
+   "sample": "It is a facultative anaerobe, since it grows without oxygen and faster with it. It is a mesophile that stands the cold: of the temperatures tested, 37 °C is best, and a psychrophile would not grow there. No growth on MacConkey agar suggests a gram-positive cell, which has no outer membrane to keep out bile salts and crystal violet."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A little of it gets onto a cheese. How many days does it need for 10 doublings at 4 °C? Compare this with 20 °C.",
+   "rubric": [
+    {
+     "point": "10 / 0.060 = 167 hours, or 6.9 days, at 4 °C.",
+     "accept": [
+      "about 7 days"
+     ]
+    },
+    {
+     "point": "At 20 °C it needs 10 / 0.50 = 20 hours, so cold slows it about 8 times but does not stop it.",
+     "accept": [
+      "less than a day at 20 °C"
+     ]
+    }
+   ],
+   "sample": "$\\frac{10}{0.060} = 167$ hours, which is 6.9 days. At 20 °C it takes $\\frac{10}{0.50} = 20$ hours. The cold makes growth about 8 times slower, but it does not stop it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         10,
+         0.06
+        ]
+       },
+       24
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         10,
+         0.06
+        ]
+       },
+       "why": "That is in hours. Divide by 24 for days."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Workers pour a chlorine cleaner into the drain each week. Tests are clean for two days, and then the isolate is back. Explain why, and suggest a better plan.",
+   "rubric": [
+    {
+     "point": "It lives as a biofilm on the wall of the drain.",
+     "accept": [
+      "cells attached to the surface in a matrix"
+     ]
+    },
+    {
+     "point": "The matrix uses up or slows the cleaner, and cells deep inside survive and spread again.",
+     "accept": [
+      "only the outer cells are killed"
+     ]
+    },
+    {
+     "point": "Scrub the drain first to break the biofilm, then treat it (and check it again later).",
+     "accept": [
+      "replace the drain",
+      "remove the layer by force and then use the cleaner"
+     ]
+    }
+   ],
+   "sample": "The bacterium most likely lives in a biofilm on the wall of the drain. The matrix uses up much of the chlorine, so cells deep inside survive, grow and leave again. Scrub the drain first to break up the layer, then use the cleaner, and test again after some days."
+  }
+ ]
+}

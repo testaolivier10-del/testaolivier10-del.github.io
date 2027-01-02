@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "predator-prey-stability-s1": {
+   "kind": "quantitative",
+   "title": "Eight years in the Yukon",
+   "text": "At Kluane in the Yukon, Charles Krebs and colleagues changed the food and the predators of snowshoe hares on plots of 1 km² for eight years. The table gives hare density compared with untouched plots, averaged over the peak and the decline.",
+   "source": "C. J. Krebs and colleagues (1995), Science 269, 1112-1115",
+   "table": {
+    "caption": "Hares under four treatments (rounded)",
+    "cols": [
+     "Treatment",
+     "Hare density (control = 1)"
+    ],
+    "rows": [
+     [
+      "Control",
+      "1"
+     ],
+     [
+      "Predatory mammals kept out by an electric fence",
+      "2"
+     ],
+     [
+      "Extra food",
+      "3"
+     ],
+     [
+      "Fence and extra food",
+      "11"
+     ]
+    ]
+   }
+  },
+  "predator-prey-stability-s2": {
+   "kind": "quantitative",
+   "title": "Water fleas and algae",
+   "text": "Algae (<i>N</i>, in mg per liter) grow in a tank with carrying capacity <i>K</i> and are eaten by water fleas with a Type II functional response. Here <i>a</i> = 0.020 L per flea per day and <i>h</i> = 0.50 days per mg, so 1/(<i>ah</i>) = 100 mg/L. The hump of the prey isocline is at<br>$N_{hump} = \\frac{1}{2}\\left(K - \\frac{1}{ah}\\right)$",
+   "invented": true,
+   "table": {
+    "caption": "Algae and water fleas (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Algae that hold the water fleas steady",
+      "25 mg/L"
+     ],
+     [
+      "<i>K</i> in clear water",
+      "120 mg/L"
+     ],
+     [
+      "<i>K</i> after fertilizer is added",
+      "300 mg/L"
+     ]
+    ]
+   }
+  },
+  "predator-prey-stability-s3": {
+   "kind": "quantitative",
+   "title": "Snails, crabs and crevices",
+   "text": "Three tanks each start with 200 snails and 5 crabs. Stones with crevices hide some snails completely. The team waits until the numbers stop changing or a species is gone.",
+   "invented": true,
+   "table": {
+    "caption": "What the hiding places do (invented data for practice)",
+    "cols": [
+     "Snails that fit into crevices",
+     "Snails at the end",
+     "Crabs at the end"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "40",
+      "90",
+      "6"
+     ],
+     [
+      "120",
+      "170",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-predator-prey-stability-1",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the two effects just added up, what density would you expect for \"fence and extra food\"?",
+   "stimulus": "predator-prey-stability-s1",
+   "why": {
+    "correct": "The fence adds 1 and the food adds 2 to the control: $1 + 1 + 2 = 4$. The real value was 11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times the control",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You added 2 and 3. Each of these already contains the control value of 1."
+     },
+     {
+      "value": 6,
+      "why": "That is what you get if the effects multiply, 2 × 3. The question asks for a sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-2",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the value of 11 tell you?",
+   "stimulus": "predator-prey-stability-s1",
+   "options": [
+    "Food matters, and predators do not",
+    "Predators matter, and food does not",
+    "Food and predators act together",
+    "The hares on this plot came from the other plots"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Well fed hares can use the safety, and safe hares can use the food.",
+    "options": [
+     "The fence alone doubled the density.",
+     "Food alone tripled the density.",
+     "Right: with both changed, the effect is far larger than the sum, 4, or the product, 6.",
+     "Moves may play a part, but the table does not show it."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-3",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On plots with extra food, hares were more common but crashed just as fast as elsewhere. What does this say about the cause of the crash?",
+   "stimulus": "predator-prey-stability-s1",
+   "options": [
+    "Hunger is the main cause of the crash",
+    "A lack of food alone does not explain it",
+    "The extra food was the cause of the crash",
+    "The crash is a matter of chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Predators are the most direct cause. Food decides how many hares there are and how well they breed.",
+    "options": [
+     "Fed hares were not hungry, and they crashed as well.",
+     "Right: with food added the crash went on. On the study area nearly all collared hares that died were killed by predators.",
+     "Control plots without extra food crashed too.",
+     "It came at the same time on many plots, as part of a regular cycle."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-4",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the hump after fertilizer is added? Write the setup, then give the number in mg/L.",
+   "stimulus": "predator-prey-stability-s2",
+   "why": {
+    "correct": "$\\frac{300 - 100}{2} = 100$ mg/L."
+   },
+   "setup": {
+    "answer": "(300 - 1 / (0.020 * 0.50)) / 2",
+    "mistakes": [
+     {
+      "expr": "(300 + 1 / (0.020 * 0.50)) / 2",
+      "why": "The handling term is subtracted from <i>K</i>, not added."
+     },
+     {
+      "expr": "300 - 1 / (0.020 * 0.50)",
+      "why": "Take half of this difference."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         300,
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "mul",
+            "args": [
+             0.02,
+             0.5
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-5",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the model predict after fertilizer is added?",
+   "stimulus": "predator-prey-stability-s2",
+   "options": [
+    "A steady balance with many more algae",
+    "A steady balance with fewer water fleas",
+    "No change, since the water fleas are the same",
+    "Lasting cycles with large swings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To the right of the hump, the balance is steady. To the left of it, swings grow until they reach a fixed size.",
+    "options": [
+     "The steady level of the algae is still 25 mg/L. It is set by the water fleas.",
+     "The balance is no longer steady.",
+     "The algae have a new <i>K</i>, which moves the hump.",
+     "Right: the crossing point, 25, is now left of the hump at 100."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-6",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the largest <i>K</i> at which the balance is still steady, in mg/L?",
+   "stimulus": "predator-prey-stability-s2",
+   "why": {
+    "correct": "The limit is where the hump lies at 25: $25 = \\frac{K - 100}{2}$, so $K = 2 \\times 25 + 100 = 150$ mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        25
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 125,
+      "why": "You added 25 once. Multiply both sides by 2 first."
+     },
+     {
+      "value": 50,
+      "why": "Add the 100 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-7",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In clear water (<i>K</i> = 120 mg/L), where does the crossing point lie, and what follows?",
+   "stimulus": "predator-prey-stability-s2",
+   "options": [
+    "Right of the hump at 10 mg/L, so swings fade",
+    "Left of the hump at 60 mg/L, so swings go on",
+    "At the hump, so the swings keep their size",
+    "Right of the hump at 20 mg/L, so swings go on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Prey that feel their own crowding are held steady. Near <i>K</i> the predators have less to push against.",
+    "options": [
+     "Right: $\\frac{120 - 100}{2} = 10$, and 25 is larger.",
+     "That takes half of <i>K</i> and leaves out the handling time.",
+     "That needs a <i>K</i> of 150 mg/L.",
+     "Right of the hump they fade. And the hump is at half of 20."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-8",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 1,
+   "q": "What happened in the tank without crevices?",
+   "stimulus": "predator-prey-stability-s3",
+   "options": [
+    "The crabs died first, and then the snails starved",
+    "The crabs ate all snails and then starved",
+    "Both species were poisoned by the stones",
+    "The snails left the tank"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Simple closed settings often end this way. Real habitats are seldom that simple.",
+    "options": [
+     "Without crabs, snails would have increased.",
+     "Right: with no safe place, the prey were wiped out, and the predators followed.",
+     "This tank had no stones with crevices.",
+     "A tank is closed."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-9",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a model with a refuge, crabs find just the snails outside the crevices. They stay steady when <i>m/(ca)</i> snails are outside. Use <i>m</i> = 0.10, <i>c</i> = 0.010 and <i>a</i> = 0.20 (rates per day). How many snails are there in all when 40 are hidden?",
+   "stimulus": "predator-prey-stability-s3",
+   "why": {
+    "correct": "Outside: $\\frac{0.10}{0.010 \\times 0.20} = 50$. With the 40 hidden ones, that is 90, as in the table."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      {
+       "fn": "preyEq",
+       "args": [
+        0.1,
+        0.2,
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "snails",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the number outside the crevices. Add the hidden snails."
+     },
+     {
+      "value": 10,
+      "why": "You subtracted. The hidden snails are there in addition."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-10",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With more crevices there are also slightly more crabs at the end. Why?",
+   "stimulus": "predator-prey-stability-s3",
+   "options": [
+    "Crabs hide from each other in the crevices",
+    "Crabs learn to pull the hidden snails out of the crevices",
+    "Hidden snails breed, and some of their young come out",
+    "More crabs were put into those tanks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A refuge can be good for the predator, since it keeps the prey from being eaten to extinction.",
+    "options": [
+     "The table says that the crevices hide snails.",
+     "Then more snails would not survive.",
+     "Right: the hidden stock works like a savings account that pays out food.",
+     "Each tank began with 5."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-11",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sea star that hunts alone eats 6 mussels a day. In a group of four, each eats 3.5, because they push each other away. By what percent does interference lower the catch per sea star?",
+   "why": {
+    "correct": "$\\frac{6 - 3.5}{6} = 0.42$, or 42%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        3.5
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.5,
+        6
+       ]
+      },
+      "why": "That is what is left. The drop is the rest."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.5,
+        3.5
+       ]
+      },
+      "why": "Divide by the catch without interference, 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-12",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Crabs can crack just the mussels below a certain size. In a bed of 250 mussels, 30% are too large. Crabs eat 80% of the others. How many mussels are left?",
+   "why": {
+    "correct": "Too large: $250 \\times 0.30 = 75$. Of the other 175, $175 \\times 0.20 = 35$ are left. Together that is 110. Size is a refuge too."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      75,
+      {
+       "fn": "mul",
+       "args": [
+        175,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mussels",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "You applied 80% to the whole bed. The large mussels are safe."
+     },
+     {
+      "value": 35,
+      "why": "That is the number of small ones left. Add the large ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-13",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does predator interference tend to steady a predator-prey pair?",
+   "options": [
+    "Predators slow down before the prey are used up",
+    "Predators that fight are killed and eaten by the prey",
+    "Prey grow faster when the predators are busy with fighting",
+    "Predators share the food, so that each one gets the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Interference is density dependence in the predators, just as <i>K</i> is density dependence in the prey.",
+    "options": [
+     "Right: when they are many, each one catches less, and their growth slows.",
+     "That is not how most prey behave.",
+     "Growth without predators, <i>r</i>, stays the same.",
+     "Equal shares alone do not hold back the total catch."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-14",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the paradox of enrichment.",
+   "why": {
+    "correct": "It is called a paradox because more food seems as if it should help everyone."
+   },
+   "specific": {
+    "frame": "More nutrients raise ___. The hump of the prey isocline moves to the ___, and the pair goes from ___.",
+    "slots": {
+     "a": {
+      "label": "Raised",
+      "options": [
+       "the carrying capacity of the prey",
+       "the handling time of the predator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nutrients feed the prey. The predator handles prey as before."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "right",
+       "left"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hump is at half of <i>K</i> minus a constant, so it moves with <i>K</i>."
+      }
+     },
+     "c": {
+      "label": "Change",
+      "options": [
+       "a steady balance to large cycles",
+       "large cycles to a steady balance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the reverse, and it happens when nutrients are removed."
+      }
+     }
+    },
+    "model": "More nutrients raise the carrying capacity of the prey. The hump of the prey isocline moves to the right, and the pair goes from a steady balance to large cycles."
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-15",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make a predator-prey pair steadier, according to the models of this topic? Select all that apply.",
+   "options": [
+    "Some prey live where the predator cannot reach them",
+    "The food of the prey is made richer",
+    "Predators get in each other's way when they are many",
+    "The predator needs more time to handle each prey"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Steadying: limits that grow with density. Upsetting: anything that lets prey outrun a full predator.",
+    "options": [
+     "Right: a refuge keeps a stock of prey.",
+     "That raises <i>K</i> and can start large swings.",
+     "Right: this slows them before the prey are used up.",
+     "A longer handling time makes the predator fill up sooner, and prey can escape its control."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-16",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the Lotka-Volterra model, predators peak a quarter of a cycle after the prey. The hare cycle lasts 9.6 years on average. What lag of the lynx would that model give, in years?",
+   "why": {
+    "correct": "$\\frac{9.6}{4} = 2.4$ years. In the field, lynx lag behind hares by about 1 to 2 years, so the simple model comes close but is not exact."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.6,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is half a cycle, from the peak to the low."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-stability-17",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-stability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lynx furs bought by a trading company rose and fell every 10 years or so. Which is the best reason for caution when furs are used as counts of lynx?",
+   "options": [
+    "Lynx have no cycle, since they live long",
+    "Furs are sold in dollars, and prices are not animals",
+    "The records are too short to show a cycle",
+    "It also depends on how hard people trapped"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An index is useful when the effort stays the same or is known.",
+    "options": [
+     "Field counts show that they do.",
+     "The records list numbers of furs.",
+     "They cover more than a century.",
+     "Right: price, weather and other work change the effort."
+    ]
+   }
+  }
+ ]
+}

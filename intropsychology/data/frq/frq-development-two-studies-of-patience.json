@@ -1,0 +1,197 @@
+{
+ "id": "frq-development-two-studies-of-patience",
+ "type": "problem",
+ "points": 10,
+ "title": "Two studies of patience",
+ "units": [
+  "development"
+ ],
+ "topics": [
+  "developmental-questions",
+  "adulthood-aging"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Waiting for a better offer",
+  "invented": true,
+  "text": "A team measures patience with one task: a person can take 20 tokens now or wait eight minutes for 50. In Study A, 600 people of three ages are tested in one week of 2026. In Study B, the same 150 people are tested at 20, at 45 and at 70. A newspaper reports Study A under the headline \"Patience grows with age\".",
+  "table": {
+   "caption": "Percent who waited (invented data for practice)",
+   "cols": [
+    "Age at testing",
+    "Study A, tested in 2026",
+    "Study B, same people"
+   ],
+   "rows": [
+    [
+     "20",
+     "31",
+     "34"
+    ],
+    [
+     "45",
+     "48",
+     "43"
+    ],
+    [
+     "70",
+     "66",
+     "49"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the design of each study, and state the one weakness that belongs to each.",
+   "rubric": [
+    {
+     "point": "Study A is cross-sectional and Study B is longitudinal.",
+     "accept": [
+      "cross-sectional",
+      "longitudinal"
+     ]
+    },
+    {
+     "point": "Study A confounds age with cohort; Study B loses people and lets them practice the task.",
+     "accept": [
+      "cohort effect",
+      "attrition",
+      "practice with the task"
+     ]
+    }
+   ],
+   "sample": "Study A is cross-sectional: different people of different ages at one time. Its weakness is the cohort effect, since the 70-year-olds grew up in other conditions than the 20-year-olds. Study B is longitudinal: the same people over fifty years. Its weaknesses are dropout and practice with the same task."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By how many percentage points does the rise from age 20 to age 70 differ between the two studies? Show your steps.",
+   "rubric": [
+    {
+     "point": "Study A rises 66 - 31 = 35 points and Study B rises 49 - 34 = 15 points.",
+     "accept": [
+      "35 points",
+      "15 points"
+     ]
+    },
+    {
+     "point": "The difference is 35 - 15 = 20 percentage points.",
+     "accept": [
+      "20 percentage points"
+     ]
+    }
+   ],
+   "sample": "Study A rises by $66 - 31 = 35$ points and Study B by $49 - 34 = 15$ points. The two rises differ by $35 - 15 = 20$ percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         66,
+         31
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         49,
+         34
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 35,
+       "why": "That is the rise in Study A alone. Subtract the rise in Study B from it."
+      },
+      {
+       "value": 17,
+       "why": "That is the gap between the two studies at age 70 only. The question asks about the two rises."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain what most of the extra 20 points in Study A is likely to be, and name one concrete thing that could produce it.",
+   "rubric": [
+    {
+     "point": "A cohort effect rather than an effect of age.",
+     "accept": [
+      "cohort",
+      "generation, not age"
+     ]
+    },
+    {
+     "point": "The older group grew up in different conditions, for example with less ready access to instant rewards or with more years of schooling.",
+     "accept": [
+      "different upbringing",
+      "schooling, money or habits differ by generation"
+     ]
+    }
+   ],
+   "sample": "Most of the extra rise is probably a cohort effect. The people tested at 70 in 2026 were born around 1956 and grew up under conditions that differ from those of people born around 2006, for example in schooling or in how easily rewards could be had at once. That difference travels with the age groups in Study A and not in Study B."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The newspaper headline says \"Patience grows with age\". State whether Study B supports it, and give the size of the effect it supports.",
+   "rubric": [
+    {
+     "point": "Partly: Study B does show a rise.",
+     "accept": [
+      "yes, but smaller",
+      "it supports a rise"
+     ]
+    },
+    {
+     "point": "The rise it supports is 15 percentage points over fifty years, not 35.",
+     "accept": [
+      "15 points, not 35"
+     ]
+    }
+   ],
+   "sample": "Study B supports a rise, but a much smaller one: 15 percentage points between 20 and 70, against the 35 that the headline rests on. A fair headline would name the smaller figure and the fifty years it took."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Design one change that would let the team separate age from cohort, and say what it would show.",
+   "rubric": [
+    {
+     "point": "Test new samples of each age again in, say, 2046 (a sequential design).",
+     "accept": [
+      "sequential design",
+      "repeat the cross-sectional study years later"
+     ]
+    },
+    {
+     "point": "If 70-year-olds in 2046 score like 70-year-olds in 2026, the difference belongs to age; if they score like the cohort they came from, it belongs to the cohort.",
+     "accept": [
+      "compare the same age across two dates"
+     ]
+    }
+   ],
+   "sample": "Run the cross-sectional study again twenty years later and keep following the longitudinal group as well. This is a sequential design. If people of 70 score about the same in 2046 as in 2026, the pattern is about age. If each birth cohort keeps its own level, the difference is a cohort effect."
+  }
+ ]
+}

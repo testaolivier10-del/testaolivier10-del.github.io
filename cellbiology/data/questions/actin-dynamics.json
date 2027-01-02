@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "actin-dynamics-s1": {
+   "kind": "quantitative",
+   "title": "Growth at the two ends",
+   "text": "Purified actin carrying ATP was added to short filaments, and growth at each end was measured in an electron microscope. <i>k</i><sub>on</sub> describes joining and <i>k</i><sub>off</sub> describes leaving. The growth rate of an end is <i>k</i><sub>on</sub> × [actin] − <i>k</i><sub>off</sub>.",
+   "source": "Pollard 1986, Journal of Cell Biology 103:2747",
+   "table": {
+    "caption": "Rate constants for actin carrying ATP",
+    "cols": [
+     "End",
+     "<i>k</i><sub>on</sub> (per µM per s)",
+     "<i>k</i><sub>off</sub> (per s)"
+    ],
+    "rows": [
+     [
+      "Plus (barbed)",
+      "11.6",
+      "1.4"
+     ],
+     [
+      "Minus (pointed)",
+      "1.3",
+      "0.8"
+     ]
+    ]
+   }
+  },
+  "actin-dynamics-s2": {
+   "kind": "quantitative",
+   "title": "Spinning down filaments",
+   "text": "Pure actin sits overnight with ATP and salt until nothing changes. A fast spin then pulls filaments into the pellet and leaves single subunits in the liquid. Half of the tubes also got a protein that caps plus ends.",
+   "invented": true,
+   "table": {
+    "caption": "Actin in the pellet (invented data for practice)",
+    "cols": [
+     "Total actin (µM)",
+     "In the pellet, no cap (µM)",
+     "In the pellet, plus ends capped (µM)"
+    ],
+    "rows": [
+     [
+      "0.10",
+      "0",
+      "0"
+     ],
+     [
+      "0.50",
+      "0.38",
+      "0"
+     ],
+     [
+      "1.0",
+      "0.88",
+      "0.40"
+     ],
+     [
+      "3.0",
+      "2.88",
+      "2.40"
+     ]
+    ]
+   }
+  },
+  "actin-dynamics-s3": {
+   "kind": "quantitative",
+   "title": "The slow start",
+   "text": "Dye-labeled actin glows when it is in a filament. Each tube holds 2 µM actin with salt and ATP, except where noted. Protein V is a candidate for a protein that starts filaments.",
+   "invented": true,
+   "table": {
+    "caption": "Assembly followed by glow (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Time to half of the final glow (s)",
+     "Final glow (%)"
+    ],
+    "rows": [
+     [
+      "Actin alone",
+      "640",
+      "100"
+     ],
+     [
+      "Actin + short pieces of filament",
+      "70",
+      "99"
+     ],
+     [
+      "Actin + protein V",
+      "95",
+      "101"
+     ],
+     [
+      "Actin + boiled protein V",
+      "630",
+      "100"
+     ],
+     [
+      "Protein V, no actin",
+      "no glow",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-actin-dynamics-1",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the two ends of an actin filament?",
+   "options": [
+    "Identical, because each subunit is the same protein",
+    "Different: one end gains and loses subunits faster",
+    "Different: one end is actin and the other is another protein",
+    "Identical until ATP binds to one of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All the subunits point the same way, like a line of arrows. That gives the filament a direction, and other proteins can read it.",
+    "options": [
+     "The subunits are the same, but they all point the same way, so the two ends expose different faces.",
+     "Right: the fast end is the plus end and the slow one is the minus end.",
+     "Actin filaments are actin from end to end.",
+     "ATP sits inside each subunit. The ends differ because the subunits all face one way."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-2",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the critical concentration of the minus end, in µM?",
+   "stimulus": "actin-dynamics-s1",
+   "why": {
+    "correct": "At the critical concentration joining equals leaving: $1.3 \\times C = 0.8$, so $C = \\frac{0.8}{1.3} = 0.62$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.8,
+      1.3
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.4,
+        11.6
+       ]
+      },
+      "why": "That is the plus end. Use the row for the minus end."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.3,
+        0.8
+       ]
+      },
+      "why": "That is upside down. Divide the rate of leaving by the rate constant for joining."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-3",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many subunits per second does the plus end gain at 1.0 µM free actin?",
+   "stimulus": "actin-dynamics-s1",
+   "why": {
+    "correct": "$11.6 \\times 1.0 - 1.4 = 10.2$ subunits per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        11.6,
+        1
+       ]
+      },
+      1.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 11.6,
+      "why": "That counts only the subunits that join. Take away the 1.4 that leave each second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-4",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the two ends at 0.30 µM free actin?",
+   "stimulus": "actin-dynamics-s1",
+   "options": [
+    "Both ends grow, the plus end faster",
+    "Both ends shrink, the minus end faster",
+    "The plus end grows and the minus end shrinks",
+    "The plus end shrinks and the minus end grows"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the free concentration with the critical concentration of each end. Above it the end grows, and below it the end shrinks.",
+    "options": [
+     "At the minus end, 1.3 × 0.30 = 0.39 joins each second and 0.8 leaves.",
+     "At the plus end, 11.6 × 0.30 = 3.5 joins each second and 1.4 leaves.",
+     "Right: 0.30 µM lies above 0.12 µM and below 0.62 µM.",
+     "It is the other way round. The plus end has the lower critical concentration."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-5",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each subunit makes the filament 2.7 nm longer. How fast does the plus end advance at 5.0 µM free actin, in nm per second?",
+   "stimulus": "actin-dynamics-s1",
+   "why": {
+    "correct": "$11.6 \\times 5.0 - 1.4 = 56.6$ subunits per second, and $56.6 \\times 2.7 = 153$ nm per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.7,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          11.6,
+          5
+         ]
+        },
+        1.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm/s",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          11.6,
+          5
+         ]
+        },
+        1.4
+       ]
+      },
+      "why": "That is in subunits per second. Multiply by 2.7 nm for each subunit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-6",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the critical concentration without the cap, in µM?",
+   "stimulus": "actin-dynamics-s2",
+   "why": {
+    "correct": "The liquid above the pellet holds 1.0 − 0.88 = 0.12 µM. The 3.0 µM tube gives the same number, 3.0 − 2.88."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.88
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.88,
+      "why": "That is the actin in filaments. The critical concentration is what stays free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-7",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With plus ends capped, how much actin will be in the pellet at 5.0 µM total, in µM?",
+   "stimulus": "actin-dynamics-s2",
+   "why": {
+    "correct": "With the cap, 0.60 µM stays free in each tube that has filaments. The rest is in the pellet: $5.0 - 0.60 = 4.4$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5,
+        0.12
+       ]
+      },
+      "why": "That uses the value without the cap."
+     },
+     {
+      "value": 4,
+      "why": "The pellet does not scale with the total. A fixed 0.60 µM stays free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-8",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does capping the plus ends raise the amount of free actin?",
+   "stimulus": "actin-dynamics-s2",
+   "options": [
+    "Growth is left to the minus ends, which need more actin",
+    "The cap cuts the filaments into single subunits that no longer join",
+    "The cap uses up the ATP that filaments need in order to grow",
+    "The capped filaments are too light to reach the pellet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Which ends are open decides how much actin stays free. Cells use capping proteins in this way.",
+    "options": [
+     "Right: with the good end closed, the free actin settles near the critical concentration of the minus end.",
+     "Then no filaments would be left at 3.0 µM, and there are 2.40 µM.",
+     "A protein that sits on an end does not use up the ATP in the tube.",
+     "If so, the loss would grow with total actin. It is the same 0.6 µM in both tubes."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-9",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does adding short pieces of filament remove most of the delay?",
+   "stimulus": "actin-dynamics-s3",
+   "options": [
+    "They bring extra ATP into the tube with them",
+    "They raise the total amount of actin severalfold",
+    "They lower the critical concentration of the actin",
+    "They offer ready ends, so no new seeds are needed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two or three actin subunits fall apart easily. Once a seed holds together, growth is fast.",
+    "options": [
+     "Each tube has plenty of ATP. The delay is about making seeds.",
+     "The final glow is the same, so the total hardly changed.",
+     "That would raise the final glow. It stays at 99%.",
+     "Right: nucleation is the slow step, and the pieces let actin skip it."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-10",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the tube with boiled protein V rule out?",
+   "stimulus": "actin-dynamics-s3",
+   "options": [
+    "That actin can assemble by itself",
+    "That something other than the folded protein, such as salt from its tube, sped things up",
+    "That protein V glows on its own",
+    "That protein V changes how much actin ends up in filaments"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good control matches the test in each way except the one you are asking about.",
+    "options": [
+     "The first tube already shows that it can, slowly.",
+     "Right: the boiled sample brings the same liquid along and has no effect.",
+     "The tube without actin tests that.",
+     "The final glow tests that, and it is read in the tube with active protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-11",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protein V speeds up assembly and leaves the final glow unchanged. What does it do?",
+   "stimulus": "actin-dynamics-s3",
+   "options": [
+    "It makes filaments more stable, so fewer subunits stay free",
+    "It blocks minus ends, so that subunits leave more slowly",
+    "It speeds up nucleation and leaves the balance point the same",
+    "It binds single subunits tightly and holds most of them back out of filaments"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two questions of an assembly curve: how soon does it start, and where does it stop?",
+    "options": [
+     "Then the final glow would be higher.",
+     "Closing ends does not give the reaction a faster start.",
+     "Right: a faster start and the same end point.",
+     "Then assembly would be slower and the final glow lower."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-12",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the description of a treadmilling filament.",
+   "why": {
+    "correct": "Splitting ATP pays for the trip. Without it both ends would settle at the same free concentration, and subunits would not flow through."
+   },
+   "specific": {
+    "frame": "ATP-actin joins mostly at the ___ end. Inside the filament the ATP is ___. Subunits leave from the ___ end, and the length ___.",
+    "slots": {
+     "a": {
+      "label": "Joins",
+      "options": [
+       "plus",
+       "minus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The minus end has the higher critical concentration, so it loses subunits."
+      }
+     },
+     "b": {
+      "label": "ATP",
+      "options": [
+       "split to ADP",
+       "built from ADP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Actin splits its ATP after joining. Free subunits later swap the ADP for new ATP."
+      }
+     },
+     "c": {
+      "label": "Leaves",
+      "options": [
+       "minus",
+       "plus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The plus end is the growing one."
+      }
+     },
+     "d": {
+      "label": "Length",
+      "options": [
+       "stays about the same",
+       "doubles each minute"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gains at one end match losses at the other."
+      }
+     }
+    },
+    "model": "ATP-actin joins mostly at the plus end. Inside the filament the ATP is split to ADP. Subunits leave from the minus end, and the length stays about the same."
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-13",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A filament grows by 2.7 nm for each subunit. About how many subunits are in a filament 0.54 µm long?",
+   "why": {
+    "correct": "0.54 µm is 540 nm, and $\\frac{540}{2.7} = 200$ subunits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      540,
+      2.7
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.54,
+        2.7
+       ]
+      },
+      "why": "Change µm to nm first: 0.54 µm is 540 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-14",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell edge holds 8.0 µM actin that is free to assemble, with a critical concentration of 0.20 µM. When everything has settled, what percent of this actin is in filaments?",
+   "why": {
+    "correct": "0.20 µM stays free, so 7.8 µM is in filaments: $\\frac{7.8}{8.0} = 97.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        0.2
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.2,
+        8
+       ]
+      },
+      "why": "That is the share that stays free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-15",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Latrunculin binds single actin subunits so that they cannot join filaments. A cell is treated with it. What happens to filaments that are quickly turning over?",
+   "options": [
+    "They shrink, because subunits keep leaving and few can join",
+    "They grow, because the drug frees more subunits",
+    "They stay as they are, because the drug does not touch filaments",
+    "They grow at one end and shrink at the other, faster than before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A filament that is turning over lives on its supply. Cut the supply, and it falls apart.",
+    "options": [
+     "Right: free usable actin falls below the critical concentration of both ends.",
+     "The subunits are there, but the drug holds them out of filaments.",
+     "The drug misses the filaments, but these filaments depend on a steady supply of subunits.",
+     "Growth at the plus end needs usable subunits, and there are few."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-16",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You see bright spots in cells stained with dye-labeled phalloidin and want to show that they really are actin filaments. Which control helps most?",
+   "options": [
+    "Staining the same cells for longer with the same dye",
+    "Looking at the same kind of cells with no dye added",
+    "Staining a second dish of the same cells on another day",
+    "Treating cells with latrunculin first, to see if the spots go away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take away the thing you claim to see. If the signal stays, the claim is in trouble.",
+    "options": [
+     "A longer stain makes everything brighter, true signal or not.",
+     "That checks for the glow of the cell itself. It does not say what the dye bound.",
+     "That shows the result repeats. A repeated mistake repeats as well.",
+     "Right: if the spots are actin filaments, a drug that removes filaments should remove them."
+    ]
+   }
+  },
+  {
+   "id": "cel-actin-dynamics-17",
+   "unit": "cytoskeleton",
+   "topic": "actin-dynamics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about actin in cells are right? Select all that apply.",
+   "options": [
+    "Cells hold far more actin in subunit form than the critical concentration, because proteins hold much of it in reserve",
+    "Phalloidin makes filaments fall apart by pulling out subunits",
+    "A filament has to be taken apart before a new one can start elsewhere",
+    "A cell can choose where filaments form by placing nucleating proteins there"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Slow nucleation is useful. It leaves the cell in charge of when and where filaments appear.",
+    "options": [
+     "Right: binding proteins keep subunits from joining until they are needed.",
+     "Not right: it locks filaments together.",
+     "Not right: cells start new filaments whenever a nucleating protein is switched on.",
+     "Right: spontaneous starts are slow, so the place of the nucleator decides."
+    ]
+   }
+  }
+ ]
+}

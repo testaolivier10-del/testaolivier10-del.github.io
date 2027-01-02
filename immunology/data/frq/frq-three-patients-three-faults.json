@@ -1,0 +1,185 @@
+{
+ "id": "frq-three-patients-three-faults",
+ "type": "problem",
+ "points": 9,
+ "title": "Three patients, three kinds of fault",
+ "units": [
+  "autoimmune-disease"
+ ],
+ "topics": [
+  "autoimmunity-causes",
+  "organ-specific-autoimmunity",
+  "lupus-autoantibodies",
+  "autoinflammatory-diseases"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One clinic, one morning",
+  "invented": true,
+  "text": "Three patients are seen in one morning. None has an infection. The laboratory results are given with the usual ranges in brackets.",
+  "table": {
+   "caption": "Three patients and their results (invented data for practice)",
+   "cols": [
+    "Patient",
+    "Main problem",
+    "Laboratory results",
+    "Family"
+   ],
+   "rows": [
+    [
+     "1",
+     "thirst, weight loss, high blood sugar for three weeks",
+     "antibodies against two proteins of the insulin-making cells; C3 normal",
+     "an aunt has an underactive thyroid"
+    ],
+    [
+     "2",
+     "rash in sunlight, swollen ankles, aching joints",
+     "antinuclear antibody 1:1280; anti-dsDNA positive; C3 41 mg/dL [90 to 180]; protein in the urine",
+     "a cousin has the same illness"
+    ],
+    [
+     "3",
+     "attacks of fever and belly pain for two days since childhood",
+     "CRP 165 mg/L in an attack [under 5] and 3 mg/L between attacks; no autoantibody",
+     "parents well, two cousins affected"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For patient 1, name the cells that do most of the killing and explain why the autoantibodies found are better called markers than causes.",
+   "rubric": [
+    {
+     "point": "Cytotoxic (CD8) T cells destroy the insulin-making cells, with help from CD4 cells.",
+     "accept": [
+      "CD8 T cells do the killing"
+     ]
+    },
+    {
+     "point": "The targets are inside the cells, where antibody in blood cannot reach them, so the antibodies track the process rather than drive it.",
+     "accept": [
+      "antibody cannot reach a protein inside a living cell"
+     ]
+    }
+   ],
+   "sample": "CD8 cytotoxic T cells recognizing islet peptides on MHC class I do most of the killing, helped by CD4 cells. The autoantibodies bind proteins kept inside the islet cells, which antibody in blood cannot reach, so they mark how far the process has spread and predict the disease rather than causing it."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "For patient 2, explain in a chain how poorly cleared dying cells lead to the protein in the urine.",
+   "rubric": [
+    {
+     "point": "Nuclear molecules from dying cells are not cleared, and antibodies against them form complexes of middle size in the blood.",
+     "accept": [
+      "complexes form with nuclear antigens"
+     ]
+    },
+    {
+     "point": "The complexes settle in the kidney filters, fix complement and draw in neutrophils, which damage the filter so that protein leaks.",
+     "accept": [
+      "deposition, complement, neutrophils, leak"
+     ]
+    }
+   ],
+   "sample": "Dying cells that are cleared slowly leave nuclear molecules on show. Antibodies bind them and form complexes of middle size, which travel in the blood and settle in the kidney filters. There they bind C1q and start the classical pathway, C5a brings neutrophils, and the enzymes those cells release damage the filter, so protein leaks into the urine."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Patient 2 has a C3 of 41 mg/dL against a lower limit of 90. Work out the percentage by which it is below that limit and name what the low value shows.",
+   "rubric": [
+    {
+     "point": "About 54% below the lower limit, showing complement consumption by active complexes.",
+     "accept": [
+      "54%, complement consumed"
+     ]
+    }
+   ],
+   "sample": "90 − 41 = 49 mg/dL below the limit, and 49/90 = 54%. A C3 this low during active illness shows complement being consumed faster than the liver makes it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       49,
+       90
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "unit": "%",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 41,
+       "why": "That is the measured value, not the percentage below the limit."
+      },
+      {
+       "value": 49,
+       "why": "That is the gap in mg/dL. Express it as a share of 90."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Patient 3 has no autoantibody and is perfectly well between attacks. Name the group this disease belongs to, the pathway most likely at fault, and the inheritance pattern the family suggests.",
+   "rubric": [
+    {
+     "point": "An autoinflammatory disease, with the inflammasome pathway releasing IL-1β too readily.",
+     "accept": [
+      "autoinflammatory, inflammasome and IL-1β"
+     ]
+    },
+    {
+     "point": "Unaffected parents with affected cousins fit a recessive pattern, so both gene copies are likely changed.",
+     "accept": [
+      "recessive inheritance"
+     ]
+    }
+   ],
+   "sample": "This is an autoinflammatory disease: innate sensing switched on with no antigen-specific response. The inflammasome assembles too readily and releases IL-1β, which gives the fever and the pain in the lining of the abdomen. Parents who are well with two affected cousins fit a recessive pattern, so both copies of the gene are probably changed."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Patient 3 is offered a drug to take every day between attacks. Give the reason that matters most in the long run.",
+   "rubric": [
+    {
+     "point": "To prevent deposits of an acute phase protein in the kidney from long-running inflammation.",
+     "accept": [
+      "preventing amyloid deposits and kidney damage"
+     ]
+    }
+   ],
+   "sample": "Daily treatment prevents attacks, and preventing them also prevents the slow build-up of an acute phase protein in the kidney, which is the main long-term danger."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Patient 1 has an aunt with an underactive thyroid. Explain in one or two sentences why several of these diseases cluster in one family without any of them being inherited simply.",
+   "rubric": [
+    {
+     "point": "Shared risk alleles, above all at HLA, raise the chance of several of these diseases, while triggers and chance decide which if any appears.",
+     "accept": [
+      "shared genetic risk, not one gene"
+     ]
+    }
+   ],
+   "sample": "Families share risk alleles, especially HLA alleles that decide which self peptides can be presented, and those alleles raise the risk of several diseases at once. Each person still needs other genes, sex and triggers to cross the threshold, so the pattern in a family is a tendency rather than a simple inheritance."
+  }
+ ]
+}

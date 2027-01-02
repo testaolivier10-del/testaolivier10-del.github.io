@@ -1,0 +1,593 @@
+{
+ "stimuli": {
+  "sociological-imagination-s1": {
+   "kind": "quantitative",
+   "title": "Out of work",
+   "text": "The unemployment rate is the percent of people in the labor force who have no job and are looking for one.",
+   "source": "U.S. Bureau of Labor Statistics, Current Population Survey",
+   "table": {
+    "caption": "Unemployment rate, United States, seasonally adjusted",
+    "cols": [
+     "Month",
+     "Unemployment rate (%)"
+    ],
+    "rows": [
+     [
+      "February 2020",
+      "3.5"
+     ],
+     [
+      "April 2020",
+      "14.8"
+     ],
+     [
+      "April 2023",
+      "3.4"
+     ]
+    ]
+   }
+  },
+  "sociological-imagination-s2": {
+   "kind": "quantitative",
+   "title": "A child care center closes",
+   "text": "The only full-day child care center in a small town closed in June. The table shows how many working parents of young children missed at least two days of work a month.",
+   "invented": true,
+   "table": {
+    "caption": "Missed work before and after (invented data for practice)",
+    "cols": [
+     "",
+     "Working parents asked",
+     "Missed 2 or more days"
+    ],
+    "rows": [
+     [
+      "May (center open)",
+      "300",
+      "12"
+     ],
+     [
+      "September (center closed)",
+      "300",
+      "78"
+     ]
+    ]
+   }
+  },
+  "sociological-imagination-s3": {
+   "kind": "text",
+   "title": "Two sisters, three years apart",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage. The rate is from the Bureau of Labor Statistics",
+   "passage": "Nora finished college in May 2006 and had two job offers by July. Her sister Leah finished in May 2009, from the same college, in the same major, with better grades. She sent 140 applications and waited tables until 2012. At family dinners Nora used to say that Leah was too picky. Years later Leah read that the unemployment rate had reached 10.0% in October 2009. \"I thought it was me,\" she said. \"It was partly the year.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-sociological-imagination-1",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the sociological imagination connect?",
+   "options": [
+    "A person's life with history and social structure",
+    "A person's dreams with memories from early childhood",
+    "A nation's laws with the laws of its neighbors",
+    "A writer's ideas with the stories they invent"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "C. Wright Mills described it in <i>The Sociological Imagination</i> (1959).",
+    "options": [
+     "Right: Mills asked readers to see both at once: the life, and the time and place it is lived in.",
+     "That is closer to some schools of psychology.",
+     "That compares countries. The life of a person is missing.",
+     "It is not about inventing. It is a way of seeing real lives."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-2",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A town has 20,000 people in its labor force. At the February 2020 rate, how many are out of work?",
+   "stimulus": "sociological-imagination-s1",
+   "why": {
+    "correct": "$0.035 \\times 20{,}000 = 700$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.035,
+      20000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.35,
+        20000
+       ]
+      },
+      "why": "3.5% is 0.035. You used 35%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-3",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the April 2020 rate, how many more people in that town are out of work than in February?",
+   "stimulus": "sociological-imagination-s1",
+   "why": {
+    "correct": "$0.148 \\times 20{,}000 = 2{,}960$, and $2{,}960 - 700 = 2{,}260$ more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.148,
+        0.035
+       ]
+      },
+      20000
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.148,
+        20000
+       ]
+      },
+      "why": "That is the number out of work in April. Subtract the 700 from February."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-4",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ines lost her job in April 2020. Why is it misleading to look for the cause in Ines alone?",
+   "stimulus": "sociological-imagination-s1",
+   "options": [
+    "Ines was surely the best worker in her office",
+    "The rate more than quadrupled within two months",
+    "People who lose a job are not to blame for anything",
+    "A rate of 14.8% means that most people had no job"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In spring 2020 businesses closed or cut back because of COVID-19.",
+    "options": [
+     "We know nothing about her work. The argument does not need it.",
+     "Right: millions of people did not become worse workers in eight weeks. Something happened to the whole economy.",
+     "Some are let go for what they did. The table is about the jump in the rate.",
+     "14.8% is about one in seven of the labor force."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-5",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By April 2023 the rate was back at 3.4%. Sam was fired that month for missing six shifts. Which reading fits best?",
+   "stimulus": "sociological-imagination-s1",
+   "options": [
+    "This looks more like a personal trouble than a public issue",
+    "This is a public issue, since Sam has no job",
+    "This shows that structure stopped mattering in 2023",
+    "This falls outside sociology, since it is about one person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trouble or issue is a question about causes. Look at the rate, then at the case, and stay open to new facts.",
+    "options": [
+     "Right: the rate is low and the cause given lies in what Sam did. Bus times or child care could still turn out to matter.",
+     "What makes an issue public is a shared cause, not the loss itself.",
+     "A low rate has structural causes too. The table does not end them.",
+     "One case can be studied. We ask how far its causes reach."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-6",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the parents missed two or more days in September?",
+   "stimulus": "sociological-imagination-s2",
+   "why": {
+    "correct": "$\\frac{78}{300} = 26\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      78,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "That is the number of parents. Divide by the 300 who were asked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-7",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large as in May was the share in September?",
+   "stimulus": "sociological-imagination-s2",
+   "why": {
+    "correct": "In May it was $\\frac{12}{300} = 4\\%$. $\\frac{26}{4} = 6.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        78,
+        12
+       ]
+      },
+      "why": "You subtracted. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-8",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One manager tells a father to \"get organized\". What does the table suggest about that advice?",
+   "stimulus": "sociological-imagination-s2",
+   "options": [
+    "It would solve the difficulty if he followed it",
+    "It treats a shared difficulty as one man's failing",
+    "It is good advice, since 74% did not miss that much",
+    "It is unkind, and so it is untrue as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When a rate jumps after a change in the arrangement, look at the arrangement.",
+    "options": [
+     "Good planning does not create a place for his child to stay.",
+     "Right: many parents ran into the same wall in the same month.",
+     "They may have a grandparent nearby or a flexible job. The rise still needs explaining.",
+     "Tone and truth are separate. The weakness is in the explanation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-9",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which remedy treats the matter as a public issue?",
+   "stimulus": "sociological-imagination-s2",
+   "options": [
+    "The town opens a shared care center",
+    "A mother asks her sister to help on Tuesdays",
+    "A father sets three alarms for the morning",
+    "A couple decides to have no more children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Private remedies can be wise. A public issue calls for a change that reaches everyone it touches.",
+    "options": [
+     "Right: it changes the arrangement for all of the parents at once.",
+     "That may help her. The other parents are where they were.",
+     "Alarms change his morning. They do not supply child care.",
+     "That is a private answer by one couple."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-10",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of the passage is history, in the sense that Mills meant?",
+   "stimulus": "sociological-imagination-s3",
+   "options": [
+    "The grades that Leah earned in her four years of college",
+    "The talk about jobs at family dinners",
+    "The 140 applications that Leah sent out",
+    "The state of the economy in 2006 and 2009"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Biography is the life. History is the time that the life runs through.",
+    "options": [
+     "Those belong to her own story.",
+     "That is a private scene. It shows how the family explained things.",
+     "That is what she did. It is part of her biography.",
+     "Right: it is the time they lived in, and it was the same for everyone of that year."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-11",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Leah says, \"It was partly the year.\" Why is \"partly\" the right word?",
+   "stimulus": "sociological-imagination-s3",
+   "options": [
+    "The year had very little to do with her long search",
+    "Unemployment figures are too rough to trust",
+    "Her own steps still counted in a hard year",
+    "She is too modest to blame the economy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sociological imagination adds the wider view. It does not erase the person.",
+    "options": [
+     "A rate of 10.0% means many others searched as well.",
+     "The figure is a careful estimate. \"Partly\" is about causes.",
+     "Right: structure changes the odds. What she did still counted.",
+     "Modesty is a guess about her character."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-12",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would support Leah's reading most strongly?",
+   "stimulus": "sociological-imagination-s3",
+   "options": [
+    "Leah later became a manager at a company that Nora admires",
+    "Graduates of 2009 took far longer to find work than those of 2006",
+    "Nora agrees now that she was unfair to her sister",
+    "Many people enjoy waiting tables for a time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To move from one life to history, compare many lives from the two times.",
+    "options": [
+     "That shows she did well. It does not explain 2009.",
+     "Right: then the delay is shared by a whole class of graduates, not hers alone.",
+     "Agreement in a family is not evidence about the year.",
+     "Liking the work does not show why other jobs were scarce."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-13",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "The number is where you start. The cause is what decides."
+   },
+   "specific": {
+    "frame": "A personal trouble has its causes ___. A public issue has its causes ___. To tell them apart, start by asking ___.",
+    "slots": {
+     "a": {
+      "label": "Trouble",
+      "options": [
+       "in one person and those close by",
+       "in the arrangement of society"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes a public issue."
+      }
+     },
+     "b": {
+      "label": "Issue",
+      "options": [
+       "in how a society is arranged",
+       "in the character of one person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes a personal trouble."
+      }
+     },
+     "c": {
+      "label": "First question",
+      "options": [
+       "how many people share it",
+       "how much it hurts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A private grief can hurt more than a public issue. Pain does not tell you the cause."
+      }
+     }
+    },
+    "model": "A personal trouble has its causes in one person and those close by. A public issue has its causes in how a society is arranged. To tell them apart, start by asking how many people share it."
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-14",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are described as public issues? Select all that apply.",
+   "options": [
+    "Rents in a city rose 40% in five years, and evictions doubled",
+    "Tom lost his flat because he forgot to renew the lease",
+    "A third of rural hospitals in a state closed, and patients now drive an hour",
+    "Two roommates argue about the dishes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Each public issue names an arrangement that changed for many people.",
+    "options": [
+     "Right: a shared change in prices lies behind many cases.",
+     "Not right: the cause named is one slip by one man.",
+     "Right: the loss of hospitals touches all who live there.",
+     "Not right: it begins and ends in one kitchen."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-15",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student writes four sentences about the sociological imagination. Which are right? Select all that apply.",
+   "options": [
+    "It shows that people have no choice in life",
+    "It asks when and where a life is lived",
+    "It means feeling sorry for people in trouble",
+    "It is a talent that a few people are born with"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "It is a habit of asking: how many others, since when, and what is arranged so that this happens?",
+    "options": [
+     "Not right: it shows what shapes choices. It does not deny them.",
+     "Right: history and place are half of the picture.",
+     "Not right: sympathy is welcome, but this is a way of explaining.",
+     "Not right: Mills thought that it could be learned, and that it should be."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-16",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Priya sleeps badly before exams. When does this become a sociological question?",
+   "options": [
+    "When Priya feels that it is very serious for her",
+    "When most of her class sleep badly too",
+    "When a doctor writes about Priya in her notes",
+    "When Priya decides that she wants to change her habits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same experience can be read at both levels. What changes is where you look for causes.",
+    "options": [
+     "Seriousness to one person does not show a shared cause.",
+     "Right: a shared pattern points to something in the program, such as five exams in one week.",
+     "That makes it a medical record about one person.",
+     "Her wish to change says nothing about how many share it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociological-imagination-17",
+   "unit": "sociological-perspective",
+   "topic": "sociological-imagination",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1900 many American children left school at 14 to work. What does the sociological imagination add to the remark that they \"did not care about learning\"?",
+   "options": [
+    "It asks what families, laws and jobs were like at the time",
+    "It adds that people in 1900 were less intelligent",
+    "It adds that school is a waste of time for some",
+    "It adds that each child had a private reason of some kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before you judge people of another time, find out what their choices were.",
+    "options": [
+     "Right: a choice that looks careless today may have been the usual path then.",
+     "That is another claim about their minds, with no evidence.",
+     "That is a judgment. It explains nothing about 1900.",
+     "Private reasons existed. They do not explain why the path was so common."
+    ]
+   }
+  }
+ ]
+}

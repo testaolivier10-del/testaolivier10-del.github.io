@@ -1,0 +1,49 @@
+<p>Hold a loose wire between the poles of a strong magnet and connect it to a battery. The wire jumps. Turn the battery around, and it jumps the other way. This jump runs most of the machines around you.</p>
+
+<h2>Force on a straight wire</h2>
+<p>A current is a stream of moving charge, and a magnetic field pushes on moving charge. The charges cannot leave the wire, so they push the wire along with them.</p>
+<p>Let a length <i>L</i> of wire be in the field. The moving charge <i>q</i> in it passes through in a time <i>t</i>, so its speed is $v = \frac{L}{t}$. Then $qv = \frac{q}{t}L = IL$. Put this into $F = qvB\sin\theta$:</p>
+<p>$$F = BIL\sin\theta$$</p>
+<p>Here θ is the angle between the wire and the field. This is the <b>force on a current</b>.</p>
+<figure id="fig-straight" data-fig="force-on-wire-straight"><figcaption>Just the part of the wire inside the field counts as <i>L</i>.</figcaption></figure>
+<p>For the direction, use the same right hand. The thumb points along the current, the fingers along the field, and the palm pushes along the force. Current is defined as the flow of positive charge, so there is nothing to reverse.</p>
+<div class="worked">
+<p><b>Worked problem: a bar on two rails.</b> A metal bar rests across two level rails that are 12 cm apart. A field of 0.65 T points straight up. The bar has a mass of 40 g and carries 8.0 A. Friction is small. How large is its acceleration?</p>
+<p><b>1. Force.</b> The bar and the field are at 90°. $F = BIL = (0.65\ \text{T})(8.0\ \text{A})(0.12\ \text{m}) = 0.62\ \text{N}$.</p>
+<p><b>2. Newton's second law.</b> $a = \frac{F}{m} = \frac{0.62\ \text{N}}{0.040\ \text{kg}} = 16\ \text{m/s}^2$, along the rails.</p>
+</div>
+
+<h2>A loop feels a torque</h2>
+<p>Bend the wire into a rectangle. Current flows one way along one side and the other way along the opposite side. So the field pushes these two sides in opposite directions with equal force. The net force is zero. But the pushes do not act along the same line, and the loop turns.</p>
+<figure id="fig-loop" data-fig="force-on-wire-loop"><figcaption>A dot is current toward you, a cross is current away from you. The forces stay the same. Just their lever arms change.</figcaption></figure>
+<p>For <i>N</i> turns of area <i>A</i>, the <b>torque on a current loop</b> is</p>
+<p>$$\tau = NIAB\sin\theta$$</p>
+<p>Careful with θ. It is the angle between the field and the <i>normal</i>, the line at right angles to the loop. When the loop lies along the field, θ = 90° and the torque is largest. When the loop stands across the field, θ = 0° and there is no torque.</p>
+<p>The product <i>NIA</i> is the <b>magnetic moment</b> of the loop. A compass needle has one too, and so does an atom. The larger it is, the harder a field turns it.</p>
+<div class="worked">
+<p><b>Worked problem: a coil in a meter.</b> An old needle meter has a coil of 200 turns, 1.5 cm by 2.0 cm, in a field of 0.30 T. A spring holds it back with a torque of 1.8 × 10<sup>−5</sup> N·m at full scale. The magnet is shaped so that θ stays at 90°. What current gives full scale?</p>
+<p><b>1. Balance.</b> Magnetic torque equals spring torque: $NIAB = \tau$.</p>
+<p><b>2. Area.</b> $A = (0.015\ \text{m})(0.020\ \text{m}) = 3.0 \times 10^{-4}\ \text{m}^2$.</p>
+<p><b>3. Current.</b> $I = \frac{\tau}{NAB} = \frac{1.8 \times 10^{-5}\ \text{N·m}}{(200)(3.0 \times 10^{-4}\ \text{m}^2)(0.30\ \text{T})} = 1.0 \times 10^{-3}\ \text{A}$, or 1.0 mA.</p>
+</div>
+
+<h2>From torque to motor</h2>
+<p>Left alone, a coil swings until it stands across the field, and stops there after a few swings. To keep it turning, reverse the current just as it passes that position. In a simple <b>electric motor</b> a <b>commutator</b> does this. It is a ring cut into two halves that turns with the coil. Two fixed contacts slide on it. Every half turn each contact moves on to the other half, and the current in the coil turns around.</p>
+<p>A loudspeaker works with the straight force. Its coil sits in a ring-shaped gap where the field crosses the wire everywhere. The current follows the music, and the cone moves back and forth with it.</p>
+
+<table class="compare">
+<thead><tr><th></th><th>Zero when</th><th>Largest when</th></tr></thead>
+<tbody>
+<tr><th>Force on a straight wire</th><td>the wire runs along the field</td><td>the wire runs across the field: <i>BIL</i></td></tr>
+<tr><th>Torque on a loop</th><td>the loop stands across the field</td><td>the loop lies along the field: <i>NIAB</i></td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking θ from the plane of the loop.</b> Take it from the normal.</li>
+<li><b>Using the whole wire for <i>L</i>.</b> Use the part in the field.</li>
+<li><b>Leaving out <i>N</i>.</b> Every turn adds to the torque.</li>
+<li><b>Areas in cm².</b> 1 cm² is 10<sup>−4</sup> m².</li>
+<li><b>Reversing for electrons.</b> With a current, use the direction of <i>I</i> as it is.</li>
+</ul>

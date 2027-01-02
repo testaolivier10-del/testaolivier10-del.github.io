@@ -1,0 +1,347 @@
+{
+ "id": "frq-free-energy-plaster-wall",
+ "type": "problem",
+ "points": 10,
+ "title": "A plaster wall in a fire",
+ "units": [
+  "free-energy"
+ ],
+ "topics": [
+  "entropy-changes",
+  "gibbs-free-energy",
+  "free-energy-temperature",
+  "free-energy-equilibrium"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Water locked in a wall",
+  "source": "Published standard thermodynamic data at 25 °C, rounded",
+  "text": "Plasterboard is mostly gypsum, CaSO<sub>4</sub>·2H<sub>2</sub>O. In a fire it gives off its water, which takes up heat and protects what is behind the wall: CaSO<sub>4</sub>·2H<sub>2</sub>O(s) → CaSO<sub>4</sub>(s) + 2H<sub>2</sub>O(g). Treat Δ<i>H</i>° and Δ<i>S</i>° as constant.",
+  "table": {
+   "caption": "Data for the substances",
+   "cols": [
+    "Substance",
+    "Δ<i>H</i>°<sub>f</sub> (kJ/mol)",
+    "<i>S</i>° (J/(mol K))"
+   ],
+   "rows": [
+    [
+     "CaSO<sub>4</sub>·2H<sub>2</sub>O(s)",
+     "−2022.6",
+     "194.1"
+    ],
+    [
+     "CaSO<sub>4</sub>(s)",
+     "−1434.5",
+     "106.5"
+    ],
+    [
+     "H<sub>2</sub>O(g)",
+     "−241.8",
+     "188.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate Δ<i>H</i>° and Δ<i>S</i>° for the reaction.",
+   "rubric": [
+    {
+     "point": "Δ<i>H</i>° = [−1434.5 + 2(−241.8)] − (−2022.6) = +104.5 kJ",
+     "accept": []
+    },
+    {
+     "point": "Δ<i>S</i>° = [106.5 + 2(188.8)] − 194.1 = +290.0 J/K",
+     "accept": []
+    }
+   ],
+   "sample": "$\\Delta H^{\\circ} = [-1434.5 + 2(-241.8)] - (-2022.6) = +104.5\\ \\text{kJ}$. $\\Delta S^{\\circ} = [106.5 + 2(188.8)] - 194.1 = +290.0\\ \\text{J/K}$. For the check, enter Δ<i>S</i>° in J/K.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         106.5,
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           188.8
+          ]
+         }
+        ]
+       },
+       194.1
+      ]
+     },
+     "prob": false,
+     "unit": "J/K",
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           106.5,
+           188.8
+          ]
+         },
+         194.1
+        ]
+       },
+       "why": "Two moles of water vapor form. Double 188.8."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate Δ<i>G</i>° at 298 K. Is the reaction spontaneous at 298 K under standard conditions?",
+   "rubric": [
+    {
+     "point": "Δ<i>G</i>° = 104.5 − 298(0.2900) = +18.1 kJ",
+     "accept": [
+      "+18.0 to +18.3 kJ"
+     ]
+    },
+    {
+     "point": "It is not spontaneous, because Δ<i>G</i>° is positive.",
+     "accept": [
+      "Consistent with the sign found"
+     ]
+    }
+   ],
+   "sample": "$\\Delta G^{\\circ} = 104.5 - 298(0.2900) = +18.1\\ \\text{kJ}$. It is positive, so with water vapor at 1 bar the reaction does not run at 298 K.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "gibbs",
+      "args": [
+       104.5,
+       0.29,
+       298
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         104.5,
+         {
+          "fn": "mul",
+          "args": [
+           298,
+           290
+          ]
+         }
+        ]
+       },
+       "why": "Change 290.0 J/K to 0.2900 kJ/K."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Above what temperature, in kelvin, is the reaction spontaneous under standard conditions? Explain why high temperature favors it.",
+   "rubric": [
+    {
+     "point": "<i>T</i> = 104,500/290.0 = 360 K (87 °C)",
+     "accept": []
+    },
+    {
+     "point": "Δ<i>S</i>° is positive, so −<i>T</i>Δ<i>S</i>° becomes more negative as <i>T</i> rises and outweighs the positive Δ<i>H</i>°.",
+     "accept": [
+      "The entropy term grows with temperature"
+     ]
+    }
+   ],
+   "sample": "$T = \\frac{104{,}500\\ \\text{J}}{290.0\\ \\text{J/K}} = 360\\ \\text{K}$, or 87 °C. Two moles of gas form, so Δ<i>S</i>° is positive. As <i>T</i> rises, <i>T</i>Δ<i>S</i>° grows and overtakes Δ<i>H</i>°.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       104500,
+       290
+      ]
+     },
+     "prob": false,
+     "unit": "K",
+     "tol": 3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         104.5,
+         290
+        ]
+       },
+       "why": "Match the units: 104.5 kJ is 104,500 J."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Calculate <i>K</i> at 298 K, and from it the pressure of water vapor, in bar, that is in equilibrium with the two solids.",
+   "rubric": [
+    {
+     "point": "ln <i>K</i> = −18,100/(8.314 × 298) = −7.3, so <i>K</i> = 6.8 × 10<sup>−4</sup>",
+     "accept": [
+      "6 × 10<sup>−4</sup> to 7.5 × 10<sup>−4</sup>"
+     ]
+    },
+    {
+     "point": "<i>K</i> = <i>P</i><sup>2</sup>, so <i>P</i> = 0.026 bar",
+     "accept": [
+      "0.024 to 0.028 bar"
+     ]
+    }
+   ],
+   "sample": "$\\ln K = \\frac{-18{,}100}{8.314 \\times 298} = -7.3$, so $K = 6.8 \\times 10^{-4}$. The solids are left out: $K = P^2$ and $P = \\sqrt{6.8 \\times 10^{-4}} = 0.026\\ \\text{bar}$. For the check, enter the pressure.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "kFromG",
+        "args": [
+         {
+          "fn": "gibbs",
+          "args": [
+           104.5,
+           0.29,
+           298
+          ]
+         },
+         298
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "bar",
+     "rel": 0.08,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "kFromG",
+        "args": [
+         {
+          "fn": "gibbs",
+          "args": [
+           104.5,
+           0.29,
+           298
+          ]
+         },
+         298
+        ]
+       },
+       "why": "That is <i>K</i>. Two moles of vapor form, so take the square root."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Air in a room holds 0.016 bar of water vapor. Calculate Δ<i>G</i> at 298 K, and explain why plaster walls still last for decades.",
+   "rubric": [
+    {
+     "point": "<i>Q</i> = (0.016)<sup>2</sup> = 2.6 × 10<sup>−4</sup>, so Δ<i>G</i> = 18.1 + (0.008314)(298) ln(2.6 × 10<sup>−4</sup>) = −2.4 kJ",
+     "accept": [
+      "−2.0 to −2.8 kJ"
+     ]
+    },
+    {
+     "point": "Δ<i>G</i> is slightly negative, but at 298 K the reaction is far too slow to matter. Δ<i>G</i> says nothing about the rate.",
+     "accept": [
+      "High activation energy"
+     ]
+    }
+   ],
+   "sample": "$Q = (0.016)^2 = 2.6 \\times 10^{-4}$. $\\Delta G = 18.1 + (0.008314)(298)\\ln(2.6 \\times 10^{-4}) = 18.1 - 20.5 = -2.4\\ \\text{kJ}$. In this fairly dry air the loss of water is slightly favorable, but it has a high activation energy and is far too slow to notice at room temperature.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "dGq",
+      "args": [
+       {
+        "fn": "gibbs",
+        "args": [
+         104.5,
+         0.29,
+         298
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         0.016,
+         2
+        ]
+       },
+       298
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "dGq",
+        "args": [
+         {
+          "fn": "gibbs",
+          "args": [
+           104.5,
+           0.29,
+           298
+          ]
+         },
+         0.016,
+         298
+        ]
+       },
+       "why": "<i>Q</i> has the pressure squared, because 2 mol of vapor form."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

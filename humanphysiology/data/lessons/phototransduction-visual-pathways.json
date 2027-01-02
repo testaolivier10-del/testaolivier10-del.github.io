@@ -1,0 +1,75 @@
+{
+ "topic": "phototransduction-visual-pathways",
+ "hook": "On a clear night, look straight at a very faint star and it disappears. Look a little to the side, and it comes back. You have just moved its light from your cones to your rods.",
+ "prereq": [
+  {
+   "q": "Which change makes the inside of a cell more negative?",
+   "options": [
+    "Closing channels that let Na⁺ in",
+    "Opening channels that let Na⁺ in",
+    "Opening channels that let Ca²⁺ in"
+   ],
+   "correct": 0,
+   "why": "Less positive charge enters, while potassium keeps leaving.",
+   "review": "resting-potential-ghk"
+  },
+  {
+   "q": "An active neuron holds back its neighbors. What does this do to an edge?",
+   "options": [
+    "It sharpens it",
+    "It blurs it",
+    "It hides it"
+   ],
+   "correct": 0,
+   "why": "Lateral inhibition raises the contrast at borders.",
+   "review": "sensory-receptors-coding"
+  }
+ ],
+ "figure": {
+  "figure": "phototransduction-visual-pathways-rod",
+  "caption": "Light turns the rod off, and the quiet is the signal."
+ },
+ "chain": [
+  {
+   "cause": "A photon is absorbed by rhodopsin",
+   "effect": "retinal changes shape and turns on the G protein transducin"
+  },
+  {
+   "cause": "Transducin turns on an enzyme that breaks down cGMP",
+   "effect": "cGMP falls"
+  },
+  {
+   "cause": "cGMP lets go of the channels",
+   "effect": "they close, and the cell hyperpolarizes"
+  },
+  {
+   "cause": "Less glutamate is released",
+   "effect": "bipolar and ganglion cells change their activity"
+  },
+  {
+   "cause": "Ganglion cells fire",
+   "effect": "the thalamus and the visual cortex receive the pattern"
+  }
+ ],
+ "ideas": [
+  "Dark: channels open, depolarized, much glutamate. Light: channels closed, hyperpolarized, little.",
+  "Rods: dim light, no color, many share a line. Cones: bright light, color, detail.",
+  "Ganglion cells report contrast, not brightness.",
+  "Behind the chiasm, each side of the brain has the <i>opposite half of the view</i>, from both eyes."
+ ],
+ "misconception": {
+  "wrong": "The right eye is wired to the left side of the brain.",
+  "right": "Each eye is wired to both sides. It is the left half of the <i>view</i> that goes to the right side."
+ },
+ "check": [
+  "hph-phototransduction-visual-pathways-1",
+  "hph-phototransduction-visual-pathways-2",
+  "hph-phototransduction-visual-pathways-3",
+  "hph-phototransduction-visual-pathways-5",
+  "hph-phototransduction-visual-pathways-6",
+  "hph-phototransduction-visual-pathways-7",
+  "hph-phototransduction-visual-pathways-11",
+  "hph-phototransduction-visual-pathways-16"
+ ],
+ "summary": "Light bends retinal in rhodopsin. A G protein pathway lowers cGMP, channels close, and the rod or cone hyperpolarizes and releases less glutamate. Bipolar and ganglion cells turn this into signals about contrast. Axons from the nasal halves cross at the chiasm, so each side of the visual cortex sees the opposite half of the world."
+}

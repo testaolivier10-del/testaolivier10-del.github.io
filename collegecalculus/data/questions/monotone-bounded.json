@@ -1,0 +1,635 @@
+{
+ "stimuli": {
+  "monotone-bounded-s1": {
+   "kind": "visual",
+   "title": "A rule with two places to rest",
+   "text": "A sequence follows the rule $a_{n+1} = \\frac{a_n^2 + 5}{6}$. In the picture you go up from $a$ to the parabola to read the next term, and across to the line to use it as the new $a$. The staircase starts at 4.6.",
+   "invented": true,
+   "figure": "monotone-bounded-steps"
+  },
+  "monotone-bounded-s2": {
+   "kind": "quantitative",
+   "title": "Up, then down",
+   "text": "The table shows some terms of $b_n = \\frac{n}{n^2 + 9}$.",
+   "source": "Computed from the rule",
+   "table": {
+    "caption": "Up, then down",
+    "cols": [
+     "$n$",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "$b_n$",
+      "0.100",
+      "0.154",
+      "0.167",
+      "0.160",
+      "0.147",
+      "0.133"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-monotone-bounded-1",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Start with $a_1 = 2$ instead. Find $a_3$, to three decimals.",
+   "stimulus": "monotone-bounded-s1",
+   "why": {
+    "correct": "$a_2 = \\frac{4 + 5}{6} = 1.5$ and $a_3 = \\frac{2.25 + 5}{6} \\approx 1.208$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          1.5,
+          2
+         ]
+        },
+        5
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is $a_2$. Put it into the rule once more."
+     },
+     {
+      "value": 1.333,
+      "why": "You doubled 1.5 instead of squaring it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-2",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which numbers can be the limit of a sequence with this rule? Select all that apply.",
+   "stimulus": "monotone-bounded-s1",
+   "options": [
+    "1",
+    "2",
+    "4.6",
+    "5"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A limit solves $L = \\frac{L^2 + 5}{6}$, so $L^2 - 6L + 5 = 0$.",
+    "options": [
+     "Right: $\\frac{1 + 5}{6} = 1$, so the rule keeps 1 at its place.",
+     "The rule sends 2 to 1.5. A limit has to stay where it is.",
+     "That is only the start of the staircase.",
+     "Right: $\\frac{25 + 5}{6} = 5$. If you start at 5, you stay there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-3",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which start leads to a sequence that grows without bound?",
+   "stimulus": "monotone-bounded-s1",
+   "options": [
+    "$a_1 = 0$",
+    "$a_1 = 3$",
+    "$a_1 = 6$",
+    "$a_1 = 4.9$, since this is almost at the upper crossing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the parabola with the line at the start.",
+    "options": [
+     "The terms are 0, 0.83, 0.95 and rise toward 1.",
+     "The terms are 3, 2.33, 1.74 and fall toward 1.",
+     "Right: the next term is 6.83. To the right of 5 the parabola lies above the line, so each term is larger than the last.",
+     "The next term is 4.84. To the left of 5 the parabola lies below the line."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-4",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $a_1 = 4.6$, which facts prove that the sequence converges?",
+   "stimulus": "monotone-bounded-s1",
+   "options": [
+    "The terms lie between 0 and 5",
+    "The terms fall and stay above 1",
+    "The rule has the resting places 1 and 5",
+    "The first five terms come closer and closer to 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You need one direction and one bound.",
+    "options": [
+     "A sequence can stay between two numbers and still jump back and forth.",
+     "Right: a decreasing sequence with a floor has a limit. The rule then says which number it is.",
+     "That gives candidates only.",
+     "Five terms prove nothing about the ones after them."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-5",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To see where the sequence rises and falls, look at $f(x) = \\frac{x}{x^2 + 9}$. Find its derivative.",
+   "stimulus": "monotone-bounded-s2",
+   "why": {
+    "correct": "Quotient rule: $\\frac{1 \\cdot (x^2 + 9) - x \\cdot 2x}{(x^2 + 9)^2} = \\frac{9 - x^2}{(x^2 + 9)^2}$. It is negative for $x \\gt 3$."
+   },
+   "expr": {
+    "answer": "(9-x^2)/(x^2+9)^2",
+    "lhs": "f'(x) =",
+    "domain": [
+     0.5,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(2x)",
+      "why": "You differentiated the top and the bottom one by one. Use the quotient rule."
+     },
+     {
+      "expr": "(x^2-9)/(x^2+9)^2",
+      "why": "The order in the top is $u'v - uv'$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-6",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the smallest number that no term exceeds? You may type a fraction.",
+   "stimulus": "monotone-bounded-s2",
+   "why": {
+    "correct": "The terms rise up to $n = 3$ and fall after that. So the largest term is $b_3 = \\frac{3}{18} = \\frac{1}{6}$, and this is the lowest ceiling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is the first term. Later ones are larger."
+     },
+     {
+      "value": 3,
+      "why": "That is the place $n$ of the largest term."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-7",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many terms of the whole sequence are larger than 0.15?",
+   "stimulus": "monotone-bounded-s2",
+   "why": {
+    "correct": "These are $b_2$, $b_3$ and $b_4$. From $b_5$ on, the terms are below 0.15 and keep falling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$b_5 = 0.147$ is below 0.15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-8",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sequence is not monotone. Can the monotone convergence theorem still show that it converges?",
+   "stimulus": "monotone-bounded-s2",
+   "options": [
+    "Yes, from $n = 3$ on it falls and stays above 0",
+    "Yes, because the theorem holds for bounded sequences",
+    "No, since the theorem needs one direction from $n = 1$ on",
+    "No, since the terms first rise and so have no lower bound"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drop the first terms and look at the rest.",
+    "options": [
+     "Right: a limit does not care about the first terms. So it is enough that the sequence is monotone from some place on.",
+     "It does not. $(-1)^n$ is bounded and has no limit.",
+     "You may drop the first terms. That does not change the limit.",
+     "They are all positive, so 0 is a floor."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-9",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "single",
+   "practice": "5",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the monotone convergence theorem say?",
+   "options": [
+    "A sequence with an upper and a lower bound converges",
+    "An increasing sequence converges if its steps shrink to 0",
+    "A convergent sequence is increasing or decreasing",
+    "An increasing sequence with a ceiling converges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two conditions together: one direction and a bound on that side.",
+    "options": [
+     "$(-1)^n$ has both bounds and does not converge.",
+     "$\\sqrt{n}$ has shrinking steps and grows without bound.",
+     "$\\frac{(-1)^n}{n}$ converges and does neither.",
+     "Right: and in the same way, a decreasing sequence with a floor."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-10",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $a_n = \\frac{10^n}{n!}$. What is the smallest $n$ for which $a_{n+1} \\lt a_n$?",
+   "why": {
+    "correct": "$\\frac{a_{n+1}}{a_n} = \\frac{10}{n + 1}$. This is less than 1 when $n + 1 \\gt 10$, so first at $n = 10$. (For $n = 9$ the two terms are equal.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "There the quotient is $\\frac{10}{10} = 1$, so the two terms are equal."
+     },
+     {
+      "value": 11,
+      "why": "You need $n + 1 \\gt 10$, and $n = 10$ is enough."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-11",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $a_n = \\frac{2n - 1}{n + 1}$, find $a_{n+1} - a_n$ as one fraction.",
+   "why": {
+    "correct": "$\\frac{2n + 1}{n + 2} - \\frac{2n - 1}{n + 1} = \\frac{(2n^2 + 3n + 1) - (2n^2 + 3n - 2)}{(n + 1)(n + 2)} = \\frac{3}{(n + 1)(n + 2)}$. This is positive, so the sequence is increasing."
+   },
+   "expr": {
+    "answer": "3/((n+1)(n+2))",
+    "lhs": "a_{n+1} - a_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "-3/((n+1)(n+2))",
+      "why": "Take the next term minus this term, in this order."
+     },
+     {
+      "expr": "1",
+      "why": "Replace $n$ by $n + 1$ in the top and in the bottom. $a_{n+1}$ is not $a_n + 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-12",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the least upper bound of $\\frac{2n - 1}{n + 1}$ for $n = 1, 2, 3, \\dots$?",
+   "why": {
+    "correct": "The sequence is increasing, so its least upper bound is its limit. That is 2. No term reaches it, since $\\frac{2n - 1}{n + 1} = 2 - \\frac{3}{n + 1}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the first term, the greatest lower bound."
+     },
+     {
+      "value": 3,
+      "why": "3 is an upper bound, but there is a lower one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-13",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student shows: \"If $a_k \\lt 4$, then $a_{k+1} \\lt 4$.\" Then the student says that all terms are below 4. What is missing?",
+   "options": [
+    "That the terms are increasing",
+    "That $a_1 \\lt 4$",
+    "That $a_k \\lt 4$ for some very large $k$",
+    "That the limit of the sequence is 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Induction is like a row of dominoes. One of them has to be pushed.",
+    "options": [
+     "For a ceiling the direction does not matter.",
+     "Right: the chain needs a first link. Without it, all terms could lie above 4.",
+     "A place far out says nothing about the terms before it.",
+     "A ceiling need not be the limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-14",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $a_1 = 1$ and $a_{n+1} = \\sqrt{a_n + 12}$. Prove that all terms are below 4.",
+   "why": {
+    "correct": "The bound 4 is also the solution of $L = \\sqrt{L + 12}$. That is how you guess it."
+   },
+   "specific": {
+    "frame": "First step: ___. Next step: suppose that a term a is below 4. Then a + 12 is below ___, so the next term is below ___. By induction, all terms are below 4.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "the first term, 1, is below 4",
+       "the limit solves L = √(L + 12)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That finds a candidate for the limit. The proof has to begin with the first term."
+      }
+     },
+     "b": {
+      "label": "Sum",
+      "options": [
+       "16",
+       "12"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You add 12 to a number below 4, so the sum is below 16."
+      }
+     },
+     "c": {
+      "label": "Root",
+      "options": [
+       "√16 = 4",
+       "√12 + 2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The root of a sum is not the sum of the roots."
+      }
+     }
+    },
+    "model": "The first term, 1, is below 4. Suppose that a term a is below 4. Then a + 12 is below 16, so the next term is below √16 = 4. By induction, all terms are below 4."
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-15",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sequence $a_1 = 4$, $a_{n+1} = 10 - \\frac{16}{a_n}$ is increasing and has the ceiling 8. Find its limit.",
+   "why": {
+    "correct": "By the monotone convergence theorem a limit $L$ exists. It solves $L = 10 - \\frac{16}{L}$, so $L^2 - 10L + 16 = (L - 2)(L - 8) = 0$. The terms start at 4 and rise, so $L = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        16,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The terms start at 4 and rise. They cannot go to 2."
+     },
+     {
+      "value": 6,
+      "why": "That is $a_2$, not the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-16",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sequences are bounded? Select all that apply.",
+   "options": [
+    "$\\frac{(-1)^nn}{n + 1}$",
+    "$\\ln n$",
+    "$n\\sin\\frac{1}{n}$",
+    "$(-1)^n\\sqrt{n}$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask for a floor and a ceiling.",
+    "options": [
+     "Right: all terms lie between $-1$ and 1. It is bounded and still diverges.",
+     "It grows slowly, but it passes each number.",
+     "Right: it has the limit 1, and each convergent sequence is bounded.",
+     "The sizes grow without bound, on both sides."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-17",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sequence is decreasing, and all of its terms are positive. What follows? Select all that apply.",
+   "options": [
+    "Its limit is 0",
+    "It converges",
+    "Its limit is a positive number",
+    "Its first term is a lower bound"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The theorem promises a limit, but not which one.",
+    "options": [
+     "$1 + \\frac{1}{n}$ falls toward 1.",
+     "Right: it goes down and 0 is a floor.",
+     "$\\frac{1}{n}$ has positive terms and the limit 0.",
+     "The first term is the largest one, so it is an upper bound."
+    ]
+   }
+  },
+  {
+   "id": "ccl-monotone-bounded-18",
+   "unit": "sequences-series",
+   "topic": "monotone-bounded",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $c_n = \\frac{1}{n + 1} + \\frac{1}{n + 2} + \\dots + \\frac{1}{2n}$. Find $c_{n+1} - c_n$ as one fraction.",
+   "why": {
+    "correct": "$c_{n+1}$ runs from $\\frac{1}{n + 2}$ to $\\frac{1}{2n + 2}$. It gains $\\frac{1}{2n + 1} + \\frac{1}{2n + 2}$ and loses $\\frac{1}{n + 1} = \\frac{2}{2n + 2}$. So the difference is $\\frac{1}{2n + 1} - \\frac{1}{2n + 2} = \\frac{1}{(2n + 1)(2n + 2)}$. It is positive. Since $c_n$ has $n$ terms below $\\frac{1}{n}$, the ceiling is 1, and the sequence converges."
+   },
+   "expr": {
+    "answer": "1/((2n+1)(2n+2))",
+    "lhs": "c_{n+1} - c_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(2n+2)",
+      "why": "$c_{n+1}$ also contains $\\frac{1}{2n + 1}$, and the term $\\frac{1}{n + 1}$ has dropped out."
+     },
+     {
+      "expr": "1/(2n+1)+1/(2n+2)",
+      "why": "That is what the sum gains. It also loses its first term, $\\frac{1}{n + 1}$."
+     }
+    ]
+   }
+  }
+ ]
+}

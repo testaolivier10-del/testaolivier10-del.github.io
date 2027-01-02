@@ -1,0 +1,803 @@
+{
+ "stimuli": {
+  "training-vo2max-s1": {
+   "kind": "quantitative",
+   "title": "Before and after twelve weeks",
+   "text": "An invented volunteer of 70 kg joined a study of endurance training. The values were measured at the highest effort, before and after.",
+   "invented": true,
+   "table": {
+    "caption": "A training study (invented data for practice)",
+    "cols": [
+     "At highest effort",
+     "Before",
+     "After 12 weeks"
+    ],
+    "rows": [
+     [
+      "Heart rate (beats/min)",
+      "194",
+      "190"
+     ],
+     [
+      "Stroke volume (mL)",
+      "98",
+      "114"
+     ],
+     [
+      "Oxygen extraction (mL per L of blood)",
+      "148",
+      "156"
+     ]
+    ]
+   }
+  },
+  "training-vo2max-s2": {
+   "kind": "quantitative",
+   "title": "Same ceiling, different runners",
+   "text": "Priya and Quinn both have a VO<sub>2</sub> max of 58 mL/kg/min. They run on a treadmill at rising speeds. Take the lactate threshold as the first speed at which lactate is more than 1 mmol/L above the value at 10 km/h.",
+   "invented": true,
+   "table": {
+    "caption": "Two runners on a treadmill (invented data for practice)",
+    "cols": [
+     "Speed (km/h)",
+     "Lactate, Priya (mmol/L)",
+     "Lactate, Quinn (mmol/L)",
+     "Oxygen use, Priya (mL/kg/min)",
+     "Oxygen use, Quinn (mL/kg/min)"
+    ],
+    "rows": [
+     [
+      "10",
+      "1.0",
+      "1.0",
+      "31",
+      "34"
+     ],
+     [
+      "12",
+      "1.1",
+      "1.2",
+      "36",
+      "40"
+     ],
+     [
+      "14",
+      "1.3",
+      "2.5",
+      "42",
+      "47"
+     ],
+     [
+      "16",
+      "2.6",
+      "5.6",
+      "48",
+      "54"
+     ]
+    ]
+   }
+  },
+  "training-vo2max-s3": {
+   "kind": "quantitative",
+   "title": "What sets the ceiling?",
+   "text": "In an invented laboratory study, volunteers did the same test three times: as usual, a day after a bag of their blood was taken, and after their stored red cells had been given back on top of a full count.",
+   "invented": true,
+   "table": {
+    "caption": "Changing the oxygen in the blood (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Highest cardiac output (L/min)",
+     "Arterial oxygen content (mL per L)",
+     "VO<sub>2</sub> max (L/min)"
+    ],
+    "rows": [
+     [
+      "As usual",
+      "22.0",
+      "195",
+      "3.60"
+     ],
+     [
+      "After giving blood",
+      "22.0",
+      "178",
+      "3.27"
+     ],
+     [
+      "Extra red cells",
+      "22.0",
+      "212",
+      "3.92"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-training-vo2max-1",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does VO<sub>2</sub> max measure?",
+   "options": [
+    "The largest volume of air a person can breathe in a minute",
+    "The amount of oxygen that arterial blood holds at rest",
+    "The largest breath a person can take after breathing out fully",
+    "The highest rate at which the body can use oxygen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the ceiling of aerobic metabolism for the whole body.",
+    "options": [
+     "That is a ventilation. VO<sub>2</sub> max is about oxygen used.",
+     "That is the arterial oxygen content.",
+     "That is the vital capacity.",
+     "Right: it is reached when more work brings no more oxygen use."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-2",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for VO<sub>2</sub> max before training, in mL per kg per minute. Then give the number.",
+   "stimulus": "training-vo2max-s1",
+   "why": {
+    "correct": "Output is 194 × 0.098 L = 19.0 L/min. Times 148 mL per L is 2814 mL/min, and divided by 70 kg it is 40.2 mL/kg/min."
+   },
+   "setup": {
+    "answer": "194 * 0.098 * 148 / 70",
+    "mistakes": [
+     {
+      "expr": "194 * 0.098 * 148",
+      "why": "That is for the whole body. Divide by the body mass of 70 kg."
+     },
+     {
+      "expr": "194 * 98 * 148 / 70",
+      "why": "Stroke volume has to be in liters, because extraction is given per liter of blood."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         194,
+         0.098,
+         148
+        ]
+       },
+       70
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "hph-training-vo2max-3",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did VO<sub>2</sub> max rise?",
+   "stimulus": "training-vo2max-s1",
+   "why": {
+    "correct": "After: 190 × 0.114 × 156 = 3379 mL/min. 3379/2814 = 1.20, a rise of 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          190,
+          114,
+          156
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          194,
+          98,
+          148
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            190,
+            114
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            194,
+            98
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the change in cardiac output alone. Extraction rose too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-4",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change did most of the work?",
+   "stimulus": "training-vo2max-s1",
+   "options": [
+    "The higher heart rate at the top",
+    "The larger stroke volume",
+    "The better extraction in the muscles",
+    "A lower body mass, which makes the ratio look better"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In most training studies of a few months, a larger stroke volume explains most of the gain.",
+    "options": [
+     "It went down by four beats.",
+     "Right: it rose 16%. Extraction rose 5%, and the highest heart rate fell slightly.",
+     "It rose 5%, which is about a third of what stroke volume did.",
+     "Body mass is 70 kg both times here."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-5",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Easy jogging takes a cardiac output of 12.0 L/min both before and after. Stroke volume in jogging went from 96 to 112 mL. By how many beats per minute did the heart rate in jogging fall?",
+   "stimulus": "training-vo2max-s1",
+   "why": {
+    "correct": "12,000/96 = 125 and 12,000/112 = 107 beats/min: about 18 fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12000,
+        96
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        12000,
+        112
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        194,
+        190
+       ]
+      },
+      "why": "That is the change at the highest effort. The question is about jogging."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-6",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Priya's speed at the lactate threshold, in km/h?",
+   "stimulus": "training-vo2max-s2",
+   "why": {
+    "correct": "1 mmol/L above 1.0 is 2.0. At 14 km/h Priya is at 1.3, at 16 km/h at 2.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "max",
+     "args": [
+      14,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "km/h",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "At 14 km/h lactate is 1.3, only 0.3 above the first value. That is Quinn's threshold."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-7",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of VO<sub>2</sub> max does Priya use at 14 km/h?",
+   "stimulus": "training-vo2max-s2",
+   "why": {
+    "correct": "42/58 = 72%. Quinn uses 47/58 = 81% at the same speed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      42,
+      58
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        47,
+        58
+       ]
+      },
+      "why": "That is Quinn. Use the column for Priya: 42 mL/kg/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-8",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How much oxygen does Quinn need to run one kilometer at 14 km/h, in mL per kg?",
+   "stimulus": "training-vo2max-s2",
+   "why": {
+    "correct": "One kilometer takes 60/14 = 4.29 minutes. 47 × 4.29 = 201 mL/kg. Priya needs 180."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        47,
+        60
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "mL/kg",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        47,
+        14
+       ]
+      },
+      "why": "The oxygen use is per minute and the speed per hour. Bring in the factor of 60."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          42,
+          60
+         ]
+        },
+        14
+       ]
+      },
+      "why": "That is Priya. Use the column for Quinn: 47 mL/kg/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-9",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who will most likely be faster over an hour, and why?",
+   "stimulus": "training-vo2max-s2",
+   "options": [
+    "Priya, whose lactate starts to climb at a higher speed",
+    "Quinn, whose oxygen use is higher at each speed",
+    "Neither, because they have the same VO<sub>2</sub> max",
+    "Quinn, whose lactate shows that more fuel is being burned"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three numbers together predict endurance: the ceiling, the share of it that can be held, and the oxygen cost of each kilometer.",
+    "options": [
+     "Right: Priya needs less oxygen at each speed and stays below the threshold at 14 km/h.",
+     "That is a cost. It takes more oxygen to do the same thing.",
+     "The ceiling is the same. How close to it they can stay, and at what speed, is not.",
+     "Lactate that climbs is a sign of a pace that cannot last long."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-10",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much oxygen does the heart send out per minute as usual, in L/min?",
+   "stimulus": "training-vo2max-s3",
+   "why": {
+    "correct": "22.0 L/min × 195 mL per L = 4290 mL/min = 4.29 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        22,
+        195
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is how much is used. The question is how much is sent out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-11",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the oxygen sent out is used in the usual condition?",
+   "stimulus": "training-vo2max-s3",
+   "why": {
+    "correct": "3.60/4.29 = 84%. In the other two conditions it is also 83 to 84%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3600,
+      {
+       "fn": "mul",
+       "args": [
+        22,
+        195
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.27,
+        3.6
+       ]
+      },
+      "why": "That compares two conditions. Divide use by delivery within one row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-12",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the three rows say about the limit to VO<sub>2</sub> max in these volunteers?",
+   "stimulus": "training-vo2max-s3",
+   "options": [
+    "The mitochondria are the limit, because they use the same share each time",
+    "Breathing is the limit, because the lungs load the blood",
+    "Oxygen delivery is the limit, because use follows it up and down",
+    "The heart rate is the limit, because it is highest in the third row"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding red cells to win races is called blood doping. It is banned in sport, and thicker blood raises the risk of clots.",
+    "options": [
+     "If they were the limit, extra oxygen would not have raised the use.",
+     "The lungs loaded all of the hemoglobin in each condition. There was just more or less of it.",
+     "Right: the muscles took a constant share, and they could use more when more came.",
+     "The table does not show heart rate, and the output is the same in all rows."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-13",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has rowed and cycled for ten years. How has the heart most likely changed?",
+   "options": [
+    "Thinner walls and chambers of the old size",
+    "Larger chambers with walls slightly thicker to match",
+    "Stiff walls full of scar, with small chambers",
+    "More heart muscle cells and a faster beat at rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A volume load makes the chamber larger. A pressure load, as in heavy lifting, mostly thickens the wall.",
+    "options": [
+     "A thin wall would have a high wall stress.",
+     "Right: years of extra filling stretch the heart, and it adds muscle in length and in thickness.",
+     "That is seen in disease. A trained heart fills easily.",
+     "The cells grow in size. The resting rate goes down."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-14",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A resting person has a cardiac output of 5.0 L/min and a stroke volume of 100 mL after years of endurance sport. What is the resting heart rate, in beats per minute?",
+   "why": {
+    "correct": "5000/100 = 50 beats/min. The body needs no more blood at rest than before, so larger beats mean fewer of them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        70
+       ]
+      },
+      "why": "That is with an average stroke volume of 70 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-15",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A well trained person stops all exercise. Put these losses in the order in which they become clear.",
+   "options": [
+    "Plasma volume shrinks, and the heart fills less",
+    "Enzymes of the mitochondria decline in the muscles",
+    "The left ventricle has gone back most of the way to its old size"
+   ],
+   "why": {
+    "correct": "Days, then weeks, then months. The early fall in VO<sub>2</sub> max comes mostly from the smaller plasma volume."
+   }
+  },
+  {
+   "id": "hph-training-vo2max-16",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would raise VO<sub>2</sub> max in a healthy person near sea level, if nothing else changed? Select all that apply.",
+   "options": [
+    "A larger end-diastolic volume at the highest effort",
+    "More hemoglobin in the same blood volume",
+    "Breathing twice as much air at the highest effort",
+    "A lower VO<sub>2</sub> at each running speed"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Ask of each change: does more oxygen reach the muscles in a minute?",
+    "options": [
+     "Right: each beat ejects more, so more oxygen is delivered.",
+     "Right: each liter carries more oxygen.",
+     "Not right: arterial blood is already close to saturated, so more air adds little.",
+     "Not right: that is better economy. It raises speed, not the ceiling."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-17",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statement about the highest heart rate is right? Select all that apply.",
+   "options": [
+    "It rises with years of training",
+    "It is the main reason why champions have a high VO<sub>2</sub> max",
+    "It falls with age by about seven beats in ten years",
+    "It is set by how strong the leg muscles are"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "People of the same age differ by 10 beats or more, so an age formula gives an average.",
+    "options": [
+     "Not right: it stays the same or falls by a few beats.",
+     "Not right: that is stroke volume.",
+     "Right: this is true of athletes as well.",
+     "Not right: the pacemaker and its answer to sympathetic signals set it."
+    ]
+   }
+  },
+  {
+   "id": "hph-training-vo2max-18",
+   "unit": "integrative-physiology",
+   "topic": "training-vo2max",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about muscle after months of endurance training.",
+   "why": {
+    "correct": "With more mitochondria, each has less to do, and pyruvate is taken up as fast as it forms."
+   },
+   "specific": {
+    "frame": "The fibers hold more ___, so at the same speed they burn more ___ and make less ___.",
+    "slots": {
+     "a": {
+      "label": "Structure",
+      "options": [
+       "mitochondria",
+       "myosin of the fastest type",
+       "sarcomeres side by side"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes with less use. Endurance work shifts fibers the other way.",
+       "2": "That is the main effect of strength training."
+      }
+     },
+     "b": {
+      "label": "Fuel",
+      "options": [
+       "fat",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They spare glycogen. That is one reason why they last longer."
+      }
+     },
+     "c": {
+      "label": "Product",
+      "options": [
+       "lactate",
+       "carbon dioxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It changes little at the same speed, since oxygen use is about the same."
+      }
+     }
+    },
+    "model": "The fibers hold more mitochondria, so at the same speed they burn more fat and make less lactate."
+   }
+  }
+ ]
+}

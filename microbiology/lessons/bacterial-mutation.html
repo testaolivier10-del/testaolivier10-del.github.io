@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutation and selection — Microbiology Lesson | LevlPrep</title>
+<meta name="description" content="Copying errors give every large culture a few mutants before any drug is used, and selection makes them common.">
+<link rel="canonical" href="https://levlprep.com/microbiology/lessons/bacterial-mutation.html">
+<meta property="og:title" content="Mutation and selection — Microbiology Lesson | LevlPrep">
+<meta property="og:description" content="Copying errors give every large culture a few mutants before any drug is used, and selection makes them common.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/microbiology/lessons/bacterial-mutation.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/microbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/mbi.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/microbiology/lessons/bacterial-mutation.html#lesson",
+      "name": "Mutation and selection",
+      "url": "https://levlprep.com/microbiology/lessons/bacterial-mutation.html",
+      "description": "Copying errors give every large culture a few mutants before any drug is used, and selection makes them common.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".mbi-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "spontaneous mutation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mutation rate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mutant frequency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "auxotroph"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "replica plating"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "fluctuation test"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mutagen"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Ames test"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/microbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Microbiology",
+          "item": "https://levlprep.com/microbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Microbial genetics",
+          "item": "https://levlprep.com/microbiology/chapters/microbial-genetics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Mutation and selection",
+          "item": "https://levlprep.com/microbiology/lessons/bacterial-mutation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="mbi" data-topic="bacterial-mutation" data-unit="microbial-genetics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="microbiology">
+<section class="band short r3-lband" aria-label="Microbiology: Learn"><div class="hwrap"><div>
+<nav class="mbi-crumb mbi-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Microbiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/microbial-genetics.html">Microbial genetics</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Mutation and selection</span></nav>
+<p class="issue">Microbiology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/microbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="microbiology">
+<button type="button" class="tb-toc-btn" aria-controls="mbi-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail mbi-nav-ref" id="mbi-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="mbi-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 77 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-world"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">The microbial world</span><span class="tb-toc-count" data-toc-ch="microbial-world">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#prokaryotic-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Bacterial and archaeal cells</span><span class="tb-toc-count" data-toc-ch="prokaryotic-cells">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#eukaryotic-microbes"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Eukaryotic microbes</span><span class="tb-toc-count" data-toc-ch="eukaryotic-microbes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#viruses"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Viruses and prions</span><span class="tb-toc-count" data-toc-ch="viruses">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-metabolism"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Microbial metabolism</span><span class="tb-toc-count" data-toc-ch="microbial-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-growth"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Microbial growth</span><span class="tb-toc-count" data-toc-ch="microbial-growth">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-microbes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling microbes</span><span class="tb-toc-count" data-toc-ch="controlling-microbes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#antimicrobial-drugs"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Antimicrobial drugs</span><span class="tb-toc-count" data-toc-ch="antimicrobial-drugs">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#microbial-genetics"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Microbial genetics</span><span class="tb-toc-count" data-toc-ch="microbial-genetics">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/bacterial-gene-expression.html" data-toc-t="bacterial-gene-expression"><span class="tb-toc-tick"></span>Bacterial genes and operons</a><a class="tb-toc-topic on" href="../lessons/bacterial-mutation.html" data-toc-t="bacterial-mutation" aria-current="page"><span class="tb-toc-tick"></span>Mutation and selection</a><a class="tb-toc-topic" href="../lessons/horizontal-gene-transfer.html" data-toc-t="horizontal-gene-transfer"><span class="tb-toc-tick"></span>Transformation, transduction and conjugation</a><a class="tb-toc-topic" href="../lessons/plasmids-transposons.html" data-toc-t="plasmids-transposons"><span class="tb-toc-tick"></span>Plasmids and transposons</a><a class="tb-toc-topic" href="../lessons/quorum-sensing.html" data-toc-t="quorum-sensing"><span class="tb-toc-tick"></span>Quorum sensing</a><a class="tb-toc-topic" href="../lessons/microbial-genomics.html" data-toc-t="microbial-genomics"><span class="tb-toc-tick"></span>Sequencing microbes</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-ecology"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Microbes and the environment</span><span class="tb-toc-count" data-toc-ch="microbial-ecology">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infection-epidemiology"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Infection and epidemiology</span><span class="tb-toc-count" data-toc-ch="infection-epidemiology">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#innate-immunity"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Innate immunity</span><span class="tb-toc-count" data-toc-ch="innate-immunity">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#adaptive-immunity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Adaptive immunity</span><span class="tb-toc-count" data-toc-ch="adaptive-immunity">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infectious-diseases"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Infectious diseases by body system</span><span class="tb-toc-count" data-toc-ch="infectious-diseases">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="mbi-ls cx-ls mbi-stepped" data-course="microbiology" data-next-title="Transformation, transduction and conjugation" data-next-unit="microbial-genetics">
+  <main id="main" class="mbi-ls-main mbi-lesson ls-main">
+  <header class="mbi-ls-hero">
+    <div class="eyebrow">Chapter 9 · Topic 9.2</div>
+    <h1>Mutation and selection</h1>
+    <p class="lede">Copying errors give every large culture a few mutants before any drug is used, and selection makes them common.</p>
+    <p class="mbi-tags mbi-nav-ref"><span class="mbi-tag">Explain a concept</span><span class="mbi-tag">Interpret data</span></p>
+  </header>
+  <aside class="mbi-ls-rail mbi-nav-ref" aria-label="Lesson parts">
+    <p class="mbi-ls-k cx-ls-k">Chapter 9 · Microbial genetics</p>
+    <p class="mbi-ls-links"><a href="../chapters/microbial-genetics.html">&larr; Back to the chapter</a><a href="../notes/bacterial-mutation.html">Read the notes</a></p>
+    <div class="mbi-ls-prog cx-ls-prog"><div class="mbi-ls-track"><div class="mbi-ls-fill"></div></div><span class="mbi-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="mbi-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="mbi-ls-card">
+  <section class="mbi-part mbi-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="mbi-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="mbi-step-body mbi-hook">Spread a billion bacteria on a plate with a drug that kills them, and a few <a class="gl" href="../notes/microbiology-history.html" data-c="colony">colonies</a> often appear by morning. Did the drug teach those cells to resist it? Two experiments from the 1940s and 1950s showed that the answer is no.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="mbi-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="mbi-step-body"><div class="mbi-qs" data-set="prereq"><div class="mbi-q" data-qid="bacterial-mutation-pre-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> One cell mutates, then doubles 5 times. How many mutant cells are there?</p><ol class="mbi-opts"><li>32</li><li>10</li><li>6</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Five doublings multiply by 32.</p><ul><li><b>Correct:</b> 32: </li><li>10: </li><li>6: </li></ul></details></div><div class="mbi-q" data-qid="bacterial-mutation-pre-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> What does a minimal medium contain?</p><ol class="mbi-opts"><li>Sugar and salts, but no amino acids</li><li>All amino acids and vitamins</li><li>A dye and an antibiotic</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Cells on it must make their own amino acids.</p><ul><li><b>Correct:</b> Sugar and salts, but no amino acids: </li><li>All amino acids and vitamins: </li><li>A dye and an antibiotic: </li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="figure" aria-labelledby="h-figure">
+    <p class="mbi-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="mbi-step-body"><figure class="mbi-figure mbi-lesson-fig"><div class="mbi-figimg" data-fig="mutation-timing-jackpots"><img src="../figures/mutation-timing-jackpots.svg" alt="Four small family trees of dividing cells, each over a plate. Where a red mutant appears early, half of the final cells are red and the plate has the most colonies. A late mutant leaves one red cell and one colony. A tube with no mutant gives an empty plate. A mutant in the middle gives two colonies." width="640" height="502" loading="lazy" decoding="async"></div><figcaption>Four tubes with the same <span class="gl" tabindex="0" data-c="mutation-rate">mutation rate</span>. Red cells are mutants. <span class="mbi-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="mbi-part mbi-step" id="chain" aria-labelledby="h-chain">
+    <p class="mbi-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="mbi-step-body"><ol class="mbi-chain"><li><span class="mbi-cause">DNA copying makes rare errors</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">every growing culture holds a few mutants</span></li><li><span class="mbi-cause">A mutant keeps dividing</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">an early mutation leaves a large family</span></li><li><span class="mbi-cause">A drug or virus is added</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">cells without the mutation die</span></li><li><span class="mbi-cause">The survivors multiply</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">the mutation becomes common, although nothing made it on purpose</span></li></ol></div>
+  </section>
+  <section class="mbi-part mbi-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="mbi-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="mbi-step-body"><ul class="mbi-ideas"><li>Mutations are random with respect to need. Selection is not random.</li><li>Separate cultures with wildly different counts mean the mutations came before the selection.</li><li>Rate is per division. Frequency is the share of mutants right now.</li><li>Find a mutant that lacks an ability by comparing a full plate with a minimal one.</li><li>In an <span class="gl" tabindex="0" data-c="ames-test">Ames test</span>, compare each count with the water plate.</li></ul></div>
+  </section>
+  <section class="mbi-part mbi-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="mbi-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="mbi-step-body mbi-misconception"><p class="mbi-wrong"><b>The wrong idea:</b> An antibiotic makes bacteria mutate so that they can survive it.</p><p class="mbi-right"><b>What actually happens:</b> The mutants were there already. The antibiotic removes their competitors.</p></div>
+  </section>
+  <section class="mbi-part mbi-step" id="check" aria-labelledby="h-check">
+    <p class="mbi-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="mbi-step-body"><p class="mbi-hint">Anything you miss goes into your review queue.</p><div class="mbi-qs" data-set="check"><div class="mbi-q" data-qid="mbi-bacterial-mutation-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> A dish holds an antibiotic, and a few cells form colonies. Where did the resistance mutations in these cells come from?</p><ol class="mbi-opts"><li>The antibiotic changed the right gene in each cell</li><li>The cells sensed the danger and changed their DNA</li><li>The dish supplied resistance genes in the broth</li><li>Copying errors made them before the drug was added</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Mutation comes first and is blind. Selection comes second and is not.</p><ul><li>The antibiotic changed the right gene in each cell: Most antibiotics do not act on DNA at all, and none picks out a useful gene.</li><li>The cells sensed the danger and changed their DNA: Cells cannot see which change would help.</li><li>The dish supplied resistance genes in the broth: Plain broth holds no such genes, and the question is about mutations.</li><li><b>Correct:</b> Copying errors made them before the drug was added: Right: rare errors happen in any growing culture. The drug only shows which cells carry one.</li></ul></details></div><div class="mbi-set"><section class="mbi-stim" data-stim="bacterial-mutation-s1" aria-labelledby="stim-bacterial-mutation-s1"><p class="mbi-stim-k">Data</p><h3 id="stim-bacterial-mutation-s1">Five small cultures and one large one</h3><div class="mbi-stim-text">A harmless strain of <i>E. coli</i> is killed by a virus called T1 unless it carries a rare mutation. Cells grow without the virus in five small tubes and in one large flask. Then equal samples are spread on plates covered with the virus, and the surviving colonies are counted.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Resistant colonies per plate (invented data for practice)"><table class="mbi-data"><caption>Resistant colonies per plate (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">From five separate tubes</th><th scope="col">Five samples of the one flask</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>14</td></tr><tr><th scope="row">2</th><td>0</td><td>17</td></tr><tr><th scope="row">3</th><td>62</td><td>15</td></tr><tr><th scope="row">4</th><td>4</td><td>13</td></tr><tr><th scope="row">5</th><td>3</td><td>16</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-bacterial-mutation-3"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> The two columns have nearly the same mean. What is the important difference?</p><ol class="mbi-opts"><li>The separate tubes vary far more from one to the next</li><li>The separate tubes hold more resistant cells in total</li><li>The flask samples were exposed to the virus for longer</li><li>The flask samples show hardly any resistant cells</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>The flask column shows how much sampling alone makes counts differ. The tubes differ far more than that.</p><ul><li><b>Correct:</b> The separate tubes vary far more from one to the next: Right: 0 to 62 against 13 to 17.</li><li>The separate tubes hold more resistant cells in total: The totals are 70 and 75, almost the same.</li><li>The flask samples were exposed to the virus for longer: All plates were treated the same way.</li><li>The flask samples show hardly any resistant cells: Each flask sample has 13 or more.</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-mutation-4"><p class="mbi-q-stem"><span class="mbi-q-n">3.</span> What does the plate with 62 colonies tell you about its tube?</p><ol class="mbi-opts"><li>The virus caused more mutations there</li><li>The plate was spread with a larger sample</li><li>A mutation happened early, and the cell had many offspring</li><li>The cells in that tube copied their DNA with more errors</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Early mutation, big family. Late mutation, small family. That is why the counts jump about.</p><ul><li>The virus caused more mutations there: The virus was the same on each plate. A cause at plating would give similar counts.</li><li>The plate was spread with a larger sample: The samples were equal.</li><li><b>Correct:</b> A mutation happened early, and the cell had many offspring: Right: an early mutant doubles along with everyone else and leaves a large family.</li><li>The cells in that tube copied their DNA with more errors: One jackpot among five tubes is what chance timing gives. No special tube is needed.</li></ul></details></div></div><div class="mbi-set"><section class="mbi-stim" data-stim="bacterial-mutation-s2" aria-labelledby="stim-bacterial-mutation-s2"><p class="mbi-stim-k">Data</p><h3 id="stim-bacterial-mutation-s2">Finding mutants with a stamp</h3><div class="mbi-stim-text">Colonies grow on a full medium that contains the amino acids. A velvet pad copies them onto three other plates. The pattern is: + for growth, − for none.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Growth after copying (invented data for practice)"><table class="mbi-data"><caption>Growth after copying (invented data for practice)</caption><thead><tr><th scope="col">Colony</th><th scope="col">Full medium</th><th scope="col">Minimal medium</th><th scope="col">Minimal plus leucine</th><th scope="col">Minimal plus histidine</th></tr></thead><tbody><tr><th scope="row">1</th><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><th scope="row">2</th><td>+</td><td>−</td><td>+</td><td>−</td></tr><tr><th scope="row">3</th><td>+</td><td>−</td><td>−</td><td>+</td></tr><tr><th scope="row">4</th><td>+</td><td>−</td><td>−</td><td>−</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-bacterial-mutation-6"><p class="mbi-q-stem"><span class="mbi-q-n">4.</span> What can colony 2 no longer do?</p><ol class="mbi-opts"><li>Take up leucine from the medium</li><li>Make its own leucine</li><li>Make its own histidine</li><li>Use the sugar in minimal medium</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>The nutrient that repairs growth is the one the cell cannot make.</p><ul><li>Take up leucine from the medium: It grows when leucine is given, so it takes leucine up.</li><li><b>Correct:</b> Make its own leucine: Right: it grows on minimal medium once leucine is added.</li><li>Make its own histidine: Adding histidine does not help it.</li><li>Use the sugar in minimal medium: It grows on minimal medium plus leucine, which has the same sugar.</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-mutation-7"><p class="mbi-q-stem"><span class="mbi-q-n">5.</span> What is the best next step for colony 4?</p><ol class="mbi-opts"><li>Discard it, because it is dead</li><li>Give it more leucine than before</li><li>Record that it can make its own amino acids</li><li>Test other nutrients, and pairs</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Growth on full medium and nowhere else means that the missing thing has not been found yet.</p><ul><li>Discard it, because it is dead: It grows on the full medium, so it is alive.</li><li>Give it more leucine than before: Leucine alone did not help, and a cell needs only a small amount.</li><li>Record that it can make its own amino acids: Then it would grow on minimal medium.</li><li><b>Correct:</b> Test other nutrients, and pairs: Right: it needs something else, or both leucine and histidine together.</li></ul></details></div></div><div class="mbi-set"><section class="mbi-stim" data-stim="bacterial-mutation-s3" aria-labelledby="stim-bacterial-mutation-s3"><p class="mbi-stim-k">Data</p><h3 id="stim-bacterial-mutation-s3">Testing three samples</h3><div class="mbi-stim-text">A test strain cannot make histidine. Each plate gets 1 × 10<sup>8</sup> cells and a sample, with or without an extract of liver enzymes. Colonies are cells that mutated back.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Colonies per plate (invented data for practice)"><table class="mbi-data"><caption>Colonies per plate (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">Without liver extract</th><th scope="col">With liver extract</th></tr></thead><tbody><tr><th scope="row">Water</th><td>20</td><td>24</td></tr><tr><th scope="row">Dye J</th><td>23</td><td>25</td></tr><tr><th scope="row">Dye K</th><td>28</td><td>240</td></tr><tr><th scope="row">Dye L</th><td>180</td><td>90</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-bacterial-mutation-10"><p class="mbi-q-stem"><span class="mbi-q-n">6.</span> By what factor does dye K raise the count over water, with liver extract?</p><p class="mbi-small">Type a number, then its unit (times).</p><details class="mbi-q-key"><summary>Show the answer</summary><p><math class="mbi-m"><semantics><mrow><mfrac><mn>240</mn><mn>24</mn></mfrac><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\frac{240}{24} = 10</annotation></semantics></math> times.</p><ul><li>Answer: 10 times</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-mutation-11"><p class="mbi-q-stem"><span class="mbi-q-n">7.</span> What does the table say about dye K?</p><ol class="mbi-opts"><li>It is a mutagen as it is, and the liver makes it harmless</li><li>It becomes a mutagen after liver enzymes change it</li><li>It is harmless, because water also gives colonies</li><li>It supplies histidine, so the cells do not need to mutate</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Some chemicals become dangerous only inside the body. That is why the test includes liver enzymes.</p><ul><li>It is a mutagen as it is, and the liver makes it harmless: Without the extract it is close to water, 28 against 20.</li><li><b>Correct:</b> It becomes a mutagen after liver enzymes change it: Right: 28 without the extract, 240 with it.</li><li>It is harmless, because water also gives colonies: Water gives 24, ten times fewer.</li><li>It supplies histidine, so the cells do not need to mutate: Then the count would be high without the extract as well.</li></ul></details></div></div><div class="mbi-q" data-qid="mbi-bacterial-mutation-15"><p class="mbi-q-stem"><span class="mbi-q-n">8.</span> Suppose that one new mutation arises for every 1,000 divisions of <i>E. coli</i> cells. A culture has just gone from 5 × 10<sup>8</sup> to 1 × 10<sup>9</sup> cells. About how many new mutations arose in that last doubling?</p><p class="mbi-small">Type a number.</p><details class="mbi-q-key"><summary>Show the answer</summary><p>The 5 × 10<sup>8</sup> cells each divided once: <math class="mbi-m"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mo>=</mo><mn>5</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">5 \times 10^8 \times 10^{-3} = 5 \times 10^5</annotation></semantics></math> new mutations.</p><ul><li>Answer: 500,000</li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="summary" aria-labelledby="h-summary">
+    <p class="mbi-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="mbi-step-body">Copying errors give every large culture a few mutants before any drug is used, and selection makes them common. Uneven counts in separate cultures show this timing. <span class="gl" tabindex="0" data-c="replica-plating">Replica plating</span> finds cells that have lost an ability, and the Ames test uses cells that regain one to detect chemicals that damage DNA.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="next" aria-labelledby="h-next">
+    <p class="mbi-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="mbi-step-body"><nav class="mbi-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="horizontal-gene-transfer.html">Transformation, transduction and conjugation &rarr;</a></p></nav></div>
+  </section>
+  <section class="mbi-part mbi-step" id="connections" aria-labelledby="h-connections">
+    <p class="mbi-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="mbi-step-body"><ul class="mbi-links mbi-nav-ref"><li><a href="horizontal-gene-transfer.html">Next: Transformation, transduction and conjugation (9.3)</a></li></ul></div>
+  </section>
+    <div class="mbi-ls-actions mbi-nav-ref"><button type="button" class="mbi-ls-back">&larr; Previous</button><button type="button" class="mbi-ls-go">Continue &rarr;</button><a class="mbi-ls-go" hidden href="horizontal-gene-transfer.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.mbi-ls'),p=s&&s.querySelectorAll('.mbi-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.mbi-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('microbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="mbi-foot xshell">
+  <p class="mbi-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="mbi-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="lesson:bacterial-mutation">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="mbi-page-data">{"topic":"bacterial-mutation","unit":"microbial-genetics","free":false,"prereq":[{"id":"bacterial-mutation-pre-1","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","q":"One cell mutates, then doubles 5 times. How many mutant cells are there?","options":["32","10","6"],"correct":0,"why":{"correct":"Five doublings multiply by 32.","options":["","",""]},"reviewHref":"../notes/generation-time.html","reviewTitle":"Generation time"},{"id":"bacterial-mutation-pre-2","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","q":"What does a minimal medium contain?","options":["Sugar and salts, but no amino acids","All amino acids and vitamins","A dye and an antibiotic"],"correct":0,"why":{"correct":"Cells on it must make their own amino acids.","options":["","",""]},"reviewHref":"../notes/culture-media.html","reviewTitle":"Selective and differential media"}],"check":[{"id":"mbi-bacterial-mutation-1","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"1","level":"recall","diff":1,"q":"A dish holds an antibiotic, and a few cells form colonies. Where did the resistance mutations in these cells come from?","options":["The antibiotic changed the right gene in each cell","The cells sensed the danger and changed their DNA","The dish supplied resistance genes in the broth","Copying errors made them before the drug was added"],"correct":3,"why":{"correct":"Mutation comes first and is blind. Selection comes second and is not.","options":["Most antibiotics do not act on DNA at all, and none picks out a useful gene.","Cells cannot see which change would help.","Plain broth holds no such genes, and the question is about mutations.","Right: rare errors happen in any growing culture. The drug only shows which cells carry one."]}},{"id":"mbi-bacterial-mutation-3","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"5","level":"analyze","diff":2,"stimulus":"bacterial-mutation-s1","q":"The two columns have nearly the same mean. What is the important difference?","options":["The separate tubes vary far more from one to the next","The separate tubes hold more resistant cells in total","The flask samples were exposed to the virus for longer","The flask samples show hardly any resistant cells"],"correct":0,"why":{"correct":"The flask column shows how much sampling alone makes counts differ. The tubes differ far more than that.","options":["Right: 0 to 62 against 13 to 17.","The totals are 70 and 75, almost the same.","All plates were treated the same way.","Each flask sample has 13 or more."]}},{"id":"mbi-bacterial-mutation-4","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"5","level":"analyze","diff":3,"stimulus":"bacterial-mutation-s1","q":"What does the plate with 62 colonies tell you about its tube?","options":["The virus caused more mutations there","The plate was spread with a larger sample","A mutation happened early, and the cell had many offspring","The cells in that tube copied their DNA with more errors"],"correct":2,"why":{"correct":"Early mutation, big family. Late mutation, small family. That is why the counts jump about.","options":["The virus was the same on each plate. A cause at plating would give similar counts.","The samples were equal.","Right: an early mutant doubles along with everyone else and leaves a large family.","One jackpot among five tubes is what chance timing gives. No special tube is needed."]}},{"id":"mbi-bacterial-mutation-6","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"5","level":"apply","diff":1,"stimulus":"bacterial-mutation-s2","q":"What can colony 2 no longer do?","options":["Take up leucine from the medium","Make its own leucine","Make its own histidine","Use the sugar in minimal medium"],"correct":1,"why":{"correct":"The nutrient that repairs growth is the one the cell cannot make.","options":["It grows when leucine is given, so it takes leucine up.","Right: it grows on minimal medium once leucine is added.","Adding histidine does not help it.","It grows on minimal medium plus leucine, which has the same sugar."]}},{"id":"mbi-bacterial-mutation-7","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"5","level":"analyze","diff":2,"stimulus":"bacterial-mutation-s2","q":"What is the best next step for colony 4?","options":["Discard it, because it is dead","Give it more leucine than before","Record that it can make its own amino acids","Test other nutrients, and pairs"],"correct":3,"why":{"correct":"Growth on full medium and nowhere else means that the missing thing has not been found yet.","options":["It grows on the full medium, so it is alive.","Leucine alone did not help, and a cell needs only a small amount.","Then it would grow on minimal medium.","Right: it needs something else, or both leucine and histidine together."]}},{"id":"mbi-bacterial-mutation-10","type":"numeric","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"4","level":"apply","diff":1,"stimulus":"bacterial-mutation-s3","q":"By what factor does dye K raise the count over water, with liver extract?","numeric":{"from":{"fn":"fold","args":[240,24]},"prob":false,"unit":"times","mistakes":[{"from":{"fn":"fold","args":[240,28]},"why":"That compares dye K with and without the extract. Compare it with water on the same kind of plate.","value":8.57142857143},{"value":216,"why":"That is the difference. A factor is a division."}],"answer":10},"why":{"correct":"\u003cmath class=\"mbi-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>240\u003c/mn>\u003cmn>24\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>10\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{240}{24} = 10\u003c/annotation>\u003c/semantics>\u003c/math> times."}},{"id":"mbi-bacterial-mutation-11","type":"single","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"5","level":"analyze","diff":2,"stimulus":"bacterial-mutation-s3","q":"What does the table say about dye K?","options":["It is a mutagen as it is, and the liver makes it harmless","It becomes a mutagen after liver enzymes change it","It is harmless, because water also gives colonies","It supplies histidine, so the cells do not need to mutate"],"correct":1,"why":{"correct":"Some chemicals become dangerous only inside the body. That is why the test includes liver enzymes.","options":["Without the extract it is close to water, 28 against 20.","Right: 28 without the extract, 240 with it.","Water gives 24, ten times fewer.","Then the count would be high without the extract as well."]}},{"id":"mbi-bacterial-mutation-15","type":"numeric","unit":"microbial-genetics","topic":"bacterial-mutation","practice":"4","level":"apply","diff":2,"q":"Suppose that one new mutation arises for every 1,000 divisions of \u003ci>E. coli\u003c/i> cells. A culture has just gone from 5 × 10\u003csup>8\u003c/sup> to 1 × 10\u003csup>9\u003c/sup> cells. About how many new mutations arose in that last doubling?","numeric":{"from":{"fn":"mul","args":[500000000,0.001]},"prob":false,"rel":0.05,"mistakes":[{"value":1000000,"why":"You used the number of cells at the end. Only 5 × 10\u003csup>8\u003c/sup> divisions took place."}],"answer":500000},"why":{"correct":"The 5 × 10\u003csup>8\u003c/sup> cells each divided once: \u003cmath class=\"mbi-m\">\u003csemantics>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>8\u003c/mn>\u003c/msup>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>5\u003c/mn>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">5 \\times 10^8 \\times 10^{-3} = 5 \\times 10^5\u003c/annotation>\u003c/semantics>\u003c/math> new mutations."}}],"stimuli":{"bacterial-mutation-s1":{"kind":"quantitative","title":"Five small cultures and one large one","html":"\u003cdiv class=\"mbi-stim-text\">A harmless strain of \u003ci>E. coli\u003c/i> is killed by a virus called T1 unless it carries a rare mutation. Cells grow without the virus in five small tubes and in one large flask. Then equal samples are spread on plates covered with the virus, and the surviving colonies are counted.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Resistant colonies per plate (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Resistant colonies per plate (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">From five separate tubes\u003c/th>\u003cth scope=\"col\">Five samples of the one flask\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>1\u003c/td>\u003ctd>14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>0\u003c/td>\u003ctd>17\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>62\u003c/td>\u003ctd>15\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>4\u003c/td>\u003ctd>13\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>3\u003c/td>\u003ctd>16\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"},"bacterial-mutation-s2":{"kind":"quantitative","title":"Finding mutants with a stamp","html":"\u003cdiv class=\"mbi-stim-text\">Colonies grow on a full medium that contains the amino acids. A velvet pad copies them onto three other plates. The pattern is: + for growth, − for none.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Growth after copying (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Growth after copying (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Colony\u003c/th>\u003cth scope=\"col\">Full medium\u003c/th>\u003cth scope=\"col\">Minimal medium\u003c/th>\u003cth scope=\"col\">Minimal plus leucine\u003c/th>\u003cth scope=\"col\">Minimal plus histidine\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>+\u003c/td>\u003ctd>+\u003c/td>\u003ctd>+\u003c/td>\u003ctd>+\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>+\u003c/td>\u003ctd>−\u003c/td>\u003ctd>+\u003c/td>\u003ctd>−\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>+\u003c/td>\u003ctd>−\u003c/td>\u003ctd>−\u003c/td>\u003ctd>+\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>+\u003c/td>\u003ctd>−\u003c/td>\u003ctd>−\u003c/td>\u003ctd>−\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"},"bacterial-mutation-s3":{"kind":"quantitative","title":"Testing three samples","html":"\u003cdiv class=\"mbi-stim-text\">A test strain cannot make histidine. Each plate gets 1 × 10\u003csup>8\u003c/sup> cells and a sample, with or without an extract of liver enzymes. Colonies are cells that mutated back.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Colonies per plate (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Colonies per plate (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">Without liver extract\u003c/th>\u003cth scope=\"col\">With liver extract\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Water\u003c/th>\u003ctd>20\u003c/td>\u003ctd>24\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Dye J\u003c/th>\u003ctd>23\u003c/td>\u003ctd>25\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Dye K\u003c/th>\u003ctd>28\u003c/td>\u003ctd>240\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Dye L\u003c/th>\u003ctd>180\u003c/td>\u003ctd>90\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.MbiSection = 'learn'; window.MbiBase = '../';</script>
+<script src="../assets/mbi-curriculum.js" defer></script>
+<script src="../assets/mbi-core.js" defer></script>
+<script src="../assets/mbi-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/mbi-expr.js" defer></script>
+<script src="../assets/mbi-math.js" defer></script>
+<script src="../assets/mbi-calc.js" defer></script>
+<script src="../assets/mbi-grade.js" defer></script>
+<script src="../assets/mbi-questions.js" defer></script>
+<script src="../assets/mbi-lesson.js" defer></script>
+<script src="../assets/mbi-toc.js" defer></script>
+</body>
+</html>

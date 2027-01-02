@@ -542,6 +542,32 @@
      "That is $\\beta$, the probability of a Type II error."
     ]
    }
+  },
+  {
+   "id": "stat-errors-and-power-17",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "errors-and-power",
+   "practice": "2.D",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Twenty researchers each test a different supplement that in fact does nothing, all with $\\alpha = 0.05$. One finds a significant result and publishes it. What is the best comment?",
+   "options": [
+    "The other nineteen researchers made Type II errors",
+    "The researcher must have made a mistake in the calculations",
+    "The published supplement most likely works, since its result is significant",
+    "One false positive in twenty is about what chance alone predicts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each test of a true $H_0$ has a 0.05 chance of a Type I error. Over 20 tests, about one is expected, which is why a single significant result among many should be repeated.",
+    "options": [
+     "$H_0$ is true for them, so failing to reject it is not an error.",
+     "A Type I error can happen even when every step is done correctly.",
+     "None of them works here. With many tests, some reject a true null hypothesis by chance.",
+     "Right: $20 \\times 0.05 = 1$ expected Type I error."
+    ]
+   }
   }
  ]
 }

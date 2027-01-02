@@ -1,0 +1,187 @@
+{
+ "id": "frq-chromosome-inheritance-linked-grass-genes",
+ "type": "problem",
+ "points": 8,
+ "title": "Two genes on one chromosome of a grass",
+ "units": [
+  "chromosome-inheritance"
+ ],
+ "topics": [
+  "linkage-gene-maps"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A testcross with 800 offspring",
+  "text": "In a grass, dark seeds (<i>D</i>) are dominant over pale (<i>d</i>), and resistance to a rust fungus (<i>R</i>) is dominant over no resistance (<i>r</i>). A dark plant without resistance and a pale plant with resistance, both true-breeding, were crossed. Their offspring were testcrossed with pale plants without resistance.",
+  "table": {
+   "caption": "Offspring of the testcross (invented data for practice)",
+   "cols": [
+    "Phenotype",
+    "Number"
+   ],
+   "rows": [
+    [
+     "Dark, not resistant",
+     "349"
+    ],
+    [
+     "Pale, resistant",
+     "355"
+    ],
+    [
+     "Dark, resistant",
+     "46"
+    ],
+    [
+     "Pale, not resistant",
+     "50"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How do the data show that the genes are linked? Give the numbers you would expect without linkage.",
+   "rubric": [
+    {
+     "point": "Without linkage: 200 of each kind.",
+     "accept": [
+      "800/4"
+     ]
+    },
+    {
+     "point": "Two kinds are far above 200 and two far below, so the alleles do not assort independently.",
+     "accept": [
+      "two large and two small classes"
+     ]
+    }
+   ],
+   "sample": "Independent genes would give 1:1:1:1, which is 200 of each kind. Two kinds have about 350 and two have about 50, so the alleles of the two genes do not assort independently."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the recombinant classes and calculate the distance between the genes in map units.",
+   "rubric": [
+    {
+     "point": "Dark, resistant and pale, not resistant.",
+     "accept": [
+      "the two combinations that the first parents did not have"
+     ]
+    },
+    {
+     "point": "(46 + 50)/800 = 12%, so 12 map units.",
+     "accept": [
+      "12 cM"
+     ]
+    }
+   ],
+   "sample": "The first parents were dark without resistance and pale with resistance. So dark, resistant and pale, not resistant are new. $\\frac{46 + 50}{800} = 0.12$, or 12 map units.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mapDistance",
+      "args": [
+       96,
+       800
+      ]
+     },
+     "prob": false,
+     "unit": "map units",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 88,
+       "why": "That is the parental share. Recombinants go on top."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         50,
+         800
+        ]
+       },
+       "why": "That is one recombinant class. Add both."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe what happened in meiosis in a cell that led to a dark, resistant offspring.",
+   "rubric": [
+    {
+     "point": "In prophase I homologs paired, and a crossover fell between the two genes.",
+     "accept": [
+      "crossing over between D and R"
+     ]
+    },
+    {
+     "point": "It joined <i>D</i> from one homolog with <i>R</i> from the other on one chromatid, which went into a gamete.",
+     "accept": [
+      "a recombinant chromatid carrying DR"
+     ]
+    }
+   ],
+   "sample": "In prophase I the homolog with <i>D</i> and <i>r</i> paired with the one with <i>d</i> and <i>R</i>. A crossover between the two genes joined <i>D</i> and <i>R</i> on one chromatid. After both divisions this chromatid ended up in a gamete."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A breeder now has a true-breeding dark, resistant plant and crosses it with a pale plant without resistance. The offspring are testcrossed. How many of 500 young do you expect to be dark and resistant? Why is this number so different from the one in the table?",
+   "rubric": [
+    {
+     "point": "<i>DR</i> is now a parental gamete: 88%/2 = 44% of 500 = 220.",
+     "accept": [
+      "220"
+     ]
+    },
+    {
+     "point": "The distance is the same, but the alleles are arranged differently: <i>D</i> and <i>R</i> now share a chromosome.",
+     "accept": [
+      "the arrangement changed, not the distance"
+     ]
+    }
+   ],
+   "sample": "In this cross <i>D</i> and <i>R</i> are on the same chromosome, so <i>DR</i> is a parental gamete. Parental gametes make up 88%, or 44% for each kind: $500 \\times 0.44 = 220$. In the first cross <i>DR</i> needed a crossover, so it was rare. The distance did not change.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "linkedClass",
+      "args": [
+       500,
+       0.12,
+       "parental"
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That treats <i>DR</i> as recombinant. Here <i>D</i> and <i>R</i> start on the same chromosome."
+      },
+      {
+       "value": 440,
+       "why": "That is both parental kinds together."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -422,7 +422,7 @@
     var PURPOSE = { carbon: 'Follow a carbon atom: it is never used up, only moved', nitrogen: 'Follow a nitrogen atom through the bacteria that change it', phosphorus: 'Follow a phosphorus atom: no gas, so it moves slowly', water: 'Follow a water molecule: sun lifts it, gravity brings it back' };
     var head = K.head({ purpose: PURPOSE[st.cy], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
-    var sceneBox = document.createElement('div'); sceneBox.className = 'cyv-scene';
+    var sceneBox = document.createElement('div'); sceneBox.className = 'cyv-scene'; window.LevlFx.live(sceneBox);
     sceneBox.innerHTML = '<svg class="cyv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="cyv-bg"></g><g class="cyv-net"></g><g class="cyv-signl"></g><g class="cyv-res"></g><g class="cyv-opt"></g><g class="cyv-atom"></g></svg><div class="cyv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
     var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.cyv-bg'), gNet = svg.querySelector('.cyv-net'), gRes = svg.querySelector('.cyv-res'), gOpt = svg.querySelector('.cyv-opt'), gAtom = svg.querySelector('.cyv-atom'), fade = sceneBox.querySelector('.cyv-fade');
@@ -537,44 +537,65 @@
       out.push('<rect x="0" y="0" width="' + W + '" height="' + r1(sea + 4) + '" fill="url(#cyv-sky)"/>');
       if(cy === 'carbon') out.push('<g class="cyv-haze" style="opacity:' + clamp(((curPools ? curPools.atm : 870) - 870) / 900, 0, 0.55).toFixed(3) + '"><rect x="0" y="0" width="' + W + '" height="' + r1(gy) + '"/></g>');
       // the sun and clouds
-      out.push('<circle class="cyv-sun" cx="' + r1(W - (ph ? 34 : 60)) + '" cy="' + r1(ph ? 54 : 46) + '" r="' + (ph ? 16 : 22) + '"/>');
-      [[0.32, 0.14, 0.9], [0.7, 0.2, 1.1], [0.9, 0.3, 0.7]].forEach(function(c, i){ if(ph && i === 2) return; out.push('<use href="#cyv-cloud" class="cyv-cloud" transform="translate(' + r1(c[0] * W) + ' ' + r1(c[1] * H) + ') scale(' + c[2] * (ph ? 0.8 : 1) + ')"/>'); });
+      var A = window.LevlFx.art, wob = function(a, b, y, d){ return A.wave(a, b, y, 3, 44, fl, d[0], { d: d[1], back: d[2] }); };
+      out.push(A.sun(W - (ph ? 34 : 60), ph ? 54 : 46, ph ? 15 : 22, { glow: 3.2 }));
+      [[0.27, 0.15, 0.9], [0.64, 0.2, 1.1], [0.86, 0.34, 0.75]].forEach(function(c, i){ if(ph && i === 2) return; out.push(A.cloud(c[0] * W, c[1] * H, 78 * c[2] * (ph ? 0.8 : 1), { i: i, op: 0.92 })); });
+      // far hills, running down to the coast
+      var hills = function(h, x1, o){ var d = 'M-20 ' + r1(gy + 12) + 'V' + r1(gy - h * 0.4), n = 5, w = (x1 + 20) / n; for(var q = 0; q < n; q++){ var up = h * [0.95, 0.35, 1, 0.45, 0.7][q] * (0.85 + o * 0.4), dn = q === n - 1 ? -12 : h * 0.3; d += 'Q' + r1(-20 + w * (q + 0.5 - (q === n - 1 ? 0.2 : 0))) + ' ' + r1(gy - up * 1.5) + ' ' + r1(-20 + w * (q + 1)) + ' ' + r1(gy - dn); } return d + 'Z'; };
+      if(cy !== 'water') out.push('<path class="cyv-far" d="' + hills(H * 0.2, cx - 14, 0.3) + '"/><path class="cyv-far2" d="' + hills(H * 0.11, cx - 24, 0) + '"/>');
       // the ocean (behind the coast), its floor, the sediment and the rock under it
-      out.push('<path class="cyv-seawater" d="M' + r1(cx - 20) + ' ' + r1(sea) + ' L' + W + ' ' + r1(sea) + ' L' + W + ' ' + r1(fl) + ' L' + r1(cx + 40) + ' ' + r1(fl) + 'Z" fill="url(#cyv-sea)"/>');
-      if(cy === 'water') out.push('<path class="cyv-wave" d="M' + r1(cx + 20) + ' ' + r1(sea + 8) + ' q8 -4 16 0 t16 0 M' + r1(cx + 120) + ' ' + r1(sea + 14) + ' q8 -4 16 0 t16 0"/>');
+      out.push('<clipPath id="cyv-seac"><path d="M' + r1(cx - 24) + ' ' + r1(sea - 8) + ' L' + W + ' ' + r1(sea - 8) + ' L' + W + ' ' + r1(fl) + ' L' + r1(cx + 40) + ' ' + r1(fl) + 'Z"/></clipPath><g clip-path="url(#cyv-seac)">' + wob(cx - 24, W, sea - 1, ['fill="' + (document.documentElement.getAttribute('data-theme') === 'dark' ? '#3B7DA5' : '#8CC6E6') + '"', 8, 1]) + wob(cx - 24, W, sea + 3, ['fill="url(#cyv-sea)"', 6, 0]) +
+        '<g class="cyv-rays">' + [0.2, 0.42, 0.66, 0.86].map(function(q, i){ var rx = cx + (W - cx) * q; return '<path class="fx-breathe" style="--fx-d:' + (6 + i) + 's;--fx-l:-' + i * 2 + 's" d="M' + r1(rx) + ' ' + r1(sea + 4) + 'l' + r1(-H * 0.12) + ' ' + r1(fl - sea) + 'h' + r1(H * 0.09) + 'l' + r1(H * 0.09) + ' ' + r1(sea - fl) + 'Z"/>'; }).join('') + '</g></g>');
+      // life in the sea
+      [[0.36, 0.72, 'silver'], [0.5, 0.62, 'orange'], [0.9, 0.5, 'silver'], [0.8, 0.78, 'blue'], [0.24, 0.5, 'silver']].forEach(function(q, i){ if(ph && i > 2) return; out.push('<g transform="translate(' + r1(cx + (W - cx) * q[0]) + ' ' + r1(sea + (fl - sea) * q[1]) + ')"><g class="fx-swim" style="--fx-l:-' + (i * 1.7).toFixed(1) + 's">' + A.fish(q[2], ph ? 15 : 22) + '</g></g>'); });
+      [0.3, 0.47, 0.72, 0.93].forEach(function(q, i){ out.push(A.weed(cx + (W - cx) * q, fl + 2, (fl - sea) * (0.24 + 0.1 * (i % 2)), i)); });
+
       out.push('<rect class="cyv-sed" x="' + r1(cx) + '" y="' + r1(fl) + '" width="' + r1(W - cx) + '" height="' + r1(H * 0.06) + '"/>');
-      out.push('<rect x="0" y="' + r1(rk) + '" width="' + W + '" height="' + r1(H - rk) + '" fill="url(#cyv-rock)"/>');
+      out.push('<rect x="0" y="' + r1(rk) + '" width="' + r1(cx + 41) + '" height="' + r1(H - rk) + '" fill="url(#cyv-rock)"/>');
       out.push('<rect x="' + r1(cx) + '" y="' + r1(fl + H * 0.06) + '" width="' + r1(W - cx) + '" height="' + r1(H - fl - H * 0.06) + '" fill="url(#cyv-rock)"/>');
-      for(var s = 0; s < 4; s++){ var yy = rk + (H - rk) * (s + 1) / 5; out.push('<path class="cyv-strata" d="M0 ' + r1(yy) + ' C' + r1(W * 0.25) + ' ' + r1(yy - 6) + ' ' + r1(W * 0.5) + ' ' + r1(yy + 6) + ' ' + W + ' ' + r1(yy - 3) + '"/>'); }
+      for(var s = 0; s < 4; s++){ var yy = rk + (H - rk) * (s + 1) / 5; out.push('<path class="cyv-strata" d="M0 ' + r1(yy) + ' C' + r1(W * 0.25) + ' ' + r1(yy - 6) + ' ' + r1(W * 0.5) + ' ' + r1(yy + 6) + ' ' + r1(yy < fl + H * 0.07 ? cx + 40 : W) + ' ' + r1(yy - 3) + '"/>'); }
+      // boulders and layers in the rock
+      for(var bo = 0; bo < 16; bo++) if(W * hash(bo, 31) < cx + 20 || rk + 10 + (H - rk - 20) * hash(bo, 32) > fl + H * 0.08) out.push('<path class="cyv-stone" d="M' + r1(W * hash(bo, 31)) + ' ' + r1(rk + 10 + (H - rk - 20) * hash(bo, 32)) + 'l' + r1(5 + hash(bo, 33) * 7) + ' -3l6 4l-4 5l-9 0Z"/>');
       // the land: soil under a grassy surface, sloping to the coast
       var land = 'M0 ' + r1(gy) + ' C' + r1(W * 0.2) + ' ' + r1(gy - 10) + ' ' + r1(W * 0.4) + ' ' + r1(gy + 6) + ' ' + r1(cx - 30) + ' ' + r1(gy) + ' C' + r1(cx - 6) + ' ' + r1(gy) + ' ' + r1(cx + 10) + ' ' + r1(sea + 10) + ' ' + r1(cx + 40) + ' ' + r1(fl) + ' L' + r1(cx + 40) + ' ' + r1(rk) + ' L0 ' + r1(rk) + 'Z';
       out.push('<path d="' + land + '" fill="url(#cyv-soil)"/>');
       out.push('<path class="cyv-grass" d="M0 ' + r1(gy) + ' C' + r1(W * 0.2) + ' ' + r1(gy - 10) + ' ' + r1(W * 0.4) + ' ' + r1(gy + 6) + ' ' + r1(cx - 30) + ' ' + r1(gy) + ' C' + r1(cx - 6) + ' ' + r1(gy) + ' ' + r1(cx + 10) + ' ' + r1(sea + 10) + ' ' + r1(cx + 22) + ' ' + r1(sea + 40) + '"/>');
       out.push('<path class="cyv-humus" d="M0 ' + r1(gy + 10) + ' C' + r1(W * 0.2) + ' ' + r1(gy) + ' ' + r1(W * 0.4) + ' ' + r1(gy + 16) + ' ' + r1(cx - 34) + ' ' + r1(gy + 10) + '"/>');
+      // roots, stones and worms in the soil
+      out.push('<path class="cyv-roots" d="' + [0.03, 0.09, 0.15, 0.21, 0.27].map(function(q, i){ var x = W * q, d = (rk - gy) * (0.32 + 0.12 * (i % 2)); return 'M' + r1(x) + ' ' + r1(gy + 4) + 'q-3 ' + r1(d * 0.5) + ' 1 ' + r1(d) + 'M' + r1(x) + ' ' + r1(gy + 6) + 'q-12 ' + r1(d * 0.3) + ' -15 ' + r1(d * 0.62) + 'M' + r1(x) + ' ' + r1(gy + 6) + 'q12 ' + r1(d * 0.28) + ' 16 ' + r1(d * 0.7); }).join('') + '"/>');
+      for(var ps = 0; ps < (ph ? 12 : 26); ps++) out.push('<ellipse class="cyv-peb" cx="' + r1(W * (0.02 + 0.52 * hash(ps, 41))) + '" cy="' + r1(gy + 20 + (rk - gy - 28) * hash(ps, 42)) + '" rx="' + r1(2 + 3 * hash(ps, 43)) + '" ry="' + r1(1.4 + 1.6 * hash(ps, 43)) + '"/>');
       // forest at the left, a field beside it
       var nT = ph ? 5 : 9;
-      for(var t = 0; t < nT; t++){ var tx = W * (0.03 + 0.25 * t / (nT - 1)) + (hash(t, 1) - 0.5) * 8, sc = (ph ? 0.8 : 1.05) * (0.85 + hash(t, 2) * 0.3); out.push('<use href="#cyv-' + (t % 3 === 1 ? 'pine' : 'tree') + '" transform="translate(' + r1(tx) + ' ' + r1(gy - 2 + (t % 2) * 3) + ') scale(' + r1(sc * 100) / 100 + ')"/>'); }
+      for(var t = 0; t < nT; t++){ var tx = W * (0.03 + 0.25 * t / (nT - 1)) + (hash(t, 1) - 0.5) * 8, sc = (ph ? 0.8 : 1.05) * (0.85 + hash(t, 2) * 0.3); if(cy === 'water' && t < 5 && !ph) sc *= 0.7; out.push(A.tree(tx, gy + 1 + (t % 2) * 4, sc * 50, t % 3 === 1 ? 'pine' : 'oak', 1, t)); }
       var f0 = W * 0.31, f1 = W * 0.5, nc = Math.round((f1 - f0) / (ph ? 11 : 14));
-      if(cy !== 'water') for(var c = 0; c < nc; c++) out.push('<use href="#cyv-crop" transform="translate(' + r1(f0 + (f1 - f0) * c / nc) + ' ' + r1(gy + 2) + ')"/>');
+      if(cy !== 'water') for(var c = 0; c < nc; c++) out.push('<g transform="translate(' + r1(f0 + (f1 - f0) * c / nc) + ' ' + r1(gy + 3) + ')"><g class="fx-sway" style="--fx-l:-' + (c * 0.25).toFixed(2) + 's;--fx-d:3.6s"><path fill="none" stroke="#4F8A34" stroke-width="2" stroke-linecap="round" d="M0 0Q1 -10 0 -19M0 -4Q-5 -8 -7 -13M0 -7Q5 -11 7 -16"/><path fill="#E5C04B" d="M-2.4 -18Q0 -29 2.4 -18Q0 -14 -2.4 -18Z"/></g></g>');
       // the cycle's own features
       if(cy === 'carbon'){
         var ft = Math.max(2, 16 * (curPools ? curPools.fossil : 930) / 930);
         out.push('<path class="cyv-coal" d="M' + r1(W * 0.12) + ' ' + r1(H * 0.86) + ' C' + r1(W * 0.25) + ' ' + r1(H * 0.86 - ft) + ' ' + r1(W * 0.4) + ' ' + r1(H * 0.86 - ft) + ' ' + r1(W * 0.52) + ' ' + r1(H * 0.86) + ' C' + r1(W * 0.4) + ' ' + r1(H * 0.86 + ft * 0.5) + ' ' + r1(W * 0.25) + ' ' + r1(H * 0.86 + ft * 0.5) + ' ' + r1(W * 0.12) + ' ' + r1(H * 0.86) + 'Z"/>');
         for(var l = 0; l < 3; l++) out.push('<path class="cyv-lime" d="M' + r1(cx + 40) + ' ' + r1(fl + H * 0.08 + l * 9) + ' L' + W + ' ' + r1(fl + H * 0.08 + l * 9 - 3) + '"/>');
-        for(var sh = 0; sh < 7; sh++) out.push('<path class="cyv-shell" d="M' + r1(cx + 60 + (W - cx - 80) * sh / 6) + ' ' + r1(fl + 6) + ' q4 -6 8 0z"/>');
+        for(var sh = 0; sh < 7; sh++) out.push('<g transform="translate(' + r1(cx + 60 + (W - cx - 80) * sh / 6) + ' ' + r1(fl + 6) + ')"><path fill="' + (sh % 2 ? '#F3D9C4' : '#F7EBD8') + '" stroke="#C7A483" stroke-width=".8" d="M-6 0Q-7 -9 0 -9Q7 -9 6 0Z"/><path stroke="#C7A483" stroke-width=".7" d="M0 0V-8M-3 0L-4 -6.6M3 0L4 -6.6"/></g>');
       } else if(cy === 'nitrogen'){
         for(var nd = 0; nd < (ph ? 4 : 7); nd++){ var nx = W * (0.32 + 0.17 * nd / (ph ? 3 : 6)); out.push('<path class="cyv-root" d="M' + r1(nx) + ' ' + r1(gy + 2) + ' q-3 12 0 24 M' + r1(nx) + ' ' + r1(gy + 12) + ' q6 4 8 12"/><circle class="cyv-nod" cx="' + r1(nx + 1) + '" cy="' + r1(gy + 20) + '" r="2.6"/><circle class="cyv-nod" cx="' + r1(nx + 7) + '" cy="' + r1(gy + 23) + '" r="2.2"/>'); }
-        out.push('<path class="cyv-bolt" d="M' + r1(W * 0.72) + ' ' + r1(H * 0.2 + 6) + ' l-8 18 h7 l-6 16 l16 -22 h-7 l6 -12z"/>');
+        (function(){ var bx = W * 0.72, by = H * 0.2; out.push(A.cloud(bx - (ph ? 34 : 52), by + 6, ph ? 66 : 104, { i: 1, amp: 4, foot: '#7C8CA0', top: '#A9B7C6' }), '<path class="fx-flash cyv-bolt" style="--fx-d:3.2s" d="M' + r1(bx) + ' ' + r1(by + 6) + ' l-10 22 h8 l-8 24 l20 -30 h-9 l8 -16z"/>'); })();
       } else if(cy === 'phosphorus'){
         out.push('<path class="cyv-prock" d="M0 ' + r1(rk + 18) + ' C' + r1(W * 0.12) + ' ' + r1(rk + 4) + ' ' + r1(W * 0.3) + ' ' + r1(rk + 10) + ' ' + r1(W * 0.42) + ' ' + r1(rk + 24) + ' C' + r1(W * 0.46) + ' ' + r1(rk + 40) + ' ' + r1(W * 0.4) + ' ' + r1(H - 10) + ' ' + r1(W * 0.3) + ' ' + r1(H) + ' L0 ' + r1(H) + 'Z"/>');
         for(var pk = 0; pk < 10; pk++) out.push('<circle class="cyv-pdot" cx="' + r1(W * (0.08 + 0.28 * hash(pk, 5))) + '" cy="' + r1(rk + 12 + (H - rk - 24) * hash(pk, 6)) + '" r="2.4"/>');
       } else if(cy === 'water'){
         // a snowy mountain at the left (ice), a lake in the land, the aquifer in the rock
         var mx0 = 0, mx1 = W * 0.3, top = H * 0.12;
-        out.push('<path class="cyv-mtn" d="M' + r1(mx0) + ' ' + r1(gy) + ' L' + r1(W * 0.13) + ' ' + r1(top) + ' L' + r1(mx1) + ' ' + r1(gy) + 'Z"/>');
-        out.push('<path class="cyv-snow" d="M' + r1(W * 0.13 - (W * 0.13) * 0.3) + ' ' + r1(top + (gy - top) * 0.3) + ' L' + r1(W * 0.13) + ' ' + r1(top) + ' L' + r1(W * 0.13 + (mx1 - W * 0.13) * 0.3) + ' ' + r1(top + (gy - top) * 0.3) + ' L' + r1(W * 0.13 + 6) + ' ' + r1(top + (gy - top) * 0.24) + ' L' + r1(W * 0.11) + ' ' + r1(top + (gy - top) * 0.33) + 'Z"/>');
-        out.push('<ellipse class="cyv-lake" cx="' + r1(W * 0.44) + '" cy="' + r1(gy + 6) + '" rx="' + r1(W * 0.07) + '" ry="' + r1(ph ? 7 : 9) + '"/>');
-        out.push('<path class="cyv-river" d="M' + r1(W * 0.5) + ' ' + r1(gy + 6) + ' C' + r1(W * 0.53) + ' ' + r1(gy + 4) + ' ' + r1(cx - 10) + ' ' + r1(gy + 2) + ' ' + r1(cx + 10) + ' ' + r1(sea + 2) + '"/>');
+        var mp = W * 0.13, mh = gy - top, fr = 0.34;
+        out.push('<path class="cyv-far" d="' + hills(H * 0.13, cx - 14, 0.3) + '"/>');
+        out.push('<path class="cyv-mtn" d="M' + r1(mx0) + ' ' + r1(gy) + 'L' + r1(mp * 0.42) + ' ' + r1(gy - mh * 0.45) + 'L' + r1(mp * 0.55) + ' ' + r1(gy - mh * 0.5) + 'L' + r1(mp) + ' ' + r1(top) + 'L' + r1(mp + (mx1 - mp) * 0.3) + ' ' + r1(gy - mh * 0.66) + 'L' + r1(mp + (mx1 - mp) * 0.48) + ' ' + r1(gy - mh * 0.58) + 'L' + r1(mx1) + ' ' + r1(gy) + 'Z"/><path fill="#000" opacity=".14" d="M' + r1(mp) + ' ' + r1(top) + 'L' + r1(mp + (mx1 - mp) * 0.3) + ' ' + r1(gy - mh * 0.66) + 'L' + r1(mp + (mx1 - mp) * 0.48) + ' ' + r1(gy - mh * 0.58) + 'L' + r1(mx1) + ' ' + r1(gy) + 'H' + r1(mp * 1.12) + 'L' + r1(mp * 0.96) + ' ' + r1(gy - mh * 0.5) + 'Z"/>');
+        out.push('<path class="cyv-snow" d="M' + r1(mp * 0.62) + ' ' + r1(gy - mh * 0.58) + 'L' + r1(mp) + ' ' + r1(top) + 'L' + r1(mp + (mx1 - mp) * 0.3) + ' ' + r1(gy - mh * 0.66) + 'l-7 ' + r1(mh * 0.12) + 'l-9 ' + r1(-mh * 0.09) + 'l-9 ' + r1(mh * 0.13) + 'l-10 ' + r1(-mh * 0.1) + 'Z"/>');
+        // meltwater, the lake and the river, running to the sea
+        out.push('<path class="fx-flow cyv-run" style="--fx-x:-20px;--fx-d:1.2s" d="M' + r1(mp * 1.1) + ' ' + r1(gy - mh * 0.44) + 'Q' + r1(W * 0.2) + ' ' + r1(gy - mh * 0.2) + ' ' + r1(W * 0.27) + ' ' + r1(gy + 1) + 'T' + r1(W * 0.38) + ' ' + r1(gy + 6) + '"/>');
+        out.push('<ellipse class="cyv-lake" cx="' + r1(W * 0.44) + '" cy="' + r1(gy + 6) + '" rx="' + r1(W * 0.07) + '" ry="' + r1(ph ? 7 : 9) + '"/><path class="fx-breathe" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" d="M' + r1(W * 0.4) + ' ' + r1(gy + 4) + 'h' + r1(W * 0.04) + 'M' + r1(W * 0.43) + ' ' + r1(gy + 9) + 'h' + r1(W * 0.05) + '"/>');
+        var rv = 'M' + r1(W * 0.5) + ' ' + r1(gy + 6) + ' C' + r1(W * 0.53) + ' ' + r1(gy + 4) + ' ' + r1(cx - 10) + ' ' + r1(gy + 2) + ' ' + r1(cx + 10) + ' ' + r1(sea + 2);
+        out.push('<path class="cyv-river" d="' + rv + '"/><path class="fx-flow cyv-run" style="--fx-x:-20px;--fx-d:.9s" d="' + rv + '"/>');
+        // rain over the land and vapor rising from the sea
+        out.push('<path class="fx-flow cyv-rainv" style="--fx-x:-18px;--fx-d:.6s" d="' + [0, 1, 2, 3, 4, 5].map(function(q){ return 'M' + r1(W * 0.29 + q * 11) + ' ' + r1(H * 0.16) + 'l-5 ' + r1(gy - H * 0.2); }).join('') + '"/>');
+        out.push([0, 1, 2, 3, 4, 5].map(function(q){ var vx = cx + (W - cx) * (0.16 + 0.15 * q); return '<path class="fx-rise" style="--fx-d:4s;--fx-l:-' + (q * 0.7).toFixed(1) + 's;--fx-x:' + r1(-H * 0.16) + 'px;--fx-o:.75" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M' + r1(vx) + ' ' + r1(sea - 6) + 'q-5 -7 0 -14t0 -14"/>'; }).join(''));
         // the cone of depression: flat at rest, deeper at the well with every year of pumping (review M7, 2026-12-20).
         // A quadratic's middle sits halfway to its control point, so the control point is twice the dip down.
         var aq = H * 0.76, dip = CY.waterTableDip(TS().on ? TS().year : 0, (H * 0.92 - aq) * 0.7), table = aq + 2 * dip;
@@ -599,9 +620,10 @@
     function drawActor(){
       var b = actorBox(), x = b[0], y = b[1], w = b[2], h = b[3], on = TS().on, cy = st.cy, o = [];
       if(cy === 'carbon'){
-        o.push('<rect class="cyv-bldg" x="' + r1(x) + '" y="' + r1(y + h * 0.45) + '" width="' + r1(w * 0.7) + '" height="' + r1(h * 0.55) + '"/><rect class="cyv-bldg2" x="' + r1(x + w * 0.72) + '" y="' + r1(y + h * 0.1) + '" width="' + r1(w * 0.16) + '" height="' + r1(h * 0.9) + '"/>');
-        for(var wi = 0; wi < 3; wi++) o.push('<rect class="cyv-win" x="' + r1(x + 4 + wi * w * 0.2) + '" y="' + r1(y + h * 0.6) + '" width="' + r1(w * 0.1) + '" height="' + r1(h * 0.1) + '"/>');
-        if(on) for(var sm = 0; sm < 4; sm++) o.push('<circle class="cyv-smoke" cx="' + r1(x + w * 0.8 + sm * 6) + '" cy="' + r1(y + h * 0.05 - sm * 9) + '" r="' + r1(5 + sm * 2.5) + '"/>');
+        var U = function(sx, sy, d, f){ return '<path fill="' + f + '" d="' + d.replace(/(-?[\d.]+) (-?[\d.]+)/g, function(m, a, b){ return r1(x + a * w / 56) + ' ' + r1(y + b * h / 66); }) + '"/>'; };
+        o.push(U(0, 0, 'M36 66L38.5 6L47.5 6L50 66Z', '#A9B3BC') + U(0, 0, 'M44 66L43.6 6L47.5 6L50 66Z', '#7F8B96') + U(0, 0, 'M38.4 9L47.7 9L47.9 14L38.2 14ZM38 20L48.1 20L48.3 25L37.8 25Z', '#D2503A') +
+          U(0, 0, 'M0 66L0 38L12 30L12 38L24 30L24 38L36 30L36 66Z', '#8F9BA6') + U(0, 0, 'M0 66L0 58L36 58L36 66Z', '#6B7782') + U(0, 0, 'M4 44L10 44L10 52L4 52ZM15 44L21 44L21 52L15 52ZM26 44L32 44L32 52L26 52Z', on ? '#FFD25A' : '#C9D6E0'));
+        if(on) for(var sm = 0; sm < 6; sm++) o.push('<circle class="fx-rise cyv-smoke" style="--fx-d:4.2s;--fx-l:-' + (sm * 0.7).toFixed(1) + 's;--fx-x:' + r1(-h * 0.8) + 'px;--fx-o:.75" cx="' + r1(x + w * 0.77 + (sm % 3) * 4) + '" cy="' + r1(y + h * 0.04) + '" r="' + r1(5 + (sm % 3) * 3) + '"/>');
       } else if(cy === 'nitrogen'){
         o.push('<path class="cyv-sack" d="M' + r1(x + 4) + ' ' + r1(y + h) + ' L' + r1(x + 2) + ' ' + r1(y + 10) + ' Q' + r1(x + w / 2) + ' ' + r1(y + 2) + ' ' + r1(x + w - 2) + ' ' + r1(y + 10) + ' L' + r1(x + w - 4) + ' ' + r1(y + h) + 'Z"/><rect class="cyv-sackl" x="' + r1(x + 7) + '" y="' + r1(y + h * 0.42) + '" width="' + r1(w - 14) + '" height="' + r1(h * 0.24) + '" rx="2"/>');
         o.push(T_(x + w / 2, y + h * 0.42 + h * 0.18, 'N', 'cyv-sackt', 'middle', 11.5));
@@ -687,6 +709,8 @@
         var c = curve(p), cls = 'cyv-flow', isOpt = opts.indexOf(p) > -1, inTrail = trail.indexOf(p.id) > -1;
         if(p.human) cls += ' is-human'; else if(isOpt) cls += ' is-opt'; else if(inTrail) cls += ' is-trail';
         net.push('<path class="' + cls + '" data-p="' + p.id + '" d="' + c.d + '" style="stroke-width:' + r1(p.human || isOpt ? Math.max(3, widthOf(p)) : inTrail ? 2.6 : 1.6) + 'px" marker-end="url(#' + (p.human ? 'cyv-ah-h' : isOpt ? 'cyv-ah-on' : 'cyv-ah') + ')"/>');
+        // what moves, moving: light beads run along the paths that can carry the atom on
+        if(isOpt || (p.human && t.on)) net.push('<path class="fx-flow cyv-pulse" style="--fx-x:-18px;--fx-d:1.1s;stroke-width:' + r1(Math.max(1.8, widthOf(p) * 0.45)) + 'px" d="' + c.d + '"/>');
         if(p.human && t.on){ for(var k = 0; k < 5; k++){ var pt = c.at(((t.year * 0.37 + k / 5) % 1)); net.push('<circle class="cyv-dot" cx="' + r1(pt[0]) + '" cy="' + r1(pt[1]) + '" r="3.4"/>'); } }
       });
       gNet.innerHTML = net.join('');

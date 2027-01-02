@@ -1,0 +1,66 @@
+<p>Some bromeliads hold a small pool of rainwater between their leaves, and animals live in it. A student measures five plants and counts the animal species in each pool (invented data). Wide plants seem to hold more species. How strong is the pattern?</p>
+<table class="compare">
+<thead><tr><th>Plant width (cm)</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th></tr></thead>
+<tbody><tr><th>Animal species</th><td>2</td><td>5</td><td>4</td><td>8</td><td>11</td></tr></tbody>
+</table>
+
+<h2>What the number measures</h2>
+<p>From Graphs for two variables you know how to describe a scatter plot: direction, form, strength, anything unusual. A <b>linear relationship</b> is one whose points scatter around a straight line. The <b>correlation coefficient</b>, written <i>r</i>, puts a number on the direction and the strength of such a pattern. It is also called the Pearson correlation.</p>
+<ul>
+<li><i>r</i> lies between −1 and 1.</li>
+<li>Its sign gives the direction. Positive climbs, negative falls.</li>
+<li>Its distance from 0 gives the strength. At 1 or −1 all points lie exactly on a line. Near 0 there is little or no linear pattern.</li>
+</ul>
+<figure id="fig-gallery" data-fig="correlation-gallery"><figcaption>The last cloud has a clear pattern and a correlation of 0.</figcaption></figure>
+<p>How strong is "strong"? There is no fixed rule. Some books call values beyond 0.7 strong and values under 0.3 weak. In a chemistry lab 0.9 may be poor. In a study of human behavior 0.4 may be a lot. Give the number and let the reader judge.</p>
+
+<h2>Where it comes from</h2>
+<p>Take one plant. Ask how far it is from the mean width, and how far it is from the mean number of species. Multiply the two deviations. If the plant is above both means, or below both, the product is positive. If it is above one and below the other, the product is negative. Add up the products, and you see which kind wins.</p>
+<figure id="fig-products" data-fig="correlation-products"><figcaption>The dashed lines are the means. Four plants push the sum up, and one adds nothing.</figcaption></figure>
+<p>That sum, divided by <i>n</i> − 1, is the <b>covariance</b>. It has a flaw: measure width in millimeters, and it becomes ten times larger. So divide by both standard deviations. The units cancel:</p>
+<p>$$r = \frac{\text{covariance}}{s_x s_y} = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sqrt{\sum (x - \bar{x})^2 \sum (y - \bar{y})^2}}$$</p>
+<p>Some classes write the same thing with <i>z</i>-scores: $r = \frac{\sum z_x z_y}{n - 1}$. All three forms give the same number.</p>
+
+<div class="worked">
+<p><b>Worked problem: the bromeliads.</b> Find <i>r</i> for the five plants.</p>
+<p><b>1. Means.</b> $\bar{x} = 40$ cm and $\bar{y} = 6$ species.</p>
+<p><b>2. Deviations of <i>x</i>.</b> −20, −10, 0, 10, 20. Their squares add up to 1000.</p>
+<p><b>3. Deviations of <i>y</i>.</b> −4, −1, −2, 2, 5. Their squares add up to $16 + 1 + 4 + 4 + 25 = 50$.</p>
+<p><b>4. Products.</b> $80 + 10 + 0 + 20 + 100 = 210$.</p>
+<p><b>5. Divide.</b> $r = \frac{210}{\sqrt{1000 \times 50}} = \frac{210}{223.6} = 0.94$.</p>
+<p><b>6. Say it.</b> In these five plants, wider plants tend to hold more species, and the points lie close to a rising line.</p>
+</div>
+
+<h2>What changes <i>r</i>, and what does not</h2>
+<table class="compare">
+<thead><tr><th>You do this</th><th>Effect on <i>r</i></th></tr></thead>
+<tbody>
+<tr><td>Change units (cm to inches)</td><td>none</td></tr>
+<tr><td>Add the same number to all values</td><td>none</td></tr>
+<tr><td>Swap the two axes</td><td>none</td></tr>
+<tr><td>Turn one scale around (time awake in place of time asleep)</td><td>the sign flips, the size stays</td></tr>
+<tr><td>Add one far outlier</td><td>can change it a great deal</td></tr>
+</tbody>
+</table>
+<p>A mean is pulled by outliers, and so is <i>r</i>, since it is built from means and deviations.</p>
+
+<div class="worked">
+<p><b>Worked problem: from a summary.</b> In 25 goats, the covariance between age (years) and horn length (cm) is 9.6. The standard deviations are 2.0 years and 6.0 cm. Find <i>r</i>. What is it if age is given in months?</p>
+<p><b>1. Divide.</b> $r = \frac{9.6}{2.0 \times 6.0} = 0.80$.</p>
+<p><b>2. Months.</b> The covariance becomes $9.6 \times 12 = 115.2$, and the standard deviation of age becomes 24 months.</p>
+<p><b>3. Divide again.</b> $r = \frac{115.2}{24 \times 6.0} = 0.80$. Nothing has changed.</p>
+</div>
+
+<h2>What <i>r</i> cannot see</h2>
+<p><b>Curves.</b> Bees visit few flowers when it is cold, many when it is mild and few when it is hot. The rise and the fall cancel, and <i>r</i> can be 0. So a value near 0 does not mean "no relationship". It means "no linear relationship".</p>
+<p><b>Steepness.</b> Points exactly on a gentle slope have <i>r</i> = 1, and so do points exactly on a steep one. To say how much <i>y</i> changes for each unit of <i>x</i>, you need the line itself, which is the subject of the next chapter.</p>
+<p><b>Causes.</b> Wide bromeliads may also be older, or stand in wetter places. As in Confounding and cause, an association can have several explanations, and <i>r</i> does not choose between them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading <i>r</i> as a percent.</b> 0.94 does not mean 94% of anything.</li>
+<li><b>Calling −0.8 weaker than 0.3.</b> Compare distances from 0.</li>
+<li><b>Losing a minus sign</b> in the products of deviations.</li>
+<li><b>Using <i>r</i> with categories.</b> A correlation between blood type and weight has no meaning.</li>
+<li><b>Skipping the plot.</b> Very different clouds can share one value of <i>r</i>.</li>
+</ul>

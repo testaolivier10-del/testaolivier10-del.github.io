@@ -1,0 +1,235 @@
+{
+ "id": "frq-gliders-in-forest-strips",
+ "type": "problem",
+ "points": 10,
+ "title": "Gliders in four strips of forest",
+ "units": [
+  "drift-gene-flow"
+ ],
+ "topics": [
+  "effective-population-size",
+  "bottlenecks-founders",
+  "gene-flow"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Gliders in four strips of forest",
+  "invented": true,
+  "text": "Gliders are small tree mammals that do not cross open fields. A forest was cut into strips 60 years ago. One generation takes 3 years. All strips had the same gene pool at the start, with a heterozygosity of 0.64 and 9.0 alleles per gene. The large reserve nearby still has those values.",
+  "table": {
+   "caption": "Gliders in the strips (invented data for practice)",
+   "cols": [
+    "Strip",
+    "Breeding males",
+    "Breeding females",
+    "Heterozygosity today",
+    "Alleles per gene today"
+   ],
+   "rows": [
+    [
+     "A",
+     "4",
+     "16",
+     "?",
+     "3.7"
+    ],
+    [
+     "B",
+     "12",
+     "20",
+     "0.33",
+     "4.1"
+    ],
+    [
+     "C",
+     "40",
+     "45",
+     "0.57",
+     "7.0"
+    ],
+    [
+     "D",
+     "10",
+     "30",
+     "0.43",
+     "4.6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the effective size in strip A from the numbers of breeding males and females.",
+   "rubric": [
+    {
+     "point": "It uses $\\frac{4 N_m N_f}{N_m + N_f}$ with 4 and 16.",
+     "accept": [
+      "4 times 4 times 16 over 20"
+     ]
+    },
+    {
+     "point": "The result is 12.8.",
+     "accept": [
+      "about 13"
+     ]
+    }
+   ],
+   "sample": "$N_e = \\frac{4 \\times 4 \\times 16}{4 + 16} = \\frac{256}{20} = 12.8$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "effectiveN",
+      "args": [
+       4,
+       16
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 20,
+       "why": "That is the number of breeders. The few males limit the effective size."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Predict the heterozygosity of strip A today, if its effective size has been 12.8 since the forest was cut.",
+   "rubric": [
+    {
+     "point": "60 years are 20 generations, and each keeps $1 - \\frac{1}{25.6}$.",
+     "accept": [
+      "share kept 0.961 per generation"
+     ]
+    },
+    {
+     "point": "$0.64 \\times 0.961^{20} = 0.29$.",
+     "accept": [
+      "0.28 to 0.30"
+     ]
+    }
+   ],
+   "sample": "60 years make 20 generations. Each keeps $1 - \\frac{1}{2 \\times 12.8} = 0.961$ of the heterozygosity. $0.961^{20} = 0.45$, and $0.64 \\times 0.45 = 0.29$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "driftHet",
+      "args": [
+       0.64,
+       12.8,
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.012,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.64,
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             1,
+             {
+              "fn": "div",
+              "args": [
+               1,
+               25.6
+              ]
+             }
+            ]
+           },
+           60
+          ]
+         }
+        ]
+       },
+       "why": "60 is the number of years. One generation takes 3 years."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Strip D has lost about a third of its heterozygosity but about half of its alleles. Explain the difference.",
+   "rubric": [
+    {
+     "point": "Many of the lost alleles were rare, and rare alleles are easily lost in a small sample.",
+     "accept": [
+      "drift removes rare alleles first"
+     ]
+    },
+    {
+     "point": "Rare alleles add little to heterozygosity, so it falls more slowly.",
+     "accept": [
+      "heterozygosity depends on common alleles"
+     ]
+    }
+   ],
+   "sample": "Drift removes rare alleles first, because few of the parents carry them. Those alleles added very little to heterozygosity, since that depends mostly on the common ones."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A manager plans to move 2 gliders from the reserve into strip A in each generation. Give one reason why so few can have a large effect, and one risk.",
+   "rubric": [
+    {
+     "point": "Two among about 20 breeders are a high migration rate, about 10%, and they bring back lost alleles and cover harmful recessives.",
+     "accept": [
+      "m is a share, so a few matter in a small population",
+      "genetic rescue"
+     ]
+    },
+    {
+     "point": "A sound risk, such as alleles that fit local conditions poorly, disease, or a stop of the program after which drift goes on.",
+     "accept": [
+      "newcomers may carry disease",
+      "loss of local adaptation"
+     ]
+    }
+   ],
+   "sample": "Two newcomers among about 20 breeders make a migration rate near 10% per generation. They bring back lost alleles and hide harmful recessive ones. A risk is that they bring a disease, or alleles that do poorly in the strip."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "How would you test whether low genetic variation, and not poor food in the small strips, lowers the survival of young gliders?",
+   "rubric": [
+    {
+     "point": "A sound comparison within the same strip or with equal food, such as young with a parent from the reserve against young of two local parents.",
+     "accept": [
+      "feed some strips and move gliders into others"
+     ]
+    },
+    {
+     "point": "It says which result would point to genes: young with a reserve parent survive better under the same conditions.",
+     "accept": [
+      "no gain from extra food but a gain from new genes"
+     ]
+    }
+   ],
+   "sample": "Move a few gliders into strips A and D. In the same strips and years, compare young with one parent from the reserve and young of two local parents. If the first group survives better, genes are a cause, because both groups had the same food."
+  }
+ ]
+}

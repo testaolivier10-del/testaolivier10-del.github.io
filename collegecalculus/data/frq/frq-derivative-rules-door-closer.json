@@ -1,0 +1,170 @@
+{
+ "id": "frq-derivative-rules-door-closer",
+ "type": "problem",
+ "points": 10,
+ "title": "A door that closes by itself",
+ "units": [
+  "derivative-rules"
+ ],
+ "topics": [
+  "higher-derivatives",
+  "chain-rule",
+  "product-rule"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Angle of a closing door",
+  "invented": true,
+  "text": "A door with a closer is held open and let go at $t = 0$. The model gives its angle $\\theta(t) = 80(1 + 2t)e^{-2t}$ in degrees, $t$ seconds later. The door is shut at 0 degrees.",
+  "table": {
+   "caption": "The model, rounded to one decimal (invented for practice)",
+   "cols": [
+    "$t$ (s)",
+    "0",
+    "0.5",
+    "1",
+    "2",
+    "3"
+   ],
+   "rows": [
+    [
+     "$\\theta(t)$ (degrees)",
+     "80.0",
+     "58.9",
+     "32.5",
+     "7.3",
+     "1.4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Show that $\\theta'(t) = -320te^{-2t}$.",
+   "rubric": [
+    {
+     "point": "Uses the product rule with both terms.",
+     "accept": [
+      "f'g + fg' for 80(1 + 2t) and the exponential"
+     ]
+    },
+    {
+     "point": "Uses the chain rule: $(e^{-2t})' = -2e^{-2t}$.",
+     "accept": [
+      "factor −2 shown"
+     ]
+    },
+    {
+     "point": "Combines $160e^{-2t} - 160(1 + 2t)e^{-2t}$ into $-320te^{-2t}$.",
+     "accept": [
+      "correct algebra to the stated result"
+     ]
+    }
+   ],
+   "sample": "$\\theta'(t) = 160e^{-2t} + 80(1 + 2t) \\cdot (-2)e^{-2t} = 160e^{-2t} - 160e^{-2t} - 320te^{-2t} = -320te^{-2t}$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What do the values $\\theta'(0) = 0$ and $\\theta'(t) \\lt 0$ for $t \\gt 0$ say about the door?",
+   "rubric": [
+    {
+     "point": "At the moment it is let go, the door is not moving yet.",
+     "accept": [
+      "starts from rest"
+     ]
+    },
+    {
+     "point": "After that the angle gets smaller all the time, so the door keeps closing and does not swing back.",
+     "accept": [
+      "closes without swinging back"
+     ]
+    }
+   ],
+   "sample": "The door starts from rest, since $\\theta'(0) = 0$. For each later time the angle is falling, so the door closes the whole time and never swings back."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find $\\theta''(t)$ and the time at which the door moves fastest. How fast is that, in degrees per second?",
+   "rubric": [
+    {
+     "point": "$\\theta''(t) = 320(2t - 1)e^{-2t}$.",
+     "accept": [
+      "−320e^(−2t) + 640te^(−2t)"
+     ]
+    },
+    {
+     "point": "$\\theta'' = 0$ at $t = 0.5$ s, and the sign changes there from negative to positive.",
+     "accept": [
+      "t = 0.5 with a sign change or another reason"
+     ]
+    },
+    {
+     "point": "The speed is $|\\theta'(0.5)| = 160e^{-1} \\approx 58.9$ degrees per second.",
+     "accept": [
+      "160/e",
+      "58.9"
+     ]
+    }
+   ],
+   "sample": "$\\theta''(t) = -320e^{-2t} + 640te^{-2t} = 320(2t - 1)e^{-2t}$. It is negative before $t = 0.5$ and positive after it, so $\\theta'$ is lowest at $t = 0.5$. There $\\theta'(0.5) = -160e^{-1} \\approx -58.9$. The door moves fastest after half a second, at about 58.9 degrees per second.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       160,
+       {
+        "fn": "exp",
+        "args": [
+         -1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "value": -58.86,
+       "why": "The question asks how fast, so give the size."
+      },
+      {
+       "value": 117.72,
+       "why": "Put $t = 0.5$ into $320t$ as well: it gives 160."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Show that $\\theta'' + 4\\theta' + 4\\theta = 0$ for each $t$.",
+   "rubric": [
+    {
+     "point": "Puts in all three: $320(2t - 1)e^{-2t} - 1280te^{-2t} + 320(1 + 2t)e^{-2t}$.",
+     "accept": [
+      "the three expressions with their factors"
+     ]
+    },
+    {
+     "point": "Collects the terms with $t$ and without $t$, and gets 0 for both.",
+     "accept": [
+      "640t − 1280t + 640t = 0 and −320 + 320 = 0"
+     ]
+    }
+   ],
+   "sample": "$\\theta'' + 4\\theta' + 4\\theta = e^{-2t}\\left(640t - 320 - 1280t + 320 + 640t\\right) = e^{-2t} \\cdot 0 = 0$ for each $t$."
+  }
+ ]
+}

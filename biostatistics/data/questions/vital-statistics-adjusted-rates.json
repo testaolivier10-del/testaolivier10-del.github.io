@@ -1,0 +1,846 @@
+{
+ "stimuli": {
+  "vital-statistics-adjusted-rates-s1": {
+   "kind": "quantitative",
+   "title": "Births and deaths in the United States, 2023",
+   "text": "These are official counts for one year.",
+   "source": "National Center for Health Statistics (Data Briefs 507 and 521 and the 2023 maternal mortality report); population from the U.S. Census Bureau, 2023 estimates",
+   "table": {
+    "caption": "United States, 2023",
+    "cols": [
+     "Quantity",
+     "Count"
+    ],
+    "rows": [
+     [
+      "Resident population, July 1",
+      "334,914,895"
+     ],
+     [
+      "Live births",
+      "3,596,017"
+     ],
+     [
+      "Deaths, all ages",
+      "3,090,964"
+     ],
+     [
+      "Deaths before the first birthday",
+      "20,145"
+     ],
+     [
+      "Maternal deaths",
+      "669"
+     ]
+    ]
+   }
+  },
+  "vital-statistics-adjusted-rates-s2": {
+   "kind": "quantitative",
+   "title": "Two towns with different ages",
+   "text": "Both towns kept complete records for one year.",
+   "invented": true,
+   "table": {
+    "caption": "Population and deaths by age (invented data for practice)",
+    "cols": [
+     "Age",
+     "Lakeside: people",
+     "Lakeside: deaths",
+     "Millbrook: people",
+     "Millbrook: deaths"
+    ],
+    "rows": [
+     [
+      "Under 40",
+      "10,000",
+      "10",
+      "40,000",
+      "60"
+     ],
+     [
+      "40 to 69",
+      "20,000",
+      "100",
+      "15,000",
+      "90"
+     ],
+     [
+      "70 and over",
+      "20,000",
+      "1,000",
+      "5,000",
+      "300"
+     ],
+     [
+      "All ages",
+      "50,000",
+      "1,110",
+      "60,000",
+      "450"
+     ]
+    ]
+   }
+  },
+  "vital-statistics-adjusted-rates-s3": {
+   "kind": "quantitative",
+   "title": "The crew of a ferry company",
+   "text": "A study follows ferry workers for years and compares their deaths with national death rates. During the study, 34 workers died.",
+   "invented": true,
+   "table": {
+    "caption": "Ferry workers and national rates (invented data for practice)",
+    "cols": [
+     "Age",
+     "Person-years of the workers",
+     "National death rate per 1,000 person-years"
+    ],
+    "rows": [
+     [
+      "25 to 44",
+      "4,000",
+      "1"
+     ],
+     [
+      "45 to 64",
+      "3,000",
+      "6"
+     ],
+     [
+      "65 and over",
+      "500",
+      "36"
+     ]
+    ]
+   }
+  },
+  "vital-statistics-adjusted-rates-s4": {
+   "kind": "quantitative",
+   "title": "Two infections in one county",
+   "text": "A county of 20,000 people has two infections in one year.",
+   "invented": true,
+   "table": {
+    "caption": "Cases and deaths (invented data for practice)",
+    "cols": [
+     "Infection",
+     "Cases",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "Fever X",
+      "250",
+      "5"
+     ],
+     [
+      "Fever Y",
+      "10",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-vital-statistics-adjusted-rates-1",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a crude death rate?",
+   "options": [
+    "All deaths in a year divided by the whole population",
+    "Deaths in one age group divided by the deaths at any age",
+    "Deaths from one disease divided by the people who have that disease",
+    "A rough guess that is used when the records are not complete"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A crude rate is accurate. It is just silent about how old the people are.",
+    "options": [
+     "Right: usually written per 1,000 or per 100,000 people.",
+     "That is a share of deaths, not a rate for a population.",
+     "That is case fatality.",
+     "Crude does not mean rough. It means not adjusted for age."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-2",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the infant mortality rate, in deaths per 1,000 live births?",
+   "stimulus": "vital-statistics-adjusted-rates-s1",
+   "why": {
+    "correct": "$\\frac{20145}{3596017} \\times 1000 = 5.6$ per 1,000 live births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      20145,
+      3596017,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "rate",
+       "args": [
+        20145,
+        334914895,
+        1000
+       ]
+      },
+      "why": "You divided by the whole population. An infant death can only happen to a baby that was born, so divide by live births."
+     },
+     {
+      "from": {
+       "fn": "rate",
+       "args": [
+        20145,
+        3090964,
+        1000
+       ]
+      },
+      "why": "That is the share of all deaths that were infants. Divide by live births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-3",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the crude death rate, in deaths per 100,000 people?",
+   "stimulus": "vital-statistics-adjusted-rates-s1",
+   "why": {
+    "correct": "$\\frac{3090964}{334914895} \\times 100000 = 923$ per 100,000, a little under 1% of the people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      3090964,
+      334914895,
+      100000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "rate",
+       "args": [
+        3090964,
+        334914895,
+        1000
+       ]
+      },
+      "why": "That is per 1,000. Multiply by 100,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-4",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "There were 54.5 births per 1,000 women aged 15 to 44 (the general fertility rate). About how many million women were in that age group?",
+   "stimulus": "vital-statistics-adjusted-rates-s1",
+   "why": {
+    "correct": "If 54.5 births go with 1,000 women, then 3,596,017 births go with $\\frac{3596017}{54.5} \\times 1000 = 66$ million women."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3596017,
+          54.5
+         ]
+        },
+        1000
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3596017,
+          54.5
+         ]
+        },
+        1000000
+       ]
+      },
+      "why": "You multiplied. Check the size: there cannot be fewer births per woman and also more births than women."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-5",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Maternal deaths are usually given per 100,000 live births: here, 18.6. Why are live births used on the bottom?",
+   "stimulus": "vital-statistics-adjusted-rates-s1",
+   "options": [
+    "Each maternal death is matched to a baby that also died",
+    "It makes the number small enough to print on one line",
+    "Births stand in for the number of pregnancies",
+    "Women who give birth twice in a year are counted once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Since the top is not a part of the bottom, some call it a maternal mortality ratio. The number is the same.",
+    "options": [
+     "Most of these babies live. The two are not matched.",
+     "The choice of 100,000 sets the size of the number, not the choice of births.",
+     "Right: pregnancies are the real group at risk, but nobody counts all of them. Births are counted well.",
+     "They are counted twice, once for each birth."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-6",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the crude death rate of Lakeside, per 1,000 people?",
+   "stimulus": "vital-statistics-adjusted-rates-s2",
+   "why": {
+    "correct": "$\\frac{1110}{50000} \\times 1000 = 22.2$ per 1,000. For Millbrook it is 7.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      1110,
+      50000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "rate",
+       "args": [
+        1000,
+        50000,
+        1000
+       ]
+      },
+      "why": "You used only the deaths at 70 and over. A crude rate uses all deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-7",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the death rate among people aged 70 and over in Millbrook, per 1,000?",
+   "stimulus": "vital-statistics-adjusted-rates-s2",
+   "why": {
+    "correct": "$\\frac{300}{5000} \\times 1000 = 60$ per 1,000. In Lakeside it is 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      300,
+      5000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "rate",
+       "args": [
+        300,
+        60000,
+        1000
+       ]
+      },
+      "why": "An age-specific rate divides by the people of that age, 5,000, not by the whole town."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-8",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Use a standard population with 50% under 40, 35% aged 40 to 69 and 15% aged 70 and over. Write the setup for the age-adjusted death rate of Lakeside per 1,000. Then give its value.",
+   "stimulus": "vital-statistics-adjusted-rates-s2",
+   "why": {
+    "correct": "Rates per 1,000 by age are 1, 5 and 50. So $0.50 \\times 1 + 0.35 \\times 5 + 0.15 \\times 50 = 9.75$ per 1,000."
+   },
+   "setup": {
+    "answer": "0.50 * 1 + 0.35 * 5 + 0.15 * 50",
+    "mistakes": [
+     {
+      "expr": "0.20 * 1 + 0.40 * 5 + 0.40 * 50",
+      "why": "Those are the age shares of Lakeside itself, and they give back the crude rate. Use the standard shares."
+     },
+     {
+      "expr": "(1 + 5 + 50) / 3",
+      "why": "That gives each age group the same weight. Use the shares of the standard population."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         1
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.35,
+         5
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.15,
+         50
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-9",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With the same standard, Millbrook has an adjusted rate of 11.85 per 1,000. What do the numbers say?",
+   "stimulus": "vital-statistics-adjusted-rates-s2",
+   "options": [
+    "Lakeside has the higher death rate at each age",
+    "Lakeside is more dangerous, since its crude rate is higher",
+    "The adjusted rates are wrong, since they reverse the order",
+    "At equal ages, death rates are lower in Lakeside"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The crude rates answer \"how many die?\" The adjusted rates answer \"how do the towns compare at the same ages?\"",
+    "options": [
+     "Look at the rows: Lakeside is lower in all three age groups.",
+     "The crude rate is higher because 40% of its people are 70 or over.",
+     "They reverse it because age was hiding the comparison.",
+     "Right: 9.75 against 11.85, and it is lower in each age group too."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-10",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many deaths would you expect in this group at the national rates?",
+   "stimulus": "vital-statistics-adjusted-rates-s3",
+   "why": {
+    "correct": "Go row by row: $4 \\times 1 + 3 \\times 6 + 0.5 \\times 36 = 4 + 18 + 18 = 40$ deaths."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        6
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7.5,
+        {
+         "fn": "div",
+         "args": [
+          43,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "You averaged the three rates. Each age group needs its own rate times its own person-years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-11",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standardized mortality ratio?",
+   "stimulus": "vital-statistics-adjusted-rates-s3",
+   "why": {
+    "correct": "$\\frac{34}{40} = 0.85$. The workers had 85% of the deaths expected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      34,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        34
+       ]
+      },
+      "why": "Put observed deaths on top and expected deaths on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-12",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone concludes that ferry work protects health. What is the best objection?",
+   "stimulus": "vital-statistics-adjusted-rates-s3",
+   "options": [
+    "The ratio should have been worked out from crude death rates",
+    "People who are too ill to work are counted in the nation, but not in the crew",
+    "A ratio below 1 shows that the work is harmful to the crew",
+    "The study should have used more age groups above 65"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called the healthy worker effect. Adjusting for age does not adjust for health.",
+    "options": [
+     "Crude rates would ignore that the workers have different ages from the nation.",
+     "Right: people with jobs are healthier on average, so ratios a little below 1 are common.",
+     "Below 1 means fewer deaths than expected.",
+     "That could refine the number a little. It does not explain a whole healthy workforce."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-13",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the case fatality of fever Y? Give a proportion or a percent.",
+   "stimulus": "vital-statistics-adjusted-rates-s4",
+   "why": {
+    "correct": "$\\frac{4}{10} = 0.40$. Of the people who caught it, 40% died."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      10
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        20000
+       ]
+      },
+      "why": "That is the death rate in the county. Case fatality divides by the people who have the disease."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-14",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the death rate from fever X in the county, per 100,000 people?",
+   "stimulus": "vital-statistics-adjusted-rates-s4",
+   "why": {
+    "correct": "$\\frac{5}{20000} \\times 100000 = 25$ per 100,000. A death rate from one cause divides by everyone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      5,
+      20000,
+      100000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          100
+         ]
+        },
+        250
+       ]
+      },
+      "why": "That is the case fatality in percent, 2%. The question asks for deaths in the whole county."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-15",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can fever Y be the deadlier infection and yet kill fewer people here?",
+   "stimulus": "vital-statistics-adjusted-rates-s4",
+   "options": [
+    "Few people catch it, so its high case fatality adds up to few deaths",
+    "Case fatality goes down when a population has more people in it",
+    "Its deaths are counted per case, so some of them are left out",
+    "The people who had fever X were older than the people with fever Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Deaths = cases × case fatality. A mild disease that spreads widely can kill more people than a severe one that is rare.",
+    "options": [
+     "Right: 40% of 10 people is 4 deaths. 2% of 250 people is 5.",
+     "It depends on the cases. The size of the county does not enter.",
+     "No death is left out. The table lists all of them.",
+     "The table says nothing about age, and this would not explain the pattern."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-16",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which comparisons is an age-adjusted rate the right tool? Select all that apply.",
+   "options": [
+    "Is the cancer death rate higher in one state than in a state with younger people?",
+    "How many hospice places does a county need next year?",
+    "What is the death rate among people aged 20 to 29 in one city?",
+    "Have heart disease deaths fallen since 1980 in a country that has grown older?"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Adjust when you compare groups with different ages. Do not adjust when you need to know what really happens in one place.",
+    "options": [
+     "Right: cancer deaths rise steeply with age, and the ages differ.",
+     "That depends on the real number of deaths, so use the crude rate or the count.",
+     "That is an age-specific rate already.",
+     "Right: the age mix changed between the two years."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-17",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An agency changes its standard population from a young one to an old one. What happens to age-adjusted death rates?",
+   "options": [
+    "They stay the same, because the real deaths have not changed",
+    "They fall, because older people get less weight",
+    "They rise, because the high rates of older people get more weight",
+    "They turn into crude rates, because both use the whole population"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So never compare two adjusted rates that used different standards.",
+    "options": [
+     "The weights changed, so the weighted averages change.",
+     "An older standard gives the old age groups more weight.",
+     "Right: an adjusted rate has no meaning alone. It is for comparing rates made with the same standard.",
+     "That happens just when the standard has the same ages as the place itself."
+    ]
+   }
+  },
+  {
+   "id": "bst-vital-statistics-adjusted-rates-18",
+   "unit": "rates-risk-screening",
+   "topic": "vital-statistics-adjusted-rates",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a year, a town of 40,000 people has 500 births, 360 deaths and 3 deaths of infants. Complete the statement.",
+   "why": {
+    "correct": "Each rate has its own bottom number. Ask who could have had the event."
+   },
+   "specific": {
+    "frame": "The crude birth rate is ___ per 1,000 people. The crude death rate is ___ per 1,000 people. The infant mortality rate is ___ per 1,000 live births.",
+    "slots": {
+     "a": {
+      "label": "Birth rate",
+      "options": [
+       "12.5",
+       "80"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You divided people by births. Divide 500 by 40 thousand people."
+      }
+     },
+     "b": {
+      "label": "Death rate",
+      "options": [
+       "9",
+       "720"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That compares deaths with births. Divide by the people."
+      }
+     },
+     "c": {
+      "label": "Infant mortality",
+      "options": [
+       "6",
+       "0.075",
+       "8.3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Divide the 3 deaths by 500 births, not by 40,000 people.",
+       "2": "That is per 1,000 deaths. Use live births."
+      }
+     }
+    },
+    "model": "The crude birth rate is 12.5 per 1,000 people. The crude death rate is 9 per 1,000 people. The infant mortality rate is 6 per 1,000 live births."
+   }
+  }
+ ]
+}

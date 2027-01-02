@@ -1,0 +1,71 @@
+{
+ "topic": "predator-prey-stability",
+ "hook": "In the 1950s Carl Huffaker put two kinds of mites on oranges in a tray. One eats oranges. The other eats the first. Time after time, the predators found all the prey, and then both were gone. He kept changing the tray until, at last, the two went on for months. What had he added?",
+ "prereq": [
+  {
+   "q": "Without a carrying capacity, what do Lotka-Volterra cycles do after a disturbance?",
+   "options": [
+    "Stay at a new size",
+    "Return to the old size",
+    "Stop"
+   ],
+   "correct": 0,
+   "why": "They are neutral cycles: nothing pulls them back.",
+   "review": "lotka-volterra-predation"
+  },
+  {
+   "q": "What happens to the share of prey eaten when a Type II predator is nearly full and prey increase?",
+   "options": [
+    "It falls",
+    "It rises",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The predator cannot keep up, so each prey is safer.",
+   "review": "functional-response"
+  }
+ ],
+ "figure": {
+  "figure": "predator-prey-huffaker",
+  "caption": "Huffaker's idea, simplified. The real tray had 120 oranges and small posts from which prey mites could float away on threads."
+ },
+ "chain": [
+  {
+   "cause": "Prey have a place to hide or a way to escape",
+   "effect": "some survive even when predators are many"
+  },
+  {
+   "cause": "The predators run short of prey they can reach",
+   "effect": "their number falls before the prey are gone"
+  },
+  {
+   "cause": "The hidden prey breed",
+   "effect": "the prey recover, and so do the predators"
+  },
+  {
+   "cause": "Take the hiding places away",
+   "effect": "both can die out"
+  }
+ ],
+ "ideas": [
+  "Refuges, prey crowding and predator interference steady a pair.",
+  "Long handling times and rich food for the prey upset it.",
+  "Hump rule: predator isocline right of the hump, steady. Left of the hump, cycles.",
+  "Hares and lynx cycle for more than one reason: predators, food and their combination."
+ ],
+ "misconception": {
+  "wrong": "Feeding the prey always makes a predator-prey system safer.",
+  "right": "More food raises <i>K</i>. In the model this can turn a steady balance into swings that come close to zero."
+ },
+ "check": [
+  "eco-predator-prey-stability-2",
+  "eco-predator-prey-stability-3",
+  "eco-predator-prey-stability-4",
+  "eco-predator-prey-stability-5",
+  "eco-predator-prey-stability-8",
+  "eco-predator-prey-stability-9",
+  "eco-predator-prey-stability-13",
+  "eco-predator-prey-stability-15"
+ ],
+ "summary": "Real predators and prey are steadier than the simplest models, and sometimes wilder. Hiding places, crowding of the prey and interference among predators dampen the swings. A predator that fills up, together with rich food for the prey, makes them larger: the paradox of enrichment. Long field experiments on snowshoe hares show that predators and food act together in the ten year cycle."
+}

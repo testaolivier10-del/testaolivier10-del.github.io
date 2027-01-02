@@ -1,0 +1,1071 @@
+{
+ "stimuli": {
+  "fields-from-currents-s1": {
+   "kind": "quantitative",
+   "title": "Measuring the field near a cable",
+   "text": "A sensor measures the magnetic field at several distances from the center of a long straight cable that carries a steady current. The field of the Earth has been subtracted.",
+   "invented": true,
+   "table": {
+    "caption": "Measuring the field near a cable (invented data for practice)",
+    "cols": [
+     "Distance (cm)",
+     "Field (μT)"
+    ],
+    "rows": [
+     [
+      "2.0",
+      "150"
+     ],
+     [
+      "4.0",
+      "75"
+     ],
+     [
+      "6.0",
+      "50"
+     ],
+     [
+      "10.0",
+      "30"
+     ]
+    ]
+   }
+  },
+  "fields-from-currents-s2": {
+   "kind": "visual",
+   "title": "Two parallel wires",
+   "text": "Two long wires run at right angles to the page, 10 cm apart. Both currents come out of the page. M is the point halfway between them. Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "invented": true,
+   "figure": "fields-from-currents-pair"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-fields-from-currents-1",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A compass lies under a wire. When a strong current is switched on in the wire, the needle turns. What does this show?",
+   "options": [
+    "An electric current makes a magnetic field",
+    "The wire has become electrically charged",
+    "The copper has become a ferromagnetic metal",
+    "Electric charge flows from the wire to the needle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Until then, electricity and magnetism had been two separate subjects.",
+    "options": [
+     "Right: Hans Christian Ørsted reported this in 1820.",
+     "A charged wire would not turn a compass, and this wire stays neutral.",
+     "Copper does not. The effect ends when the current ends.",
+     "Nothing flows across. The field reaches through the air."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-2",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the field depend on the distance?",
+   "stimulus": "fields-from-currents-s1",
+   "options": [
+    "Distance squared times field is constant, so <i>B</i> goes as 1/<i>r</i><sup>2</sup>",
+    "The field drops by the same amount for each centimeter",
+    "Distance times field is constant, so <i>B</i> goes as 1/<i>r</i>",
+    "The field is halved with each step of the table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Test a pattern on every row. A long wire gives 1/<i>r</i>, not 1/<i>r</i><sup>2</sup>.",
+    "options": [
+     "That gives 600 in the first row and 1200 in the second.",
+     "It drops by 75 μT over the first 2 cm and by 25 μT over the next 2 cm.",
+     "Right: every row gives 300 cm·μT.",
+     "From 4.0 to 6.0 cm it falls by a third."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-3",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What current does the cable carry, in amps? Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "stimulus": "fields-from-currents-s1",
+   "why": {
+    "correct": "$B = \\frac{\\mu_0 I}{2\\pi r}$, so $I = \\frac{2\\pi rB}{\\mu_0} = \\frac{2\\pi(0.020\\ \\text{m})(150 \\times 10^{-6}\\ \\text{T})}{4\\pi \\times 10^{-7}\\ \\text{T·m/A}} = 15$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.02
+         ]
+        },
+        0.00015
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4e-07,
+        3.141592653589793
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              3.141592653589793
+             ]
+            },
+            2.0
+           ]
+          },
+          0.00015
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4e-07,
+          3.141592653589793
+         ]
+        }
+       ]
+      },
+      "why": "The distance must be in meters: 0.020 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-4",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What field do you expect at 25 cm, in μT?",
+   "stimulus": "fields-from-currents-s1",
+   "why": {
+    "correct": "The product stays at 300 cm·μT, so $B = \\frac{300}{25} = 12$ μT."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2.0,
+            25
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That uses an inverse square. The table shows 1/<i>r</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-5",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The current is raised to 45 A. At what distance is the field now 50 μT, about as strong as the Earth’s? Answer in cm.",
+   "stimulus": "fields-from-currents-s1",
+   "why": {
+    "correct": "At 15 A the field is 50 μT at 6.0 cm. Three times the current gives the same field at three times the distance: 18 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6.0,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "A larger current reaches farther, not less far."
+     },
+     {
+      "value": 6,
+      "why": "That is the distance at 15 A. The current is now three times as large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-6",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does the field of wire 1 point at M?",
+   "stimulus": "fields-from-currents-s2",
+   "options": [
+    "Toward the bottom of the page",
+    "Toward the top of the page",
+    "To the right, away from wire 1",
+    "Out of the page, along the current"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Grip the wire with your right hand and look which way the fingers pass the point.",
+    "options": [
+     "That is the field of wire 2 there: M is to the left of that wire.",
+     "Right: thumb toward you, and the fingers curl counterclockwise. To the right of the wire they go up.",
+     "Field lines of a wire go around it, not away from it.",
+     "The field is at right angles to the current."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-7",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the size of the total field at M, in μT?",
+   "stimulus": "fields-from-currents-s2",
+   "why": {
+    "correct": "Wire 1: $\\frac{\\mu_0(30\\ \\text{A})}{2\\pi(0.050\\ \\text{m})} = 120$ μT, up. Wire 2: 80 μT, down. The total is 40 μT, up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000000.0,
+            4e-07
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          30,
+          20
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000000.0,
+              4e-07
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            30,
+            20
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.05
+         ]
+        }
+       ]
+      },
+      "why": "Between two wires with currents the same way, the two fields are opposite. Subtract."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000000.0,
+              4e-07
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            30,
+            20
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "M is 5.0 cm from each wire, not 10 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-8",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The current in wire 2 is reversed. What is the size of the field at M now, in μT?",
+   "stimulus": "fields-from-currents-s2",
+   "why": {
+    "correct": "The field of wire 2 at M turns around and now points up as well: $120 + 80 = 200$ μT."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000000.0,
+            4e-07
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          30,
+          20
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That was for currents in the same direction. Now both fields point the same way at M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-9",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the currents of the figure, what force acts on each meter of wire 2, in mN?",
+   "stimulus": "fields-from-currents-s2",
+   "why": {
+    "correct": "$\\frac{F}{L} = \\frac{\\mu_0 I_1I_2}{2\\pi d} = \\frac{(2 \\times 10^{-7}\\ \\text{T·m/A})(30\\ \\text{A})(20\\ \\text{A})}{0.10\\ \\text{m}} = 1.2 \\times 10^{-3}$ N, or 1.2 mN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000,
+              4e-07
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          30
+         ]
+        },
+        20
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mN",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1000,
+                4e-07
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            30
+           ]
+          },
+          20
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.05
+         ]
+        }
+       ]
+      },
+      "why": "The distance between the wires is 10 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-10",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How do the two wires of the figure act on each other?",
+   "stimulus": "fields-from-currents-s2",
+   "options": [
+    "They attract with equal forces",
+    "They repel with equal forces",
+    "They attract, and wire 1 feels the larger force",
+    "They repel, and wire 2 feels the larger force"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the opposite of charges: like currents attract.",
+    "options": [
+     "Right: currents the same way attract, and the two forces are a third-law pair.",
+     "That is for currents in opposite directions.",
+     "Newton’s third law makes the two forces equal, however different the currents are.",
+     "Currents the same way attract, and the two forces are equal."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-11",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wire on this page carries a current to the right. Which way does its field point just <i>above</i> the wire (toward the top of the page)?",
+   "options": [
+    "Into the page",
+    "To the right, along the wire",
+    "Toward the top of the page",
+    "Out of the page"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Grip it: thumb along the current, fingers along the field.",
+    "options": [
+     "That is the direction below the wire.",
+     "The field circles the current. It has no part along it.",
+     "The field goes around the wire, not away from it.",
+     "Right: thumb to the right, and above the wire the fingers come toward you."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-12",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The main coil of an MRI scanner has 2.0 × 10<sup>3</sup> turns for each meter and carries 600 A. What is the field inside, in T? Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$B = \\mu_0 nI = (4\\pi \\times 10^{-7}\\ \\text{T·m/A})(2.0 \\times 10^3\\ \\text{m}^{-1})(600\\ \\text{A}) = 1.5$ T. The wire is kept so cold that it has no resistance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4e-07,
+          3.141592653589793
+         ]
+        },
+        2000.0
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "T",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2e-07,
+          2000.0
+         ]
+        },
+        600
+       ]
+      },
+      "why": "A solenoid has no 2π in its equation: <i>B</i> = μ<sub>0</sub><i>nI</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-13",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A coil held against the scalp has 14 turns of radius 4.5 cm. For a moment it carries 5000 A. What is the field at its center, in T? Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$B = \\frac{\\mu_0 NI}{2R} = \\frac{(4\\pi \\times 10^{-7}\\ \\text{T·m/A})(14)(5000\\ \\text{A})}{2(0.045\\ \\text{m})} = 0.98$ T."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4e-07,
+            3.141592653589793
+           ]
+          },
+          14
+         ]
+        },
+        5000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.045
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "T",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4e-07,
+              3.141592653589793
+             ]
+            },
+            14
+           ]
+          },
+          5000
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.045
+         ]
+        }
+       ]
+      },
+      "why": "For the center of a loop there is no π below the line. That is the straight wire."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4e-07,
+            3.141592653589793
+           ]
+          },
+          5000
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.045
+         ]
+        }
+       ]
+      },
+      "why": "Each of the 14 turns adds its field."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-14",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solenoid 25 cm long must give 8.0 mT with a current of 3.0 A. How many turns does it need in all? Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$n = \\frac{B}{\\mu_0 I} = \\frac{8.0 \\times 10^{-3}\\ \\text{T}}{(4\\pi \\times 10^{-7}\\ \\text{T·m/A})(3.0\\ \\text{A})} = 2.1 \\times 10^3$ turns for each meter. Over 0.25 m that is 530 turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.008,
+        0.25
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4e-07,
+          3.141592653589793
+         ]
+        },
+        3.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.008,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4e-07,
+            3.141592653589793
+           ]
+          },
+          3.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the number for each meter. The coil is 0.25 m long."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-15",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does an iron core do in a solenoid?",
+   "options": [
+    "It carries the current better than the copper does",
+    "It keeps the field of the coil from spreading, and adds nothing",
+    "Its domains line up and add their field to the coil’s",
+    "It turns the field of the coil around"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Coil plus iron core: an electromagnet you can switch off.",
+    "options": [
+     "The current stays in the insulated wire.",
+     "It does guide the field, but its lined-up domains also add a great deal.",
+     "Right: the total can be hundreds of times as strong.",
+     "The domains line up along the field, not against it."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-16",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "You look at one end of a solenoid and see the current go around counterclockwise. Which pole is at this end?",
+   "options": [
+    "South",
+    "Neither, since a coil has no poles",
+    "North",
+    "Both, since the field is uniform inside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For loops the hand trades roles: fingers along the current, thumb along the field.",
+    "options": [
+     "For that the current would go around clockwise as you see it.",
+     "Outside, a solenoid has the same field as a bar magnet.",
+     "Right: curl the right fingers with the current, and the thumb points at you. The field comes out here.",
+     "The field leaves at one end and enters at the other."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-17",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make the field inside a long solenoid stronger? Select all that apply.",
+   "options": [
+    "A larger current",
+    "A second coil like it, joined on at the end to double the length",
+    "The same number of turns squeezed into half the length",
+    "Turns of a wider radius"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Just <i>n</i> and <i>I</i> count, and the core.",
+    "options": [
+     "Right: <i>B</i> = μ<sub>0</sub><i>nI</i>.",
+     "The number of turns for each meter stays the same.",
+     "Right: <i>n</i> doubles.",
+     "The radius is not in the equation for a long solenoid."
+    ]
+   }
+  },
+  {
+   "id": "cph-fields-from-currents-18",
+   "unit": "magnetism",
+   "topic": "fields-from-currents",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bolt of lightning carries 30,000 A. Write the setup for its magnetic field in teslas at a distance of 20 m, treating it as a long straight wire. Then give the number. Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$B = \\frac{\\mu_0 I}{2\\pi r} = \\frac{(4\\pi \\times 10^{-7}\\ \\text{T·m/A})(30{,}000\\ \\text{A})}{2\\pi(20\\ \\text{m})} = 3.0 \\times 10^{-4}$ T, six times the field of the Earth."
+   },
+   "setup": {
+    "answer": "4*pi*10^-7 * 30000/(2*pi*20)",
+    "mistakes": [
+     {
+      "expr": "4*pi*10^-7 * 30000/(2*pi*20^2)",
+      "why": "The field of a long wire falls as 1/<i>r</i>, not 1/<i>r</i><sup>2</sup>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           4e-07,
+           3.141592653589793
+          ]
+         },
+         30000
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           3.141592653589793
+          ]
+         },
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "T",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

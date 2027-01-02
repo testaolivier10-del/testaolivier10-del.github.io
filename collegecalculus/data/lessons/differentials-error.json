@@ -1,0 +1,71 @@
+{
+ "topic": "differentials-error",
+ "hook": "You can find the strength of gravity with a string, a stone and a stopwatch. But your thumb is a bit late, and the formula squares the time. Does that make your small mistake larger or smaller? Differentials tell you, before you do the experiment.",
+ "prereq": [
+  {
+   "q": "What is the linear approximation of $f(x)$ near $a$?",
+   "options": [
+    "$f(a) + f'(a)(x - a)$",
+    "$f(a) + f'(x)(x - a)$",
+    "$f'(a)(x - a)$"
+   ],
+   "correct": 0,
+   "why": "Height plus slope times step.",
+   "review": "linear-approximation"
+  },
+  {
+   "q": "What is $\\frac{f'}{f}$ for $f(x) = x^3$?",
+   "options": [
+    "$\\frac{3}{x}$",
+    "$3x^2$",
+    "$\\frac{1}{x^3}$"
+   ],
+   "correct": 0,
+   "why": "$\\frac{3x^2}{x^3} = \\frac{3}{x}$.",
+   "review": "logarithmic-differentiation"
+  }
+ ],
+ "figure": {
+  "figure": "differentials-error-ring",
+  "caption": "An error in the radius adds or removes a thin ring."
+ },
+ "chain": [
+  {
+   "cause": "The input is off by $dx$",
+   "effect": "the output is off by about $f'(x)\\,dx$"
+  },
+  {
+   "cause": "Divide by the value itself",
+   "effect": "you get the relative error, which has no unit"
+  },
+  {
+   "cause": "The formula is a power $x^n$",
+   "effect": "the percentage error is multiplied by $n$"
+  },
+  {
+   "cause": "Turn the relation around",
+   "effect": "you know how exactly you have to measure"
+  }
+ ],
+ "ideas": [
+  "$dy = f'(x)\\,dx$ is the step along the tangent line. $\\Delta y$ is the step along the curve.",
+  "Propagated error: $\\Delta y \\approx dy$ for small $dx$.",
+  "Relative error $\\frac{dy}{y}$; in percent, the percentage error.",
+  "For $y = cx^n$: $\\frac{dy}{y} = n\\frac{dx}{x}$."
+ ],
+ "misconception": {
+  "wrong": "A radius that is off by 1% gives a volume that is off by 1%.",
+  "right": "The volume of a sphere goes with $r^3$, so $\\frac{dV}{V} = 3\\frac{dr}{r}$. It is off by about 3%."
+ },
+ "check": [
+  "ccl-differentials-error-9",
+  "ccl-differentials-error-1",
+  "ccl-differentials-error-2",
+  "ccl-differentials-error-3",
+  "ccl-differentials-error-10",
+  "ccl-differentials-error-11",
+  "ccl-differentials-error-13",
+  "ccl-differentials-error-14"
+ ],
+ "summary": "A differential is slope times step: $dy = f'(x)\\,dx$. It estimates how an error in a measurement travels through a formula. Divide by the value to see whether the error matters. In a power, the exponent multiplies the percentage error."
+}

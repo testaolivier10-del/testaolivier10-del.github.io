@@ -1,0 +1,49 @@
+<p>Take a drop of cytoplasm from a frog egg that is ready to be fertilized and inject it into an immature egg cell that is waiting. The waiting cell starts to divide. Yoshio Masui and Clement Markert did this in 1971 and named the unknown activity <b>maturation-promoting factor</b>, or MPF. It took almost twenty years to learn what was in the drop.</p>
+
+<h2>A kinase and its partner</h2>
+<p>MPF is two proteins. One is a <b>cyclin-dependent kinase</b>, CDK1. The other is <b>cyclin</b> B. The kinase adds phosphates to hundreds of proteins, and that is what packs the chromosomes, breaks down the nuclear envelope and rebuilds the cytoskeleton for division. Alone, it does almost nothing. The cyclin gives it its shape and points it at its targets.</p>
+<p>Different pairs run different steps:</p>
+<table class="compare">
+<thead><tr><th>Pair in human cells</th><th>When</th><th>Main job</th></tr></thead>
+<tbody>
+<tr><th>Cyclin D with CDK4 or CDK6</th><td>G1</td><td>Answers growth factors, starts to inactivate Rb</td></tr>
+<tr><th>Cyclin E with CDK2</th><td>End of G1</td><td>Finishes with Rb, starts S</td></tr>
+<tr><th>Cyclin A with CDK2, then CDK1</th><td>S and G2</td><td>DNA copying and getting ready</td></tr>
+<tr><th>Cyclin B with CDK1</th><td>Mitosis</td><td>Drives the cell into mitosis</td></tr>
+</tbody>
+</table>
+<p>CDK2, CDK4 and CDK6 can cover for each other in many cell types. CDK1 cannot be replaced.</p>
+
+<h2>Rhythm: made, then destroyed</h2>
+<figure id="fig-osc" data-fig="cyclins-cdks-oscillation"><figcaption>Two cycles of an early embryo. Cyclin B builds up at a steady rate. The kinase stays quiet and then jumps.</figcaption></figure>
+<p>Is cyclin the cause of the rhythm or just along for the ride? In 1989 Andrew Murray and Marc Kirschner tested this in frog egg extracts that cycle in a tube. They destroyed all the mRNA, and the cycles stopped. They added back one mRNA, for cyclin B, and the cycles returned. A cyclin that lacked its degron, the part that marks it for destruction, sent the extract into mitosis and left it there.</p>
+<p>Two conclusions follow. Making cyclin is enough to start mitosis, because everything else was already present. Destroying cyclin is needed to end it. The destroyer is the <b>anaphase-promoting complex</b> (APC/C), a ubiquitin ligase that active CDK1 itself helps to turn on.</p>
+
+<h2>Sharpness: a brake that lets go all at once</h2>
+<p>Cyclin rises gradually, but a cell should not drift into mitosis. The kinase <b>Wee1</b> puts a blocking phosphate on CDK1 as the pairs form, so they collect in an inactive state. The phosphatase <b>Cdc25</b> removes the block. Active CDK1 then turns Cdc25 up and Wee1 down. That feedback makes the last step fast.</p>
+<figure id="fig-switch" data-fig="cyclins-cdks-switch"><figcaption>The cyclin is one switch and the blocking phosphate is another. An activating phosphate at a different place, left out here, is needed too.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: which control is acting?</b> In a sample, cyclin B is at 70% of its highest level, CDK1 protein is at 100% and kinase activity is at 5%. After treatment with purified Cdc25 the activity is 68%. What held the kinase back?</p>
+<p><b>1. Is there enough kinase?</b> Yes, CDK1 is at 100%.</p>
+<p><b>2. Is there enough cyclin?</b> Yes. With 70% of the cyclin you would expect up to about 70% of the activity.</p>
+<p><b>3. What did the treatment change?</b> Cdc25 removes the blocking phosphate, and activity rose to what the cyclin allows.</p>
+<p><b>4. Conclude.</b> The pairs had formed and were blocked by phosphate. A control with inactive Cdc25 would show that nothing else in the preparation did it.</p>
+</div>
+
+<h2>The gate to S phase</h2>
+<p>In G1 the protein <b>Rb</b> sits on <b>E2F</b>, a transcription factor for the genes that S phase needs. Growth factors raise cyclin D, and cyclin D with CDK4 or CDK6 begins to phosphorylate Rb. Rb lets go. E2F turns on many genes, among them the one for cyclin E, which finishes the job. Once that loop is running, the cell no longer needs the growth factor.</p>
+<div class="worked">
+<p><b>Worked problem: predicting a drug's effect.</b> A drug blocks CDK4 and CDK6. In one cell line 28% of cells are in S without it and 7% with it. In a second line, which lacks Rb, the values are 33% and 32%. What does the second line tell you?</p>
+<p><b>1. Size of the effect.</b> First line: $\frac{28 - 7}{28} = 75\%$ fewer cells in S. Second line: $\frac{33 - 32}{33} = 3\%$.</p>
+<p><b>2. Place Rb in the pathway.</b> CDK4 and CDK6 act on Rb, and Rb acts on E2F.</p>
+<p><b>3. Reason.</b> Without Rb, E2F is free whether or not the kinases work.</p>
+<p><b>4. Use.</b> The second line is a control too. It shows that the drug does not slow cells for some unrelated reason.</p>
+</div>
+<p>Drugs of this kind have been used since 2015 for some breast cancers. Doctors do not expect them to work in tumors that have lost Rb.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up amount and activity.</b> A blot for CDK1 looks the same all the way through the cycle.</li>
+<li><b>Thinking a phosphate always turns a protein on.</b> The one from Wee1 turns CDK1 off. The ones on Rb make it let go of E2F.</li>
+<li><b>Expecting mitosis to end when cyclin stops being made.</b> It has to be destroyed.</li>
+</ul>

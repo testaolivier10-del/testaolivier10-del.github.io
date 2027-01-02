@@ -1,0 +1,72 @@
+{
+ "topic": "signaling-basics",
+ "hook": "A fright sends a few millionths of a gram of adrenaline into your blood. Within seconds your heart pounds, your airways open and your liver releases sugar. The hormone never enters most of these cells. It knocks, and the cell does the rest.",
+ "prereq": [
+  {
+   "q": "What does a protein kinase do?",
+   "options": [
+    "It adds a phosphate to a protein",
+    "It cuts a protein in two",
+    "It carries a protein to the nucleus"
+   ],
+   "correct": 0,
+   "why": "Phosphates switch many proteins on or off, and signals use this all the time.",
+   "review": "protein-regulation"
+  },
+  {
+   "q": "Which kind of molecule crosses a lipid bilayer most easily?",
+   "options": [
+    "A small oily one",
+    "A large protein",
+    "An ion"
+   ],
+   "correct": 0,
+   "why": "That is why some signals can act inside the cell and most cannot.",
+   "review": "lipid-bilayer"
+  }
+ ],
+ "figure": {
+  "figure": "signaling-basics-routes",
+  "caption": "Left: the message is passed on. Right: the signal goes in itself."
+ },
+ "chain": [
+  {
+   "cause": "A signal binds its receptor",
+   "effect": "the receptor changes shape"
+  },
+  {
+   "cause": "The active receptor switches on proteins inside",
+   "effect": "each of them acts on many of the next kind"
+  },
+  {
+   "cause": "The amount of a second messenger changes",
+   "effect": "the signal spreads through the cell"
+  },
+  {
+   "cause": "Kinases and phosphatases act on target proteins",
+   "effect": "the cell responds, and then resets"
+  }
+ ],
+ "ideas": [
+  "Distance: <b>autocrine</b> (itself), <b>paracrine</b> (neighbors), <b>endocrine</b> (through the blood).",
+  "Signals that cannot cross the membrane need surface receptors. Small oily ones can use <b>nuclear receptors</b>.",
+  "Specific binding = total binding − binding with an excess of unlabeled signal.",
+  "<i>K</i><sub>d</sub> is the concentration that fills half of the receptors.",
+  "The response often reaches half long before half of the receptors are filled."
+ ],
+ "misconception": {
+  "wrong": "If a hormone fills 10% of the receptors, the cell gives 10% of its full response.",
+  "right": "Later steps amplify the signal, so a few active receptors can give a large response."
+ },
+ "check": [
+  "cel-signaling-basics-1",
+  "cel-signaling-basics-2",
+  "cel-signaling-basics-3",
+  "cel-signaling-basics-5",
+  "cel-signaling-basics-7",
+  "cel-signaling-basics-9",
+  "cel-signaling-basics-12",
+  "cel-signaling-basics-15"
+ ],
+ "summary": "A signal binds a receptor, the receptor changes proteins inside, and the message is amplified on the way. Where the receptor sits depends on whether the signal can cross the membrane. Binding experiments need a background control, and binding and response are two different curves."
+}

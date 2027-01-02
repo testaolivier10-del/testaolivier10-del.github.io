@@ -1,0 +1,317 @@
+{
+ "id": "frq-relativity-quantum-muon-pyramid",
+ "type": "problem",
+ "points": 10,
+ "title": "Muons and a hidden chamber",
+ "units": [
+  "relativity-quantum"
+ ],
+ "topics": [
+  "special-relativity",
+  "relativistic-energy"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Muons above a pyramid",
+  "invented": true,
+  "text": "Muons are made high in the air by cosmic rays and can pass through many meters of stone. A detector in a tunnel under a pyramid counts them. Where more arrive than expected, there may be a hollow space above. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+  "table": {
+   "caption": "Muons above a pyramid (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Rest energy of a muon",
+     "106 MeV"
+    ],
+    [
+     "Total energy of this muon",
+     "4.00 GeV"
+    ],
+    [
+     "Mean lifetime at rest",
+     "2.20 μs"
+    ],
+    [
+     "Height at which it is made",
+     "15 km"
+    ],
+    [
+     "Energy lost in each meter of stone",
+     "0.50 GeV"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the Lorentz factor of the muon, and its speed as a fraction of <i>c</i>.",
+   "rubric": [
+    {
+     "point": "$\\gamma = 37.7$",
+     "accept": [
+      "4000/106"
+     ]
+    },
+    {
+     "point": "0.9996<i>c</i>",
+     "accept": [
+      "any value from 0.9996 to 0.9997"
+     ]
+    }
+   ],
+   "sample": "$E = \\gamma mc^2$, so $\\gamma = \\frac{4000\\ \\text{MeV}}{106\\ \\text{MeV}} = 37.7$. $\\frac{v}{c} = \\sqrt{1 - \\frac{1}{37.7^2}} = 0.9996$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4000,
+       106
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           4000,
+           106
+          ]
+         },
+         1
+        ]
+       },
+       "why": "The 4.00 GeV is the total energy, not the kinetic energy."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "In the frame of the ground, how far does such a muon travel in its mean lifetime? Can it reach the ground?",
+   "rubric": [
+    {
+     "point": "Lifetime in this frame: 83 μs",
+     "accept": [
+      "37.7 times 2.20 μs"
+     ]
+    },
+    {
+     "point": "25 km",
+     "accept": [
+      "24.8 to 25.0 km"
+     ]
+    },
+    {
+     "point": "Yes, 25 km is more than 15 km",
+     "accept": [
+      "compares with 15 km"
+     ]
+    }
+   ],
+   "sample": "The 2.20 μs are the proper time. On the ground’s clocks the muon lives $37.7(2.20\\ \\text{μs}) = 83\\ \\text{μs}$. $d = (0.9996)(3.00 \\times 10^{8})(83.0 \\times 10^{-6}) = 2.5 \\times 10^{4}$ m, or 25 km. That is more than 15 km, so a typical muon arrives.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             4000,
+             106
+            ]
+           },
+           2.2e-06
+          ]
+         },
+         300000000.0
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "km",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2.2e-06,
+           300000000.0
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "That is without time dilation. The moving muon lives γ times as long."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe the same trip in the frame of the muon: how thick is the layer of air, and how long does the trip take?",
+   "rubric": [
+    {
+     "point": "The 15 km shrink to 0.40 km",
+     "accept": [
+      "15 km divided by 37.7"
+     ]
+    },
+    {
+     "point": "The trip takes 1.3 μs, less than 2.20 μs",
+     "accept": [
+      "398 m divided by <i>c</i>"
+     ]
+    }
+   ],
+   "sample": "In its own frame the muon lives just 2.20 μs, but the air is thinner: $\\frac{15\\ \\text{km}}{37.7} = 0.40$ km. The ground arrives after $\\frac{398\\ \\text{m}}{3.00 \\times 10^{8}\\ \\text{m/s}} = 1.3$ μs. Both frames agree that the muon gets there.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       15000,
+       {
+        "fn": "div",
+        "args": [
+         4000,
+         106
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           15000,
+           4000
+          ]
+         },
+         106
+        ]
+       },
+       "why": "Moving lengths are shorter. Divide by γ."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The muon now enters the stone. How much of its kinetic energy is left after 6.0 m? The detector counts more muons from one direction than the plan of the pyramid allows. What does that suggest?",
+   "rubric": [
+    {
+     "point": "Kinetic energy at the start: 3.89 GeV",
+     "accept": [
+      "4.00 − 0.106"
+     ]
+    },
+    {
+     "point": "About 0.9 GeV is left",
+     "accept": [
+      "0.89 GeV"
+     ]
+    },
+    {
+     "point": "There is less stone in that direction, so perhaps a hollow space",
+     "accept": [
+      "muons of lower energy get through too"
+     ]
+    }
+   ],
+   "sample": "$K = E - mc^2 = 4.00 - 0.106 = 3.89$ GeV. In 6.0 m it loses 3.0 GeV, so 0.89 GeV is left. With less stone on the way, muons that start with less energy also get through, so more are counted. A hollow space would explain it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         4.0,
+         0.106
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "GeV",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         4.0,
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           6
+          ]
+         }
+        ]
+       },
+       "why": "The rest energy cannot be lost to the stone. Start with the kinetic energy."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

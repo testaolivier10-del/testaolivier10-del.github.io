@@ -1,0 +1,176 @@
+{
+ "about": "The app pages of nutrition/. scripts/build-nutrition.mjs writes each page's shell from this file; the page's behavior is its script in nutrition/assets/<script>, mounted into #app. premium names the Premium feature. In tools[] a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Nutrition practice problems by chapter, topic or skill: labels, calculations, graphs and studies, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with labels, calculations and studies.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Nutrition chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Nutrition problems in several parts, from working out a label to judging a study, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition nutrition flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Nutrition tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your nutrition mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every nutrition lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "food-label-lab",
+   "kind": "simulator",
+   "name": "Food Label Lab",
+   "title": "Food Label Lab",
+   "topic": "nutrition-facts-label",
+   "blurb": "Serve food out of the package and see what its label does and does not tell you.",
+   "lede": "Serve food out of the package and see what its label does and does not tell you.",
+   "desc": "Learn to read a Nutrition Facts label: serve the food, watch the amounts and percent Daily Values change, compare two foods, then practice label problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "requirement-lab",
+   "kind": "simulator",
+   "name": "Requirement Lab",
+   "title": "Requirement Lab",
+   "topic": "dietary-reference-intakes",
+   "blurb": "Give a hundred people the same amount and see who has enough.",
+   "lede": "Give a hundred people the same amount and see who has enough.",
+   "desc": "See what the EAR, RDA, AI and UL mean: give a hundred people one amount, see whose need is met, judge a real group, then practice with new problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "risk-lab",
+   "kind": "simulator",
+   "name": "Risk Lab",
+   "title": "Risk Lab",
+   "topic": "evaluating-claims",
+   "blurb": "Same headline, other starting risk: see how many people it is about.",
+   "lede": "Same headline, other starting risk: see how many people it is about.",
+   "desc": "See what a headline like “raises the risk by 50%” means in people: move the starting risk, watch two crowds of 1,000, then practice with new problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "confounder-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Confounder Lab",
+   "title": "Confounder Lab",
+   "topic": "nutrition-research",
+   "blurb": "Is it the food, or a habit that goes with it? Sort the people and see.",
+   "lede": "Is it the food, or a habit that goes with it? Sort the people and see.",
+   "desc": "See how a confounder makes a false link between a food and a disease: sort two hundred people by a habit, let chance deal the diets, then practice.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "danger-zone-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Danger Zone Lab",
+   "title": "Danger Zone Lab",
+   "topic": "food-handling",
+   "blurb": "Follow the middle of a pot through the evening while the count doubles.",
+   "lede": "Follow the middle of a pot through the evening while the count doubles.",
+   "desc": "See why depth decides cooling: run the evening forward and watch the middle of a pot, the hours in the 40 to 140 °F zone and the count, then practice.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "protein-pairs-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Protein Pairs Lab",
+   "title": "Protein Pairs Lab",
+   "topic": "protein-quality",
+   "blurb": "Mix two foods and watch which stave of the barrel is shortest.",
+   "lede": "Mix two foods and watch which stave of the barrel is shortest.",
+   "desc": "See why the amino acid in shortest supply sets the score: mix two real foods, watch the barrel's staves and the water, then practice with new problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "water-sodium-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Water Sodium Lab",
+   "title": "Water Sodium Lab",
+   "topic": "dehydration-overhydration",
+   "blurb": "Follow one runner's water and blood sodium through four hours.",
+   "lede": "Follow one runner's water and blood sodium through four hours.",
+   "desc": "See why low blood sodium is mostly too much water: run four hours of drinking and sweating, watch the body's water, the blood and a brain cell, then practice.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "about": "The College Physics app pages (docs/collegephysics-spec.md). Free or Premium is set here and only here. tools[] lists the tools that are built or being built (docs/college-science-tools.md).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "College Physics practice by chapter, topic or skill: forces, energy, fluids, circuits and optics, with every answer explained and every number checked.",
+   "card": "Drill a chapter, a topic or a skill, with calculations and data sets.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "College Physics chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "College Physics problems in several parts, from forces to circuits and lenses, each with a rubric, a full answer and a check for your numbers.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition college physics flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Interactive college physics tools, each built around one idea that is hard to picture, with problems to check yourself.",
+   "card": "Build crosses, test ratios, solve pedigrees and map genes.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your college physics mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every college physics lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "circuit-lab",
+   "kind": "simulator",
+   "name": "Circuit Lab",
+   "title": "Circuit Lab",
+   "topic": "series-parallel",
+   "blurb": "Build any circuit and watch charge split, rejoin and come back.",
+   "lede": "Build any circuit and watch charge split, rejoin and come back.",
+   "desc": "Build a circuit from bulbs, resistors, switches and wire, watch the current split and rejoin, see the voltage rise and fall, then solve problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "electric-field-lab",
+   "kind": "simulator",
+   "name": "Electric Field Lab",
+   "title": "Electric Field Lab",
+   "topic": "electric-field",
+   "blurb": "Add the arrows of several charges, then let a charge go.",
+   "lede": "Add the arrows of several charges, then let a charge go.",
+   "desc": "Move charged balls and see each one’s field arrow add up to the total, let a bead go and watch its path, then solve electric field problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "lens-lab",
+   "kind": "simulator",
+   "name": "Lens Lab",
+   "title": "Lens Lab",
+   "topic": "thin-lenses",
+   "blurb": "Cover part of a lens and see the whole image stay.",
+   "lede": "Cover part of a lens and see the whole image stay.",
+   "desc": "Cover part of a lens and watch the whole image stay, only dimmer. Move the object and see real and virtual images form, then solve endless thin lens problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "induction-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Induction Lab",
+   "title": "Induction Lab",
+   "topic": "lenz-law",
+   "blurb": "Slide a magnet through a ring and see which way the current runs.",
+   "lede": "Move a magnet and see which way current runs.",
+   "desc": "Slide a magnet through a ring or pull a loop through a field, watch the flux and the current together, then find which way the current runs.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "slit-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Slit Lab",
+   "title": "Slit Lab",
+   "topic": "double-slit",
+   "blurb": "Count the extra path in waves, and see bright or dark.",
+   "lede": "Count the extra path in waves, and see bright or dark.",
+   "desc": "Drag a point behind two slits and count the path difference in wavelengths: whole waves are bright, a half left over is dark. Then solve problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "heat-engine-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Heat Engine Lab",
+   "title": "Heat Engine Lab",
+   "topic": "thermodynamic-processes",
+   "blurb": "Lead a gas around a PV diagram and see the work you get from heat.",
+   "lede": "Lead a gas and see the work you get from heat.",
+   "desc": "Drag a gas across a PV diagram and watch its heat and work, close the path to a loop, and run it as an engine or a refrigerator.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "life-history-trade-offs-s1": {
+   "kind": "quantitative",
+   "title": "Kestrels with changed broods",
+   "text": "In the Netherlands, biologists added chicks to some nests of the common kestrel and took chicks from others. Among parents later found dead, they noted how many had died before the end of the first winter.",
+   "source": "Daan, Deerenberg and Dijkstra 1996, Journal of Animal Ecology (63 parents found dead)",
+   "table": {
+    "caption": "Kestrel parents found dead",
+    "cols": [
+     "Brood",
+     "Parents that died before the end of the first winter"
+    ],
+    "rows": [
+     [
+      "Two extra chicks",
+      "60%"
+     ],
+     [
+      "Unchanged or smaller",
+      "29%"
+     ]
+    ]
+   }
+  },
+  "life-history-trade-offs-s2": {
+   "kind": "quantitative",
+   "title": "A wasp and its caterpillars",
+   "text": "A small wasp lays a batch of eggs in a caterpillar and flies on. The larvae share the caterpillar as their food, so in a large batch many starve.",
+   "invented": true,
+   "table": {
+    "caption": "Batch size and survival (invented data for practice)",
+    "cols": [
+     "Eggs in one caterpillar",
+     "Chance that each becomes an adult wasp"
+    ],
+    "rows": [
+     [
+      "4",
+      "0.90"
+     ],
+     [
+      "8",
+      "0.70"
+     ],
+     [
+      "12",
+      "0.40"
+     ],
+     [
+      "16",
+      "0.15"
+     ]
+    ]
+   }
+  },
+  "life-history-trade-offs-s3": {
+   "kind": "quantitative",
+   "title": "Seeds: many or large?",
+   "text": "A prairie plant has 600 mg of food for seeds. The chance that a seed becomes an adult depends on its mass.",
+   "invented": true,
+   "table": {
+    "caption": "Seed mass and success (invented data for practice)",
+    "cols": [
+     "Mass per seed (mg)",
+     "Chance per seed"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.001"
+     ],
+     [
+      "2",
+      "0.008"
+     ],
+     [
+      "4",
+      "0.020"
+     ],
+     [
+      "10",
+      "0.030"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-life-history-trade-offs-1",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a life history trade-off?",
+   "options": [
+    "A change in a trait from one generation to the next",
+    "A choice that an animal thinks over before it breeds",
+    "The difference between births and deaths in a year",
+    "A gain in one trait at the price of another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Limited energy and time make the two traits pull against each other.",
+    "options": [
+     "That describes evolution. A trade-off links two traits.",
+     "Plants have trade-offs too. No thinking is needed.",
+     "That is the growth of a population.",
+     "Right: more eggs may mean smaller eggs, for example."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-2",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as likely was an early death among parents with extra chicks?",
+   "stimulus": "life-history-trade-offs-s1",
+   "why": {
+    "correct": "$60/29 = 2.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      29
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the difference in percentage points. Divide to compare the two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-3",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea do these data support?",
+   "stimulus": "life-history-trade-offs-s1",
+   "options": [
+    "Raising more young now can cost later breeding",
+    "Parents that raise more young are in better health than others",
+    "Extra chicks are killed by their parents",
+    "Kestrels lay as many eggs as they can"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the cost of reproduction.",
+    "options": [
+     "Right: harder work was followed by earlier death.",
+     "Then they would have died later, not earlier.",
+     "The table is about the parents, not the chicks.",
+     "The number of eggs was not studied here."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-4",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the team move chicks, and not just compare nests with many and few chicks?",
+   "stimulus": "life-history-trade-offs-s1",
+   "options": [
+    "Chicks have to be moved to be counted",
+    "Moving chicks makes the parents of both groups live longer",
+    "Strong parents may have large broods and live long",
+    "Natural broods are of the same size in each nest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In nature good territories make everything look good. An experiment separates the causes.",
+    "options": [
+     "They can be counted in the nest.",
+     "It was done to change the workload.",
+     "Right: that would hide the cost. Moving chicks breaks the link.",
+     "They differ, and that is the problem."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-5",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many adult wasps come out of a caterpillar with 12 eggs, on average?",
+   "stimulus": "life-history-trade-offs-s2",
+   "why": {
+    "correct": "$12 \\times 0.40 = 4.8$ wasps."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "wasps",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        0.4
+       ]
+      },
+      "why": "Multiply the eggs by the chance for each one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-6",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which batch gives the most adult wasps from one caterpillar?",
+   "stimulus": "life-history-trade-offs-s2",
+   "options": [
+    "4 eggs",
+    "8 eggs",
+    "12 eggs",
+    "16 eggs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The best batch for one attempt is where eggs times survival peaks. For birds this number is called the Lack clutch, after David Lack (1947).",
+    "options": [
+     "$4 \\times 0.90 = 3.6$.",
+     "Right: $8 \\times 0.70 = 5.6$, more than 3.6, 4.8 or 2.4.",
+     "$12 \\times 0.40 = 4.8$.",
+     "$16 \\times 0.15 = 2.4$."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-7",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a field full of caterpillars, a wasp runs out of eggs first. She has 48. How many adult wasps does she leave if she puts 4 in each caterpillar?",
+   "stimulus": "life-history-trade-offs-s2",
+   "why": {
+    "correct": "48 eggs fill 12 caterpillars, and each gives 3.6 wasps: $12 \\times 3.6 = 43.2$. With 8 per caterpillar it would be $6 \\times 5.6 = 33.6$. When eggs run short, the smaller batch wins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "wasps",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is one caterpillar. She fills 48/4 = 12 of them."
+     },
+     {
+      "value": 33.6,
+      "why": "That is for batches of 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-8",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another field, caterpillars are so rare that a wasp finds just one in her life. Which batch leaves the most young there?",
+   "stimulus": "life-history-trade-offs-s2",
+   "options": [
+    "4 eggs, since each egg then has the best chance to live",
+    "16 eggs, since eggs that she keeps are of no use to her",
+    "12 eggs, since she has plenty of eggs to spare",
+    "8 eggs, since that gets the most wasps out of one caterpillar"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what is in short supply. Get the most out of that.",
+    "options": [
+     "Eggs are not short here. Caterpillars are.",
+     "Extra eggs take food from the others: 16 eggs give 2.4 wasps.",
+     "Having spare eggs does not make a crowded caterpillar feed more larvae.",
+     "Right: 5.6 wasps, the peak of the table. With many caterpillars and few eggs, the best batch is smaller."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-9",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mean number of adults that come from 2 mg seeds. Then give the number.",
+   "stimulus": "life-history-trade-offs-s3",
+   "why": {
+    "correct": "$\\frac{600}{2} = 300$ seeds, and $300 \\times 0.008 = 2.4$ adults."
+   },
+   "setup": {
+    "answer": "(600/2)*0.008",
+    "mistakes": [
+     {
+      "expr": "600*0.008",
+      "why": "That would be the result with 600 seeds of 2 mg, twice the food there is."
+     },
+     {
+      "expr": "(600*2)*0.008",
+      "why": "Divide the food by the mass per seed to get the number of seeds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       300,
+       0.008
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-10",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which seed mass gives this plant the most adults?",
+   "stimulus": "life-history-trade-offs-s3",
+   "options": [
+    "1 mg, since it allows the most seeds",
+    "2 mg, since it is a middle way",
+    "4 mg, since 150 seeds do fairly well",
+    "10 mg, since each seed has the best chance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neither the most seeds nor the best seeds win. The product does.",
+    "options": [
+     "$600 \\times 0.001 = 0.6$ adults.",
+     "$300 \\times 0.008 = 2.4$ adults.",
+     "Right: $150 \\times 0.020 = 3.0$ adults.",
+     "$60 \\times 0.030 = 1.8$ adults."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-11",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A seedling from a 10 mg seed does better than one from a 4 mg seed. How high would its chance have to be for 10 mg seeds to do as well as 4 mg seeds? Give a decimal.",
+   "stimulus": "life-history-trade-offs-s3",
+   "why": {
+    "correct": "60 seeds must give 3.0 adults: $\\frac{3.0}{60} = 0.050$. A seed that costs 2.5 times as much must be 2.5 times as good."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "Then 60 seeds would give 1.2 adults. There are fewer large seeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-12",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same plant grows in a dark forest with deep litter, where small seedlings die. What seed mass is favored there?",
+   "stimulus": "life-history-trade-offs-s3",
+   "options": [
+    "Smaller, so that at least a few of the many seeds live",
+    "Larger, since stored food carries the seedling to the light",
+    "The same, since the food for seeds is still 600 mg",
+    "Any size, since plants do not respond to their habitat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The harder the start, the more it pays to equip each young one well.",
+    "options": [
+     "If small ones hardly ever live, many times almost nothing is little.",
+     "Right: where a good start matters most, larger seeds pay.",
+     "The food is the same. The chances per seed are not.",
+     "Selection can favor other sizes in other habitats."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-13",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about breeding age.",
+   "why": {
+    "correct": "Weigh the size of the later family against the risk of not living to have it."
+   },
+   "specific": {
+    "frame": "Breeding early raises the chance to ___ at all. Waiting lets an animal ___ and have more young later. Waiting pays best when adults have ___ survival.",
+    "slots": {
+     "a": {
+      "label": "Gain of early breeding",
+      "options": [
+       "breed",
+       "grow large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Early breeders tend to stay smaller."
+      }
+     },
+     "b": {
+      "label": "Gain of waiting",
+      "options": [
+       "grow",
+       "die"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the risk of waiting, not the gain."
+      }
+     },
+     "c": {
+      "label": "When waiting pays",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If adults soon die, those that wait may never breed."
+      }
+     }
+    },
+    "model": "Breeding early raises the chance to breed at all. Waiting lets an animal grow and have more young later. Waiting pays best when adults have high survival."
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-14",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observations are evidence of a trade-off? Select all that apply.",
+   "options": [
+    "Fir trees make narrow growth rings in years with many cones",
+    "Well fed mice have more young than starved mice",
+    "Adult elephants live longer than adult mice",
+    "In one lizard species, females with more eggs lay smaller ones"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for two traits of the same kind of organism that move in opposite directions.",
+    "options": [
+     "Right: growth is lower when seeds are made.",
+     "No: more food allows more of everything. That is no trade-off.",
+     "No: this compares two species in one trait.",
+     "Right: number and size pull against each other."
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-15",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A female fish puts 90 g of her 600 g body into eggs. Each egg weighs 0.015 g. How many eggs does she lay?",
+   "why": {
+    "correct": "$\\frac{90}{0.015} = 6{,}000$ eggs. Her effort is 90/600 = 15% of her body mass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      0.015
+     ]
+    },
+    "prob": false,
+    "unit": "eggs",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600,
+        0.015
+       ]
+      },
+      "why": "Only 90 g goes into eggs."
+     },
+     {
+      "value": 1.35,
+      "why": "You multiplied. Divide the total mass by the mass of one egg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-16",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On an island, 200 tagged female gulls raised chicks. 100 others, picked by lot, were kept from it: their eggs were swapped for wooden ones for one season. Next year 150 of the first group and 90 of the second were alive. By how many percentage points did raising chicks lower survival?",
+   "why": {
+    "correct": "With chicks: 150/200 = 75%. With wooden eggs: 90/100 = 90%. The cost is 15 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "You subtracted the numbers of birds. The groups differ in size, so compare shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-life-history-trade-offs-17",
+   "unit": "life-tables-histories",
+   "topic": "life-history-trade-offs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A perch can breed at age 1 with 40 daughters that hatch, once, or wait until age 2 and then have 100, once. A hatchling reaches age 1 with a chance of 0.02, and one at age 1 reaches age 2 with a chance of 0.5. What is the <i>R</i><sub>0</sub> of the perch that wait?",
+   "why": {
+    "correct": "$0.02 \\times 0.5 \\times 100 = 1.0$. Breeding at age 1 gives $0.02 \\times 40 = 0.8$, so waiting is better here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.02,
+        0.5
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The perch must also live from age 1 to age 2. Multiply by 0.5."
+     },
+     {
+      "value": 0.8,
+      "why": "That is for the perch that breed at age 1."
+     }
+    ]
+   }
+  }
+ ]
+}

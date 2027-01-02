@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series and parallel… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Trace a circuit with your finger, starting at the battery. If you never have to choose where to go, everything you pass is in series .">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/series-parallel.html">
+<meta property="og:title" content="Series and parallel… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Trace a circuit with your finger, starting at the battery. If you never have to choose where to go, everything you pass is in series .">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/series-parallel.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/series-parallel.html#reading",
+      "name": "Series and parallel resistors",
+      "url": "https://levlprep.com/collegephysics/notes/series-parallel.html",
+      "description": "Trace a circuit with your finger, starting at the battery. If you never have to choose where to go, everything you pass is in series .",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "series and parallel resistors explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Current and circuits",
+          "item": "https://levlprep.com/collegephysics/chapters/electric-circuits.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Series and parallel resistors: notes",
+          "item": "https://levlprep.com/collegephysics/notes/series-parallel.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="series-parallel" data-unit="electric-circuits">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/electric-circuits.html">Current and circuits</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Series and parallel resistors: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.4</p>
+<h1 class="deck bk-title" id="r3Title">Series <span>and parallel resistors</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=series-parallel">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/series-parallel.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="series-parallel">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/electric-potential.html"><span class="bk-toc-n">17</span>Electric potential and capacitance</a>
+    <a class="bk-toc-chap" href="../chapters/electric-circuits.html"><span class="bk-toc-chap-n">18</span><span><b>Current and circuits</b><small>8 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="electric-circuits"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="current-drift"><a href="current-drift.html"><span class="bk-toc-n">18.1</span>Electric current</a></li><li data-toc-t="resistance-ohms-law"><a href="resistance-ohms-law.html"><span class="bk-toc-n">18.2</span>Resistance, resistivity and Ohm's law</a></li><li data-toc-t="electric-power"><a href="electric-power.html"><span class="bk-toc-n">18.3</span>Electric power and energy</a></li><li class="current" data-toc-t="series-parallel"><a href="#main" aria-current="page"><span class="bk-toc-n">18.4</span>Series and parallel resistors</a><div class="bk-toc-onpage"><p>On this page</p><a href="#series-one-path">Series: one path</a><a href="#parallel-a-choice-of-paths">Parallel: a choice of paths</a><a href="#solving-a-network">Solving a network</a><a href="#what-if-something-changes">What if something changes?</a><a href="#meters-and-short-circuits">Meters and short circuits</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="kirchhoffs-rules"><a href="kirchhoffs-rules.html"><span class="bk-toc-n">18.5</span>Kirchhoff's rules</a></li><li data-toc-t="emf-internal-resistance"><a href="emf-internal-resistance.html"><span class="bk-toc-n">18.6</span>Emf and internal resistance</a></li><li data-toc-t="rc-circuits"><a href="rc-circuits.html"><span class="bk-toc-n">18.7</span>RC circuits</a></li><li data-toc-t="nerve-electricity-safety"><a href="nerve-electricity-safety.html"><span class="bk-toc-n">18.8</span>Electricity in nerves and electrical safety</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/magnetism.html"><span class="bk-toc-n">19</span>Magnetism</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Trace a circuit with your finger, starting at the battery. If you never have to choose where to go, everything you pass is in <b>series</b>. If the path splits and joins again, the branches are in <b>parallel</b>. Almost all simple circuits are built from these two patterns.</p>
+
+<h2 id="series-one-path">Series: one path</h2>
+<p>With one path, the same current <i>I</i> passes through each <a class="gl" href="../notes/resistance-ohms-law.html" data-c="resistor">resistor</a>. The <a class="gl" href="../notes/electric-potential-voltage.html" data-c="potential-difference">voltages</a> add up to that of the battery: <math class="cph-m"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><mi>I</mi><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">V = IR_1 + IR_2</annotation></semantics></math>. A single resistor that draws the same current would need</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">R = R_1 + R_2 + \ldots</annotation></semantics></math></p>
+<p>This is the <b><span class="gl" tabindex="0" data-c="equivalent-resistance">equivalent resistance</span></b>. The voltage is shared in proportion to the resistance, so the largest resistor takes the largest part.</p>
+<figure id="fig-rules"  class="cph-figure"><div class="cph-figimg" data-fig="series-parallel-rules"><img src="../figures/series-parallel-rules.svg" alt="Left: a battery and two resistors in one loop; the same current passes through both and the resistances add. Right: a battery and two resistors side by side; the current splits into I1 and I2, and the reciprocals of the resistances add." width="640" height="432" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Same current on the left. Same voltage on the right. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="parallel-a-choice-of-paths">Parallel: a choice of paths</h2>
+<p>Branches in parallel are joined to the same two points, so they have the same voltage <i>V</i>. The currents add: <math class="cph-m"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mi>V</mi><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mi>V</mi><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">I = \frac{V}{R_1} + \frac{V}{R_2}</annotation></semantics></math>. Divide by <i>V</i>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2} + \ldots</annotation></semantics></math></p>
+<p>Each added branch gives the charge one more way through, so the total resistance goes <i>down</i>. It is below that of the smallest branch. For <i>N</i> equal <span class="gl" tabindex="0" data-c="resistors-in-parallel">resistors in parallel</span>, <i>R</i> is divided by <i>N</i>.</p>
+<p>The rules look like those for <a class="gl" href="../notes/capacitors-dielectrics.html" data-c="capacitor">capacitors</a> with series and parallel switched. That makes sense: more <a class="gl" href="../notes/resistance-ohms-law.html" data-c="ohm-unit">ohms</a> means less current, and more <a class="gl" href="../notes/capacitors-dielectrics.html" data-c="capacitance">farads</a> means more charge.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Series</th><th>Parallel</th></tr></thead>
+<tbody>
+<tr><th>Same for each</th><td>Current</td><td>Voltage</td></tr>
+<tr><th>Adds up</th><td>Voltage</td><td>Current</td></tr>
+<tr><th>More heat in</th><td>The larger resistor</td><td>The smaller resistor</td></tr>
+<tr><th>If one part breaks</th><td>Everything stops</td><td>The others go on</td></tr>
+<tr><th>Example</th><td>A switch and its lamp</td><td>The outlets in a home</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="solving-a-network">Solving a network</h2>
+<ol>
+<li>Find a group that is purely series or purely parallel. Replace it with one resistor.</li>
+<li>Draw the circuit again. Repeat until one resistor is left.</li>
+<li>Find the total current.</li>
+<li>Work back out. A series step passes the <i>current</i> on. A parallel step passes the <i>voltage</i> on.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: four resistors.</b> A 24 V battery feeds a 5.0 Ω resistor in series with two branches in parallel. Branch 1 is 4.0 Ω and 8.0 Ω in series. Branch 2 is 4.0 Ω. Find the current in each branch.</p>
+<p><b>1. Branch 1.</b> <math class="cph-m"><semantics><mrow><mn>4.0</mn><mo>+</mo><mn>8.0</mn><mo>=</mo><mn>12</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">4.0 + 8.0 = 12\ \Omega</annotation></semantics></math>.</p>
+<p><b>2. The parallel part.</b> <math class="cph-m"><semantics><mrow><mfrac><mn>1</mn><mn>12</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4.0</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3.0</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{12} + \frac{1}{4.0} = \frac{1}{3.0}</annotation></semantics></math>, so 3.0 Ω.</p>
+<p><b>3. The whole circuit.</b> <math class="cph-m"><semantics><mrow><mn>5.0</mn><mo>+</mo><mn>3.0</mn><mo>=</mo><mn>8.0</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">5.0 + 3.0 = 8.0\ \Omega</annotation></semantics></math>, and <math class="cph-m"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>24</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><mrow><mn>8.0</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{24\ \text{V}}{8.0\ \Omega}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>3.0</mn><mspace width="0.25em"></mspace><mtext>A</mtext></mrow><annotation encoding="application/x-tex">= 3.0\ \text{A}</annotation></semantics></math>.</p>
+<p><b>4. Voltage of the parallel part.</b> <math class="cph-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3.0</mn><mspace width="0.25em"></mspace><mtext>A</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3.0</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>9.0</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><annotation encoding="application/x-tex">(3.0\ \text{A})(3.0\ \Omega) = 9.0\ \text{V}</annotation></semantics></math>.</p>
+<p><b>5. Branches.</b> <math class="cph-m"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">I_1</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>9.0</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><mrow><mn>12</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{9.0\ \text{V}}{12\ \Omega}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.75</mn><mspace width="0.25em"></mspace><mtext>A</mtext></mrow><annotation encoding="application/x-tex">= 0.75\ \text{A}</annotation></semantics></math> and <math class="cph-m"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">I_2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>9.0</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><mrow><mn>4.0</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{9.0\ \text{V}}{4.0\ \Omega}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>2.25</mn><mspace width="0.25em"></mspace><mtext>A</mtext></mrow><annotation encoding="application/x-tex">= 2.25\ \text{A}</annotation></semantics></math>.</p>
+<p><b>6. Check.</b> <math class="cph-m"><semantics><mrow><mn>0.75</mn><mo>+</mo><mn>2.25</mn><mo>=</mo><mn>3.0</mn><mspace width="0.25em"></mspace><mtext>A</mtext></mrow><annotation encoding="application/x-tex">0.75 + 2.25 = 3.0\ \text{A}</annotation></semantics></math>, the total.</p>
+</div>
+
+<h2 id="what-if-something-changes">What if something changes?</h2>
+<p>These questions are common, and guessing goes wrong. The battery keeps its voltage, not its current. So go in order: what happens to the total resistance, then to the total current, then to the voltage of each group.</p>
+<div class="worked">
+<p><b>Worked problem: one lamp out.</b> Lamp A is in series with lamps B and C, which are in parallel. All three have resistance <i>R</i>, taken as constant, and the battery gives <i>V</i>. Lamp C burns out. What happens to A and B?</p>
+<p><b>1. Before.</b> The total is <math class="cph-m"><semantics><mrow><mi>R</mi><mo>+</mo><mfrac><mi>R</mi><mn>2</mn></mfrac><mo>=</mo><mn>1.5</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">R + \frac{R}{2} = 1.5R</annotation></semantics></math>. The current in A is <math class="cph-m"><semantics><mrow><mfrac><mi>V</mi><mrow><mn>1.5</mn><mi>R</mi></mrow></mfrac><mo>=</mo><mn>0.67</mn><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{V}{1.5R} = 0.67\frac{V}{R}</annotation></semantics></math>, and B gets half of it, <math class="cph-m"><semantics><mrow><mn>0.33</mn><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">0.33\frac{V}{R}</annotation></semantics></math>.</p>
+<p><b>2. After.</b> A and B are in series: <math class="cph-m"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math>. Both carry <math class="cph-m"><semantics><mrow><mn>0.50</mn><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">0.50\frac{V}{R}</annotation></semantics></math>.</p>
+<p><b>3. Compare.</b> A gets dimmer (0.67 to 0.50). B gets brighter (0.33 to 0.50).</p>
+</div>
+
+<h2 id="meters-and-short-circuits">Meters and short circuits</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="ammeter">ammeter</span></b> measures the current that passes through it, so it goes <i>in series</i>. It has almost no resistance, to leave the circuit as it was. A <b><span class="gl" tabindex="0" data-c="voltmeter">voltmeter</span></b> compares two points, so it goes <i>in parallel</i> with a part. It has a very high resistance, so that almost no current goes through it.</p>
+<p>A <b><span class="gl" tabindex="0" data-c="short-circuit">short circuit</span></b> is a path with almost no resistance across a source. The current jumps to hundreds of <a class="gl" href="../notes/current-drift.html" data-c="ampere">amps</a>. In a home, a breaker or a fuse in series with everything opens the path.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to turn 1/<i>R</i> over.</b></li>
+<li><b>Splitting current equally between unequal branches.</b> Use the voltage of the branch.</li>
+<li><b>Judging by the drawing.</b> Two resistors drawn side by side may still be in series. Follow the wires.</li>
+<li><b>Keeping the battery's current fixed</b> when a part is added or removed.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:series-parallel">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="electric-power.html"><span>&larr; Previous topic</span><b>Electric power and energy</b></a><a class="tb-chapter-link next" href="kirchhoffs-rules.html"><span>Next topic &rarr;</span><b>Kirchhoff's rules</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/series-parallel.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:series-parallel">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

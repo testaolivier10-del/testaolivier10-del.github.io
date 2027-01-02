@@ -1,0 +1,71 @@
+{
+ "topic": "probability-addition-rule",
+ "hook": "One owl pellet holds a vole or it does not. Ten pellets give a rough idea. After a thousand, the proportion hardly moves any more. That steady number is what we call a probability.",
+ "prereq": [
+  {
+   "q": "Of 80 snails, 28 have a striped shell. What is the relative frequency of stripes?",
+   "options": [
+    "0.35",
+    "28",
+    "2.86"
+   ],
+   "correct": 0,
+   "why": "Divide the count by the total: 28/80 = 0.35.",
+   "review": "frequency-tables-bar-graphs"
+  },
+  {
+   "q": "Why do two random samples from one population give different proportions?",
+   "options": [
+    "They hold different units, by luck",
+    "One of them is biased",
+    "The parameter changed"
+   ],
+   "correct": 0,
+   "why": "That is sampling error. It shrinks as the number of units grows.",
+   "review": "sampling-bias-error"
+  }
+ ],
+ "figure": {
+  "figure": "proportion-settles",
+  "caption": "Each line is one long series of trials. Compare the left side with the right side."
+ },
+ "chain": [
+  {
+   "cause": "A chance process is repeated again and again",
+   "effect": "the proportion settles near the probability"
+  },
+  {
+   "cause": "You list all the outcomes",
+   "effect": "their probabilities add to 1"
+  },
+  {
+   "cause": "Two events cannot both happen",
+   "effect": "the probability of \"or\" is their sum"
+  },
+  {
+   "cause": "Two events can happen together",
+   "effect": "the overlap is counted twice, so subtract it once"
+  }
+ ],
+ "ideas": [
+  "A probability is a long-run proportion, from 0 (it cannot happen) to 1 (it is certain).",
+  "<b>Complement:</b> P(not A) = 1 − P(A). Use it when \"not A\" is easier to count.",
+  "<b>Addition rule:</b> P(A or B) = P(A) + P(B) − P(A and B).",
+  "For <b>mutually exclusive</b> events the last part is 0."
+ ],
+ "misconception": {
+  "wrong": "24% have the fungus and 18% have mites, so 42% have one or the other.",
+  "right": "8% have both and were counted twice. It is 24% + 18% − 8% = 34%."
+ },
+ "check": [
+  "bst-probability-addition-rule-1",
+  "bst-probability-addition-rule-3",
+  "bst-probability-addition-rule-4",
+  "bst-probability-addition-rule-6",
+  "bst-probability-addition-rule-7",
+  "bst-probability-addition-rule-8",
+  "bst-probability-addition-rule-14",
+  "bst-probability-addition-rule-15"
+ ],
+ "summary": "A probability is the proportion of times something happens in the long run. All outcomes together make 1, so the probability of \"not A\" is 1 minus the probability of A. For \"A or B\", add the two probabilities and subtract the overlap, which is 0 for mutually exclusive events. By the law of large numbers, proportions settle near the probability as trials pile up, and early luck is never paid back."
+}

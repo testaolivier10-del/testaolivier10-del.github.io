@@ -1,0 +1,72 @@
+{
+ "topic": "comparison-tests",
+ "hook": "A small bridge carries trucks of up to 10 tons. You do not know what your truck weighs. But it is lighter than the one in front of you, and that one has a sign: 8 tons. So you may cross. Series work the same way: often you do not have to work out anything, if you know a larger series that converges.",
+ "prereq": [
+  {
+   "q": "For which $p$ does $\\sum \\frac{1}{n^p}$ converge?",
+   "options": [
+    "$p \\gt 1$",
+    "$p \\ge 1$",
+    "$p \\gt 0$"
+   ],
+   "correct": 0,
+   "why": "The harmonic series, with $p = 1$, diverges.",
+   "review": "integral-test-p-series"
+  },
+  {
+   "q": "Which part of $n^3 + 40n$ decides for large $n$?",
+   "options": [
+    "$n^3$",
+    "$40n$",
+    "Both equally"
+   ],
+   "correct": 0,
+   "why": "Divide by $n^3$: the second part gives $\\frac{40}{n^2} \\to 0$.",
+   "review": "limits-at-infinity"
+  }
+ ],
+ "figure": {
+  "figure": "comparison-tests-ceiling-floor",
+  "caption": "Left: held down by a series with a finite sum. Right: pushed up by a series without a ceiling."
+ },
+ "chain": [
+  {
+   "cause": "Keep only the dominant parts",
+   "effect": "you see which benchmark fits"
+  },
+  {
+   "cause": "Guess: does the benchmark converge?",
+   "effect": "now you know what to prove"
+  },
+  {
+   "cause": "The inequality points the right way",
+   "effect": "direct comparison"
+  },
+  {
+   "cause": "It points the wrong way",
+   "effect": "take the limit of the quotient"
+  }
+ ],
+ "ideas": [
+  "Below a convergent series: converges. Above a divergent series: diverges. The other two cases say nothing.",
+  "If $\\frac{a_n}{b_n}$ has a limit that is positive and finite, both series do the same.",
+  "Benchmarks: p-series and geometric series.",
+  "A constant factor, a finite start and small extra parts do not change convergence.",
+  "Both tests need terms that are not negative."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{1}{n + 1} \\lt \\frac{1}{n}$, and the harmonic series diverges, so $\\sum \\frac{1}{n + 1}$ diverges.",
+  "right": "The result is right, but the reason is not. Below a divergent series there is room for both. Take the quotient: it goes to 1, and so both diverge."
+ },
+ "check": [
+  "ccl-comparison-tests-9",
+  "ccl-comparison-tests-1",
+  "ccl-comparison-tests-2",
+  "ccl-comparison-tests-3",
+  "ccl-comparison-tests-4",
+  "ccl-comparison-tests-10",
+  "ccl-comparison-tests-11",
+  "ccl-comparison-tests-13"
+ ],
+ "summary": "Compare an unknown series with a benchmark. If your terms lie below those of a convergent series, yours converges. If they lie above those of a divergent series, yours diverges. If the inequality is awkward, take the limit of the quotient: a positive finite limit means that both behave alike. The dominant parts of the term tell you which benchmark to use."
+}

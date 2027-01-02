@@ -1,0 +1,71 @@
+{
+ "topic": "antigens-lymphocytes",
+ "hook": "Your body holds lymphocytes that fit microbes it has never met, even ones that do not exist yet. It does not build a match when a germ arrives. It already has one, and it makes many copies.",
+ "prereq": [
+  {
+   "q": "Which cells arrive early and swallow bacteria without needing to have met them before?",
+   "options": [
+    "Neutrophils",
+    "Red blood cells",
+    "Platelets"
+   ],
+   "correct": 0,
+   "why": "Neutrophils are innate cells. They act within hours and treat every invader in the same way.",
+   "review": "innate-cells-phagocytosis"
+  },
+  {
+   "q": "What do innate cells recognize?",
+   "options": [
+    "Patterns that many microbes share",
+    "One exact protein of one strain",
+    "Microbes they have met before"
+   ],
+   "correct": 0,
+   "why": "Pattern recognition is broad and fast. This topic adds a response that is exact and remembers.",
+   "review": "innate-cells-phagocytosis"
+  }
+ ],
+ "figure": {
+  "figure": "antigens-lymphocytes-clonal-selection",
+  "caption": "Variety first, then selection, then copies."
+ },
+ "chain": [
+  {
+   "cause": "Each lymphocyte builds its receptor partly at random",
+   "effect": "the body holds millions of different receptors"
+  },
+  {
+   "cause": "A microbe brings its antigens in",
+   "effect": "a few lymphocytes happen to fit"
+  },
+  {
+   "cause": "Those cells are activated and divide for days",
+   "effect": "each becomes a large clone with the same receptor"
+  },
+  {
+   "cause": "Clones of B cells release antibody, and clones of T cells act on other cells",
+   "effect": "the response is aimed at that one microbe"
+  }
+ ],
+ "ideas": [
+  "An antigen is what a receptor binds. An epitope is the exact patch that it touches.",
+  "B cells mature in the bone marrow and bind free, whole antigen. T cells mature in the thymus and read pieces of antigen shown on a cell.",
+  "All receptors on one lymphocyte bind the same epitope.",
+  "Clonal selection explains the delay: a handful of cells needs days to become an army."
+ ],
+ "misconception": {
+  "wrong": "When a new virus arrives, B cells shape their receptors to fit it.",
+  "right": "The receptors were there first. The virus selects the few cells that already fit, and those multiply."
+ },
+ "check": [
+  "mbi-antigens-lymphocytes-1",
+  "mbi-antigens-lymphocytes-2",
+  "mbi-antigens-lymphocytes-3",
+  "mbi-antigens-lymphocytes-4",
+  "mbi-antigens-lymphocytes-8",
+  "mbi-antigens-lymphocytes-11",
+  "mbi-antigens-lymphocytes-15",
+  "mbi-antigens-lymphocytes-17"
+ ],
+ "summary": "Adaptive immunity depends on lymphocytes, each with receptors for one epitope. B cells mature in the bone marrow and bind antigen directly. T cells mature in the thymus and read pieces shown on other cells. An antigen selects the rare cells that fit, and they multiply into clones, so a first response takes days."
+}

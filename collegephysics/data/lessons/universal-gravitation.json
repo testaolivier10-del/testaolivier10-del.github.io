@@ -1,0 +1,72 @@
+{
+ "topic": "universal-gravitation",
+ "hook": "Stand on Ceres, a world 940 km wide between Mars and Jupiter, and you would weigh about as much as a bag with two liters of milk does on Earth. You could jump over a house. The rule that says so also tells us the mass of the Earth, which nobody has ever put on a scale.",
+ "prereq": [
+  {
+   "q": "What is the weight of a 10 kg object near the ground on Earth?",
+   "options": [
+    "98 N",
+    "10 N",
+    "10 kg"
+   ],
+   "correct": 0,
+   "why": "Weight is the pull of gravity: mg = (10 kg)(9.80 m/s²).",
+   "review": "weight-normal-force"
+  },
+  {
+   "q": "One quantity goes as 1/r². What happens to it when r is 3 times larger?",
+   "options": [
+    "It falls to one ninth",
+    "It falls to one third",
+    "It grows 9 times"
+   ],
+   "correct": 0,
+   "why": "Square the factor, and put it below.",
+   "review": "physics-scaling"
+  }
+ ],
+ "figure": {
+  "figure": "universal-gravitation-three-distances",
+  "caption": "From 2 radii to 4 radii the distance doubles and the pull falls to one quarter."
+ },
+ "chain": [
+  {
+   "cause": "Two bodies have mass",
+   "effect": "each pulls on the other with the same force"
+  },
+  {
+   "cause": "One mass doubles",
+   "effect": "the force doubles"
+  },
+  {
+   "cause": "The distance between centers doubles",
+   "effect": "the force falls to one quarter"
+  },
+  {
+   "cause": "A planet has mass M and radius R",
+   "effect": "a dropped object at its surface accelerates at GM/R²"
+  }
+ ],
+ "ideas": [
+  "<b>The law:</b> $F = \\frac{Gm_1m_2}{r^2}$, with $G = 6.674 \\times 10^{-11}$ N·m²/kg².",
+  "<b>r is from center to center.</b> Height above the ground is not r. Add the radius.",
+  "<b>At the surface:</b> $g = \\frac{GM}{R^2}$. The mass of the falling object cancels.",
+  "<b>Ratios are fastest:</b> $\\frac{g_2}{g_1} = \\left(\\frac{r_1}{r_2}\\right)^2$ around the same planet.",
+  "G is a constant of nature. g belongs to a place."
+ ],
+ "misconception": {
+  "wrong": "There is no gravity in space.",
+  "right": "Gravity reaches everywhere and only gets weaker with distance. At the height of the Space Station it is still 89% as strong as on the ground."
+ },
+ "check": [
+  "cph-universal-gravitation-1",
+  "cph-universal-gravitation-2",
+  "cph-universal-gravitation-3",
+  "cph-universal-gravitation-6",
+  "cph-universal-gravitation-7",
+  "cph-universal-gravitation-8",
+  "cph-universal-gravitation-13",
+  "cph-universal-gravitation-15"
+ ],
+ "summary": "Every pair of masses attracts with a force Gm₁m₂/r², measured between centers. The force on each kilogram, GM/r², is the gravitational field, and near the ground we call it g. Double the distance and it falls to one quarter."
+}

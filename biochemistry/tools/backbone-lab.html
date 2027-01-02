@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backbone Lab — Biochemistry | LevlPrep</title>
+<meta name="description" content="Turn φ and ψ on a 3D backbone, watch atoms clash, read the Ramachandran map of alanine, glycine and proline, and repeat a pair into a helix or strand.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/tools/backbone-lab.html">
+<meta property="og:title" content="Backbone Lab — Biochemistry | LevlPrep">
+<meta property="og:description" content="Turn φ and ψ on a 3D backbone, watch atoms clash, read the Ramachandran map of alanine, glycine and proline, and repeat a pair into a helix or strand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/biochemistry/tools/backbone-lab.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/biochemistry/tools/backbone-lab.html#tool",
+      "name": "Backbone Lab",
+      "url": "https://levlprep.com/biochemistry/tools/backbone-lab.html",
+      "description": "Turn φ and ψ on a 3D backbone, watch atoms clash, read the Ramachandran map of alanine, glycine and proline, and repeat a pair into a helix or strand.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-app-mount"
+      },
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/biochemistry/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Backbone Lab",
+          "item": "https://levlprep.com/biochemistry/tools/backbone-lab.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bch" data-app="tool-backbone-lab">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell bch-app">
+  <nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Backbone Lab</span></nav>
+  <header class="hero bch-hero"><div class="eyebrow">Biochemistry trainer</div><h1>Backbone Lab</h1><p class="lede">Turn a protein backbone and see which angles fit.</p></header>
+  <div id="app" class="bch-app-mount" data-slug="backbone-lab" data-src="../assets/tool-data/backbone-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Turn the two free bonds of a protein backbone and see where atoms run into each other. Then give the same pair of angles to a whole chain and see a helix or a strand form.</p><h2 class="tool-about-h">How the tool decides</h2><p><b>The atoms.</b> Every atom is placed in three dimensions from average bond lengths and angles, then turned by φ and ψ.</p><p><b>A clash.</b> The tool measures the distance between atoms that are at least three bonds apart. When two are closer than the limit for their pair, the angles are closed. The map is that test, done for every whole degree.</p><p><b>A chain.</b> Each residue gets the same pair. The turn, the length and the hydrogen bonds are then measured on the chain itself.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/ramachandran.html">Phi, psi and the Ramachandran plot</a></p></details></div>
+</main>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="tool:backbone-lab">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/bch-tools.css">
+<link rel="stylesheet" href="../assets/tools/backbone-lab.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<link rel="stylesheet" href="../../assets/course/scene-fx.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/course/scene-fx.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'tools'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/tools/bch-tool-math.js" defer></script>
+<script src="../assets/tools/math/backbone-lab.js" defer></script>
+<script src="../assets/tools/bch-tools.js" defer></script>
+<script src="../assets/tools/bch-plot.js" defer></script>
+<script src="../assets/tools/backbone-lab.js" defer></script>
+</body>
+</html>

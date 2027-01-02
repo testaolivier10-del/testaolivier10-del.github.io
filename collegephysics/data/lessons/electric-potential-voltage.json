@@ -1,0 +1,71 @@
+{
+ "topic": "electric-potential-voltage",
+ "hook": "A 9 V battery is safe to hold, and a static shock from a doorknob can be 10,000 V. If volts were what hurts you, it would be the other way around. This topic says exactly what a volt is.",
+ "prereq": [
+  {
+   "q": "A +1 nC charge has 5 μJ of electric potential energy at a point. A +2 nC charge is put there in its place. How much does it have?",
+   "options": [
+    "10 μJ",
+    "5 μJ",
+    "2.5 μJ"
+   ],
+   "correct": 0,
+   "why": "The energy goes with the charge, so energy divided by charge stays the same.",
+   "review": "potential-energy-charges"
+  },
+  {
+   "q": "A negative charge moves along the electric field. What happens to its potential energy?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The force on it is against the field, so you must do work to move it along.",
+   "review": "potential-energy-charges"
+  }
+ ],
+ "figure": {
+  "figure": "electric-potential-voltage-gap",
+  "caption": "Opposite directions, same gain in energy."
+ },
+ "chain": [
+  {
+   "cause": "Source charges are fixed in space",
+   "effect": "each point has an electric potential <i>V</i>"
+  },
+  {
+   "cause": "A charge <i>q</i> is put at a point",
+   "effect": "it has potential energy <i>qV</i>"
+  },
+  {
+   "cause": "It moves through a potential difference",
+   "effect": "its potential energy changes by <i>q</i>Δ<i>V</i>"
+  },
+  {
+   "cause": "Nothing else does work",
+   "effect": "its kinetic energy changes by the opposite amount"
+  }
+ ],
+ "ideas": [
+  "$V = \\frac{U}{q}$, in volts. 1 V = 1 J/C.",
+  "$\\Delta U = q\\Delta V$. Keep both signs.",
+  "Near a point charge: $V = \\frac{kq}{r}$. Add potentials as numbers, with signs.",
+  "<b>1 eV</b> = 1.60 × 10<sup>−19</sup> J. A charge of size <i>e</i> that crosses 500 V changes its energy by 500 eV."
+ ],
+ "misconception": {
+  "wrong": "High voltage means a lot of energy.",
+  "right": "Voltage is energy <i>for each coulomb</i>. A doorknob spark has thousands of volts and very little charge, so its energy is tiny."
+ },
+ "check": [
+  "cph-electric-potential-voltage-1",
+  "cph-electric-potential-voltage-2",
+  "cph-electric-potential-voltage-3",
+  "cph-electric-potential-voltage-4",
+  "cph-electric-potential-voltage-6",
+  "cph-electric-potential-voltage-7",
+  "cph-electric-potential-voltage-10",
+  "cph-electric-potential-voltage-15"
+ ],
+ "summary": "Electric potential is the potential energy for each coulomb at a point. A voltage is a difference in potential, and a charge that crosses it changes its energy by <i>q</i>Δ<i>V</i>. Positive charges speed up toward lower potential and negative charges toward higher. The electron volt is a handy unit for single particles."
+}

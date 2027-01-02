@@ -1,0 +1,575 @@
+{
+ "stimuli": {
+  "group-behavior-s1": {
+   "kind": "quantitative",
+   "title": "Clapping for science",
+   "text": "People are asked to clap as loudly as they can, first alone and then in groups. A microphone measures the sound. The table gives the average sound for each person, with the value alone set at 100.",
+   "invented": true,
+   "table": {
+    "caption": "Effort for each person (invented data for practice)",
+    "cols": [
+     "Group",
+     "Sound for each person",
+     "Told that each one’s sound is measured"
+    ],
+    "rows": [
+     [
+      "Alone",
+      "100",
+      "100"
+     ],
+     [
+      "Two people",
+      "82",
+      "97"
+     ],
+     [
+      "Six people",
+      "58",
+      "94"
+     ]
+    ]
+   }
+  },
+  "group-behavior-s2": {
+   "kind": "quantitative",
+   "title": "The jury of neighbors",
+   "text": "Four citizen groups discuss a new speed limit. Before and after the talk, each person marks a view from −5 (strongly against) to +5 (strongly for).",
+   "invented": true,
+   "table": {
+    "caption": "Views before and after (invented data for practice)",
+    "cols": [
+     "Group",
+     "Average before",
+     "Average after"
+    ],
+    "rows": [
+     [
+      "Oak Street",
+      "+2.0",
+      "+3.4"
+     ],
+     [
+      "Mill Lane",
+      "−1.8",
+      "−3.1"
+     ],
+     [
+      "River Road (mixed: half for, half against)",
+      "+0.1",
+      "0.0"
+     ],
+     [
+      "Hill Court (no talk, just waited)",
+      "+1.9",
+      "+2.0"
+     ]
+    ]
+   }
+  },
+  "group-behavior-s3": {
+   "kind": "text",
+   "title": "The bridge committee",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Seven engineers who have worked together for years must decide whether a footbridge can open on Saturday. The mayor will be there. The chair begins: \"I take it we all agree that it is ready.\"</p><p>Nadia has seen a report on loose bolts. She mentions it. \"We have never been wrong,\" someone says. Another adds, \"Let us not spoil the party.\" The chair asks, \"Any real objections?\" Nobody speaks. Two others had doubts as well. They tell her so on Monday, after the bridge has been closed again.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-group-behavior-1",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the second column show?",
+   "stimulus": "group-behavior-s1",
+   "options": [
+    "Social loafing",
+    "Deindividuation",
+    "Social facilitation",
+    "Group polarization"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some loss may come from people who do not clap in time. The third column helps to judge this.",
+    "options": [
+     "Right: each person gives less as the group grows.",
+     "No norms are lost here. People merely clap less loudly.",
+     "That would be better performance when others are near.",
+     "No views are being discussed."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-2",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Six people clap together and are not measured one by one. How much sound do they make in total, on the scale where one person alone makes 100?",
+   "stimulus": "group-behavior-s1",
+   "why": {
+    "correct": "$6 \\times 58 = 348$. Six people at full effort would give 600."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      58
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That would be the total if each gave as much as alone."
+     },
+     {
+      "value": 58,
+      "why": "That is the sound for each person. The question asks for the six together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-3",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third column tell us about the cause?",
+   "stimulus": "group-behavior-s1",
+   "options": [
+    "People get tired when they clap in large groups",
+    "People hold back when their own share is hidden",
+    "People like to be measured by a microphone",
+    "People clap worse because they fail to keep time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the remedy for group projects as well: make each part visible.",
+    "options": [
+     "The same large group did well when each was measured.",
+     "Right: once each is measured, the loss nearly disappears.",
+     "Liking was not asked. What counts is that the share can be seen.",
+     "This would hurt the third column just as much."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-4",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teacher assigns a group report. Which change would lower loafing most?",
+   "stimulus": "group-behavior-s1",
+   "options": [
+    "The whole group gets a single grade and no one is named",
+    "The groups get larger",
+    "Each student signs the section he or she wrote",
+    "The report counts for less"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A task that people care about helps too. In close teams loafing is weak or absent.",
+    "options": [
+     "Then each share stays hidden.",
+     "This raises loafing.",
+     "Right: the share of each can be seen.",
+     "People loaf more when a task seems to matter little."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-5",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two groups show group polarization?",
+   "stimulus": "group-behavior-s2",
+   "options": [
+    "River Road and Hill Court",
+    "Oak Street and River Road",
+    "Oak Street and Mill Lane",
+    "Mill Lane and Hill Court"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Polarization means that a lean grows stronger. It does not mean that a group splits.",
+    "options": [
+     "Neither one moved more than a tenth of a point.",
+     "River Road stayed near the middle.",
+     "Right: each moved further in the direction in which it already leaned.",
+     "Hill Court did not talk and hardly moved."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-6",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Hill Court in the study?",
+   "stimulus": "group-behavior-s2",
+   "options": [
+    "To see whether views shift without a talk",
+    "To repeat the result of Oak Street",
+    "To show that some streets are friendlier",
+    "To balance the number of people for and against"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It started at nearly the same value as Oak Street, which makes the comparison fair.",
+    "options": [
+     "Right: they did not, so waiting or marking twice is not the cause.",
+     "It started from a similar place on purpose, but it had no talk.",
+     "Friendliness is not measured.",
+     "The two sides are not being counted."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-7",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect in an online group in which nearly everyone is against the limit?",
+   "stimulus": "group-behavior-s2",
+   "options": [
+    "Views turn into their opposite",
+    "Views stay as they are, since nobody meets in person",
+    "Views move toward the middle",
+    "Views against it grow stronger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "How much online groups polarize whole societies is still debated.",
+    "options": [
+     "Nothing in the table suggests a reversal.",
+     "Text is enough to pass on reasons and approval.",
+     "This happens at best in mixed groups with a fair talk.",
+     "Right: people hear new reasons for their side and want to be seen as good members."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-8",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this an example of?",
+   "stimulus": "group-behavior-s3",
+   "options": [
+    "Social facilitation",
+    "Groupthink",
+    "Minority influence",
+    "The door-in-the-face technique"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Signs here: a leader who shows his view first, pride in the group, pressure on the doubter, and silence taken for a yes.",
+    "options": [
+     "Nobody’s performance of a skill is at issue.",
+     "Right: the wish to agree wins over the facts.",
+     "Nadia’s voice had no effect on that day.",
+     "No huge request comes first."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-9",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would have helped most at the start of the meeting?",
+   "stimulus": "group-behavior-s3",
+   "options": [
+    "The group invites fewer outsiders",
+    "The chair reminds everyone of the party",
+    "The group votes by raising hands right after the chair has spoken",
+    "The chair asks each person for one risk before giving any view"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A secret vote, or one person whose job it is to argue against the plan, can help as well.",
+    "options": [
+     "An outsider is more likely to ask the awkward question.",
+     "This adds pressure.",
+     "An open vote after the leader’s view invites going along.",
+     "Right: doubts come out while it is still easy to voice them."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-10",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Groupthink explains why this and many other disasters happened.\" Why should we be careful?",
+   "stimulus": "group-behavior-s3",
+   "options": [
+    "Groups make better decisions than single people in each case",
+    "Close groups are free of pressure",
+    "Disasters are caused by chance and have no human causes",
+    "Such stories are told after the outcome is known"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many close groups with strong leaders decided well. Nobody writes a book about them.",
+    "options": [
+     "Groups often do well, though not in each case. This is not the main point.",
+     "Close groups can have a great deal of it.",
+     "The report on the bolts was a clear human signal.",
+     "Right: this is hindsight bias, and lab tests of the full theory gave mixed results."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-11",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does social facilitation predict for a task that you do well?",
+   "options": [
+    "You put in less effort when others work along",
+    "You do it worse when others watch",
+    "You refuse to do it",
+    "You do it better when others watch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a study of pool halls in 1982, good players made more shots when watched, and poor players made fewer.",
+    "options": [
+     "That is social loafing.",
+     "This holds for tasks that are new or hard for you.",
+     "Being watched does not lead to refusal in general.",
+     "Right: arousal strengthens the response that comes first, and here this is the right one."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-12",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lin has played the violin for two weeks. Tomorrow is a small concert. What does the theory suggest?",
+   "options": [
+    "Drink three cups of coffee before",
+    "Practice until the piece is easy, or play it for fewer people",
+    "Play in a large orchestra to be measured one by one",
+    "Invite as many people as possible to make it better"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The link with the Yerkes-Dodson law is close: hard tasks go best with less arousal.",
+    "options": [
+     "This raises arousal even more.",
+     "Right: for a beginner the first response is often a mistake, and an audience strengthens it.",
+     "In an orchestra one’s own share is hidden.",
+     "That helps experts with well-practiced pieces."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-13",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Older books say that people in a crowd lose their values. What do later studies of crowds suggest?",
+   "options": [
+    "People in crowds stop thinking and copy the person next to them",
+    "People often follow the norms of the group they feel part of",
+    "People in crowds act by the same rules as when they are alone",
+    "People in crowds are calmer than alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Being nameless makes some acts easier. Which acts they are depends on the group.",
+    "options": [
+     "Crowds pick whom to follow and what to do more than this.",
+     "Right: a crowd can loot, and a crowd can also help strangers after a train crash.",
+     "The group does change behavior.",
+     "Excitement usually rises."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-14",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Good and poor typists type a page, alone and with a visitor behind them. The good ones go from 70 to 78 words a minute, the poor ones from 30 to 24. Which idea does this fit?",
+   "options": [
+    "A placebo effect",
+    "Social facilitation, for both kinds of typist",
+    "Social facilitation for the good ones and groupthink for the poor ones",
+    "Social loafing, for both kinds of typist"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One idea explains two opposite results. That is a mark of a good theory.",
+    "options": [
+     "Nobody was given a treatment to believe in.",
+     "Right: the same audience helps where the skill is firm and hurts where it is not.",
+     "Groupthink concerns decisions in a group.",
+     "Each one works alone and can be seen."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-15",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Brainstorming in a group gives more ideas than thinking alone,\" says a manager. Which comparison tests this fairly?",
+   "options": [
+    "Six people talking against six people alone, ideas pooled",
+    "Six people talking on Monday against the same six on Friday",
+    "Six people talking against one person alone",
+    "Six people who like the method against six who do not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a talk just one can speak at a time, and some hold back. A good mix: think alone first and talk later.",
+    "options": [
+     "Right: the number of heads must be equal. In such tests the people alone usually win.",
+     "This compares days and not methods.",
+     "Six heads against one is not a fair race.",
+     "Liking would be mixed up with the method."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-16",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes a minority more likely to convince a majority? Select all that apply.",
+   "options": [
+    "It keeps to its view over time",
+    "It changes its view at each meeting",
+    "It stays silent and hopes",
+    "It can explain its reasons without attacking the others"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Minorities change private views, often slowly, more than public votes on the day.",
+    "options": [
+     "Right: steadiness makes others ask, \"Could they be right?\"",
+     "This looks unsure.",
+     "Nobody can be convinced by a view that they do not know.",
+     "Right: firm and fair works better than rigid."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-behavior-17",
+   "unit": "social-psychology",
+   "topic": "group-behavior",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about three nights at a stadium.",
+   "why": {
+    "correct": "Ask: can the share of each person be seen, and how hard is the task?"
+   },
+   "specific": {
+    "frame": "A star scores more before a full house than in practice: {a}. Forty people pull a cart, and each pulls less than he could: {b}. Fans with painted faces shout things they would not say alone: {c}.",
+    "slots": {
+     "a": {
+      "label": "The star",
+      "options": [
+       "social facilitation",
+       "social loafing",
+       "groupthink"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He does more and not less.",
+       "2": "No decision is being made."
+      }
+     },
+     "b": {
+      "label": "The cart",
+      "options": [
+       "social loafing",
+       "group polarization",
+       "social facilitation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No views are being discussed.",
+       "2": "Effort falls here."
+      }
+     },
+     "c": {
+      "label": "The fans",
+      "options": [
+       "deindividuation",
+       "minority influence",
+       "conformity to a law"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are many, and they convince nobody.",
+       "2": "No law asks for this."
+      }
+     }
+    },
+    "model": "The star shows social facilitation, the cart shows social loafing, and the fans show deindividuation."
+   }
+  }
+ ]
+}

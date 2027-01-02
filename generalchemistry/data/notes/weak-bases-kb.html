@@ -1,0 +1,52 @@
+<p>Boilers in power plants are made of steel, and even slightly acidic water eats into steel. So engineers add a little of a base called morpholine to the water. They do not use sodium hydroxide, because a strong base can overshoot and leave crusts behind. A weak base gives a gentle, steady push. This page shows how to work out how big the push is.</p>
+
+<h2>Bases that take a proton from water</h2>
+<p>Most weak bases are ammonia or a relative of it, with a nitrogen atom that has a lone pair. The proton attaches there. Writing B for any such base:</p>
+<p>B(aq) + H<sub>2</sub>O(l) ⇌ BH<sup>+</sup>(aq) + OH<sup>−</sup>(aq)</p>
+<p>Its equilibrium constant is the <b>base ionization constant</b>, <i>K</i><sub>b</sub>:</p>
+<p>$$K_b = \frac{[BH^+][OH^-]}{[B]}$$</p>
+<p>A larger <i>K</i><sub>b</sub> means a stronger base. As with acids, <b>p<i>K</i><sub>b</sub></b> = −log <i>K</i><sub>b</sub>, and a lower p<i>K</i><sub>b</sub> is a stronger base.</p>
+<figure id="fig-particles" data-fig="weak-bases-kb-particles"><figcaption>Equal amounts of base went into the two boxes. All of the NaOH is ions. Most of the ammonia is still NH<sub>3</sub>.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Base</th><th>Formula</th><th><i>K</i><sub>b</sub> at 25 °C</th></tr></thead>
+<tbody>
+<tr><th>Methylamine</th><td>CH<sub>3</sub>NH<sub>2</sub></td><td>4.4 × 10<sup>−4</sup></td></tr>
+<tr><th>Ammonia</th><td>NH<sub>3</sub></td><td>1.8 × 10<sup>−5</sup></td></tr>
+<tr><th>Morpholine</th><td>C<sub>4</sub>H<sub>9</sub>NO</td><td>3.2 × 10<sup>−6</sup></td></tr>
+<tr><th>Pyridine</th><td>C<sub>5</sub>H<sub>5</sub>N</td><td>1.7 × 10<sup>−9</sup></td></tr>
+</tbody>
+</table>
+
+<h2>The pH of a weak base</h2>
+<p>The ICE table is the same as for a weak acid. One thing is different: <b><i>x</i> is [OH<sup>−</sup>]</b>. Its negative log is the pOH, and you need one more step.</p>
+<div class="worked">
+<p><b>Worked problem: treated boiler water.</b> A test solution is 0.0250 M morpholine (<i>K</i><sub>b</sub> = 3.2 × 10<sup>−6</sup>). What is its pH at 25 °C?</p>
+<p><b>1. Equilibrium amounts.</b> [BH<sup>+</sup>] = <i>x</i>, [OH<sup>−</sup>] = <i>x</i>, [B] = 0.0250 − <i>x</i>.</p>
+<p><b>2. Shortcut.</b> $x = \sqrt{3.2 \times 10^{-6} \times 0.0250} = 2.8 \times 10^{-4}\ \text{M}$</p>
+<p><b>3. Check.</b> $\frac{2.8 \times 10^{-4}}{0.0250} = 1.1\%$. Fine.</p>
+<p><b>4. pOH, then pH.</b> $pOH = -\log(2.8 \times 10^{-4}) = 3.55$, so $pH = 14.00 - 3.55 = 10.45$.</p>
+</div>
+<p>To find <i>K</i><sub>b</sub> from a measured pH, walk the same road backward: pH, then pOH, then [OH<sup>−</sup>], then <i>K</i><sub>b</sub>.</p>
+
+<h2>One pair, two constants</h2>
+<p>NH<sub>3</sub> is a base, and its partner NH<sub>4</sub><sup>+</sup> is an acid. Write both equations and add them:</p>
+<p>NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup> (<i>K</i><sub>b</sub>)<br>NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O ⇌ NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> (<i>K</i><sub>a</sub>)<br>Sum: 2H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> (<i>K</i><sub>w</sub>)</p>
+<p>When you add equations, you multiply their constants. So for any conjugate pair:</p>
+<p>$$K_a \times K_b = K_w = 1.0 \times 10^{-14} \qquad pK_a + pK_b = 14.00$$</p>
+<p>Many tables list only <i>K</i><sub>a</sub> values. This is how you get <i>K</i><sub>b</sub> for the base you need.</p>
+<figure id="fig-partners" data-fig="weak-bases-kb-partners"><figcaption>Each bar shows the powers of ten above 10<sup>−14</sup>. In every row, the red and blue bars together have the same length.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a base from a <i>K</i><sub>a</sub> table.</b> A table gives <i>K</i><sub>a</sub> = 1.6 × 10<sup>−10</sup> for the ion (CH<sub>3</sub>)<sub>3</sub>NH<sup>+</sup>. What is the pH of 0.500 M trimethylamine, (CH<sub>3</sub>)<sub>3</sub>N?</p>
+<p><b>1. Turn <i>K</i><sub>a</sub> into <i>K</i><sub>b</sub>.</b> $K_b = \frac{1.0 \times 10^{-14}}{1.6 \times 10^{-10}} = 6.3 \times 10^{-5}$</p>
+<p><b>2. Find [OH<sup>−</sup>].</b> $x = \sqrt{6.3 \times 10^{-5} \times 0.500} = 5.6 \times 10^{-3}\ \text{M}$. That is 1.1% of 0.500, so the shortcut holds.</p>
+<p><b>3. Logs.</b> pOH = 2.25 and pH = 11.75.</p>
+</div>
+<p>Look at what the relation does <i>not</i> say. It does not say that the partner of a weak acid is a strong base. HF is weak, with <i>K</i><sub>a</sub> = 6.4 × 10<sup>−4</sup>. Its partner F<sup>−</sup> has <i>K</i><sub>b</sub> = 1.6 × 10<sup>−11</sup>, which is weaker still. Weak acids have weak conjugate bases. The word that matters is <i>weaker</i> or <i>stronger</i>, compared with another pair.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping at pOH.</b> If the pH of a base comes out below 7, you have one step left.</li>
+<li><b>Using <i>K</i><sub>a</sub> for a base.</b> Check what the constant belongs to. NH<sub>4</sub><sup>+</sup> has a <i>K</i><sub>a</sub>. NH<sub>3</sub> has a <i>K</i><sub>b</sub>.</li>
+<li><b>Multiplying constants that are not a pair.</b> <i>K</i><sub>a</sub> × <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub> works for one acid and its own conjugate base.</li>
+<li><b>Writing OH<sup>−</sup> on the left.</b> It is made in the reaction. Water supplies it.</li>
+</ul>

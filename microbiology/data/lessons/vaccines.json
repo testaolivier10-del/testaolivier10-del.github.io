@@ -1,0 +1,71 @@
+{
+ "topic": "vaccines",
+ "hook": "Smallpox killed people for thousands of years. In 1980 the World Health Organization declared it gone. No drug did that. A vaccine did, given to enough people that the virus had nowhere left to go.",
+ "prereq": [
+  {
+   "q": "What does active immunity leave behind?",
+   "options": [
+    "Memory cells",
+    "Borrowed antibodies",
+    "Nothing after a few weeks"
+   ],
+   "correct": 0,
+   "why": "A vaccine gives active immunity. Your own cells do the work and stay ready.",
+   "review": "immune-memory"
+  },
+  {
+   "q": "What does a basic reproduction number of 4 mean?",
+   "options": [
+    "One case infects 4 others on average when nobody is immune",
+    "4% of people become infected",
+    "The disease lasts 4 days"
+   ],
+   "correct": 0,
+   "why": "It measures how far an infection can spread in a population without immunity.",
+   "review": "epidemiology-measures"
+  }
+ ],
+ "figure": {
+  "figure": "vaccines-herd-immunity",
+  "caption": "The virus is the same on both sides. The people around the first case differ."
+ },
+ "chain": [
+  {
+   "cause": "A vaccine brings an antigen without the disease",
+   "effect": "matching lymphocytes multiply and leave memory"
+  },
+  {
+   "cause": "The real microbe arrives later",
+   "effect": "a fast secondary response stops it early"
+  },
+  {
+   "cause": "Many people are immune",
+   "effect": "most of a sick person's contacts cannot catch the infection"
+  },
+  {
+   "cause": "Each case leads to less than one new case",
+   "effect": "the outbreak shrinks, and people who cannot be vaccinated are safer"
+  }
+ ],
+ "ideas": [
+  "Live vaccines act most like an infection, so they work well, but they are avoided in people with a severely weakened immune system.",
+  "Killed, subunit and mRNA vaccines cannot cause the infection. Most need more than one dose.",
+  "Effectiveness compares attack rates: (unvaccinated − vaccinated) / unvaccinated.",
+  "Threshold = 1 − 1/<i>R</i><sub>0</sub>. Divide by the effectiveness to find the coverage you need."
+ ],
+ "misconception": {
+  "wrong": "If a vaccine is 97% effective, 3% of vaccinated people will catch the disease.",
+  "right": "It means that a vaccinated person has 97% less risk than an unvaccinated person with the same exposure. With little virus around, far fewer than 3% fall ill."
+ },
+ "check": [
+  "mbi-vaccines-1",
+  "mbi-vaccines-2",
+  "mbi-vaccines-3",
+  "mbi-vaccines-5",
+  "mbi-vaccines-7",
+  "mbi-vaccines-9",
+  "mbi-vaccines-12",
+  "mbi-vaccines-17"
+ ],
+ "summary": "Vaccines give lymphocytes a safe first meeting with an antigen. Live, killed, subunit, conjugate and mRNA vaccines differ in how they do it. Effectiveness is the drop in attack rate compared with people who were not vaccinated. When the immune share passes 1 − 1/R<sub>0</sub>, each case leads to less than one new case, and others are protected too."
+}

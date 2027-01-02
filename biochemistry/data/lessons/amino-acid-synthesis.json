@@ -1,0 +1,71 @@
+{
+ "topic": "amino-acid-synthesis",
+ "hook": "Air is 78% nitrogen gas, and hardly any living thing can use it. Its two atoms are held by one of the strongest bonds in chemistry. Nearly every nitrogen atom in your muscles was pulled apart by a bacterium in soil or by a factory that makes fertilizer.",
+ "prereq": [
+  {
+   "q": "Which enzyme joins ammonium to glutamate, using ATP?",
+   "options": [
+    "Glutamine synthetase",
+    "Glutaminase",
+    "Alanine aminotransferase"
+   ],
+   "correct": 0,
+   "why": "The same enzyme lets bacteria and plants take up ammonium.",
+   "review": "transamination"
+  },
+  {
+   "q": "What does tetrahydrofolate carry?",
+   "options": [
+    "Single carbons",
+    "Amino groups",
+    "Electrons for the electron transport chain"
+   ],
+   "correct": 0,
+   "why": "It is the coenzyme form of the vitamin folate.",
+   "review": "enzyme-vitamins"
+  }
+ ],
+ "figure": {
+  "figure": "amino-acid-synthesis-methyl",
+  "caption": "Follow the red carbon from serine to its final target."
+ },
+ "chain": [
+  {
+   "cause": "Nitrogenase turns N<sub>2</sub> into ammonia",
+   "effect": "ammonium joins glutamate and glutamine"
+  },
+  {
+   "cause": "Glutamate gives amino groups to keto acids",
+   "effect": "many amino acids are one or two steps from glycolysis or the citric acid cycle"
+  },
+  {
+   "cause": "Folate takes a carbon from serine",
+   "effect": "methionine synthase passes it to homocysteine"
+  },
+  {
+   "cause": "S-adenosylmethionine gives the CH<sub>3</sub> away",
+   "effect": "homocysteine is left, to be used again or turned into cysteine"
+  }
+ ],
+ "ideas": [
+  "<b>Fixing one N<sub>2</sub>:</b> 8 electrons, 16 ATP, 2 NH<sub>3</sub> and 1 H<sub>2</sub>.",
+  "<b>Nine essential amino acids</b> for adults: histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine.",
+  "<b>Short of B<sub>12</sub>:</b> homocysteine and methylmalonic acid are both high. <b>Short of folate:</b> only homocysteine.",
+  "<b>End products</b> usually turn off the first step of their own path."
+ ],
+ "misconception": {
+  "wrong": "Essential amino acids are more important than the others.",
+  "right": "\"Essential\" means essential in the diet. The body needs all 20 to build protein. It can make eleven of them, if it has enough of the starting compounds."
+ },
+ "check": [
+  "bch-amino-acid-synthesis-1",
+  "bch-amino-acid-synthesis-2",
+  "bch-amino-acid-synthesis-5",
+  "bch-amino-acid-synthesis-6",
+  "bch-amino-acid-synthesis-8",
+  "bch-amino-acid-synthesis-9",
+  "bch-amino-acid-synthesis-12",
+  "bch-amino-acid-synthesis-13"
+ ],
+ "summary": "Certain bacteria turn N<sub>2</sub> into ammonia at a high price in ATP. Nitrogen then enters amino acids by way of glutamate and glutamine. Humans can make eleven amino acids and need nine from food. Folate, vitamin B<sub>12</sub> and S-adenosylmethionine move single carbons, and high homocysteine is a sign that this traffic is blocked."
+}

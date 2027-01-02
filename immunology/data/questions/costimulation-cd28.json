@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "costimulation-cd28-s1": {
+   "kind": "quantitative",
+   "title": "Beads instead of cells",
+   "text": "Naive T cells are mixed with tiny beads. The beads carry antibodies that pull CD3 together, or CD28, or both.",
+   "invented": true,
+   "table": {
+    "caption": "T cells and coated beads (invented data for practice)",
+    "cols": [
+     "Beads",
+     "IL-2 (pg per mL)",
+     "Cells that divide (%)"
+    ],
+    "rows": [
+     [
+      "CD3 antibody",
+      "40",
+      "11"
+     ],
+     [
+      "CD28 antibody",
+      "5",
+      "1"
+     ],
+     [
+      "Both on the same bead",
+      "1,890",
+      "83"
+     ],
+     [
+      "Half the beads with CD3, half with CD28",
+      "165",
+      "19"
+     ]
+    ]
+   }
+  },
+  "costimulation-cd28-s2": {
+   "kind": "quantitative",
+   "title": "Two weeks, two meetings",
+   "text": "T cells with a known receptor meet dendritic cells in week 1. In week 2 all groups get mature dendritic cells with the peptide. The share of cells that divide is measured each time.",
+   "invented": true,
+   "table": {
+    "caption": "First and second meeting (invented data for practice)",
+    "cols": [
+     "Dendritic cells in week 1",
+     "Dividing, week 1 (%)",
+     "Dividing, week 2 (%)"
+    ],
+    "rows": [
+     [
+      "Mature, with peptide",
+      "84",
+      "93"
+     ],
+     [
+      "Immature, with peptide",
+      "9",
+      "12"
+     ],
+     [
+      "Mature, without peptide",
+      "1",
+      "82"
+     ],
+     [
+      "Mature, with peptide, CD80 and CD86 blocked",
+      "8",
+      "11"
+     ]
+    ]
+   }
+  },
+  "costimulation-cd28-s3": {
+   "kind": "quantitative",
+   "title": "Who needs the second signal?",
+   "text": "CD8 T cells are mixed with skin cells that show their viral peptide on class I. Some skin cells were given an added CD80 gene. Release of interferon gamma is measured.",
+   "invented": true,
+   "table": {
+    "caption": "T cells that release interferon gamma (invented data for practice)",
+    "cols": [
+     "Skin cells",
+     "Naive T cells (%)",
+     "Effector T cells (%)"
+    ],
+    "rows": [
+     [
+      "Peptide, no CD80",
+      "3",
+      "88"
+     ],
+     [
+      "Peptide and CD80",
+      "76",
+      "91"
+     ],
+     [
+      "No peptide, CD80",
+      "1",
+      "2"
+     ]
+    ]
+   }
+  },
+  "costimulation-cd28-s4": {
+   "kind": "quantitative",
+   "title": "Making a message last",
+   "text": "One effect of CD28 is that the RNA message for IL-2 is broken down more slowly. In a test, T cells hold 1,200 copies of the message when its production is stopped.",
+   "invented": true,
+   "table": {
+    "caption": "Half-life of a message (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Half-life of the IL-2 message (h)"
+    ],
+    "rows": [
+     [
+      "CD3 antibody",
+      "0.75"
+     ],
+     [
+      "CD3 and CD28 antibody",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-costimulation-cd28-1",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pair gives a naive T cell its second signal?",
+   "options": [
+    "CD4 on the T cell and MHC class II on the dendritic cell",
+    "LFA-1 on the T cell and ICAM-1 on the dendritic cell",
+    "The T cell receptor and the peptide in the groove of the MHC molecule",
+    "CD28 on the T cell and CD80 or CD86 on the dendritic cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "B7-1 and B7-2 are older names for CD80 and CD86, and many books still use them.",
+    "options": [
+     "This pair belongs to signal 1.",
+     "They hold the cells together. Holding helps, but the classical second signal is CD28.",
+     "That is signal 1.",
+     "Right: this is the best known costimulation."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-2",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two signals on one bead give how many times more IL-2 than the two single effects added together?",
+   "stimulus": "costimulation-cd28-s1",
+   "why": {
+    "correct": "$40 + 5 = 45$. $\\frac{1890}{45} = 42$ times. That is synergy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1890,
+      {
+       "fn": "add",
+       "args": [
+        40,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1890,
+        40
+       ]
+      },
+      "why": "You compared with the CD3 beads alone. Add both single effects."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-3",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do the mixed beads do so much worse than beads with both antibodies?",
+   "stimulus": "costimulation-cd28-s1",
+   "options": [
+    "The two antibodies stick to each other in the mix",
+    "The mixed beads stop the T cells from dividing",
+    "The two signals must come at the same place",
+    "The mixed beads carry no CD28 antibody"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the body this means: the cell that shows the peptide must also be the one that has sensed danger.",
+    "options": [
+     "Then the beads with both would have the same trouble.",
+     "19% divide, more than with either antibody alone.",
+     "Right: CD28 supports receptors in the same contact, so both should be on one cell.",
+     "Half of them do."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-4",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic wants to multiply a patient's own T cells outside the body, whatever their peptide. Which beads would you choose?",
+   "stimulus": "costimulation-cd28-s1",
+   "options": [
+    "Those with the CD3 antibody",
+    "Those with the CD28 antibody",
+    "An equal mix of the two kinds",
+    "Those with both antibodies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Beads of this kind are used to grow T cells for some cancer treatments.",
+    "options": [
+     "A mere 11% divide, and signal 1 alone can silence T cells.",
+     "Hardly any cell divides.",
+     "It reaches 19%.",
+     "Right: they give both signals to each T cell, and 83% divide."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-5",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare the second and the third row. What does the peptide without costimulation do?",
+   "stimulus": "costimulation-cd28-s2",
+   "options": [
+    "It turns the T cells into fast memory cells",
+    "It leaves the T cells unable to respond later",
+    "It has the same effect as a lack of contact with the peptide",
+    "It leaves the T cells as fresh as before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal can teach a cell to be quiet. The next topic gives this state its name.",
+    "options": [
+     "Then they would do better in week 2, and they do worse.",
+     "Right: the third group saw no peptide and can still respond. The second group saw it and cannot.",
+     "The two rows differ greatly in week 2.",
+     "Then they would reach about 82% in week 2, like the third group."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-6",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows that CD80 and CD86 are what immature dendritic cells lack?",
+   "stimulus": "costimulation-cd28-s2",
+   "options": [
+    "The first: mature cells with peptide work best",
+    "The second: immature cells give a weak response",
+    "The fourth: blocking them gives the same result",
+    "The third: no peptide gives no response in week 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take a working cell, block one thing, and see whether it behaves like the failing cell.",
+    "options": [
+     "It shows that mature cells work. It does not say why.",
+     "It shows the lack, but not which molecule is lacking.",
+     "Right: mature cells without working CD80 and CD86 give the same result as immature ones.",
+     "It shows that signal 1 is needed."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-7",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you predict for immature dendritic cells with peptide plus an antibody that triggers CD28?",
+   "stimulus": "costimulation-cd28-s2",
+   "options": [
+    "Little division in week 1 and little in week 2",
+    "Division in week 1 without any T cell receptor",
+    "Division in week 1 close to the first row",
+    "Division in week 1 close to the third row"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The T cell does not care where signal 2 comes from, if it arrives together with signal 1.",
+    "options": [
+     "That is the result of signal 1 without signal 2.",
+     "The peptide acts through the T cell receptor.",
+     "Right: signal 1 comes from the dendritic cell, and signal 2 from the antibody.",
+     "That row has no signal 1. Here the peptide is present."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-8",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is different about effector T cells?",
+   "stimulus": "costimulation-cd28-s3",
+   "options": [
+    "Peptide and MHC are enough for them",
+    "They respond to skin cells in general",
+    "They respond to CD80 without a peptide",
+    "They need more CD80 than naive cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The check comes once, at the start.",
+    "options": [
+     "Right: 88% respond without CD80.",
+     "Skin cells without the peptide are ignored.",
+     "The last row gives 2%.",
+     "CD80 raises their response from 88% to 91%, which is very little."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-9",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does it make sense that a cytotoxic T cell can kill without a second signal?",
+   "stimulus": "costimulation-cd28-s3",
+   "options": [
+    "Infected skin or liver cells show no class I",
+    "Killing takes place before any activation",
+    "Killing needs no peptide on the target cell",
+    "Infected skin or liver cells show no CD80"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Strict at the start, quick at the end.",
+    "options": [
+     "Then the T cell would have nothing to read.",
+     "A cytotoxic T cell must be activated first, by a dendritic cell.",
+     "Without the peptide the effector cells do not respond.",
+     "Right: otherwise infected tissue cells would be safe from it."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-10",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does CD80 raise the response of naive T cells?",
+   "stimulus": "costimulation-cd28-s3",
+   "why": {
+    "correct": "$76 - 3 = 73$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      76,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        76,
+        3
+       ]
+      },
+      "why": "That is the factor. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-11",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many copies are left after 3 hours with the CD3 antibody alone?",
+   "stimulus": "costimulation-cd28-s4",
+   "why": {
+    "correct": "3 hours are 4 half-lives: $1200 \\times 0.5^4 = 75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      1200,
+      3,
+      0.75
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1200,
+        4
+       ]
+      },
+      "why": "Four half-lives means halving four times, not dividing by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-12",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more copies are left after 3 hours when CD28 is triggered as well?",
+   "stimulus": "costimulation-cd28-s4",
+   "why": {
+    "correct": "With CD28: one half-life, 600 copies. $\\frac{600}{75} = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "halfLife",
+       "args": [
+        1200,
+        3,
+        3
+       ]
+      },
+      {
+       "fn": "halfLife",
+       "args": [
+        1200,
+        3,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the ratio of the half-lives. Work out the copies first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-13",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "CD28 also raises how often the IL-2 gene is read. What is the result of both effects?",
+   "stimulus": "costimulation-cd28-s4",
+   "options": [
+    "IL-2 that comes from the dendritic cell",
+    "IL-2 that binds its receptor better",
+    "Less IL-2 protein",
+    "Much more IL-2 protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "CD28 adds survival signals and a larger appetite for sugar as well.",
+    "options": [
+     "The T cell makes most of it.",
+     "The protein is the same. There is more of it.",
+     "Both effects push in the same direction, up.",
+     "Right: more copies are made and each lasts longer, so the effects multiply."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-14",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2006 six healthy volunteers received an antibody that strongly triggers CD28 on all T cells, whatever their peptide. Within hours all six had a cytokine storm. Monkeys had tolerated far higher doses. Later work showed that a certain group of CD4 T cells carries CD28 in people and lacks it in those monkeys. What does this teach?",
+   "options": [
+    "The dose for people was higher than that for the monkeys",
+    "The same target can sit on different cells in another species",
+    "The antibody bound to a different protein in people",
+    "The second signal is harmless when the first one is missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "New antibody drugs are now tested on human cells in more ways, and first doses are given to one person at a time.",
+    "options": [
+     "The dose for people was hundreds of times lower.",
+     "Right: the cells that released the cytokines in people were blind to the drug in the monkeys.",
+     "It bound CD28 in both. The cells that carry it differ.",
+     "This antibody was strong enough to act without the first signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-15",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the signals.",
+   "why": {
+    "correct": "What, danger, and who needs both."
+   },
+   "specific": {
+    "frame": "Peptide on MHC is signal ___. CD86 is read by ___ and gives signal 2. If signal 1 comes alone, the naive T cell is ___. An ___ T cell responds to signal 1 alone.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "1",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Signal 3 is given by cytokines."
+      }
+     },
+     "b": {
+      "label": "Receptor",
+      "options": [
+       "CD28",
+       "CD3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD3 belongs to the T cell receptor complex."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "silenced",
+       "activated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For that it needs signal 2 as well."
+      }
+     },
+     "d": {
+      "label": "Kind",
+      "options": [
+       "effector",
+       "immature"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An immature T cell is still in the thymus."
+      }
+     }
+    },
+    "model": "Signal 1 is the peptide. CD28 reads CD80 and CD86. Alone, signal 1 silences a naive cell and is enough for an effector cell."
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-16",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vaccine holds a pure protein and nothing that innate cells sense. Which results do you expect? Select all that apply.",
+   "options": [
+    "The T cell response is weak",
+    "Peptides of the protein do not fit any MHC",
+    "Few dendritic cells raise CD80 and CD86",
+    "Naive T cells are activated by muscle cells"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "That is why such vaccines contain a substance that wakes innate cells.",
+    "options": [
+     "Signal 2 is missing for most T cells that find their peptide.",
+     "Fitting depends on the sequence. Danger signals do not change it.",
+     "Nothing tells them that there is danger.",
+     "Muscle cells lack class II, CD80 and CD86."
+    ]
+   }
+  },
+  {
+   "id": "imm-costimulation-cd28-17",
+   "unit": "t-cell-activation",
+   "topic": "costimulation-cd28",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these belongs to signal 3? Select all that apply.",
+   "options": [
+    "CD86 on the dendritic cell",
+    "The peptide on MHC class II",
+    "IL-12 released by the dendritic cell",
+    "CCL21 on the wall of the venule"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "What is it? Is it dangerous? What kind of danger? The three signals answer these questions in order.",
+    "options": [
+     "That is signal 2.",
+     "That is signal 1.",
+     "It steers the T cell toward making interferon gamma.",
+     "That guides the cell into the node, before any activation."
+    ]
+   }
+  }
+ ]
+}

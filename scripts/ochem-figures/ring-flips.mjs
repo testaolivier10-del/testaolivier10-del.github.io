@@ -438,7 +438,7 @@ FIGURES.push({
         s += arrow(P(a, y), P(b, y));
       }
     }
-    s += text(608, 204, '(through a second twist-boat and half-chair)', { cls: 'fg-sm' });
+    s += text(594, 204, '(through a second twist-boat and half-chair)', { cls: 'fg-sm' });
     s += text(380, 228, 'No bond breaks at any stage. The ring only twists about its C–C bonds.', { cls: 'fg-sm' });
     return s;
   },

@@ -1,0 +1,897 @@
+{
+ "stimuli": {
+  "reflection-plane-mirrors-s1": {
+   "kind": "quantitative",
+   "title": "Mirror therapy",
+   "text": "After the loss of a hand, some patients train with an upright plane mirror on a table. The mirror stands between the whole hand and the missing one, and the patient watches the reflection. In this session the whole hand rests 24 cm in front of the mirror. The eyes of the patient are 30 cm in front of the mirror and 40 cm to the side of the hand, measured along the mirror.",
+   "invented": true,
+   "table": {
+    "caption": "Seen from above (invented data for practice)",
+    "cols": [
+     "Point",
+     "Distance in front of the mirror",
+     "Distance along the mirror"
+    ],
+    "rows": [
+     [
+      "Whole hand",
+      "24 cm",
+      "0 cm"
+     ],
+     [
+      "Eyes",
+      "30 cm",
+      "40 cm"
+     ]
+    ]
+   }
+  },
+  "reflection-plane-mirrors-s2": {
+   "kind": "quantitative",
+   "title": "A mirror that steers a beam",
+   "text": "A skin scanner sends a narrow beam onto a small mirror that a motor can turn. At a setting of 0° the beam strikes the mirror along the normal. The beam then travels to the skin, which is 150 mm away.",
+   "invented": true,
+   "table": {
+    "caption": "Settings of the mirror (invented data for practice)",
+    "cols": [
+     "Mirror turned by",
+     "Angle of incidence",
+     "Angle between incoming and reflected beam"
+    ],
+    "rows": [
+     [
+      "0°",
+      "0°",
+      "0°"
+     ],
+     [
+      "4.0°",
+      "4.0°",
+      "?"
+     ],
+     [
+      "7.0°",
+      "7.0°",
+      "14.0°"
+     ],
+     [
+      "?",
+      "?",
+      "25.0°"
+     ]
+    ]
+   }
+  },
+  "reflection-plane-mirrors-s3": {
+   "kind": "quantitative",
+   "title": "One mirror for everyone",
+   "text": "A clinic wants one flat wall mirror in which each patient can see the whole body, from the top of the head to the feet. The mirror hangs upright, and the floor is level.",
+   "invented": true,
+   "table": {
+    "caption": "Two extreme patients (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Top of the head above the floor",
+     "Eyes above the floor"
+    ],
+    "rows": [
+     [
+      "Tallest, standing",
+      "1.94 m",
+      "1.82 m"
+     ],
+     [
+      "Shortest, in a wheelchair",
+      "1.21 m",
+      "1.10 m"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-reflection-plane-mirrors-1",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A ray hits a flat mirror. From which line is the angle of incidence measured?",
+   "options": [
+    "From the surface of the mirror",
+    "From the ray that has been reflected",
+    "From the normal to the surface",
+    "From the horizontal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "All angles of light rays at a surface are measured from the normal.",
+    "options": [
+     "That angle is 90° minus the angle of incidence.",
+     "That angle is twice the angle of incidence.",
+     "Right: the normal stands at right angles to the surface.",
+     "A mirror can be tilted any way. The normal tilts with it."
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-2",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far is the image of the hand from the hand itself, in cm?",
+   "stimulus": "reflection-plane-mirrors-s1",
+   "why": {
+    "correct": "The image is as far behind the mirror as the hand is in front: 24 cm + 24 cm = 48 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        24,
+        1
+       ]
+      },
+      "why": "That is the distance from the mirror to the image. The hand is another 24 cm in front."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        30,
+        24
+       ]
+      },
+      "why": "That starts from the eyes. The question asks for the distance between hand and image."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-3",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far is the image of the hand from the eyes, in cm?",
+   "stimulus": "reflection-plane-mirrors-s1",
+   "why": {
+    "correct": "The image is 24 cm behind the mirror, so it is 30 cm + 24 cm = 54 cm from the eyes across the mirror, and 40 cm along it. $\\sqrt{(54\\ \\text{cm})^2 + (40\\ \\text{cm})^2} = 67\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          54,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          40,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        54,
+        1
+       ]
+      },
+      "why": "That is only the part at right angles to the mirror. The image is also 40 cm to the side."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            6,
+            2
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            40,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the distance from the eyes to the real hand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-4",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the angle of incidence of the ray that goes from the hand to the mirror and on to the eyes, in degrees?",
+   "stimulus": "reflection-plane-mirrors-s1",
+   "why": {
+    "correct": "Unfold the path: the ray reaches the eyes as if it came straight from the image. That line runs 40 cm along the mirror and 54 cm across it. The angle from the normal is $\\theta = \\tan^{-1}\\frac{40}{54} = 36.5°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        40,
+        54
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          54,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle from the surface of the mirror. Measure from the normal."
+     },
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          40,
+          24
+         ]
+        }
+       ]
+      },
+      "why": "The ray does not cover the whole 40 cm on its way to the mirror. Use the straight line from the image."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-5",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The patient moves the whole hand toward the mirror at 5.0 cm/s. How fast do the hand and its image approach each other, in cm/s?",
+   "stimulus": "reflection-plane-mirrors-s1",
+   "why": {
+    "correct": "The image comes toward the mirror at 5.0 cm/s from the other side. The gap closes at 5.0 + 5.0 = 10 cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.0,
+        1
+       ]
+      },
+      "why": "That is the speed of each one toward the mirror. Both move."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-6",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The mirror is turned by 4.0°. What is the angle between the incoming and the reflected beam, in degrees?",
+   "stimulus": "reflection-plane-mirrors-s2",
+   "why": {
+    "correct": "The angle of incidence is 4.0°, and the reflected beam leaves at 4.0° on the other side of the normal. The total is 8.0°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      4.0
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.0,
+        1
+       ]
+      },
+      "why": "That is the angle from the normal to one of the beams. The two beams lie on opposite sides of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-7",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What turn of the mirror gives the 25.0° in the last row, in degrees?",
+   "stimulus": "reflection-plane-mirrors-s2",
+   "why": {
+    "correct": "The beam turns through twice the angle of the mirror, so the mirror turns by 25.0°/2 = 12.5°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25.0,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.043,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25.0,
+        1
+       ]
+      },
+      "why": "A mirror turned by 25° would swing the beam by 50°."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50.0,
+        1
+       ]
+      },
+      "why": "The beam turns more than the mirror, not less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-8",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mirror turns from 0° to 7.0°. How far does the spot move across the skin, in mm? The skin lies at right angles to the beam of the 0° setting.",
+   "stimulus": "reflection-plane-mirrors-s2",
+   "why": {
+    "correct": "The reflected beam swings by 14.0°. Over 150 mm it moves sideways by $(150\\ \\text{mm})\\tan 14.0° = 37.4\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      {
+       "fn": "tan",
+       "args": [
+        14.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        {
+         "fn": "tan",
+         "args": [
+          7.0
+         ]
+        }
+       ]
+      },
+      "why": "The beam swings by twice the turn of the mirror, 14.0°."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        {
+         "fn": "sin",
+         "args": [
+          14.0
+         ]
+        }
+       ]
+      },
+      "why": "The 150 mm is the side next to the angle, not the slanted side. Use the tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-9",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high above the floor must the top edge of the mirror be for the tallest patient, in m?",
+   "stimulus": "reflection-plane-mirrors-s3",
+   "why": {
+    "correct": "Light from the top of the head must reach the eyes. It strikes the mirror halfway between the two heights: (1.94 m + 1.82 m)/2 = 1.88 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1.94,
+        1.82
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.012,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.94,
+        1
+       ]
+      },
+      "why": "The mirror need not reach the top of the head. The ray strikes it halfway between head and eyes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-10",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high above the floor may the bottom edge be at most, so that the patient in the wheelchair sees the feet, in m? Take the feet to be at floor level.",
+   "stimulus": "reflection-plane-mirrors-s3",
+   "why": {
+    "correct": "Light from the feet, at 0 m, reaches the eyes at 1.10 m by way of a point halfway up: 0.55 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.1,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.82,
+        2
+       ]
+      },
+      "why": "That works for the tallest patient. The lower eyes need a lower edge."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0,
+        1
+       ]
+      },
+      "why": "The mirror need not reach the floor. The ray strikes it halfway up to the eyes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-11",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The patient in the wheelchair rolls back to twice the distance from the mirror. How does that change the part of the body they can see?",
+   "stimulus": "reflection-plane-mirrors-s3",
+   "options": [
+    "More of the body comes into view",
+    "The same part of the body is in view",
+    "Less of the body comes into view",
+    "It depends on the size of the room"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If your feet are cut off up close, they are cut off from far away as well.",
+    "options": [
+     "The image moves back too, and looks smaller, but its rays meet the mirror at the same points.",
+     "Right: the halfway points on the mirror do not depend on the distance.",
+     "The halfway points on the mirror stay where they were.",
+     "The rays run between body, mirror and eyes. The room plays no part."
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-12",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You can read a paper page from any side, but you see your face in it from none. Why?",
+   "options": [
+    "The page is rough, so it sends light in all directions",
+    "The page takes in the light that falls on it",
+    "The law of reflection holds for metals but not for paper",
+    "The page reflects light just along the normal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A mirror keeps the pattern of the rays. Paper scrambles it.",
+    "options": [
+     "Right: this is diffuse reflection. Each tiny spot obeys the law of reflection, but the spots face different ways.",
+     "Then it would look black.",
+     "It holds for every surface, spot by spot.",
+     "Then you could read it from just one direction."
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-13",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You hold a sheet of white paper behind a plane mirror, exactly where the image of a candle seems to be. What do you see on the paper?",
+   "options": [
+    "A sharp upright picture of the candle",
+    "A sharp picture that is upside down",
+    "A blurred spot of candlelight",
+    "Nothing of the candle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A screen shows an image if light rays really meet on it.",
+    "options": [
+     "No light from the candle reaches the back of the mirror.",
+     "That would need rays that meet at the paper. None get there.",
+     "No light passes through the mirror at all.",
+     "Right: a plane mirror makes a virtual image. The rays only seem to come from there."
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-14",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 12 cm tall toothbrush stands 35 cm in front of a plane mirror. Which statements about its image are right? Select all that apply.",
+   "options": [
+    "It is 6 cm tall",
+    "It is 12 cm tall",
+    "It lies on the surface of the mirror",
+    "It lies 35 cm behind the mirror",
+    "It is upside down"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A plane mirror gives an upright virtual image of the same size at the same distance.",
+    "options": [
+     "The image has the full size. It is the mirror that can be half as tall as the person.",
+     "Right: a plane mirror does not change the size.",
+     "It lies behind the mirror. Your eyes focus there, not on the glass.",
+     "Right: as far behind as the object is in front.",
+     "It stands upright."
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-15",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two flat mirrors meet at a right angle. A ray strikes the first one at an angle of incidence of 28°, goes on to the second one, and is reflected again. By what total angle has the ray turned from its first direction, in degrees?",
+   "why": {
+    "correct": "At the first mirror the ray turns by 180° − 2(28°) = 124°. Its angle of incidence on the second mirror is 90° − 28° = 62°, so it turns by 180° − 124° = 56° more, the same way around. In total it turns by 180° and goes back where it came from."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        180,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        180,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          62
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        124,
+        1
+       ]
+      },
+      "why": "That is the turn at the first mirror. Add the turn at the second one."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        28
+       ]
+      },
+      "why": "That is the angle between the incoming ray and the first reflected ray."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-16",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A laser pointer is held 1.10 m above a level floor. Its beam strikes a flat mirror that lies on the floor, 2.40 m away along the floor, and then hits a wall. The wall is another 3.00 m beyond the mirror. How high on the wall is the spot, in m?",
+   "why": {
+    "correct": "Equal angles from the normal mean equal slopes down and up. The beam drops 1.10 m over 2.40 m, so it climbs $(3.00\\ \\text{m})\\frac{1.10\\ \\text{m}}{2.40\\ \\text{m}} = 1.38\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.0,
+        1.1
+       ]
+      },
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.0212,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.1,
+        1
+       ]
+      },
+      "why": "That would be right if the wall were as far from the mirror as the laser pointer is."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.0,
+          2.4
+         ]
+        },
+        1.1
+       ]
+      },
+      "why": "The slope is the height over the distance along the floor, 1.10/2.40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-reflection-plane-mirrors-17",
+   "unit": "geometric-optics",
+   "topic": "reflection-plane-mirrors",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A driver looks at the car behind in a flat mirror. Complete the description.",
+   "why": {
+    "correct": "Far things look small to the eye. That is a matter of distance, not of the size of the image."
+   },
+   "specific": {
+    "frame": "The image is ___ and ___. Compared with the car, it is ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of image",
+      "options": [
+       "virtual",
+       "on the glass"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The image is behind the glass, as far as the car is in front of it."
+      }
+     },
+     "b": {
+      "label": "Which way up",
+      "options": [
+       "upright",
+       "upside down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A flat mirror does not turn things upside down."
+      }
+     },
+     "c": {
+      "label": "Size",
+      "options": [
+       "the same size",
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It looks small because it is far away, just as the car itself would.",
+       "2": "A flat mirror does not enlarge."
+      }
+     }
+    },
+    "model": "The image is virtual and upright. Compared with the car, it is the same size."
+   }
+  }
+ ]
+}

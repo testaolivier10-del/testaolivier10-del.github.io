@@ -1,0 +1,56 @@
+<p>A trial assigns 800 older adults at random to an exercise class or to no class. After three months the class walks at 0.98 m/s on average, and the others walk at 0.95 m/s. Both groups have a standard deviation of 0.20 m/s (invented data). The two-sample t-test gives t = 2.12 and p = 0.03. Statistically significant. But is it good news?</p>
+
+<h2>Two different questions</h2>
+<p>The p-value answers the first question: could this be chance? It does not answer the second: is the effect large enough to care about? For that you need an <b>effect size</b>, a number that says how large the effect is.</p>
+<p>The simplest effect size is the difference itself, in its own unit: 0.03 m/s, or 3 cm per second. If readers know the unit, this is the best one to report. Whether it matters is up to people who know the field. They can name a <b>minimal important difference</b>, the smallest change worth having. Suppose that a panel agreed, before the trial, on 0.10 m/s.</p>
+<div class="worked">
+<p><b>Worked problem: does the class help enough?</b> The 95% interval for the difference is 0.002 to 0.058 m/s. Judge the result.</p>
+<p><b>1. Against 0.</b> The interval leaves out 0. The class probably does have an effect.</p>
+<p><b>2. Against 0.10.</b> All of the interval lies below 0.10. Even the most hopeful value, 0.058, is too small.</p>
+<p><b>3. Conclusion.</b> The effect is statistically significant and too small to matter for walking speed. It lacks <b>practical significance</b>.</p>
+</div>
+<p>In medicine the same idea is called clinical significance. An interval can land in four places:</p>
+<figure id="fig-four" data-fig="effect-size-four-trials"><figcaption>Four trials of pain treatments, with 10 points as the smallest drop that matters. "Significant" describes trials 1 and 2. Only trial 2 is good news.</figcaption></figure>
+
+<h2>When the unit does not help: Cohen's d</h2>
+<p>Is a gain of 4 points on a memory test large? You cannot say without knowing the test. If scores spread over 3 points, 4 is huge. If they spread over 30, it is little. So measure the gap with the spread as the ruler:</p>
+<p>$$d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}$$</p>
+<p>This is <b>Cohen's d</b>, the standardized mean difference. $s_p$ is the pooled standard deviation. The result has no unit, so you can compare effects from different scales and different studies.</p>
+<figure id="fig-overlap" data-fig="effect-size-overlap"><figcaption>Even at d = 0.8 the groups overlap a lot. The percentages hold for normal data with equal spread.</figcaption></figure>
+<p>Jacob Cohen suggested 0.2 as small, 0.5 as medium and 0.8 as large. Treat these as a rough guide for when you know nothing else. A <i>d</i> of 0.1 for a cheap pill that prevents deaths can matter far more than a <i>d</i> of 1 for a taste test.</p>
+<div class="worked">
+<p><b>Worked problem: large but not significant.</b> Ten seedlings on compost reach a mean of 18.4 cm (<i>s</i> = 4.1). Ten on plain soil reach 15.2 cm (<i>s</i> = 3.9). Find <i>d</i> and compare it with the test.</p>
+<p><b>1. Pooled standard deviation.</b> $s_p = \sqrt{\frac{9 \times 4.1^2 + 9 \times 3.9^2}{18}} = \sqrt{16.0} = 4.0$ cm.</p>
+<p><b>2. Effect size.</b> $d = \frac{18.4 - 15.2}{4.0} = 0.80$.</p>
+<p><b>3. Test.</b> The standard error is $4.0 \sqrt{\frac{1}{10} + \frac{1}{10}} = 1.79$ cm, so $t = \frac{3.2}{1.79} = 1.79$ with 18 degrees of freedom and p = 0.09.</p>
+<p><b>4. Interval.</b> The difference is 3.2 cm, with a 95% interval from −0.6 to 7.0 cm.</p>
+<p><b>5. Read it.</b> The estimate is large, but with 20 seedlings it is very uncertain. Do not write "no effect". Do not write "large effect" either. Write that the study is too small, and repeat it.</p>
+</div>
+<p>Now compare the two studies. For the walking class, $d = \frac{0.03}{0.20} = 0.15$ and p = 0.03. For the seedlings, <i>d</i> = 0.80 and p = 0.09. The p-values put them in the opposite order from the effects.</p>
+
+<h2>d is not t</h2>
+<table class="compare">
+<thead><tr><th></th><th>Cohen's d</th><th>t statistic</th></tr></thead>
+<tbody>
+<tr><th>Divides the gap by</th><td>The standard deviation</td><td>The standard error</td></tr>
+<tr><th>With more data</th><td>Settles near the true value</td><td>Keeps growing, if there is an effect</td></tr>
+<tr><th>Answers</th><td>How large?</td><td>How sure that it is not 0?</td></tr>
+</tbody>
+</table>
+<p>With n units in each of two groups, $t = \frac{d}{\sqrt{2/n}}$.</p>
+
+<h2>Versions you may meet</h2>
+<ul>
+<li><b>Hedges' g</b> is <i>d</i> with a small correction, because <i>d</i> comes out a little too large in small samples.</li>
+<li>Some reports divide by the standard deviation of the control group alone.</li>
+<li><b>Paired data</b> have two choices: the standard deviation of the differences, or that of the original values. They can give very different numbers, so say which one you used.</li>
+<li>For yes or no outcomes, the risk difference, risk ratio and odds ratio are the effect sizes. You know them from earlier chapters.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing "highly significant" for a tiny p-value</b> as if it meant "large".</li>
+<li><b>Leaving out the interval.</b> An effect size is an estimate, and it is uncertain too.</li>
+<li><b>Choosing the important difference after seeing the data.</b> Then any result can be made to look good.</li>
+<li><b>Comparing two <i>d</i> values from very different people.</b> A more uniform group has a smaller spread, and that alone makes <i>d</i> larger.</li>
+</ul>

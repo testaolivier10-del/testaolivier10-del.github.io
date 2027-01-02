@@ -1,0 +1,54 @@
+<p>A single cell of a fast-growing bacterium can divide every 20 minutes. After 8 hours that is 24 doublings, enough for more than 16 million cells. The cells never sped up. Each one just became two, and so did the next ones.</p>
+
+<h2>One becomes two</h2>
+<p>Most bacteria reproduce by <b>binary fission</b>. A cell copies its DNA, grows, builds a wall across the middle and splits into two cells. Both can divide again. So the number goes 1, 2, 4, 8, 16. It multiplies by the same factor in each equal stretch of time, and that is <b>exponential growth</b>.</p>
+<p>The time for one doubling is the <b>generation time</b>. It belongs to a species <i>in given conditions</i>. <i>Escherichia coli</i> can double in about 20 minutes in warm, rich broth and takes much longer in poor broth or in the gut. <i>Mycobacterium tuberculosis</i> needs roughly 15 to 20 hours even in good conditions.</p>
+
+<h2>Three formulas, one idea</h2>
+<p>Start with <i>N</i><sub>0</sub> cells and let them double <i>n</i> times:</p>
+<p>$$N = N_0 \times 2^n \qquad n = \frac{\log(N / N_0)}{\log 2} \qquad g = \frac{t}{n}$$</p>
+<p>Here <i>t</i> is the time and <i>g</i> is the generation time. The middle formula only answers "how many times did it double?" If the fold increase is 2, 4, 8, 16 or 32, you can count that on your fingers.</p>
+<div class="worked">
+<p><b>Worked problem: from counts to generation time.</b> A culture grows from 3.0 × 10<sup>3</sup> to 9.6 × 10<sup>4</sup> cells per mL in 2.5 hours. What is the generation time?</p>
+<p><b>1. Fold increase:</b> $\frac{9.6 \times 10^4}{3.0 \times 10^3} = 32$.</p>
+<p><b>2. Doublings:</b> 32 is 2<sup>5</sup>, so <i>n</i> = 5.</p>
+<p><b>3. Divide the time:</b> 150 minutes / 5 = 30 minutes.</p>
+<p><b>4. Check forward:</b> 3, 6, 12, 24, 48, 96 thousand. That is five steps. Good.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: when the fold is not a neat number.</b> A culture grows from 500 to 90,000 cells per mL in 5 hours. What is the generation time?</p>
+<p><b>1. Fold increase:</b> $\frac{90000}{500} = 180$. That lies between 128 (7 doublings) and 256 (8 doublings).</p>
+<p><b>2. Doublings:</b> $n = \frac{\log 180}{\log 2} = \frac{2.255}{0.301} = 7.5$.</p>
+<p><b>3. Divide the time:</b> 300 minutes / 7.5 = 40 minutes.</p>
+<p>Half a doubling is fine. The cells do not all divide at the same moment, so the population passes through every number in between.</p>
+</div>
+
+<h2>Why we use a log scale</h2>
+<p>On an ordinary graph, steady growth looks as if nothing happens for hours and then everything happens at once. On a log scale each step up the axis is a multiplication, so steady doubling gives a straight line. A steeper line means a shorter generation time.</p>
+<figure id="fig-scales" data-fig="generation-time-two-scales"><figcaption>Ten doublings from a single cell. The points are the same in both graphs.</figcaption></figure>
+<p>Reading such a graph takes two steps. Pick two points on the straight part, and use their counts and times in the formulas above. If a second pair of points gives the same generation time, growth was steady over the whole stretch.</p>
+<p>The straight part of the line is the only part you may use for a generation time. Early on, cells may still be getting used to new broth. Later, food runs low and waste builds up.</p>
+
+<h2>What sets the generation time</h2>
+<table class="compare">
+<thead><tr><th>Condition</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><th>Temperature</th><td>Each species has a best temperature. Below it growth slows, and above it growth soon stops.</td></tr>
+<tr><th>Food</th><td>In rich broth cells take up ready-made parts. In minimal broth they must build them, which takes time.</td></tr>
+<tr><th>Oxygen, pH and salt</th><td>Far from what a species prefers, it grows slowly or not at all.</td></tr>
+</tbody>
+</table>
+
+<h2>Why it matters outside the lab</h2>
+<ul>
+<li><b>Food.</b> The cook's rule of chilling leftovers within 2 hours is about doublings. Each one avoided halves the final number. Chilling stops or slows growth. It does not remove the cells already there.</li>
+<li><b>Patients.</b> A fast grower shows up in a lab culture overnight. A slow one can take weeks.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing the time by the fold increase.</b> Divide by the number of doublings.</li>
+<li><b>Mixing hours and minutes.</b> Pick one before you start.</li>
+<li><b>Using counts from after growth has slowed.</b> The answer will be too long.</li>
+<li><b>Carrying the line on forever.</b> No flask can feed exponential growth for long.</li>
+</ul>

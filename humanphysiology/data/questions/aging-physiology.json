@@ -1,0 +1,802 @@
+{
+ "stimuli": {
+  "aging-physiology-s1": {
+   "kind": "quantitative",
+   "title": "Three weeks in bed, forty years of life",
+   "text": "In 1966 five men, all 20 years old, were tested before and after three weeks of bed rest in Dallas. All five were tested again in 2006, at about 60. Values are group means at the highest effort.",
+   "source": "McGavock and others, \"A forty-year follow-up of the Dallas Bed Rest and Training Study\", 2009 (table of group means)",
+   "table": {
+    "caption": "The Dallas Bed Rest and Training Study",
+    "cols": [
+     "",
+     "Before bed rest",
+     "After bed rest",
+     "40 years later"
+    ],
+    "rows": [
+     [
+      "VO<sub>2</sub> max (L/min)",
+      "3.3",
+      "2.4",
+      "2.4"
+     ],
+     [
+      "Cardiac output (L/min)",
+      "20.0",
+      "14.8",
+      "18.9"
+     ],
+     [
+      "Stroke volume (mL)",
+      "104",
+      "75",
+      "109"
+     ]
+    ]
+   }
+  },
+  "aging-physiology-s2": {
+   "kind": "quantitative",
+   "title": "Same creatinine, different kidneys",
+   "text": "Two healthy invented people. Urine was collected for 24 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Creatinine at two ages (invented data for practice)",
+    "cols": [
+     "",
+     "Age 28",
+     "Age 82"
+    ],
+    "rows": [
+     [
+      "Creatinine in the urine (mg/min)",
+      "1.30",
+      "0.62"
+     ],
+     [
+      "Plasma creatinine (mg/dL)",
+      "1.0",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "aging-physiology-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to measure aging",
+   "text": "In 2010 an invented study measured the leg strength of three age groups. In 2020 the same people were tested again, as far as they could be.",
+   "invented": true,
+   "table": {
+    "caption": "Leg strength, compared and followed (invented data for practice)",
+    "cols": [
+     "Age in 2010",
+     "Strength in 2010 (N·m)",
+     "Same people in 2020 (N·m)"
+    ],
+    "rows": [
+     [
+      "60",
+      "174",
+      "149"
+     ],
+     [
+      "70",
+      "160",
+      "122"
+     ],
+     [
+      "80",
+      "140",
+      "too few left"
+     ]
+    ]
+   }
+  },
+  "aging-physiology-s4": {
+   "kind": "quantitative",
+   "title": "Stiffer arteries",
+   "text": "Estimate the pulse pressure as stroke volume divided by the compliance of the arteries. Two invented people have the same stroke volume.",
+   "invented": true,
+   "table": {
+    "caption": "What compliance does to the pulse (invented data for practice)",
+    "cols": [
+     "",
+     "Age 25",
+     "Age 75"
+    ],
+    "rows": [
+     [
+      "Stroke volume (mL)",
+      "72",
+      "72"
+     ],
+     [
+      "Arterial compliance (mL/mmHg)",
+      "1.8",
+      "1.0"
+     ],
+     [
+      "Mean arterial pressure (mmHg)",
+      "92",
+      "96"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-aging-physiology-1",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is organ reserve?",
+   "options": [
+    "The gap between the most an organ can do and what it does at rest",
+    "The share of an organ that has stopped working for good in the course of a lifetime",
+    "The fuel that an organ has stored for a time without food",
+    "The number of new cells that an organ can make in a year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Aging takes the reserve first. That is why a healthy older person can look the same as a young one at rest.",
+    "options": [
+     "Right: it is what you draw on in effort, illness or heat.",
+     "That is a loss. Reserve is what can still be added.",
+     "Glycogen and fat are stores. Reserve is about function.",
+     "New cells help to keep the reserve. They are not the reserve itself."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-2",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the highest heart rate 40 years later, in beats per minute?",
+   "stimulus": "aging-physiology-s1",
+   "why": {
+    "correct": "18,900 mL/min ÷ 109 mL = 173 beats/min. At 20 it was 20,000/104 = 192."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18900,
+      109
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20000,
+        104
+       ]
+      },
+      "why": "That is the value from 1966."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-3",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much oxygen was taken from each liter of blood 40 years later, in mL per L?",
+   "stimulus": "aging-physiology-s1",
+   "why": {
+    "correct": "2400/18.9 = 127 mL per L. In 1966 it was 3300/20.0 = 165."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400,
+      18.9
+     ]
+    },
+    "prob": false,
+    "unit": "mL/L",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3300,
+        20
+       ]
+      },
+      "why": "That is from before the bed rest."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400,
+        14.8
+       ]
+      },
+      "why": "That is after the bed rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-4",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bed rest and 40 years lowered VO<sub>2</sub> max by the same amount. Did they act on the same factors?",
+   "stimulus": "aging-physiology-s1",
+   "options": [
+    "Yes, both acted mainly on stroke volume",
+    "Yes, both acted mainly on oxygen extraction",
+    "No: bed rest cut stroke volume, the years cut heart rate and extraction",
+    "No: bed rest cut the highest heart rate, the years cut stroke volume"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take the product apart before you compare two losses.",
+    "options": [
+     "After 40 years stroke volume was 109 mL, a bit higher than in 1966.",
+     "After bed rest extraction was 162 mL per L, almost unchanged.",
+     "Right: 104 to 75 mL in the first case, 192 to 173 beats and 165 to 127 mL per L in the second.",
+     "After bed rest the rate was about 197, no lower than before."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-5",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main limit of this famous study?",
+   "stimulus": "aging-physiology-s1",
+   "options": [
+    "It did not measure cardiac output",
+    "Five men are few, and nobody knows how typical they are",
+    "It compared different people at 20 and at 60",
+    "Forty years are too short a time to see a clear change with age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small, careful studies show what can happen. Larger ones show how often.",
+    "options": [
+     "It did. That is what makes it so useful.",
+     "Right: with five people one unusual person moves the mean, and women were not studied at all.",
+     "It followed the same five men, which is its strength.",
+     "The change was clear."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-6",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the creatinine clearance of the 82-year-old, in mL/min? (1.0 mg/dL is 0.010 mg/mL.)",
+   "stimulus": "aging-physiology-s2",
+   "why": {
+    "correct": "0.62 mg/min ÷ 0.010 mg/mL = 62 mL/min. The younger person has 130."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.62,
+      0.01
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.3,
+        0.01
+       ]
+      },
+      "why": "That is the younger person."
+     },
+     {
+      "value": 0.62,
+      "why": "Turn mg/dL into mg/mL first: 1.0 mg/dL is 0.010 mg/mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-7",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is plasma creatinine the same although clearance is less than half?",
+   "stimulus": "aging-physiology-s2",
+   "options": [
+    "Older kidneys secrete far more creatinine into the tubule to make up for it",
+    "Creatinine is bound to plasma proteins in older people",
+    "The older person drinks more and dilutes the plasma",
+    "Less muscle makes less creatinine, in step with the lower clearance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why formulas for estimated GFR include age.",
+    "options": [
+     "That would raise the clearance.",
+     "It is filtered freely at any age.",
+     "Water balance keeps the plasma steady.",
+     "Right: half the production and half the clearance give the same level."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-8",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug leaves the body only by glomerular filtration. Both people take the same dose each day. How many times higher is the steady plasma level in the 82-year-old?",
+   "stimulus": "aging-physiology-s2",
+   "why": {
+    "correct": "In a steady state, input = clearance × level. With the same input the levels go as 130/62 = 2.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      130,
+      62
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62,
+        130
+       ]
+      },
+      "why": "A lower clearance gives a higher level. Turn the ratio around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-9",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the 70- and 80-year-olds of 2010. By what percentage is the older group weaker?",
+   "stimulus": "aging-physiology-s3",
+   "why": {
+    "correct": "20/160 = 12.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        160,
+        140
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          160,
+          122
+         ]
+        },
+        160
+       ]
+      },
+      "why": "That follows the same people. The question compares two groups in one year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-10",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did the people who were 70 in 2010 weaken by 2020?",
+   "stimulus": "aging-physiology-s3",
+   "why": {
+    "correct": "38/160 = 24%, about twice the difference between the groups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        160,
+        122
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          160,
+          122
+         ]
+        },
+        122
+       ]
+      },
+      "why": "Divide by the starting value, 160."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-11",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the comparison of groups make aging look milder than it is?",
+   "stimulus": "aging-physiology-s3",
+   "options": [
+    "People who are fit at 80 are more likely to live and to join a study",
+    "Older people try harder in a strength test than younger people usually do",
+    "A comparison of groups measures each person twice",
+    "Strength is lost faster at 60 than at 80"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It can also go in the other direction: older people grew up with different food, schools and jobs. Following people helps to separate age from the year of birth.",
+    "options": [
+     "Right: the weakest are missing from the older group.",
+     "Nothing points to that, and it would have to be true in one year alone.",
+     "It measures each person once.",
+     "The figures point the other way."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-12",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pulse pressure at 75, in mmHg?",
+   "stimulus": "aging-physiology-s4",
+   "why": {
+    "correct": "72/1.0 = 72 mmHg. At 25 it is 72/1.8 = 40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      72,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        72,
+        1.8
+       ]
+      },
+      "why": "That is the 25-year-old."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-13",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use MAP = diastolic + pulse pressure/3. What is the systolic pressure at 75, in mmHg?",
+   "stimulus": "aging-physiology-s4",
+   "why": {
+    "correct": "Diastolic is 96 − 72/3 = 72. Systolic is 72 + 72 = 144 mmHg. At 25 the values are 119/79."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        96,
+        24
+       ]
+      },
+      72
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        96,
+        24
+       ]
+      },
+      "why": "That is the diastolic pressure. Add the pulse pressure."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        96,
+        72
+       ]
+      },
+      "why": "Pulse pressure is added to the diastolic value, not to the mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-14",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which burden does this put on the heart of the older person?",
+   "stimulus": "aging-physiology-s4",
+   "options": [
+    "A lower afterload and more coronary flow",
+    "More afterload in systole and less pressure to fill the coronaries",
+    "A larger stroke volume that wears out the valves",
+    "A slower pressure wave that comes back from the periphery after the beat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Over years the wall of the ventricle thickens and gets stiffer to fill.",
+    "options": [
+     "Systolic pressure, which the heart works against, is higher.",
+     "Right: the left ventricle works harder and is fed mostly in diastole, at a lower pressure.",
+     "Stroke volume is the same.",
+     "In stiff arteries the wave runs faster and comes back earlier."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-15",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "One common formula for the average highest heart rate is 208 − 0.7 × age. What does it give at 65, in beats per minute?",
+   "why": {
+    "correct": "208 − 45.5 = 162.5, about 163 beats/min. The older formula, 220 − age, gives 155. Real people can be 10 or more beats away from either."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      208,
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.7,
+        {
+         "fn": "sub",
+         "args": [
+          208,
+          65
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the age by 0.7 first, and then subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-16",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes belong to healthy aging, not to a disease? Select all that apply.",
+   "options": [
+    "A resting blood glucose of 200 mg/dL",
+    "A lens that focuses less well on near things",
+    "Memory loss that makes a person get lost near home",
+    "Fewer very high tones that can be heard"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Aging and disease overlap, and the border is not always sharp. But a clear loss should not be waved away as \"just age\".",
+    "options": [
+     "Not right: that is in the range of diabetes at any age.",
+     "Right: presbyopia comes to nearly everyone.",
+     "Not right: slower recall is common. Getting lost points to disease.",
+     "Right: outer hair cells of the high range are lost first."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-17",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An 84-year-old and a 24-year-old spend a hot day without drinking. Why is the older person in more danger? Select all that apply.",
+   "options": [
+    "Thirst sets in later and is weaker",
+    "Older people make more metabolic water",
+    "Sweat glands and skin vessels answer less",
+    "Older kidneys make a far more concentrated urine"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "No single change is large. Together they use up the margin.",
+    "options": [
+     "Right: at the same rise in osmolality, older people feel less thirst.",
+     "Not right: with less muscle they make a little less.",
+     "Right: heat leaves the body more slowly.",
+     "Not right: the highest concentration is lower, so more water is lost."
+    ]
+   }
+  },
+  {
+   "id": "hph-aging-physiology-18",
+   "unit": "integrative-physiology",
+   "topic": "aging-physiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people have an FEV<sub>1</sub> of 3.9 L at age 35. One loses 28 mL a year, as is typical for healthy people. The other smokes and loses 60 mL a year. How far apart are they at 75, in liters?",
+   "why": {
+    "correct": "40 years × 32 mL a year = 1280 mL, or 1.3 L. They have 2.8 and 1.5 L left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "sub",
+       "args": [
+        0.06,
+        0.028
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.06
+       ]
+      },
+      "why": "That is the loss of one person. Take the difference between the two rates."
+     }
+    ]
+   }
+  }
+ ]
+}

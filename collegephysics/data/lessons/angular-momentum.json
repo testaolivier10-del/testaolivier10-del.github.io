@@ -1,0 +1,72 @@
+{
+ "topic": "angular-momentum",
+ "hook": "A trampoline gymnast leaves the bed turning lazily, pulls the knees in, and becomes a blur. A moment later the body opens and the blur is gone. No one pushed. In the air there is nothing to push on. Something stays the same through it all, and it is not the speed.",
+ "prereq": [
+  {
+   "q": "What does a zero net torque on a wheel tell you?",
+   "options": [
+    "Its angular velocity is not changing",
+    "It is at rest",
+    "Its moment of inertia is zero"
+   ],
+   "correct": 0,
+   "why": "Στ = Iα, so α is zero.",
+   "review": "moment-of-inertia"
+  },
+  {
+   "q": "Two skaters at rest push off. What is their total momentum afterward?",
+   "options": [
+    "Zero",
+    "The momentum of the lighter one",
+    "Twice the momentum of either one"
+   ],
+   "correct": 0,
+   "why": "No outside force acts, so the total stays zero.",
+   "review": "conservation-momentum"
+  }
+ ],
+ "figure": {
+  "figure": "angular-momentum-mercury",
+  "caption": "The distance and the speed change together, so that their product stays the same."
+ },
+ "chain": [
+  {
+   "cause": "No outside torque acts",
+   "effect": "the angular momentum L stays constant"
+  },
+  {
+   "cause": "Mass moves toward the axis",
+   "effect": "I falls and ω rises, with Iω the same"
+  },
+  {
+   "cause": "The limbs are pulled in",
+   "effect": "muscles do work and the kinetic energy goes up"
+  },
+  {
+   "cause": "One part starts to turn",
+   "effect": "another part has to turn the other way"
+  }
+ ],
+ "ideas": [
+  "<b>Rigid object:</b> $L = I\\omega$. <b>Small object:</b> $L = mvr$, with $r$ the closest distance of its path to the axis.",
+  "<b>Torque changes L:</b> $\\Sigma\\tau\\,\\Delta t = \\Delta L$.",
+  "<b>No net outside torque:</b> $I_1\\omega_1 = I_2\\omega_2$.",
+  "<b>A force through the axis</b> gives no torque, so orbits keep $L$.",
+  "<b>Kinetic energy</b> is $\\frac{L^2}{2I}$. It rises when I falls."
+ ],
+ "misconception": {
+  "wrong": "A gymnast turns faster in a tuck because tucking gives a push that adds turning.",
+  "right": "The angular momentum stays the same. The moment of inertia gets smaller, so the same L means a larger ω."
+ },
+ "check": [
+  "cph-angular-momentum-1",
+  "cph-angular-momentum-2",
+  "cph-angular-momentum-4",
+  "cph-angular-momentum-6",
+  "cph-angular-momentum-8",
+  "cph-angular-momentum-9",
+  "cph-angular-momentum-13",
+  "cph-angular-momentum-16"
+ ],
+ "summary": "Angular momentum is Iω, or mvr for a small object. A net outside torque changes it. Without one it is conserved: when mass moves inward, turning speeds up, and when one part starts to turn, another turns the other way. Kinetic energy is not conserved in these changes."
+}

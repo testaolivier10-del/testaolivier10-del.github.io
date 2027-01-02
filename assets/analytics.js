@@ -53,6 +53,22 @@
     { key: 'apmicro', dir: 'microeconomics' },
     { key: 'aphug', dir: 'human-geography' },
     { key: 'genetics', dir: 'genetics' },
+    { key: 'biochemistry', dir: 'biochemistry' },
+    { key: 'microbiology', dir: 'microbiology' },
+    { key: 'cellbiology', dir: 'cellbiology' },
+    { key: 'generalchemistry', dir: 'generalchemistry' },
+    { key: 'collegephysics', dir: 'collegephysics' },
+    { key: 'evolution', dir: 'evolution' },
+    { key: 'generalbiology', dir: 'generalbiology' },
+    { key: 'biostatistics', dir: 'biostatistics' },
+    { key: 'humanphysiology', dir: 'humanphysiology' },
+    { key: 'ecology', dir: 'ecology' },
+    { key: 'immunology', dir: 'immunology' },
+    { key: 'collegecalculus', dir: 'collegecalculus' },
+    { key: 'intropsychology', dir: 'intropsychology' },
+    { key: 'sociology', dir: 'sociology' },
+    { key: 'developmentalpsychology', dir: 'developmentalpsychology' },
+    { key: 'nutrition', dir: 'nutrition' },
   ];
   // courses:end
 
@@ -236,7 +252,8 @@
      Read once, reported only if known, stripped from the address bar.
      Video links carry their own tag, <platform>-<topic> (tt-sn2, yt-nremt-cardiac),
      so Umami can tell which TikTok or YouTube video a visit came from. */
-  var REFS = { push: 1, email: 1, share: 1 };
+  // pin: Pinterest pins; anki: the link on every card of the free decks (docs/anki-decks.md).
+  var REFS = { push: 1, email: 1, share: 1, pin: 1, anki: 1 };
   var VIDEO_REF = /^(tt|yt|ig)-[a-z0-9-]{1,40}$/;
   var landedRef = takeRef();
 

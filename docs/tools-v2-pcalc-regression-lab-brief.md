@@ -22,3 +22,7 @@ Test yourself is unchanged (five kinds, same record ids).
 ## Decisions made for the owner
 - The equation moved onto the graph; the constants in full stay behind "?".
 - The prediction slider is gone; the knob does its job, with keys.
+
+## Independent review and the plain sentence
+Review 2026-12-24: BLOCK, every must fix done, recheck PASS the same day. 2027-01-01: the arrow pills under the picture became one or two
+plain sentences (`cause.say`), as the owner asked on 2026-12-28. Owner's word to go live: 2027-01-01.

@@ -1,0 +1,71 @@
+{
+ "topic": "multiple-testing",
+ "hook": "Test one marker in the blood, and a false alarm has a 5% chance. Test twenty useless markers, and you are more likely than not to \"find\" something. How do you keep looking widely without fooling yourself?",
+ "prereq": [
+  {
+   "q": "What is a Type I error?",
+   "options": [
+    "Rejecting a null hypothesis that is true",
+    "Failing to reject one that is false",
+    "Making a slip in the arithmetic"
+   ],
+   "correct": 0,
+   "why": "It is a false alarm. Its rate is α for one test.",
+   "review": "type-i-type-ii"
+  },
+  {
+   "q": "Two independent tests each have a 95% chance of no false alarm. What is the chance that neither gives one?",
+   "options": [
+    "0.95 × 0.95",
+    "0.95 + 0.95",
+    "1 − 0.95"
+   ],
+   "correct": 0,
+   "why": "For independent events, multiply.",
+   "review": "independence-multiplication-rule"
+  }
+ ],
+ "figure": {
+  "figure": "multiple-testing-family-error",
+  "caption": "Uncorrected tests pile up false alarms. The Bonferroni correction holds the risk for the whole family near 5%."
+ },
+ "chain": [
+  {
+   "cause": "You run many tests",
+   "effect": "each one brings its own chance of a false alarm"
+  },
+  {
+   "cause": "The chances add up over the family",
+   "effect": "some small p-values appear even if nothing is going on"
+  },
+  {
+   "cause": "You lower the cutoff for each test",
+   "effect": "the risk for the whole family stays at α, but real effects are easier to miss"
+  },
+  {
+   "cause": "You control the share of false results on your list",
+   "effect": "you keep more power and accept a few false leads"
+  }
+ ],
+ "ideas": [
+  "Bonferroni: compare each p-value with $\\frac{\\alpha}{m}$ for <i>m</i> tests.",
+  "Holm: smallest p against $\\frac{\\alpha}{m}$, next against $\\frac{\\alpha}{m - 1}$, and so on. Stop at the first failure.",
+  "Benjamini-Hochberg: find the largest rank <i>i</i> with $p \\le \\frac{i}{m} q$. That one and all smaller p-values count.",
+  "Family-wise error rate: chance of <i>any</i> false alarm. False discovery rate: expected <i>share</i> of false alarms on your list."
+ ],
+ "misconception": {
+  "wrong": "If the false discovery rate is 5%, each result has a 5% chance of being a Type I error at α = 0.05.",
+  "right": "The false discovery rate is about the list of significant results. α is about true null hypotheses. The two shares have different denominators."
+ },
+ "check": [
+  "bst-multiple-testing-1",
+  "bst-multiple-testing-2",
+  "bst-multiple-testing-3",
+  "bst-multiple-testing-5",
+  "bst-multiple-testing-7",
+  "bst-multiple-testing-11",
+  "bst-multiple-testing-13",
+  "bst-multiple-testing-15"
+ ],
+ "summary": "Many tests mean many chances for a false alarm. Bonferroni and Holm hold the chance of even one false alarm at α. The Benjamini-Hochberg procedure holds the expected share of false alarms among your findings, which suits long lists. Count all the tests you ran, choose the method in advance and report everything."
+}

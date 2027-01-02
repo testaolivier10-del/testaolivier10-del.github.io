@@ -271,7 +271,7 @@
           '<linearGradient id="us3g-board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="us3s-bd0"/><stop offset="1" class="us3s-bd1"/></linearGradient>' +
           '<linearGradient id="us3g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="us3s-w0"/><stop offset="1" class="us3s-w1"/></linearGradient>' +
           '<linearGradient id="us3g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="us3s-gl0"/><stop offset=".5" class="us3s-gl1"/><stop offset="1" class="us3s-gl0"/></linearGradient></defs>');
-        p.push('<rect class="us3-wall" x="0" y="0" width="' + W + '" height="' + g.bench + '"/>');
+        p.push('<rect class="us3-wall" x="0" y="0" width="' + W + '" height="' + g.bench + '"/>'); p.push(window.LevlFx.art.lab(W, g.bench, { win: 0.04, shelf: null }));
         // a few wall tiles, faint
         for(var ty = 40; ty < g.bench; ty += 56) p.push('<path class="us3-grout" d="M0 ' + ty + 'H' + W + '"/>');
         p.push('<rect class="us3-bench" x="0" y="' + g.bench + '" width="' + W + '" height="' + (H - g.bench) + '"/><path class="us3-benchedge" d="M0 ' + (g.bench + 0.5) + 'H' + W + '"/>');

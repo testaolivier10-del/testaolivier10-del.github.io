@@ -411,6 +411,32 @@
    "why": {
     "correct": "Enter the coefficients in the calculator's system solver: $x \\approx 3.639$ and $y \\approx 0.378$ (stored values $3.63851\\ldots$ and $0.37837\\ldots$). By hand: multiply the second equation by $3$ and subtract it from the first to get $11.1y = 4.2$, then back-substitute without rounding $y$."
    }
+  },
+  {
+   "id": "pcalc-alg-systems-17",
+   "type": "single",
+   "unit": "skills-algebra",
+   "topic": "alg-systems",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which value of $k$ does the system $2x + 3y = 6$ and $4x + ky = 10$ have no solution?",
+   "options": [
+    "$k = 3$",
+    "$k = 6$",
+    "No value of $k$ works",
+    "$k = 5$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doubling the first equation gives $4x + 6y = 12$. With $k = 6$ the second says $4x + 6y = 10$. The same expression cannot equal both, so there is no solution.",
+    "options": [
+     "Doubling $2x$ to $4x$ also doubles $3y$, so matching slopes needs $6y$.",
+     "Correct: $4x + 6y = 10$ is parallel to $4x + 6y = 12$.",
+     "Two different parallel lines have no solution, and $k = 6$ makes that happen.",
+     "5 comes from the ratio of the constants. No solution depends on the slopes matching."
+    ]
+   }
   }
  ]
 }

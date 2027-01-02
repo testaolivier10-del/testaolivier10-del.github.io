@@ -1,0 +1,618 @@
+{
+ "stimuli": {
+  "mate-choice-s1": {
+   "kind": "quantitative",
+   "title": "Swords glued on",
+   "text": "Male swordtail fish have a long, colored \"sword\" on the tail. Male platyfish, their relatives, have none. Alexandra Basolo gave platyfish males artificial swords. In each test a female could spend time near either of two similar males.",
+   "source": "A. L. Basolo, Science, 1990 (summary)",
+   "table": {
+    "caption": "Choices of female platyfish",
+    "cols": [
+     "Pair of males",
+     "Sword of one",
+     "Sword of the other",
+     "Females spent more time with"
+    ],
+    "rows": [
+     [
+      "Each of 6 pairs",
+      "Yellow, visible",
+      "Clear, hard to see",
+      "the yellow sword, in all 6"
+     ]
+    ]
+   }
+  },
+  "mate-choice-s2": {
+   "kind": "quantitative",
+   "title": "One clutch, two fathers",
+   "text": "In a stream fish, eggs are fertilized outside the body. Researchers took eggs from each of four females and split them. Half got sperm from a bright male and half from a dull one. All young grew up in the same kind of tank, without parents.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of half-siblings (invented data for practice)",
+    "cols": [
+     "Female",
+     "Young of the bright male alive at 60 days",
+     "Young of the dull male alive at 60 days"
+    ],
+    "rows": [
+     [
+      "1",
+      "62%",
+      "50%"
+     ],
+     [
+      "2",
+      "48%",
+      "41%"
+     ],
+     [
+      "3",
+      "71%",
+      "66%"
+     ],
+     [
+      "4",
+      "55%",
+      "43%"
+     ]
+    ]
+   }
+  },
+  "mate-choice-s3": {
+   "kind": "quantitative",
+   "title": "Tails and taste",
+   "text": "In a small bird, the length of the male crest varies and is inherited. Females differ in how much they prefer long crests, and that is inherited too. Breeders selected males alone for crest length over 12 generations. Then they tested the females.",
+   "invented": true,
+   "table": {
+    "caption": "Crests and preferences after 12 generations (invented data for practice)",
+    "cols": [
+     "Line",
+     "Mean male crest (mm)",
+     "Females that chose the longer crest of two males"
+    ],
+    "rows": [
+     [
+      "Selected for long crests",
+      "34",
+      "81%"
+     ],
+     [
+      "Not selected",
+      "25",
+      "66%"
+     ],
+     [
+      "Selected for short crests",
+      "17",
+      "44%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-mate-choice-1",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If females had no preference, each pair would come out for yellow or for clear with a chance of one half. What is the chance that all 6 agree, in either direction?",
+   "stimulus": "mate-choice-s1",
+   "why": {
+    "correct": "All yellow: $\\left(\\frac{1}{2}\\right)^6 = \\frac{1}{64}$. All clear is as likely. Together $\\frac{2}{64} = 0.031$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        6
+       ]
+      },
+      "why": "That is the chance for all yellow alone. All clear would have been as surprising."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the chance for one pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-2",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the other male get a clear sword rather than nothing?",
+   "stimulus": "mate-choice-s1",
+   "options": [
+    "Females had to be able to see a sword on both",
+    "Platyfish males will not court a female as long as they have no sword",
+    "A male without a sword would be larger than the other",
+    "Both then went through the same operation and swam with the same load"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The control should match in all but the thing you test.",
+    "options": [
+     "The clear one is there because it is hard to see.",
+     "They have none in nature and court well.",
+     "The males were matched for body size.",
+     "Right: what differs is how visible the sword is."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-3",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Platyfish have no sword, and neither does the next closest group, <i>Priapella</i>. Females of both prefer males with artificial swords. What is the simplest history?",
+   "stimulus": "mate-choice-s1",
+   "options": [
+    "The sword is older than the preference",
+    "Both arose at once on the swordtail line",
+    "The preference is older than the sword",
+    "The preference arose three times, once in each group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sword came later and met a taste that was already there.",
+    "options": [
+     "Then the ancestor of all three would have had a sword, and it was lost twice.",
+     "Then platyfish and <i>Priapella</i> females should not care about swords.",
+     "Right: relatives without swords share the preference, so their common ancestor probably had it.",
+     "That needs three changes where one is enough."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-4",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea about preferences do these fish support?",
+   "stimulus": "mate-choice-s1",
+   "options": [
+    "Sensory bias",
+    "Direct benefits",
+    "Good genes",
+    "Runaway selection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Runaway or good genes may still have acted later, once swords existed.",
+    "options": [
+     "Right: the preference existed before the trait and did not evolve because of it.",
+     "Nothing suggests that a male with a glued sword gives more food or care.",
+     "A plastic sword says nothing about the genes of a male.",
+     "That needs a sword that varies and is inherited along with the preference."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-5",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean difference in survival, bright minus dull, in percentage points?",
+   "stimulus": "mate-choice-s2",
+   "why": {
+    "correct": "The differences are 12, 7, 5 and 12. The mean is $\\frac{36}{4} = 9$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        12,
+        7,
+        5,
+        12
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the sum. Divide by the four females."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-6",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the eggs of each female split between two males?",
+   "stimulus": "mate-choice-s2",
+   "options": [
+    "Each male could then fertilize twice as many eggs in a day",
+    "Females would not have to choose, which protects them from harm and saves time",
+    "Young of the same mother do not fight with each other in tanks",
+    "The two halves then have the same mother, so the father is what differs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Half-siblings with one mother allow a clean test of fathers.",
+    "options": [
+     "The point is a fair comparison, not a larger number.",
+     "No harm from choosing is part of the question.",
+     "Fighting would affect both halves in the same way.",
+     "Right: egg quality varies between mothers, and this design takes it out."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-7",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The fathers gave nothing but sperm. Which idea do the results support?",
+   "stimulus": "mate-choice-s2",
+   "options": [
+    "Direct benefits",
+    "Good genes",
+    "Sensory bias",
+    "Sperm competition"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The benefit goes to the young, by way of the genes of the father.",
+    "options": [
+     "The mothers got no food, help or safety from the males.",
+     "Right: young of bright males survive better although their fathers gave no care.",
+     "That idea is about where a taste comes from, not about how the young do.",
+     "Each batch of eggs met the sperm of one male."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-8",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If bright males have better genes and all females choose them, variation in those genes should run out. Why might it last?",
+   "stimulus": "mate-choice-s2",
+   "options": [
+    "Many genes affect condition, and mutation keeps adding harmful alleles",
+    "Females forget which males are bright, so their choice is close to random mating",
+    "Bright males make more alleles than dull males do",
+    "Dull males move to other streams and hide their genes there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This puzzle is known as the lek paradox, after the display grounds where males gather.",
+    "options": [
+     "Right: a trait that depends on overall condition draws on variation in much of the genome.",
+     "Then there would be no preference to explain.",
+     "A male passes on copies of his alleles. Being bright does not create new ones.",
+     "Moving away would not keep variation in this stream."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-9",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Females were not selected. Why did their preferences change?",
+   "stimulus": "mate-choice-s3",
+   "options": [
+    "Females learned over the generations from the breeders which males to like",
+    "Mutation gave the females new tastes in each line",
+    "Alleles for the crest and for the preference tend to occur together",
+    "Selected males forced the females to choose them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Choice itself creates linkage disequilibrium between trait and preference.",
+    "options": [
+     "The breeders picked males and did not train females.",
+     "Twelve generations are too few, and mutation would not match the direction in each line.",
+     "Right: females who like long crests mate with long-crested males, and their young inherit both.",
+     "The tests gave each female a choice of two males."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-10",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the preference differ per millimeter of crest, between the two selected lines?",
+   "stimulus": "mate-choice-s3",
+   "why": {
+    "correct": "$\\frac{81 - 44}{34 - 17} = \\frac{37}{17} = 2.2$ points per mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        81,
+        44
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        34,
+        17
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 37,
+      "why": "That is the full difference. Divide by the difference in crest, 17 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-11",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose this link holds in nature. Long-crested males get more mates, and their daughters prefer long crests more strongly. What follows?",
+   "stimulus": "mate-choice-s3",
+   "options": [
+    "The preference fades, since most males now have long crests",
+    "Trait and preference grow together until something stops them",
+    "Crests shorten, since long ones are no longer rare",
+    "Males and females grow equally long crests"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ronald Fisher described this in 1915 and 1930.",
+    "options": [
+     "A stronger preference is what the link passes on.",
+     "Right: this is runaway selection. It can end when long crests cost too much survival.",
+     "Being rare is not what makes them attractive here.",
+     "The crest is a male trait here. Females inherit the taste."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-12",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A female insect mates with males who bring her a dead fly to eat, and lays more eggs as a result. What is this?",
+   "options": [
+    "A runaway process",
+    "A sensory bias",
+    "A good genes effect",
+    "A direct benefit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Direct benefits are the simplest reason to be choosy.",
+    "options": [
+     "No trait and taste are growing together here.",
+     "Her gain is real food.",
+     "The gain is the meal, not the genes of the father.",
+     "Right: she gains in her own lifetime."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-13",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A female scorpionfly lays 3 more eggs for each minute that a male lets her eat his gift, up to 20 minutes. A large gift lasts 18 minutes and a small one 7. How many more eggs does the large gift bring?",
+   "why": {
+    "correct": "$3 \\times (18 - 7) = 33$ eggs. Both times are below the limit of 20 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "sub",
+       "args": [
+        18,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        18
+       ]
+      },
+      "why": "That is the total for the large gift. Subtract the eggs that come with the small one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-14",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When is a bright color an honest signal of condition?",
+   "options": [
+    "When the males in a population have the same color",
+    "When it is so cheap that any male can make it",
+    "When it costs a weak male more than a strong one",
+    "When it is new to the females who see it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cost that depends on condition keeps a signal reliable.",
+    "options": [
+     "A signal without variation carries no information.",
+     "Cheap signals can be copied by males in poor condition.",
+     "Right: then weak males cannot afford to fake it, and brightness tells females something.",
+     "Novelty may attract and says nothing about condition."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-15",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1982 Malte Andersson shortened the tails of some male widowbirds, lengthened others and left two control groups: tails cut and glued back, and tails not touched. Which statements are right? Select all that apply.",
+   "options": [
+    "The birds with tails glued back show whether cutting and glue matter by themselves",
+    "More new nests for longer tails would show that females prefer them",
+    "Comparing wild males with long and short tails would be as good a test",
+    "The result shows that long tails help males to survive"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Males with lengthened tails gained the most new nests.",
+    "options": [
+     "Right: they went through the handling and kept their length.",
+     "Right, if males with short tails hold their territories as well as the others. They did.",
+     "Not right: such males may differ in age, health and territory as well.",
+     "Not right: the experiment counted nests, not survival."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-16",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Male frogs that call for longer get more mates. Which experiment tests whether call length itself attracts females?",
+   "options": [
+    "Play recordings that differ in length alone from two speakers",
+    "Record the longest call and the shortest call that can be heard in a pond, and measure the frogs that made them",
+    "Count the mates of males that call from good places",
+    "Keep females from hearing any call during the season"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Playback changes one feature and leaves the male out.",
+    "options": [
+     "Right: the speakers have no size, health or territory, so length is what is left.",
+     "That tells you about the males and not about what females prefer.",
+     "A good place can attract females too.",
+     "That tests whether calls matter in general, not their length."
+    ]
+   }
+  },
+  {
+   "id": "evo-mate-choice-17",
+   "unit": "sex-sexual-selection",
+   "topic": "mate-choice",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predators move into a valley and hunt by sight. Females go on preferring bright males. What do you expect over the generations?",
+   "options": [
+    "Males become brighter, as the best of them survive and breed",
+    "Nothing changes, as the females decide",
+    "Females become bright, as males are too few",
+    "Males become duller, as survival now weighs more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choice and survival pull on the same trait.",
+    "options": [
+     "Bright ones are now caught more often.",
+     "Females choose among males who are still alive.",
+     "Bright females would be caught as well.",
+     "Right: the best brightness is a balance between mates and safety, and the balance has moved."
+    ]
+   }
+  }
+ ]
+}

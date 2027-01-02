@@ -587,7 +587,7 @@ FIGURES.push({
     for (const [x, phi] of [[X.tb1, 30], [X.tb2, -30]]) {
       s += shapeWithH(TWIST3(phi), x, Y(5.5) + 60, k).s;
       s += text(x, 404, 'twist-boat · 5.5 (dip)', { cls: 'fg-tag' });
-      s += text(x, 420, 'a boat twisted a little', { cls: 'fg-sm' });
+      s += text(x, 420, 'a twisted boat', { cls: 'fg-sm' });
     }
     // boat above its small peak
     s += shapeWithH(BOAT3(), X.boat, Y(6.5) - 56, k, { hi: [[1, 2], [4, 5]] }).s;

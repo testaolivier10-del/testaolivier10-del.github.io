@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "enzyme-rate-regulation-s1": {
+   "kind": "quantitative",
+   "title": "Cold fish, warm lizard",
+   "text": "The same enzyme was taken from muscle of a fish that lives in icy sea water and from a lizard that basks in the sun. Rates are percentages of the highest rate for each.",
+   "invented": true,
+   "table": {
+    "caption": "Enzyme rate and temperature (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "Fish enzyme (%)",
+     "Lizard enzyme (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "35",
+      "4"
+     ],
+     [
+      "10",
+      "78",
+      "12"
+     ],
+     [
+      "20",
+      "100",
+      "28"
+     ],
+     [
+      "30",
+      "42",
+      "60"
+     ],
+     [
+      "40",
+      "3",
+      "100"
+     ],
+     [
+      "50",
+      "0",
+      "55"
+     ]
+    ]
+   }
+  },
+  "enzyme-rate-regulation-s2": {
+   "kind": "quantitative",
+   "title": "The pitcher and the leaf",
+   "text": "A pitcher plant traps insects in a cup of acid fluid. One of its enzymes digests insects in the cup. Another works inside the leaf cells.",
+   "invented": true,
+   "table": {
+    "caption": "Enzyme rate and pH (invented data for practice)",
+    "cols": [
+     "pH",
+     "Cup enzyme (%)",
+     "Leaf enzyme (%)"
+    ],
+    "rows": [
+     [
+      "3",
+      "100",
+      "0"
+     ],
+     [
+      "4",
+      "71",
+      "2"
+     ],
+     [
+      "5",
+      "30",
+      "14"
+     ],
+     [
+      "6",
+      "8",
+      "55"
+     ],
+     [
+      "7",
+      "1",
+      "96"
+     ],
+     [
+      "8",
+      "0",
+      "100"
+     ]
+    ]
+   }
+  },
+  "enzyme-rate-regulation-s3": {
+   "kind": "quantitative",
+   "title": "Testing two weed killers",
+   "text": "A plant enzyme is mixed with its substrate and with one of two inhibitors, P or Q. Each has a fixed concentration.",
+   "invented": true,
+   "table": {
+    "caption": "Rate of the enzyme (units per minute) (invented data for practice)",
+    "cols": [
+     "Substrate (mM)",
+     "Rate, no inhibitor",
+     "Rate with P",
+     "Rate with Q"
+    ],
+    "rows": [
+     [
+      "5",
+      "30",
+      "15",
+      "15"
+     ],
+     [
+      "10",
+      "40",
+      "24",
+      "20"
+     ],
+     [
+      "20",
+      "48",
+      "34",
+      "24"
+     ],
+     [
+      "45",
+      "54",
+      "45",
+      "27"
+     ],
+     [
+      "95",
+      "57",
+      "52",
+      "28"
+     ]
+    ]
+   }
+  },
+  "enzyme-rate-regulation-s4": {
+   "kind": "quantitative",
+   "title": "A pathway that watches itself",
+   "text": "Bacteria make substance M in three steps: J → K → L → M. Enzyme 1 does the first step, enzyme 2 the second, and enzyme 3 the third. Each pure enzyme is tested with and without M.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of M on three enzymes (units per minute) (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Rate without M",
+     "Rate with M",
+     "Rate with M and ten times the substrate"
+    ],
+    "rows": [
+     [
+      "1",
+      "80",
+      "10",
+      "11"
+     ],
+     [
+      "2",
+      "65",
+      "64",
+      "65"
+     ],
+     [
+      "3",
+      "70",
+      "68",
+      "69"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-enzyme-rate-regulation-1",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does a competitive inhibitor bind?",
+   "options": [
+    "In the active site",
+    "On the substrate",
+    "On the product",
+    "At a site far from the active site"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To compete is to want the same seat.",
+    "options": [
+     "Right: it takes the place of the substrate.",
+     "It binds to the enzyme and leaves the substrate free.",
+     "The product is made after the active site has done its work.",
+     "That describes a noncompetitive or allosteric inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-2",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the rate of the lizard enzyme rise from 20 °C to 30 °C?",
+   "stimulus": "enzyme-rate-regulation-s1",
+   "why": {
+    "correct": "$\\frac{60}{28} = 2.1$. A rise of 10 °C roughly doubles the rate of many enzymes below their optimum."
+   },
+   "numeric": {
+    "from": {
+     "fn": "q10",
+     "args": [
+      28,
+      60,
+      20,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the difference. A factor is one rate divided by the other."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        60
+       ]
+      },
+      "why": "That is upside down. Divide the later rate by the earlier one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-3",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the optimal temperatures in these data?",
+   "stimulus": "enzyme-rate-regulation-s1",
+   "options": [
+    "20 °C for both enzymes",
+    "0 °C for the fish enzyme and 50 °C for the lizard enzyme",
+    "About 20 °C for the fish enzyme and 40 °C for the lizard enzyme",
+    "40 °C for both enzymes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Note that the optimum of the fish enzyme is warmer than the sea it lives in. An enzyme just has to be fast enough where it works.",
+    "options": [
+     "The lizard enzyme is still far from its peak at 20 °C.",
+     "Those are the ends of the table. Look for the 100% rows.",
+     "Right: each reaches 100% there.",
+     "At 40 °C the fish enzyme has all but stopped."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-4",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the rate of the fish enzyme fall between 20 °C and 40 °C?",
+   "stimulus": "enzyme-rate-regulation-s1",
+   "options": [
+    "Its molecules and the substrate move more slowly as it gets warmer",
+    "It unfolds, so fewer active sites have the right shape",
+    "It runs out of activation energy at the higher temperatures",
+    "It has turned its whole supply of substrate into product by then"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two effects fight: faster motion speeds the reaction, and unfolding stops it. Past the peak, unfolding wins.",
+    "options": [
+     "Warmth makes molecules move faster.",
+     "Right: this enzyme is loosely held together, which helps in the cold and hurts in the heat.",
+     "Warmth gives more molecules enough energy to cross the hill.",
+     "Each rate was measured by itself, and the lizard enzyme kept going."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-5",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Samples of the lizard enzyme are kept at 5 °C for an hour or at 65 °C for an hour. Both are then tested at 40 °C. What do you expect?",
+   "stimulus": "enzyme-rate-regulation-s1",
+   "options": [
+    "Both work at about 5%, because both were taken far from the optimum",
+    "Both work near 100%, because both are tested at the optimum",
+    "The cold sample is ruined and the hot sample works near 100%",
+    "The cold sample works near 100%, and the hot sample hardly works"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why food keeps in a freezer but its enzymes and microbes wake up again when it thaws.",
+    "options": [
+     "Cold slows an enzyme but leaves its fold intact.",
+     "The hot sample has unfolded, and most proteins do not fold back.",
+     "It is the other way around.",
+     "Right: cold slows, heat destroys."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-6",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rain dilutes the cup and its pH goes from 3 to 5. By what factor does the H<sup>+</sup> concentration fall?",
+   "stimulus": "enzyme-rate-regulation-s2",
+   "why": {
+    "correct": "Two pH units are 10 × 10 = 100 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        3
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the change in pH. Each unit is a tenfold change in H<sup>+</sup>."
+     },
+     {
+      "value": 20,
+      "why": "The tens multiply. They do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-7",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the rate of the cup enzyme fall when the pH goes from 3 to 5?",
+   "stimulus": "enzyme-rate-regulation-s2",
+   "why": {
+    "correct": "It goes from 100 to 30, a fall of 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        30
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is what is left. The question asks how much is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-8",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a change in pH alter the rate of an enzyme?",
+   "stimulus": "enzyme-rate-regulation-s2",
+   "options": [
+    "It changes the charges on side chains, in the active site and in the rest of the fold",
+    "It breaks the peptide bonds, so that the chain falls into single amino acids",
+    "It changes the free energy of the products, so ΔG becomes positive",
+    "It changes the temperature of the fluid, so the molecules slow down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Side chains gain or lose H<sup>+</sup> as the pH changes. Each enzyme has evolved to work at the pH of its own place.",
+    "options": [
+     "Right: charged groups hold the substrate and help to hold the protein in shape.",
+     "A change of a few pH units does not cut the chain.",
+     "The enzyme is what differs here. The two enzymes peak at different pH values.",
+     "pH is about H<sup>+</sup>, not about heat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-9",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does P slow the enzyme at 95 mM substrate?",
+   "stimulus": "enzyme-rate-regulation-s3",
+   "why": {
+    "correct": "The rate falls from 57 to 52, a loss of 5. $\\frac{5}{57} = 8.8\\%$. At 5 mM it was 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        57,
+        52
+       ]
+      },
+      57
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        52,
+        57
+       ]
+      },
+      "why": "That is the rate that is left. Subtract it from 100%."
+     },
+     {
+      "value": 5,
+      "why": "That is the loss in units per minute. Divide by the rate without inhibitor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-10",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of inhibitor is each one?",
+   "stimulus": "enzyme-rate-regulation-s3",
+   "options": [
+    "P is noncompetitive and Q is competitive",
+    "P is competitive and Q is noncompetitive",
+    "Both are competitive",
+    "Both are noncompetitive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test is simple: add a lot of substrate. If the rate recovers, the two were competing for the same place.",
+    "options": [
+     "More substrate beats P, not Q.",
+     "Right: enough substrate nearly wipes out the effect of P, while Q halves the rate throughout.",
+     "Q still halves the rate at 95 mM, so substrate does not push it out.",
+     "P loses most of its effect at high substrate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-11",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With no inhibitor, going from 45 to 95 mM substrate raises the rate by just 3 units. Why so little?",
+   "stimulus": "enzyme-rate-regulation-s3",
+   "options": [
+    "Most of the substrate has already been used up at 45 mM",
+    "The enzyme begins to unfold when there is a lot of substrate",
+    "Nearly all of the active sites are already busy",
+    "The substrate turns into an inhibitor at 45 mM"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To go faster now, add more enzyme. The limit here is about 60 units, called the maximum rate or Vmax.",
+    "options": [
+     "More substrate was supplied, not less.",
+     "Substrate does not unfold its enzyme, and the rate still rises a little.",
+     "Right: the enzyme is close to saturation.",
+     "Then the rate would go down."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-12",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Twice as much enzyme is used, with 95 mM substrate and inhibitor Q. What rate do you expect, in units per minute?",
+   "stimulus": "enzyme-rate-regulation-s3",
+   "options": [
+    "About 14",
+    "About 28",
+    "About 114",
+    "About 56"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When substrate is plentiful, the rate follows the amount of enzyme.",
+    "options": [
+     "Twice the enzyme gives more active sites, not fewer.",
+     "The substrate is not the limit here. The amount of working enzyme is.",
+     "That is twice the rate without the inhibitor. Q still acts.",
+     "Right: twice as many working enzymes, twice the rate of 28."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-13",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its rate does enzyme 1 lose when M is added?",
+   "stimulus": "enzyme-rate-regulation-s4",
+   "why": {
+    "correct": "$\\frac{80 - 10}{80} = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        10
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        80
+       ]
+      },
+      "why": "That is the share that is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-14",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does M act on enzyme 1?",
+   "stimulus": "enzyme-rate-regulation-s4",
+   "options": [
+    "It sits in the active site, since M is made from J",
+    "It destroys J, since the rate falls when M is present",
+    "It binds at another site, since more substrate does not help",
+    "It uses up enzyme 1, since the enzyme makes M"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three steps have changed J into M, so M often looks nothing like J. It needs a site of its own.",
+    "options": [
+     "Then ten times more J would have pushed it out and brought the rate back.",
+     "M acts on the enzyme. Ten times more J made hardly any difference.",
+     "Right: this is allosteric inhibition.",
+     "Enzymes are not used up, and M is not a substrate here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-15",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it make sense for M to act on the first step and not on the last?",
+   "stimulus": "enzyme-rate-regulation-s4",
+   "options": [
+    "No J is wasted on K and L that are not needed",
+    "The first enzyme is the largest of the three",
+    "M meets the first enzyme before it meets the others",
+    "The first reaction is the one that makes M"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Turn off the tap, not the last bucket in the line.",
+    "options": [
+     "Right: stopping at the end would let K and L pile up.",
+     "Size has nothing to do with it, and the table does not give it.",
+     "M drifts through the whole cell and meets them all.",
+     "The third reaction makes M."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-16",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant has an enzyme 1 that M can no longer bind. Its active site is normal. What happens in this cell?",
+   "stimulus": "enzyme-rate-regulation-s4",
+   "options": [
+    "It makes no M, because enzyme 1 is switched off",
+    "It makes too much M, because nothing slows the pathway",
+    "It makes the usual amount of M, because enzymes 2 and 3 are normal",
+    "It fills with J, because the pathway has no way to start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Companies use mutants like this to make amino acids for animal feed.",
+    "options": [
+     "M was the switch that turned it off. That switch is gone.",
+     "Right: M builds up, and the first step keeps running.",
+     "They were never the control point. More K gives them more to do.",
+     "J is used faster than before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-17",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A molecule binds to an enzyme with four chains, at a place between two of them. The enzyme then grips its substrate better, and the rate goes up. Which word describes the molecule? Select all that apply.",
+   "options": [
+    "A competitive inhibitor",
+    "An allosteric activator",
+    "A substrate",
+    "A catalyst"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Allosteric control works both ways. Cells use activators as well as inhibitors.",
+    "options": [
+     "Not this one. The rate went up.",
+     "Right: it binds away from the active site and turns the enzyme up.",
+     "Not this one. It does not bind in the active site and is not changed.",
+     "Not this one. The enzyme is the catalyst."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-rate-regulation-18",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-rate-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Aspirin joins to an enzyme by a covalent bond, right beside the active site, and does not come off. Which statements follow? Select all that apply.",
+   "options": [
+    "The enzyme stays blocked after the free aspirin is gone",
+    "Adding more substrate will push the aspirin off",
+    "The aspirin changes ΔG of the reaction",
+    "The cell gets the activity back by making new enzyme"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Most inhibitors that cells use for control are held by weak bonds, so they can leave again. Many poisons and some medicines are not.",
+    "options": [
+     "Right: this is an irreversible inhibitor.",
+     "Not true. A covalent bond does not let go when substrate arrives.",
+     "Not true. It acts on the enzyme, and ΔG does not depend on that.",
+     "Right: the blocked molecules are lost for good."
+    ]
+   }
+  }
+ ]
+}

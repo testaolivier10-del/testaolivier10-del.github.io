@@ -1,0 +1,68 @@
+{
+ "topic": "titration-stoichiometry",
+ "hook": "A winemaker has to know how much acid is in the juice before bottling it. The answer comes from a tube with a tap, a known base and one drop of dye. When the color holds, the moles match.",
+ "prereq": [
+  {
+   "q": "How many moles of NaOH are in 20.0 mL of 0.150 M solution?",
+   "options": [
+    "0.00300 mol",
+    "3.00 mol",
+    "0.133 mol"
+   ],
+   "correct": 0,
+   "why": "0.0200 L × 0.150 mol/L.",
+   "review": "molarity-dilution"
+  },
+  {
+   "q": "How many moles of NaOH neutralize 1 mol of H<sub>2</sub>SO<sub>4</sub>?",
+   "options": [
+    "2",
+    "1",
+    "0.5"
+   ],
+   "correct": 0,
+   "why": "It has two protons to give.",
+   "review": "acid-base-neutralization"
+  }
+ ],
+ "figure": {
+  "figure": "titration-stoichiometry-setup",
+  "caption": "The color change marks the point where the last of the acid has reacted."
+ },
+ "chain": [
+  {
+   "cause": "The titrant has a known molarity",
+   "effect": "its volume gives its moles"
+  },
+  {
+   "cause": "The indicator changes",
+   "effect": "the moles of titrant match the sample through the balanced equation"
+  },
+  {
+   "cause": "The moles in the sample are known",
+   "effect": "divide by its volume for molarity, or by its mass for percent"
+  }
+ ],
+ "ideas": [
+  "<b>Volume added = final reading − first reading.</b> A buret reads downward.",
+  "Route: volume × molarity of titrant → mole ratio → moles in the sample → what was asked.",
+  "Equivalence point: the moles match. End point: the color changes. A good indicator puts them close together.",
+  "Water added to the flask does not matter.",
+  "<b>Back titration:</b> used up = put in − left over."
+ ],
+ "misconception": {
+  "wrong": "At the equivalence point, $M_1V_1 = M_2V_2$ always holds.",
+  "right": "That is true only when the ratio is 1 to 1. With H<sub>2</sub>SO<sub>4</sub> and NaOH the ratio is 1 to 2, so go through moles."
+ },
+ "check": [
+  "gch-titration-stoichiometry-2",
+  "gch-titration-stoichiometry-3",
+  "gch-titration-stoichiometry-4",
+  "gch-titration-stoichiometry-5",
+  "gch-titration-stoichiometry-6",
+  "gch-titration-stoichiometry-8",
+  "gch-titration-stoichiometry-11",
+  "gch-titration-stoichiometry-14"
+ ],
+ "summary": "A titration measures an unknown amount by reacting it with a solution of known molarity. The volume at the end point gives moles of titrant, and the mole ratio gives moles in the sample. The rest is unit work."
+}

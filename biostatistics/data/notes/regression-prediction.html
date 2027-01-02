@@ -1,0 +1,53 @@
+<p>Large sea turtles lay more eggs. For 30 turtles with shells of 82 to 108 cm, a biologist finds: eggs = −60 + 1.9 × length (invented data). A turtle with a shell of 105 cm crawls up the beach. How many eggs should the hatchery have room for?</p>
+<p>The line gives $-60 + 1.9 \times 105 = 139.5$. That one number answers two questions: how many eggs do turtles of 105 cm lay <i>on average</i>, and how many will <i>this</i> turtle lay? The best guess is the same. The uncertainty is not.</p>
+
+<h2>Two intervals</h2>
+<figure id="fig-bands" data-fig="prediction-two-bands"><figcaption>The narrow band is for means, the wide one for single turtles.</figcaption></figure>
+<p>The <b>confidence interval for a mean response</b> covers one kind of doubt: with other turtles, the line would lie a bit higher, lower or steeper. Its standard error at a value $x_0$ is</p>
+<p>$$SE_{mean} = s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{\sum (x - \bar{x})^2}}$$</p>
+<p>The <b>prediction interval</b> adds a second kind: this turtle will not lie on the line. The variance of single units joins in as a 1 under the root:</p>
+<p>$$SE_{one} = s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{\sum (x - \bar{x})^2}}$$</p>
+<p>Here <i>s</i> is the residual standard deviation. Both intervals are $\hat{y} \pm t^* \times SE$ with <i>n</i> − 2 degrees of freedom.</p>
+<div class="worked">
+<p><b>Worked problem: the turtle of 105 cm.</b> <i>n</i> = 30, <i>s</i> = 14 eggs, mean length 95 cm, $\sum (x - \bar{x})^2 = 1160$, and $t^* = 2.048$ for 28 degrees of freedom.</p>
+<p><b>1. Prediction.</b> 139.5 eggs.</p>
+<p><b>2. Part under the root.</b> $\frac{1}{30} + \frac{10^2}{1160} = 0.0333 + 0.0862 = 0.1195$.</p>
+<p><b>3. For the mean.</b> $SE = 14\sqrt{0.1195} = 4.84$. Interval: $139.5 \pm 2.048 \times 4.84$, or 130 to 149.</p>
+<p><b>4. For one turtle.</b> $SE = 14\sqrt{1.1195} = 14.8$. Interval: $139.5 \pm 2.048 \times 14.8$, or 109 to 170.</p>
+<p><b>5. Say it.</b> Turtles of 105 cm lay 130 to 149 eggs on average. This one may well lay anything from 109 to 170. The hatchery should plan with the second range.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>Confidence interval for the mean</th><th>Prediction interval</th></tr></thead>
+<tbody>
+<tr><th>About</th><td>the mean of all units with this <i>x</i></td><td>one new unit with this <i>x</i></td></tr>
+<tr><th>Width</th><td>narrow</td><td>wide</td></tr>
+<tr><th>With a huge sample</th><td>shrinks toward 0</td><td>shrinks to about ± 1.96<i>s</i></td></tr>
+<tr><th>Residuals not normal</th><td>little harm in large samples</td><td>harm in samples of any size</td></tr>
+</tbody>
+</table>
+<p>Both bands flare toward the ends. The line is held firmly at the point of the means, and a small change of the slope moves its ends the most.</p>
+
+<h2>Stay inside the data</h2>
+<p>Prediction inside the range of <i>x</i> is <b>interpolation</b>. Outside it is <b>extrapolation</b>. The formula does print an interval out there, and the interval even gets wider. But it assumes that the straight line goes on. Nothing in the data can check that.</p>
+<figure id="fig-extra" data-fig="prediction-extrapolation"><figcaption>Inside the green strip the line fits very well. The red curve is a sketch.</figcaption></figure>
+<p>Growth slows down, lungs reach a limit, enzymes break in the heat. Ask what you know about the biology beyond the last data point. The same goes for the intercept: if <i>x</i> = 0 is far from the data, the intercept is an extrapolation.</p>
+<p>Other kinds of "outside" are easy to miss. A line for adult women may fail for men or children, even at the same <i>x</i>. A line from one year may fail in the next.</p>
+
+<h2>Using the line backward</h2>
+<p>Labs often know <i>y</i> and want <i>x</i>. They measure samples with known concentrations, fit a line (a <b>calibration curve</b> or standard curve), and read an unknown sample from it. This is <b>inverse prediction</b>:</p>
+<p>$$x = \frac{y - a}{b}$$</p>
+<div class="worked">
+<p><b>Worked problem: iron in spinach.</b> For known samples from 1 to 10 mg/L, the color reading is 0.04 + 0.085 × iron. An extract reads 0.55. How much iron does it hold? And what about an extract that reads 1.40?</p>
+<p><b>1. Turn the line around.</b> $x = \frac{0.55 - 0.04}{0.085} = 6.0$ mg/L.</p>
+<p><b>2. Check the range.</b> 6.0 lies between 1 and 10. Good.</p>
+<p><b>3. Second extract.</b> $\frac{1.40 - 0.04}{0.085} = 16$ mg/L, outside the known samples. Do not report it. Dilute the extract and measure again.</p>
+</div>
+<p>Note which variable was regressed on which. The known concentrations are <i>x</i>, and the noisy reading is <i>y</i>.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving a patient the interval for the mean.</b> One person needs a prediction interval.</li>
+<li><b>Forgetting the 1</b> under the root for a new unit.</li>
+<li><b>Hoping that more data will make single predictions exact.</b></li>
+<li><b>Trusting a high <i>R</i>² outside the range.</b> It says nothing about what lies beyond.</li>
+</ul>

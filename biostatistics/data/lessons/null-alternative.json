@@ -1,0 +1,70 @@
+{
+ "topic": "null-alternative",
+ "hook": "Give a beetle two doors, and it goes through the damp one. So do 7 of its 10 friends. Do beetles like damp places, or was that just luck? A test starts by putting \"just luck\" into words exact enough to check.",
+ "prereq": [
+  {
+   "q": "Is the mean of all adults in a country a parameter or a statistic?",
+   "options": [
+    "A parameter",
+    "A statistic"
+   ],
+   "correct": 0,
+   "why": "A parameter describes a population. A statistic describes a sample.",
+   "review": "populations-parameters"
+  },
+  {
+   "q": "Two samples from the same population have different means. What is the simplest explanation?",
+   "options": [
+    "Sampling error",
+    "A biased question",
+    "A mistake in the arithmetic"
+   ],
+   "correct": 0,
+   "why": "Samples differ by chance, even when nothing is wrong.",
+   "review": "sampling-bias-error"
+  }
+ ],
+ "figure": {
+  "figure": "null-alternative-directions",
+  "caption": "The question decides which side of the null value counts."
+ },
+ "chain": [
+  {
+   "cause": "You ask a question about a population",
+   "effect": "it can be turned into a claim about a parameter"
+  },
+  {
+   "cause": "\"No effect\" gives the parameter one exact value",
+   "effect": "you can work out what samples should look like if it is true"
+  },
+  {
+   "cause": "The question names a direction, or it does not",
+   "effect": "the alternative is one-sided or two-sided"
+  },
+  {
+   "cause": "Both hypotheses are fixed before the data",
+   "effect": "the data cannot choose the question"
+  }
+ ],
+ "ideas": [
+  "The null hypothesis <i>H</i><sub>0</sub> is exact: a parameter <b>equals</b> the null value.",
+  "The alternative <i>H</i><sub>A</sub> says that it is different, larger or smaller. You will also see <i>H</i><sub>a</sub> and <i>H</i><sub>1</sub>.",
+  "No effect is 0 for a difference and 1 for a ratio.",
+  "Use a two-sided test unless the question itself has one direction."
+ ],
+ "misconception": {
+  "wrong": "We saw 6.9 hours in the sample, so the alternative should be \"more than 6.4 hours\".",
+  "right": "The direction comes from the question, before the data. Without a direction in the question, the test is two-sided."
+ },
+ "check": [
+  "bst-null-alternative-1",
+  "bst-null-alternative-2",
+  "bst-null-alternative-3",
+  "bst-null-alternative-4",
+  "bst-null-alternative-10",
+  "bst-null-alternative-11",
+  "bst-null-alternative-14",
+  "bst-null-alternative-18"
+ ],
+ "summary": "A hypothesis test compares data with one exact claim. The null hypothesis gives a parameter an exact value, usually no effect, and the alternative says that the claim is wrong, on one side or on either. Both are about populations and both are written before the data come in."
+}

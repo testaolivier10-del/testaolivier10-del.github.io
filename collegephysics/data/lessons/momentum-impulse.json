@@ -1,0 +1,72 @@
+{
+ "topic": "momentum-impulse",
+ "hook": "Catch a raw egg with a stiff hand and it breaks. Let your hand move back with it and it survives. The egg had the same speed both times and ended at rest both times. Only the time was different, and time is what decides the force.",
+ "prereq": [
+  {
+   "q": "What does Newton's second law say about a net force?",
+   "options": [
+    "It equals mass times acceleration",
+    "It equals mass times velocity",
+    "It equals mass times distance"
+   ],
+   "correct": 0,
+   "why": "F = ma. Acceleration is the change of velocity over time.",
+   "review": "newtons-second-law"
+  },
+  {
+   "q": "A ball goes from +5 m/s to −3 m/s. What is its change in velocity?",
+   "options": [
+    "−8 m/s",
+    "−2 m/s",
+    "+2 m/s"
+   ],
+   "correct": 0,
+   "why": "Final minus initial: −3 − 5 = −8 m/s.",
+   "review": "acceleration"
+  }
+ ],
+ "figure": {
+  "figure": "momentum-impulse-bounce",
+  "caption": "A bounce changes the velocity more than a stop, so it takes more impulse."
+ },
+ "chain": [
+  {
+   "cause": "A net force acts for a time",
+   "effect": "it gives the object an impulse, FΔt"
+  },
+  {
+   "cause": "The object gets an impulse",
+   "effect": "its momentum changes by the same amount"
+  },
+  {
+   "cause": "The change takes longer",
+   "effect": "the force is smaller"
+  },
+  {
+   "cause": "The object bounces back",
+   "effect": "the change is larger than for a stop"
+  }
+ ],
+ "ideas": [
+  "<b>Momentum:</b> $p = mv$, a vector. Choose a positive direction and keep the signs.",
+  "<b>Theorem:</b> $F_{net}\\Delta t = mv - mv_0$.",
+  "<b>Units:</b> 1 N·s = 1 kg·m/s.",
+  "<b>Changing force:</b> impulse is the area under the force-time graph, or average force times time.",
+  "<b>Distance or time?</b> Force through a distance changes energy. Force over a time changes momentum."
+ ],
+ "misconception": {
+  "wrong": "A softer landing makes the impulse smaller.",
+  "right": "The impulse is the same, because the change in momentum is the same. The softer landing spreads it over more time, and the force is smaller."
+ },
+ "check": [
+  "cph-momentum-impulse-1",
+  "cph-momentum-impulse-2",
+  "cph-momentum-impulse-3",
+  "cph-momentum-impulse-4",
+  "cph-momentum-impulse-6",
+  "cph-momentum-impulse-7",
+  "cph-momentum-impulse-8",
+  "cph-momentum-impulse-14"
+ ],
+ "summary": "Momentum is mass times velocity. The impulse of the net force, FΔt, equals the change in momentum. For a given change, more time means less force. A bounce changes the momentum more than a stop."
+}

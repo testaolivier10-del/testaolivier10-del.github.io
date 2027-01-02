@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "myeloid-cells-s1": {
+   "kind": "quantitative",
+   "title": "Three blood counts",
+   "text": "Three invented patients have their white blood cells counted and sorted by type. A usual total is 4,000 to 11,000 per µL, and eosinophils are usually below 500 per µL.",
+   "invented": true,
+   "table": {
+    "caption": "White blood cells (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Total per µL",
+     "Neutrophils",
+     "Lymphocytes",
+     "Monocytes",
+     "Eosinophils",
+     "Basophils"
+    ],
+    "rows": [
+     [
+      "Kai",
+      "9,000",
+      "45%",
+      "27%",
+      "5%",
+      "22%",
+      "1%"
+     ],
+     [
+      "Lena",
+      "19,000",
+      "88%",
+      "8%",
+      "4%",
+      "0%",
+      "0%"
+     ],
+     [
+      "Milo",
+      "6,200",
+      "58%",
+      "32%",
+      "7%",
+      "3%",
+      "0%"
+     ]
+    ]
+   }
+  },
+  "myeloid-cells-s2": {
+   "kind": "quantitative",
+   "title": "Count or weight?",
+   "text": "Estimates for a 73 kg adult man.",
+   "source": "Sender and colleagues, PNAS, 2023 (rounded values)",
+   "table": {
+    "caption": "Myeloid cells in the body",
+    "cols": [
+     "Cell",
+     "Number of cells",
+     "Total mass (g)"
+    ],
+    "rows": [
+     [
+      "Neutrophils",
+      "7 × 10<sup>11</sup>",
+      "200"
+     ],
+     [
+      "Macrophages",
+      "2 × 10<sup>11</sup>",
+      "600"
+     ],
+     [
+      "Mast cells",
+      "9 × 10<sup>10</sup>",
+      "100"
+     ],
+     [
+      "Dendritic cells",
+      "5 × 10<sup>10</sup>",
+      "100"
+     ]
+    ]
+   }
+  },
+  "myeloid-cells-s3": {
+   "kind": "quantitative",
+   "title": "Leaky skin",
+   "text": "Invented data. A dye is put into the blood of mice. A drop of a compound that triggers mast cells is then injected into the skin of the ear, and the dye that leaks out is measured after 10 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Dye leaked after 10 minutes (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Dye in the ear (units)"
+    ],
+    "rows": [
+     [
+      "Ordinary mice",
+      "42"
+     ],
+     [
+      "Mice without mast cells",
+      "6"
+     ],
+     [
+      "Mice without mast cells, given mast cells from ordinary mice",
+      "39"
+     ],
+     [
+      "Ordinary mice given a drug that blocks histamine receptors",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-myeloid-cells-1",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cell waits in tissues close to small blood vessels and releases histamine within seconds?",
+   "options": [
+    "Monocyte",
+    "Neutrophil",
+    "Dendritic cell",
+    "Mast cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Position explains the job: a cell that controls vessels sits next to them.",
+    "options": [
+     "Monocytes travel in the blood and do not store histamine.",
+     "Neutrophils are in the blood until they are called.",
+     "Dendritic cells sample tissue and carry what they find to lymphocytes.",
+     "Right: its granules are filled in advance, so release takes seconds."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-2",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the special job of dendritic cells?",
+   "options": [
+    "Releasing toxic proteins onto worms",
+    "Showing captured pieces to lymphocytes",
+    "Filling the blood with short-lived phagocytes",
+    "Making blood vessels leaky"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They take up samples in the tissue, then leave to find lymphocytes.",
+    "options": [
+     "Eosinophils do that.",
+     "Right: they are the main link from innate to adaptive immunity.",
+     "The bone marrow does that, by making neutrophils.",
+     "Mast cells do that, with histamine."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-3",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many eosinophils per µL does Kai have?",
+   "stimulus": "myeloid-cells-s1",
+   "why": {
+    "correct": "22% of 9,000 is 0.22 × 9,000 = 1,980 per µL, about four times the usual upper limit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9000,
+      0.22
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the percent. Multiply it by the total count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-4",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits Kai’s count best?",
+   "stimulus": "myeloid-cells-s1",
+   "options": [
+    "An infection with a parasitic worm",
+    "A sudden bacterial lung infection",
+    "A bone marrow that has stopped working",
+    "A healthy person with no illness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A count suggests a cause. It does not prove one, so doctors look for more evidence.",
+    "options": [
+     "Right: worms and allergies are the classic reasons for many eosinophils.",
+     "That usually raises neutrophils, as in Lena’s count.",
+     "Then the total would be low.",
+     "1,980 per µL is far above 500."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-5",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is Lena’s neutrophil count per µL than Milo’s?",
+   "stimulus": "myeloid-cells-s1",
+   "why": {
+    "correct": "Lena: 0.88 × 19,000 = 16,720. Milo: 0.58 × 6,200 = 3,596. The ratio is 4.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        19000,
+        0.88
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6200,
+        0.58
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        88,
+        58
+       ]
+      },
+      "why": "You compared percents. The totals differ, so work out the counts first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-6",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lena has 8% lymphocytes and Milo has 32%. Does Lena have a quarter as many lymphocytes?",
+   "stimulus": "myeloid-cells-s1",
+   "options": [
+    "Yes, because 8 is a quarter of 32",
+    "Yes, because neutrophils destroy lymphocytes",
+    "No: 1,520 and 1,984 per µL are not far apart",
+    "No: Lena has more lymphocytes than Milo"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A percent can fall because something else rose. Always turn percents into counts.",
+    "options": [
+     "That would be true only if the totals were equal.",
+     "Nothing here suggests that.",
+     "Right: her percent is low mainly because neutrophils were added.",
+     "8% of 19,000 is 1,520, which is less than 1,984."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-7",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average mass of one macrophage, in nanograms? (1 g = 10<sup>9</sup> ng.)",
+   "stimulus": "myeloid-cells-s2",
+   "why": {
+    "correct": "600 g is 6 × 10<sup>11</sup> ng. Divided among 2 × 10<sup>11</sup> cells, that is 3 ng each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600000000000.0,
+      200000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "ng",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200000000000.0,
+        600
+       ]
+      },
+      "why": "That is cells per gram. Divide the mass by the number of cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-8",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times heavier is an average macrophage than an average neutrophil?",
+   "stimulus": "myeloid-cells-s2",
+   "why": {
+    "correct": "Macrophage: 600/(2 × 10<sup>11</sup>) = 3 ng. Neutrophil: 200/(7 × 10<sup>11</sup>) = 0.29 ng. The ratio is 10.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        600,
+        200000000000.0
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        200,
+        700000000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You compared total masses, 600 g and 200 g. The numbers of cells differ too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-9",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data suggest about the two phagocytes?",
+   "stimulus": "myeloid-cells-s2",
+   "options": [
+    "Neutrophils are larger but fewer than macrophages",
+    "Macrophages are fewer but much larger",
+    "Both types have the same size but different numbers",
+    "Neutrophils live longer, so more of them pile up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Neutrophils are made in huge numbers and thrown away. Macrophages are large and stay for months or years.",
+    "options": [
+     "They are smaller and more numerous.",
+     "Right: a third as many cells hold three times the mass.",
+     "A macrophage is about ten times heavier.",
+     "The table says nothing about lifetime, and neutrophils are short-lived."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-10",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were mast cells put back into some mice?",
+   "stimulus": "myeloid-cells-s3",
+   "options": [
+    "To raise the amount of dye in the blood",
+    "To find out how long mast cells live",
+    "To test whether ears differ from other skin",
+    "To show that the missing cells caused the loss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take away, then put back. Together the two steps make a strong case for cause.",
+    "options": [
+     "The dye was given separately and to all groups.",
+     "The test lasted 10 minutes.",
+     "All the measurements were made in the ear.",
+     "Right: the mutant mice might differ in other ways, and restoring the cells restores the leak."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-11",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the leak above the level without mast cells does the histamine blocker remove?",
+   "stimulus": "myeloid-cells-s3",
+   "why": {
+    "correct": "The mast cell part is 42 − 6 = 36 units. The drug removes 42 − 15 = 27 units, and 27/36 = 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        42,
+        15
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        42,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          42,
+          15
+         ]
+        },
+        42
+       ]
+      },
+      "why": "You divided by the whole leak. Six units appear even without mast cells, so take them off first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-12",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with the drug suggest?",
+   "stimulus": "myeloid-cells-s3",
+   "options": [
+    "Histamine plays no part in the leak",
+    "The drug destroys the mast cells",
+    "Mast cells release something besides histamine",
+    "The dye itself triggers the mast cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mast cells also release fats and proteins that act on vessels. An incomplete block is another possible reason.",
+    "options": [
+     "Blocking it cut the leak from 42 to 15.",
+     "It blocks receptors on the cells that histamine acts on.",
+     "Right: 15 units is still above the 6 seen without mast cells.",
+     "Mice without mast cells got the same dye."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-13",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these cells are granulocytes? Select all that apply.",
+   "options": [
+    "Neutrophils",
+    "Macrophages",
+    "Dendritic cells",
+    "Eosinophils"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Basophils are the third kind. Mast cells have granules too, but they live in tissues and are usually listed on their own.",
+    "options": [
+     "Right: their granules hold proteins that kill microbes.",
+     "They come from monocytes or from cells laid down before birth, and are not granulocytes.",
+     "They are named for their arms and are not granulocytes.",
+     "Right: their granules stain orange-red with the dye eosin."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-14",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement links structure and function correctly? Select all that apply.",
+   "options": [
+    "The lobed nucleus of a neutrophil lets it live for years",
+    "The granules of a mast cell are filled after it is triggered",
+    "The long arms of a dendritic cell give it a large surface for sampling",
+    "The small size of a basophil lets it swallow worms"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask what each feature makes easier.",
+    "options": [
+     "Neutrophils live for a day or a few days.",
+     "They are filled in advance, which is why release is so fast.",
+     "Right: more surface means more contact with the tissue around it.",
+     "No cell can swallow a worm, and basophils are poor phagocytes."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-15",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A splinter pushes bacteria under the skin. Complete the story.",
+   "why": {
+    "correct": "Resident first, neutrophils next, monocytes after them."
+   },
+   "specific": {
+    "frame": "The first phagocytes to meet the bacteria are ___, which live there. Within hours, large numbers of ___ arrive from the blood. Days later ___ from the blood follow and become macrophages.",
+    "slots": {
+     "a": {
+      "label": "Already there",
+      "options": [
+       "macrophages",
+       "neutrophils",
+       "basophils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most neutrophils are in the marrow and blood until they are called.",
+       "2": "Basophils circulate in the blood and are rare."
+      }
+     },
+     "b": {
+      "label": "First to arrive",
+      "options": [
+       "neutrophils",
+       "mast cells",
+       "eosinophils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mast cells live in tissues and do not arrive in a rush from the blood.",
+       "2": "These gather at worms and in allergies."
+      }
+     },
+     "c": {
+      "label": "Later",
+      "options": [
+       "monocytes",
+       "platelets",
+       "red blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Platelets help blood to clot.",
+       "2": "They carry oxygen."
+      }
+     }
+    },
+    "model": "Macrophages in the skin meet the bacteria first. Neutrophils arrive within hours, and monocytes follow and become macrophages."
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-16",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Worms are thousands of times larger than any white blood cell. How do eosinophils harm them?",
+   "options": [
+    "They release toxic proteins onto the surface",
+    "They swallow the worm in small bites",
+    "They carry pieces of it to lymphocytes",
+    "They cut off its supply of oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same proteins can harm the body’s own airways in some kinds of asthma.",
+    "options": [
+     "Right: what cannot be swallowed is attacked from outside.",
+     "A worm is an animal with a tough surface. Eosinophils do not eat it.",
+     "That is the job of dendritic cells.",
+     "Nothing in their granules does that."
+    ]
+   }
+  },
+  {
+   "id": "imm-myeloid-cells-17",
+   "unit": "immune-overview",
+   "topic": "myeloid-cells",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wasp stings a hand. Put the events in order, from cause to visible sign.",
+   "options": [
+    "Venom enters the skin",
+    "Mast cells near a small vessel are triggered",
+    "Their granules release histamine",
+    "The vessel widens and its wall becomes leaky",
+    "Fluid collects in the tissue and the skin swells"
+   ],
+   "why": {
+    "correct": "Each step causes the next. A drug that blocks histamine receptors acts between the third step and the fourth."
+   }
+  }
+ ]
+}

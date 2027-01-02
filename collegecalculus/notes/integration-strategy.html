@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choosing an integration method — Calculus Notes | LevlPrep</title>
+<meta name="description" content="In each topic so far you knew the method before you saw the problem. On a mixed test you see only the problem.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/integration-strategy.html">
+<meta property="og:title" content="Choosing an integration method — Calculus Notes | LevlPrep">
+<meta property="og:description" content="In each topic so far you knew the method before you saw the problem. On a mixed test you see only the problem.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/integration-strategy.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/integration-strategy.html#reading",
+      "name": "Choosing an integration method",
+      "url": "https://levlprep.com/collegecalculus/notes/integration-strategy.html",
+      "description": "In each topic so far you knew the method before you saw the problem. On a mixed test you see only the problem.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "choosing an integration method explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Techniques of integration",
+          "item": "https://levlprep.com/collegecalculus/chapters/integration-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Choosing an integration method: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/integration-strategy.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="integration-strategy" data-unit="integration-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/integration-techniques.html">Techniques of integration</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Choosing an integration method: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.7</p>
+<h1 class="deck bk-title" id="r3Title">Choosing <span>an integration method</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=integration-strategy">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/integration-strategy.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="integration-strategy">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/physical-applications.html"><span class="bk-toc-n">12</span>Length, work and mass</a>
+    <a class="bk-toc-chap" href="../chapters/integration-techniques.html"><span class="bk-toc-chap-n">13</span><span><b>Techniques of integration</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="integration-techniques"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="integration-by-parts"><a href="integration-by-parts.html"><span class="bk-toc-n">13.1</span>Integration by parts</a></li><li data-toc-t="repeated-parts"><a href="repeated-parts.html"><span class="bk-toc-n">13.2</span>Repeated parts and reduction formulas</a></li><li data-toc-t="trig-integrals"><a href="trig-integrals.html"><span class="bk-toc-n">13.3</span>Trigonometric integrals</a></li><li data-toc-t="trig-substitution"><a href="trig-substitution.html"><span class="bk-toc-n">13.4</span>Trigonometric substitution</a></li><li data-toc-t="partial-fractions-linear"><a href="partial-fractions-linear.html"><span class="bk-toc-n">13.5</span>Partial fractions with linear factors</a></li><li data-toc-t="partial-fractions-quadratic"><a href="partial-fractions-quadratic.html"><span class="bk-toc-n">13.6</span>Partial fractions with quadratic factors</a></li><li class="current" data-toc-t="integration-strategy"><a href="#main" aria-current="page"><span class="bk-toc-n">13.7</span>Choosing an integration method</a><div class="bk-toc-onpage"><p>On this page</p><a href="#an-order-that-works">An order that works</a><a href="#let-u-be-the-whole-root">Let u be the whole root</a><a href="#two-methods-in-a-row">Two methods in a row</a><a href="#a-last-resort-for-sines-and">A last resort for sines and cosines</a><a href="#doors-without-a-key">Doors without a key</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="tables-software"><a href="tables-software.html"><span class="bk-toc-n">13.8</span>Integral tables and software</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>In each topic so far you knew the method before you saw the problem. On a mixed test you see only the problem. Choosing is a skill of its own, and you can train it. This page gives you an order to go through, two more substitutions for stubborn cases, and a warning: some doors have no key.</p>
+
+<h2 id="an-order-that-works">An order that works</h2>
+<ol>
+<li><b>Simplify.</b> Expand, split a fraction, use an identity, cancel. <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mrow><msup><mi>sec</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{\tan x}{\sec^2 x}\,dx</annotation></semantics></math> is just <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \sin x\cos x\,dx</annotation></semantics></math>.</li>
+<li><b>Look for a plain substitution.</b> Is there an <a class="gl" href="../notes/transform-combine.html" data-c="inner-function">inner function</a> whose <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> is a factor, up to a number?</li>
+<li><b>Go by type.</b> The table below lists the types.</li>
+<li><b>Try again.</b> Rewrite the <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a>, combine two methods, or turn back and take another way.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>What you see</th><th>Method</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>product of unlike factors, or a single <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math> or inverse function</th><td>parts</td><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int x\sin x\,dx</annotation></semantics></math></td></tr>
+<tr><th>powers of trig functions</th><td>split off a factor, or reduce powers</td><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><msup><mi>sin</mi><mn>3</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \sin^3 x\,dx</annotation></semantics></math></td></tr>
+<tr><th>quotient of polynomials</th><td>divide, then <a class="gl" href="../notes/partial-fractions-linear.html" data-c="partial-fractions">partial fractions</a></td><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mi>x</mi><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{x}{x^2 - x - 2}\,dx</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{a^2 - x^2}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{a^2 + x^2}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x^2 - a^2}</annotation></semantics></math></th><td><a class="gl" href="../notes/trig-substitution.html" data-c="trigonometric-substitution">trig substitution</a></td><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><msqrt><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \sqrt{4 - x^2}\,dx</annotation></semantics></math></td></tr>
+<tr><th>quadratic with a middle term</th><td>complete the square</td><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>1</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>8</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{1}{x^2 + 4x + 8}\,dx</annotation></semantics></math></td></tr>
+<tr><th>root of a linear expression</th><td>let <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> be the root</td><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{1}{1 + \sqrt{x}}\,dx</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>The order is a guide and not a law. Its sense is cost: the cheap steps come first. A trig substitution takes half a page, so you want to be sure that nothing shorter works.</p>
+
+<h2 id="let-u-be-the-whole-root">Let u be the whole root</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="rationalizing-substitution">rationalizing substitution</span></b> gets rid of a root that is not of the squares type. Call the whole root <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>, solve for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, and find <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> from that. What is left is a quotient of polynomials.</p>
+<div class="worked">
+<p><b>Worked problem: a root below.</b> Find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>4</mn></msubsup><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^{4} \frac{1}{x + \sqrt{x}}\,dx</annotation></semantics></math>.</p>
+<p><b>1. Root:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">u = \sqrt{x}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x = u^2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>u</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">dx = 2u\,du</annotation></semantics></math>.</p>
+<p><b>2. <a class="gl" href="../notes/limit-idea.html" data-c="limit">Limits</a>:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> runs from 1 to 2.</p>
+<p><b>3. Replace:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mrow><mn>2</mn><mi>u</mi></mrow><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mi>u</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_1^2 \frac{2u}{u^2 + u}\,du</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mn>2</mn><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">= \int_1^2 \frac{2}{u + 1}\,du</annotation></semantics></math>.</p>
+<p><b>4. Value:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>3</mn><mo>−</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(\ln 3 - \ln 2)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= 2\ln\frac{3}{2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.81</mn></mrow><annotation encoding="application/x-tex">\approx 0.81</annotation></semantics></math>.</p>
+</div>
+<p>If two different roots of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> appear, choose a <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> that makes both of them whole powers. For <math class="ccl-m"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mroot><mi>x</mi><mn>5</mn></mroot></mrow><annotation encoding="application/x-tex">\sqrt[5]{x}</annotation></semantics></math> that is <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mroot><mi>x</mi><mn>10</mn></mroot></mrow><annotation encoding="application/x-tex">u = \sqrt[10]{x}</annotation></semantics></math>, since then <math class="ccl-m"><semantics><mrow><msqrt><mi>x</mi></msqrt><mo>=</mo><msup><mi>u</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">\sqrt{x} = u^5</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mroot><mi>x</mi><mn>5</mn></mroot><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sqrt[5]{x} = u^2</annotation></semantics></math>.</p>
+<figure id="fig-filter"  class="ccl-figure"><div class="ccl-figimg" data-fig="integration-strategy-filter"><img src="../figures/integration-strategy-filter.svg" alt="The flow starts at 30 liters per minute, drops steeply at first and then more and more slowly, to 6 at 16 minutes. The region from 0 to 9 minutes is shaded." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A model for a filter that clogs. The shaded area is the water of the first 9 minutes. You find it with u = √t. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="two-methods-in-a-row">Two methods in a row</h2>
+<div class="worked">
+<p><b>Worked problem: substitution, then partial fractions.</b> Find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>1</mn><mrow><mi>x</mi><msqrt><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow></msqrt></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{1}{x\sqrt{x + 9}}\,dx</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>.</p>
+<p><b>1. Root:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">u = \sqrt{x + 9}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">x = u^2 - 9</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>u</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">dx = 2u\,du</annotation></semantics></math>.</p>
+<p><b>2. Replace:</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mn>2</mn><mi>u</mi></mrow><mrow><mo stretchy="false">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo stretchy="false">)</mo><mi>u</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int \frac{2u}{(u^2 - 9)u}\,du</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>2</mn><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">= \int \frac{2}{u^2 - 9}\,du</annotation></semantics></math>.</p>
+<p><b>3. Split:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{(u - 3)(u + 3)}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mrow><mi>u</mi><mo>−</mo><mn>3</mn></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>u</mi><mo>+</mo><mn>3</mn></mrow></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= \frac{1}{3}\left(\frac{1}{u - 3} - \frac{1}{u + 3}\right)</annotation></semantics></math>.</p>
+<p><b>4. Integrate and go back:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow></msqrt><mo>−</mo><mn>3</mn></mrow><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow></msqrt><mo>+</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{3}\ln\frac{\sqrt{x + 9} - 3}{\sqrt{x + 9} + 3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math>.</p>
+</div>
+<p>Such chains are common. A substitution cleans up, and then parts or partial fractions finish. So do not ask only "which method solves this?" Ask "which step makes it simpler?"</p>
+
+<h2 id="a-last-resort-for-sines-and">A last resort for sines and cosines</h2>
+<p>For fractions made of <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math>, such as <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2 + \cos x}</annotation></semantics></math>, there is the <b><span class="gl" tabindex="0" data-c="half-angle-tangent">half-angle tangent substitution</span></b>, in some books named after Weierstrass. With <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>x</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">t = \tan\frac{x}{2}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>π</mi><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">-\pi \lt x \lt \pi</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>t</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mspace width="2em"></mspace><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mspace width="2em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>2</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\sin x = \frac{2t}{1 + t^2} \qquad \cos x = \frac{1 - t^2}{1 + t^2} \qquad dx = \frac{2}{1 + t^2}\,dt</annotation></semantics></math></p>
+<p>It turns each such fraction into a quotient of polynomials in <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. The work can be long, so try identities first. Many classes skip it.</p>
+<figure id="fig-half-angle"  class="ccl-figure"><div class="ccl-figimg" data-fig="integration-strategy-half-angle"><img src="../figures/integration-strategy-half-angle.svg" alt="A unit circle with the angle x at its center. A line from the point (−1, 0) to the point (cos x, sin x) makes the angle x over 2 with the horizontal axis and meets the vertical axis at the height t." width="640" height="429" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The line from (−1, 0) has the slope t. Each slope picks one point of the circle, and so both coordinates are formulas in t. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="doors-without-a-key">Doors without a key</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="elementary-function">elementary function</span></b> is one that you can build from powers, exponentials, logarithms, trig functions and their inverses. The derivative of an elementary <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> is always elementary. The way back does not have this property. In the 1830s Joseph Liouville showed how one can prove that certain <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivatives</a> are not elementary. Well-known examples are:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="2em"></mspace><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="2em"></mspace><mo largeop="true" movablelimits="false">∫</mo><mfrac><msup><mi>e</mi><mi>x</mi></msup><mi>x</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="2em"></mspace><mo largeop="true" movablelimits="false">∫</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int e^{-x^2}\,dx \qquad \int \frac{\sin x}{x}\,dx \qquad \int \frac{e^x}{x}\,dx \qquad \int \sin(x^2)\,dx</annotation></semantics></math></p>
+<p>These functions do have antiderivatives, since they are <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> on each interval where they are defined. Part 1 of the <a class="gl" href="../notes/ftc-part-one.html" data-c="ftc-1">fundamental theorem</a> even gives you one, as an area. It just cannot be written down with the functions you know. If you need a number, use <a class="gl" href="../notes/area-riemann-sums.html" data-c="riemann-sum">Riemann sums</a> or a computer.</p>
+<p>In a course you will rarely be sent into such a trap without a warning. But keep the four in mind. If your work leads to one of them, you may have made a slip on the way, or the task wants something else.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Starting before looking.</b> Ten seconds of reading often save ten minutes.</li>
+<li><b>Solving for <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> too late.</b> With <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">u = \sqrt{x}</annotation></semantics></math>, first write <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x = u^2</annotation></semantics></math>. Then <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>u</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">dx = 2u\,du</annotation></semantics></math> is easy.</li>
+<li><b>Reaching for a trig substitution at the sight of a root.</b> Check for a factor <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> first.</li>
+<li><b>Holding on to a method that makes things worse.</b> Turning back is part of the work.</li>
+<li><b>Not checking.</b> <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiate</a>, or compare numbers at two points.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integration-strategy">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="partial-fractions-quadratic.html"><span>&larr; Previous topic</span><b>Partial fractions with quadratic factors</b></a><a class="tb-chapter-link next" href="tables-software.html"><span>Next topic &rarr;</span><b>Integral tables and software</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/integration-strategy.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integration-strategy">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

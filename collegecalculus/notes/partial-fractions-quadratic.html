@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partial fractions with… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Try to split 4/(x(x² + 4)) with the method from the previous topic. The factor x is fine.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/partial-fractions-quadratic.html">
+<meta property="og:title" content="Partial fractions with… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Try to split 4/(x(x² + 4)) with the method from the previous topic. The factor x is fine.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/partial-fractions-quadratic.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/partial-fractions-quadratic.html#reading",
+      "name": "Partial fractions with quadratic factors",
+      "url": "https://levlprep.com/collegecalculus/notes/partial-fractions-quadratic.html",
+      "description": "Try to split 4/(x(x² + 4)) with the method from the previous topic. The factor x is fine.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "partial fractions with quadratic factors explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Techniques of integration",
+          "item": "https://levlprep.com/collegecalculus/chapters/integration-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Partial fractions with quadratic factors: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/partial-fractions-quadratic.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="partial-fractions-quadratic" data-unit="integration-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/integration-techniques.html">Techniques of integration</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Partial fractions with quadratic factors: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.6</p>
+<h1 class="deck bk-title" id="r3Title">Partial fractions <span>with quadratic factors</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=partial-fractions-quadratic">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/partial-fractions-quadratic.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="partial-fractions-quadratic">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/physical-applications.html"><span class="bk-toc-n">12</span>Length, work and mass</a>
+    <a class="bk-toc-chap" href="../chapters/integration-techniques.html"><span class="bk-toc-chap-n">13</span><span><b>Techniques of integration</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="integration-techniques"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="integration-by-parts"><a href="integration-by-parts.html"><span class="bk-toc-n">13.1</span>Integration by parts</a></li><li data-toc-t="repeated-parts"><a href="repeated-parts.html"><span class="bk-toc-n">13.2</span>Repeated parts and reduction formulas</a></li><li data-toc-t="trig-integrals"><a href="trig-integrals.html"><span class="bk-toc-n">13.3</span>Trigonometric integrals</a></li><li data-toc-t="trig-substitution"><a href="trig-substitution.html"><span class="bk-toc-n">13.4</span>Trigonometric substitution</a></li><li data-toc-t="partial-fractions-linear"><a href="partial-fractions-linear.html"><span class="bk-toc-n">13.5</span>Partial fractions with linear factors</a></li><li class="current" data-toc-t="partial-fractions-quadratic"><a href="#main" aria-current="page"><span class="bk-toc-n">13.6</span>Partial fractions with quadratic factors</a><div class="bk-toc-onpage"><p>On this page</p><a href="#factors-that-cannot-be-broken">Factors that cannot be broken</a><a href="#the-form-bx-c-on-top">The form: Bx + C on top</a><a href="#integrating-the-quadratic-part">Integrating the quadratic part</a><a href="#repeated-quadratic-factors">Repeated quadratic factors</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="integration-strategy"><a href="integration-strategy.html"><span class="bk-toc-n">13.7</span>Choosing an integration method</a></li><li data-toc-t="tables-software"><a href="tables-software.html"><span class="bk-toc-n">13.8</span>Integral tables and software</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Try to split <math class="ccl-m"><semantics><mrow><mfrac><mn>4</mn><mrow><mi>x</mi><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{4}{x(x^2 + 4)}</annotation></semantics></math> with the method from the previous topic. The factor <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is fine. But <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2 + 4</annotation></semantics></math> is never 0, so there is nothing to put in and nothing to factor. This page shows what to do with such a factor. After it you can integrate all quotients of polynomials, as long as you can factor the denominator.</p>
+
+<h2 id="factors-that-cannot-be-broken">Factors that cannot be broken</h2>
+<p>A quadratic <math class="ccl-m"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">ax^2 + bx + c</annotation></semantics></math> without real zeros is called an <b><span class="gl" tabindex="0" data-c="irreducible-quadratic">irreducible quadratic factor</span></b>. You recognize it by its <b><span class="gl" tabindex="0" data-c="discriminant">discriminant</span></b> <math class="ccl-m"><semantics><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">b^2 - 4ac</annotation></semantics></math>, the number under the root in the quadratic formula. If it is negative, there are no real zeros. If it is positive, there are two, even if they are ugly, and then you can factor after all.</p>
+<figure id="fig-zeros"  class="ccl-figure"><div class="ccl-figimg" data-fig="partial-fractions-quadratic-zeros"><img src="../figures/partial-fractions-quadratic-zeros.svg" alt="Three upward parabolas. The first crosses the x-axis twice and leads to two logarithms. The second touches it once and leads to a logarithm and a quotient. The third stays above it and leads to a logarithm and an arctangent." width="640" height="445" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The graph tells you what to expect. A parabola that never meets the axis brings an arctangent. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>There is a theorem behind this: each <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a> with real coefficients is a product of linear factors and irreducible quadratic ones. So these two kinds are all you ever need. To find the factors can still be hard, but on tests they are given or easy to see.</p>
+
+<h2 id="the-form-bx-c-on-top">The form: Bx + C on top</h2>
+<p>Over a linear factor stands a constant. Over an irreducible quadratic stands a linear expression, because the top may have any degree lower than the bottom:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mrow><mi>x</mi><mo>−</mo><mi>r</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{P(x)}{(x - r)(x^2 + bx + c)} = \frac{A}{x - r} + \frac{Bx + C}{x^2 + bx + c}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: one of each.</b> Find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>12</mn><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{12}{x^3 + 8}\,dx</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x \gt -2</annotation></semantics></math>.</p>
+<p><b>1. Factor:</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">x^3 + 8</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (x + 2)(x^2 - 2x + 4)</annotation></semantics></math>. The discriminant of the quadratic is <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>16</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4 - 16 = -12</annotation></semantics></math>.</p>
+<p><b>2. Clear:</b> <math class="ccl-m"><semantics><mrow><mn>12</mn></mrow><annotation encoding="application/x-tex">12</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>A</mi><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= A(x^2 - 2x + 4)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mo stretchy="false">(</mo><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">+ (Bx + C)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x + 2)</annotation></semantics></math>.</p>
+<p><b>3. Zero:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = -2</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mn>12</mn><mo>=</mo><mn>12</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">12 = 12A</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A = 1</annotation></semantics></math>.</p>
+<p><b>4. Match:</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">0 = A + B</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>B</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B = -1</annotation></semantics></math>. Constants: <math class="ccl-m"><semantics><mrow><mn>12</mn><mo>=</mo><mn>4</mn><mi>A</mi><mo>+</mo><mn>2</mn><mi>C</mi></mrow><annotation encoding="application/x-tex">12 = 4A + 2C</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C = 4</annotation></semantics></math>.</p>
+<p><b>5. Integrate the first part:</b> <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(x + 2)</annotation></semantics></math>. The second part, <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{4 - x}{x^2 - 2x + 4}\,dx</annotation></semantics></math>, is done below.</p>
+</div>
+<p>Step 4 uses <b><span class="gl" tabindex="0" data-c="matching-coefficients">matching coefficients</span></b>. Two polynomials can be equal for all <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> only if they have the same number of <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>, of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and of ones. That gives an equation for each power. Use the zeros of the linear factors first, since they give constants for free. Then match the easiest powers, usually the highest one and the constant.</p>
+
+<h2 id="integrating-the-quadratic-part">Integrating the quadratic part</h2>
+<p>You already know the two basic integrals, with <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \gt 0</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mi>u</mi><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi><mspace width="2em"></mspace><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>1</mn><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>u</mi><mi>a</mi></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\int \frac{u}{u^2 + a^2}\,du = \frac{1}{2}\ln(u^2 + a^2) + C \qquad \int \frac{1}{u^2 + a^2}\,du = \frac{1}{a}\arctan\frac{u}{a} + C</annotation></semantics></math></p>
+<p>Each fraction with <math class="ccl-m"><semantics><mrow><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">Bx + C</annotation></semantics></math> on top is a mixture of these two. If the quadratic has a middle term, complete the square first. Then rewrite the top with the new variable too.</p>
+<div class="worked">
+<p><b>Worked problem: the rest of the integral.</b> Find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{4 - x}{x^2 - 2x + 4}\,dx</annotation></semantics></math>.</p>
+<p><b>1. Square:</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2 - 2x + 4</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= (x - 1)^2 + 3</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u = x - 1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">a = \sqrt{3}</annotation></semantics></math>.</p>
+<p><b>2. Top:</b> <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">4 - x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4</mn><mo>−</mo><mo stretchy="false">(</mo><mi>u</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 4 - (u + 1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">= 3 - u</annotation></semantics></math>.</p>
+<p><b>3. Split:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>1</mn><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi><mo>−</mo><mo largeop="true" movablelimits="false">∫</mo><mfrac><mi>u</mi><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">3\int \frac{1}{u^2 + 3}\,du - \int \frac{u}{u^2 + 3}\,du</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>3</mn><msqrt><mn>3</mn></msqrt></mfrac><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>u</mi><msqrt><mn>3</mn></msqrt></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \frac{3}{\sqrt{3}}\arctan\frac{u}{\sqrt{3}} - \frac{1}{2}\ln(u^2 + 3)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math>.</p>
+<p><b>4. All together:</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>12</mn><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{12}{x^3 + 8}\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \ln(x + 2) - \frac{1}{2}\ln(x^2 - 2x + 4)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><msqrt><mn>3</mn></msqrt><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">+ \sqrt{3}\arctan\frac{x - 1}{\sqrt{3}}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math>.</p>
+</div>
+<p>That such a short <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a> has such a long answer is normal. The <a class="gl" href="../notes/inverse-trig-functions.html" data-c="arctangent">arctangent</a> appears because the quadratic never reaches 0.</p>
+<figure id="fig-area"  class="ccl-figure"><div class="ccl-figimg" data-fig="partial-fractions-quadratic-area"><img src="../figures/partial-fractions-quadratic-area.svg" alt="The curve f(x) = 4 over x times x squared plus 4 falls steeply for x above 0. A dashed curve 1 over x lies close to it near 0 and above it farther to the right. The region under f from 1 to 2 is shaded." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Near 0 the piece with x below rules. Farther out the piece with the quadratic pulls the curve down. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="repeated-quadratic-factors">Repeated quadratic factors</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="repeated-quadratic-factor">repeated quadratic factor</span></b> such as <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x^2 + 1)^2</annotation></semantics></math> needs a fraction for each power, each with its own linear top: <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{Ax + B}{x^2 + 1}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{Cx + D}{(x^2 + 1)^2}</annotation></semantics></math>. The part with <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> on top is a simple substitution. For <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{1}{(x^2 + 1)^2}\,dx</annotation></semantics></math> use <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">x = \tan\theta</annotation></semantics></math>. It becomes the integral of a squared cosine.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Step</th><th>What to do</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Compare degrees, divide if needed</td><td>the simple fractions tend to 0</td></tr>
+<tr><th>2</th><td>Factor the denominator completely</td><td>the factors decide the form</td></tr>
+<tr><th>3</th><td>Write the form</td><td>as many constants as the degree below</td></tr>
+<tr><th>4</th><td>Find the constants</td><td>zeros first, then coefficients</td></tr>
+<tr><th>5</th><td>Integrate piece by piece</td><td>logarithms, powers, arctangents</td></tr>
+</tbody>
+</table></div>
+<p>So the integral of a quotient of polynomials contains only three kinds of functions: quotients and polynomials, logarithms, and arctangents. If you get anything else, look for a mistake.</p>
+<p>Before you start all this, look for a shortcut. If only even powers of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> appear, treat <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> like a letter of its own and split with respect to it. If the top is a multiple of the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of the bottom, one substitution is enough.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Only a constant over the quadratic.</b> Then there are fewer unknowns than equations, and usually no solution.</li>
+<li><b>Factoring <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2 + 4</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x + 2)^2</annotation></semantics></math>.</b> Multiply out, and a term <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">4x</annotation></semantics></math> appears.</li>
+<li><b>Not factoring far enough.</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2 - 4</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x^2 - 5</annotation></semantics></math> have real factors.</li>
+<li><b>Changing the bottom to <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> but not the top.</b></li>
+<li><b>Forgetting <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{a}</annotation></semantics></math></b> in front of the arctangent.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:partial-fractions-quadratic">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="partial-fractions-linear.html"><span>&larr; Previous topic</span><b>Partial fractions with linear factors</b></a><a class="tb-chapter-link next" href="integration-strategy.html"><span>Next topic &rarr;</span><b>Choosing an integration method</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/partial-fractions-quadratic.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:partial-fractions-quadratic">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

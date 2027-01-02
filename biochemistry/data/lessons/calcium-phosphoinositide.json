@@ -1,0 +1,76 @@
+{
+ "topic": "calcium-phosphoinositide",
+ "hook": "A cell spends energy all day long to keep one common ion almost completely out of its cytosol. Then, for a second, it lets some in. A muscle contracts, a gland releases its hormone, a fertilized egg wakes up.",
+ "prereq": [
+  {
+   "q": "What does a G protein with GTP on its alpha subunit do?",
+   "options": [
+    "It switches on an enzyme or channel in the membrane",
+    "It breaks down the hormone",
+    "It enters the nucleus"
+   ],
+   "correct": 0,
+   "why": "G<sub>s</sub> acts on adenylyl cyclase. G<sub>q</sub> has a different target.",
+   "review": "g-protein-coupled-receptors"
+  },
+  {
+   "q": "Which way does the voltage pull a positive ion when the inside of the cell is negative?",
+   "options": [
+    "Inward",
+    "Outward",
+    "Neither way"
+   ],
+   "correct": 0,
+   "why": "Opposite charges attract, so a cation is pulled in.",
+   "review": "transport-energetics"
+  }
+ ],
+ "figure": {
+  "figure": "calcium-phosphoinositide-two-messengers",
+  "caption": "The cut gives one piece that travels through water and one that stays in the membrane."
+ },
+ "chain": [
+  {
+   "cause": "A hormone binds a receptor that uses G<sub>q</sub>",
+   "effect": "G<sub>q</sub> switches on phospholipase C"
+  },
+  {
+   "cause": "Phospholipase C cuts PIP<sub>2</sub>",
+   "effect": "IP<sub>3</sub> leaves the membrane and DAG stays in it"
+  },
+  {
+   "cause": "IP<sub>3</sub> opens channels in the endoplasmic reticulum",
+   "effect": "Ca<sup>2+</sup> in the cytosol rises about tenfold"
+  },
+  {
+   "cause": "Ca<sup>2+</sup> and DAG act on protein kinase C, and Ca<sup>2+</sup> binds calmodulin",
+   "effect": "kinases phosphorylate their targets"
+  },
+  {
+   "cause": "Pumps move Ca<sup>2+</sup> out and back into the store",
+   "effect": "the signal ends"
+  }
+ ],
+ "ideas": [
+  "<b>One cut, two messengers:</b> IP<sub>3</sub> is soluble and opens the Ca<sup>2+</sup> store. DAG stays in the membrane and acts on PKC.",
+  "Resting Ca<sup>2+</sup> in the cytosol is about 100 nM, thousands of times lower than outside or in the store. A signal takes it to about 1 µM.",
+  "<b>Calmodulin</b> with Ca<sup>2+</sup> bound switches on other proteins, among them the CaM kinases.",
+  "Several sites that work together make a sharp switch.",
+  "The first peak comes from the store. A lasting rise needs Ca<sup>2+</sup> from outside."
+ ],
+ "misconception": {
+  "wrong": "IP<sub>3</sub> is the calcium signal: it carries Ca<sup>2+</sup> into the cytosol.",
+  "right": "IP<sub>3</sub> carries no Ca<sup>2+</sup>. It binds a channel in the endoplasmic reticulum, and Ca<sup>2+</sup> then flows down its own gradient."
+ },
+ "check": [
+  "bch-calcium-phosphoinositide-1",
+  "bch-calcium-phosphoinositide-2",
+  "bch-calcium-phosphoinositide-3",
+  "bch-calcium-phosphoinositide-4",
+  "bch-calcium-phosphoinositide-6",
+  "bch-calcium-phosphoinositide-7",
+  "bch-calcium-phosphoinositide-12",
+  "bch-calcium-phosphoinositide-13"
+ ],
+ "summary": "Some receptors use G<sub>q</sub>, which switches on phospholipase C. It cuts PIP<sub>2</sub> into IP<sub>3</sub>, which opens the Ca<sup>2+</sup> store, and DAG, which helps to switch on protein kinase C in the membrane. Ca<sup>2+</sup> also acts through calmodulin. Pumps keep resting Ca<sup>2+</sup> very low, and that is what makes a small release such a clear signal."
+}

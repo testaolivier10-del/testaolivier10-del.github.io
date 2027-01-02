@@ -1,0 +1,71 @@
+{
+ "topic": "higher-derivatives",
+ "hook": "Close your eyes on a train. You can tell when it starts, when it brakes and when it goes around a bend, but at a steady 200 km/h you feel nothing. Your body does not notice velocity. It notices changes of velocity, and those are a derivative of a derivative.",
+ "prereq": [
+  {
+   "q": "$s(t)$ is a position. What is $s'(t)$ ?",
+   "options": [
+    "The velocity",
+    "The distance traveled",
+    "The speed"
+   ],
+   "correct": 0,
+   "why": "It has a sign for the direction. The speed is its size.",
+   "review": "rates-of-change"
+  },
+  {
+   "q": "What is the derivative of $e^{-2x}$ ?",
+   "options": [
+    "$-2e^{-2x}$",
+    "$e^{-2x}$",
+    "$-2xe^{-2x}$"
+   ],
+   "correct": 0,
+   "why": "The inner derivative $-2$ comes out as a factor.",
+   "review": "chain-rule"
+  }
+ ],
+ "figure": {
+  "figure": "higher-derivatives-train",
+  "caption": "Slopes of the upper graph are heights of the next one down."
+ },
+ "chain": [
+  {
+   "cause": "Differentiate the position",
+   "effect": "you have the velocity, with its direction"
+  },
+  {
+   "cause": "Differentiate the velocity",
+   "effect": "you have the acceleration"
+  },
+  {
+   "cause": "Compare the signs of both",
+   "effect": "same signs mean faster, opposite signs mean slower"
+  },
+  {
+   "cause": "Differentiate once more",
+   "effect": "you have the jerk, which you feel as a jolt"
+  }
+ ],
+ "ideas": [
+  "$f''$ is the derivative of $f'$. In Leibniz notation it is $\\frac{d^2y}{dx^2}$.",
+  "$a(t) = v'(t) = s''(t)$, for example in m/s².",
+  "Speed grows when $v$ and $a$ have the same sign, and drops when the signs differ.",
+  "For a high derivative, write out a few and look for a pattern."
+ ],
+ "misconception": {
+  "wrong": "A negative acceleration means that something slows down.",
+  "right": "Rolling backward, an object with negative acceleration gets faster. It slows down only when $v$ and $a$ have opposite signs."
+ },
+ "check": [
+  "ccl-higher-derivatives-9",
+  "ccl-higher-derivatives-1",
+  "ccl-higher-derivatives-2",
+  "ccl-higher-derivatives-3",
+  "ccl-higher-derivatives-4",
+  "ccl-higher-derivatives-10",
+  "ccl-higher-derivatives-11",
+  "ccl-higher-derivatives-14"
+ ],
+ "summary": "Differentiate the derivative and you get the second derivative, which tells how the slope itself changes. For motion it is the acceleration. Compare its sign with that of the velocity to see if something gets faster or slower. You can go on to the third derivative, the jerk, and beyond."
+}

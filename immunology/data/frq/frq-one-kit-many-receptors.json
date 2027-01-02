@@ -1,0 +1,188 @@
+{
+ "id": "frq-one-kit-many-receptors",
+ "type": "problem",
+ "points": 9,
+ "title": "One small kit, many receptors",
+ "units": [
+  "receptor-gene-rearrangement"
+ ],
+ "topics": [
+  "vdj-gene-segments",
+  "rag-recombination",
+  "receptor-diversity",
+  "allelic-exclusion"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A desert rodent",
+  "invented": true,
+  "text": "An invented desert rodent has one heavy chain locus and one light chain locus. The first table row for each locus counts its working gene segments. Below them is one of its B cell clones, clone 7. In clone 7 both heavy chain copies hold a VDJ joint. For each, the lab counted the bases from the first base of the last conserved codon of V to the last base of the first conserved codon of J. Neither has a stop codon in the frame that starts in V.",
+  "table": {
+   "caption": "Gene segments, and the heavy chain joints of clone 7 (invented data for practice)",
+   "cols": [
+    "Item",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Heavy chain segments",
+     "32 V, 8 D, 4 J"
+    ],
+    [
+     "Light chain segments",
+     "25 V, 4 J"
+    ],
+    [
+     "Clone 7, heavy chain copy 1",
+     "46 bases at the seam"
+    ],
+    [
+     "Clone 7, heavy chain copy 2",
+     "42 bases at the seam"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many different heavy and light chain pairs can this rodent make by choosing segments alone? Show the steps.",
+   "rubric": [
+    {
+     "point": "Heavy: 32 × 8 × 4 = 1,024, and light: 25 × 4 = 100.",
+     "accept": [
+      "both products right"
+     ]
+    },
+    {
+     "point": "Multiplies the two: 102,400 pairs.",
+     "accept": [
+      "1.02 × 10<sup>5</sup>",
+      "the product of the two numbers found in the first step"
+     ]
+    }
+   ],
+   "sample": "Heavy chains: 32 × 8 × 4 = 1,024. Light chains: 25 × 4 = 100. Any heavy chain can pair with any light chain, so 1,024 × 100 = 102,400 pairs.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "vdj",
+        "args": [
+         32,
+         8,
+         4
+        ]
+       },
+       {
+        "fn": "vj",
+        "args": [
+         25,
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         1024,
+         100
+        ]
+       },
+       "why": "You added the two chains. Any heavy chain can pair with any light chain, so multiply."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The rodent's B cells show far more than this number of receptors. Name two processes at the seams that add variety, and say what each does to the DNA.",
+   "rubric": [
+    {
+     "point": "One process, with its effect: TdT adds N nucleotides at random.",
+     "accept": [
+      "trimming removes bases from the ends",
+      "hairpins opened off center leave P nucleotides"
+     ]
+    },
+    {
+     "point": "A second, different process with its effect.",
+     "accept": [
+      "any other one of the three"
+     ]
+    }
+   ],
+   "sample": "TdT adds N nucleotides, random bases with no template, to the open ends. Enzymes also trim bases from the ends before they are joined. (Hairpins opened off center, which leave P nucleotides, would count as well.)"
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which heavy chain copy does clone 7 use, and which copy was joined first? Explain both.",
+   "rubric": [
+    {
+     "point": "Copy 2 is used: 42 is a multiple of 3, so J is in frame, and 46 is not.",
+     "accept": [
+      "42/3 = 14 codons, and 46/3 is not whole"
+     ]
+    },
+    {
+     "point": "Copy 1 was joined first: it failed, so the cell went on to copy 2. If copy 2 had come first, its heavy chain would have stopped further joining.",
+     "accept": [
+      "allelic exclusion stops joining after a success"
+     ]
+    }
+   ],
+   "sample": "The clone uses copy 2. Its 42 bases make 14 whole codons, while 46 is not a multiple of 3, so copy 1 is out of frame. Copy 1 was joined first. It gave no heavy chain, so nothing told the cell to stop and it tried copy 2. A success on copy 2 first would have kept copy 1 at DJ."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "One pup has no B cells and no T cells but has natural killer cells. Its skin cells survive X-rays as well as those of its littermates. Is RAG1 or DNA ligase IV more likely to be missing? Explain.",
+   "rubric": [
+    {
+     "point": "RAG1: without it no receptor gene is cut, so B and T cells cannot develop, while natural killer cells do not need it.",
+     "accept": [
+      "RAG is needed for V(D)J recombination in B and T cells"
+     ]
+    },
+    {
+     "point": "Not ligase IV: it also repairs X-ray breaks in every tissue, so skin cells would be more sensitive.",
+     "accept": [
+      "ligase IV works in nonhomologous end joining in all cells"
+     ]
+    }
+   ],
+   "sample": "RAG1. Without RAG neither B cells nor T cells can cut and join their receptor genes, and natural killer cells do not need to. Without DNA ligase IV B and T cells would be missing too, but ligase IV also repairs X-ray breaks in all tissues, so the skin cells would have died more easily. They did not."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The light chain V segments of this rodent carry signals with a 12 bp spacer. What spacer must the light chain J signals have, and why?",
+   "rubric": [
+    {
+     "point": "23 bp, because RAG pairs a signal with a 12 bp spacer with one that has a 23 bp spacer.",
+     "accept": [
+      "the 12/23 rule"
+     ]
+    }
+   ],
+   "sample": "23 bp. By the 12/23 rule RAG joins one segment with a 12 bp spacer to one with a 23 bp spacer."
+  }
+ ]
+}

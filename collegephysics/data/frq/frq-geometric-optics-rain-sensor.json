@@ -1,0 +1,244 @@
+{
+ "id": "frq-geometric-optics-rain-sensor",
+ "type": "problem",
+ "points": 10,
+ "title": "A rain sensor on a windshield",
+ "units": [
+  "geometric-optics"
+ ],
+ "topics": [
+  "total-internal-reflection",
+  "refraction-snell",
+  "reflection-plane-mirrors"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A rain sensor on a windshield",
+  "invented": true,
+  "text": "Many cars switch on the wipers by themselves. Behind the windshield a small lamp sends light into the glass so that it strikes the outer surface at 50.0° from the normal. A detector behind the glass collects the light that comes back. The outer surface is flat, parallel to the inner one, and 5.00 mm from it.",
+  "table": {
+   "caption": "A rain sensor on a windshield (invented data for practice)",
+   "cols": [
+    "Material",
+    "Index of refraction"
+   ],
+   "rows": [
+    [
+     "Air",
+     "1.00"
+    ],
+    [
+     "Windshield glass",
+     "1.52"
+    ],
+    [
+     "Water",
+     "1.333"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the critical angle at the outer surface when it is dry and when it is covered with water.",
+   "rubric": [
+    {
+     "point": "Uses $\\sin\\theta_c = \\frac{n_2}{n_1}$ with the index of the glass below.",
+     "accept": [
+      "Snell's law with 90° on the outside"
+     ]
+    },
+    {
+     "point": "Dry: 41.1°.",
+     "accept": [
+      "any value from 41 to 41.3°"
+     ]
+    },
+    {
+     "point": "Wet: 61.3°.",
+     "accept": [
+      "any value from 61 to 61.6°"
+     ]
+    }
+   ],
+   "sample": "The light starts in the glass, so $\\sin\\theta_c = \\frac{n_2}{n_1}$ with $n_1 = 1.52$. Dry: $\\theta_c = \\sin^{-1}\\frac{1.00}{1.52} = 41.1°$. Wet: $\\theta_c = \\sin^{-1}\\frac{1.333}{1.52} = 61.3°$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "asin",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1.333,
+         1.52
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "asin",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           1.52
+          ]
+         }
+        ]
+       },
+       "why": "That is the value for the dry glass. Enter the one for the wet glass here."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain how the detector can tell that it rains.",
+   "rubric": [
+    {
+     "point": "Dry: 50.0° is above the critical angle, so all the light is reflected and reaches the detector.",
+     "accept": [
+      "total internal reflection when dry"
+     ]
+    },
+    {
+     "point": "Wet: 50.0° is below the critical angle, so most of the light passes into the water and the signal drops.",
+     "accept": [
+      "light leaks out into the drops"
+     ]
+    }
+   ],
+   "sample": "On dry glass 50.0° is larger than 41.1°, so the light is totally reflected and the signal is strong. Where a drop sits on the glass, 50.0° is smaller than 61.3°. Most of the light goes out into the drop, and the signal drops. The more drops, the weaker the signal."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How far along the inner surface is the point where the light enters the glass from the point where the reflected light comes back to it?",
+   "rubric": [
+    {
+     "point": "Equal angles: the light moves sideways by the same distance on its way out and on its way back.",
+     "accept": [
+      "law of reflection used"
+     ]
+    },
+    {
+     "point": "$2(5.00\\ \\text{mm})\\tan 50.0° = 11.9\\ \\text{mm}$.",
+     "accept": [
+      "any value from 11.7 to 12.1 mm"
+     ]
+    }
+   ],
+   "sample": "On the way out the light crosses 5.00 mm of glass at 50.0° from the normal, so it moves sideways by $(5.00\\ \\text{mm})\\tan 50.0° = 5.96\\ \\text{mm}$. It is reflected at the same angle and moves the same distance again: 11.9 mm in total.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         5.0
+        ]
+       },
+       {
+        "fn": "tan",
+        "args": [
+         50.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         5.0,
+         {
+          "fn": "tan",
+          "args": [
+           50.0
+          ]
+         }
+        ]
+       },
+       "why": "That is the way out. The light must also come back."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           5.0
+          ]
+         },
+         {
+          "fn": "sin",
+          "args": [
+           50.0
+          ]
+         }
+        ]
+       },
+       "why": "The thickness is the side next to the angle. Use the tangent."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "A builder leaves a flat layer of air between the lamp and the inner surface. Show that light can then never strike the outer surface at 50.0°, and say what the real sensor needs between lamp and glass.",
+   "rubric": [
+    {
+     "point": "The largest angle in the glass is at 90° in the air: $\\sin\\theta = \\frac{1.00}{1.52}$, so 41.1° at most.",
+     "accept": [
+      "the critical angle is also the largest angle that light from air can reach"
+     ]
+    },
+    {
+     "point": "This is below 50.0°, since the two surfaces are parallel and the angle is the same at both.",
+     "accept": [
+      "41.1° < 50.0° stated with parallel surfaces"
+     ]
+    },
+    {
+     "point": "A block or gel with an index close to that of glass must fill the gap, with a tilted face for the light to enter.",
+     "accept": [
+      "a prism glued to the glass",
+      "clear silicone pad with angled face"
+     ]
+    }
+   ],
+   "sample": "Light that enters flat glass from air has $\\sin\\theta = \\frac{\\sin\\theta_{air}}{1.52}$. Even at 90° in the air the angle in the glass is only 41.1°. The surfaces are parallel, so the light meets the outer one at the same angle, below 50.0°. The sensor therefore needs a clear block or gel pressed onto the glass, with an index close to 1.52 and a tilted face. Then the light enters without bending much and keeps its 50.0°."
+  }
+ ]
+}

@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "hypersensitivity-autoimmunity-s1": {
+   "kind": "quantitative",
+   "title": "Four patients, four reactions",
+   "text": "An emergency department sees four people in one week.",
+   "invented": true,
+   "table": {
+    "caption": "Reactions and their timing (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What happened before",
+     "What the staff see",
+     "Time between the two"
+    ],
+    "rows": [
+     [
+      "1",
+      "Ate a cookie with cashews",
+      "Hives, wheezing, falling blood pressure",
+      "10 minutes"
+     ],
+     [
+      "2",
+      "Wore a new belt with a nickel buckle",
+      "Itchy, blistered skin under the buckle",
+      "2 days"
+     ],
+     [
+      "3",
+      "Was given blood of the wrong type",
+      "Fever, dark urine, red blood cells bursting",
+      "20 minutes"
+     ],
+     [
+      "4",
+      "Had a large dose of antitoxin made in horses",
+      "Fever, rash, sore joints, protein in the urine",
+      "9 days"
+     ]
+    ]
+   }
+  },
+  "hypersensitivity-autoimmunity-s2": {
+   "kind": "quantitative",
+   "title": "A skin prick test",
+   "text": "A nurse places drops on the forearm of a patient, pricks the skin through each drop, and measures the raised bump after 15 minutes. Here a test counts as positive if its bump is at least 3 mm wider than the one from salt water.",
+   "invented": true,
+   "table": {
+    "caption": "Bumps after 15 minutes (invented data for practice)",
+    "cols": [
+     "Drop",
+     "Bump (mm)"
+    ],
+    "rows": [
+     [
+      "Salt water",
+      "0"
+     ],
+     [
+      "Histamine",
+      "6"
+     ],
+     [
+      "Birch pollen",
+      "8"
+     ],
+     [
+      "Cat",
+      "1"
+     ],
+     [
+      "Peanut",
+      "4"
+     ],
+     [
+      "House dust mite",
+      "2"
+     ]
+    ]
+   }
+  },
+  "hypersensitivity-autoimmunity-s3": {
+   "kind": "quantitative",
+   "title": "Years with HIV",
+   "text": "HIV infects and destroys helper T cells. The table follows the helper T cell (CD4) count of one person. Treatment began at year 8.",
+   "invented": true,
+   "table": {
+    "caption": "Helper T cell count (invented data for practice)",
+    "cols": [
+     "Year after infection",
+     "CD4 cells per µL"
+    ],
+    "rows": [
+     [
+      "0 (before infection)",
+      "1,000"
+     ],
+     [
+      "2",
+      "640"
+     ],
+     [
+      "5",
+      "400"
+     ],
+     [
+      "8",
+      "180"
+     ],
+     [
+      "10",
+      "450"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-1",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which class of antibody causes the sudden type of allergy?",
+   "options": [
+    "IgG",
+    "IgM",
+    "IgA",
+    "IgE"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IgE and mast cells act within minutes.",
+    "options": [
+     "IgG takes part in types II and III, which are slower.",
+     "IgM can take part in type II, for example against foreign red blood cells.",
+     "IgA guards wet surfaces and is not behind sudden allergy.",
+     "Right: IgE sits on mast cells, and the allergen sets them off."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-2",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which treatment does patient 1 need first?",
+   "stimulus": "hypersensitivity-autoimmunity-s1",
+   "options": [
+    "An antihistamine pill",
+    "A dose of the allergen to build tolerance",
+    "Epinephrine, injected into the thigh",
+    "An antibiotic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is anaphylaxis. Epinephrine comes first, and emergency help is called at once.",
+    "options": [
+     "It is too slow, and it does not raise blood pressure or open the airways well enough.",
+     "That would make the reaction worse.",
+     "Right: it opens airways and raises blood pressure within minutes.",
+     "No microbe is involved."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-3",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is damaging the skin of patient 2?",
+   "stimulus": "hypersensitivity-autoimmunity-s1",
+   "options": [
+    "T cells that recognize skin proteins changed by nickel",
+    "IgE on mast cells",
+    "Antibodies that burst skin cells with complement",
+    "Nickel that dissolves in sweat and burns the skin as an acid would"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A long delay is the mark of T cells.",
+    "options": [
+     "Right: this is a type IV reaction, and T cells need a day or more to gather.",
+     "That would show within minutes and not after 2 days.",
+     "That is type II. The delay and the place point to T cells.",
+     "Most people wear such a buckle without a rash. The damage comes from the response."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-4",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patient 3 had never been given blood before. Why was the reaction so quick?",
+   "stimulus": "hypersensitivity-autoimmunity-s1",
+   "options": [
+    "A secondary response starts within minutes",
+    "The patient already had antibodies against the foreign blood group",
+    "White blood cells in the bag attacked the red blood cells of the patient",
+    "Mast cells in the blood vessels released histamine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is type II: antibody binds to a cell, and complement destroys it.",
+    "options": [
+     "Even a secondary response takes a day or more to build. These antibodies were there already.",
+     "Right: people make them early in life, probably because gut bacteria carry similar sugars.",
+     "The cells that burst were the donor's red blood cells.",
+     "That is type I. It would not burst red blood cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-5",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation fits patient 4?",
+   "stimulus": "hypersensitivity-autoimmunity-s1",
+   "options": [
+    "Horse IgE triggered the patient's mast cells",
+    "The toxin came back and attacked the joints and the skin",
+    "T cells from the horse attacked the patient",
+    "Clusters of horse protein and antibody settled in tissue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Protein in the urine shows that the filters of the kidney are inflamed.",
+    "options": [
+     "The delay of 9 days does not fit a type I reaction.",
+     "Then the signs would match the toxin. Here they match inflammation in many small vessels.",
+     "Antitoxin contains antibodies. It does not contain living cells.",
+     "Right: this is type III, in vessels, joints and kidneys. The patient needed about a week to make antibody to the horse protein."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-6",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the four allergens gave a positive test?",
+   "stimulus": "hypersensitivity-autoimmunity-s2",
+   "why": {
+    "correct": "Birch pollen (8 mm) and peanut (4 mm) are at least 3 mm wider than salt water. So there are 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Do not count histamine. It is a control and not an allergen."
+     },
+     {
+      "value": 4,
+      "why": "Cat (1 mm) and dust mite (2 mm) fall short of 3 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-7",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is histamine one of the drops?",
+   "stimulus": "hypersensitivity-autoimmunity-s2",
+   "options": [
+    "To treat the itching from the other drops",
+    "To show that this skin can react",
+    "To find out whether the patient is allergic to histamine",
+    "To make the reaction to pollen stronger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Salt water is the control for no reaction, and histamine for a working one.",
+    "options": [
+     "Histamine causes itching.",
+     "Right: if histamine gives no bump, a negative result for an allergen means nothing.",
+     "Histamine is made by everybody's mast cells. It is not an allergen.",
+     "The drops are placed apart and do not act on each other."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-8",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second patient took an antihistamine that morning. What would you expect, and what should be done?",
+   "stimulus": "hypersensitivity-autoimmunity-s2",
+   "options": [
+    "Larger bumps, so the results can be trusted more",
+    "No change, because IgE is still on the mast cells",
+    "Small bumps, even for histamine, so repeat the test later",
+    "A positive result for salt water, so use plain water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A failed control tells you to distrust the whole test.",
+    "options": [
+     "The drug blocks the action of histamine, so bumps shrink.",
+     "IgE is there, but the bump is made by histamine, which is blocked.",
+     "Right: the control fails, and the results cannot be read.",
+     "The drug does not make salt water irritate the skin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-9",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would this test at 15 minutes find an allergy to nickel?",
+   "stimulus": "hypersensitivity-autoimmunity-s2",
+   "options": [
+    "No, because T cells need a day or more to act",
+    "No, because nickel is a metal and metals do not cause allergy",
+    "Yes, because allergies depend on histamine",
+    "Yes, if the drop is made stronger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the time of reading to the type of reaction.",
+    "options": [
+     "Right: nickel is tested with a patch that is read after 2 days or later.",
+     "Nickel is one of the most common causes of allergic skin rash.",
+     "Type IV reactions depend on T cells.",
+     "More nickel does not turn a slow reaction into a fast one."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-10",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many cells per µL did the count fall each year, on average, from year 0 to year 8?",
+   "stimulus": "hypersensitivity-autoimmunity-s3",
+   "why": {
+    "correct": "$\\frac{1000 - 180}{8} = 102.5$ cells per µL each year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        180
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 820,
+      "why": "That is the whole drop. Spread it over 8 years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1000,
+          180
+         ]
+        },
+        4
+       ]
+      },
+      "why": "Use the 8 years. The number of measurements does not matter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-11",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "AIDS is diagnosed when the count falls below 200, or when certain infections appear. From the table, when does this person first meet the count rule?",
+   "stimulus": "hypersensitivity-autoimmunity-s3",
+   "options": [
+    "At year 0",
+    "At year 2",
+    "At year 5",
+    "At year 8"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "HIV infection and AIDS are not the same. AIDS is the late stage, and treatment can prevent it.",
+    "options": [
+     "The count is 1,000 before infection, which is healthy.",
+     "The count of 640 is still in the usual range.",
+     "The count is 400, which is low but above 200.",
+     "Right: 180 is below 200."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-12",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does losing helper T cells also weaken antibody responses and the killing of infected cells?",
+   "stimulus": "hypersensitivity-autoimmunity-s3",
+   "options": [
+    "Helper T cells make most of the antibody",
+    "B cells and cytotoxic T cells depend on their signals",
+    "HIV also destroys B cells and cytotoxic T cells directly",
+    "Antibodies need helper T cells nearby in order to bind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One missing cell type, and the whole adaptive response limps.",
+    "options": [
+     "Plasma cells make antibody.",
+     "Right: helper T cells direct both arms.",
+     "HIV enters cells that carry CD4. B cells and cytotoxic T cells mostly do not.",
+     "An antibody binds its epitope without any cell present."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-13",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the change from year 8 to year 10 suggest?",
+   "stimulus": "hypersensitivity-autoimmunity-s3",
+   "options": [
+    "The virus has left the body",
+    "The count was probably measured wrongly at year 8",
+    "Helper T cells recover once the virus is held down",
+    "The person has become immune to HIV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People who start early and stay on treatment can live about as long as others.",
+    "options": [
+     "Treatment stops new copies. Copies hidden in resting cells remain.",
+     "The fall was steady over years, so 180 fits the trend.",
+     "Right: treatment blocks new infection of cells, and the body replaces many of those lost.",
+     "No such immunity appears. The count rises because of the drugs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-14",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In Graves disease, antibodies bind the receptor for thyroid-stimulating hormone and switch it on. What do you expect?",
+   "options": [
+    "Too much thyroid hormone",
+    "Too little thyroid hormone, because the gland is destroyed",
+    "No effect, because antibodies do not act on cells",
+    "An overactive pituitary that makes more stimulating hormone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Autoimmune disease does not always destroy. It can also overstimulate.",
+    "options": [
+     "Right: the antibody acts like the hormone, and nothing tells it to stop.",
+     "That happens in another disease, Hashimoto thyroiditis. Here the receptor is switched on.",
+     "They can block, mark or, as here, switch on a receptor.",
+     "High thyroid hormone turns the pituitary down."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-15",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the body normally keep lymphocytes from attacking itself? Select all that apply.",
+   "options": [
+    "Many that bind the body's own molecules strongly are removed as they mature",
+    "Without costimulation, those that slip through stay quiet",
+    "The body's own molecules have no epitopes",
+    "Antibodies do not bind human proteins"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Self-tolerance has several layers, because each one leaks a little.",
+    "options": [
+     "Right: this happens in the thymus and in the bone marrow.",
+     "Right: healthy tissue shows self pieces without a danger signal.",
+     "Not right: they do. That is why a safeguard is needed.",
+     "Not right: they can, and in some diseases they do."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-16",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A one-year-old has had pneumonia three times, each time from bacteria with capsules. Viral colds pass as in other children. Which finding would explain this? Select all that apply.",
+   "options": [
+    "A missing thymus",
+    "Too much IgE",
+    "Too many helper T cells",
+    "Very low levels of IgG"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Which germs keep coming back tells you which part of the defense is missing.",
+    "options": [
+     "Not right: without T cells, viral and fungal infections would be severe too.",
+     "Not right: that goes with allergy.",
+     "Not right: a high number would not cause this pattern.",
+     "Right: antibodies are what lets phagocytes hold bacteria with capsules."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-17",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mother is Rh negative and carries an Rh positive baby. Which statements are right? Select all that apply.",
+   "options": [
+    "Her antibodies usually harm the first such baby most",
+    "IgG against Rh can cross the placenta in a later pregnancy",
+    "The father's antibodies cause the harm",
+    "An injection of antibodies against Rh can keep her from making her own"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is a type II reaction across two pregnancies, and passive antibody prevents it.",
+    "options": [
+     "Not right: she usually meets the baby's blood at birth, so the first baby is mostly spared.",
+     "Right: it can destroy the red blood cells of the next Rh positive baby.",
+     "Not right: the antibodies come from the mother.",
+     "Right: given around week 28 and after birth, it prevents her immune system from being sensitized."
+    ]
+   }
+  },
+  {
+   "id": "mbi-hypersensitivity-autoimmunity-18",
+   "unit": "adaptive-immunity",
+   "topic": "hypersensitivity-autoimmunity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the story of a pollen allergy.",
+   "why": {
+    "correct": "That is why the first pollen season is often quiet and a later one is not."
+   },
+   "specific": {
+    "frame": "On first exposures, B cells make ___ against pollen, and it attaches to ___. At a later exposure, pollen links these antibodies, and the cells release ___.",
+    "slots": {
+     "a": {
+      "label": "Antibody class",
+      "options": [
+       "IgE",
+       "IgG",
+       "IgA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgG does not arm mast cells in this way.",
+       "2": "IgA guards wet surfaces. It is not what arms mast cells."
+      }
+     },
+     "b": {
+      "label": "Cells that carry it",
+      "options": [
+       "mast cells",
+       "neutrophils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neutrophils swallow bacteria. They are not the cells that start hay fever."
+      }
+     },
+     "c": {
+      "label": "What they release",
+      "options": [
+       "histamine",
+       "interferon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Interferon is a warning against viruses."
+      }
+     }
+    },
+    "model": "On first exposures, B cells make IgE against pollen, and it attaches to mast cells. At a later exposure, pollen links these antibodies, and the cells release histamine."
+   }
+  }
+ ]
+}

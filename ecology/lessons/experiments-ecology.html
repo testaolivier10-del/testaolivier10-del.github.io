@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiments and natural experiments — Ecology | LevlPrep</title>
+<meta name="description" content="In a manipulative experiment you change one factor, keep a control group, and use several independent replicates assigned by chance.">
+<link rel="canonical" href="https://levlprep.com/ecology/lessons/experiments-ecology.html">
+<meta property="og:title" content="Experiments and natural experiments — Ecology | LevlPrep">
+<meta property="og:description" content="In a manipulative experiment you change one factor, keep a control group, and use several independent replicates assigned by chance.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/lessons/experiments-ecology.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/lessons/experiments-ecology.html#lesson",
+      "name": "Experiments and natural experiments",
+      "url": "https://levlprep.com/ecology/lessons/experiments-ecology.html",
+      "description": "In a manipulative experiment you change one factor, keep a control group, and use several independent replicates assigned by chance.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "hypothesis"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "manipulative experiment"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "control group"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "confounding variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "replicate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "pseudoreplication"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "natural experiment"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "before-after-control-impact design"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ecology and how ecologists work",
+          "item": "https://levlprep.com/ecology/chapters/ecology-science.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Experiments and natural experiments",
+          "item": "https://levlprep.com/ecology/lessons/experiments-ecology.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="experiments-ecology" data-unit="ecology-science">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="ecology">
+<section class="band short r3-lband" aria-label="Ecology: Learn"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/ecology-science.html">Ecology and how ecologists work</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Experiments and natural experiments</span></nav>
+<p class="issue">Ecology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="ecology">
+<button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail eco-nav-ref" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="eco-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 115 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#ecology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Ecology and how ecologists work</span><span class="tb-toc-count" data-toc-ch="ecology-science">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/what-ecology-is.html" data-toc-t="what-ecology-is"><span class="tb-toc-tick"></span>What ecology is</a><a class="tb-toc-topic on" href="../lessons/experiments-ecology.html" data-toc-t="experiments-ecology" aria-current="page"><span class="tb-toc-tick"></span>Experiments and natural experiments</a><a class="tb-toc-topic" href="../lessons/sampling-field-data.html" data-toc-t="sampling-field-data"><span class="tb-toc-tick"></span>Quadrats, transects and random sampling</a><a class="tb-toc-topic" href="../lessons/ecology-statistics.html" data-toc-t="ecology-statistics"><span class="tb-toc-tick"></span>Data, variation and statistical tests</a><a class="tb-toc-topic" href="../lessons/ecological-models.html" data-toc-t="ecological-models"><span class="tb-toc-tick"></span>Models and systems thinking</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#climate-soils"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Climate and soils</span><span class="tb-toc-count" data-toc-ch="climate-soils">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#biomes-waters"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Biomes and aquatic systems</span><span class="tb-toc-count" data-toc-ch="biomes-waters">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coping-environment"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Living with heat, water and light</span><span class="tb-toc-count" data-toc-ch="coping-environment">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evolution-behavior"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Evolution and behavioral ecology</span><span class="tb-toc-count" data-toc-ch="evolution-behavior">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distribution-abundance"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Where organisms live and how many</span><span class="tb-toc-count" data-toc-ch="distribution-abundance">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#population-growth"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Population growth</span><span class="tb-toc-count" data-toc-ch="population-growth">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#life-tables-histories"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Life tables and life histories</span><span class="tb-toc-count" data-toc-ch="life-tables-histories">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#populations-space-risk"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Populations in space, at risk and in use</span><span class="tb-toc-count" data-toc-ch="populations-space-risk">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#competition-species"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Competition between species</span><span class="tb-toc-count" data-toc-ch="competition-species">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#predation-herbivory"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Predation and herbivory</span><span class="tb-toc-count" data-toc-ch="predation-herbivory">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#parasites-mutualists"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Parasites, disease and mutualism</span><span class="tb-toc-count" data-toc-ch="parasites-mutualists">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#community-diversity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Communities and species diversity</span><span class="tb-toc-count" data-toc-ch="community-diversity">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#food-webs-energy"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Food webs and energy flow</span><span class="tb-toc-count" data-toc-ch="food-webs-energy">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#disturbance-succession"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Disturbance and succession</span><span class="tb-toc-count" data-toc-ch="disturbance-succession">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#biogeography-landscapes"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Biogeography and landscape ecology</span><span class="tb-toc-count" data-toc-ch="biogeography-landscapes">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nutrient-cycles"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nutrient cycles</span><span class="tb-toc-count" data-toc-ch="nutrient-cycles">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#global-change"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Global change</span><span class="tb-toc-count" data-toc-ch="global-change">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#conservation-ecology"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Conservation and restoration</span><span class="tb-toc-count" data-toc-ch="conservation-ecology">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="eco-ls cx-ls eco-stepped" data-course="ecology" data-next-title="Quadrats, transects and random sampling" data-next-unit="ecology-science" data-next-free="1">
+  <main id="main" class="eco-ls-main eco-lesson ls-main">
+  <header class="eco-ls-hero">
+    <div class="eyebrow">Chapter 1 · Topic 1.2</div>
+    <h1>Experiments and natural experiments</h1>
+    <p class="lede">A hypothesis must make a prediction that could turn out wrong.</p>
+    <p class="eco-tags eco-nav-ref"><span class="eco-tag">Design a study</span><span class="eco-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="eco-ls-rail eco-nav-ref" aria-label="Lesson parts">
+    <p class="eco-ls-k cx-ls-k">Chapter 1 · Ecology and how ecologists work</p>
+    <p class="eco-ls-links"><a href="../chapters/ecology-science.html">&larr; Back to the chapter</a><a href="../notes/experiments-ecology.html">Read the notes</a></p>
+    <div class="eco-ls-prog cx-ls-prog"><div class="eco-ls-track"><div class="eco-ls-fill"></div></div><span class="eco-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="eco-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="eco-ls-card">
+  <section class="eco-part eco-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="eco-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="eco-step-body eco-hook">A desert ant walks 10 m to a crumb. Then somebody glues stilts to its legs. On the way home the ant marches straight past its nest and looks for it 5 m too far on. One small change, one clear answer: ants count steps.</div>
+  </section>
+  <section class="eco-part eco-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="eco-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="eco-step-body"><div class="eco-qs" data-set="prereq"><div class="eco-q" data-qid="experiments-ecology-pre-1"><p class="eco-q-stem"><span class="eco-q-n">1.</span> Which of these is a biotic factor for a trout?</p><ol class="eco-opts"><li>a heron that hunts it</li><li>the speed of the current</li><li>the temperature of the water</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>Biotic factors are living. The other two are physical conditions.</p><ul><li><b>Correct:</b> a heron that hunts it: </li><li>the speed of the current: </li><li>the temperature of the water: </li></ul></details></div><div class="eco-q" data-qid="experiments-ecology-pre-2"><p class="eco-q-stem"><span class="eco-q-n">2.</span> Rabbits and salty soil both occur on a beach with few plants. What can you say?</p><ol class="eco-opts"><li>either one could be the cause</li><li>rabbits are the cause</li><li>salt is the cause</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>When two factors occur together, one place cannot tell them apart.</p><ul><li><b>Correct:</b> either one could be the cause: </li><li>rabbits are the cause: </li><li>salt is the cause: </li></ul></details></div></div></div>
+  </section>
+  <section class="eco-part eco-step" id="figure" aria-labelledby="h-figure">
+    <p class="eco-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="eco-step-body"><figure class="eco-figure eco-lesson-fig"><div class="eco-figimg" data-fig="ants-on-stilts"><img src="../figures/ants-on-stilts.svg" alt="Arrows to scale. Ants on stumps searched at 5.75 m, ants with unchanged legs at 10.20 m, ants on stilts at 15.30 m. The true distance to the nest was 10 m." width="640" height="442" loading="lazy" decoding="async"></div><figcaption>Three groups of ants, one difference: the length of the legs. (Wittlinger and others, 2006) <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="eco-part eco-step" id="chain" aria-labelledby="h-chain">
+    <p class="eco-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="eco-step-body"><ol class="eco-chain"><li><span class="eco-cause">You notice a pattern and propose a cause</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">that is a <span class="gl" tabindex="0" data-c="hypothesis">hypothesis</span></span></li><li><span class="eco-cause">You work out what you should see if it is right</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">that is a prediction that could fail</span></li><li><span class="eco-cause">You change one factor and leave a <span class="gl" tabindex="0" data-c="control-group">control group</span> alone</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">a difference between the groups points to that factor</span></li><li><span class="eco-cause">You repeat it on independent units, assigned by chance</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">luck and hidden differences become unlikely explanations</span></li></ol></div>
+  </section>
+  <section class="eco-part eco-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="eco-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="eco-step-body"><ul class="eco-ideas"><li>A control group differs from the treated group in one factor only.</li><li>A <span class="gl" tabindex="0" data-c="replicate">replicate</span> is a unit that got the treatment on its own.</li><li>Many samples from one unit are still one replicate.</li><li>Nature sets up natural experiments: real and large, but with more <span class="gl" tabindex="0" data-c="confounding-variable">confounding</span>.</li><li>Before and after, with and without: compare the two changes.</li></ul></div>
+  </section>
+  <section class="eco-part eco-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="eco-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="eco-step-body eco-misconception"><p class="eco-wrong"><b>The wrong idea:</b> Thirty samples from one burned hill and thirty from one unburned hill give thirty replicates.</p><p class="eco-right"><b>What actually happens:</b> Fire was applied once. There is one replicate of each kind, and anything special about either hill looks like an effect of fire.</p></div>
+  </section>
+  <section class="eco-part eco-step" id="check" aria-labelledby="h-check">
+    <p class="eco-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="eco-step-body"><p class="eco-hint">Anything you miss goes into your review queue.</p><div class="eco-qs" data-set="check"><div class="eco-q" data-qid="eco-experiments-ecology-1"><p class="eco-q-stem"><span class="eco-q-n">1.</span> What makes a study a manipulative experiment?</p><ol class="eco-opts"><li>The researcher changes a factor on purpose</li><li>The study takes place in a laboratory with special equipment</li><li>The researcher records a large number of measurements</li><li>The result agrees with what the researcher expected</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>The key word is "changes". If nature or someone else made the change, it is another kind of study.</p><ul><li><b>Correct:</b> The researcher changes a factor on purpose: Right: the researcher sets the treatment and decides which units get it.</li><li>The study takes place in a laboratory with special equipment: Many manipulative experiments are done outdoors, in ponds, forests and fields.</li><li>The researcher records a large number of measurements: A survey can have many measurements and change nothing.</li><li>The result agrees with what the researcher expected: A good experiment can go against the prediction.</li></ul></details></div><div class="eco-set"><section class="eco-stim" data-stim="experiments-ecology-s1" aria-labelledby="stim-experiments-ecology-s1"><p class="eco-stim-k">Data</p><h3 id="stim-experiments-ecology-s1">Ants on stilts</h3><div class="eco-stim-text">Desert ants (<i>Cataglyphis fortis</i>) walked 10 m along a channel from their nest to food. Some then had their legs lengthened with stilts, some had them shortened to stumps, and some were left as they were. In a separate channel, each ant walked home and began to search where it expected the nest. In a second test, ants of both kinds had first walked out from the nest on their changed legs.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Where ants began to search for the nest"><table class="eco-data"><caption>Where ants began to search for the nest</caption><thead><tr><th scope="col">Legs</th><th scope="col">First test: search began at (m)</th><th scope="col">Second test: search began at (m)</th></tr></thead><tbody><tr><th scope="row">Not changed</th><td>10.20</td><td>not tested</td></tr><tr><th scope="row">Stilts</th><td>15.30</td><td>10.55</td></tr><tr><th scope="row">Stumps</th><td>5.75</td><td>10.25</td></tr></tbody></table></div><p class="eco-small eco-stim-src">Data: Data: Wittlinger, Wehner and Wolf, Science 312 (2006); medians of 25 ants in each group</p></section><div class="eco-q" data-qid="eco-experiments-ecology-2"><p class="eco-q-stem"><span class="eco-q-n">2.</span> The hypothesis is that ants measure distance by counting steps. Which prediction does it make for the first test?</p><ol class="eco-opts"><li>Ants on stilts stop at 10 m, like the ants with normal legs</li><li>Ants on stilts stop short of 10 m</li><li>Ants on stilts walk past 10 m</li><li>Ants on stilts do not walk home</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>A prediction has the form "if the hypothesis is right, we should see this".</p><ul><li>Ants on stilts stop at 10 m, like the ants with normal legs: That would fit ants that do not use steps, for example ants that judge distance by time or by sight.</li><li>Ants on stilts stop short of 10 m: They take the same number of steps as before, and each one is now longer. That carries them too far.</li><li><b>Correct:</b> Ants on stilts walk past 10 m: Right: the same number of longer steps covers more ground.</li><li>Ants on stilts do not walk home: Counting steps says how far they go. It does not say that they stay.</li></ul></details></div><div class="eco-q" data-qid="eco-experiments-ecology-3"><p class="eco-q-stem"><span class="eco-q-n">3.</span> By what percent did the stilt ants overshoot the distance of the unchanged ants in the first test?</p><p class="eco-small">Type a number, then its unit (%).</p><details class="eco-q-key"><summary>Show the answer</summary><p><math class="eco-m"><semantics><mrow><mfrac><mrow><mn>15.30</mn><mo>−</mo><mn>10.20</mn></mrow><mn>10.20</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{15.30 - 10.20}{10.20}</annotation></semantics></math><wbr><math class="eco-m"><semantics><mrow><mo form="infix">=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">= 0.50</annotation></semantics></math>, so they went 50% farther.</p><ul><li>Answer: 50%</li></ul></details></div><div class="eco-q" data-qid="eco-experiments-ecology-4"><p class="eco-q-stem"><span class="eco-q-n">4.</span> Why did the researchers need the ants with unchanged legs?</p><ol class="eco-opts"><li>To give the other ants a trail to follow home</li><li>To show where ants stop when nothing is changed</li><li>To make the total number of ants larger</li><li>To prove that desert ants can find their way home</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>A result has meaning only next to a comparison.</p><ul><li>To give the other ants a trail to follow home: Each ant walked home by itself in a channel. No trail is part of the design.</li><li><b>Correct:</b> To show where ants stop when nothing is changed: Right: 10.20 m is the reference. Without it, nobody could say that 15.30 m is far.</li><li>To make the total number of ants larger: More ants help only if they answer a question. These form the reference group.</li><li>To prove that desert ants can find their way home: The study takes that for granted and asks how they do it.</li></ul></details></div></div><div class="eco-set"><section class="eco-stim" data-stim="experiments-ecology-s2" aria-labelledby="stim-experiments-ecology-s2"><p class="eco-stim-k">Data</p><h3 id="stim-experiments-ecology-s2">Logs in a trout stream</h3><div class="eco-stim-text">Managers put logs into one stream to make pools for trout. A similar stream nearby gets no logs. Trout are counted in both streams the year before and three years after.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Trout counts (invented data for practice)"><table class="eco-data"><caption>Trout counts (invented data for practice)</caption><thead><tr><th scope="col">Stream</th><th scope="col">Trout per 100 m before</th><th scope="col">Trout per 100 m after</th></tr></thead><tbody><tr><th scope="row">With logs</th><td>24</td><td>45</td></tr><tr><th scope="row">No logs</th><td>26</td><td>35</td></tr></tbody></table></div><p class="eco-small eco-stim-src">Data made up for practice.</p></section><div class="eco-q" data-qid="eco-experiments-ecology-6"><p class="eco-q-stem"><span class="eco-q-n">5.</span> By how many trout per 100 m did the stream with logs change?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p><math class="eco-m"><semantics><mrow><mn>45</mn><mo>−</mo><mn>24</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">45 - 24 = 21</annotation></semantics></math> more trout per 100 m.</p><ul><li>Answer: 21</li></ul></details></div><div class="eco-q" data-qid="eco-experiments-ecology-7"><p class="eco-q-stem"><span class="eco-q-n">6.</span> Write the setup for the effect of the logs, after taking out the change that would have happened anyway. Then give the number of trout per 100 m.</p><p class="eco-small">Type the setup, then the answer.</p><details class="eco-q-key"><summary>Show the answer</summary><p>The stream without logs also gained trout: <math class="eco-m"><semantics><mrow><mn>35</mn><mo>−</mo><mn>26</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">35 - 26 = 9</annotation></semantics></math>. So the logs explain about <math class="eco-m"><semantics><mrow><mn>21</mn><mo>−</mo><mn>9</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">21 - 9 = 12</annotation></semantics></math> trout per 100 m.</p><ul><li>Setup: <math class="eco-m"><semantics><mrow><mo stretchy="false">(</mo><mn>45</mn><mo>−</mo><mn>24</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>35</mn><mo>−</mo><mn>26</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(45 - 24) - (35 - 26)</annotation></semantics></math>; answer 12</li></ul></details></div><div class="eco-q" data-qid="eco-experiments-ecology-8"><p class="eco-q-stem"><span class="eco-q-n">7.</span> What does the change in the stream without logs suggest?</p><ol class="eco-opts"><li>Logs drifted into it from the other stream</li><li>Something else helped trout in both</li><li>The first count in that stream was wrong</li><li>Logs do not help trout</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>This is why a before and after comparison in one place is not enough.</p><ul><li>Logs drifted into it from the other stream: Nothing in the data shows that.</li><li><b>Correct:</b> Something else helped trout in both: Right: both streams gained trout, so part of the rise had a shared cause.</li><li>The first count in that stream was wrong: A rise from 26 to 35 can be real. A change is not proof of an error.</li><li>Logs do not help trout: The stream with logs gained 12 more trout than this one did.</li></ul></details></div></div><div class="eco-q" data-qid="eco-experiments-ecology-14"><p class="eco-q-stem"><span class="eco-q-n">8.</span> Lakes with fish have fewer dragonflies than lakes without fish. The fish lakes are also deeper. What can you conclude?</p><ol class="eco-opts"><li>Fish reduce the number of dragonflies</li><li>Fish and depth are both possible causes</li><li>Depth reduces the number of dragonflies</li><li>Neither fish nor depth has an effect</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>To separate them, compare lakes of equal depth, or add fish to some lakes.</p><ul><li>Fish reduce the number of dragonflies: They may, but depth could give the same pattern.</li><li><b>Correct:</b> Fish and depth are both possible causes: Right: the two go together, so this comparison cannot separate them.</li><li>Depth reduces the number of dragonflies: It may, but fish could give the same pattern.</li><li>Neither fish nor depth has an effect: The difference between the lakes is real. Its cause is what is unknown.</li></ul></details></div></div></div>
+  </section>
+  <section class="eco-part eco-step" id="summary" aria-labelledby="h-summary">
+    <p class="eco-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="eco-step-body">A hypothesis must make a prediction that could turn out wrong. In a <span class="gl" tabindex="0" data-c="manipulative-experiment">manipulative experiment</span> you change one factor, keep a control group, and use several independent replicates assigned by chance. When the event is too large or too rare to stage, a <span class="gl" tabindex="0" data-c="natural-experiment">natural experiment</span> can answer the question, with extra care about other differences.</div>
+  </section>
+  <section class="eco-part eco-step" id="next" aria-labelledby="h-next">
+    <p class="eco-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="eco-step-body"><nav class="eco-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="sampling-field-data.html">Quadrats, transects and random sampling &rarr;</a></p></nav></div>
+  </section>
+  <section class="eco-part eco-step" id="connections" aria-labelledby="h-connections">
+    <p class="eco-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="eco-step-body"><ul class="eco-links eco-nav-ref"><li><a href="sampling-field-data.html">Next: Quadrats, transects and random sampling (1.3)</a></li></ul></div>
+  </section>
+    <div class="eco-ls-actions eco-nav-ref"><button type="button" class="eco-ls-back">&larr; Previous</button><button type="button" class="eco-ls-go">Continue &rarr;</button><a class="eco-ls-go" hidden href="sampling-field-data.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.eco-ls'),p=s&&s.querySelectorAll('.eco-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.eco-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('ecology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="lesson:experiments-ecology">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="eco-page-data">{"topic":"experiments-ecology","unit":"ecology-science","free":true,"prereq":[{"id":"experiments-ecology-pre-1","type":"single","unit":"ecology-science","topic":"experiments-ecology","q":"Which of these is a biotic factor for a trout?","options":["a heron that hunts it","the speed of the current","the temperature of the water"],"correct":0,"why":{"correct":"Biotic factors are living. The other two are physical conditions.","options":["","",""]},"reviewHref":"../notes/what-ecology-is.html","reviewTitle":"What ecology is"},{"id":"experiments-ecology-pre-2","type":"single","unit":"ecology-science","topic":"experiments-ecology","q":"Rabbits and salty soil both occur on a beach with few plants. What can you say?","options":["either one could be the cause","rabbits are the cause","salt is the cause"],"correct":0,"why":{"correct":"When two factors occur together, one place cannot tell them apart.","options":["","",""]},"reviewHref":"../notes/what-ecology-is.html","reviewTitle":"What ecology is"}],"check":[{"id":"eco-experiments-ecology-1","type":"single","unit":"ecology-science","topic":"experiments-ecology","practice":"1","level":"recall","diff":1,"q":"What makes a study a manipulative experiment?","options":["The researcher changes a factor on purpose","The study takes place in a laboratory with special equipment","The researcher records a large number of measurements","The result agrees with what the researcher expected"],"correct":0,"why":{"correct":"The key word is \"changes\". If nature or someone else made the change, it is another kind of study.","options":["Right: the researcher sets the treatment and decides which units get it.","Many manipulative experiments are done outdoors, in ponds, forests and fields.","A survey can have many measurements and change nothing.","A good experiment can go against the prediction."]}},{"id":"eco-experiments-ecology-2","type":"single","unit":"ecology-science","topic":"experiments-ecology","practice":"4","level":"apply","diff":2,"stimulus":"experiments-ecology-s1","q":"The hypothesis is that ants measure distance by counting steps. Which prediction does it make for the first test?","options":["Ants on stilts stop at 10 m, like the ants with normal legs","Ants on stilts stop short of 10 m","Ants on stilts walk past 10 m","Ants on stilts do not walk home"],"correct":2,"why":{"correct":"A prediction has the form \"if the hypothesis is right, we should see this\".","options":["That would fit ants that do not use steps, for example ants that judge distance by time or by sight.","They take the same number of steps as before, and each one is now longer. That carries them too far.","Right: the same number of longer steps covers more ground.","Counting steps says how far they go. It does not say that they stay."]}},{"id":"eco-experiments-ecology-3","type":"numeric","unit":"ecology-science","topic":"experiments-ecology","practice":"3","level":"apply","diff":1,"stimulus":"experiments-ecology-s1","q":"By what percent did the stilt ants overshoot the distance of the unchanged ants in the first test?","numeric":{"from":{"fn":"pct","args":[{"fn":"sub","args":[15.3,10.2]},10.2]},"prob":false,"unit":"%","tol":1,"mistakes":[{"from":{"fn":"pct","args":[{"fn":"sub","args":[15.3,10.2]},15.3]},"why":"You divided by the stilt distance. The unchanged ants are the reference here.","value":33.3333333333}],"answer":50},"why":{"correct":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>15.30\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>10.20\u003c/mn>\u003c/mrow>\u003cmn>10.20\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{15.30 - 10.20}{10.20}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>0.50\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 0.50\u003c/annotation>\u003c/semantics>\u003c/math>, so they went 50% farther."}},{"id":"eco-experiments-ecology-4","type":"single","unit":"ecology-science","topic":"experiments-ecology","practice":"4","level":"analyze","diff":2,"stimulus":"experiments-ecology-s1","q":"Why did the researchers need the ants with unchanged legs?","options":["To give the other ants a trail to follow home","To show where ants stop when nothing is changed","To make the total number of ants larger","To prove that desert ants can find their way home"],"correct":1,"why":{"correct":"A result has meaning only next to a comparison.","options":["Each ant walked home by itself in a channel. No trail is part of the design.","Right: 10.20 m is the reference. Without it, nobody could say that 15.30 m is far.","More ants help only if they answer a question. These form the reference group.","The study takes that for granted and asks how they do it."]}},{"id":"eco-experiments-ecology-6","type":"numeric","unit":"ecology-science","topic":"experiments-ecology","practice":"3","level":"apply","diff":1,"stimulus":"experiments-ecology-s2","q":"By how many trout per 100 m did the stream with logs change?","numeric":{"from":{"fn":"sub","args":[45,24]},"prob":false,"tol":0.1,"mistakes":[{"from":{"fn":"sub","args":[45,35]},"why":"You compared the two streams after the change. The question asks about one stream over time.","value":10}],"answer":21},"why":{"correct":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>45\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>24\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>21\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">45 - 24 = 21\u003c/annotation>\u003c/semantics>\u003c/math> more trout per 100 m."}},{"id":"eco-experiments-ecology-7","type":"setup","unit":"ecology-science","topic":"experiments-ecology","practice":"2","level":"apply","diff":2,"stimulus":"experiments-ecology-s2","q":"Write the setup for the effect of the logs, after taking out the change that would have happened anyway. Then give the number of trout per 100 m.","setup":{"answer":"(45 - 24) - (35 - 26)","mistakes":[{"expr":"45 - 24 + 35 - 26","why":"You added the two changes. Subtract the change in the stream without logs, because that part was not caused by logs."}],"then":{"from":{"fn":"sub","args":[{"fn":"sub","args":[45,24]},{"fn":"sub","args":[35,26]}]},"prob":false,"tol":0.1,"answer":12},"answerHtml":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>45\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>24\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>35\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>26\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">(45 - 24) - (35 - 26)\u003c/annotation>\u003c/semantics>\u003c/math>"},"why":{"correct":"The stream without logs also gained trout: \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>35\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>26\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>9\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">35 - 26 = 9\u003c/annotation>\u003c/semantics>\u003c/math>. So the logs explain about \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>21\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>9\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">21 - 9 = 12\u003c/annotation>\u003c/semantics>\u003c/math> trout per 100 m."}},{"id":"eco-experiments-ecology-8","type":"single","unit":"ecology-science","topic":"experiments-ecology","practice":"3","level":"analyze","diff":2,"stimulus":"experiments-ecology-s2","q":"What does the change in the stream without logs suggest?","options":["Logs drifted into it from the other stream","Something else helped trout in both","The first count in that stream was wrong","Logs do not help trout"],"correct":1,"why":{"correct":"This is why a before and after comparison in one place is not enough.","options":["Nothing in the data shows that.","Right: both streams gained trout, so part of the rise had a shared cause.","A rise from 26 to 35 can be real. A change is not proof of an error.","The stream with logs gained 12 more trout than this one did."]}},{"id":"eco-experiments-ecology-14","type":"single","unit":"ecology-science","topic":"experiments-ecology","practice":"5","level":"analyze","diff":2,"q":"Lakes with fish have fewer dragonflies than lakes without fish. The fish lakes are also deeper. What can you conclude?","options":["Fish reduce the number of dragonflies","Fish and depth are both possible causes","Depth reduces the number of dragonflies","Neither fish nor depth has an effect"],"correct":1,"why":{"correct":"To separate them, compare lakes of equal depth, or add fish to some lakes.","options":["They may, but depth could give the same pattern.","Right: the two go together, so this comparison cannot separate them.","It may, but fish could give the same pattern.","The difference between the lakes is real. Its cause is what is unknown."]}}],"stimuli":{"experiments-ecology-s1":{"kind":"quantitative","title":"Ants on stilts","html":"\u003cdiv class=\"eco-stim-text\">Desert ants (\u003ci>Cataglyphis fortis\u003c/i>) walked 10 m along a channel from their nest to food. Some then had their legs lengthened with stilts, some had them shortened to stumps, and some were left as they were. In a separate channel, each ant walked home and began to search where it expected the nest. In a second test, ants of both kinds had first walked out from the nest on their changed legs.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Where ants began to search for the nest\">\u003ctable class=\"eco-data\">\u003ccaption>Where ants began to search for the nest\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Legs\u003c/th>\u003cth scope=\"col\">First test: search began at (m)\u003c/th>\u003cth scope=\"col\">Second test: search began at (m)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Not changed\u003c/th>\u003ctd>10.20\u003c/td>\u003ctd>not tested\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Stilts\u003c/th>\u003ctd>15.30\u003c/td>\u003ctd>10.55\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Stumps\u003c/th>\u003ctd>5.75\u003c/td>\u003ctd>10.25\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"eco-small eco-stim-src\">Data: Data: Wittlinger, Wehner and Wolf, Science 312 (2006); medians of 25 ants in each group\u003c/p>"},"experiments-ecology-s2":{"kind":"quantitative","title":"Logs in a trout stream","html":"\u003cdiv class=\"eco-stim-text\">Managers put logs into one stream to make pools for trout. A similar stream nearby gets no logs. Trout are counted in both streams the year before and three years after.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Trout counts (invented data for practice)\">\u003ctable class=\"eco-data\">\u003ccaption>Trout counts (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Stream\u003c/th>\u003cth scope=\"col\">Trout per 100 m before\u003c/th>\u003cth scope=\"col\">Trout per 100 m after\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">With logs\u003c/th>\u003ctd>24\u003c/td>\u003ctd>45\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">No logs\u003c/th>\u003ctd>26\u003c/td>\u003ctd>35\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"eco-small eco-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-expr.js" defer></script>
+<script src="../assets/eco-math.js" defer></script>
+<script src="../assets/eco-calc.js" defer></script>
+<script src="../assets/eco-grade.js" defer></script>
+<script src="../assets/eco-questions.js" defer></script>
+<script src="../assets/eco-lesson.js" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+</body>
+</html>

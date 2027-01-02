@@ -1,0 +1,213 @@
+{
+ "id": "frq-sorting-plastic-flakes",
+ "type": "problem",
+ "points": 9,
+ "title": "Sorting plastic flakes with a field",
+ "units": [
+  "electric-charge-field"
+ ],
+ "topics": [
+  "charge-in-field",
+  "charge-conductors",
+  "electric-field"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A plastic sorter",
+  "invented": true,
+  "text": "A recycling plant tumbles flakes of two plastics together, so that they charge each other. The flakes then fall from rest, midway between two tall vertical plates. The field between the plates is 1.5 × 10<sup>5</sup> N/C and points to the right. Ignore air drag and the forces between flakes. Use <i>g</i> = 9.80 m/s² and <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+  "table": {
+   "caption": "Typical flakes (invented data for practice)",
+   "cols": [
+    "Plastic",
+    "Mass (mg)",
+    "Charge (nC)"
+   ],
+   "rows": [
+    [
+     "X",
+     "20",
+     "+0.40"
+    ],
+    [
+     "Y",
+     "20",
+     "−0.40"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many electrons did a typical flake of plastic X lose or gain? Which way is each kind of flake pushed by the field?",
+   "rubric": [
+    {
+     "point": "2.5 × 10<sup>9</sup> electrons lost",
+     "accept": [
+      "0.40 nC divided by e, with electrons lost"
+     ]
+    },
+    {
+     "point": "X is pushed right, along the field, and Y is pushed left",
+     "accept": [
+      "positive with the field, negative against it"
+     ]
+    }
+   ],
+   "sample": "$N = \\frac{0.40 \\times 10^{-9}\\ \\text{C}}{1.60 \\times 10^{-19}\\ \\text{C}} = 2.5 \\times 10^9$. X is positive, so it lost that many electrons. X is pushed right, along the field, and Y is pushed left."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the size of the sideways acceleration of a flake.",
+   "rubric": [
+    {
+     "point": "Uses <i>a</i> = <i>qE</i>/<i>m</i>",
+     "accept": [
+      "Newton's second law with the electric force"
+     ]
+    },
+    {
+     "point": "3.0 m/s²",
+     "accept": [
+      "3.0 m/s² with correct units"
+     ]
+    }
+   ],
+   "sample": "$a = \\frac{qE}{m} = \\frac{(0.40 \\times 10^{-9}\\ \\text{C})(1.5 \\times 10^5\\ \\text{N/C})}{20 \\times 10^{-6}\\ \\text{kg}} = 3.0$ m/s².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4e-10,
+         150000.0
+        ]
+       },
+       2e-05
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "m/s²",
+     "units": [
+      "m/s^2"
+     ],
+     "mistakes": [
+      {
+       "value": 0.003,
+       "why": "The mass is 20 mg, which is 20 × 10<sup>−6</sup> kg, not 20 g."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "The flakes fall 0.80 m between the plates. How far sideways has a flake moved at the bottom?",
+   "rubric": [
+    {
+     "point": "Finds the time from the fall: 0.40 s",
+     "accept": [
+      "uses h = ½gt² for the vertical motion"
+     ]
+    },
+    {
+     "point": "Uses that same time for the sideways motion, <i>x</i> = ½<i>at</i><sup>2</sup>",
+     "accept": [
+      "sideways constant acceleration from rest"
+     ]
+    },
+    {
+     "point": "0.24 m",
+     "accept": [
+      "0.24 to 0.25 m"
+     ]
+    }
+   ],
+   "sample": "Fall time: $t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2(0.80\\ \\text{m})}{9.80\\ \\text{m/s}^2}} = 0.404$ s. Sideways: $x = \\frac{1}{2}at^2 = \\frac{1}{2}(3.0\\ \\text{m/s}^2)(0.404\\ \\text{s})^2 = 0.245$ m, so about 0.24 m.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.5,
+       3,
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "fall",
+          "args": [
+           0.8
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "unit": "m",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         3,
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "fall",
+            "args": [
+             0.8
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       },
+       "why": "The sideways motion starts from rest, so <i>x</i> = ½<i>at</i><sup>2</sup>. The one half is missing."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A thicker flake has twice the mass and the same charge. Predict its sideways shift and explain.",
+   "rubric": [
+    {
+     "point": "Half as far, about 0.12 m",
+     "accept": [
+      "half the shift"
+     ]
+    },
+    {
+     "point": "The force is the same and the mass is doubled, so the acceleration is halved, while the fall time does not depend on mass",
+     "accept": [
+      "same time, half the sideways acceleration"
+     ]
+    }
+   ],
+   "sample": "The shift is half as large, about 0.12 m. The electric force is unchanged, so twice the mass has half the sideways acceleration. Gravity gives every flake the same downward acceleration, so the time to fall is the same."
+  }
+ ]
+}

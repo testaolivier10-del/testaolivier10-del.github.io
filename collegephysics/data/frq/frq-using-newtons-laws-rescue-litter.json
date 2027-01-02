@@ -1,0 +1,407 @@
+{
+ "id": "frq-using-newtons-laws-rescue-litter",
+ "type": "problem",
+ "points": 8,
+ "title": "A rescue litter on a snowy slope",
+ "units": [
+  "using-newtons-laws"
+ ],
+ "topics": [
+  "inclined-planes",
+  "friction",
+  "newtons-second-law"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A rescue litter on a snowy slope",
+  "invented": true,
+  "text": "Rescuers bring an injured hiker down a 28° snow slope on a litter. The litter and hiker have a mass of 110 kg. A rope runs from the litter straight up the slope to a rescuer. Use g = 9.80 m/s².",
+  "table": {
+   "caption": "The litter on the snow (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Mass of litter and hiker",
+     "110 kg"
+    ],
+    [
+     "Angle of the slope",
+     "28°"
+    ],
+    [
+     "μ<sub>s</sub>",
+     "0.20"
+    ],
+    [
+     "μ<sub>k</sub>",
+     "0.12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "The litter is held still, and the rope is just tight enough to keep it from sliding down. Describe its free-body diagram: name each force and its direction. Then find the normal force.",
+   "rubric": [
+    {
+     "point": "Weight straight down, normal force perpendicular to the slope, tension and static friction both up along the slope.",
+     "accept": [
+      "four forces with the right directions",
+      "the weight may be shown as its two components instead"
+     ]
+    },
+    {
+     "point": "$F_N = mg\\cos 28° = 952\\text{ N}$.",
+     "accept": [
+      "950 N"
+     ]
+    }
+   ],
+   "sample": "Four forces act. The weight, 1078 N, points straight down. The normal force is perpendicular to the slope. The tension points up along the slope. The litter would slide down, so static friction also points up along the slope. Perpendicular to the slope the forces balance: $F_N = (110\\text{ kg})(9.80\\text{ m/s}^2)\\cos 28° = 952\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       110,
+       9.8,
+       {
+        "fn": "cos",
+        "args": [
+         28
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         110,
+         9.8
+        ]
+       },
+       "why": "That is the weight. The slope balances just the part of it that is perpendicular to the surface."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the smallest tension that holds the litter still.",
+   "rubric": [
+    {
+     "point": "Static friction is at its limit and points up the slope: $T + \\mu_s F_N = mg\\sin 28°$.",
+     "accept": [
+      "the same balance in numbers"
+     ]
+    },
+    {
+     "point": "$T = 506\\text{ N} - 190\\text{ N} = 316\\text{ N}$.",
+     "accept": [
+      "any value from 312 to 320 N"
+     ]
+    }
+   ],
+   "sample": "Along the slope: $T = mg\\sin 28° - \\mu_s F_N = 506\\text{ N} - (0.20)(952\\text{ N}) = 316\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         110,
+         9.8,
+         {
+          "fn": "sin",
+          "args": [
+           28
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.2,
+         110,
+         9.8,
+         {
+          "fn": "cos",
+          "args": [
+           28
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         110,
+         9.8,
+         {
+          "fn": "sin",
+          "args": [
+           28
+          ]
+         }
+        ]
+       },
+       "why": "That leaves out friction, which helps to hold the litter."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           110,
+           9.8,
+           {
+            "fn": "sin",
+            "args": [
+             28
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.2,
+           110,
+           9.8,
+           {
+            "fn": "cos",
+            "args": [
+             28
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "With the smallest tension the litter is about to slide down, so friction points up the slope."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The rescuer now lowers the litter at a constant speed. Find the tension, and explain why it is larger than the answer to part (b).",
+   "rubric": [
+    {
+     "point": "$T = mg\\sin 28° - \\mu_k F_N = 506\\text{ N} - 114\\text{ N} = 392\\text{ N}$.",
+     "accept": [
+      "any value from 388 to 396 N"
+     ]
+    },
+    {
+     "point": "The litter slides, so friction is kinetic, and that is smaller than the largest static friction. The rope must supply the difference.",
+     "accept": [
+      "less friction helps the rope"
+     ]
+    }
+   ],
+   "sample": "At constant speed the forces still balance, but friction is now kinetic: $T = 506\\text{ N} - (0.12)(952\\text{ N}) = 392\\text{ N}$. Kinetic friction gives 114 N of help, less than the 190 N that static friction could give, so the rope has to pull harder.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         110,
+         9.8,
+         {
+          "fn": "sin",
+          "args": [
+           28
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.12,
+         110,
+         9.8,
+         {
+          "fn": "cos",
+          "args": [
+           28
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           110,
+           9.8,
+           {
+            "fn": "sin",
+            "args": [
+             28
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.12,
+           110,
+           9.8,
+           {
+            "fn": "cos",
+            "args": [
+             28
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the tension for pulling the litter up the slope. Going down, friction points up the slope."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Suppose the rope slips from the rescuer's hands while the litter is at rest. Find the acceleration, and the speed after 15.0 m along the slope.",
+   "rubric": [
+    {
+     "point": "$a = g(\\sin 28° - \\mu_k\\cos 28°) = 3.56\\text{ m/s}^2$.",
+     "accept": [
+      "3.6 m/s²"
+     ]
+    },
+    {
+     "point": "$v = \\sqrt{2a\\,\\Delta x} = 10.3\\text{ m/s}$.",
+     "accept": [
+      "any value from 10.2 to 10.5 m/s",
+      "a correct speed from a wrong acceleration, with the work shown"
+     ]
+    }
+   ],
+   "sample": "The pull along the slope, 506 N, beats the largest static friction, 190 N, so the litter slides. $a = \\frac{506\\text{ N} - 114\\text{ N}}{110\\text{ kg}} = 3.56\\text{ m/s}^2$. Then $v = \\sqrt{2(3.56\\text{ m/s}^2)(15.0\\text{ m})} = 10.3\\text{ m/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         9.8,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "sin",
+            "args": [
+             28
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             0.12,
+             {
+              "fn": "cos",
+              "args": [
+               28
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           30,
+           9.8,
+           {
+            "fn": "sin",
+            "args": [
+             28
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That leaves out friction."
+      }
+     ],
+     "unit": "m/s",
+     "askUnit": false
+    }
+   }
+  }
+ ]
+}

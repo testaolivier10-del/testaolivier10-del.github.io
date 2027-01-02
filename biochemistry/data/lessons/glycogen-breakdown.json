@@ -1,0 +1,72 @@
+{
+ "topic": "glycogen-breakdown",
+ "hook": "You jump out of the way of a car. Your legs need fuel within a second, long before the blood could bring more glucose. They already hold it, as glycogen with thousands of open ends, ready to be cut.",
+ "prereq": [
+  {
+   "q": "Which bonds make the chains and the branches of glycogen?",
+   "options": [
+    "α1→4 in the chains, α1→6 at the branches",
+    "β1→4 in the chains, α1→6 at the branches",
+    "α1→6 in the chains, α1→4 at the branches"
+   ],
+   "correct": 0,
+   "why": "Two kinds of bond need two kinds of enzyme.",
+   "review": "polysaccharides"
+  },
+  {
+   "q": "What must happen to glucose 6-phosphate before glucose can leave a cell?",
+   "options": [
+    "Its phosphate is removed",
+    "It gains a second phosphate",
+    "It is split in two"
+   ],
+   "correct": 0,
+   "why": "Glucose 6-phosphatase does this in the liver.",
+   "review": "gluconeogenesis"
+  }
+ ],
+ "figure": {
+  "figure": "glycogen-breakdown-branch",
+  "caption": "Phosphorylase does most of the cutting. The branches need a second enzyme."
+ },
+ "chain": [
+  {
+   "cause": "Phosphate attacks the bond at a chain end",
+   "effect": "glucose 1-phosphate leaves, one unit after another"
+  },
+  {
+   "cause": "Phosphorylase stops four units from a branch",
+   "effect": "the debranching enzyme takes over"
+  },
+  {
+   "cause": "Three units move to another chain, and one is cut off",
+   "effect": "a straight chain is left, plus one free glucose"
+  },
+  {
+   "cause": "Phosphoglucomutase moves the phosphate to C6",
+   "effect": "glucose 6-phosphate is ready for glycolysis, or for release by the liver"
+  }
+ ],
+ "ideas": [
+  "<b>Phosphorylase</b> needs pyridoxal phosphate, and cuts α1→4 bonds from the nonreducing ends.",
+  "<b>Debranching enzyme:</b> first moves 3 units, then cuts the α1→6 bond with water.",
+  "<b>Products:</b> about 90% glucose 1-phosphate and 10% free glucose.",
+  "<b>Yield in muscle without oxygen:</b> 3 ATP for a unit that leaves with a phosphate, 2 for a free glucose.",
+  "<b>Muscle</b> keeps what it makes. <b>Liver</b> can send glucose to the blood."
+ ],
+ "misconception": {
+  "wrong": "Phosphorylase uses ATP to put the phosphate on glucose.",
+  "right": "The phosphate comes from the solution. No ATP is spent, which is why glycogen gives one more ATP than blood glucose does."
+ },
+ "check": [
+  "bch-glycogen-breakdown-1",
+  "bch-glycogen-breakdown-2",
+  "bch-glycogen-breakdown-3",
+  "bch-glycogen-breakdown-5",
+  "bch-glycogen-breakdown-7",
+  "bch-glycogen-breakdown-8",
+  "bch-glycogen-breakdown-11",
+  "bch-glycogen-breakdown-12"
+ ],
+ "summary": "Phosphorylase uses phosphate to take glucose 1-phosphate off the ends of glycogen and stops four units from each branch. The debranching enzyme moves three units and frees the fourth as glucose. Phosphoglucomutase makes glucose 6-phosphate, which feeds glycolysis in muscle and becomes blood glucose in the liver."
+}

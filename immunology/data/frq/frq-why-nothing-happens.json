@@ -1,0 +1,172 @@
+{
+ "id": "frq-why-nothing-happens",
+ "type": "problem",
+ "points": 8,
+ "title": "Why nothing happens",
+ "units": [
+  "immune-memory-tolerance"
+ ],
+ "topics": [
+  "peripheral-tolerance",
+  "regulatory-t-cells",
+  "immunity-across-life"
+ ],
+ "practices": [
+  "1",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four mice with the same T cells",
+  "invented": true,
+  "text": "A line of mice makes a harmless jellyfish protein in the beta cells of the pancreas only. All four groups also carry T cells that recognize a peptide of that protein. The lab records whether diabetes develops within 8 weeks and counts regulatory T cells in the pancreatic lymph node.",
+  "table": {
+   "caption": "Four groups of mice (invented data for practice)",
+   "cols": [
+    "Group",
+    "Treatment",
+    "Diabetes within 8 weeks",
+    "Regulatory T cells (% of CD4 cells in the pancreatic lymph node)"
+   ],
+   "rows": [
+    [
+     "1",
+     "none",
+     "0 of 18",
+     "9"
+    ],
+    [
+     "2",
+     "the jellyfish protein injected with a strong danger signal",
+     "15 of 18",
+     "9"
+    ],
+    [
+     "3",
+     "regulatory T cells removed with an antibody",
+     "11 of 18",
+     "under 1"
+    ],
+    [
+     "4",
+     "regulatory T cells removed, then put back after one week",
+     "2 of 18",
+     "8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Group 1 has both the self-reactive T cells and the antigen, and stays healthy. Name two mechanisms of peripheral tolerance that the table gives evidence for, and say which group shows each.",
+   "rubric": [
+    {
+     "point": "Ignorance or anergy: group 1 stays healthy until a danger signal is added in group 2, so the antigen alone does not activate the T cells.",
+     "accept": [
+      "signal 1 without signal 2; group 2 adds the missing danger signal"
+     ]
+    },
+    {
+     "point": "Suppression by regulatory T cells: removing them in group 3 causes disease, and putting them back in group 4 prevents it.",
+     "accept": [
+      "groups 3 and 4 show suppression"
+     ]
+    }
+   ],
+   "sample": "First, the T cells in group 1 are not getting the signals they need: the antigen sits in the pancreas and is shown without costimulation, so the cells stay ignorant or anergic. Group 2 shows this by supplying the danger signal and causing disease. Second, regulatory T cells are holding the response back, which groups 3 and 4 show by removing them and putting them back."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "What percentage of the mice in group 3 develop diabetes?",
+   "rubric": [
+    {
+     "point": "11 of 18 is 61%.",
+     "accept": [
+      "about 61%"
+     ]
+    }
+   ],
+   "sample": "11 divided by 18 is 0.61, so 61% of the mice develop diabetes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       11,
+       18
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 11,
+       "why": "That is the number of mice. The question asks for a percentage of 18."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain two ways a regulatory T cell in the pancreatic lymph node could stop these T cells, and name the molecule involved in each.",
+   "rubric": [
+    {
+     "point": "It takes up IL-2 with its CD25, leaving the responder T cells short of a growth factor.",
+     "accept": [
+      "CD25 soaks up IL-2"
+     ]
+    },
+    {
+     "point": "Its CTLA-4 strips CD80 and CD86 from dendritic cells, so they give less costimulation; or it releases IL-10 or TGF-β, which damp responses nearby.",
+     "accept": [
+      "CTLA-4 removes costimulation, or IL-10 and TGF-β damp"
+     ]
+    }
+   ],
+   "sample": "One way is through CD25, which binds IL-2 so tightly that the responder cells are left short of the growth factor they need to divide. Another is through CTLA-4, which pulls CD80 and CD86 off the dendritic cell, so it can no longer give signal 2. Releasing IL-10 and TGF-β would also damp the responses of the cells nearby."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A fifth group gets a virus that infects the pancreas and carries no jellyfish protein. Many of these mice develop diabetes. Explain how an infection with an unrelated virus can break tolerance here.",
+   "rubric": [
+    {
+     "point": "The infection brings danger signals, so dendritic cells in the pancreas mature and carry the jellyfish peptide to the lymph node with costimulation.",
+     "accept": [
+      "the missing second signal is supplied by the infection"
+     ]
+    },
+    {
+     "point": "The self-reactive T cells were present all along, so they now get both signals and attack the beta cells.",
+     "accept": [
+      "ignorance ends and the cells are activated"
+     ]
+    }
+   ],
+   "sample": "The virus does not need to carry the jellyfish protein. It brings danger signals that mature the dendritic cells of the pancreas. These cells take up material from damaged beta cells, including the jellyfish protein, and carry it to the lymph node with CD80 and CD86 on their surface. The self-reactive T cells, which were there all along, now get signal 1 and signal 2 and attack."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A child is born with a damaged FOXP3 gene. Predict the pattern of disease and give the reason in one sentence.",
+   "rubric": [
+    {
+     "point": "Severe autoimmunity in several organs within the first months, because the regulatory program fails everywhere at once.",
+     "accept": [
+      "IPEX: gut, pancreas and skin in the first months"
+     ]
+    }
+   ],
+   "sample": "Severe autoimmunity in several organs, typically the gut, the pancreas and the skin, starting in the first months of life. FOXP3 sets the regulatory program, so without it the brake is missing in every tissue at once. The disease is called IPEX."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "newtons-third-law",
+ "hook": "Lean on a wall and it leans on you. Fire a cannon and it rolls back. A squid shoots water one way and darts off the other way. No object in the universe can push without being pushed.",
+ "prereq": [
+  {
+   "q": "Same net force, twice the mass. What happens to the acceleration?",
+   "options": [
+    "It is halved",
+    "It doubles",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "<i>a</i> = Σ<i>F</i>/<i>m</i>, so twice the mass gives half the acceleration.",
+   "review": "newtons-second-law"
+  },
+  {
+   "q": "Which forces belong in the free-body diagram of a box?",
+   "options": [
+    "those that act on the box",
+    "those that the box exerts",
+    "both kinds"
+   ],
+   "correct": 0,
+   "why": "A diagram shows what other objects do to the box.",
+   "review": "force-inertia"
+  }
+ ],
+ "figure": {
+  "figure": "newtons-third-law-skaters",
+  "caption": "The two purple arrows are one interaction, seen from both sides."
+ },
+ "chain": [
+  {
+   "cause": "Two objects interact",
+   "effect": "each exerts a force on the other"
+  },
+  {
+   "cause": "The two forces have the same size",
+   "effect": "their directions are opposite"
+  },
+  {
+   "cause": "They act on different objects",
+   "effect": "they do not cancel each other"
+  },
+  {
+   "cause": "The masses differ",
+   "effect": "the accelerations differ, although the forces are equal"
+  }
+ ],
+ "ideas": [
+  "To find the partner, swap the two names: \"table on lamp\" and \"lamp on table\".",
+  "Partners never act on the same object, so they never cancel in a free-body diagram.",
+  "Equal forces do not mean equal effects. <i>a</i> = <i>F</i>/<i>m</i>.",
+  "You move because something outside you pushes you: ground, water, air or gas."
+ ],
+ "misconception": {
+  "wrong": "In a collision, the heavier object exerts the larger force.",
+  "right": "Both forces have the same size. The lighter object has the larger acceleration."
+ },
+ "check": [
+  "cph-newtons-third-law-1",
+  "cph-newtons-third-law-2",
+  "cph-newtons-third-law-3",
+  "cph-newtons-third-law-4",
+  "cph-newtons-third-law-9",
+  "cph-newtons-third-law-10",
+  "cph-newtons-third-law-11",
+  "cph-newtons-third-law-17"
+ ],
+ "summary": "Forces come in pairs. If object 1 pushes object 2, object 2 pushes object 1 just as hard in the opposite direction, at the same time. The two forces act on different objects, so they never cancel each other. For a group of objects, the forces inside it cancel and just external forces change its motion."
+}

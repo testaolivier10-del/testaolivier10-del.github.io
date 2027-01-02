@@ -1,0 +1,63 @@
+<p>An antibody can grab a virus in the blood. A T cell cannot. Mix T cells with free virus, or with a soup of viral peptides and nothing else, and nothing happens. Add a cell that <i>displays</i> one of those peptides, and the right T cells wake up.</p>
+<p>The receptor explains why.</p>
+
+<h2>Built like one arm of an antibody</h2>
+<p>The <b>alpha beta T cell receptor</b> has two chains, alpha and beta, joined by a disulfide bond. Each chain has one variable domain, one constant domain, a piece that crosses the membrane and a very short tail. Each variable domain has three CDR loops. So the outer part looks like one arm of an antibody, with one binding site.</p>
+<figure id="fig-tcr" data-fig="t-cell-receptor-complex"><figcaption>The receptor of a T cell (below) reads a peptide held out by another cell (above).</figcaption></figure>
+<p>The target is a <b>peptide-MHC complex</b>: a short peptide lying in the groove of an MHC molecule. MHC molecules are display proteins, and the next chapter is about them. In most known structures the two CDR3 loops sit over the middle of the peptide, and CDR1 and CDR2 mostly touch the MHC molecule. The loops that vary most meet the part of the target that varies most.</p>
+
+<h2>The signaling partners</h2>
+<p>Alpha and beta have almost no tail, so they cannot pass on a signal. That is the work of their partners. The <b>CD3 complex</b> is made of one gamma, one delta and two epsilon chains. A pair of <b>zeta chains</b> completes the set. Their long tails start the signal inside the cell.</p>
+<p>The complex is built inside the cell and goes to the surface whole. If one kind of chain is missing, very little receptor gets there. That makes CD3 a good marker: any cell with CD3 on its surface is a T cell.</p>
+<p>Do not mix up two sets of names. The gamma and delta chains of CD3 are signaling proteins found on every T cell. The gamma and delta chains of a gamma delta receptor are a different pair, and they recognize antigen.</p>
+
+<h2>The genes</h2>
+<table class="compare">
+<thead><tr><th>Chain</th><th>Chromosome (human)</th><th>Segments</th><th>Resembles</th></tr></thead>
+<tbody>
+<tr><th>Beta</th><td>7</td><td>V, D, J (2 D, 12 or 13 J)</td><td>heavy chain</td></tr>
+<tr><th>Alpha</th><td>14</td><td>V, J (about 50 J)</td><td>light chain</td></tr>
+<tr><th>Gamma</th><td>7</td><td>V, J</td><td>light chain</td></tr>
+<tr><th>Delta</th><td>14, inside the alpha locus</td><td>V, D, J</td><td>heavy chain</td></tr>
+</tbody>
+</table>
+<p>The tools are the ones you know: RAG, the 12/23 rule, P nucleotides and TdT. T cells add N nucleotides to both chains, and the alpha locus has very many J segments. So CDR3 is even more varied than in antibodies.</p>
+<p>Beta follows allelic exclusion closely. Alpha does not. Many T cells join alpha genes on both chromosomes, and some of them show two different receptors.</p>
+<div class="worked">
+<p><b>Worked problem: count beta chains with the order in mind.</b> A small animal has 20 beta V segments. Its locus then reads D1, three J segments, D2, four J segments. A D can join any J that lies after it. How many V, D and J combinations are there?</p>
+<p><b>1. D1</b> can reach 3 + 4 = 7 J segments.</p>
+<p><b>2. D2</b> can reach the 4 behind it.</p>
+<p><b>3. D to J joints:</b> 7 + 4 = 11. Simply multiplying 2 × 7 would give 14, which includes three impossible joints.</p>
+<p><b>4. Add V:</b> 20 × 11 = 220.</p>
+</div>
+
+<h2>A weak grip, on purpose</h2>
+<p>One T cell receptor holds its target with a K<sub>d</sub> of roughly 1 to 100 µM. A good antibody arm reaches 1 nM or better.</p>
+<div class="worked">
+<p><b>Worked problem: how long does it hold?</b> A T cell receptor has <i>k</i><sub>off</sub> = 0.10 per second. An antibody arm has <i>k</i><sub>off</sub> = 1.0 × 10<sup>−4</sup> per second. How long until half of each lets go?</p>
+<p><b>1. Use</b> $t_{1/2} = \frac{0.693}{k_{off}}$.</p>
+<p><b>2. T cell receptor:</b> 0.693 / 0.10 = 6.9 seconds.</p>
+<p><b>3. Antibody arm:</b> 0.693 / 0.00010 = 6930 seconds, almost 2 hours.</p>
+<p><b>4. Meaning.</b> The T cell can test a peptide, let go and move on. If the match is good, many receptors and helper proteins add up to a firm hold.</p>
+</div>
+
+<h2>Two families of T cells</h2>
+<p>In human blood more than 90% of T cells usually carry alpha beta receptors. The rest carry a <b>gamma delta T cell receptor</b>. Many of these cells do not need a peptide on a classical MHC molecule, and they are common in some tissues, such as the gut lining. Chapter 10 returns to them.</p>
+<table class="compare">
+<thead><tr><th></th><th>Antibody or B cell receptor</th><th>Alpha beta T cell receptor</th></tr></thead>
+<tbody>
+<tr><th>Binding sites</th><td>two or more</td><td>one</td></tr>
+<tr><th>Sees</th><td>whole antigens, free or on a surface</td><td>peptide held by MHC</td></tr>
+<tr><th>Released?</th><td>yes, as antibody</td><td>no</td></tr>
+<tr><th>Changes after activation?</th><td>yes, in binding strength and class</td><td>no</td></tr>
+<tr><th>Signaling partners</th><td>other proteins, met in Chapter 11</td><td>CD3 and zeta</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that CD3 binds the antigen.</b> Alpha and beta bind it. CD3 signals.</li>
+<li><b>Giving alpha a D segment.</b> D segments belong to beta and delta.</li>
+<li><b>Expecting T cells to see a free virus.</b> They need a cell that displays a piece of it.</li>
+<li><b>Calling weak binding a defect.</b> It lets one T cell scan many cells.</li>
+</ul>

@@ -305,7 +305,7 @@
       var g = G2;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.querySelector('defs').innerHTML = defs();
-      var bg = '<rect width="' + W + '" height="' + H + '" fill="url(#ld2-wall)"/>';
+      var bg = '<rect width="' + W + '" height="' + H + '" fill="url(#ld2-wall)"/>' + window.LevlFx.art.lab(W, g.floor, { win: 0.09, shelf: null });
       bg += '<rect x="' + g.bx + '" y="' + g.floor + '" width="' + g.bw + '" height="' + (g.by + g.bh - g.floor) + '" fill="url(#ld2-wood)"/><line class="ld2-edge" x1="' + g.bx + '" x2="' + (g.bx + g.bw) + '" y1="' + (g.floor + 0.5) + '" y2="' + (g.floor + 0.5) + '"/>';
       // the clipboard: a board, a sheet of graph paper, the clip
       bg += '<rect x="' + g.cx + '" y="' + g.cy + '" width="' + g.cw + '" height="' + g.ch + '" rx="12" fill="url(#ld2-board)" class="ld2-boardr"/>';

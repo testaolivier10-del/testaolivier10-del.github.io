@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideal gases and kinetic… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Squeeze a bicycle pump with your thumb over the end. It pushes back, harder and harder. There is nothing in it but air, and air is mostly empty space.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/ideal-gas-kinetic-theory.html">
+<meta property="og:title" content="Ideal gases and kinetic… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Squeeze a bicycle pump with your thumb over the end. It pushes back, harder and harder. There is nothing in it but air, and air is mostly empty space.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/ideal-gas-kinetic-theory.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/ideal-gas-kinetic-theory.html#reading",
+      "name": "Ideal gases and kinetic theory",
+      "url": "https://levlprep.com/collegephysics/notes/ideal-gas-kinetic-theory.html",
+      "description": "Squeeze a bicycle pump with your thumb over the end. It pushes back, harder and harder. There is nothing in it but air, and air is mostly empty space.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "ideal gases and kinetic theory explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Temperature and heat",
+          "item": "https://levlprep.com/collegephysics/chapters/temperature-heat.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Ideal gases and kinetic theory: notes",
+          "item": "https://levlprep.com/collegephysics/notes/ideal-gas-kinetic-theory.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="ideal-gas-kinetic-theory" data-unit="temperature-heat">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/temperature-heat.html">Temperature and heat</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Ideal gases and kinetic theory: notes</span></nav>
+<p class="issue">Chapter 14 <i></i> Topic 14.2</p>
+<h1 class="deck bk-title" id="r3Title">Ideal gases <span>and kinetic theory</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=ideal-gas-kinetic-theory">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/ideal-gas-kinetic-theory.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="ideal-gas-kinetic-theory">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 14 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/waves-sound.html"><span class="bk-toc-n">13</span>Waves and sound</a>
+    <a class="bk-toc-chap" href="../chapters/temperature-heat.html"><span class="bk-toc-chap-n">14</span><span><b>Temperature and heat</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="temperature-heat"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="temperature-expansion"><a href="temperature-expansion.html"><span class="bk-toc-n">14.1</span>Temperature and thermal expansion</a></li><li class="current" data-toc-t="ideal-gas-kinetic-theory"><a href="#main" aria-current="page"><span class="bk-toc-n">14.2</span>Ideal gases and kinetic theory</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-gas-law">The gas law</a><a href="#molecules-at-the-wall">Molecules at the wall</a><a href="#what-temperature-really-is">What temperature really is</a><a href="#mixtures">Mixtures</a><a href="#when-the-model-fails">When the model fails</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="specific-heat-calorimetry"><a href="specific-heat-calorimetry.html"><span class="bk-toc-n">14.3</span>Specific heat and calorimetry</a></li><li data-toc-t="phase-changes-latent-heat"><a href="phase-changes-latent-heat.html"><span class="bk-toc-n">14.4</span>Phase changes and latent heat</a></li><li data-toc-t="heat-transfer"><a href="heat-transfer.html"><span class="bk-toc-n">14.5</span>Conduction, convection and radiation</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/thermodynamics.html"><span class="bk-toc-n">15</span>Thermodynamics</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Squeeze a bicycle pump with your thumb over the end. It pushes back, harder and harder. There is nothing in it but air, and air is mostly empty space. What pushes?</p>
+
+<h2 id="the-gas-law">The gas law</h2>
+<p>Experiments with thin gases led to one simple rule, the <b><span class="gl" tabindex="0" data-c="ideal-gas-law">ideal gas law</span></b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">PV = nRT</annotation></semantics></math></p>
+<p>Here <math class="cph-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> is the <a class="gl" href="../notes/pascal-gauge-pressure.html" data-c="absolute-pressure">absolute pressure</a> in pascals, not the <a class="gl" href="../notes/pascal-gauge-pressure.html" data-c="gauge-pressure">gauge pressure</a>. <math class="cph-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math> is the volume in m³, <math class="cph-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> the amount in moles, and <math class="cph-m"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math> the temperature in <b><a class="gl" href="../notes/temperature-expansion.html" data-c="kelvin-scale">kelvins</a></b>. The gas constant is <math class="cph-m"><semantics><mrow><mi>R</mi><mo>=</mo><mn>8.31</mn><mtext> J/(mol·K)</mtext></mrow><annotation encoding="application/x-tex">R = 8.31\text{ J/(mol·K)}</annotation></semantics></math>.</p>
+<p>One mole holds <math class="cph-m"><semantics><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>=</mo><mn>6.02</mn><mo>×</mo><msup><mn>10</mn><mn>23</mn></msup></mrow><annotation encoding="application/x-tex">N_A = 6.02 \times 10^{23}</annotation></semantics></math> molecules, <b><span class="gl" tabindex="0" data-c="avogadros-number">Avogadro's number</span></b>. If you count molecules instead of moles, the law reads</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>N</mi><mi>k</mi><mi>T</mi><mspace width="2em"></mspace><mi>k</mi><mo>=</mo><mfrac><mi>R</mi><msub><mi>N</mi><mi>A</mi></msub></mfrac><mo>=</mo><mn>1.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>23</mn></mrow></msup><mtext> J/K</mtext></mrow><annotation encoding="application/x-tex">PV = NkT \qquad k = \frac{R}{N_A} = 1.38 \times 10^{-23}\text{ J/K}</annotation></semantics></math></p>
+<p>The <b><span class="gl" tabindex="0" data-c="boltzmann-constant">Boltzmann constant</span></b> <math class="cph-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> is the gas constant for one molecule.</p>
+<p>If the same gas goes from one state to another, <math class="cph-m"><semantics><mrow><mi>n</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">nR</annotation></semantics></math> does not change, and you can compare the two states:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mfrac><mrow><msub><mi>P</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mrow><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><msub><mi>T</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: tires in the cold.</b> A car tire is filled at 25 °C to a gauge pressure of 220 kPa. The air pressure is 101 kPa. Overnight it cools to −10 °C. What does the gauge read in the morning, if the volume hardly changes? How much air must be pumped in to bring it back to 220 kPa in the cold?</p>
+<p><b>1. Absolute pressure.</b> <math class="cph-m"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>220</mn><mo>+</mo><mn>101</mn></mrow><annotation encoding="application/x-tex">= 220 + 101</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>321</mn><mtext> kPa</mtext></mrow><annotation encoding="application/x-tex">= 321\text{ kPa}</annotation></semantics></math>.</p>
+<p><b>2. Kelvins.</b> <math class="cph-m"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mn>298</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">T_1 = 298\text{ K}</annotation></semantics></math>, <math class="cph-m"><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>263</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">T_2 = 263\text{ K}</annotation></semantics></math>.</p>
+<p><b>3. Same volume, same amount.</b> <math class="cph-m"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P_2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>321</mn><mtext> kPa</mtext><mo stretchy="false">)</mo><mfrac><mn>263</mn><mn>298</mn></mfrac></mrow><annotation encoding="application/x-tex">= (321\text{ kPa})\frac{263}{298}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>283</mn><mtext> kPa</mtext></mrow><annotation encoding="application/x-tex">= 283\text{ kPa}</annotation></semantics></math>.</p>
+<p><b>4. Back to gauge pressure.</b> <math class="cph-m"><semantics><mrow><mn>283</mn><mo>−</mo><mn>101</mn><mo>=</mo><mn>182</mn><mtext> kPa</mtext></mrow><annotation encoding="application/x-tex">283 - 101 = 182\text{ kPa}</annotation></semantics></math>. No air has leaked, but the tire is 38 kPa low.</p>
+<p><b>5. Air to add.</b> At fixed volume and temperature, <math class="cph-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> goes with <math class="cph-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>: <math class="cph-m"><semantics><mrow><mfrac><mrow><mn>321</mn><mtext> kPa</mtext></mrow><mrow><mn>283</mn><mtext> kPa</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{321\text{ kPa}}{283\text{ kPa}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.13</mn></mrow><annotation encoding="application/x-tex">= 1.13</annotation></semantics></math>. The tire needs 13% more air than it holds, although the gauge is only 17% low.</p>
+</div>
+
+<h2 id="molecules-at-the-wall">Molecules at the wall</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="kinetic-theory">kinetic theory</span></b> explains the law. A gas is a crowd of tiny molecules in fast random motion. When one of mass <math class="cph-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> bounces off a wall, its <a class="gl" href="../notes/momentum-impulse.html" data-c="momentum">momentum</a> changes, so it gives the wall a push. Count all the pushes. Faster molecules hit harder <i>and</i> more often, so the pressure goes with <math class="cph-m"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v^2</annotation></semantics></math>. The full count gives</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>N</mi><mi>m</mi><mover accent="true"><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true">&#x00AF;</mo></mover></mrow><annotation encoding="application/x-tex">PV = \frac{1}{3}Nm\overline{v^2}</annotation></semantics></math></p>
+<p>The bar means the average over all molecules. The factor <math class="cph-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{3}</annotation></semantics></math> is there because motion is shared among three directions.</p>
+
+<h2 id="what-temperature-really-is">What temperature really is</h2>
+<p>Now compare this with <math class="cph-m"><semantics><mrow><mi>P</mi><mi>V</mi><mo>=</mo><mi>N</mi><mi>k</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">PV = NkT</annotation></semantics></math>. The two agree if</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><mover accent="true"><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true">&#x00AF;</mo></mover><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2}m\overline{v^2} = \frac{3}{2}kT</annotation></semantics></math></p>
+<p>This is the main result. <b>Temperature measures the average <a class="gl" href="../notes/kinetic-energy-theorem.html" data-c="kinetic-energy">kinetic energy</a> of the molecules</b> as they move through space. It does not matter which gas it is. At <a class="gl" href="../notes/temperature-expansion.html" data-c="absolute-zero">absolute zero</a> this energy would vanish, in this model.</p>
+<figure id="fig-boxes"  class="cph-figure"><div class="cph-figimg" data-fig="gas-molecules-boxes"><img src="../figures/gas-molecules-boxes.svg" alt="Two boxes with the same number of dots. Arrows show velocities in random directions and of different lengths. In the box at 900 kelvin the arrows are on average 1.73 times as long as in the box at 300 kelvin. Typical speeds for nitrogen are 517 and 895 meters per second." width="640" height="448" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The hotter gas has faster molecules. In both boxes there are slow and fast ones. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Molecules can also spin and wobble, and that takes energy too. The rule above counts just the motion from place to place. For a gas of single atoms, such as helium or argon, that is all there is, and the whole <a class="gl" href="../notes/energy-friction.html" data-c="thermal-energy">thermal energy</a> of the gas is <math class="cph-m"><semantics><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>N</mi><mi>k</mi><mi>T</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\frac{3}{2}NkT = \frac{3}{2}nRT</annotation></semantics></math>. We will need this in the next chapter.</p>
+<p>Solve for the speed to get the <b><span class="gl" tabindex="0" data-c="rms-speed">rms speed</span></b>, the square root of the average of <math class="cph-m"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v^2</annotation></semantics></math>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><mn>3</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></msqrt><mo>=</mo><msqrt><mfrac><mrow><mn>3</mn><mi>R</mi><mi>T</mi></mrow><mi>M</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v_{rms} = \sqrt{\frac{3kT}{m}} = \sqrt{\frac{3RT}{M}}</annotation></semantics></math></p>
+<p><math class="cph-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> is the molar mass in <b>kilograms</b> per mole.</p>
+<figure id="fig-spread"  class="cph-figure"><div class="cph-figimg" data-fig="gas-speed-spread"><img src="../figures/gas-speed-spread.svg" alt="A graph of the share of nitrogen molecules against speed. The curve for 300 kelvin is narrow and peaks near 420 meters per second. The curve for 900 kelvin is lower and wider and peaks near 730 meters per second. Dashed lines mark the rms speeds, 517 and 895 meters per second." width="640" height="448" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Not all molecules move at the same speed. The dashed lines mark the rms speeds, a little above the peaks. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: why the Moon has no air.</b> Find the rms speed of oxygen molecules (32.0 g/mol) at 390 K, a warm lunar day. An object leaves the Moon for good at 2380 m/s. What does the result suggest?</p>
+<p><b>1. Units.</b> <math class="cph-m"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0.0320</mn><mtext> kg/mol</mtext></mrow><annotation encoding="application/x-tex">M = 0.0320\text{ kg/mol}</annotation></semantics></math>.</p>
+<p><b>2. Speed.</b> <math class="cph-m"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">v_{rms}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mfrac><mrow><mn>3</mn><mo stretchy="false">(</mo><mn>8.31</mn><mtext> J/(mol·K)</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>390</mn><mtext> K</mtext><mo stretchy="false">)</mo></mrow><mrow><mn>0.0320</mn><mtext> kg/mol</mtext></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{3(8.31\text{ J/(mol·K)})(390\text{ K})}{0.0320\text{ kg/mol}}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>551</mn><mtext> m/s</mtext></mrow><annotation encoding="application/x-tex">= 551\text{ m/s}</annotation></semantics></math>.</p>
+<p><b>3. Compare.</b> This is a quarter of the <a class="gl" href="../notes/conservation-of-energy.html" data-c="escape-speed">escape speed</a>. But the speeds are spread out. In each hour a small share of the molecules is fast enough to leave, and over billions of years the gas is lost. The same molecule would need 11,200 m/s to leave the Earth.</p>
+</div>
+
+<h2 id="mixtures">Mixtures</h2>
+<p>In an ideal gas the molecules ignore each other. So each gas in a mixture presses on the walls as if it were alone. Its share is the <b><span class="gl" tabindex="0" data-c="partial-pressure">partial pressure</span></b>, and the shares add up to the total. Air is 21% oxygen, so at 101 kPa the partial pressure of oxygen is 21 kPa. On a high mountain the share is still 21%, but the total is lower, and so is the push that drives oxygen into the blood.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>At the same temperature</th><th>Light gas</th><th>Heavy gas</th></tr></thead>
+<tbody>
+<tr><th>Average kinetic energy</th><td>equal</td><td>equal</td></tr>
+<tr><th>Typical speed</th><td>larger</td><td>smaller</td></tr>
+<tr><th>Volume of a mole at the same pressure</th><td>equal</td><td>equal</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="when-the-model-fails">When the model fails</h2>
+<p>The law assumes that molecules are points and do not attract each other. That is fine for air at everyday pressures. At very high pressure, or just before a gas turns into a liquid, the molecules are too close and too slow, and the law is off.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Celsius in a gas law.</b> From 10 °C to 20 °C is not a doubling.</li>
+<li><b>Gauge pressure in a gas law.</b> Add the air pressure first.</li>
+<li><b>Liters with pascals.</b> 1 L = 0.001 m³.</li>
+<li><b>Grams per mole in the speed formula.</b> Use kg/mol, or your molecules will crawl.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:ideal-gas-kinetic-theory">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="temperature-expansion.html"><span>&larr; Previous topic</span><b>Temperature and thermal expansion</b></a><a class="tb-chapter-link next" href="specific-heat-calorimetry.html"><span>Next topic &rarr;</span><b>Specific heat and calorimetry</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/ideal-gas-kinetic-theory.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:ideal-gas-kinetic-theory">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

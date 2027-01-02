@@ -1,0 +1,58 @@
+<p>What is the best shape, the shortest way, the least material? An <b>optimization problem</b> asks for the largest or smallest value of some quantity. You already have the calculus for it. What is new is getting from a story to a function.</p>
+
+<h2>A first example</h2>
+<div class="worked">
+<p><b>Worked problem: a bed and its paths.</b> A vegetable bed of 24 square meters gets a path around it, 1 meter wide on the left and right and 1.5 meters wide at the top and bottom. Which bed needs the least ground in all?</p>
+<p><b>1. Draw and name:</b> let the bed be $x$ meters wide and $y$ meters long. The whole plot is $x + 2$ by $y + 3$.</p>
+<p><b>2. Objective:</b> the total area $T = (x + 2)(y + 3)$ should be small.</p>
+<p><b>3. Constraint:</b> $xy = 24$, so $y = \frac{24}{x}$.</p>
+<p><b>4. One variable:</b> $T(x) = (x + 2)\left(\frac{24}{x} + 3\right) = 3x + \frac{48}{x} + 30$, for $x \gt 0$.</p>
+<p><b>5. Derivative:</b> $T'(x) = 3 - \frac{48}{x^2}$ is 0 when $x^2 = 16$, so at $x = 4$. It is negative before 4 and positive after it, so $T(4)$ is the absolute minimum.</p>
+<p><b>6. Answer:</b> the bed should be 4 meters wide and 6 meters long. The whole plot then has 54 square meters.</p>
+</div>
+<figure id="fig-beds" data-fig="optimization-geometry-beds"><figcaption>Same bed area, different totals. The curve shows them all at once.</figcaption></figure>
+
+<h2>The five moves</h2>
+<table class="compare">
+<thead><tr><th>Move</th><th>Question to ask yourself</th></tr></thead>
+<tbody>
+<tr><th>Draw and name</th><td>What can vary? Give each length a letter.</td></tr>
+<tr><th>Objective function</th><td>What should be largest or smallest?</td></tr>
+<tr><th>Constraint</th><td>What is fixed? Which equation links the letters?</td></tr>
+<tr><th>One variable</th><td>Which letter is easier to remove? Which interval makes sense?</td></tr>
+<tr><th>Derivative and reason</th><td>Where is the slope 0, and why is that the best place?</td></tr>
+</tbody>
+</table>
+<p>The <b>objective function</b> is the quantity you care about. The <b>constraint</b> is the condition you have to respect. Mixing them up is the most common way to get lost. In the example, "24 square meters" is fixed, so it is the constraint, and it never gets differentiated on its own.</p>
+
+<h2>Similar triangles as a constraint</h2>
+<p>Sometimes nobody tells you the constraint, because it is hidden in the picture. When one shape has to fit into another, look for similar triangles.</p>
+<div class="worked">
+<p><b>Worked problem: a cylinder in a cone.</b> A cone has radius 6 and height 9. What is the largest volume of a cylinder that stands inside it?</p>
+<p><b>1. Objective:</b> $V = \pi r^2h$.</p>
+<p><b>2. Constraint:</b> above the cylinder a small cone is left, with radius $r$ and height $9 - h$. It has the same shape as the large one, so $\frac{9 - h}{r} = \frac{9}{6}$ and $h = 9 - 1.5r$.</p>
+<p><b>3. One variable:</b> $V(r) = \pi r^2(9 - 1.5r) = \pi(9r^2 - 1.5r^3)$ for $0 \le r \le 6$.</p>
+<p><b>4. Derivative:</b> $V'(r) = \pi(18r - 4.5r^2) = 4.5\pi r(4 - r)$. Inside the interval it is 0 at $r = 4$.</p>
+<p><b>5. Compare:</b> $V(0) = 0$, $V(6) = 0$ and $V(4) = \pi \cdot 16 \cdot 3 = 48\pi$. So the largest volume is $48\pi \approx 151$ cubic units, with radius 4 and height 3.</p>
+</div>
+<figure id="fig-cone" data-fig="optimization-geometry-cone"><figcaption>The best cylinder is rather flat: one third of the height of the cone.</figcaption></figure>
+
+<h2>Three ways to give the reason</h2>
+<p>A derivative of 0 is not yet an answer. You need one of these arguments:</p>
+<ul>
+<li><b>Closed interval:</b> compare the outputs at the critical numbers and at the ends, as with the cone.</li>
+<li><b>One change of sign:</b> the derivative is negative up to $c$ and positive after it, as with the bed. Then $c$ gives the absolute minimum, also on an interval without ends.</li>
+<li><b>Second derivative on the whole interval:</b> $T''(x) = \frac{96}{x^3}$ is positive for each $x \gt 0$, so the graph is one single cup and its level spot is the lowest place.</li>
+</ul>
+<p>Sometimes the best choice is at an end. If the bed may be no wider than 3 meters, then 4 is out of reach, $T$ still falls at 3, and the answer is $x = 3$.</p>
+
+<h2>Distances</h2>
+<p>When you want the shortest distance, minimize its square instead. The square is smallest at the same place, and you avoid a root. Go back to the distance itself at the end.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Differentiating with two variables left.</b> Use the constraint first.</li>
+<li><b>Forgetting the interval.</b> A width of −4 solves the equation, but no bed has it.</li>
+<li><b>Stopping at $x$.</b> Read the question again. It may ask for both sides, the area or the cost.</li>
+<li><b>Finding the worst instead of the best.</b> Check the sign or compare.</li>
+</ul>

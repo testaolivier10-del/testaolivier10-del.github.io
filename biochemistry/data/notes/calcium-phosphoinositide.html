@@ -1,0 +1,57 @@
+<p>Epinephrine raises cyclic AMP through its beta receptors. In the wall of many blood vessels it meets a different one, the alpha-1 receptor, and the vessel narrows. The receptor is again of the seven-helix kind, but its G protein is <b>G<sub>q</sub></b>, and the messengers are new: two pieces of a membrane lipid, and Ca<sup>2+</sup>.</p>
+
+<h2>One lipid, two messengers</h2>
+<p>PIP<sub>2</sub> is a rare phospholipid on the inner side of the plasma membrane. Its head is a sugar-like ring, inositol, with phosphate groups on it. G<sub>q</sub> with GTP switches on <b>phospholipase C</b> (PLC), which cuts the head off:</p>
+<ul>
+<li><b>IP<sub>3</sub></b> is the head. It is small and highly charged, so it leaves the membrane and spreads through the cytosol.</li>
+<li><b>DAG</b> (diacylglycerol) is what remains. Its two fatty acid tails keep it in the membrane.</li>
+</ul>
+<figure id="fig-two" data-fig="calcium-phosphoinositide-two-messengers"><figcaption>Follow the two pieces of the lipid. They act in different places, and they meet again at protein kinase C.</figcaption></figure>
+
+<h2>From IP3 to calcium</h2>
+<p>The endoplasmic reticulum is a <b>calcium store</b>. IP<sub>3</sub> binds a channel in its membrane, the channel opens, and Ca<sup>2+</sup> flows out down its gradient. In the cytosol it goes from about 100 nM to about 1 µM within seconds. If the signal lasts, channels in the plasma membrane also open and let Ca<sup>2+</sup> in from outside.</p>
+<table class="compare">
+<thead><tr><th>Messenger</th><th>Made or moved?</th><th>Where it acts</th><th>How it ends</th></tr></thead>
+<tbody>
+<tr><th>IP<sub>3</sub></th><td>Made from PIP<sub>2</sub></td><td>Channel of the endoplasmic reticulum</td><td>Phosphate groups are removed or added</td></tr>
+<tr><th>DAG</th><td>Made from PIP<sub>2</sub></td><td>Protein kinase C, in the membrane</td><td>Turned into other lipids</td></tr>
+<tr><th>Ca<sup>2+</sup></th><td>Moved, from a store or from outside</td><td>Calmodulin, protein kinase C and many others</td><td>Pumped out or back into the store</td></tr>
+<tr><th>cAMP</th><td>Made from ATP</td><td>Protein kinase A</td><td>Phosphodiesterase</td></tr>
+</tbody>
+</table>
+
+<h2>What it costs to keep calcium out</h2>
+<p>A signal needs a quiet background. Pumps that use ATP keep cytosolic Ca<sup>2+</sup> more than ten thousand times lower than outside. You can find the cost with the transport equation:</p>
+<p>$$\Delta G = RT \ln \frac{c_{to}}{c_{from}} + zF\Delta V$$</p>
+<div class="worked">
+<p><b>Worked problem: pumping one calcium ion out.</b> Free Ca<sup>2+</sup> is 1.5 × 10<sup>−7</sup> M inside and 1.5 × 10<sup>−3</sup> M outside. The inside is at −70 mV. What does it cost to move Ca<sup>2+</sup> out at 37 °C?</p>
+<p><b>1. Concentration term.</b> $2.58 \ln \frac{1.5 \times 10^{-3}}{1.5 \times 10^{-7}} = 2.58 \ln(10^4) = 23.8$ kJ/mol.</p>
+<p><b>2. Voltage term.</b> The ion goes from −70 mV to 0, so $\Delta V = +0.070$ V. With $z = 2$: $(2)(96.5)(0.070) = 13.5$ kJ/mol.</p>
+<p><b>3. Add.</b> 37.3 kJ/mol.</p>
+<p><b>4. Check the sign.</b> Up in concentration and toward the positive side: both terms should be positive, and they are. Moving in would release the same 37.3 kJ/mol, which is why Ca<sup>2+</sup> rushes in when a channel opens.</p>
+</div>
+
+<h2>Reading the signal</h2>
+<p><b>Protein kinase C</b> (PKC) waits in the cytosol. Ca<sup>2+</sup> helps it to the membrane, and DAG there switches it on. Some forms of PKC need only DAG.</p>
+<p><b>Calmodulin</b> is a small protein found in nearly all cells with a nucleus. It binds up to four Ca<sup>2+</sup>, changes shape and wraps around parts of other proteins, switching them on. The CaM kinases are among them. Because the sites work together, calmodulin acts as a sharp switch.</p>
+<figure id="fig-switch" data-fig="calcium-phosphoinositide-switch"><figcaption>Both curves reach half at 1000 nM. With cooperation (Hill coefficient 3), the activity at rest is close to zero and the rise is steep.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how sharp is the switch?</b> A target is half active at 800 nM Ca<sup>2+</sup>. Ca<sup>2+</sup> rises from 100 to 1600 nM. Compare Hill coefficients of 1 and 3.</p>
+<p><b>1. Coefficient 1.</b> $\frac{100}{900} = 11\%$ at rest and $\frac{1600}{2400} = 67\%$ after. That is a sixfold change.</p>
+<p><b>2. Coefficient 3.</b> At rest, $(\frac{100}{800})^3 = 0.00195$, or 0.2%. After, $2^3 = 8$ and $\frac{8}{9} = 89\%$. That is about a 460-fold change.</p>
+<p><b>3. Read it.</b> The same rise in Ca<sup>2+</sup> gives a far clearer signal, mainly because the target is nearly off at rest.</p>
+</div>
+
+<h2>Two ways to test the path</h2>
+<ul>
+<li><b>Take away outside Ca<sup>2+</sup>.</b> If the first peak is still there, it came from the store.</li>
+<li><b>Go around a step.</b> An ionophore raises Ca<sup>2+</sup> with no DAG. A phorbol ester takes the place of DAG with no rise in Ca<sup>2+</sup>. If one alone gives the response, the other is not needed for it.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Sending DAG into the cytosol.</b> Its tails keep it in the membrane.</li>
+<li><b>Mixing up PKA, PKC and CaM kinase.</b> They answer to cAMP, to DAG with Ca<sup>2+</sup>, and to calmodulin with Ca<sup>2+</sup>.</li>
+<li><b>Saying that Ca<sup>2+</sup> is made.</b> An ion can only be moved.</li>
+<li><b>Using <i>z</i> = 1 for Ca<sup>2+</sup>.</b> Its charge is +2, so the voltage counts twice.</li>
+</ul>

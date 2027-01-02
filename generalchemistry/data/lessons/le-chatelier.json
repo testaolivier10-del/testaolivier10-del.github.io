@@ -1,0 +1,72 @@
+{
+ "topic": "le-chatelier",
+ "hook": "About half of the nitrogen atoms in your body have probably been through a chemical factory. There, nitrogen and hydrogen refuse to turn fully into ammonia, and engineers have learned to push them. Every push follows one rule.",
+ "prereq": [
+  {
+   "q": "<i>Q</i> is greater than <i>K</i>. What does the mixture do?",
+   "options": [
+    "It makes reactants",
+    "It makes products",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "There is too much product.",
+   "review": "reaction-quotient"
+  },
+  {
+   "q": "A reaction has a negative Δ<i>H</i>. What does it do?",
+   "options": [
+    "It gives out heat",
+    "It takes in heat",
+    "It goes fast"
+   ],
+   "correct": 0,
+   "why": "Negative means that the system loses heat.",
+   "review": "enthalpy-reactions"
+  }
+ ],
+ "figure": {
+  "figure": "le-chatelier-added-reactant",
+  "caption": "A is added at 20 s. The mixture uses up part of it, and [B] pays the price."
+ },
+ "chain": [
+  {
+   "cause": "Add a reactant",
+   "effect": "<i>Q</i> falls below <i>K</i>, and the reaction goes forward"
+  },
+  {
+   "cause": "Halve the volume",
+   "effect": "all pressures double, and the side with fewer gas molecules wins"
+  },
+  {
+   "cause": "Heat the mixture",
+   "effect": "<i>K</i> itself changes, in favor of the direction that takes in heat"
+  },
+  {
+   "cause": "Add a catalyst or an inert gas in a rigid flask",
+   "effect": "<i>Q</i> still equals <i>K</i>, so nothing shifts"
+  }
+ ],
+ "ideas": [
+  "<b>Add or remove</b> a substance: the mixture uses up what was added and replaces what was removed.",
+  "<b>Smaller volume:</b> toward fewer moles of gas. <b>Larger:</b> toward more.",
+  "<b>Temperature</b> is the only change that moves <i>K</i>. Exothermic: hotter means smaller <i>K</i>. Endothermic: hotter means larger <i>K</i>.",
+  "<b>No shift:</b> solids, catalysts, inert gas at fixed volume.",
+  "<b>van 't Hoff:</b> $\\ln\\frac{K_2}{K_1} = \\frac{\\Delta H}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$"
+ ],
+ "misconception": {
+  "wrong": "Adding a reactant raises the equilibrium constant.",
+  "right": "Adding a reactant changes <i>Q</i>. The mixture then reacts until <i>Q</i> is back at the same old <i>K</i>. Only a new temperature gives a new constant."
+ },
+ "check": [
+  "gch-le-chatelier-1",
+  "gch-le-chatelier-2",
+  "gch-le-chatelier-3",
+  "gch-le-chatelier-5",
+  "gch-le-chatelier-7",
+  "gch-le-chatelier-8",
+  "gch-le-chatelier-11",
+  "gch-le-chatelier-15"
+ ],
+ "summary": "A disturbed equilibrium reacts in the direction that partly undoes the change. Think of what the change does to Q, or to K if the temperature moves. Then the direction is never a guess."
+}

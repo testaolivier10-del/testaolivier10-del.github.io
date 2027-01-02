@@ -1,0 +1,72 @@
+{
+ "topic": "cancer-genes",
+ "hook": "An elephant has dozens of times as many cells as you do. Each one could go wrong, so elephants should get far more cancer. They get less. Part of the reason may lie in one gene that has been called the guardian of the genome. We have one pair of it. Elephants have about twenty.",
+ "prereq": [
+  {
+   "q": "What does a checkpoint in G1 do when DNA is damaged?",
+   "options": [
+    "It holds the cell back before it copies its DNA",
+    "It speeds up the copying of DNA",
+    "It splits the chromosomes at once"
+   ],
+   "correct": 0,
+   "why": "The cell gets time to repair the damage.",
+   "review": "cell-cycle-control"
+  },
+  {
+   "q": "Can a mutation in a lung cell be passed on to a child?",
+   "options": [
+    "No, it is somatic",
+    "Yes, always",
+    "Yes, if the parent is young"
+   ],
+   "correct": 0,
+   "why": "Only mutations in the germline can reach a child.",
+   "review": "gene-mutations"
+  }
+ ],
+ "figure": {
+  "figure": "cancer-genes-two-kinds",
+  "caption": "Red: a gene that pushes. Blue: a gene that holds back."
+ },
+ "chain": [
+  {
+   "cause": "A proto-oncogene becomes overactive",
+   "effect": "the cell divides without a proper signal"
+  },
+  {
+   "cause": "Both copies of a tumor suppressor gene are lost",
+   "effect": "checkpoints and apoptosis fail"
+  },
+  {
+   "cause": "Damaged cells go on dividing",
+   "effect": "more mutations pile up in their descendants"
+  },
+  {
+   "cause": "Some cells can invade and travel",
+   "effect": "the tumor is malignant and may spread"
+  }
+ ],
+ "ideas": [
+  "<b>Oncogene:</b> gain of function. One changed copy is enough.",
+  "<b>Tumor suppressor:</b> loss of function. Usually both copies have to go.",
+  "<b>p53</b> stops the cycle, helps repair, or starts apoptosis.",
+  "Most cancer mutations are somatic. About 5 to 10% of cancers are linked to an inherited one.",
+  "It takes several changes, so risk rises with age."
+ ],
+ "misconception": {
+  "wrong": "We inherit cancer genes that healthy people do not have.",
+  "right": "Everyone has these genes, and we need them. They cause trouble when mutations change them. A few people inherit one copy that is already changed, which raises their risk."
+ },
+ "check": [
+  "gbi-cancer-genes-1",
+  "gbi-cancer-genes-2",
+  "gbi-cancer-genes-3",
+  "gbi-cancer-genes-5",
+  "gbi-cancer-genes-7",
+  "gbi-cancer-genes-11",
+  "gbi-cancer-genes-13",
+  "gbi-cancer-genes-17"
+ ],
+ "summary": "Cancer is a disease of genes that control cell division. Oncogenes push cells to divide, and one overactive copy is enough. Tumor suppressor genes such as the one for p53 hold cells back, and usually both copies must be lost. Several such changes have to build up in one line of cells, which takes years. A malignant tumor invades its surroundings and can spread."
+}

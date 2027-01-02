@@ -1,0 +1,72 @@
+{
+ "topic": "bacterial-mutation",
+ "hook": "Spread a billion bacteria on a plate with a drug that kills them, and a few colonies often appear by morning. Did the drug teach those cells to resist it? Two experiments from the 1940s and 1950s showed that the answer is no.",
+ "prereq": [
+  {
+   "q": "One cell mutates, then doubles 5 times. How many mutant cells are there?",
+   "options": [
+    "32",
+    "10",
+    "6"
+   ],
+   "correct": 0,
+   "why": "Five doublings multiply by 32.",
+   "review": "generation-time"
+  },
+  {
+   "q": "What does a minimal medium contain?",
+   "options": [
+    "Sugar and salts, but no amino acids",
+    "All amino acids and vitamins",
+    "A dye and an antibiotic"
+   ],
+   "correct": 0,
+   "why": "Cells on it must make their own amino acids.",
+   "review": "culture-media"
+  }
+ ],
+ "figure": {
+  "figure": "mutation-timing-jackpots",
+  "caption": "Four tubes with the same mutation rate. Red cells are mutants."
+ },
+ "chain": [
+  {
+   "cause": "DNA copying makes rare errors",
+   "effect": "every growing culture holds a few mutants"
+  },
+  {
+   "cause": "A mutant keeps dividing",
+   "effect": "an early mutation leaves a large family"
+  },
+  {
+   "cause": "A drug or virus is added",
+   "effect": "cells without the mutation die"
+  },
+  {
+   "cause": "The survivors multiply",
+   "effect": "the mutation becomes common, although nothing made it on purpose"
+  }
+ ],
+ "ideas": [
+  "Mutations are random with respect to need. Selection is not random.",
+  "Separate cultures with wildly different counts mean the mutations came before the selection.",
+  "Rate is per division. Frequency is the share of mutants right now.",
+  "Find a mutant that lacks an ability by comparing a full plate with a minimal one.",
+  "In an Ames test, compare each count with the water plate."
+ ],
+ "misconception": {
+  "wrong": "An antibiotic makes bacteria mutate so that they can survive it.",
+  "right": "The mutants were there already. The antibiotic removes their competitors."
+ },
+ "check": [
+  "mbi-bacterial-mutation-1",
+  "mbi-bacterial-mutation-3",
+  "mbi-bacterial-mutation-4",
+  "mbi-bacterial-mutation-6",
+  "mbi-bacterial-mutation-7",
+  "mbi-bacterial-mutation-10",
+  "mbi-bacterial-mutation-11",
+  "mbi-bacterial-mutation-15"
+ ],
+ "summary": "Copying errors give every large culture a few mutants before any drug is used, and selection makes them common. Uneven counts in separate cultures show this timing. Replica plating finds cells that have lost an ability, and the Ames test uses cells that regain one to detect chemicals that damage DNA."
+}

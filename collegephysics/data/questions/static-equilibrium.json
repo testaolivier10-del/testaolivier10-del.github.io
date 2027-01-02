@@ -1,0 +1,933 @@
+{
+ "stimuli": {
+  "static-equilibrium-s1": {
+   "kind": "visual",
+   "title": "Weighing a dog on two scales",
+   "text": "A vet lets a dog stand still with its front feet on one scale and its hind feet on another. The front scale reads 186 N and the hind scale reads 124 N. The front and hind feet are 0.62 m apart.",
+   "invented": true,
+   "figure": "static-equilibrium-dog"
+  },
+  "static-equilibrium-s2": {
+   "kind": "visual",
+   "title": "A fruit picker on a ladder",
+   "text": "A ladder 4.00 m long and weighing 120 N leans on a smooth wall, at 65° above the level ground. A picker of 640 N stands on a rung 3.00 m from the foot, measured along the ladder. The wall is so smooth that it pushes straight out from its surface. The ladder is uniform.",
+   "invented": true,
+   "figure": "static-equilibrium-ladder"
+  },
+  "static-equilibrium-s3": {
+   "kind": "quantitative",
+   "title": "Tilting vehicles",
+   "text": "In a safety test, a vehicle stands on a platform that is tilted slowly to the side. The tires grip well enough that it does not slide. The table gives the distance between the left and right wheels and the height of the center of gravity, which is on the midline.",
+   "invented": true,
+   "table": {
+    "caption": "Three vehicles (invented data for practice)",
+    "cols": [
+     "Vehicle",
+     "Distance between wheels (m)",
+     "Height of center of gravity (m)"
+    ],
+    "rows": [
+     [
+      "Family car",
+      "1.56",
+      "0.54"
+     ],
+     [
+      "Delivery van",
+      "1.74",
+      "0.98"
+     ],
+     [
+      "Loaded hay wagon",
+      "1.90",
+      "2.10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-static-equilibrium-1",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A shelf is in static equilibrium. What must be true?",
+   "options": [
+    "The net force on it is zero, whatever the net torque is",
+    "No forces act on it, and no torques act on it",
+    "The upward force on it is larger than its weight",
+    "The net force on it is zero, and the net torque on it is zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\Sigma F_x = 0$, $\\Sigma F_y = 0$ and $\\Sigma\\tau = 0$, all at once.",
+    "options": [
+     "With a net torque it would start to turn.",
+     "Several forces act. They cancel.",
+     "Then it would accelerate upward.",
+     "Right: the first keeps it from moving off, the second from turning."
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-2",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mass of the dog, in kg?",
+   "stimulus": "static-equilibrium-s1",
+   "why": {
+    "correct": "The two scales together hold up the weight: $186\\text{ N} + 124\\text{ N} = 310\\text{ N}$. $m = \\frac{310\\text{ N}}{9.80\\text{ m/s}^2} = 31.6\\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        186,
+        124
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        310,
+        1
+       ]
+      },
+      "why": "That is the weight in newtons. Divide by g."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        186,
+        9.8
+       ]
+      },
+      "why": "That is the share of the front feet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-3",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far behind the front feet is the center of gravity of the dog, in m?",
+   "stimulus": "static-equilibrium-s1",
+   "why": {
+    "correct": "Take torques about the front feet, so that the 186 N drops out: $(310\\text{ N})x = (124\\text{ N})(0.62\\text{ m})$. $x = 0.248\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        124,
+        0.62
+       ]
+      },
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          186,
+          0.62
+         ]
+        },
+        310
+       ]
+      },
+      "why": "That is the distance from the hind feet. The front scale carries more, so the point is closer to the front."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.31,
+        1
+       ]
+      },
+      "why": "The middle would give two equal readings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-4",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dog now lifts its head and turns to look back at its owner. What happens to the readings?",
+   "stimulus": "static-equilibrium-s1",
+   "options": [
+    "The front one falls, the hind one stays the same",
+    "Both rise, because the muscles of the dog are working",
+    "Both stay the same, because the weight is the same",
+    "The front one falls, the hind one rises by as much"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The sum tells you the weight. The ratio tells you where it acts.",
+    "options": [
+     "The two must still add up to the weight.",
+     "Forces inside the dog do not change its weight.",
+     "The total is the same. The way it is shared depends on where the weight acts.",
+     "Right: mass moved back, so the center of gravity did too, and the total stays 310 N."
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-5",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dog has a sore front leg and shifts until the front scale reads 155 N. How far has its center of gravity moved back, in cm?",
+   "stimulus": "static-equilibrium-s1",
+   "why": {
+    "correct": "The hind scale now reads $310 - 155 = 155\\text{ N}$. Equal readings put the center of gravity in the middle, at 0.310 m. It moved by $0.310 - 0.248 = 0.062\\text{ m} = 6.2\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              310,
+              155
+             ]
+            },
+            0.62
+           ]
+          },
+          310
+         ]
+        },
+        0.248
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        31,
+        1
+       ]
+      },
+      "why": "That is its new distance from the front feet. The question asks how far it moved."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-6",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take torques about the foot of the ladder. Write the setup for the push of the wall, in N. Then give the number.",
+   "stimulus": "static-equilibrium-s2",
+   "why": {
+    "correct": "About the foot, the two forces of the ground have no lever arm. The weights have horizontal lever arms, and the push of the wall has a vertical one: $F_w(4.00\\text{ m})\\sin 65° = (120\\text{ N})(2.00\\text{ m})\\cos 65° + (640\\text{ N})(3.00\\text{ m})\\cos 65°$. $F_w = \\frac{913\\text{ N·m}}{3.63\\text{ m}} = 252\\text{ N}$."
+   },
+   "setup": {
+    "answer": "(120*2.00 + 640*3.00)*cos(65) / (4.00*sin(65))",
+    "mistakes": [
+     {
+      "expr": "(120*2.00 + 640*3.00)*sin(65) / (4.00*cos(65))",
+      "why": "Sine and cosine have changed places. Weights point down, so their lever arms are horizontal and take the cosine of 65°."
+     },
+     {
+      "expr": "(120*4.00 + 640*3.00)*cos(65) / (4.00*sin(65))",
+      "why": "The weight of the ladder acts at its middle, 2.00 m from the foot."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             120,
+             2.0
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             640,
+             3.0
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "cos",
+          "args": [
+           65
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         4.0,
+         {
+          "fn": "sin",
+          "args": [
+           65
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-7",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How hard does the ground push up on the ladder, in N?",
+   "stimulus": "static-equilibrium-s2",
+   "why": {
+    "correct": "Vertical forces balance: $F_N = 120\\text{ N} + 640\\text{ N} = 760\\text{ N}$. The smooth wall gives no vertical force."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      120,
+      640
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        640,
+        1
+       ]
+      },
+      "why": "The ground also holds up the ladder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-8",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the smallest coefficient of static friction between the ladder and the ground that keeps it from slipping?",
+   "stimulus": "static-equilibrium-s2",
+   "why": {
+    "correct": "The horizontal forces balance, so friction must be $f = F_w = 252\\text{ N}$. It can be at most $\\mu_s F_N$: $\\mu_s = \\frac{252\\text{ N}}{760\\text{ N}} = 0.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              120,
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              640,
+              3
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "cos",
+           "args": [
+            65
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "sin",
+           "args": [
+            65
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      760
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                120,
+                2
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                640,
+                3
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "cos",
+             "args": [
+              65
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            {
+             "fn": "sin",
+             "args": [
+              65
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        640
+       ]
+      },
+      "why": "The ground carries both weights, 760 N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-9",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The picker climbs higher. What happens to the forces of the ground?",
+   "stimulus": "static-equilibrium-s2",
+   "options": [
+    "The friction grows and the upward push stays the same",
+    "The friction stays the same and the upward push grows",
+    "Both of them grow, because the picker is higher up",
+    "Neither of them changes, because the weight is the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why a ladder that is safe on the first rungs can slide away near the top.",
+    "options": [
+     "Right: the picker has a longer lever arm, so the wall pushes harder, and friction must match it.",
+     "The total weight has not changed. The torque has.",
+     "The upward push equals the two weights at any height.",
+     "The lever arm of the weight about the foot has changed."
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-10",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what tilt does the delivery van start to tip over, in degrees?",
+   "stimulus": "static-equilibrium-s3",
+   "why": {
+    "correct": "It tips when the center of gravity is straight above the lower wheels. The half width is 0.87 m: $\\tan\\theta = \\frac{0.87\\text{ m}}{0.98\\text{ m}}$, so $\\theta = 41.6°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.87,
+        0.98
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.74,
+          0.98
+         ]
+        }
+       ]
+      },
+      "why": "The center of gravity is on the midline, so use half of the distance between the wheels."
+     },
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.98,
+          0.87
+         ]
+        }
+       ]
+      },
+      "why": "The ratio is upside down. A higher center of gravity must give a smaller angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-11",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second hay wagon with the same wheels must not tip before 30.0°. How high may its center of gravity be, at most, in m?",
+   "stimulus": "static-equilibrium-s3",
+   "why": {
+    "correct": "$\\tan 30.0° = \\frac{0.95\\text{ m}}{h}$, so $h = \\frac{0.95\\text{ m}}{\\tan 30.0°} = 1.65\\text{ m}$. The loaded wagon in the table tips at 24°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.95,
+      {
+       "fn": "tan",
+       "args": [
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.0306,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.95,
+        {
+         "fn": "tan",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "The height is the side next to the angle, so divide by the tangent."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.9,
+        {
+         "fn": "tan",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "Use half of the distance between the wheels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-12",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heavy boxes are put on the floor of the delivery van, well below its center of gravity. How does the tilt at which it tips change?",
+   "stimulus": "static-equilibrium-s3",
+   "options": [
+    "It gets smaller, because the van is heavier",
+    "It stays the same, because the wheels have not moved",
+    "It gets larger, because the center of gravity moves down",
+    "It gets smaller, because the boxes add torque downhill"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low and wide is stable. High and narrow is not.",
+    "options": [
+     "The mass cancels. Just the place of the center of gravity matters.",
+     "The height matters as well as the width.",
+     "Right: with a smaller height, the line of the weight stays inside the wheels for longer.",
+     "Low boxes add more torque that holds the van down than torque that tips it."
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-13",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two medics carry a patient on a stretcher that is 2.10 m long, one at each end. Patient and stretcher together weigh 860 N, and the center of gravity is 0.90 m from the head end. How much does the medic at the foot end carry, in N?",
+   "why": {
+    "correct": "Torques about the head end: $F(2.10\\text{ m}) = (860\\text{ N})(0.90\\text{ m})$, so $F = 369\\text{ N}$. The medic at the head carries the other 491 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        860,
+        0.9
+       ]
+      },
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        860,
+        2
+       ]
+      },
+      "why": "The shares are equal just when the center of gravity is in the middle."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          860,
+          1.2
+         ]
+        },
+        2.1
+       ]
+      },
+      "why": "That is the share at the head end, which is closer to the center of gravity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-14",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to find the pull of a cable that holds a hinged sign. The force of the hinge is unknown in size and direction. Which axis for the torques is the best choice?",
+   "options": [
+    "The end of the cable on the sign",
+    "The center of gravity of the sign",
+    "The hinge",
+    "The point where the cable meets the wall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Any axis is allowed. A good one removes the forces you do not know and do not want.",
+    "options": [
+     "Then the pull you want drops out, and the unknown hinge force stays.",
+     "Then both unknown forces stay in the equation.",
+     "Right: the unknown force of the hinge then has no lever arm and drops out.",
+     "That is not on the sign. The hinge force stays in the equation there."
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-15",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person stands still on both feet. Which statements are right? Select all that apply.",
+   "options": [
+    "Moving the feet apart makes it harder to tip the person over",
+    "The center of gravity has to be at a point inside the body",
+    "Leaning forward makes the body heavier on the ground",
+    "The center of gravity lies straight above some point of the base of support"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Balance is about the line straight down from the center of gravity.",
+    "options": [
+     "Right: a wider base lets the center of gravity move farther before it passes the edge.",
+     "Not right: in a deep forward bend it can be in the air in front of the hips.",
+     "Not right: the weight stays the same. The push moves toward the toes.",
+     "Right: otherwise the weight would have a torque that nothing could balance."
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-16",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fold-down shower seat is fixed to a wall. A person of 780 N sits so that the weight acts 0.24 m from the wall. The seat is held by bolts at its top edge and presses on the wall at its lower edge, 0.18 m below the bolts. How hard do the bolts pull the seat toward the wall, in N? Ignore the weight of the seat.",
+   "why": {
+    "correct": "Take torques about the lower edge. The push of the wall there drops out: $F(0.18\\text{ m}) = (780\\text{ N})(0.24\\text{ m})$, so $F = 1040\\text{ N}$. The bolts also carry the 780 N straight up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        780,
+        0.24
+       ]
+      },
+      0.18
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.0415,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        780,
+        1
+       ]
+      },
+      "why": "That is the upward force. The seat also tries to turn away from the wall at the top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          780,
+          0.18
+         ]
+        },
+        0.24
+       ]
+      },
+      "why": "The weight has the longer lever arm, so the bolts must pull harder than the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-static-equilibrium-17",
+   "unit": "statics-elasticity",
+   "topic": "static-equilibrium",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two children sit on a uniform plank that rests on a log at its middle, and it is level and at rest. One child of 300 N sits 1.2 m from the log. The other weighs 240 N. Complete the statement.",
+   "why": {
+    "correct": "Equal steps change the two torques by different amounts, because the weights differ."
+   },
+   "specific": {
+    "frame": "The lighter child sits ___ from the log. If both children move 0.30 m toward the log, the plank ___.",
+    "slots": {
+     "a": {
+      "label": "Distance of the lighter child",
+      "options": [
+       "1.5 m",
+       "0.96 m",
+       "1.2 m"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The lighter child needs the longer lever arm.",
+       "2": "Equal distances balance equal weights."
+      }
+     },
+     "b": {
+      "label": "After both move",
+      "options": [
+       "tips toward the lighter child",
+       "stays level",
+       "tips toward the heavier child"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "300 × 0.90 = 270 and 240 × 1.20 = 288, so the torques no longer match.",
+       "2": "Compare the torques: 270 N·m and 288 N·m."
+      }
+     }
+    },
+    "model": "The lighter child sits 1.5 m from the log. If both children move 0.30 m toward the log, the plank tips toward the lighter child."
+   }
+  }
+ ]
+}

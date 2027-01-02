@@ -1,0 +1,56 @@
+<p>Two slits show that light is a wave. For measuring its wavelength they are a poor tool, because the fringes are wide and fade into each other. The cure is simple: add more slits, thousands of them.</p>
+
+<h2>From two slits to a grating</h2>
+<p>A <b>diffraction grating</b> is a plate with many narrow slits at equal distances. In practice they are fine lines scratched or molded into glass, film or metal. The distance between neighbors is the <b>grating spacing</b> $d$. Makers state the number of lines per millimeter, so you must turn it around:</p>
+<p>$$d = \frac{1\ \text{mm}}{\text{number of lines per mm}}$$</p>
+<p>A grating with 500 lines per millimeter has $d = \frac{1}{500}\ \text{mm} = 0.00200\ \text{mm} = 2.00\ \text{μm}$.</p>
+<p>Look at two neighboring slits. Their waves are in step where the path difference is a whole number of wavelengths. Then the next slit is in step too, and the next, and so on through the whole grating. So the condition is the old one:</p>
+<p>$$d\sin\theta = m\lambda$$</p>
+<p>These sharp beams are the <b>principal maxima</b>, and $m$ is again the order.</p>
+
+<h2>Why the lines get so sharp</h2>
+<p>Move a tiny bit away from the right angle. Two neighbors are still almost in step, and with two slits it is still bright. With 1000 slits it is dark. If neighbors are off by a thousandth of a wavelength, slit 1 and slit 501 are off by half a wavelength and cancel. So do 2 and 502, and all the others. The light survives just where every slit agrees.</p>
+<figure id="fig-sharper" data-fig="diffraction-grating-sharper"><figcaption>Brightness for 2, 5 and 30 slits, worked out by adding the waves. Each curve is drawn to the same height. In truth the lines also get much brighter.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the yellow of a street lamp.</b> Sodium light, λ = 589 nm, falls straight onto a grating with 400 lines per millimeter. Find the angles of all orders.</p>
+<p><b>1. Spacing.</b> $d = \frac{1}{400}\ \text{mm} = 2.50\ \text{μm} = 2500\ \text{nm}$.</p>
+<p><b>2. Highest order.</b> $\frac{d}{\lambda} = \frac{2500}{589} = 4.24$, so $m$ goes up to 4.</p>
+<p><b>3. Angles.</b> $\sin\theta = m(0.2356)$. This gives 13.6°, 28.1°, 45.0° and 70.5°.</p>
+<p><b>4. Look at the steps.</b> They are not equal. The sines grow in equal steps, but the angles do not. The formula $y = \frac{m\lambda L}{d}$ would be badly off here.</p>
+</div>
+
+<h2>White light</h2>
+<p>Each wavelength has its own angle, so a grating sorts light by color. In the straight direction, $m = 0$, all colors are in step, and the light stays white. Then come the spectra, one for each order. Violet is closest to the center and red farthest out. A prism does the opposite.</p>
+<figure id="fig-orders" data-fig="diffraction-grating-orders"><figcaption>Angles calculated for wavelengths from 400 nm to 700 nm. The same spectra appear on the other side of the center.</figcaption></figure>
+<p>Higher orders are spread more widely. They also begin to overlap: violet light of 400 nm in the third order has the same $m\lambda$ as orange light of 600 nm in the second.</p>
+
+<p>You see such spectra every day. The shine of a disc under a lamp is one, and so are the colors around a street lamp seen through a fine curtain. The threads act as a coarse grating.</p>
+
+<h2>Spectrometers</h2>
+<p>A <b>spectrometer</b> spreads light with a grating and records how bright each wavelength is. Chemists use it to find how much of a substance is in a solution. Astronomers use it to find out what stars are made of. A pulse meter on a finger does something simpler, with just two colors.</p>
+<div class="worked">
+<p><b>Worked problem: read a spectrometer.</b> A grating has 1200 lines per millimeter. A flat detector stands 50.0 mm behind it, parallel to it. A line shows up 31.0 mm from the straight direction, in the first order. What is its wavelength?</p>
+<p><b>1. Angle.</b> $\theta = \tan^{-1}\frac{31.0}{50.0} = 31.8°$.</p>
+<p><b>2. Spacing.</b> $d = \frac{1}{1200}\ \text{mm} = 833.3\ \text{nm}$.</p>
+<p><b>3. Wavelength.</b> $\lambda = d\sin\theta = (833.3\ \text{nm})\sin 31.8° = 439\ \text{nm}$, a blue line.</p>
+<p><b>4. Watch the two functions.</b> The place on a flat screen needs the tangent. The path difference needs the sine. At large angles they are not the same.</p>
+</div>
+<p>Crystals are gratings too. Their atoms stand in rows a few tenths of a nanometer apart. That is far too close for visible light, but just right for X-rays, whose wavelengths are about that size. The pattern of X-ray beams tells where the atoms are. Much of what we know about the shapes of proteins was found in this way.</p>
+
+<table class="compare">
+<thead><tr><th></th><th>Prism</th><th>Grating</th></tr></thead>
+<tbody>
+<tr><th>What separates the colors</th><td>index depends on wavelength</td><td>path difference in wavelengths</td></tr>
+<tr><th>Farthest from straight ahead</th><td>violet</td><td>red</td></tr>
+<tr><th>Number of spectra</th><td>one</td><td>one for each order, on both sides</td></tr>
+<tr><th>Angle from wavelength</th><td>needs a table for the glass</td><td><i>d</i> sin θ = <i>m</i>λ</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the number of lines as <i>d</i>.</b> Take 1 over it, and keep track of millimeters.</li>
+<li><b>Using the short formula for small angles.</b> Gratings give large ones.</li>
+<li><b>Listing orders that do not exist.</b> Check $\frac{m\lambda}{d} \le 1$.</li>
+<li><b>Mixing up the total number of lines with the lines per millimeter.</b> The first makes lines sharp. The second sets the angles.</li>
+</ul>

@@ -1,0 +1,72 @@
+{
+ "topic": "uniform-circular-motion",
+ "hook": "A washer in its spin cycle turns 20 times a second. The clothes press against the drum almost 400 times harder than they would just lying on it. The drum turns at a perfectly steady rate, and yet everything on its wall is accelerating, hard, every moment.",
+ "prereq": [
+  {
+   "q": "What is acceleration?",
+   "options": [
+    "The rate of change of velocity",
+    "The rate of change of distance",
+    "A high speed"
+   ],
+   "correct": 0,
+   "why": "Velocity is a vector, so a change of direction counts.",
+   "review": "acceleration"
+  },
+  {
+   "q": "How do you find the change from one velocity to another?",
+   "options": [
+    "Subtract the first vector from the second",
+    "Subtract the smaller speed from the larger",
+    "Add the two speeds"
+   ],
+   "correct": 0,
+   "why": "The change is a vector: final minus initial.",
+   "review": "vector-addition"
+  }
+ ],
+ "figure": {
+  "figure": "uniform-circular-motion-vectors",
+  "caption": "The speed never changes here. The velocity never stops changing."
+ },
+ "chain": [
+  {
+   "cause": "The object moves along the circle",
+   "effect": "its velocity points along the tangent"
+  },
+  {
+   "cause": "The tangent turns",
+   "effect": "the velocity changes direction"
+  },
+  {
+   "cause": "The velocity changes",
+   "effect": "there is an acceleration, toward the center"
+  },
+  {
+   "cause": "Go faster or turn tighter",
+   "effect": "the acceleration grows"
+  }
+ ],
+ "ideas": [
+  "<b>Speed:</b> $v = \\frac{2\\pi r}{T}$, one trip around in one period.",
+  "<b>Centripetal acceleration:</b> $a_c = \\frac{v^2}{r}$, toward the center.",
+  "<b>Same thing with the period:</b> $a_c = \\frac{4\\pi^2 r}{T^2}$. Use it when all points share one rate of turning.",
+  "<b>From rpm:</b> $T = \\frac{60\\text{ s}}{rpm}$.",
+  "If the object is released, it leaves along the tangent."
+ ],
+ "misconception": {
+  "wrong": "A constant speed means no acceleration.",
+  "right": "Acceleration is a change of velocity, and velocity has a direction. On a circle the direction changes at every moment."
+ },
+ "check": [
+  "cph-uniform-circular-motion-1",
+  "cph-uniform-circular-motion-2",
+  "cph-uniform-circular-motion-3",
+  "cph-uniform-circular-motion-5",
+  "cph-uniform-circular-motion-7",
+  "cph-uniform-circular-motion-9",
+  "cph-uniform-circular-motion-13",
+  "cph-uniform-circular-motion-16"
+ ],
+ "summary": "In uniform circular motion the speed is constant and the velocity turns. The acceleration points to the center and has the size v²/r, or 4π²r/T². Use the first form when you know the speed, and the second when you know the period or the rpm."
+}

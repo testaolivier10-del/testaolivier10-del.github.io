@@ -1,0 +1,72 @@
+{
+ "topic": "force-moving-charge",
+ "hook": "On a clear winter night in Alaska, green light ripples across the sky. Charged particles from space have been steered toward the polar regions by the magnetic field of the Earth. The field cannot speed them up or slow them down. All it can do is push them sideways.",
+ "prereq": [
+  {
+   "q": "What does the magnetic field do to a compass needle?",
+   "options": [
+    "It turns the needle along the field",
+    "It pulls the needle toward the equator",
+    "It charges the needle"
+   ],
+   "correct": 0,
+   "why": "A field acts on magnets. Now we ask what it does to a moving charge.",
+   "review": "magnetic-fields"
+  },
+  {
+   "q": "A force acts at right angles to the motion. How much work does it do?",
+   "options": [
+    "None",
+    "<i>Fd</i>",
+    "−<i>Fd</i>"
+   ],
+   "correct": 0,
+   "why": "<i>W</i> = <i>Fd</i> cos 90° = 0.",
+   "review": "work-by-force"
+  }
+ ],
+ "figure": {
+  "figure": "force-moving-charge-hand",
+  "caption": "Make this shape with your own right hand before you read on."
+ },
+ "chain": [
+  {
+   "cause": "A charge sits still in a magnetic field",
+   "effect": "it feels no magnetic force"
+  },
+  {
+   "cause": "The charge moves across the field",
+   "effect": "it is pushed at right angles to both its velocity and the field"
+  },
+  {
+   "cause": "The charge moves faster, or the field is stronger",
+   "effect": "the push grows in proportion"
+  },
+  {
+   "cause": "The push stays at right angles to the motion",
+   "effect": "the path bends, and the speed stays the same"
+  }
+ ],
+ "ideas": [
+  "Size: $F = |q|vB\\sin\\theta$, with θ between <i>v</i> and <i>B</i>. It is largest at 90° and zero along the field.",
+  "Direction: right hand, thumb along <i>v</i>, fingers along <i>B</i>, palm toward <i>F</i>. Reverse it for a negative charge.",
+  "A cross (×) means into the page. A dot (•) means out of the page.",
+  "The magnetic force does no work, so it cannot change the speed.",
+  "With crossed fields, one speed goes straight: $v = \\frac{E}{B}$."
+ ],
+ "misconception": {
+  "wrong": "A magnetic field pushes a charge along its field lines.",
+  "right": "The push is at <i>right angles</i> to the field lines, and there is one just when the charge moves across them."
+ },
+ "check": [
+  "cph-force-moving-charge-1",
+  "cph-force-moving-charge-2",
+  "cph-force-moving-charge-3",
+  "cph-force-moving-charge-4",
+  "cph-force-moving-charge-5",
+  "cph-force-moving-charge-10",
+  "cph-force-moving-charge-11",
+  "cph-force-moving-charge-14"
+ ],
+ "summary": "A magnetic field pushes on a moving charge with a force F = |q|vB sin θ, at right angles to both the velocity and the field. The right hand gives its direction for a positive charge. A negative charge is pushed the other way. Since the force is always sideways, it does no work: it bends the path and leaves the speed alone."
+}

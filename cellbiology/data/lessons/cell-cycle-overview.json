@@ -1,0 +1,72 @@
+{
+ "topic": "cell-cycle-overview",
+ "hook": "Look at a dish of growing cells and only a few in every hundred are dividing. The rest look as if nothing is happening. Finding out what they are doing took labels, lasers and joined cells.",
+ "prereq": [
+  {
+   "q": "When is each stretch of DNA copied in a normal cell cycle?",
+   "options": [
+    "Once, and not again until after division",
+    "Twice, once from each end",
+    "Whenever the cell needs more RNA"
+   ],
+   "correct": 0,
+   "why": "Origins are licensed once and fire once, so each cell ends up with exactly two copies.",
+   "review": "replication-origins"
+  },
+  {
+   "q": "Why is DNA in open chromatin easier to copy and read?",
+   "options": [
+    "Proteins can reach it",
+    "It has a different genetic code",
+    "It holds no nucleosomes at all"
+   ],
+   "correct": 0,
+   "why": "Tight packing blocks access. That is why packing happens at the end, for division.",
+   "review": "chromatin-states"
+  }
+ ],
+ "figure": {
+  "figure": "cell-cycle-overview-ring",
+  "caption": "The ring is drawn to scale. Mitosis is the short red piece."
+ },
+ "chain": [
+  {
+   "cause": "A cell is born with 2C DNA",
+   "effect": "it grows in G1"
+  },
+  {
+   "cause": "Growth factors say divide",
+   "effect": "it enters S and copies each chromosome once"
+  },
+  {
+   "cause": "It now holds 4C DNA",
+   "effect": "it grows and gets ready in G2"
+  },
+  {
+   "cause": "Mitosis shares the copies out",
+   "effect": "two cells with 2C DNA start again"
+  }
+ ],
+ "ideas": [
+  "Order: G1, S, G2, M. Interphase is the first three.",
+  "DNA content: 2C in G1 and G0, rising in S, 4C in G2 and M.",
+  "<b>Mitotic index</b> = cells in mitosis ÷ all cells.",
+  "Rough length of a phase = its share of cells × cycle time. Growing cultures hold extra young cells, so treat it as an estimate.",
+  "EdU marks S phase only. To place the other cells, measure DNA as well."
+ ],
+ "misconception": {
+  "wrong": "A cell that is not in mitosis is resting.",
+  "right": "Most of the work of dividing is done before mitosis. A resting cell is in G0, and it takes an experiment to tell it from a cell in G1."
+ },
+ "check": [
+  "cel-cell-cycle-overview-1",
+  "cel-cell-cycle-overview-2",
+  "cel-cell-cycle-overview-3",
+  "cel-cell-cycle-overview-4",
+  "cel-cell-cycle-overview-6",
+  "cel-cell-cycle-overview-8",
+  "cel-cell-cycle-overview-10",
+  "cel-cell-cycle-overview-11"
+ ],
+ "summary": "The cell cycle is G1, S, G2 and mitosis. DNA doubles in S from 2C to 4C and is shared out in mitosis. Counting cells in each phase gives rough lengths, a pulse of label gives better ones, and resting cells wait in G0 with 2C DNA."
+}

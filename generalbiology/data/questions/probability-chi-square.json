@@ -1,0 +1,737 @@
+{
+ "stimuli": {
+  "probability-chi-square-s1": {
+   "kind": "quantitative",
+   "title": "Hedgehogs without pigment",
+   "text": "In hedgehogs a recessive allele <i>a</i> causes albinism: white spines and pink eyes. Two <i>Aa</i> hedgehogs have a litter. Each young hedgehog has a chance of 1/4 of being albino, whatever its brothers and sisters are.",
+   "invented": true,
+   "table": {
+    "caption": "Chances for each young hedgehog (invented data for practice)",
+    "cols": [
+     "Young hedgehog",
+     "Chance"
+    ],
+    "rows": [
+     [
+      "Albino (<i>aa</i>)",
+      "1/4"
+     ],
+     [
+      "Not albino (<i>AA</i> or <i>Aa</i>)",
+      "3/4"
+     ]
+    ]
+   }
+  },
+  "probability-chi-square-s2": {
+   "kind": "quantitative",
+   "title": "Purple basil, batch 1",
+   "text": "Plants that are <i>Pp</i> for leaf color are self-pollinated. Purple is dominant over green, so 3:1 is expected. A student grows 400 seedlings. (Critical values at the 5% level: 3.84 for 1 degree of freedom, 5.99 for 2, 7.81 for 3.)",
+   "invented": true,
+   "table": {
+    "caption": "Seedlings of batch 1 (invented data for practice)",
+    "cols": [
+     "",
+     "Purple",
+     "Green"
+    ],
+    "rows": [
+     [
+      "Observed",
+      "318",
+      "82"
+     ],
+     [
+      "Expected",
+      "300",
+      "?"
+     ]
+    ]
+   }
+  },
+  "probability-chi-square-s3": {
+   "kind": "quantitative",
+   "title": "Aquarium fish, two traits",
+   "text": "Two <i>LlBb</i> fish have 160 offspring. Long fins (<i>L</i>) and blue color (<i>B</i>) are dominant. The null hypothesis is 9:3:3:1. (Critical values at the 5% level: 3.84 for 1 degree of freedom, 5.99 for 2, 7.81 for 3.)",
+   "invented": true,
+   "table": {
+    "caption": "160 offspring of LlBb × LlBb (invented data for practice)",
+    "cols": [
+     "Phenotype",
+     "Observed",
+     "Expected"
+    ],
+    "rows": [
+     [
+      "Long, blue",
+      "84",
+      "90"
+     ],
+     [
+      "Long, pale",
+      "35",
+      "30"
+     ],
+     [
+      "Short, blue",
+      "28",
+      "30"
+     ],
+     [
+      "Short, pale",
+      "13",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-probability-chi-square-1",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When do you add two chances and when do you multiply them?",
+   "options": [
+    "Add for “either, or” and multiply for “both, and”",
+    "Add for “both, and” and multiply for “either, or”",
+    "Add when chances are small and multiply when they are large",
+    "Add for one gene and multiply for one family"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Multiplying fractions gives a smaller number: “both” is harder than “one of them”.",
+    "options": [
+     "Right: either of two exclusive outcomes adds up, and two outcomes together multiply.",
+     "It is the other way round. Needing both makes something less likely, and multiplying fractions does that.",
+     "The size does not matter. The words of the question do.",
+     "Both rules are used for genes and for families."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-2",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The litter has 3 young. What is the chance that none of them is albino?",
+   "stimulus": "probability-chi-square-s1",
+   "why": {
+    "correct": "All three must be not albino: $\\left(\\frac{3}{4}\\right)^3 = \\frac{27}{64} = 0.42$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.75,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is the chance for one. All three have to be not albino, so multiply three times."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.25,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that they are not <i>all</i> albino."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-3",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that at least one of the 3 is albino?",
+   "stimulus": "probability-chi-square-s1",
+   "why": {
+    "correct": "“At least one” is everything except “none”: $1 - \\frac{27}{64} = \\frac{37}{64} = 0.58$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.25,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "You added 1/4 three times. With 5 young that would pass 1. Subtract the chance of none from 1."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.25,
+        3
+       ]
+      },
+      "why": "That is the chance that all three are albino."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-4",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the chance that exactly one of the 3 is albino. Then give the number.",
+   "stimulus": "probability-chi-square-s1",
+   "why": {
+    "correct": "One order, such as albino first and then two others, has the chance $\\frac{1}{4} \\times \\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{64}$. The albino one can be born first, second or third: $3 \\times \\frac{9}{64} = \\frac{27}{64}$."
+   },
+   "setup": {
+    "answer": "3 * (1/4) * (3/4)^2",
+    "mistakes": [
+     {
+      "expr": "(1/4) * (3/4)^2",
+      "why": "That is the chance of one birth order. There are three orders, so multiply by 3."
+     },
+     {
+      "expr": "3 * (1/4)",
+      "why": "You left out the chance that the other two are not albino."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "binomial",
+      "args": [
+       3,
+       1,
+       0.25
+      ]
+     },
+     "prob": true,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-5",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first two young are albino. What is the chance that the third is albino?",
+   "stimulus": "probability-chi-square-s1",
+   "options": [
+    "Less than 1/4, since two in a row have used up the chance",
+    "More than 1/4, since albino young run in this litter",
+    "1/4, since each birth is independent",
+    "1/64, since three in a row are needed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what is still undecided. Only the third birth is.",
+    "options": [
+     "Gametes have no memory. Each egg and sperm is a fresh draw.",
+     "The parents are <i>Aa</i> × <i>Aa</i> for every birth.",
+     "Right: what happened before does not change the gametes of the next one.",
+     "That is the chance before any birth. Two are already here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-6",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the expected number of green seedlings?",
+   "stimulus": "probability-chi-square-s2",
+   "why": {
+    "correct": "One quarter of 400 is 100. As a check, $300 + 100 = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      400,
+      [
+       3,
+       1
+      ],
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 82,
+      "why": "That is the observed number. The expected one comes from the ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        3
+       ]
+      },
+      "why": "The ratio 3:1 has 4 parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-7",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is chi-square for this batch?",
+   "stimulus": "probability-chi-square-s2",
+   "why": {
+    "correct": "$\\frac{(318-300)^2}{300} + \\frac{(82-100)^2}{100} = 1.08 + 3.24 = 4.32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       318,
+       82
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiTerm",
+       "args": [
+        318,
+        300
+       ]
+      },
+      "why": "That is the purple class alone. Add the green class."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          18,
+          300
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          18,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "You did not square the gaps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-8",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the student conclude at the 5% level?",
+   "stimulus": "probability-chi-square-s2",
+   "options": [
+    "Fail to reject 3:1, since 4.32 is below 7.81",
+    "Reject 3:1, since 4.32 is above 3.84",
+    "Reject 3:1, since 318 is not equal to 300",
+    "Fail to reject 3:1, since 318 to 82 looks close to 3 to 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare with the value for the right number of degrees of freedom.",
+    "options": [
+     "7.81 is for 3 degrees of freedom. Two classes give 1.",
+     "Right: with 1 degree of freedom, a gap this big would come up by chance less than 5% of the time.",
+     "A gap is normal. The test asks if it is too large for chance.",
+     "Looking is not a test. The calculation gives 4.32."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-9",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is a sensible next step?",
+   "stimulus": "probability-chi-square-s2",
+   "options": [
+    "Discard the batch, since its result was rejected",
+    "Conclude that leaf color is not inherited in this plant",
+    "Change the expected ratio to 318:82 and test again",
+    "Grow a new batch and look for a cause, such as poor sprouting of green seeds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test can show that a simple explanation fits poorly. Finding the reason takes new evidence.",
+    "options": [
+     "Data are not thrown away because they do not fit.",
+     "The test speaks about the 3:1 ratio. It does not say that genes play no part.",
+     "A ratio taken from the data will fit those data. That shows nothing.",
+     "Right: rejection says that 3:1 fits badly. It does not say why."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-10",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is chi-square? Work out the missing expected number first.",
+   "stimulus": "probability-chi-square-s3",
+   "why": {
+    "correct": "The last class expects 10. $\\frac{36}{90} + \\frac{25}{30} + \\frac{4}{30} + \\frac{9}{10} = 0.40 + 0.83 + 0.13 + 0.90 = 2.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       84,
+       35,
+       28,
+       13
+      ],
+      [
+       9,
+       3,
+       3,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         84,
+         35,
+         28,
+         13
+        ],
+        [
+         1,
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "You expected 40 in each class. The ratio is 9:3:3:1."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.4,
+        {
+         "fn": "div",
+         "args": [
+          25,
+          30
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          4,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "You left out the class of short, pale fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-11",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom does this test have?",
+   "stimulus": "probability-chi-square-s3",
+   "why": {
+    "correct": "Four classes minus 1 is 3. Once three counts and the total are known, the fourth is fixed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Subtract 1 from the number of classes."
+     },
+     {
+      "value": 159,
+      "why": "The number of fish does not set the degrees of freedom. The number of classes does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-12",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion is right?",
+   "stimulus": "probability-chi-square-s3",
+   "options": [
+    "The data are consistent with 9:3:3:1",
+    "The data prove that the two genes assort independently",
+    "The data show that 9:3:3:1 is wrong",
+    "The data have a 95% chance of being correct"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Failing to reject means “no conflict found”. It does not mean “proved”.",
+    "options": [
+     "Right: 2.27 is well below 7.81, so the gaps are no larger than chance often gives.",
+     "A good fit supports the idea. Other ratios could fit these counts too.",
+     "That would need a value above 7.81.",
+     "The 5% level describes the test. It is not the chance that data are right."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-13",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "A cross gives a p-value of 0.30 against a 3:1 ratio. What does 0.30 mean?",
+   "options": [
+    "There is a 30% chance that the 3:1 ratio is true",
+    "There is a 30% chance that the student made a mistake",
+    "If 3:1 is true, a gap this large or larger comes up 30% of the time",
+    "Thirty percent of the offspring do not fit the ratio"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read it as “if the null hypothesis is true, then”.",
+    "options": [
+     "The p-value starts by assuming the ratio is true. It cannot be the chance of that.",
+     "The number says nothing about mistakes in the work.",
+     "Right: it is a chance for data, worked out as if the ratio holds.",
+     "It is not a share of the offspring."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-14",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A class counts 33 plants with the dominant trait and 7 with the recessive one. Chi-square against 3:1 is 1.2. Another class counts ten times as many and gets the same proportions, 330 and 70. What is its chi-square?",
+   "options": [
+    "Still 1.2, since the proportions are the same",
+    "12, ten times as large",
+    "0.12, ten times smaller",
+    "120, a hundred times as large"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why chi-square needs counts, not percents: the size of the sample matters.",
+    "options": [
+     "Try it: the gaps are 30, so 900/300 + 900/100 is 3 + 9.",
+     "Right: each gap is 10 times larger, and squared over 10 times the expected count that is 10 times.",
+     "Larger counts make the same share of error harder to blame on chance, not easier.",
+     "Squaring gives 100 times, but the expected count you divide by is 10 times larger."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-15",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the steps of the test.",
+   "why": {
+    "correct": "Large gaps give a large chi-square."
+   },
+   "specific": {
+    "frame": "The ___ says that the offspring follow the ratio. If chi-square is ___ the critical value, you reject it. If not, you ___ it.",
+    "slots": {
+     "a": {
+      "label": "The claim tested",
+      "options": [
+       "null hypothesis",
+       "critical value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a number from a table."
+      }
+     },
+     "b": {
+      "label": "Reject when",
+      "options": [
+       "above",
+       "below"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A small chi-square means small gaps, which chance can explain."
+      }
+     },
+     "c": {
+      "label": "Otherwise",
+      "options": [
+       "fail to reject",
+       "prove"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A test can fail to find a conflict. It cannot prove a ratio."
+      }
+     }
+    },
+    "model": "The null hypothesis says that the offspring follow the ratio. If chi-square is above the critical value, you reject it. If not, you fail to reject it."
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-16",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Parents <i>Rr</i> and <i>Rr</i> have a child. For which questions do you add two chances? Select all that apply.",
+   "options": [
+    "The chance that the child is <i>rr</i>",
+    "The chance that the child is <i>Rr</i>",
+    "The chance that two children in a row are <i>rr</i>",
+    "The chance that a child is <i>rr</i> and a girl"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Two different ways to the same result: add.",
+    "options": [
+     "Multiply: it needs <i>r</i> from one parent and <i>r</i> from the other.",
+     "Right: <i>R</i> from the mother with <i>r</i> from the father, or the reverse. Add 1/4 and 1/4.",
+     "Multiply: the first and the second both have to be <i>rr</i>.",
+     "Multiply: both must be true."
+    ]
+   }
+  },
+  {
+   "id": "gbi-probability-chi-square-17",
+   "unit": "meiosis-mendel",
+   "topic": "probability-chi-square",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are mistakes when doing a chi-square test on a cross? Select all that apply.",
+   "options": [
+    "Using percents in place of counts",
+    "Dividing each squared gap by the expected count",
+    "Taking the number of classes minus 1 as degrees of freedom",
+    "Dividing each squared gap by the observed count"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Counts in, expected count below the line.",
+    "options": [
+     "A mistake: 60% of 10 plants and 60% of 1,000 plants are very different evidence.",
+     "Correct as it is: that is the formula.",
+     "Correct as it is for a fixed ratio.",
+     "A mistake: the formula divides by the expected count."
+    ]
+   }
+  }
+ ]
+}

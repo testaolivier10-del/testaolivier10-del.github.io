@@ -1,0 +1,71 @@
+{
+ "topic": "correlation-coefficient-r",
+ "hook": "Wide bromeliads hold more kinds of animals in their water than narrow ones. You can see it in the graph. But how tight is the pattern? One number can say it, and the same number can also hide a pattern completely.",
+ "prereq": [
+  {
+   "q": "In a scatter plot, what does each point stand for?",
+   "options": [
+    "One unit with two measurements",
+    "The mean of one group",
+    "One variable with all its values"
+   ],
+   "correct": 0,
+   "why": "Each unit gives one value for each axis.",
+   "review": "two-variable-graphs"
+  },
+  {
+   "q": "A value has a <i>z</i>-score of −2. Where does it lie?",
+   "options": [
+    "2 standard deviations below the mean",
+    "2 units below the median",
+    "At the 2nd percentile"
+   ],
+   "correct": 0,
+   "why": "A z-score counts standard deviations from the mean.",
+   "review": "z-scores-normal-areas"
+  }
+ ],
+ "figure": {
+  "figure": "correlation-products",
+  "caption": "Points that are high on both variables, or low on both, push the sum up."
+ },
+ "chain": [
+  {
+   "cause": "Each unit lies above or below the mean on both variables",
+   "effect": "multiply its two deviations"
+  },
+  {
+   "cause": "Pairs on the same side give positive products, mixed pairs give negative ones",
+   "effect": "the sum shows the direction"
+  },
+  {
+   "cause": "The sum depends on the units",
+   "effect": "divide by both spreads to remove them"
+  },
+  {
+   "cause": "What is left lies between −1 and 1",
+   "effect": "its distance from 0 tells how close the points are to a line"
+  }
+ ],
+ "ideas": [
+  "$r = \\frac{\\sum (x - \\bar{x})(y - \\bar{y})}{\\sqrt{\\sum (x - \\bar{x})^2 \\sum (y - \\bar{y})^2}}$, or the covariance divided by $s_x s_y$.",
+  "Sign: direction. Distance from 0: closeness to a straight line.",
+  "<i>r</i> has no units. It does not change with units or when the axes are swapped.",
+  "It sees only straight lines, so plot the data first."
+ ],
+ "misconception": {
+  "wrong": "If <i>r</i> is near 0, the two variables are not related.",
+  "right": "It means that there is no <i>linear</i> pattern. A strong curve can give 0. Look at the scatter plot."
+ },
+ "check": [
+  "bst-correlation-coefficient-r-2",
+  "bst-correlation-coefficient-r-3",
+  "bst-correlation-coefficient-r-4",
+  "bst-correlation-coefficient-r-5",
+  "bst-correlation-coefficient-r-8",
+  "bst-correlation-coefficient-r-11",
+  "bst-correlation-coefficient-r-13",
+  "bst-correlation-coefficient-r-15"
+ ],
+ "summary": "The correlation coefficient <i>r</i> runs from −1 to 1. It tells the direction of a linear pattern and how closely the points follow it. It has no units and does not depend on which variable is on which axis. It cannot see curves and it does not show a cause."
+}

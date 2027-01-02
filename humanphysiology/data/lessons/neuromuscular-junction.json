@@ -1,0 +1,71 @@
+{
+ "topic": "neuromuscular-junction",
+ "hook": "Hunters in the Amazon once tipped their darts with curare. The animal stayed awake and its heart went on beating, but not one muscle would move. The nerves fired, the muscles were healthy, and the message was lost in a gap far thinner than a hair.",
+ "prereq": [
+  {
+   "q": "What makes vesicles in an axon terminal fuse?",
+   "options": [
+    "Ca²⁺ that enters through voltage-gated channels",
+    "Na⁺ that enters through voltage-gated channels",
+    "Transmitter in the cleft"
+   ],
+   "correct": 0,
+   "why": "Calcium binds the sensor on the vesicle.",
+   "review": "synaptic-transmission"
+  },
+  {
+   "q": "A drug competes with a transmitter for a receptor. What can overcome it?",
+   "options": [
+    "More transmitter",
+    "Less transmitter",
+    "More of the drug"
+   ],
+   "correct": 0,
+   "why": "Competitive antagonism can be overcome by more agonist.",
+   "review": "receptors-dose-response"
+  }
+ ],
+ "figure": {
+  "figure": "neuromuscular-junction-margin",
+  "caption": "The margin between the green peak and threshold is what keeps you strong."
+ },
+ "chain": [
+  {
+   "cause": "An action potential reaches the axon terminal",
+   "effect": "Ca<sup>2+</sup> enters and vesicles release acetylcholine"
+  },
+  {
+   "cause": "Acetylcholine opens nicotinic receptors",
+   "effect": "Na<sup>+</sup> enters: a large end-plate potential"
+  },
+  {
+   "cause": "The membrane beside the end plate reaches threshold",
+   "effect": "an action potential runs along the fiber both ways"
+  },
+  {
+   "cause": "Acetylcholinesterase splits the transmitter",
+   "effect": "the end plate is ready for the next impulse"
+  }
+ ],
+ "ideas": [
+  "One nerve impulse, one muscle action potential.",
+  "Safety factor = end-plate potential / depolarization needed.",
+  "<b>Myasthenia gravis:</b> too few receptors, weaker with use. <b>Lambert-Eaton:</b> too little release, briefly stronger with use.",
+  "Block the receptor, the release or the breakdown, and the muscle fails each time in its own way."
+ ],
+ "misconception": {
+  "wrong": "A weaker end-plate potential gives a weaker contraction of the fiber.",
+  "right": "Above threshold the fiber fires fully. Below it, the fiber does not fire at all."
+ },
+ "check": [
+  "hph-neuromuscular-junction-1",
+  "hph-neuromuscular-junction-2",
+  "hph-neuromuscular-junction-3",
+  "hph-neuromuscular-junction-5",
+  "hph-neuromuscular-junction-7",
+  "hph-neuromuscular-junction-9",
+  "hph-neuromuscular-junction-12",
+  "hph-neuromuscular-junction-13"
+ ],
+ "summary": "At the neuromuscular junction one nerve impulse releases enough acetylcholine for an end-plate potential well above threshold. The muscle fiber then fires an action potential of its own. Acetylcholinesterase ends the signal within about a millisecond. Curare, myasthenia gravis and Lambert-Eaton syndrome all eat away the safety margin, at different steps."
+}

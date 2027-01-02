@@ -1,0 +1,71 @@
+{
+ "topic": "categories-ancova",
+ "hook": "Island geckos have longer jaws than mainland geckos: 3.1 mm longer on average. But island geckos are also bigger. Is there anything special about their jaws, or do big geckos simply have big jaws?",
+ "prereq": [
+  {
+   "q": "In a multiple regression, what does a partial slope tell you?",
+   "options": [
+    "The change in the prediction for one more unit while the other variables stay the same",
+    "The share of the variation that the variable explains",
+    "The slope you would get with that variable alone"
+   ],
+   "correct": 0,
+   "why": "Each slope is read with the others held constant.",
+   "review": "multiple-regression"
+  },
+  {
+   "q": "In a two-way ANOVA, what does an interaction mean?",
+   "options": [
+    "The effect of one factor depends on the level of the other",
+    "Both factors have an effect",
+    "The two factors are associated"
+   ],
+   "correct": 0,
+   "why": "With an interaction, there is no single effect to report.",
+   "review": "interaction-effects"
+  }
+ ],
+ "figure": {
+  "figure": "ancova-gecko-jaws",
+  "caption": "The gap between parallel lines compares geckos of equal length."
+ },
+ "chain": [
+  {
+   "cause": "Give a category the value 1 or 0",
+   "effect": "it can enter a regression equation"
+  },
+  {
+   "cause": "The coefficient of an indicator",
+   "effect": "is the difference from the reference level"
+  },
+  {
+   "cause": "Add a numerical covariate",
+   "effect": "groups are compared at equal values of the covariate"
+  },
+  {
+   "cause": "Add the product of indicator and covariate",
+   "effect": "each group gets its own slope, and you can test whether the lines are parallel"
+  }
+ ],
+ "ideas": [
+  "A category with <i>c</i> levels needs <i>c</i> − 1 indicators.",
+  "Intercept = reference level. Each coefficient = difference from it.",
+  "ANCOVA = groups + a numerical covariate, with parallel lines.",
+  "Check for different slopes before you report one adjusted difference."
+ ],
+ "misconception": {
+  "wrong": "The coefficient of an indicator is the mean of that group.",
+  "right": "It is the difference between that group and the reference level. Add the intercept to get the mean."
+ },
+ "check": [
+  "bst-categories-ancova-1",
+  "bst-categories-ancova-2",
+  "bst-categories-ancova-3",
+  "bst-categories-ancova-5",
+  "bst-categories-ancova-6",
+  "bst-categories-ancova-9",
+  "bst-categories-ancova-11",
+  "bst-categories-ancova-13"
+ ],
+ "summary": "Categories enter a regression as indicator variables, each compared with a reference level. With nothing else in the model this is one-way ANOVA. Add a numerical covariate and it is ANCOVA: the groups are compared at the same value of the covariate, which removes a difference in size or sharpens a trial. It works if the lines are about parallel."
+}

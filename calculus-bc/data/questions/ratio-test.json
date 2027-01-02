@@ -484,6 +484,35 @@
      "The condition is $\\frac{c}{3} < 1$, which gives $c < 3$. For example, $c = 2$ gives the limit $\\frac{2}{3} < 1$, and the series converges."
     ]
    }
+  },
+  {
+   "id": "cbc-ratio-test-17",
+   "type": "multi",
+   "unit": "unit-10",
+   "topic": "ratio-test",
+   "practice": "3.D",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which of these series is the ratio test inconclusive? Select all that apply.",
+   "options": [
+    "$\\sum \\frac{1}{n^3}$",
+    "$\\sum \\frac{n^2}{n^3 + 1}$",
+    "$\\sum \\frac{n^4}{2^n}$",
+    "$\\sum \\frac{5^n}{n!}$"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "When the terms are built only from powers of $n$, the ratio approaches 1 and the test says nothing. Use a $p$-series or a comparison instead. Factorials and exponentials are where the ratio test works.",
+    "options": [
+     "The ratio $\\frac{n^3}{(n+1)^3} \\to 1$.",
+     "Any ratio of powers of $n$ approaches 1.",
+     "The ratio approaches $\\frac{1}{2}$, so the series converges.",
+     "The ratio is $\\frac{5}{n + 1} \\to 0$, so the series converges."
+    ]
+   }
   }
  ]
 }

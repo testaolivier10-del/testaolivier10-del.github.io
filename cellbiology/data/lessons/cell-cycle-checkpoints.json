@@ -1,0 +1,72 @@
+{
+ "topic": "cell-cycle-checkpoints",
+ "hook": "Some yeast are killed by X-rays that others survive. One such strain could repair its DNA perfectly well. What it could not do was stop. Held still for four hours by a drug, many of its cells lived.",
+ "prereq": [
+  {
+   "q": "What does CDK1 need before a cell can enter mitosis?",
+   "options": [
+    "Cyclin B bound and the blocking phosphate removed",
+    "More copies of its own gene",
+    "A growth factor bound to it"
+   ],
+   "correct": 0,
+   "why": "Checkpoints work by keeping one of these from happening.",
+   "review": "cyclins-cdks"
+  },
+  {
+   "q": "Why is a double-strand break more dangerous than a break in one strand?",
+   "options": [
+    "No intact strand holds the ends together",
+    "It changes the genetic code",
+    "It can only happen in S phase"
+   ],
+   "correct": 0,
+   "why": "If the cell divides before it is mended, a piece can be lost.",
+   "review": "homologous-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "cell-cycle-checkpoints-yeast",
+  "caption": "Same damage, same repair enzymes. One strain waits."
+ },
+ "chain": [
+  {
+   "cause": "A chromosome breaks",
+   "effect": "ATM is switched on and phosphorylates p53"
+  },
+  {
+   "cause": "p53 is no longer destroyed quickly",
+   "effect": "it builds up and turns on the p21 gene"
+  },
+  {
+   "cause": "p21 binds cyclin-CDK pairs",
+   "effect": "Rb keeps holding E2F and the cell waits in G1"
+  },
+  {
+   "cause": "The break is repaired",
+   "effect": "p53 falls again and the cycle goes on"
+  }
+ ],
+ "ideas": [
+  "<b>Restriction point:</b> late G1. After it, growth factors are no longer needed.",
+  "<b>DNA damage:</b> ATM, then p53, then p21, then no CDK activity. In G2 the cell keeps the blocking phosphate on CDK1.",
+  "<b>Spindle assembly checkpoint:</b> no attachment, no APC/C, no exit.",
+  "Losing a checkpoint shows up when something goes wrong.",
+  "Test for a checkpoint: does a delay from outside rescue the mutant?"
+ ],
+ "misconception": {
+  "wrong": "Checkpoints repair the damage they find.",
+  "right": "They only stop the cycle. Other proteins do the repair, and the wait gives them time."
+ },
+ "check": [
+  "cel-cell-cycle-checkpoints-1",
+  "cel-cell-cycle-checkpoints-2",
+  "cel-cell-cycle-checkpoints-3",
+  "cel-cell-cycle-checkpoints-5",
+  "cel-cell-cycle-checkpoints-6",
+  "cel-cell-cycle-checkpoints-9",
+  "cel-cell-cycle-checkpoints-10",
+  "cel-cell-cycle-checkpoints-15"
+ ],
+ "summary": "Checkpoints hold the cycle until a condition is met. Growth factors take a cell past the restriction point, ATM, p53 and p21 stop a cell with broken DNA, and the spindle assembly checkpoint waits for the last chromosome. Mutants that fail to wait show what each one is for."
+}

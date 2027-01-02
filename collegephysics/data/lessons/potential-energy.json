@@ -1,0 +1,72 @@
+{
+ "topic": "potential-energy",
+ "hook": "A kangaroo can hop for miles and use hardly more food energy when it speeds up. Its secret is in its heels. Long tendons stretch as it lands, hold the energy for an instant and hand most of it back. Nothing moves in a stretched tendon, and yet the energy is there.",
+ "prereq": [
+  {
+   "q": "A person lifts a 10 N book by 2 m at a steady speed. How much work does the lifting force do?",
+   "options": [
+    "20 J",
+    "−20 J",
+    "5 J"
+   ],
+   "correct": 0,
+   "why": "Force and motion point the same way: (10 N)(2 m) = 20 J.",
+   "review": "work-by-force"
+  },
+  {
+   "q": "How do you find the work of a force that grows evenly from 0 to 100 N over 0.2 m?",
+   "options": [
+    "Area of a triangle: 10 J",
+    "Area of a rectangle: 20 J",
+    "100 N ÷ 0.2 m = 500 J"
+   ],
+   "correct": 0,
+   "why": "The area under the graph is ½(0.2 m)(100 N).",
+   "review": "work-by-force"
+  }
+ ],
+ "figure": {
+  "figure": "potential-energy-springs",
+  "caption": "The force points back toward the natural length. The energy is positive either way."
+ },
+ "chain": [
+  {
+   "cause": "You raise an object",
+   "effect": "you do work against gravity, and mgh is stored"
+  },
+  {
+   "cause": "You stretch or squeeze a spring",
+   "effect": "you do work against it, and ½kx² is stored"
+  },
+  {
+   "cause": "The object comes back, by any path",
+   "effect": "the force gives the same work back"
+  },
+  {
+   "cause": "The force is friction",
+   "effect": "nothing is stored"
+  }
+ ],
+ "ideas": [
+  "<b>Near the ground:</b> $U = mgh$, from any zero level you choose. Only changes matter.",
+  "<b>Spring force:</b> $F = kx$, toward the natural length (Hooke's law).",
+  "<b>Spring energy:</b> $U = \\frac{1}{2}kx^2$, the triangle under the force graph.",
+  "<b>Conservative force:</b> its work does not depend on the path, and $W = -\\Delta U$.",
+  "From $x_1$ to $x_2$, use $\\frac{1}{2}k(x_2^2 - x_1^2)$. Square first, then subtract."
+ ],
+ "misconception": {
+  "wrong": "A longer path up a hill stores more potential energy.",
+  "right": "mgh depends on the height alone. A longer path may tire you more, but gravity counts only the climb."
+ },
+ "check": [
+  "cph-potential-energy-2",
+  "cph-potential-energy-3",
+  "cph-potential-energy-4",
+  "cph-potential-energy-6",
+  "cph-potential-energy-7",
+  "cph-potential-energy-8",
+  "cph-potential-energy-14",
+  "cph-potential-energy-17"
+ ],
+ "summary": "Potential energy is stored in the arrangement of a system. Near the ground it is mgh, and in a spring it is ½kx². Both belong to conservative forces, whose work depends only on the start and the end. Friction has none."
+}

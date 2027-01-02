@@ -1,0 +1,71 @@
+{
+ "topic": "planning-sample-size",
+ "hook": "You have money for 30 patients. Is that enough? If you ask this after the study, it is too late. If you ask before, one line of algebra gives the answer.",
+ "prereq": [
+  {
+   "q": "What does a power of 0.80 mean?",
+   "options": [
+    "If the stated effect is real, 80% of such studies would find it",
+    "The effect is real with a chance of 80%",
+    "80% of the patients respond"
+   ],
+   "correct": 0,
+   "why": "Power is worked out by taking the effect as real.",
+   "review": "statistical-power"
+  },
+  {
+   "q": "What is the minimal important difference?",
+   "options": [
+    "The smallest change that people in the field agree is worth having",
+    "The smallest difference in the data",
+    "The smallest p-value that counts"
+   ],
+   "correct": 0,
+   "why": "It is chosen before the data are seen.",
+   "review": "effect-size-practical"
+  }
+ ],
+ "figure": {
+  "figure": "planning-power-curves",
+  "caption": "The smaller the true difference, the more people it takes to see it. SD = 12."
+ },
+ "chain": [
+  {
+   "cause": "You name the smallest difference that would matter",
+   "effect": "the study has a target"
+  },
+  {
+   "cause": "You take the scatter from earlier data",
+   "effect": "you know how blurred the target will look"
+  },
+  {
+   "cause": "You choose α and the power",
+   "effect": "you know how sure you want to be"
+  },
+  {
+   "cause": "These fix the sample size",
+   "effect": "the study is neither too small to answer nor larger than needed"
+  }
+ ],
+ "ideas": [
+  "Two groups: $n = 2 \\left(\\frac{(z_{\\alpha/2} + z_{\\beta}) \\sigma}{\\delta}\\right)^2$ <i>per group</i>. For α = 0.05 and power 0.80 the z-values add up to 2.80.",
+  "Half the difference needs four times the units.",
+  "Always round up, and then add people for dropouts: divide by the share who will finish.",
+  "If n is fixed, turn the formula around and ask which difference you could find."
+ ],
+ "misconception": {
+  "wrong": "A larger expected effect in the plan is always fine, since it needs fewer people.",
+  "right": "If you plan for a larger effect than the one that matters, the study will be too small to see the one that does."
+ },
+ "check": [
+  "bst-planning-sample-size-1",
+  "bst-planning-sample-size-2",
+  "bst-planning-sample-size-3",
+  "bst-planning-sample-size-5",
+  "bst-planning-sample-size-6",
+  "bst-planning-sample-size-8",
+  "bst-planning-sample-size-11",
+  "bst-planning-sample-size-13"
+ ],
+ "summary": "Before a study, choose the smallest difference that matters, a likely standard deviation, α and the power. For two groups, $n = 2 \\left(\\frac{2.80 \\, \\sigma}{\\delta}\\right)^2$ per group gives a power of 0.80 at α = 0.05, two-sided. Round up, and enroll extra people for dropouts."
+}

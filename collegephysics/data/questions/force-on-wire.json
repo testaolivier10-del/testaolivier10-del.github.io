@@ -1,0 +1,925 @@
+{
+ "stimuli": {
+  "force-on-wire-s1": {
+   "kind": "quantitative",
+   "title": "A magnet on a kitchen scale",
+   "text": "A horseshoe magnet stands on a sensitive scale. A stiff wire, held by a separate stand, crosses the gap of the magnet at right angles to the field. The part of the wire in the field is 4.0 cm long. The scale shows how the force on the magnet changes with the current.",
+   "invented": true,
+   "table": {
+    "caption": "A magnet on a kitchen scale (invented data for practice)",
+    "cols": [
+     "Current (A)",
+     "Change in the reading (mN)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1.0",
+      "14"
+     ],
+     [
+      "2.0",
+      "28"
+     ],
+     [
+      "3.0",
+      "42"
+     ]
+    ]
+   }
+  },
+  "force-on-wire-s2": {
+   "kind": "visual",
+   "title": "The coil of a small motor",
+   "text": "A toy motor has a flat coil of 50 turns, 3.0 cm by 4.0 cm, that carries 0.80 A. The field of its magnet is 0.25 T. The figure shows such a coil from one end, at three angles.",
+   "invented": true,
+   "figure": "force-on-wire-loop"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-force-on-wire-1",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a magnetic field push on a wire that carries a current?",
+   "options": [
+    "It pushes on the net charge that the current gives the wire",
+    "The current turns the wire into a piece of iron",
+    "It pushes on the charges that move in the wire",
+    "The battery pushes the wire through its two ends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A current is charge in motion, so <i>F</i> = |<i>q</i>|<i>vB</i> sin θ applies to every charge carrier.",
+    "options": [
+     "The wire stays neutral. As much charge leaves as enters.",
+     "A copper wire is pushed too, and it stays copper.",
+     "Right: they push on the wire in turn. The force on the wire is the sum of the forces on its moving charges.",
+     "The battery drives the charge. The force comes from the field."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-2",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the field in the gap, in T?",
+   "stimulus": "force-on-wire-s1",
+   "why": {
+    "correct": "The magnet pushes on the wire with $F = BIL$, and the wire pushes back equally on the magnet. So $B = \\frac{F}{IL} = \\frac{0.042\\ \\text{N}}{(3.0\\ \\text{A})(0.040\\ \\text{m})} = 0.35$ T."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.042,
+      {
+       "fn": "mul",
+       "args": [
+        3.0,
+        0.04
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "T",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.042,
+        {
+         "fn": "mul",
+         "args": [
+          3.0,
+          4.0
+         ]
+        }
+       ]
+      },
+      "why": "The length is 0.040 m. Change centimeters to meters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.042,
+        3.0
+       ]
+      },
+      "why": "That is the force for each ampere. Divide by the length as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-3",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What change in the reading do you expect at 5.0 A, in mN?",
+   "stimulus": "force-on-wire-s1",
+   "why": {
+    "correct": "The force is proportional to the current: $(14\\ \\text{mN/A})(5.0\\ \\text{A}) = 70$ mN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "mN",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "That is the value at 4.0 A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-4",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The wire is turned in the level plane until it makes an angle of 30° with the field. The same 4.0 cm of it is still in the field. What is the change at 2.0 A, in mN?",
+   "stimulus": "force-on-wire-s1",
+   "why": {
+    "correct": "$F = BIL\\sin\\theta$. At 90° it was 28 mN. At 30° it is $(28\\ \\text{mN})(0.50) = 14$ mN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      28,
+      {
+       "fn": "sin",
+       "args": [
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mN",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28,
+        {
+         "fn": "cos",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "The angle is between the wire and the field, and the force goes with its sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-5",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the wire at right angles again, the reading rises when the current is switched on. What happens if the current is reversed?",
+   "stimulus": "force-on-wire-s1",
+   "options": [
+    "The reading rises by the same amount",
+    "The reading falls by the same amount",
+    "The reading does not change",
+    "The reading rises by twice the amount"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reverse the current or the field, and the force reverses. Reverse both, and it stays.",
+    "options": [
+     "That would be so if both the current and the field were reversed.",
+     "Right: the force on the wire turns around, and so does the push back on the magnet.",
+     "A current in either direction is pushed.",
+     "The size of the force depends on the size of the current, which is the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-6",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the magnetic moment of the coil, in A·m²?",
+   "stimulus": "force-on-wire-s2",
+   "why": {
+    "correct": "$NIA = (50)(0.80\\ \\text{A})(0.030\\ \\text{m})(0.040\\ \\text{m}) = 0.048$ A·m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          0.8
+         ]
+        },
+        0.03
+       ]
+      },
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "A·m²",
+    "units": [
+     "A m^2",
+     "A m²"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          0.03
+         ]
+        },
+        0.04
+       ]
+      },
+      "why": "Each of the 50 turns adds its own part."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            50,
+            0.8
+           ]
+          },
+          3.0
+         ]
+        },
+        4.0
+       ]
+      },
+      "why": "Change the sides to meters first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-7",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest torque on the coil, in N·m?",
+   "stimulus": "force-on-wire-s2",
+   "why": {
+    "correct": "With the coil along the field, sin θ = 1: $\\tau = NIAB = (0.048\\ \\text{A·m²})(0.25\\ \\text{T}) = 0.012$ N·m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            50,
+            0.8
+           ]
+          },
+          0.03
+         ]
+        },
+        0.04
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "units": [
+     "N m",
+     "Nm",
+     "newton meters"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.8,
+            0.03
+           ]
+          },
+          0.04
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "That is the torque on one turn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-8",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The coil has turned so that its plane makes an angle of 30° with the field. What is the torque now, in N·m?",
+   "stimulus": "force-on-wire-s2",
+   "why": {
+    "correct": "The angle in the equation is between the field and the line at right angles to the coil: $90^{\\circ} - 30^{\\circ} = 60^{\\circ}$. $\\tau = (0.012\\ \\text{N·m})\\sin 60^{\\circ} = 0.010$ N·m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.012,
+      {
+       "fn": "sin",
+       "args": [
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.045,
+    "unit": "N·m",
+    "units": [
+     "N m",
+     "Nm",
+     "newton meters"
+    ],
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.012,
+        {
+         "fn": "sin",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "30° is the angle to the plane of the coil. The equation needs the angle to the line at right angles to it, 60°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-9",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the position on the right of the figure the torque is zero. Why?",
+   "stimulus": "force-on-wire-s2",
+   "options": [
+    "The field no longer pushes on the two sides",
+    "The current has stopped at that moment",
+    "The two forces now point the same way",
+    "The two forces act along one line"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Torque needs a lever arm. A real motor coasts through this position.",
+    "options": [
+     "Each side still cuts straight across the field, so the push is as large as ever.",
+     "The current flows as before.",
+     "They are still opposite. Just their lines of action have come together.",
+     "Right: they stretch the coil, but they have no lever arm."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-10",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wire carries a current to the right across a field that points out of the page. Which way is the wire pushed?",
+   "options": [
+    "Toward the top of the page",
+    "Out of the page",
+    "Down the page",
+    "To the right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a current the thumb points along the current. No sign to reverse, since current is defined for positive charge.",
+    "options": [
+     "That is the push in a field into the page.",
+     "The force is at right angles to the field.",
+     "Right: thumb right, fingers toward you, and the palm faces down.",
+     "The force is at right angles to the wire."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-11",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A power line carries 1200 A. One span is 90 m long and makes an angle of 60° with the Earth’s field of 50 μT. How large is the magnetic force on the span, in N?",
+   "why": {
+    "correct": "$F = BIL\\sin\\theta = (50 \\times 10^{-6}\\ \\text{T})(1200\\ \\text{A})(90\\ \\text{m})(0.866) = 4.7$ N. The span weighs over a thousand newtons, so you would not notice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1200,
+          90
+         ]
+        },
+        5e-05
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1200,
+            90
+           ]
+          },
+          5e-05
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          60
+         ]
+        }
+       ]
+      },
+      "why": "Use the sine of the angle between the wire and the field."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1200,
+          90
+         ]
+        },
+        5e-05
+       ]
+      },
+      "why": "The wire is not at right angles to the field. Include sin 60°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-12",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A stiff horizontal wire, 0.20 m long with a mass of 5.0 g, lies across a horizontal field of 0.50 T. What current makes the field carry its whole weight, in A?",
+   "why": {
+    "correct": "The upward force must equal the weight: $BIL = mg$. $I = \\frac{mg}{BL} = \\frac{(0.0050\\ \\text{kg})(9.80\\ \\text{m/s}^2)}{(0.50\\ \\text{T})(0.20\\ \\text{m})} = 0.49$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.005,
+        9.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.0,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "The mass is 0.0050 kg. Change grams to kilograms."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.005,
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "Use the weight, <i>mg</i>, not the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-13",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The coil of a loudspeaker has 60 turns of diameter 2.5 cm. The field crosses the wire at right angles everywhere and is 0.90 T. What force drives the cone when the current is 0.50 A, in N?",
+   "why": {
+    "correct": "The length of wire is $60\\pi(0.025\\ \\text{m}) = 4.7$ m. $F = BIL = (0.90\\ \\text{T})(0.50\\ \\text{A})(4.7\\ \\text{m}) = 2.1$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.9,
+            0.5
+           ]
+          },
+          60
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      0.025
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.9,
+            0.5
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        0.025
+       ]
+      },
+      "why": "That is the force on one turn. There are 60."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.9,
+            0.5
+           ]
+          },
+          60
+         ]
+        },
+        0.025
+       ]
+      },
+      "why": "The length of one turn is its circumference, π times the diameter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-14",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A certain pond bacterium has a magnetic moment of 4.2 × 10<sup>−16</sup> A·m². What is the largest torque of the Earth’s field, 50 μT, on it, in N·m?",
+   "why": {
+    "correct": "At 90° the torque is the moment times the field: $(4.2 \\times 10^{-16}\\ \\text{A·m²})(50 \\times 10^{-6}\\ \\text{T}) = 2.1 \\times 10^{-20}$ N·m. Small, but enough to turn a cell of a millionth of a meter in water within seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.2e-16,
+      5e-05
+     ]
+    },
+    "prob": false,
+    "unit": "N·m",
+    "units": [
+     "N m",
+     "Nm",
+     "newton meters"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.2e-16,
+        5e-05
+       ]
+      },
+      "why": "Torque is the moment <i>times</i> the field."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-15",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the commutator of a motor do?",
+   "options": [
+    "It reverses the field of the magnet with each half turn",
+    "It reverses the current in the coil every half turn",
+    "It keeps the current in the coil in one direction",
+    "It raises the current when the torque is small"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without it, the coil would be pulled back as soon as it passed the position of zero torque.",
+    "options": [
+     "The field of the magnet stays as it is.",
+     "Right: so the torque goes on in the same direction.",
+     "Then the coil would swing back and forth and come to rest across the field.",
+     "It switches the direction. It does not control the size."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-16",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A closed loop with a current sits in a <i>uniform</i> field. What is the net force on it?",
+   "options": [
+    "Zero just when the loop lies along the field",
+    "<i>NIAB</i>, at right angles to the loop",
+    "<i>BI</i> times the length of its wire",
+    "Zero, whatever its shape and angle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A uniform field can turn a loop, but it cannot pull it along. A pull needs a field that changes from place to place.",
+    "options": [
+     "There may be a torque, but the total force is zero at any angle.",
+     "That is the largest torque, not a force.",
+     "That is right for a straight wire. Around a loop the pushes cancel.",
+     "Right: each bit of current has an opposite bit somewhere else on the loop."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-17",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make a motor turn with twice the torque, with all else the same? Select all that apply.",
+   "options": [
+    "Twice the current",
+    "Twice the length and twice the width of the coil",
+    "Twice as many turns",
+    "A field that is reversed"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Use τ = <i>NIAB</i> sin θ.",
+    "options": [
+     "Right: torque is proportional to <i>I</i>.",
+     "The area is then 4 times as large.",
+     "Right: each turn adds its own torque.",
+     "That reverses the torque and keeps its size."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-on-wire-18",
+   "unit": "magnetism",
+   "topic": "force-on-wire",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A straight wire of length 0.15 m lies across a field of 0.40 T at right angles and is pushed with 0.21 N. Write the setup for the current in amps. Then give the number.",
+   "why": {
+    "correct": "$I = \\frac{F}{BL} = \\frac{0.21\\ \\text{N}}{(0.40\\ \\text{T})(0.15\\ \\text{m})} = 3.5$ A."
+   },
+   "setup": {
+    "answer": "0.21/(0.40*0.15)",
+    "mistakes": [
+     {
+      "expr": "0.21*0.40*0.15",
+      "why": "Solve <i>F</i> = <i>BIL</i> for <i>I</i>: divide by <i>B</i> and <i>L</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.21,
+       {
+        "fn": "mul",
+        "args": [
+         0.4,
+         0.15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "A",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+<p>The table of antiderivatives has a row for $\cos x$, but none for $\cos(x^3) \cdot 3x^2$. Still, if you know the chain rule well, you may see the answer at once: that is the derivative of $\sin(x^3)$. This page turns such lucky moments into a method.</p>
+
+<h2>The chain rule in reverse</h2>
+<p>Suppose $F' = f$. The chain rule says that the derivative of $F(u(x))$ is $f(u(x)) \cdot u'(x)$. Read from right to left, this is the <b>substitution rule</b>:</p>
+<p>$$\int f(u(x))\,u'(x)\,dx = \int f(u)\,du = F(u(x)) + C$$</p>
+<p>It holds when $u$ has a continuous derivative and $f$ is continuous on the outputs of $u$. Other names are u-substitution and change of variable.</p>
+<p>In practice you treat $du = u'(x)\,dx$ as an equation between differentials. The factor $u'(x)$ and the $dx$ disappear together, and $du$ takes their place.</p>
+<figure id="fig-strips" data-fig="u-substitution-strips"><figcaption>With u = x² the strips change their widths and heights. Height times width stays the same, and so does the sum.</figcaption></figure>
+<p>The picture shows why the factor $u'(x)$ matters. Where $u$ changes fast, a strip gets wider on the $u$-axis. The factor makes the original strip higher by the same factor.</p>
+
+<h2>Five steps</h2>
+<ol>
+<li><b>Choose $u$.</b> Good candidates are the inside of a bracket, a root or an exponent, and the denominator.</li>
+<li><b>Find $du$.</b></li>
+<li><b>Replace everything.</b> No $x$ may remain.</li>
+<li><b>Integrate</b> with respect to $u$.</li>
+<li><b>Put $u(x)$ back.</b> This is called <b>back-substitution</b>.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a missing constant.</b> Find $\int \frac{x}{(5x^2 + 2)^3}\,dx$.</p>
+<p><b>1. Choose:</b> $u = 5x^2 + 2$, so $du = 10x\,dx$.</p>
+<p><b>2. Repair:</b> the integrand has $x\,dx$, and that is $\frac{1}{10}du$.</p>
+<p><b>3. Integrate:</b> $\frac{1}{10}\int u^{-3}\,du = \frac{1}{10} \cdot \frac{u^{-2}}{-2} + C = -\frac{1}{20u^2} + C$.</p>
+<p><b>4. Back:</b> $-\frac{1}{20(5x^2 + 2)^2} + C$.</p>
+<p><b>5. Check:</b> the derivative is $\frac{2 \cdot 10x}{20(5x^2 + 2)^3}$, which is the integrand.</p>
+</div>
+<p>Look at what happened in step 2. The whole piece $x\,dx$ was exchanged at once, not $x$ and $dx$ one after the other. That is the safest way to work: solve the equation for $du$ for the piece that stands in your integral, and replace this piece as a block.</p>
+<p>A <b>missing constant factor</b> is no problem, because constants may move in and out of an integral. A missing $x$ is a different matter. It cannot be added from outside.</p>
+
+<h2>Something left over</h2>
+<p>Not each integrand fits the pattern neatly. Sometimes an $x$ remains after you have formed $du$. Do not give up yet. Solve $u = u(x)$ for $x$, or for the piece that is left.</p>
+<div class="worked">
+<p><b>Worked problem: trade the rest for u.</b> Find $\int \frac{x}{(x + 3)^2}\,dx$ for $x \gt -3$.</p>
+<p><b>1. Choose:</b> $u = x + 3$, $du = dx$. On top there is still an $x$.</p>
+<p><b>2. Trade:</b> $x = u - 3$, so the integral is $\int \frac{u - 3}{u^2}\,du = \int \left(\frac{1}{u} - \frac{3}{u^2}\right)du$.</p>
+<p><b>3. Integrate:</b> $\ln|u| + \frac{3}{u} + C$.</p>
+<p><b>4. Back:</b> $\ln(x + 3) + \frac{3}{x + 3} + C$.</p>
+</div>
+<p>To check, differentiate: $\frac{1}{x + 3} - \frac{3}{(x + 3)^2} = \frac{x + 3 - 3}{(x + 3)^2}$, and that is the integrand. The trick is that the sum has moved from the denominator to the top, where it can be split.</p>
+
+<h2>Families worth remembering</h2>
+<table class="compare">
+<thead><tr><th>Pattern</th><th>Choose</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>$\frac{u'(x)}{u(x)}$</th><td>the denominator</td><td>$\ln|u(x)| + C$</td></tr>
+<tr><th>$e^{u(x)}\,u'(x)$</th><td>the exponent</td><td>$e^{u(x)} + C$</td></tr>
+<tr><th>$\frac{1}{a^2 + x^2}$, $a \gt 0$</th><td>$u = \frac{x}{a}$</td><td>$\frac{1}{a}\arctan\frac{x}{a} + C$</td></tr>
+<tr><th>$\frac{1}{\sqrt{a^2 - x^2}}$, $a \gt 0$</th><td>$u = \frac{x}{a}$</td><td>$\arcsin\frac{x}{a} + C$</td></tr>
+<tr><th>$\tan x$</th><td>$u = \cos x$</td><td>$-\ln|\cos x| + C$</td></tr>
+<tr><th>$\cot x$</th><td>$u = \sin x$</td><td>$\ln|\sin x| + C$</td></tr>
+</tbody>
+</table>
+<p>The <b>integral of the tangent function</b> is a special case of the first row. Write it as $\frac{\sin x}{\cos x}$, and the top is the derivative of the bottom, except for the sign. Because $-\ln|\cos x| = \ln|\sec x|$, many books print the second form.</p>
+
+<h2>How to choose</h2>
+<p>There is no rule that always finds the best $u$. Try one, and if the integral in $u$ is not simpler, go back and try another. Nothing is lost except a minute. Two students may choose differently and get answers that look different. If both are right, they differ by a constant.</p>
+<p>Three questions help. First: is there a function inside another one? That is the first candidate. Second: does its derivative appear as a factor, perhaps with a wrong number in front? If yes, you are nearly done. Third: if the derivative does not appear, is what remains easy to write in terms of $u$? This often works when $u$ is a line such as $x + 3$, since then $du$ is just $dx$.</p>
+<p>And there are integrals for which no substitution helps. $\int e^{x^2}\,dx$ and $\int \cos(x^2)\,dx$ look harmless, but the factor $x$ is missing, and no trick brings it in. For a definite integral of this kind you still have Riemann sums and bounds. Knowing when to stop is part of the skill.</p>
+<p>If the integrand is a polynomial, multiply out. If it is a fraction with one term below, split it. Substitution is a tool, not a duty.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing $x$ and $u$.</b> In $\int xu^4\,du$ something has been forgotten.</li>
+<li><b>Dropping $dx$.</b> Then you do not notice that the factor $u'(x)$ is missing.</li>
+<li><b>Multiplying where you should divide.</b> From $du = 10x\,dx$ follows $x\,dx = \frac{1}{10}du$.</li>
+<li><b>Pulling out a variable.</b> Constants may leave the integral, $\frac{1}{2x}$ may not.</li>
+<li><b>Leaving the answer in $u$.</b> The question was asked in $x$.</li>
+</ul>

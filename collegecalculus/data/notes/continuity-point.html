@@ -1,0 +1,67 @@
+<p>Growing, warming and rolling have something in common: they pass through every value on the way. Prices, scores and shoe sizes do not. They skip. Calculus works best with functions that do not skip, so we need a precise test for it.</p>
+
+<h2>What could go wrong at one point</h2>
+<p>People often say that a graph is continuous if you can draw it without lifting the pen. That is a good picture. It is not a test, because many functions have no graph you could draw completely. So we look at one input $a$ and ask three questions:</p>
+<ol>
+<li>Is there a value $f(a)$?</li>
+<li>Is there a limit $\lim_{x \to a} f(x)$? The left and right sides must agree.</li>
+<li>Are the two the same number?</li>
+</ol>
+<figure id="fig-three" data-fig="continuity-point-three-questions"><figcaption>The first three graphs each fail a different question. The last one passes all three.</figcaption></figure>
+<p>Three times yes, and $f$ is <b>continuous at $a$</b>. One equation says it all:</p>
+<p>$$\lim_{x \to a} f(x) = f(a)$$</p>
+<p>In words: the height the curve is heading for is the height it has. If $f$ is defined near $a$ and the test fails, $f$ has a <b>discontinuity</b> at $a$.</p>
+
+<h2>Most functions pass</h2>
+<p>The limit laws hand you a long list for free. Polynomials, roots, sine, cosine, tangent, exponentials, logarithms and the inverse trig functions are continuous at each point inside their domains. Adding, subtracting, multiplying and dividing continuous functions gives a continuous function again, as long as you do not divide by 0.</p>
+<p>Compositions work too. If $g$ is continuous at $a$ and $f$ is continuous at $g(a)$, then $f(g(x))$ is continuous at $a$. A useful version: when the inside only has a limit $L$, and $f$ is continuous at $L$, you may move the limit inside:</p>
+<p>$$\lim_{x \to a} f(g(x)) = f\left(\lim_{x \to a} g(x)\right)$$</p>
+<p>So you do not test every point. You go to the suspects:</p>
+<ul>
+<li>inputs that make a denominator 0,</li>
+<li>edges of the domain of a root or a logarithm,</li>
+<li>joins, where a piecewise function changes its rule.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: check a join.</b> Is $f(x) = \begin{cases} 7 - x^2 & x \lt 2 \\ \frac{6}{x} & x \ge 2 \end{cases}$ continuous at 2? What about the rest of the line?</p>
+<p><b>1. Value:</b> the second rule covers 2, so $f(2) = \frac{6}{2} = 3$.</p>
+<p><b>2. Limits:</b> from the left, $7 - 2^2 = 3$. From the right, $\frac{6}{2} = 3$. The limit is 3.</p>
+<p><b>3. Compare:</b> the limit equals the value, so $f$ is continuous at 2.</p>
+<p><b>4. The rest:</b> $7 - x^2$ is a polynomial. $\frac{6}{x}$ breaks only at 0, and at 0 the other rule is in charge. So $f$ is continuous everywhere.</p>
+</div>
+
+<h2>Choosing a constant so that pieces meet</h2>
+<p>This is the most common homework question. Write each side's limit with the letter in it, set them equal, and solve.</p>
+<div class="worked">
+<p><b>Worked problem: one constant, two rules.</b> Find $m$ so that $f(x) = \begin{cases} mx - 5 & x \le 3 \\ \sqrt{x + 1} + m & x \gt 3 \end{cases}$ is continuous.</p>
+<p><b>1. Left side and value at 3:</b> $3m - 5$.</p>
+<p><b>2. Right side at 3:</b> $\sqrt{4} + m = 2 + m$.</p>
+<p><b>3. Set them equal:</b> $3m - 5 = 2 + m$, so $2m = 7$ and $m = 3.5$.</p>
+<p><b>4. Check:</b> the left side gives $10.5 - 5 = 5.5$ and the right side gives $2 + 3.5 = 5.5$. They meet.</p>
+</div>
+
+<h2>One side at a time</h2>
+<p>A function can join up on one side only. It is <b>continuous from the left</b> at $a$ when $\lim_{x \to a^-} f(x) = f(a)$, and <b>continuous from the right</b> when $\lim_{x \to a^+} f(x) = f(a)$. It is continuous at $a$ when both hold.</p>
+<p>We need this for intervals with ends. The function $\sqrt{4 - x^2}$ lives on $[-2, 2]$. It has no values beyond 2, so a two-sided limit at 2 makes no sense. We say it is <b>continuous on an interval</b> when it is continuous at each inside point, and at each end that belongs to the interval it is continuous from the inside.</p>
+<table class="compare">
+<thead><tr><th>Interval</th><th>What to test</th></tr></thead>
+<tbody>
+<tr><th>$(a, b)$</th><td>each point inside, both sides</td></tr>
+<tr><th>$[a, b)$</th><td>the same, and at $a$ the right-hand limit</td></tr>
+<tr><th>$[a, b]$</th><td>the same, and at $b$ the left-hand limit too</td></tr>
+</tbody>
+</table>
+
+<h2>Why continuity makes limits easy</h2>
+<p>Turn the definition around. If you know that $f$ is continuous at $a$, then the limit is just $f(a)$. That is the reason putting in the number works for $\lim_{x \to 2} (x^3 - x)$ and fails for $\frac{x^2 - 4}{x - 2}$, which has no value at 2. In the second case you first replace the function by a continuous one, $x + 2$, that agrees with it near 2.</p>
+
+<h2>Where books differ</h2>
+<p>Is $\frac{1}{x}$ a continuous function? It is continuous at every point of its domain, so many books say yes. Others say it has a discontinuity at 0, because it breaks there. Both describe the same graph. To be safe, name the interval: "continuous on $(-\infty, 0)$ and on $(0, \infty)$".</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping when the limit exists.</b> Compare it with the value. That third step is the point of the definition.</li>
+<li><b>Calling a join broken because the rule changes.</b> A change of rule is only a suspect. Test it.</li>
+<li><b>Testing a closed end from outside.</b> There is nothing out there. Use the inside limit.</li>
+<li><b>Writing "it is continuous because I can draw it".</b> On paper, name the value and both limits.</li>
+</ul>

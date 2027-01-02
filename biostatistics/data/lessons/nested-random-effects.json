@@ -1,0 +1,71 @@
+{
+ "topic": "nested-random-effects",
+ "hook": "A lab weighs 48 trout and reports a p-value of one in a hundred thousand. Look closer: the fish live in eight tanks, and each tank gets one feed. How many independent pieces of evidence are there, 48 or 8?",
+ "prereq": [
+  {
+   "q": "What is an experimental unit?",
+   "options": [
+    "The thing that is assigned to a treatment on its own",
+    "The smallest thing that can be measured",
+    "A person who runs the experiment"
+   ],
+   "correct": 0,
+   "why": "If tanks get the feed, tanks are the units.",
+   "review": "observational-experimental"
+  },
+  {
+   "q": "What is pseudoreplication?",
+   "options": [
+    "Counting values that are not independent as separate units",
+    "Repeating a study in another lab",
+    "Using too many groups"
+   ],
+   "correct": 0,
+   "why": "It makes the sample look larger than it is.",
+   "review": "randomization-replication"
+  }
+ ],
+ "figure": {
+  "figure": "nested-tanks",
+  "caption": "Judge the gap between the dashed lines against the scatter of the bars, not of the dots."
+ },
+ "chain": [
+  {
+   "cause": "The feed is given to whole tanks",
+   "effect": "all fish in a tank share the same feed, water and luck"
+  },
+  {
+   "cause": "Tanks differ even with the same feed",
+   "effect": "the tank means scatter, on top of the scatter among fish"
+  },
+  {
+   "cause": "You divide by the mean square for tanks",
+   "effect": "F compares the feeds with the right kind of chance"
+  },
+  {
+   "cause": "You add more fish to the same tanks",
+   "effect": "the tank scatter stays, so the power hardly grows"
+  }
+ ],
+ "ideas": [
+  "Fixed effect: you want to compare exactly these levels. Random effect: the levels are a sample, and you want to know how much they vary.",
+  "Nested: each level of one factor sits inside one level of the other.",
+  "$F_{treatment} = \\frac{MS_{treatment}}{MS_{units\\ within\\ treatments}}$, not over the mean square of the subsamples.",
+  "Repeatability = variance between ÷ (variance between + variance within)."
+ ],
+ "misconception": {
+  "wrong": "More measurements in each tank are as good as more tanks.",
+  "right": "More subsamples make each tank mean more exact. They do not add <b>units</b>. To compare treatments, add tanks."
+ },
+ "check": [
+  "bst-nested-random-effects-1",
+  "bst-nested-random-effects-2",
+  "bst-nested-random-effects-3",
+  "bst-nested-random-effects-5",
+  "bst-nested-random-effects-6",
+  "bst-nested-random-effects-7",
+  "bst-nested-random-effects-13",
+  "bst-nested-random-effects-16"
+ ],
+ "summary": "Ask at which level the treatment was given. If whole tanks, clinics or schools got it, these are the units, and what you measure inside them are subsamples. A nested ANOVA divides by the right mean square. When the levels of a factor are a sample from many, treat it as a random effect and estimate how much it varies."
+}

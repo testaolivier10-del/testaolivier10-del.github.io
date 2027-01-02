@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "motional-emf-generators-s1": {
+   "kind": "visual",
+   "title": "A bar on two rails",
+   "text": "The rails are 0.25 m apart, the field is 0.40 T, and the bar is pulled to the right at a steady 6.0 m/s. The resistance of the circuit is 0.50 Ω. Friction is small.",
+   "invented": true,
+   "figure": "motional-emf-generators-rails"
+  },
+  "motional-emf-generators-s2": {
+   "kind": "quantitative",
+   "title": "A hand-cranked generator",
+   "text": "A camper cranks a small generator. Its coil has 150 turns of area 3.2 × 10<sup>−3</sup> m² and turns in a uniform field. The graph shows the emf.",
+   "invented": true,
+   "figure": "motional-emf-generators-graph"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-motional-emf-generators-1",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What drives charge along a metal bar that moves across a magnetic field?",
+   "options": [
+    "The gravitational force on the charges in the moving bar",
+    "An electric charge that the bar picks up from the air",
+    "The friction between the bar and the field",
+    "The magnetic force on the charges in the moving bar"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>F</i> = <i>qvB</i> acts on each charge. The bar becomes a small battery.",
+    "options": [
+     "It is far too small, and it does not depend on the motion.",
+     "The bar stays neutral as a whole.",
+     "A magnetic field does not rub. Without charges there would be no force.",
+     "Right: they are carried along, and the field pushes them toward one end."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-2",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the emf in the bar, in volts?",
+   "stimulus": "motional-emf-generators-s1",
+   "why": {
+    "correct": "$BLv = (0.40\\ \\text{T})(0.25\\ \\text{m})(6.0\\ \\text{m/s}) = 0.60$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        0.25
+       ]
+      },
+      6.0
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.4,
+            0.25
+           ]
+          },
+          6.0
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "That is the current. The emf does not depend on the resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-3",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does the current flow in the bar?",
+   "stimulus": "motional-emf-generators-s1",
+   "options": [
+    "Toward the bottom of the page",
+    "Toward the top of the page",
+    "To the right, along with the bar",
+    "Back and forth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two ways to see it: the hand rule for a positive charge that moves right, or Lenz’s law for growing flux.",
+    "options": [
+     "Then its field would add to the growing flux, against Lenz’s law.",
+     "Right: thumb right, fingers into the page, palm up. The current goes around counterclockwise.",
+     "The bar moves right. The charges in it are pushed at right angles to that.",
+     "The bar moves one way at a steady speed, so the current is steady."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-4",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force must pull the bar to keep its speed steady, in N?",
+   "stimulus": "motional-emf-generators-s1",
+   "why": {
+    "correct": "The current is $I = \\frac{0.60\\ \\text{V}}{0.50\\ \\Omega} = 1.2$ A. The field pushes the bar back with $BIL = (0.40\\ \\text{T})(1.2\\ \\text{A})(0.25\\ \\text{m}) = 0.12$ N. At a steady speed the pull is just as large."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        0.25
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.6,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          0.25
+         ]
+        },
+        0.6
+       ]
+      },
+      "why": "Use the current, 1.2 A, not the emf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-5",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much power does the pull deliver, in watts?",
+   "stimulus": "motional-emf-generators-s1",
+   "why": {
+    "correct": "$P = Fv = (0.12\\ \\text{N})(6.0\\ \\text{m/s}) = 0.72$ W. The resistor turns the same amount into heat: $I^2R = (1.2\\ \\text{A})^2(0.50\\ \\Omega) = 0.72$ W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.12,
+      6.0
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        6.0
+       ]
+      },
+      "why": "Power is force <i>times</i> speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-6",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bar is now pulled twice as fast. How do the pulling force and the power change?",
+   "stimulus": "motional-emf-generators-s1",
+   "options": [
+    "Force × 2, power × 2",
+    "Force × 2, power × 4",
+    "Force × 4, power × 4",
+    "Force × 1, power × 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "emf ∝ <i>v</i>, <i>I</i> ∝ <i>v</i>, <i>F</i> ∝ <i>v</i>, <i>P</i> ∝ <i>v</i><sup>2</sup>.",
+    "options": [
+     "The power is force times speed, and both have doubled.",
+     "Right: the current doubles, so <i>BIL</i> doubles, and <i>Fv</i> has two factors of 2.",
+     "The force goes with the current, which has just doubled.",
+     "The force does not stay the same. A faster bar has a larger emf and current."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-7",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many turns does the coil make each second?",
+   "stimulus": "motional-emf-generators-s2",
+   "why": {
+    "correct": "One full wave takes 0.050 s, and that is one turn. $f = \\frac{1}{T} = \\frac{1}{0.050\\ \\text{s}} = 20$ turns per second. The crank drives the coil through gears."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.05
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.025
+       ]
+      },
+      "why": "One full turn is a whole wave, up and down. That takes 0.050 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-8",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How strong is the field, in T?",
+   "stimulus": "motional-emf-generators-s2",
+   "why": {
+    "correct": "The peak emf is $NBA\\omega$, with $\\omega = 2\\pi f = 126$ rad/s. $B = \\frac{12\\ \\text{V}}{(150)(3.2 \\times 10^{-3}\\ \\text{m}^2)(126\\ \\text{rad/s})} = 0.20$ T."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              150,
+              0.0032
+             ]
+            },
+            2
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "T",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            150,
+            0.0032
+           ]
+          },
+          20
+         ]
+        }
+       ]
+      },
+      "why": "ω is 2π times the turns per second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-9",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The camper cranks twice as fast. How does the graph change?",
+   "stimulus": "motional-emf-generators-s2",
+   "options": [
+    "The peaks are 24 V, and a wave takes 0.050 s",
+    "The peaks are 12 V, and a wave takes 0.025 s",
+    "The peaks are 24 V, and a wave takes 0.025 s",
+    "The peaks are 6 V, and a wave takes 0.100 s"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Speed sets both the height and the spacing of the waves.",
+    "options": [
+     "A faster turn also takes less time.",
+     "The peak emf, <i>NBA</i>ω, grows with the speed.",
+     "Right: the flux changes twice as fast.",
+     "That is the graph for half the speed."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-10",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does the coil stand at <i>t</i> = 0, when the emf is zero?",
+   "stimulus": "motional-emf-generators-s2",
+   "options": [
+    "Across the field, with the most flux",
+    "Along the field, with hardly any flux",
+    "Halfway, at 45° to the field",
+    "It has stopped turning for a moment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The emf follows the <i>change</i> of flux. The change is zero when the flux is at its top.",
+    "options": [
+     "Right: at the top of the flux curve the slope is zero.",
+     "There the flux changes fastest, and the emf is at its peak.",
+     "There the emf is 71% of its peak.",
+     "It turns at a steady rate the whole time."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-11",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An airliner with a wingspan of 60 m flies level at 250 m/s where the vertical part of the Earth’s field is 45 μT. What emf appears between its wing tips, in volts?",
+   "why": {
+    "correct": "$BLv = (45 \\times 10^{-6}\\ \\text{T})(60\\ \\text{m})(250\\ \\text{m/s}) = 0.68$ V. Just the vertical part counts, since the wings move level."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4.5e-05,
+        60
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.5e-05,
+        250
+       ]
+      },
+      "why": "That is the emf for each meter. The wing is 60 m long."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-12",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A shark swims at 1.5 m/s across a field of 40 μT. The motion makes an electric field in its body of size <i>vB</i>. How large is it, in nV for each centimeter?",
+   "why": {
+    "correct": "$vB = (1.5\\ \\text{m/s})(40 \\times 10^{-6}\\ \\text{T}) = 6.0 \\times 10^{-5}$ V/m. That is $6.0 \\times 10^{4}$ nV for each meter, or 600 nV for each centimeter. Sharks can sense fields of a few nV/cm, so in principle they could feel the Earth’s field in this way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          4e-05
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "nV/cm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          4e-05
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "That is for each meter. One centimeter is a hundredth of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-13",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The motor of a toy car runs on 12 V. Its coil has a resistance of 0.60 Ω. At full speed it draws 2.0 A. What is its back emf, in volts?",
+   "why": {
+    "correct": "The voltage that is left for the resistance is $IR = (2.0\\ \\text{A})(0.60\\ \\Omega) = 1.2$ V. The back emf is $12 - 1.2 = 10.8$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        2.0,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.0215,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.0,
+        0.6
+       ]
+      },
+      "why": "That is the voltage across the resistance of the coil. The back emf is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-14",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pebble jams that motor, so that it stands still. What current does it draw now, in amps?",
+   "why": {
+    "correct": "With no motion there is no back emf. $I = \\frac{12\\ \\text{V}}{0.60\\ \\Omega} = 20$ A, ten times as much as before. A jammed motor soon overheats."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That was with the motor turning, when the back emf took 10.8 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-15",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cyclist switches on a lamp that runs from a generator at the wheel. Why does pedaling get harder?",
+   "options": [
+    "The lamp adds weight that the rider has to carry",
+    "The field pushes the coil’s current back",
+    "The magnet of the generator gets stronger",
+    "The coil turns even when the lamp is off, but slower"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With the lamp off there is an emf but no current, and so no braking force.",
+    "options": [
+     "It was there before it was switched on.",
+     "Right: the rider supplies the energy of the light.",
+     "The magnet stays the same. The current is new.",
+     "The wheel turns it at the same rate in both cases."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-16",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes double the peak emf of a generator? Select all that apply.",
+   "options": [
+    "Twice as many turns on the coil",
+    "Half the resistance in the circuit",
+    "A field twice as strong",
+    "A coil that is twice as long and twice as wide"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Read it from <i>NBA</i>ω.",
+    "options": [
+     "Right: each turn adds its emf.",
+     "That doubles the current, not the emf.",
+     "Right: the flux and its changes double.",
+     "The area is then 4 times as large, and so is the emf."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-17",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a test, a coil gives a peak emf of 3.0 V at 10 turns per second, 6.0 V at 20 and 9.0 V at 30. What does this show?",
+   "options": [
+    "The peak emf is proportional to the speed squared",
+    "The magnetic field grows with the speed of turning",
+    "The peak emf does not depend on how fast it turns",
+    "The peak emf is proportional to the speed of turning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It fits <i>NBA</i>ω: with <i>N</i>, <i>B</i> and <i>A</i> fixed, the peak goes with ω.",
+    "options": [
+     "Then twice the speed would give 12 V.",
+     "The magnet is the same. The flux just changes faster.",
+     "It triples when the speed triples.",
+     "Right: each result is 0.30 V for one turn per second."
+    ]
+   }
+  },
+  {
+   "id": "cph-motional-emf-generators-18",
+   "unit": "induction-ac",
+   "topic": "motional-emf-generators",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A coil of 80 turns, each of area 0.015 m², turns 60 times each second in a field of 0.25 T. Write the setup for the peak emf in volts. Then give the number.",
+   "why": {
+    "correct": "$NBA\\omega = (80)(0.25\\ \\text{T})(0.015\\ \\text{m}^2)(2\\pi)(60\\ \\text{s}^{-1}) = 110$ V."
+   },
+   "setup": {
+    "answer": "80 * 0.25 * 0.015 * 2*pi*60",
+    "mistakes": [
+     {
+      "expr": "80 * 0.25 * 0.015 * 60",
+      "why": "The angular speed is 2π times the turns per second."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               80,
+               0.25
+              ]
+             },
+             0.015
+            ]
+           },
+           2
+          ]
+         },
+         3.141592653589793
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "unit": "V",
+     "rel": 0.03,
+     "askUnit": false
+    }
+   }
+  }
+ ]
+}

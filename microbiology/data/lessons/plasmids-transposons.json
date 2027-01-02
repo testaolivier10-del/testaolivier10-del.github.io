@@ -1,0 +1,72 @@
+{
+ "topic": "plasmids-transposons",
+ "hook": "Some bacteria resist five antibiotics at once. They did not need five lucky mutations. They received one small circle of DNA with all five genes on it.",
+ "prereq": [
+  {
+   "q": "How does an F plasmid reach a new cell?",
+   "options": [
+    "By conjugation",
+    "By binary fission of the recipient",
+    "By loose uptake through a flagellum"
+   ],
+   "correct": 0,
+   "why": "Two cells touch, and one strand crosses.",
+   "review": "horizontal-gene-transfer"
+  },
+  {
+   "q": "Why does resistance become common when a drug is used?",
+   "options": [
+    "The drug removes the cells that lack it",
+    "The drug creates the resistance gene",
+    "The drug speeds up conjugation of all genes"
+   ],
+   "correct": 0,
+   "why": "Selection acts on what is already there.",
+   "review": "bacterial-mutation"
+  }
+ ],
+ "figure": {
+  "figure": "r-plasmid-map",
+  "caption": "One circle that can copy itself, move to a new cell and protect that cell from two drugs."
+ },
+ "chain": [
+  {
+   "cause": "A transposon carries a resistance gene",
+   "effect": "it can jump from the chromosome to a plasmid"
+  },
+  {
+   "cause": "The plasmid has genes for conjugation",
+   "effect": "it copies itself into neighbors, even of other species"
+  },
+  {
+   "cause": "Several resistance genes gather on one plasmid",
+   "effect": "one transfer brings resistance to several drugs"
+  },
+  {
+   "cause": "One of the drugs is used",
+   "effect": "the whole plasmid is favored, with all its genes"
+  }
+ ],
+ "ideas": [
+  "A plasmid needs an origin. All other genes are extras.",
+  "Few copies: a plasmid needs a way to share them out. Many copies: chance is enough.",
+  "A plasmid costs energy. Without a benefit, cells without it slowly win.",
+  "A transposon moves within a cell. Its transposase recognizes inverted repeats at its ends.",
+  "After a jump, a short stretch of the target stands on both sides."
+ ],
+ "misconception": {
+  "wrong": "Bacteria carry plasmids because they need them to live.",
+  "right": "Plasmid genes are usually extras. They pay off in some conditions and cost energy in others."
+ },
+ "check": [
+  "mbi-plasmids-transposons-1",
+  "mbi-plasmids-transposons-2",
+  "mbi-plasmids-transposons-3",
+  "mbi-plasmids-transposons-4",
+  "mbi-plasmids-transposons-10",
+  "mbi-plasmids-transposons-11",
+  "mbi-plasmids-transposons-12",
+  "mbi-plasmids-transposons-14"
+ ],
+ "summary": "Plasmids are small DNA circles that copy themselves, and some can pass themselves on. Transposons jump between places in DNA and can carry genes onto plasmids. Together they gather resistance genes and spread them. Carrying a plasmid has a cost, so it does best where the drug is used."
+}

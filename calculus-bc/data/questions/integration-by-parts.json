@@ -530,6 +530,32 @@
      "$u = x$ is the right choice: it simplifies to 1. The error is the missing bounds on $xe^x$."
     ]
    }
+  },
+  {
+   "id": "cbc-integration-by-parts-17",
+   "type": "numeric",
+   "unit": "unit-6",
+   "topic": "integration-by-parts",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int_0^{\\pi} x^2 \\sin x\\,dx$. Give the exact value.",
+   "numeric": {
+    "answer": "pi^2 - 4",
+    "mistakes": [
+     {
+      "value": "pi^2 - 2",
+      "why": "The lower limit is not 0: $2\\cos 0 = 2$. Subtract it."
+     },
+     {
+      "value": "pi^2 + 4",
+      "why": "The last term is $+2\\cos x$, which is $-2$ at $\\pi$ and $2$ at 0."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Parts twice: $\\int x^2 \\sin x\\,dx = -x^2\\cos x + 2x\\sin x + 2\\cos x$. At $\\pi$ this is $\\pi^2 - 2$; at 0 it is 2. The value is $\\pi^2 - 4$."
+   }
   }
  ]
 }

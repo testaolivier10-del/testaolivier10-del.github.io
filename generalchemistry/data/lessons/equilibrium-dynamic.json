@@ -1,0 +1,72 @@
+{
+ "topic": "equilibrium-dynamic",
+ "hook": "Dissolve one kind of glucose crystal in water and wait. Three hours later there are two kinds of glucose in the glass, 36% and 64%. Start with the other kind and you end up with the same 36 and 64.",
+ "prereq": [
+  {
+   "q": "A reaction is first order in A, and [A] falls to half. What happens to its rate?",
+   "options": [
+    "It falls to half",
+    "It falls to a quarter",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The rate is <i>k</i>[A].",
+   "review": "rate-laws-initial-rates"
+  },
+  {
+   "q": "In a closed bottle half full of water, when does the vapor pressure stop rising?",
+   "options": [
+    "When water molecules evaporate and condense at the same rate",
+    "When all the water has evaporated",
+    "When no more molecules leave the liquid"
+   ],
+   "correct": 0,
+   "why": "The two processes go on and cancel out.",
+   "review": "vapor-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "equilibrium-dynamic-rates",
+  "caption": "The forward rate falls and the reverse rate rises until they meet."
+ },
+ "chain": [
+  {
+   "cause": "The reactant is used up",
+   "effect": "the forward rate falls"
+  },
+  {
+   "cause": "Product builds up",
+   "effect": "the reverse rate rises"
+  },
+  {
+   "cause": "The two rates become equal",
+   "effect": "each substance is made as fast as it is used"
+  },
+  {
+   "cause": "Nothing leaves the flask",
+   "effect": "the amounts stay constant from then on"
+  }
+ ],
+ "ideas": [
+  "<b>Dynamic equilibrium:</b> forward rate = reverse rate, and both are above zero.",
+  "Amounts are <b>constant</b>, not equal.",
+  "The same mixture forms from either side, if the atoms are the same.",
+  "It needs a closed system and a steady temperature.",
+  "A catalyst gets you there faster and changes nothing else."
+ ],
+ "misconception": {
+  "wrong": "At equilibrium the reaction has stopped.",
+  "right": "Molecules keep reacting in both directions. The two rates cancel, so you see no change. Add a few labeled molecules and the label soon turns up on both sides."
+ },
+ "check": [
+  "gch-equilibrium-dynamic-1",
+  "gch-equilibrium-dynamic-2",
+  "gch-equilibrium-dynamic-3",
+  "gch-equilibrium-dynamic-5",
+  "gch-equilibrium-dynamic-7",
+  "gch-equilibrium-dynamic-8",
+  "gch-equilibrium-dynamic-12",
+  "gch-equilibrium-dynamic-14"
+ ],
+ "summary": "Many reactions go both ways. As reactants run low and products build up, the two rates come together. From then on the amounts stay the same while the molecules keep reacting."
+}

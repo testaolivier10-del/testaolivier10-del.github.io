@@ -1,0 +1,72 @@
+{
+ "topic": "concentration-units",
+ "hook": "Four labs test four wells for arsenic. One reports mg per liter, one µg per liter, one moles per liter, and one just a mass and a volume. Two of the wells are unsafe. You cannot tell which until you put all four in the same unit.",
+ "prereq": [
+  {
+   "q": "What does 2.0 M mean?",
+   "options": [
+    "2.0 mol of solute in each liter of solution",
+    "2.0 mol of solute in each kilogram of water",
+    "2.0 g of solute in each liter of solution"
+   ],
+   "correct": 0,
+   "why": "M is moles per liter of solution.",
+   "review": "molarity-dilution"
+  },
+  {
+   "q": "What does density let you do?",
+   "options": [
+    "Change between mass and volume",
+    "Change between grams and moles",
+    "Change between Celsius and kelvins"
+   ],
+   "correct": 0,
+   "why": "Density is mass divided by volume.",
+   "review": "density-temperature"
+  }
+ ],
+ "figure": {
+  "figure": "concentration-units-molarity-molality",
+  "caption": "Same moles of sugar. M counts liters of solution, m counts kilograms of water."
+ },
+ "chain": [
+  {
+   "cause": "Volume changes with temperature",
+   "effect": "molarity changes a little too"
+  },
+  {
+   "cause": "Mass does not change with temperature",
+   "effect": "molality, mass percent and mole fraction stay the same"
+  },
+  {
+   "cause": "Every unit is one amount divided by another",
+   "effect": "pick a sample size and work out both amounts"
+  },
+  {
+   "cause": "Density links the mass of a solution to its volume",
+   "effect": "it is the bridge between M and the mass units"
+  }
+ ],
+ "ideas": [
+  "<b>Molality:</b> $m = \\frac{\\text{mol solute}}{\\text{kg solvent}}$",
+  "<b>Mass percent:</b> g of solute in 100 g of solution.",
+  "<b>ppm</b> = mg per kg of solution. In dilute water, mg per L.",
+  "<b>ppb</b> = µg per kg. In dilute water, µg per L.",
+  "To convert: from %, take 100 g or 1000 g of solution. From M, take 1 L. From m, take 1 kg of solvent."
+ ],
+ "misconception": {
+  "wrong": "Molality and molarity are two words for the same thing.",
+  "right": "Molarity divides by liters of solution. Molality divides by kilograms of solvent. In dilute water they are nearly equal, because a liter of it holds about a kilogram of water. In a concentrated solution they can be far apart."
+ },
+ "check": [
+  "gch-concentration-units-1",
+  "gch-concentration-units-2",
+  "gch-concentration-units-3",
+  "gch-concentration-units-6",
+  "gch-concentration-units-7",
+  "gch-concentration-units-10",
+  "gch-concentration-units-12",
+  "gch-concentration-units-14"
+ ],
+ "summary": "Every concentration unit is an amount of solute over an amount of solution or solvent. To convert, choose a convenient sample, find grams and moles of both parts, and divide. Only molarity needs a volume, so only molarity needs the density and changes with temperature."
+}

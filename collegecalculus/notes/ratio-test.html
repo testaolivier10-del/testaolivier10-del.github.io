@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The ratio test — Calculus Notes | LevlPrep</title>
+<meta name="description" content="What about ∑ n³/(2^n) or ∑ (100^n)/(n!) ? A direct comparison is possible but fussy, and the integral of a factorial does not exist.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/ratio-test.html">
+<meta property="og:title" content="The ratio test — Calculus Notes | LevlPrep">
+<meta property="og:description" content="What about ∑ n³/(2^n) or ∑ (100^n)/(n!) ? A direct comparison is possible but fussy, and the integral of a factorial does not exist.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/ratio-test.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/ratio-test.html#reading",
+      "name": "The ratio test",
+      "url": "https://levlprep.com/collegecalculus/notes/ratio-test.html",
+      "description": "What about ∑ n³/(2^n) or ∑ (100^n)/(n!) ? A direct comparison is possible but fussy, and the integral of a factorial does not exist.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the ratio test explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Convergence tests",
+          "item": "https://levlprep.com/collegecalculus/chapters/convergence-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The ratio test: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/ratio-test.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="ratio-test" data-unit="convergence-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/convergence-tests.html">Convergence tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The ratio test: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.5</p>
+<h1 class="deck bk-title" id="r3Title">The ratio <span>test</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=ratio-test">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/ratio-test.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="ratio-test">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/sequences-series.html"><span class="bk-toc-n">16</span>Sequences and series</a>
+    <a class="bk-toc-chap" href="../chapters/convergence-tests.html"><span class="bk-toc-chap-n">17</span><span><b>Convergence tests</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="convergence-tests"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="integral-test-p-series"><a href="integral-test-p-series.html"><span class="bk-toc-n">17.1</span>The integral test and p-series</a></li><li data-toc-t="comparison-tests"><a href="comparison-tests.html"><span class="bk-toc-n">17.2</span>The comparison tests</a></li><li data-toc-t="alternating-series"><a href="alternating-series.html"><span class="bk-toc-n">17.3</span>Alternating series and their error</a></li><li data-toc-t="absolute-conditional"><a href="absolute-conditional.html"><span class="bk-toc-n">17.4</span>Absolute and conditional convergence</a></li><li class="current" data-toc-t="ratio-test"><a href="#main" aria-current="page"><span class="bk-toc-n">17.5</span>The ratio test</a><div class="bk-toc-onpage"><p>On this page</p><a href="#almost-geometric">Almost geometric</a><a href="#how-to-work-it-out">How to work it out</a><a href="#when-the-limit-is-1">When the limit is 1</a><a href="#what-is-still-missing">What is still missing?</a><a href="#a-look-ahead">A look ahead</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="root-test"><a href="root-test.html"><span class="bk-toc-n">17.6</span>The root test</a></li><li data-toc-t="choosing-convergence-test"><a href="choosing-convergence-test.html"><span class="bk-toc-n">17.7</span>Choosing a convergence test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>What about <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><msup><mi>n</mi><mn>3</mn></msup><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{n^3}{2^n}</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><msup><mn>100</mn><mi>n</mi></msup><mrow><mi>n</mi><mo>!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{100^n}{n!}</annotation></semantics></math>? A direct comparison is possible but fussy, and the integral of a <a class="gl" href="../notes/sequences.html" data-c="factorial">factorial</a> does not exist. These <a class="gl" href="../notes/series-partial-sums.html" data-c="infinite-series">series</a> have something in common, though. From one term to the next, a lot cancels. The <span class="gl" tabindex="0" data-c="ratio-test">ratio test</span> makes use of that.</p>
+
+<h2 id="almost-geometric">Almost geometric</h2>
+<p>In a <a class="gl" href="../notes/geometric-series.html" data-c="geometric-series">geometric series</a> the quotient of neighboring terms is always <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. Take <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo stretchy="false">(</mo><mn>0.8</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">a_n = n(0.8)^n</annotation></semantics></math> instead. The quotient is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mi>n</mi></msub></mfrac><mo>=</mo><mn>0.8</mn><mo>⋅</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{a_{n+1}}{a_n} = 0.8 \cdot \frac{n + 1}{n}</annotation></semantics></math></p>
+<p>It is 1.6 at the start, 0.96 at <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n = 5</annotation></semantics></math>, and then it goes to 0.8. So this series is not geometric, but far out it behaves almost like one with the ratio 0.8.</p>
+<figure id="fig-ceiling"  class="ccl-figure"><div class="ccl-figimg" data-fig="ratio-test-ceiling"><img src="../figures/ratio-test-ceiling.svg" alt="Thirty dots, the terms n times 0.8 to the n. They rise to a largest value at n = 4 and 5 and then fall. From n = 8 on a dashed curve that shrinks by the factor 0.9 at each step lies above them." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> From n = 8 on the ratios are at most 0.9. So the terms lie below a geometric series with the ratio 0.9, and that one has a finite sum. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>That is the whole proof. If the ratios go to a number <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L \lt 1</annotation></semantics></math>, choose a number <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> between <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> and 1. From some place on, all ratios are below <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. So the terms stay under a geometric series, and direct comparison gives convergence. If the ratios go to <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L \gt 1</annotation></semantics></math>, then from some place on each term is larger than the one before. Such terms do not go to 0.</p>
+<p>This is the <b>ratio test</b>. Let <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mrow><mo fence="true" stretchy="true">|</mo><mfrac><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mi>n</mi></msub></mfrac><mo fence="true" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">= \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|</annotation></semantics></math>, with all <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_n \ne 0</annotation></semantics></math>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Limit</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L \lt 1</annotation></semantics></math> (also <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L = 0</annotation></semantics></math>)</th><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> <a class="gl" href="../notes/absolute-conditional.html" data-c="absolute-convergence">converges absolutely</a></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>L</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L \gt 1</annotation></semantics></math> (also <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">L = \infty</annotation></semantics></math>)</th><td><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> diverges</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L = 1</annotation></semantics></math></th><td>silent: use another test</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="how-to-work-it-out">How to work it out</h2>
+<p>When do you think of this test? When the term contains a factorial, or a number raised to the power <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>. Those are the things that cancel when you divide neighbors.</p>
+<p>Write <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">a_{n+1}</annotation></semantics></math> by replacing <i>each</i> <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n + 1</annotation></semantics></math>. Do not divide by a fraction; multiply by its reciprocal. Then put things of the same kind together: powers with powers, factorials with factorials.</p>
+<div class="worked">
+<p><b>Worked problem: a power against an exponential.</b> Does <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mfrac><msup><mi>n</mi><mn>3</mn></msup><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=1}^\infty (-1)^n\frac{n^3}{2^n}</annotation></semantics></math> converge?</p>
+<p><b>1. Ratio without signs:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mo>⋅</mo><mfrac><msup><mn>2</mn><mi>n</mi></msup><msup><mi>n</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{(n + 1)^3}{2^{n+1}} \cdot \frac{2^n}{n^3}</annotation></semantics></math>.</p>
+<p><b>2. Sort:</b> <math class="ccl-m"><semantics><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>3</mn></msup><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\left(\frac{n + 1}{n}\right)^3 \cdot \frac{1}{2}</annotation></semantics></math>.</p>
+<p><b>3. <a class="gl" href="../notes/limit-idea.html" data-c="limit">Limit</a>:</b> <math class="ccl-m"><semantics><mrow><msup><mn>1</mn><mn>3</mn></msup><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1^3 \cdot \frac{1}{2} = \frac{1}{2}</annotation></semantics></math>.</p>
+<p><b>4. Conclusion:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{1}{2} \lt 1</annotation></semantics></math>, so the <a class="gl" href="../notes/series-partial-sums.html" data-c="convergent-series">series converges</a> absolutely.</p>
+</div>
+<p>Look at step 2 again. The power of <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> always gives a factor that goes to 1. So <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">n^3</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mn>50</mn></msup></mrow><annotation encoding="application/x-tex">n^{50}</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{n}</annotation></semantics></math> make no difference to the limit. Only exponentials and factorials count.</p>
+<div class="worked">
+<p><b>Worked problem: factorials.</b> Does <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>!</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><msup><mn>5</mn><mi>n</mi></msup></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false">)</mo><mo>!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=1}^\infty \frac{(n!)^2 \cdot 5^n}{(2n)!}</annotation></semantics></math> converge?</p>
+<p><b>1. The new factors:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>n</mi><mo>!</mo></mrow><annotation encoding="application/x-tex">(n + 1)! = (n + 1)\,n!</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>!</mo></mrow><annotation encoding="application/x-tex">(2n + 2)!</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false">)</mo><mo>!</mo></mrow><annotation encoding="application/x-tex">= (2n + 2)(2n + 1)(2n)!</annotation></semantics></math>. Note that there are two of them below.</p>
+<p><b>2. Ratio:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><mn>5</mn></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(n + 1)^2 \cdot 5}{(2n + 2)(2n + 1)}</annotation></semantics></math>. Everything else cancels.</p>
+<p><b>3. Limit:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>5</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>→</mo><mfrac><mn>5</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{5n^2}{4n^2} \to \frac{5}{4}</annotation></semantics></math>.</p>
+<p><b>4. Conclusion:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>5</mn><mn>4</mn></mfrac><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{5}{4} \gt 1</annotation></semantics></math>, so the series diverges. With <math class="ccl-m"><semantics><mrow><msup><mn>3</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">3^n</annotation></semantics></math> in place of <math class="ccl-m"><semantics><mrow><msup><mn>5</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">5^n</annotation></semantics></math> the limit would be <math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{4}</annotation></semantics></math>, and it would converge.</p>
+</div>
+
+<h2 id="when-the-limit-is-1">When the limit is 1</h2>
+<figure id="fig-limits"  class="ccl-figure"><div class="ccl-figimg" data-fig="ratio-test-limits"><img src="../figures/ratio-test-limits.svg" alt="Four rows of dots, the quotients of a term and the one before it. For 1.4 to the n over n squared they rise to 1.4, for 1 over n to 1, for n times 0.8 to the n they fall to 0.8, for 4 to the n over n factorial to 0." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> For 1/n the ratios go to 1. The first ratio of another series may be 2, and still they go to 0. Only the far end counts. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For the <a class="gl" href="../notes/telescoping-harmonic.html" data-c="harmonic-series">harmonic series</a> the ratios are <math class="ccl-m"><semantics><mrow><mfrac><mi>n</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{n}{n + 1} \to 1</annotation></semantics></math>. For <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n^2}</annotation></semantics></math> they are <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>n</mi><mn>2</mn></msup><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{n^2}{(n + 1)^2} \to 1</annotation></semantics></math>. The first series diverges, the second converges. So in this <b><span class="gl" tabindex="0" data-c="borderline-case">borderline case</span></b> the test cannot help. All <a class="gl" href="../notes/integral-test-p-series.html" data-c="p-series">p-series</a> are of this kind, and so are all terms that are built only from sums, products, quotients and roots of powers of <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>. You can see it in advance: no factorial, no <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> in an exponent, no ratio test. Compare such a series with a p-series.</p>
+<p>Notice that for the harmonic series <i>each</i> ratio is less than 1. That is not enough. The ratios have to stay away from 1, and that is what a limit below 1 guarantees.</p>
+
+<h2 id="what-is-still-missing">What is still missing?</h2>
+<p>The geometric ceiling also tells you how good a <a class="gl" href="../notes/series-partial-sums.html" data-c="partial-sum">partial sum</a> is. Suppose that from the first missing term on, all ratios are at most <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r \lt 1</annotation></semantics></math>. Then the rest is at most this term divided by <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">1 - r</annotation></semantics></math>. For <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>n</mi><mo stretchy="false">(</mo><mn>0.8</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\sum n(0.8)^n</annotation></semantics></math> add 30 terms. The first missing one is <math class="ccl-m"><semantics><mrow><mn>31</mn><mo stretchy="false">(</mo><mn>0.8</mn><msup><mo stretchy="false">)</mo><mn>31</mn></msup><mo>≈</mo><mn>0.031</mn></mrow><annotation encoding="application/x-tex">31(0.8)^{31} \approx 0.031</annotation></semantics></math>, and from there on the ratios are at most 0.826. So the rest is at most <math class="ccl-m"><semantics><mrow><mfrac><mn>0.031</mn><mn>0.174</mn></mfrac><mo>≈</mo><mn>0.18</mn></mrow><annotation encoding="application/x-tex">\frac{0.031}{0.174} \approx 0.18</annotation></semantics></math>. The whole sum is 20, so 30 terms already give it to within one percent. Series that pass the ratio test are easy to add up, and the smaller the limit is, the faster it goes.</p>
+
+<h2 id="a-look-ahead">A look ahead</h2>
+<p>If the terms contain a variable, the limit does too. For <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><msup><mi>x</mi><mi>n</mi></msup><mrow><mi>n</mi><mo>⋅</mo><msup><mn>3</mn><mi>n</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{x^n}{n \cdot 3^n}</annotation></semantics></math> the ratios go to <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{|x|}{3}</annotation></semantics></math> in size. So the series converges for <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|x| \lt 3</annotation></semantics></math> and diverges for <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|x| \gt 3</annotation></semantics></math>. At <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = -3</annotation></semantics></math> the test is silent, and you have to look at each one separately. That will be a standard task in the next chapter.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Turning the quotient upside down.</b> The next term goes on top.</li>
+<li><b>Writing <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo></mrow><annotation encoding="application/x-tex">(2n + 1)!</annotation></semantics></math> for the next <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false">)</mo><mo>!</mo></mrow><annotation encoding="application/x-tex">(2n)!</annotation></semantics></math>.</b> Replace <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> by <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n + 1</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2(n + 1) = 2n + 2</annotation></semantics></math>.</li>
+<li><b>Reading <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L = 1</annotation></semantics></math> as convergence.</b> It means "try something else".</li>
+<li><b>Taking <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> for the sum.</b> It is the limit of ratios.</li>
+<li><b>Using the test on <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{n + 1}{n^3 + 2}</annotation></semantics></math>.</b> You will get 1 after a lot of work.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:ratio-test">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="absolute-conditional.html"><span>&larr; Previous topic</span><b>Absolute and conditional convergence</b></a><a class="tb-chapter-link next" href="root-test.html"><span>Next topic &rarr;</span><b>The root test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/ratio-test.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:ratio-test">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

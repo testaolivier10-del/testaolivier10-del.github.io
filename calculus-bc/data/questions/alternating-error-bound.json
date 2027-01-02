@@ -470,6 +470,32 @@
      "This interval does contain $S$, but it uses $\\frac{1}{16}$, the last term used. The bound is the first term left out, $\\frac{1}{25}$, which gives the narrower interval."
     ]
    }
+  },
+  {
+   "id": "cbc-alternating-error-bound-17",
+   "type": "numeric",
+   "unit": "unit-10",
+   "topic": "alternating-error-bound",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$S = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n^2}$. What is the smallest number of terms for which the alternating series error bound guarantees an error of less than 0.01?",
+   "numeric": {
+    "answer": 10,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "With 9 terms the first one left out is $\\frac{1}{100} = 0.01$, which is not less than 0.01."
+     },
+     {
+      "value": 11,
+      "why": "The 11th term is the first one left out. You sum the 10 before it."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The error is at most the first term left out, $\\frac{1}{(k+1)^2}$. $\\frac{1}{(k+1)^2} < \\frac{1}{100}$ needs $k + 1 > 10$, so $k = 10$, and the bound is $\\frac{1}{121}$."
+   }
   }
  ]
 }

@@ -1,0 +1,72 @@
+{
+ "topic": "protein-structure-methods",
+ "hook": "A light microscope cannot show details much smaller than 2,000 Å. A chemical bond is about 1.5 Å long. So how does anyone know where each atom of an enzyme sits?",
+ "prereq": [
+  {
+   "q": "What does it mean if a stretch of a protein has no fixed tertiary structure?",
+   "options": [
+    "It takes many shapes that keep changing",
+    "It has no peptide bonds",
+    "It has been cut off"
+   ],
+   "correct": 0,
+   "why": "The chain is whole but does not settle into one shape.",
+   "review": "tertiary-structure"
+  },
+  {
+   "q": "Which method would you use to check that a sample is one clean protein before growing crystals?",
+   "options": [
+    "An SDS gel",
+    "Dialysis",
+    "Edman degradation of the crude extract"
+   ],
+   "correct": 0,
+   "why": "One band is quick evidence that the sample is nearly pure.",
+   "review": "protein-electrophoresis"
+  }
+ ],
+ "figure": {
+  "figure": "protein-structure-methods-routes",
+  "caption": "Each method ends in a model that fits data. The data differ."
+ },
+ "chain": [
+  {
+   "cause": "Get a pure, stable sample",
+   "effect": "impure protein gives poor crystals and blurred pictures"
+  },
+  {
+   "cause": "Collect data from very many copies",
+   "effect": "the weak signal of each one adds up"
+  },
+  {
+   "cause": "Turn the data into a map or a list of distances",
+   "effect": "the resolution sets which details are visible"
+  },
+  {
+   "cause": "Build a model that fits",
+   "effect": "the model is an interpretation, strongest where the data are clear"
+  }
+ ],
+ "ideas": [
+  "<b>X-ray crystallography:</b> needs crystals, gives fine detail, shows an average.",
+  "<b>Cryo-EM:</b> no crystals, best for large complexes, needs many pictures.",
+  "<b>NMR:</b> small proteins in solution, shows motion.",
+  "<b>Resolution</b> in Å: smaller is finer. About 3 Å shows the chain, 2 Å the side chains and waters.",
+  "<b>Prediction</b> gives a model from sequence, with a confidence score for each amino acid."
+ ],
+ "misconception": {
+  "wrong": "A structure in a database is a photograph of the protein.",
+  "right": "It is a model built to fit data. Some parts rest on clear data and others are guesses, so check the resolution and look for missing parts."
+ },
+ "check": [
+  "bch-protein-structure-methods-1",
+  "bch-protein-structure-methods-2",
+  "bch-protein-structure-methods-4",
+  "bch-protein-structure-methods-5",
+  "bch-protein-structure-methods-7",
+  "bch-protein-structure-methods-8",
+  "bch-protein-structure-methods-10",
+  "bch-protein-structure-methods-13"
+ ],
+ "summary": "Crystallography, cryo-EM and NMR each average signals from many molecules and end in a model. Resolution tells you which details to trust. Predicted structures are quick and often right about the fold, and they still need experiments for motion, partners and drugs."
+}

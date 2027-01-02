@@ -1,0 +1,60 @@
+<p>A nurse can choose between two plastic tubes for a drip. They are equally long. One has an inner radius of 0.42 mm and the other 0.21 mm. The wide one is twice as wide, and it lets sixteen times as much fluid through. Nothing in the last two topics explains that. We left out one thing: real fluids rub.</p>
+
+<h2>Viscosity: rubbing inside a fluid</h2>
+<p>Pour honey. The top layers slide over the lower ones, and each holds back the next. <b>Viscosity</b>, $\eta$ (eta), says how strongly. Its unit is the pascal second, Pa·s, which is the same as the kg/(m·s) you met with Stokes's law.</p>
+<table class="compare">
+<thead><tr><th>Fluid</th><th>Viscosity (Pa·s)</th></tr></thead>
+<tbody>
+<tr><td>Air, 20 °C</td><td>1.8 × 10⁻⁵</td></tr>
+<tr><td>Water, 20 °C</td><td>1.0 × 10⁻³</td></tr>
+<tr><td>Water, 37 °C</td><td>0.7 × 10⁻³</td></tr>
+<tr><td>Whole blood, 37 °C</td><td>about 3 to 4 × 10⁻³</td></tr>
+<tr><td>Honey</td><td>about 2 to 10</td></tr>
+</tbody>
+</table>
+<p>Warm liquids flow more easily than cold ones. More red cells make blood more viscous.</p>
+<p>In a tube, the layer that touches the wall is at rest. The middle is fastest. If the layers glide smoothly without mixing, the flow is <b>laminar</b>.</p>
+<figure id="fig-profile" data-fig="viscosity-poiseuille-profile"><figcaption>Both tubes carry the same volume each second. In a real fluid the middle moves at twice the average speed.</figcaption></figure>
+
+<h2>Poiseuille's law</h2>
+<p>For an ideal fluid in a level tube of one width, no pressure difference is needed to keep the flow going. A real fluid loses energy all the way, so the pressure falls along the tube. For laminar flow in a round tube:</p>
+<p>$$Q = \frac{\pi r^4\,\Delta P}{8\eta L}$$</p>
+<p>This is <b>Poiseuille's law</b> (say "pwah-ZWEE"). Read it like a sentence. More push, more flow. A longer tube or a thicker fluid, less flow. And the radius counts to the fourth power.</p>
+<p>Why the fourth? Two factors of $r$ come from the area. Two more come from the speed: in a wider tube, the middle is farther from the wall that holds it back.</p>
+<figure id="fig-curve" data-fig="viscosity-poiseuille-curve"><figcaption>A small loss of radius is a large loss of flow.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how hard to push?</b> A nurse injects 3.0 mL in 12 s through a needle 35 mm long with an inner radius of 0.130 mm. The drug has a viscosity of $1.5 \times 10^{-3}\text{ Pa·s}$. The plunger has an area of $0.80\text{ cm}^2$. What force is needed to drive the flow?</p>
+<p><b>1. Flow rate.</b> $Q = \frac{3.0 \times 10^{-6}\text{ m}^3}{12\text{ s}} = 2.5 \times 10^{-7}\text{ m}^3\text{/s}$.</p>
+<p><b>2. Pressure difference.</b> $\Delta P = \frac{8\eta LQ}{\pi r^4} = \frac{8(1.5 \times 10^{-3})(0.035)(2.5 \times 10^{-7})}{\pi(1.30 \times 10^{-4})^4}\text{ Pa} = 1.17 \times 10^5\text{ Pa}$.</p>
+<p><b>3. Force.</b> $F = \Delta P\,A = (1.17 \times 10^5\text{ Pa})(8.0 \times 10^{-5}\text{ m}^2) = 9.4\text{ N}$.</p>
+<p><b>4. A thinner needle.</b> With 0.105 mm the force would be $\left(\frac{0.130}{0.105}\right)^4 = 2.3$ times as large, 22 N. That is hard work for a thumb.</p>
+</div>
+
+<h2>Flow resistance</h2>
+<p>It helps to put all the properties of the tube into one number, the <b>flow resistance</b>:</p>
+<p>$$R = \frac{\Delta P}{Q} = \frac{8\eta L}{\pi r^4}$$</p>
+<p>When tubes follow one another, the same flow passes through each. Their pressure drops add, so their resistances add. When tubes lie side by side, they share the same pressure difference and their flows add. Many thin vessels side by side can have a low resistance together.</p>
+<div class="worked">
+<p><b>Worked problem: a narrow stretch.</b> A vessel 10 cm long is healthy except for the last 1.0 cm, where the radius is half as large. How does its resistance compare with that of a healthy vessel?</p>
+<p><b>1. Healthy.</b> Give each healthy centimeter a resistance of 1. The whole has 10.</p>
+<p><b>2. With the narrow part.</b> Nine healthy centimeters: 9. One narrow centimeter: $2^4 = 16$. Together 25.</p>
+<p><b>3. Compare.</b> The resistance is 2.5 times as large. At the same pressure difference, 40% of the flow is left.</p>
+<p><b>4. Make sense of it.</b> One tenth of the length makes up most of the resistance.</p>
+</div>
+
+<h2>When smooth flow breaks up</h2>
+<p>Turn a tap on gently and the water is clear like glass. Open it more and the stream gets rough. The flow is now <b>turbulent</b>, full of swirls. The <b>Reynolds number</b> tells you which to expect:</p>
+<p>$$Re = \frac{\rho vd}{\eta}$$</p>
+<p>Here $d$ is the diameter of the tube. Below about 2000 the flow is laminar. Above about 3000 it is turbulent. In between it can switch back and forth. Fast flow in a wide tube of a thin fluid tends to be turbulent.</p>
+<p>Turbulence takes more pressure for the same flow, and Poiseuille's law no longer holds. It is also noisy. A doctor who hears a rushing sound over an artery suspects a narrow place, with a fast jet behind it.</p>
+
+<h2>Which equation when?</h2>
+<p>Use Bernoulli's equation when speed or height changes over a short way and rubbing is small, as in a nozzle or a heart valve. Use Poiseuille's law for a long, thin tube of one width. In the body, both have their place. Neither is exact for blood, which flows in pulses through soft vessels and is full of cells.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the square of the radius</b> in place of the fourth power.</li>
+<li><b>Putting the diameter in for r.</b> The answer is then 16 times too large.</li>
+<li><b>Leaving the radius in millimeters.</b> With a fourth power, the error is huge.</li>
+<li><b>Using the total pressure.</b> Just the difference between the two ends drives the flow.</li>
+</ul>

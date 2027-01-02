@@ -1,0 +1,219 @@
+{
+ "id": "frq-measuring-agreement-calves-breathing",
+ "type": "problem",
+ "points": 9,
+ "title": "Counting the breaths of calves",
+ "units": [
+  "correlation"
+ ],
+ "topics": [
+  "measuring-agreement",
+  "correlation-traps",
+  "randomization-replication"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A camera that counts breaths",
+  "invented": true,
+  "text": "A farm tests a camera that counts the breaths of calves. Five calves are counted by the camera and by hand in the same minute. Later the camera is used on the whole herd. The herd mean is 36 breaths per minute on every day, with the same spread, and the correlation between two days is 0.50. The ten calves with the fastest breathing average 52. They are moved to a shaded stall, and the next day they average 43.",
+  "table": {
+   "caption": "Camera minus hand count, breaths per minute (invented data for practice)",
+   "cols": [
+    "Calf",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "Difference",
+     "4",
+     "−2",
+     "4",
+     "−2",
+     "1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the mean difference, the standard deviation of the differences and the 95% limits of agreement (use 1.96).",
+   "rubric": [
+    {
+     "point": "The mean difference is 1.0.",
+     "accept": [
+      "1"
+     ]
+    },
+    {
+     "point": "The standard deviation is 3.0.",
+     "accept": [
+      "the square root of 36 ÷ 4"
+     ]
+    },
+    {
+     "point": "The limits are about −4.9 and 6.9.",
+     "accept": [
+      "−5 and 7 if 2 is used in place of 1.96"
+     ]
+    }
+   ],
+   "sample": "The differences add up to 5, so the mean is 1.0. The squared deviations are 9, 9, 9, 9 and 0, so $s_d = \\sqrt{\\frac{36}{4}} = 3.0$. The limits are $1.0 \\pm 1.96 \\times 3.0$, that is, −4.9 and 6.9 breaths per minute.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       1,
+       {
+        "fn": "mul",
+        "args": [
+         1.96,
+         3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.96,
+             3
+            ]
+           },
+           {
+            "fn": "sqrt",
+            "args": [
+             5
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is a limit for the mean difference. For single calves do not divide by √5."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A vet needs each reading to be within 5 breaths of the hand count. Is the camera good enough? The maker replies that the correlation is 0.93. Answer the maker.",
+   "rubric": [
+    {
+     "point": "No (or not shown): the upper limit of 6.9 is beyond 5.",
+     "accept": [
+      "single readings may be almost 7 too high"
+     ]
+    },
+    {
+     "point": "A correlation shows that the counts go together, not that they are equal.",
+     "accept": [
+      "a camera with a constant error could have a perfect correlation"
+     ]
+    }
+   ],
+   "sample": "Not yet. A single reading may be up to about 7 breaths too high, and the vet accepts 5. The correlation says that calves with fast breathing also get high camera counts. A camera that is 20 too high every time could have a correlation of 1."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What mean would you expect for the ten calves on the next day if the stall had no effect?",
+   "rubric": [
+    {
+     "point": "Uses the distance from the mean: 52 − 36 = 16, times 0.50.",
+     "accept": [
+      "8 above the mean"
+     ]
+    },
+    {
+     "point": "44 breaths per minute.",
+     "accept": [
+      "43 to 45 with work"
+     ]
+    }
+   ],
+   "sample": "The ten calves were $52 - 36 = 16$ above the mean. With a correlation of 0.50, expect them to be $0.50 \\times 16 = 8$ above it the next day: 44 breaths per minute.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       36,
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         16
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.5,
+         52
+        ]
+       },
+       "why": "Multiply the distance from the mean by 0.50, not the value itself."
+      },
+      {
+       "value": 52,
+       "why": "That would need a perfect correlation between the two days."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The farm says that shade lowered the breathing rate by 9. Judge this claim and describe a study that could test it.",
+   "rubric": [
+    {
+     "point": "Most or all of the drop is regression toward the mean: 43 is about the 44 expected without shade.",
+     "accept": [
+      "the calves were picked for extreme values"
+     ]
+    },
+    {
+     "point": "Assign the fast breathing calves at random to shade or no shade and compare the two groups.",
+     "accept": [
+      "a control group that is picked in the same way"
+     ]
+    }
+   ],
+   "sample": "The claim is not supported. The calves were picked for an extreme day, and about 44 was to be expected without any shade. To test the shade, take the calves with the fastest breathing, let lots decide which half goes to the shaded stall, and compare the two halves on the next day."
+  }
+ ]
+}

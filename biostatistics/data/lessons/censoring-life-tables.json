@@ -1,0 +1,71 @@
+{
+ "topic": "censoring-life-tables",
+ "hook": "How long until a kidney stone comes back? After 18 months, five of ten patients have a new stone. The other five do not. Not yet. What do you write down for them?",
+ "prereq": [
+  {
+   "q": "What does an incidence rate have on the bottom?",
+   "options": [
+    "The total time that people were watched and at risk",
+    "The number of people at the start",
+    "The number of cases"
+   ],
+   "correct": 0,
+   "why": "Person-time lets each person count for as long as they were watched.",
+   "review": "prevalence-incidence"
+  },
+  {
+   "q": "Three independent hurdles are passed with probabilities 0.9, 0.8 and 0.5. What is the chance to pass all of them?",
+   "options": [
+    "0.36",
+    "0.73",
+    "2.2"
+   ],
+   "correct": 0,
+   "why": "Multiply: 0.9 × 0.8 × 0.5 = 0.36.",
+   "review": "independence-multiplication-rule"
+  }
+ ],
+ "figure": {
+  "figure": "censoring-kidney-stones",
+  "caption": "An open circle means \"not yet, when last seen\"."
+ },
+ "chain": [
+  {
+   "cause": "Some units have no event while they are watched",
+   "effect": "their times are censored: longer than what you saw"
+  },
+  {
+   "cause": "Leaving them out keeps the short times",
+   "effect": "the result looks too bad"
+  },
+  {
+   "cause": "Counting them as \"never\" ignores the future",
+   "effect": "the result looks too good"
+  },
+  {
+   "cause": "Count each unit while it is at risk",
+   "effect": "step by step, you get the probability of surviving each interval"
+  }
+ ],
+ "ideas": [
+  "Survival time needs a start, an event and a scale.",
+  "Censored: the event had not happened when the unit was last seen.",
+  "Life table: at risk = start − half of the censored. Multiply the interval survivals.",
+  "The method assumes that leaving is not linked to the risk."
+ ],
+ "misconception": {
+  "wrong": "Censored patients gave no result, so they can be left out.",
+  "right": "They tell you that they were free of the event for a known time. Leaving them out biases the result."
+ },
+ "check": [
+  "bst-censoring-life-tables-1",
+  "bst-censoring-life-tables-2",
+  "bst-censoring-life-tables-3",
+  "bst-censoring-life-tables-5",
+  "bst-censoring-life-tables-6",
+  "bst-censoring-life-tables-7",
+  "bst-censoring-life-tables-9",
+  "bst-censoring-life-tables-12"
+ ],
+ "summary": "Survival data record the time to an event. For some units the event has not happened when they are last seen, and these times are censored. Use them for as long as they were watched. A life table does this interval by interval: find the proportion that survives each interval, and multiply. It is fair if those who leave have the same outlook as those who stay."
+}

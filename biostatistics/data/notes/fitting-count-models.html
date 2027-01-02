@@ -1,0 +1,62 @@
+<p>A gardener crosses two pink primroses. One gene with two forms should give red, pink and white flowers in the ratio 1 : 2 : 1. Of 160 seedlings, 52 are red, 71 are pink and 37 are white (invented data). There are more reds than whites. Is the theory wrong?</p>
+<p>This is the test from the last topic. What is new is where the expected proportions come from: a <i>theory</i> about how the data arise. This topic covers three such theories.</p>
+
+<h2>A ratio from genetics</h2>
+<div class="worked">
+<p><b>Worked problem: primroses.</b> Test the 1 : 2 : 1 ratio at α = 0.05.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the proportions are 0.25, 0.50 and 0.25. <i>H</i><sub>A</sub>: at least one differs.</p>
+<p><b>2. Expected counts.</b> The ratio has $1 + 2 + 1 = 4$ parts. $\frac{160}{4} = 40$ per part, so 40, 80 and 40.</p>
+<p><b>3. Statistic.</b> $\frac{12^2}{40} + \frac{(-9)^2}{80} + \frac{(-3)^2}{40} = 3.60 + 1.01 + 0.23 = 4.84$.</p>
+<p><b>4. Decision.</b> df = 3 − 1 = 2, the critical value is 5.991, and p = 0.089. Fail to reject.</p>
+<p><b>5. Conclusion.</b> The counts are compatible with a 1 : 2 : 1 ratio. That does not prove the theory. A ratio such as 5 : 7 : 4 would fit these seedlings even better.</p>
+</div>
+<p>A ratio such as 9 : 3 : 3 : 1, for two genes inherited independently, works in the same way with 16 parts and 3 degrees of freedom.</p>
+
+<h2>Hardy-Weinberg: a theory with a blank to fill in</h2>
+<p>Suppose one gene has two forms, A and B, with proportions <i>p</i> and <i>q</i> = 1 − <i>p</i> in a population. If individuals mate at random and nothing else disturbs the gene, the three types AA, AB and BB should have the proportions $p^2$, $2pq$ and $q^2$. These are the <b>Hardy-Weinberg proportions</b>. The theory does not say what <i>p</i> is, so you estimate it from the sample.</p>
+<p>This has a price. The estimate pulls the expected counts toward your data, so the gaps come out a little smaller than they should. To make up for it, you lose one more degree of freedom for each estimated value:</p>
+<p>$$\text{df} = \text{classes} - 1 - \text{values estimated from the data}$$</p>
+<div class="worked">
+<p><b>Worked problem: lizards.</b> Of 200 lizards, 90 are AA, 72 are AB and 38 are BB. Do they fit Hardy-Weinberg proportions?</p>
+<p><b>1. Estimate p.</b> 200 lizards carry 400 copies. $p = \frac{2 \times 90 + 72}{400} = 0.63$, so $q = 0.37$.</p>
+<p><b>2. Expected counts.</b> $200 \times 0.63^2 = 79.4$, $200 \times 2 \times 0.63 \times 0.37 = 93.2$ and $200 \times 0.37^2 = 27.4$.</p>
+<p><b>3. Statistic.</b> $1.42 + 4.84 + 4.12 = 10.4$.</p>
+<p><b>4. Decision.</b> df = 3 − 1 − 1 = 1, the critical value is 3.841, and p = 0.001. Reject.</p>
+<p><b>5. Conclusion.</b> These lizards do not fit. There are fewer AB lizards than random mating predicts. Perhaps two separate groups were caught together, or relatives mate with each other. The test does not say which.</p>
+</div>
+
+<h2>Do counts fit a Poisson distribution?</h2>
+<p>Galls are small growths that insects cause on leaves. If insects land at random, galls per leaf follow a Poisson distribution. If one gall attracts more, they do not. The variance-to-mean ratio (from The Poisson distribution) gives a first look. A goodness-of-fit test compares the whole distribution.</p>
+<div class="worked">
+<p><b>Worked problem: galls on 100 leaves.</b> 41 leaves have none, 27 have one, 16 have two, 9 have three, 4 have four, 2 have five and 1 has six.</p>
+<p><b>1. Estimate the mean.</b> $\frac{27 + 2 \times 16 + 3 \times 9 + 4 \times 4 + 5 \times 2 + 6}{100} = 1.18$ galls per leaf.</p>
+<p><b>2. Probabilities.</b> $P(0) = e^{-1.18} = 0.307$, $P(1) = 1.18 \times 0.307 = 0.363$ and $P(2) = \frac{1.18^2 \times 0.307}{2} = 0.214$. The rest is $P(3 \text{ or more}) = 0.116$.</p>
+<p><b>3. Expected leaves.</b> Multiply by 100: 30.7, 36.3, 21.4 and 11.6. Here 3, 4, 5 and 6 galls are already joined in one class, since their own expected counts would be small.</p>
+<p><b>4. Statistic.</b> $\frac{(41 - 30.7)^2}{30.7} + \frac{(27 - 36.3)^2}{36.3} + \frac{(16 - 21.4)^2}{21.4} + \frac{(16 - 11.6)^2}{11.6} = 8.8$.</p>
+<p><b>5. Decision.</b> Four classes, one estimate: df = 4 − 1 − 1 = 2. The critical value is 5.991, and p = 0.012. Reject.</p>
+<p><b>6. Conclusion.</b> The galls are not scattered at random. There are too many leaves with none and too many with several, so they are clumped.</p>
+</div>
+<figure id="fig-galls" data-fig="count-models-galls"><figcaption>The direction of the gaps tells the story: more than expected at both ends, fewer in the middle.</figcaption></figure>
+
+<h2>Combining small classes</h2>
+<p>The right end of a Poisson distribution has classes with tiny expected counts. Join them with their neighbors until each expected count is at least 5 (some classes accept a few that are smaller). Make the last class open, "3 or more", so that the probabilities add up to 1. Then count the classes <i>after</i> joining. Where you cut changes the answer a little, so choose by the expected counts, not by which cut gives the smaller p-value.</p>
+
+<h2>Three models side by side</h2>
+<table class="compare">
+<thead><tr><th>Model</th><th>Proportions from</th><th>Estimated</th><th>df</th></tr></thead>
+<tbody>
+<tr><th>Ratio such as 1 : 2 : 1</th><td>theory of the cross</td><td>nothing</td><td>classes − 1</td></tr>
+<tr><th>Hardy-Weinberg, three types</th><td>p², 2pq, q²</td><td><i>p</i></td><td>1</td></tr>
+<tr><th>Poisson</th><td>$P(k) = \frac{\mu^k e^{-\mu}}{k!}$</td><td>the mean</td><td>classes − 2</td></tr>
+</tbody>
+</table>
+<p>If the mean or <i>p</i> is known from an earlier study, nothing is estimated and no extra degree of freedom is lost.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the extra degree of freedom.</b> Ask: did these data help to set the expected counts?</li>
+<li><b>Dividing the total by the number of classes.</b> For 1 : 2 : 1 divide by the 4 parts, not by the 3 classes.</li>
+<li><b>Taking the share of AA individuals for <i>p</i>.</b> Count copies of the gene, two per individual.</li>
+<li><b>Leaving out the tail.</b> The expected counts have to add up to the total.</li>
+<li><b>Naming one cause for a misfit.</b> The model rests on several assumptions, and any of them may have failed.</li>
+</ul>

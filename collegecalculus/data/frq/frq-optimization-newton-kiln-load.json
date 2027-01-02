@@ -1,0 +1,162 @@
+{
+ "id": "frq-optimization-newton-kiln-load",
+ "type": "problem",
+ "points": 10,
+ "title": "How many bowls in the kiln?",
+ "units": [
+  "optimization-newton"
+ ],
+ "topics": [
+  "optimization-business-science",
+  "newtons-method"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The cost of one bowl",
+  "invented": true,
+  "text": "A pottery studio fires bowls in a kiln. One firing costs 90 dollars, however many bowls are inside. A fuller kiln heats less evenly and breaks more bowls. With $n$ bowls this adds $0.02n + 0.001n^2$ dollars to the cost of <b>each</b> bowl. The kiln holds up to 60 bowls.",
+  "table": {
+   "caption": "Cost of one bowl from the model (invented for practice)",
+   "cols": [
+    "Bowls $n$",
+    "10",
+    "20",
+    "50",
+    "60"
+   ],
+   "rows": [
+    [
+     "Cost of one bowl (dollars)",
+     "9.30",
+     "5.30",
+     "5.30",
+     "6.30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Write the cost $K(n)$ of one bowl, and find $K'(n)$. Treat $n$ as a real number.",
+   "rubric": [
+    {
+     "point": "$\\frac{90}{n}$ is the share of the firing for each bowl.",
+     "accept": [
+      "90 divided by n"
+     ]
+    },
+    {
+     "point": "$K(n) = \\frac{90}{n} + 0.02n + 0.001n^2$.",
+     "accept": [
+      "the sum of the three terms"
+     ]
+    },
+    {
+     "point": "$K'(n) = -\\frac{90}{n^2} + 0.02 + 0.002n$.",
+     "accept": [
+      "correct derivative of each term"
+     ]
+    }
+   ],
+   "sample": "Each bowl carries $\\frac{90}{n}$ dollars of the firing. So $K(n) = \\frac{90}{n} + 0.02n + 0.001n^2$ for $0 \\lt n \\le 60$, and $K'(n) = -\\frac{90}{n^2} + 0.02 + 0.002n$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that $K'(n) = 0$ leads to $n^3 + 10n^2 - 45000 = 0$, and that this equation has a solution between 30 and 40.",
+   "rubric": [
+    {
+     "point": "Multiplies by $n^2$ and by 500.",
+     "accept": [
+      "correct algebra to the stated equation"
+     ]
+    },
+    {
+     "point": "$g(n) = n^3 + 10n^2 - 45000$ is continuous with $g(30) = -9000 \\lt 0$ and $g(40) = 35000 \\gt 0$.",
+     "accept": [
+      "change of sign and continuity, intermediate value theorem"
+     ]
+    }
+   ],
+   "sample": "Multiply $K'(n) = 0$ by $n^2$: $0.002n^3 + 0.02n^2 - 90 = 0$. Multiply by 500: $n^3 + 10n^2 - 45000 = 0$. The left side $g(n)$ is a polynomial, so it is continuous. $g(30) = 27000 + 9000 - 45000 = -9000$ and $g(40) = 64000 + 16000 - 45000 = 35000$. By the intermediate value theorem there is a root between them."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Use Newton's method with $n_0 = 30$. Take two steps and give $n_2$ to two decimals.",
+   "rubric": [
+    {
+     "point": "$g'(n) = 3n^2 + 20n$, and the formula $n - \\frac{g(n)}{g'(n)}$ is used.",
+     "accept": [
+      "correct derivative in the formula"
+     ]
+    },
+    {
+     "point": "$n_1 = 30 + \\frac{9000}{3300} \\approx 32.727$.",
+     "accept": [
+      "32.73"
+     ]
+    },
+    {
+     "point": "$n_2 \\approx 32.53$.",
+     "accept": [
+      "32.53"
+     ]
+    }
+   ],
+   "sample": "$g'(n) = 3n^2 + 20n$, so $g'(30) = 3300$ and $n_1 = 30 - \\frac{-9000}{3300} \\approx 32.727$. Then $g(32.727) \\approx 764$ and $g'(32.727) \\approx 3868$, so $n_2 \\approx 32.727 - 0.198 \\approx 32.53$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "newton",
+      "args": [
+       "x^3+10x^2-45000",
+       30,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.012,
+     "mistakes": [
+      {
+       "value": 32.727,
+       "why": "That is the first step. Take one more."
+      },
+      {
+       "value": 27.27,
+       "why": "$g(30)$ is negative, so the guess has to grow."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How many bowls should the studio load? Explain why this gives the absolute minimum, and compare the two nearest whole numbers.",
+   "rubric": [
+    {
+     "point": "$K''(n) = \\frac{180}{n^3} + 0.002 \\gt 0$ for each $n \\gt 0$, so the graph is concave up and the critical number gives the absolute minimum.",
+     "accept": [
+      "K' changes from negative to positive at the only critical number"
+     ]
+    },
+    {
+     "point": "$K(32) \\approx 4.4765$ and $K(33) \\approx 4.4763$, so 33 bowls, with almost no difference.",
+     "accept": [
+      "33 bowls, about 4.48 dollars each"
+     ]
+    }
+   ],
+   "sample": "$K''(n) = \\frac{180}{n^3} + 0.002$ is positive for each $n \\gt 0$. So the graph is one single cup, and its level spot is the lowest place. $K(32) = 2.8125 + 0.64 + 1.024 = 4.4765$ and $K(33) \\approx 2.7273 + 0.66 + 1.089 = 4.4763$. So 33 bowls are best, but 32 cost practically the same."
+  }
+ ]
+}

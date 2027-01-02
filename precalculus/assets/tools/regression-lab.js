@@ -166,11 +166,11 @@
     function eqFit(){ if(!G) return; var n = (eq.querySelector('mrow') || eq).textContent.length, fs = Math.max(10.5, Math.min(G.wide ? 17 : 14, Math.floor(eq.clientWidth / (n * 0.64) * 2) / 2)); eq.style.fontSize = fs + 'px'; while(eq.scrollWidth > eq.clientWidth + 1 && fs > 10.5){ fs -= 0.5; eq.style.fontSize = fs + 'px'; } }
     function lower(k){ return RL.MODELS[k].name.toLowerCase(); }
     function causeLine(V){
-      var nm = RL.MODELS[S.kind].name;
-      if(!V){ cause.set([{ t: nm, role: 'm' }, { t: 'the curve moves, the residuals follow', role: 'n' }]); return; }
-      if(V.pattern){ var q = V.runs, big = q.filter(function(z){ return z.b > z.a; }).length, short = q.length <= 3 ? q.map(function(z){ return z.s > 0 ? 'above' : 'below'; }).join(', ') : 'long runs on one side';
-        cause.set([{ t: nm, role: 'm' }, { t: q.length <= 3 ? 'points ' + short : short, role: 'bad' }, { t: 'wrong shape: try another', role: 'bad' }]); }
-      else cause.set([{ t: nm, role: 'm' }, { t: 'residuals scatter', role: 'good' }, { t: V.simpler ? 'fits, but ' + lower(V.simpler) + ' is simpler' : 'a good fit', role: V.simpler ? 'n' : 'good' }]);
+      var nm = 'The [[m|' + lower(S.kind) + ' model]]';
+      if(!V){ cause.say('The curve bends to the [[m|' + lower(S.kind) + ' model]], and each residual follows it.'); return; }
+      if(V.pattern){ var q = V.runs, where = q.length <= 3 ? '[[bad|' + q.map(function(z){ return z.s > 0 ? 'above' : 'below'; }).join(', then ') + ']] the curve' : 'in [[bad|long runs on one side]] of the curve';
+        cause.say(nm + ' leaves points ' + where + '. That pattern means the wrong shape, so try another.'); }
+      else cause.say(nm + ' leaves points [[good|scattered on both sides]] with no pattern, so it is ' + (V.simpler ? 'a fit, but ' + lower(V.simpler) + ' is simpler.' : 'a good fit.'));
     }
     function words(){ var V = verdict(); return D().name + ': ' + D0.xs.length + ' points with the ' + lower(S.kind) + ' regression through them. The residuals ' + (V.pattern ? 'show a pattern, so the model has the wrong shape.' : 'show no pattern.') + ' At x = ' + num(S.x) + ' the model predicts ' + fix3(fitOf(S.kind).f(S.x)) + ' ' + SIT[S.id].yu + '.'; }
 

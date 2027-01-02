@@ -1,0 +1,230 @@
+{
+ "id": "frq-bacterial-respiration-river-isolate",
+ "type": "problem",
+ "points": 9,
+ "title": "One river bacterium in three flasks",
+ "units": [
+  "microbial-metabolism"
+ ],
+ "topics": [
+  "bacterial-respiration",
+  "microbial-fermentation",
+  "metabolic-diversity"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three flasks",
+  "invented": true,
+  "text": "A gram-negative rod from a river grows on glucose in three flasks. Each flask starts at pH 7.2, and the cells use 20 mmol of glucose. Flask 3 has no oxygen, nitrate or other outside electron acceptor.",
+  "table": {
+   "caption": "Results after growth (invented data for practice)",
+   "cols": [
+    "Flask",
+    "Conditions",
+    "Dry cells (g)",
+    "Main products",
+    "Final pH"
+   ],
+   "rows": [
+    [
+     "1",
+     "Air bubbled through",
+     "1.60",
+     "CO<sub>2</sub>, water",
+     "6.9"
+    ],
+    [
+     "2",
+     "No oxygen, nitrate added",
+     "1.10",
+     "CO<sub>2</sub>, nitrite, a little acetate",
+     "6.7"
+    ],
+    [
+     "3",
+     "No oxygen, no nitrate",
+     "0.40",
+     "acetate, lactate, formate, ethanol",
+     "4.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the way of living in each flask, and give one piece of evidence for each.",
+   "rubric": [
+    {
+     "point": "Flask 1: aerobic respiration, because oxygen is supplied and glucose goes to CO<sub>2</sub> and water.",
+     "accept": [
+      "oxygen is the acceptor",
+      "most cells formed with air"
+     ]
+    },
+    {
+     "point": "Flask 2: anaerobic respiration, because nitrate has become nitrite.",
+     "accept": [
+      "nitrate takes the electrons"
+     ]
+    },
+    {
+     "point": "Flask 3: (mixed acid) fermentation, because organic acids and ethanol pile up and there is no outside acceptor.",
+     "accept": [
+      "several acids and a low pH"
+     ]
+    }
+   ],
+   "sample": "Flask 1 is aerobic respiration: oxygen is there, and the products are CO<sub>2</sub> and water. Flask 2 is anaerobic respiration: nitrate took the electrons and became nitrite. Flask 3 is mixed acid fermentation: with no acceptor from outside, the electrons ended up on products of glucose, such as lactate and ethanol, and the acids lowered the pH."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many times more dry cells per mmol of glucose did flask 1 give than flask 3? Explain the difference.",
+   "rubric": [
+    {
+     "point": "4.0 times (0.080 against 0.020 g per mmol).",
+     "accept": [
+      "1.60 / 0.40 = 4"
+     ]
+    },
+    {
+     "point": "In flask 3 much of the energy stays in the acids and ethanol, so little ATP is made per glucose.",
+     "accept": [
+      "no electron transport chain or proton gradient to make most of the ATP"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1.60}{20} = 0.080$ and $\\frac{0.40}{20} = 0.020$ g per mmol, so flask 1 gave 4.0 times as much. Fermentation makes only a little ATP per glucose, because the acids and ethanol still hold most of the energy.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1.6,
+         20
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         0.4,
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         1.6,
+         0.4
+        ]
+       },
+       "why": "That is the difference in grams. Divide to find how many times."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the standard free energy change when one mole of NADH (−0.32 V) gives two electrons to nitrate (+0.42 V). Use F = 96.5 kJ per volt per mole.",
+   "rubric": [
+    {
+     "point": "The drop is 0.42 − (−0.32) = 0.74 V.",
+     "accept": [
+      "0.74 V"
+     ]
+    },
+    {
+     "point": "ΔG = −2 × 96.5 × 0.74 = −143 kJ/mol.",
+     "accept": [
+      "about −143 kJ/mol, with the minus sign"
+     ]
+    }
+   ],
+   "sample": "$\\Delta E = 0.42 - (-0.32) = 0.74$ V, so $\\Delta G = -2 \\times 96.5 \\times 0.74 = -143$ kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "redoxDG",
+      "args": [
+       2,
+       0.74
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "redoxDG",
+        "args": [
+         2,
+         0.1
+        ]
+       },
+       "why": "You added −0.32 to 0.42. Subtracting a negative number adds it, so the drop is 0.74 V."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         -1,
+         {
+          "fn": "redoxDG",
+          "args": [
+           2,
+           0.74
+          ]
+         }
+        ]
+       },
+       "why": "The size is right. Energy is released, so the sign is negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A mutant has lost the enzyme that passes electrons to nitrate. Predict its yield and its final pH in the conditions of flask 2.",
+   "rubric": [
+    {
+     "point": "The yield falls to about that of flask 3, near 0.40 g.",
+     "accept": [
+      "much fewer cells than 1.10 g"
+     ]
+    },
+    {
+     "point": "The final pH is low, near 4.8, because the mutant ferments glucose to acids.",
+     "accept": [
+      "it makes acids because it must ferment"
+     ]
+    }
+   ],
+   "sample": "The mutant cannot use the nitrate, so for it flask 2 is like flask 3. It ferments: about 0.40 g of cells and a final pH near 4.8."
+  }
+ ]
+}

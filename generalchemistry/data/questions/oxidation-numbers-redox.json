@@ -1,0 +1,726 @@
+{
+ "stimuli": {
+  "oxidation-numbers-redox-s1": {
+   "kind": "quantitative",
+   "title": "Sulfur from low to high",
+   "text": "Sulfur is found with many oxidation numbers. Bacteria, volcanoes and factories turn one form into another.",
+   "source": "Known formulas",
+   "table": {
+    "caption": "Sulfur from low to high",
+    "cols": [
+     "Form",
+     "Formula"
+    ],
+    "rows": [
+     [
+      "Hydrogen sulfide",
+      "H<sub>2</sub>S"
+     ],
+     [
+      "Sulfur, the element",
+      "S<sub>8</sub>"
+     ],
+     [
+      "Sulfur dioxide",
+      "SO<sub>2</sub>"
+     ],
+     [
+      "Sulfite ion",
+      "SO<sub>3</sub><sup>2−</sup>"
+     ],
+     [
+      "Sulfate ion",
+      "SO<sub>4</sub><sup>2−</sup>"
+     ]
+    ]
+   }
+  },
+  "oxidation-numbers-redox-s2": {
+   "kind": "quantitative",
+   "title": "Bromine from the sea",
+   "text": "Sea water and brines hold bromide ions. Bubbling chlorine through them makes bromine: Cl<sub>2</sub>(g) + 2 Br<sup>−</sup>(aq) → 2 Cl<sup>−</sup>(aq) + Br<sub>2</sub>(aq).",
+   "source": "Bromide: standard tables of the composition of sea water",
+   "table": {
+    "caption": "Making bromine",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Bromide in sea water",
+      "about 67 mg per kg"
+     ],
+     [
+      "Molar mass of Cl<sub>2</sub>",
+      "70.90 g/mol"
+     ],
+     [
+      "Molar mass of Br<sub>2</sub>",
+      "159.81 g/mol"
+     ]
+    ]
+   }
+  },
+  "oxidation-numbers-redox-s3": {
+   "kind": "quantitative",
+   "title": "Which metal wins?",
+   "text": "Strips of four metals were dipped in solutions of the others' ions. \"Yes\" means that a new metal coated the strip.",
+   "invented": true,
+   "table": {
+    "caption": "Metal strips in solutions of metal ions (invented data for practice)",
+    "cols": [
+     "Strip",
+     "In Q<sup>2+</sup>",
+     "In R<sup>2+</sup>",
+     "In T<sup>2+</sup>",
+     "In U<sup>2+</sup>"
+    ],
+    "rows": [
+     [
+      "Q",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ],
+     [
+      "R",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ],
+     [
+      "T",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ],
+     [
+      "U",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-oxidation-numbers-redox-1",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens to a substance that is oxidized?",
+   "options": [
+    "It gains electrons",
+    "It has to react with oxygen",
+    "It loses protons",
+    "It loses electrons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Oxidation is loss of electrons, and reduction is gain.",
+    "options": [
+     "That is reduction.",
+     "Oxygen often does it, but iron can be oxidized by copper ions with no oxygen near.",
+     "That is what an acid does.",
+     "Right: its oxidation number goes up."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-2",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the oxidation number of manganese in KMnO<sub>4</sub>? Leave out a plus sign.",
+   "why": {
+    "correct": "K is +1 and four O add up to −8. The sum must be 0: $x + 1 - 8 = 0$, so Mn is +7: $8 - 1 = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Remember that potassium is +1."
+     },
+     {
+      "value": 4,
+      "why": "Each of the four oxygen atoms counts as −2, not −1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-3",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the oxidation number of sulfur in the sulfite ion? Leave out a plus sign.",
+   "stimulus": "oxidation-numbers-redox-s1",
+   "why": {
+    "correct": "Three O give −6, and the ion has a charge of −2: $x - 6 = -2$, so S is +4: $6 - 2 = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The numbers must add up to the charge of the ion, −2, not to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-4",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many electrons does one sulfur atom lose when H<sub>2</sub>S becomes SO<sub>4</sub><sup>2−</sup>?",
+   "stimulus": "oxidation-numbers-redox-s1",
+   "why": {
+    "correct": "S goes from −2 to +6: $6 + 2 = 8$ electrons lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is from 0 to +6. In H<sub>2</sub>S sulfur starts at −2."
+     },
+     {
+      "value": 4,
+      "why": "The change is from −2 up to +6. Count all the steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-5",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change is not a redox change for sulfur?",
+   "stimulus": "oxidation-numbers-redox-s1",
+   "options": [
+    "SO<sub>2</sub> to SO<sub>3</sub><sup>2−</sup>",
+    "H<sub>2</sub>S to S<sub>8</sub>",
+    "S<sub>8</sub> to SO<sub>2</sub>",
+    "SO<sub>4</sub><sup>2−</sup> to H<sub>2</sub>S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gaining oxygen atoms or charge is not enough. The oxidation number has to change.",
+    "options": [
+     "Right: sulfur is +4 in both.",
+     "Sulfur goes from −2 to 0, so it is oxidized.",
+     "Sulfur goes from 0 to +4, so it is oxidized.",
+     "Sulfur goes from +6 to −2, so it is reduced."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-6",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the oxidizing agent?",
+   "stimulus": "oxidation-numbers-redox-s2",
+   "options": [
+    "Br<sub>2</sub>",
+    "Cl<sup>−</sup>",
+    "Cl<sub>2</sub>",
+    "Br<sup>−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The oxidizing agent takes electrons, so its own number goes down. Here chlorine goes from 0 to −1.",
+    "options": [
+     "It is a product. An agent is one of the reactants.",
+     "It is a product, the reduced form of chlorine.",
+     "Right: it takes electrons and becomes Cl<sup>−</sup>.",
+     "It gives electrons, so it is the reducing agent."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-7",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of Br<sub>2</sub>, in kg, can 1.00 kg of Cl<sub>2</sub> make?",
+   "stimulus": "oxidation-numbers-redox-s2",
+   "why": {
+    "correct": "The ratio is 1 to 1: $1.00 \\text{ kg} \\times \\frac{159.81 \\text{ g/mol}}{70.90 \\text{ g/mol}} = 2.25 \\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "molarMass",
+       "args": [
+        "Br2"
+       ]
+      },
+      {
+       "fn": "molarMass",
+       "args": [
+        "Cl2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.444,
+      "why": "The molar masses are upside down. Bromine is the heavier one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-8",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many kilograms of sea water hold the bromide needed for 1.00 kg of Br<sub>2</sub>? Assume that all of it is collected.",
+   "stimulus": "oxidation-numbers-redox-s2",
+   "why": {
+    "correct": "All the mass of Br<sub>2</sub> comes from bromide, so you need 1.00 kg, or $1.00 \\times 10^{6} \\text{ mg}$. Then $\\frac{1.00 \\times 10^{6} \\text{ mg}}{67 \\text{ mg/kg}} = 14900 \\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000.0,
+      67
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 29850,
+      "why": "Two bromide ions make one Br<sub>2</sub>, but the mass is the same: 159.8 g of bromide makes 159.8 g of Br<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-9",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which metal loses electrons most easily?",
+   "stimulus": "oxidation-numbers-redox-s3",
+   "options": [
+    "U",
+    "Q",
+    "R",
+    "T"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The metal that reacts gives up electrons. The one with the most \"yes\" is the most active.",
+    "options": [
+     "It does not react with any of them, so it holds its electrons best.",
+     "It reacts with the ions of R and U, but not with those of T.",
+     "It reacts with the ions of U alone.",
+     "Right: it gives electrons to the ions of all three others."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-10",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A strip of R is dipped in a mixture of Q<sup>2+</sup> and U<sup>2+</sup>. What coats it?",
+   "stimulus": "oxidation-numbers-redox-s3",
+   "options": [
+    "Both metals",
+    "Neither metal",
+    "Metal Q",
+    "Metal U"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A metal can push out the ions of metals below it in the series: T, Q, R, U.",
+    "options": [
+     "Q<sup>2+</sup> stays in solution, because Q loses electrons more easily than R.",
+     "The table shows that R does react with U<sup>2+</sup>.",
+     "R does not react with Q<sup>2+</sup> in the table.",
+     "Right: R gives electrons to U<sup>2+</sup> and not to Q<sup>2+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-11",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The four metals are copper, magnesium, nickel and zinc. Which one is U?",
+   "stimulus": "oxidation-numbers-redox-s3",
+   "options": [
+    "Nickel",
+    "Zinc",
+    "Copper",
+    "Magnesium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the activity series the order is Mg, Zn, Ni, Cu.",
+    "options": [
+     "It is between zinc and copper, so it is R.",
+     "It is below magnesium and above nickel, so it is Q.",
+     "Right: it is the least active of the four.",
+     "It is the most active, so it is T."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-12",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which substance does oxygen have an oxidation number of −1?",
+   "options": [
+    "O<sub>2</sub>",
+    "CO<sub>2</sub>",
+    "H<sub>2</sub>O",
+    "H<sub>2</sub>O<sub>2</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hydrogen has priority over oxygen in the rules. That makes oxygen −1 in peroxides.",
+    "options": [
+     "An element on its own is 0.",
+     "Oxygen is −2 and carbon is +4.",
+     "Oxygen is −2, balanced by two H at +1.",
+     "Right: two H at +1 are balanced by two O, so each is −1."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-13",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Aluminum reacts with acid: 2 Al(s) + 6 H<sup>+</sup>(aq) → 2 Al<sup>3+</sup>(aq) + 3 H<sub>2</sub>(g). What mass of H<sub>2</sub> (2.016 g/mol) does 5.40 g of Al give?",
+   "why": {
+    "correct": "$\\frac{5.40 \\text{ g}}{26.98 \\text{ g/mol}} = 0.2001 \\text{ mol Al}$, and $0.2001 \\text{ mol} \\times \\frac{3 \\text{ mol H}_{2}}{2 \\text{ mol Al}} \\times 2.016 \\text{ g/mol} = 0.605 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        {
+         "fn": "moles",
+         "args": [
+          5.4,
+          "Al"
+         ]
+        }
+       ]
+      },
+      "H2"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.403,
+      "why": "The ratio is 3 mol of H<sub>2</sub> for 2 mol of Al."
+     },
+     {
+      "value": 0.269,
+      "why": "The ratio is upside down. Put 2 mol Al on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-14",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description of 2 Mg(s) + O<sub>2</sub>(g) → 2 MgO(s).",
+   "why": {
+    "correct": "What is oxidized gives electrons to something else, so it makes that other thing reduced."
+   },
+   "specific": {
+    "frame": "Mg goes from 0 to ___, so it is ___. It is the ___ agent.",
+    "slots": {
+     "a": {
+      "label": "New oxidation number",
+      "options": [
+       "+2",
+       "−2",
+       "+4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is oxygen. Magnesium is a group 2 metal, so it becomes +2.",
+       "2": "Two Mg share the work. Each one loses two electrons."
+      }
+     },
+     "b": {
+      "label": "What happens to Mg",
+      "options": [
+       "oxidized",
+       "reduced"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its number goes up, so it has lost electrons."
+      }
+     },
+     "c": {
+      "label": "Kind of agent",
+      "options": [
+       "reducing",
+       "oxidizing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It gives electrons to oxygen, so it reduces oxygen."
+      }
+     }
+    },
+    "model": "Mg goes from 0 to +2, so it is oxidized. It is the reducing agent."
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-15",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the oxidation number of each carbon atom in the oxalate ion, C<sub>2</sub>O<sub>4</sub><sup>2−</sup>? Leave out a plus sign.",
+   "why": {
+    "correct": "Four O give −8 and the ion is −2, so the two C together are +6: $\\left(8 - 2\\right) = 6$. Each one is $\\frac{6}{2} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          2
+         ]
+        },
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is for both carbon atoms together. Divide by 2."
+     },
+     {
+      "value": 4,
+      "why": "The numbers add up to the charge, −2, not to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-16",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many moles of electrons move when 4 mol of Fe react by 4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub>?",
+   "why": {
+    "correct": "Each Fe goes from 0 to +3, so it loses 3 electrons: $4 \\text{ mol} \\times 3 = 12 \\text{ mol}$. Check: 6 mol of O atoms gain 2 each, which is 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is for one mole of Fe. There are four."
+     },
+     {
+      "value": 24,
+      "why": "Count the electrons once: those lost by iron are the same ones that oxygen gains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-17",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hydrogen peroxide breaks down: 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>. Which statement describes the oxygen atoms?",
+   "options": [
+    "They keep the number they had, −1",
+    "Some are oxidized and some are reduced",
+    "They are oxidized, because O<sub>2</sub> forms",
+    "They are reduced, because water forms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One substance can give electrons and take them. Give each product its own numbers.",
+    "options": [
+     "It is −2 in water and 0 in O<sub>2</sub>.",
+     "Right: from −1, half go up to 0 and half go down to −2.",
+     "The ones in O<sub>2</sub> are. The ones in water went down to −2.",
+     "The ones in water are. The ones in O<sub>2</sub> went up to 0."
+    ]
+   }
+  },
+  {
+   "id": "gch-oxidation-numbers-redox-18",
+   "unit": "aqueous-reactions",
+   "topic": "oxidation-numbers-redox",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are redox reactions? Select all that apply.",
+   "options": [
+    "2 Na + Cl<sub>2</sub> → 2 NaCl",
+    "CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O",
+    "HCl + NaOH → NaCl + H<sub>2</sub>O",
+    "AgNO<sub>3</sub> + NaCl → AgCl + NaNO<sub>3</sub>",
+    "CaCO<sub>3</sub> → CaO + CO<sub>2</sub>"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "An element on its own, on one side only, is a sure sign of redox.",
+    "options": [
+     "Right: Na goes from 0 to +1 and Cl from 0 to −1.",
+     "Right: C goes from −4 to +4 and O from 0 to −2.",
+     "A proton moves. No oxidation number changes.",
+     "Ions swap partners and keep their charges.",
+     "Ca stays +2, C stays +4 and O stays −2."
+    ]
+   }
+  }
+ ]
+}

@@ -51,10 +51,11 @@
 /* the row under the picture */
 .pg2-time{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;flex:none;} .pg2-time .tk2-prog{flex:1 1 240px;min-width:0;} .pg2-time .tk2-play,.pg2-time .tk2-btn{flex:none;}
 .pg2 .pg2-ev[aria-pressed="true"].is-winter{background:var(--pg-win);color:var(--pg-paper);} .pg2 .pg2-ev[aria-pressed="true"].is-drought{background:var(--pg-dry);color:var(--pg-paper);}
-.pg2-lines{flex:none;}
-.pg2 .tk2-cz.is-n{--cz:var(--pg-n);--cz-ink:var(--pg-n);} .pg2 .tk2-cz.is-pc{--cz:var(--pg-pc);--cz-ink:var(--pg-pc);} .pg2 .tk2-cz.is-res{--cz:var(--pg-ink);--cz-ink:var(--pg-ink);}
-:root:not([data-theme="dark"]) .pg2 .tk2-cz.is-pc{--cz-ink:#7A4C00;}
-.pg2 .tk2-cz.is-win{--cz:var(--pg-win);--cz-ink:var(--pg-win);} .pg2 .tk2-cz.is-dry{--cz:var(--pg-dry);--cz-ink:var(--pg-dry);}
+.pg2-lines{flex:none;min-height:54px;}
+@media (max-width:620px){.pg2-lines{min-height:76px;}}
+.pg2 :is(.tk2-cz,.tk2-say).is-n{--cz:var(--pg-n);--cz-ink:var(--pg-n);} .pg2 :is(.tk2-cz,.tk2-say).is-pc{--cz:var(--pg-pc);--cz-ink:var(--pg-pc);} .pg2 :is(.tk2-cz,.tk2-say).is-res{--cz:var(--pg-ink);--cz-ink:var(--pg-ink);}
+:root:not([data-theme="dark"]) .pg2 :is(.tk2-cz,.tk2-say).is-pc{--cz-ink:#7A4C00;}
+.pg2 :is(.tk2-cz,.tk2-say).is-win{--cz:var(--pg-win);--cz-ink:var(--pg-win);} .pg2 :is(.tk2-cz,.tk2-say).is-dry{--cz:var(--pg-dry);--cz-ink:var(--pg-dry);}
 .pg2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
 /* Test yourself: the problem's picture */
 .pg2-pfig{margin:0 auto;padding:6px 4px 2px;max-width:1000px;} .pg2-pfig svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:var(--font-ui);}

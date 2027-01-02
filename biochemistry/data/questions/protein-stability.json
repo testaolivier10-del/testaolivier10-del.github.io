@@ -1,0 +1,837 @@
+{
+ "stimuli": {
+  "protein-stability-s1": {
+   "kind": "quantitative",
+   "title": "Unfolding a protein with urea",
+   "text": "Urea unfolds proteins at high concentration. A lab measures what share of a protein is unfolded at 25 °C. Take <i>RT</i> as 2.48 kJ/mol. The protein is either native or unfolded.",
+   "invented": true,
+   "table": {
+    "caption": "Unfolding with urea (invented data for practice)",
+    "cols": [
+     "Urea (M)",
+     "Unfolded (%)"
+    ],
+    "rows": [
+     [
+      "3.0",
+      "0.8"
+     ],
+     [
+      "4.0",
+      "8"
+     ],
+     [
+      "4.5",
+      "23"
+     ],
+     [
+      "5.0",
+      "50"
+     ],
+     [
+      "5.5",
+      "77"
+     ],
+     [
+      "6.0",
+      "92"
+     ],
+     [
+      "7.0",
+      "99.2"
+     ]
+    ]
+   }
+  },
+  "protein-stability-s2": {
+   "kind": "quantitative",
+   "title": "Four versions of an enzyme",
+   "text": "A lab changes one or two residues at a time and measures the temperature at which half of the enzyme is unfolded.",
+   "invented": true,
+   "table": {
+    "caption": "Heat resistance of four versions (invented data for practice)",
+    "cols": [
+     "Version",
+     "<i>T</i><sub>m</sub> (°C)"
+    ],
+    "rows": [
+     [
+      "Original",
+      "62"
+     ],
+     [
+      "Leucine to alanine in the core",
+      "51"
+     ],
+     [
+      "Two residues to cysteine, which form a disulfide bond",
+      "71"
+     ],
+     [
+      "Lysine to arginine on the surface",
+      "63"
+     ]
+    ]
+   }
+  },
+  "protein-stability-s3": {
+   "kind": "quantitative",
+   "title": "Can it come back?",
+   "text": "A small enzyme is treated in four ways. Its activity is measured during the treatment and again one hour after the treatment has been undone.",
+   "invented": true,
+   "table": {
+    "caption": "Undoing four treatments (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Activity during (%)",
+     "Activity after (%)"
+    ],
+    "rows": [
+     [
+      "8 M urea, then diluted to 0.1 M",
+      "0",
+      "94"
+     ],
+     [
+      "pH 2, then back to pH 7",
+      "2",
+      "90"
+     ],
+     [
+      "95 °C at high concentration, then cooled",
+      "0",
+      "4"
+     ],
+     [
+      "A cutting enzyme, then its removal",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-protein-stability-1",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is lost when a protein is denatured?",
+   "options": [
+    "Its primary structure, as peptide bonds break",
+    "Its shape, while the order of its residues stays the same",
+    "Its side chains, which come off the backbone",
+    "Its charge, as the ionizable groups are taken off the side chains"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Unfolded is not the same as broken.",
+    "options": [
+     "Peptide bonds stay whole. Breaking them takes strong acid or enzymes.",
+     "Right: secondary, tertiary and quaternary structure go, and the chain stays.",
+     "Side chains are joined by covalent bonds and stay in place.",
+     "The groups are still there, although their surroundings change."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-2",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium constant for unfolding, [unfolded]/[native], at 5.5 M urea?",
+   "stimulus": "protein-stability-s1",
+   "why": {
+    "correct": "$K = \\frac{77}{23} = 3.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      77,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 0.77,
+      "why": "That is the share unfolded. Divide by the share that is still native."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        77
+       ]
+      },
+      "why": "That is upside down: unfolded goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-3",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is ΔG of unfolding at 4.5 M urea, in kJ/mol? Give the sign.",
+   "stimulus": "protein-stability-s1",
+   "why": {
+    "correct": "$K = \\frac{23}{77} = 0.30$, and $\\Delta G = -RT \\ln K = -2.48 \\times \\ln(0.30) = +3.0$ kJ/mol. The native state is still favored, but only a little."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "mul",
+       "args": [
+        2.48,
+        {
+         "fn": "mul",
+         "args": [
+          2.302585093,
+          {
+           "fn": "log10",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              23,
+              77
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.48,
+        {
+         "fn": "mul",
+         "args": [
+          2.302585093,
+          {
+           "fn": "log10",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              23,
+              77
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The sign is turned around. K is below 1, so unfolding is uphill and ΔG is positive."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "mul",
+         "args": [
+          2.48,
+          {
+           "fn": "log10",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              23,
+              77
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That uses log to base 10. The equation needs the natural log, ln."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-4",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "ΔG of unfolding falls by 6.0 kJ/mol for each added M of urea, and it is zero at the midpoint. Write the setup for ΔG with no urea. Then give it in kJ/mol.",
+   "stimulus": "protein-stability-s1",
+   "why": {
+    "correct": "The midpoint is 5.0 M, where half is unfolded. Going back to 0 M adds 6.0 kJ/mol for each M: $6.0 \\times 5.0 = 30$ kJ/mol."
+   },
+   "setup": {
+    "answer": "6.0 * 5.0",
+    "mistakes": [
+     {
+      "expr": "6.0 + 5.0",
+      "why": "Each M of urea takes away 6.0 kJ/mol, so multiply by the number of M."
+     },
+     {
+      "expr": "6.0 * 5.0 / 2",
+      "why": "ΔG is zero at the midpoint itself. Go back the full 5.0 M."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6.0,
+       5.0
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "bch-protein-stability-5",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between 0 and 3 M urea almost nothing seems to happen. What is true in this range?",
+   "stimulus": "protein-stability-s1",
+   "options": [
+    "Urea has no effect on the protein until about 3 M is reached",
+    "The protein is slowly losing its peptide bonds",
+    "The native state is losing its lead, but it still wins by far",
+    "Half of each molecule is already unfolded"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Percent hides changes near 0 and 100. ΔG shows them.",
+    "options": [
+     "ΔG falls steadily from the first drop. You just cannot see it in the percent.",
+     "Urea does not break peptide bonds.",
+     "Right: ΔG falls from 30 to 12 kJ/mol, and at 12 less than 1% is unfolded.",
+     "Each molecule is either native or unfolded."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-6",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the change in the core cost 11 °C?",
+   "stimulus": "protein-stability-s2",
+   "options": [
+    "It leaves a hole and takes away oily contacts",
+    "It puts a new charge into the middle of the oily core",
+    "It breaks the backbone at that place",
+    "It removes a disulfide bond from the core"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The core is closely packed. A smaller side chain leaves a gap.",
+    "options": [
+     "Right: alanine is smaller than leucine, so packing is lost and less oily surface is hidden.",
+     "Alanine has no charge.",
+     "A change of residue leaves the backbone whole.",
+     "Leucine is not part of a disulfide bond."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-7",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does the new disulfide bond make the enzyme more stable?",
+   "stimulus": "protein-stability-s2",
+   "options": [
+    "It makes the native state more flexible than before",
+    "It holds water inside the core of the protein",
+    "It adds an ionic interaction between two charged sulfurs",
+    "It limits the freedom of the unfolded chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can make a protein more stable by making the unfolded state worse.",
+    "options": [
+     "It ties two parts together, so if anything it makes it stiffer.",
+     "Water in the core would make the protein less stable.",
+     "The sulfurs in S–S have no charge.",
+     "Right: with less freedom to gain, unfolding becomes less favorable."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-8",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the effects simply add, what <i>T</i><sub>m</sub> would you predict for a version with both the core change and the disulfide bond, in °C?",
+   "stimulus": "protein-stability-s2",
+   "why": {
+    "correct": "The core change costs 11 and the disulfide bond adds 9: $62 - 11 + 9 = 60$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      62,
+      {
+       "fn": "sub",
+       "args": [
+        51,
+        62
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        71,
+        62
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That is the average of 51 and 71. Add the two changes to the original value."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        62,
+        11,
+        9
+       ]
+      },
+      "why": "The core change lowers the value, so subtract 11."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-9",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which treatments did the enzyme come back almost fully?",
+   "stimulus": "protein-stability-s3",
+   "options": [
+    "Urea and 95 °C",
+    "Urea and pH 2",
+    "pH 2 and the cutting enzyme",
+    "Urea, pH 2 and 95 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coming back needs a whole chain that is free to fold.",
+    "options": [
+     "After heating at high concentration just 4% came back.",
+     "Right: both leave the chain whole and free, so it can fold again.",
+     "A cut chain does not join up again.",
+     "Heat was not undone by cooling here."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-10",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After heating, the solution was cloudy. What most likely kept the enzyme from coming back?",
+   "stimulus": "protein-stability-s3",
+   "options": [
+    "The heat broke most of the peptide bonds within an hour",
+    "The heat turned a large share of the L-residues into D-residues",
+    "Unfolded chains stuck to each other through their oily parts",
+    "The enzyme folded faster than before and overshot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of egg white: once the chains have clumped, cooling does not turn it clear again.",
+    "options": [
+     "Peptide bonds survive this for far longer.",
+     "That is far too slow to matter here.",
+     "Right: at high concentration they meet each other before they can fold.",
+     "Folding does not overshoot. The native state is the stable one."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-11",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does pH 2 unfold many proteins?",
+   "stimulus": "protein-stability-s3",
+   "options": [
+    "Asp and Glu lose their charge, and the positive groups repel",
+    "Lys and Arg lose their charge, and the negative groups then repel",
+    "The peptide bonds take up protons and break",
+    "The oily residues become charged and move out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At pH 2 the acids are COOH, and all of the bases are still positive.",
+    "options": [
+     "Right: ionic pairs are lost, and the protein is left with many positive charges.",
+     "At pH 2 they hold their protons and stay positive.",
+     "They hardly break in an hour at pH 2.",
+     "Oily side chains have no ionizable groups."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-12",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a protein, unfolding has ΔH = +360 kJ/mol and ΔS = +1.10 kJ/(mol K). What is ΔG of unfolding at 310 K, in kJ/mol?",
+   "why": {
+    "correct": "$\\Delta G = \\Delta H - T\\Delta S = 360 - 310 \\times 1.10 = 360 - 341 = +19$ kJ/mol. Two large numbers nearly cancel."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      360,
+      {
+       "fn": "mul",
+       "args": [
+        310,
+        1.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        360,
+        {
+         "fn": "mul",
+         "args": [
+          310,
+          1.1
+         ]
+        }
+       ]
+      },
+      "why": "The entropy term is subtracted: ΔG = ΔH − TΔS."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        360,
+        {
+         "fn": "mul",
+         "args": [
+          37,
+          1.1
+         ]
+        }
+       ]
+      },
+      "why": "Use the temperature in kelvin: 310, not 37."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-13",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what temperature is half of that protein unfolded, in °C? Assume that ΔH (+360 kJ/mol) and ΔS (+1.10 kJ/(mol K)) do not change with temperature, and that 0 °C is 273 K.",
+   "why": {
+    "correct": "At the midpoint ΔG is zero, so $T = \\frac{\\Delta H}{\\Delta S} = \\frac{360}{1.10} = 327$ K, which is 54 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        360,
+        1.1
+       ]
+      },
+      273
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        360,
+        1.1
+       ]
+      },
+      "why": "That is in kelvin. Subtract 273."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-14",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein has ΔG of unfolding = +25 kJ/mol at 298 K (<i>RT</i> = 2.48 kJ/mol). About how many molecules are native for each unfolded one? Answer in thousands.",
+   "why": {
+    "correct": "$K = e^{-25/2.48} = 4.2 \\times 10^{-5}$ unfolded for each native one. Turned around, that is about 24,000 native for each unfolded, or 24 thousand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "keq",
+         "args": [
+          25,
+          298.15
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          {
+           "fn": "div",
+           "args": [
+            25,
+            2.48
+           ]
+          }
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "That uses powers of 10. The equation has e, the base of the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-15",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Weigh the two sides of folding.",
+   "why": {
+    "correct": "Large terms for and against nearly cancel."
+   },
+   "specific": {
+    "frame": "Folding ___ the freedom of the chain. It ___ the freedom of the water around oily side chains. The native state wins by ___.",
+    "slots": {
+     "a": {
+      "label": "Chain",
+      "options": [
+       "lowers",
+       "raises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One shape instead of very many means less freedom."
+      }
+     },
+     "b": {
+      "label": "Water",
+      "options": [
+       "raises",
+       "lowers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water held around oily surface is set free when that surface is hidden."
+      }
+     },
+     "c": {
+      "label": "Margin",
+      "options": [
+       "a small margin",
+       "a very large margin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The difference is worth only a few hydrogen bonds."
+      }
+     }
+    },
+    "model": "Folding lowers the freedom of the chain. It raises the freedom of the water around oily side chains. The native state wins by a small margin."
+   }
+  },
+  {
+   "id": "bch-protein-stability-16",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would you expect to make a typical protein less stable? Select all that apply.",
+   "options": [
+    "Adding a molecule that binds tightly to the native state",
+    "Changing an oily residue in the core to a charged one",
+    "Changing one surface lysine to arginine",
+    "Adding a detergent that covers oily side chains"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask what each change does to the native state, and what it does to the unfolded one.",
+    "options": [
+     "Not right: binding steadies the native state.",
+     "Right: the charge would have to be buried without a partner.",
+     "Not right: the charge and the contact with water stay.",
+     "Right: it makes the unfolded chain feel at home in water."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-stability-17",
+   "unit": "protein-structure",
+   "topic": "protein-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A changed form of a protein is half unfolded at 3.2 M urea, and the original at 5.0 M. For both, ΔG of unfolding falls by 6.0 kJ/mol for each M of urea. How much less stable is the changed form in water, in kJ/mol?",
+   "why": {
+    "correct": "In water the original has $6.0 \\times 5.0 = 30$ kJ/mol and the changed form $6.0 \\times 3.2 = 19.2$. The difference is 10.8 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6.0,
+      {
+       "fn": "sub",
+       "args": [
+        5.0,
+        3.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 19.2,
+      "why": "That is the stability of the changed form. Compare it with the 30 kJ/mol of the original."
+     },
+     {
+      "value": 1.8,
+      "why": "That is the difference in M of urea. Multiply by 6.0 kJ/mol for each M."
+     }
+    ]
+   }
+  }
+ ]
+}

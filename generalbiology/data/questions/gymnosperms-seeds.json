@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "gymnosperms-seeds-s1": {
+   "kind": "quantitative",
+   "title": "Counting inside a pine seed",
+   "text": "The needles of a pine have 24 chromosomes in each cell. A student looks at four parts of its cones and seeds.",
+   "invented": true,
+   "table": {
+    "caption": "Where the parts come from (invented data for practice)",
+    "cols": [
+     "Part",
+     "Comes from"
+    ],
+    "rows": [
+     [
+      "Seed coat",
+      "The outer layer of the ovule, part of the parent tree"
+     ],
+     [
+      "Food supply",
+      "The female gametophyte"
+     ],
+     [
+      "Embryo",
+      "The zygote"
+     ],
+     [
+      "Pollen grain",
+      "A microspore"
+     ]
+    ]
+   }
+  },
+  "gymnosperms-seeds-s2": {
+   "kind": "quantitative",
+   "title": "Seed against spore",
+   "text": "Workers sow 1,000 spores of a fern and 1,000 seeds of a spruce on each of two plots. One plot is kept moist. The other gets one short rain a week. Living young plants are counted after ten weeks.",
+   "invented": true,
+   "table": {
+    "caption": "After ten weeks (invented data for practice)",
+    "cols": [
+     "Sown",
+     "Mass of one (mg)",
+     "Alive, moist plot",
+     "Alive, dry plot"
+    ],
+    "rows": [
+     [
+      "Fern spores",
+      "0.00004",
+      "25",
+      "0"
+     ],
+     [
+      "Spruce seeds",
+      "4",
+      "610",
+      "340"
+     ]
+    ]
+   }
+  },
+  "gymnosperms-seeds-s3": {
+   "kind": "quantitative",
+   "title": "Pollen in the wind",
+   "text": "Sticky slides are set at three distances downwind of a stand of firs. After a day the pollen grains on each slide are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Fir pollen on slides (invented data for practice)",
+    "cols": [
+     "Distance (m)",
+     "Grains on 1 cm²"
+    ],
+    "rows": [
+     [
+      "20",
+      "900"
+     ],
+     [
+      "100",
+      "180"
+     ],
+     [
+      "500",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-gymnosperms-seeds-1",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a pollen grain?",
+   "options": [
+    "A single sperm cell with a flagellum",
+    "A small seed with no food in it",
+    "A tiny male gametophyte in a wall",
+    "A diploid spore that comes from the female cone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The whole male generation of a pine is small enough to float on the wind.",
+    "options": [
+     "A grain is several cells in a tough wall. The sperm form inside it.",
+     "A seed holds an embryo, which forms after fertilization.",
+     "Right: it is a haploid plant body, cut down to a few cells.",
+     "Spores are haploid, and pollen comes from the male parts."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-2",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the three parts of a seed?",
+   "options": [
+    "An embryo, a food supply and a coat",
+    "An egg, a sperm and a long pollen tube",
+    "A root, a cone and a fruit",
+    "A spore, a sorus and a stalk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A seed is a many-celled package. A spore is one cell.",
+    "options": [
+     "Right: a young plant, its packed lunch and its box.",
+     "Those meet before the seed exists.",
+     "Cones and fruits hold seeds. They are not parts of one.",
+     "Those belong to ferns."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-3",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes are in each cell of the food supply?",
+   "stimulus": "gymnosperms-seeds-s1",
+   "why": {
+    "correct": "It is the female gametophyte, which grew from a haploid megaspore: $\\frac{24}{2} = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "The food supply in a pine seed is not from the zygote. It is the haploid female gametophyte."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-4",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes are in each cell of the embryo?",
+   "stimulus": "gymnosperms-seeds-s1",
+   "why": {
+    "correct": "Egg and sperm bring 12 each: 24."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is one gamete. The embryo grew from a zygote."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-5",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whose alleles are in the seed coat?",
+   "stimulus": "gymnosperms-seeds-s1",
+   "options": [
+    "Those of the pollen parent",
+    "Half from each parent, as in the embryo",
+    "Those of the embryo inside it",
+    "Those of the tree that bore the cone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A pine seed holds three generations: the parent’s coat, the gametophyte’s tissue, and the new embryo.",
+    "options": [
+     "Pollen brings sperm to the egg. It adds nothing to the coat.",
+     "The coat does not come from the zygote.",
+     "The embryo is a new individual with its own mix of alleles.",
+     "Right: the coat was part of that tree before the egg was fertilized."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-6",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an ovule one cell goes through meiosis, and just one of the megaspores lives. A cone has 80 ovules. How many megaspores die?",
+   "stimulus": "gymnosperms-seeds-s1",
+   "why": {
+    "correct": "Meiosis gives four megaspores in each ovule and three die: $80 \\times 3 = 240$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "That is all the megaspores made. One in each ovule lives."
+     },
+     {
+      "value": 80,
+      "why": "That is the number that live."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-7",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage was spruce survival lower on the dry plot than on the moist plot?",
+   "stimulus": "gymnosperms-seeds-s2",
+   "why": {
+    "correct": "$\\frac{610 - 340}{610} = 44\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          610,
+          340
+         ]
+        },
+        610
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the drop in percentage points of the 1,000 sown. Compare it with the 610 on the moist plot."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          340,
+          610
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the share that still lived."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-8",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many fern spores have the same mass as one spruce seed?",
+   "stimulus": "gymnosperms-seeds-s2",
+   "why": {
+    "correct": "$\\frac{4}{0.00004} = 100000$ spores."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      4e-05
+     ]
+    },
+    "prob": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 10000,
+      "why": "Count the zeros again: 0.00004 is 4 in 100,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-9",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains why some spruce seedlings lived on the dry plot and no ferns did?",
+   "stimulus": "gymnosperms-seeds-s2",
+   "options": [
+    "Spruce seeds were sown in larger numbers",
+    "A seed holds a many-celled embryo with stored food",
+    "Fern spores need soil from an old fern forest to grow",
+    "Spruce seedlings do not lose water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fern also has to pass through a gametophyte and swimming sperm. The spruce did that on the parent tree.",
+    "options": [
+     "A thousand of each were sown.",
+     "Right: its first root can reach deeper water before the food runs out.",
+     "They grew on the moist plot, on the same soil.",
+     "They do lose water, and 660 of the 1,000 were not alive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-10",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fern spore costs so little to make. When might spores work better than seeds?",
+   "stimulus": "gymnosperms-seeds-s2",
+   "options": [
+    "In deep shade under a dense forest",
+    "In a place with a long dry season",
+    "On new, wet, open rock far from the parent",
+    "In dry soil where animals bury what they eat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Few and well supplied, or many and cheap. Neither is better everywhere.",
+    "options": [
+     "A tiny spore has no food to grow on where light is weak.",
+     "Drying kills the small gametophytes and stops the sperm.",
+     "Right: light spores drift far and in huge numbers, and moisture lets the few that land there succeed.",
+     "That can help some seeds. A spore needs light and wet ground."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-11",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the count fall from 20 m to 500 m?",
+   "stimulus": "gymnosperms-seeds-s3",
+   "why": {
+    "correct": "$\\frac{900}{36} = 25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      36
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 864,
+      "why": "That is the difference. A factor is a ratio."
+     },
+     {
+      "value": 5,
+      "why": "That is one step, from 20 m to 100 m. There are two such steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-12",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "An open female cone catches pollen on 3 cm². How many grains would you expect it to catch in a day at 100 m?",
+   "stimulus": "gymnosperms-seeds-s3",
+   "why": {
+    "correct": "$180 \\times 3 = 540$ grains."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "grains",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "More area catches more grains. Multiply."
+     },
+     {
+      "value": 2700,
+      "why": "Use the count at 100 m, not at 20 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-13",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this tell you about pollen compared with fern sperm?",
+   "stimulus": "gymnosperms-seeds-s3",
+   "options": [
+    "Pollen can reach an egg far away with no water to swim in",
+    "Pollen reaches each female cone with equal chance",
+    "Pollen finds its way to a cone by following a scent",
+    "Pollen makes more eggs form inside the ovules of trees that stand far away"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Wind is wasteful, so a stand of firs makes clouds of pollen. But it cuts the tie to water.",
+    "options": [
+     "Right: some grains arrive half a kilometer off. Fern sperm move a few centimeters in a film of water.",
+     "The count falls by a factor of 25 over the distance.",
+     "It is carried by the wind and lands on slides as well as on cones.",
+     "Pollen brings sperm. Eggs form in the ovules with or without it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-14",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which traits do gymnosperms share with ferns? Select all that apply.",
+   "options": [
+    "Seeds with a coat",
+    "A diploid sporophyte as the main body",
+    "Ovules on the scales of cones",
+    "Xylem with lignin in its walls"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Seeds were added to a plant that already had tubes and a large sporophyte.",
+    "options": [
+     "Not shared. Ferns make no seeds.",
+     "Right: true of all vascular plants.",
+     "Not shared. Ferns have no ovules.",
+     "Right: both are vascular plants."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-15",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pollen has landed on a female pine cone. Which of these has to happen before the egg is fertilized? Select all that apply.",
+   "options": [
+    "A pollen tube grows to the egg",
+    "Rain washes a sperm into the archegonium",
+    "The ovule turns into a seed with a hard coat"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Pollen landing and fertilization are two events. In a pine they are more than a year apart.",
+    "options": [
+     "Right: in pines this takes about a year.",
+     "Pine sperm do not swim. The tube brings them.",
+     "That follows fertilization."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-16",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the two kinds of spores.",
+   "why": {
+    "correct": "The female side stays home and is fed. The male side travels."
+   },
+   "specific": {
+    "frame": "A megaspore grows into a ___ gametophyte that stays ___. A microspore grows into a ___ that leaves the parent.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "female",
+       "male"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The male gametophyte comes from a microspore."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "inside the ovule",
+       "free on the ground"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how a fern gametophyte lives."
+      }
+     },
+     "c": {
+      "label": "Structure",
+      "options": [
+       "pollen grain",
+       "seed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A seed forms later, from the whole ovule."
+      }
+     }
+    },
+    "model": "A megaspore grows into a female gametophyte that stays inside the ovule. A microspore grows into a pollen grain that leaves the parent."
+   }
+  },
+  {
+   "id": "gbi-gymnosperms-seeds-17",
+   "unit": "plant-diversity",
+   "topic": "gymnosperms-seeds",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the name gymnosperm, “naked seed”, tell you?",
+   "options": [
+    "The seeds have no coat",
+    "The seeds have no food supply",
+    "The seeds fall before the embryo has formed",
+    "The seeds are not closed inside a fruit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "“Naked” is about the fruit, not the coat.",
+    "options": [
+     "They do have a coat.",
+     "Pine seeds are full of food. Some are eaten as pine nuts.",
+     "The embryo is there when the seed leaves the cone.",
+     "Right: they lie on the scales of a cone, or at the end of a stalk."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "animal-viruses-hiv-s1": {
+   "kind": "quantitative",
+   "title": "Three viruses and two blockers",
+   "text": "A lab grows three animal viruses in human cells. Blocker 1 stops the cell’s own RNA polymerase, which works in the nucleus. Blocker 2 stops reverse transcriptase. The table shows new virus made, as a percent of the amount without a blocker.",
+   "invented": true,
+   "table": {
+    "caption": "New virus with each blocker (invented data for practice)",
+    "cols": [
+     "Virus",
+     "Genome",
+     "With blocker 1 (%)",
+     "With blocker 2 (%)"
+    ],
+    "rows": [
+     [
+      "K",
+      "?",
+      "96",
+      "100"
+     ],
+     [
+      "L",
+      "?",
+      "3",
+      "98"
+     ],
+     [
+      "M",
+      "RNA",
+      "2",
+      "1"
+     ]
+    ]
+   }
+  },
+  "animal-viruses-hiv-s2": {
+   "kind": "quantitative",
+   "title": "Eleven years without treatment",
+   "text": "An invented person was infected with HIV and got no treatment. The table shows CD4 cells and copies of virus RNA in the blood.",
+   "invented": true,
+   "table": {
+    "caption": "CD4 cells and virus over time (invented data for practice)",
+    "cols": [
+     "Time after infection",
+     "CD4 cells per µL",
+     "Virus RNA copies per mL"
+    ],
+    "rows": [
+     [
+      "Before",
+      "1,000",
+      "0"
+     ],
+     [
+      "4 weeks",
+      "500",
+      "2,000,000"
+     ],
+     [
+      "1 year",
+      "700",
+      "20,000"
+     ],
+     [
+      "6 years",
+      "420",
+      "45,000"
+     ],
+     [
+      "11 years",
+      "140",
+      "600,000"
+     ]
+    ]
+   }
+  },
+  "animal-viruses-hiv-s3": {
+   "kind": "quantitative",
+   "title": "One drug or three?",
+   "text": "In a person without treatment, assume that HIV makes 20,000,000 new DNA copies a day. For any one drug, assume that 1 copy in 100,000 happens to carry a mutation that makes the virus resistant. Mutations against different drugs are independent.",
+   "invented": true,
+   "table": {
+    "caption": "Resistance by chance (invented data for practice)",
+    "cols": [
+     "Drugs taken",
+     "Chance that a copy resists all of them"
+    ],
+    "rows": [
+     [
+      "1",
+      "1 in 10<sup>5</sup>"
+     ],
+     [
+      "2",
+      "1 in 10<sup>10</sup>"
+     ],
+     [
+      "3",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-animal-viruses-hiv-1",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which virus is a retrovirus?",
+   "stimulus": "animal-viruses-hiv-s1",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "K and L, but not M"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reverse transcriptase is the mark of a retrovirus.",
+    "options": [
+     "It does well without reverse transcriptase.",
+     "Blocker 2 hardly touches it.",
+     "Right: it has RNA and cannot do without reverse transcriptase.",
+     "One of them stops when reverse transcriptase is blocked."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-2",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blocker 1 hardly affects virus K. What does this suggest about K?",
+   "stimulus": "animal-viruses-hiv-s1",
+   "options": [
+    "It is an RNA virus with its own enzyme for copying RNA",
+    "It is a DNA virus whose genes are transcribed in the nucleus",
+    "It makes no proteins during the infection",
+    "It makes its own ribosomes and its own amino acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many RNA viruses, such as those of the common cold, never need the nucleus.",
+    "options": [
+     "Right: it does not need the RNA polymerase of the cell.",
+     "Then blocker 1 would stop it.",
+     "Every virus needs proteins for new particles.",
+     "No virus has ribosomes of its own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-3",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Virus M needs the cell’s RNA polymerase as well as reverse transcriptase. Why both?",
+   "stimulus": "animal-viruses-hiv-s1",
+   "options": [
+    "RNA polymerase copies the viral RNA into DNA",
+    "Reverse transcriptase makes the proteins",
+    "The two enzymes do the same job, so M needs both to be fast enough",
+    "Its RNA becomes DNA, which is then transcribed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "RNA to DNA, then DNA to RNA. That detour is what “retro” stands for.",
+    "options": [
+     "That is the job of reverse transcriptase.",
+     "Ribosomes make proteins.",
+     "They work in opposite directions, DNA to RNA and RNA to DNA.",
+     "Right: the cell transcribes the provirus like one of its own genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-4",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From year 1 to year 11, how many CD4 cells per µL are lost in an average year?",
+   "stimulus": "animal-viruses-hiv-s2",
+   "why": {
+    "correct": "$\\frac{700 - 140}{10} = 56$ per µL each year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        700,
+        140
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1000,
+          140
+         ]
+        },
+        11
+       ]
+      },
+      "why": "Start from year 1. The early drop and rebound do not belong to this stretch."
+     },
+     {
+      "value": 560,
+      "why": "That is the loss in all ten years. Divide by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-5",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "AIDS is diagnosed when the CD4 count falls below 200 per µL, or when certain infections appear. In which stretch did this person’s count cross the line?",
+   "stimulus": "animal-viruses-hiv-s2",
+   "options": [
+    "In the first 4 weeks",
+    "Between 4 weeks and 1 year",
+    "Between 6 and 11 years",
+    "After the 11 years shown"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "HIV is the virus. AIDS is the late stage that it causes without treatment.",
+    "options": [
+     "The low point then was 500.",
+     "The count rose in this time.",
+     "Right: it went from 420 to 140.",
+     "The last count is 140."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-6",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many times did the virus fall from its peak at 4 weeks to year 1? Write the setup, then give the number.",
+   "stimulus": "animal-viruses-hiv-s2",
+   "why": {
+    "correct": "$\\frac{2{,}000{,}000}{20{,}000} = 100$ times lower."
+   },
+   "setup": {
+    "answer": "2000000/20000",
+    "mistakes": [
+     {
+      "expr": "2000000 - 20000",
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2000000,
+       20000
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-7",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "No drugs were taken, yet the virus fell 100 times after week 4. What best explains it?",
+   "stimulus": "animal-viruses-hiv-s2",
+   "options": [
+    "The virus ran out of cells that it could infect",
+    "The immune defense began to push it back",
+    "The virus turned into a harmless form",
+    "The infected cells had died by then"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For years there is a standoff. New CD4 cells replace most of those that are lost.",
+    "options": [
+     "CD4 cells rose again, so there were cells to infect.",
+     "Right: the body fights back, but it does not clear the virus.",
+     "It came back to a high level years later.",
+     "Then the virus would be gone. It stayed at 20,000 copies per mL."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-8",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many copies that resist one given drug appear per day?",
+   "stimulus": "animal-viruses-hiv-s3",
+   "why": {
+    "correct": "$20{,}000{,}000 \\times \\frac{1}{100{,}000} = 200$ copies a day, before the drug is even taken."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20000000.0,
+      1e-05
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100000.0,
+        20000000.0
+       ]
+      },
+      "why": "You divided the wrong way around. Multiply the copies by the chance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-9",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With two drugs, how many days pass on average until one copy resists both?",
+   "stimulus": "animal-viruses-hiv-s3",
+   "why": {
+    "correct": "Per day: $2 \\times 10^7 \\times 10^{-10} = 0.002$ copies. So one copy takes $\\frac{1}{0.002} = 500$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        20000000.0,
+        1e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20000000.0,
+        1e-10
+       ]
+      },
+      "why": "That is the number of copies per day. Turn it over to get days per copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-10",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows for treatment with three drugs?",
+   "stimulus": "animal-viruses-hiv-s3",
+   "options": [
+    "A copy that resists them all is very unlikely",
+    "Three drugs make the virus mutate less in each copy",
+    "Three drugs remove the provirus from the chromosomes",
+    "Each drug alone would be just as safe for as long"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the product rule at work, and the reason why treatment combines drugs.",
+    "options": [
+     "Right: the chance is 1 in 10<sup>15</sup>, so it would take many thousands of years.",
+     "The drugs do not repair the copying enzyme. They stop copies from being made.",
+     "No drug in use today does this.",
+     "One drug meets 200 resistant copies on the first day."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-11",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow HIV through a cell.",
+   "why": {
+    "correct": "Fuse, copy to DNA, join a chromosome, then make new virus."
+   },
+   "specific": {
+    "frame": "The virus binds to CD4, and its envelope ___ the cell membrane. Reverse transcriptase copies the ___. Integrase puts the copy into ___.",
+    "slots": {
+     "a": {
+      "label": "Entry",
+      "options": [
+       "fuses with",
+       "bursts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The membrane closes again. The cell is not opened."
+      }
+     },
+     "b": {
+      "label": "Copying",
+      "options": [
+       "viral RNA into DNA",
+       "viral DNA into RNA",
+       "host DNA into RNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is transcription, and it comes later.",
+       "2": "The enzyme works on the RNA of the virus."
+      }
+     },
+     "c": {
+      "label": "Where the copy goes",
+      "options": [
+       "a chromosome",
+       "a ribosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ribosomes read mRNA. They do not store DNA."
+      }
+     }
+    },
+    "model": "The envelope fuses with the cell membrane. Reverse transcriptase copies the viral RNA into DNA. Integrase puts that DNA into a chromosome."
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-12",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the envelope of an animal virus come from?",
+   "options": [
+    "The virus codes for its lipids and makes them",
+    "It forms from capsid proteins that spread out",
+    "It is left over from the cell infected before that one",
+    "It is a piece of a membrane of the host cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The spike proteins in it are viral, and the lipids are the cell’s.",
+    "options": [
+     "Viruses have no pathway for lipids.",
+     "The envelope is a lipid membrane, not a protein sheet.",
+     "That envelope stayed behind when the virus came in.",
+     "Right: the virus buds through it and takes a piece along."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-13",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some people have CD4 cells without a working copy of CCR5, a second protein that most HIV needs for entry. What do you expect?",
+   "options": [
+    "Their cells die sooner in an infection",
+    "Most HIV cannot enter their cells",
+    "HIV enters but makes no DNA",
+    "HIV infects their nerve cells in place of blood cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Entry takes a lock that fits. Take away part of the lock, and the key is useless.",
+    "options": [
+     "Without entry there is no infection of the cell.",
+     "Right: people with two such alleles are highly resistant to most strains of HIV.",
+     "CCR5 is a surface protein. It has no part in copying RNA.",
+     "Losing one door does not open another."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-14",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can pass HIV from one person to another? Select all that apply.",
+   "options": [
+    "Sex without protection",
+    "Sharing a glass",
+    "Sharing a needle",
+    "A mosquito bite"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It passes through blood, semen, vaginal and rectal fluids and breast milk. It does not pass through touch, air or food.",
+    "options": [
+     "Right: this is the most common way worldwide.",
+     "Not right: saliva does not pass HIV on.",
+     "Right: blood gets from one person into another.",
+     "Not right: HIV does not multiply in mosquitoes, and they do not pass it on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-15",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person had chickenpox as a child. At 60, a painful rash appears in a band on one side of the chest. No one near them has been ill. What happened?",
+   "options": [
+    "A new virus came in through the skin",
+    "The virus was made from human genes",
+    "A virus that hid in nerve cells woke up",
+    "Bacteria from the old rash had survived"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a latent infection. Herpesviruses are known for it.",
+    "options": [
+     "The band follows one nerve, which points to an origin inside the body.",
+     "Viruses come from viruses.",
+     "Right: this is shingles, from the chickenpox virus.",
+     "Chickenpox and shingles are caused by a virus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-16",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person on antiretroviral therapy has had no detectable virus in the blood for six years. They ask what happens if they stop. What does the biology say?",
+   "options": [
+    "Virus usually comes back, from proviruses in resting cells",
+    "Nothing, since six years without virus means that it is gone from the body",
+    "Virus comes back if the person is exposed to it another time",
+    "Virus comes back in a form that drugs can no longer stop"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As long as treatment keeps the virus undetectable, the person stays healthy and does not pass HIV on through sex.",
+    "options": [
+     "Right: the drugs block new infections, but the proviruses stay.",
+     "“Not detectable in blood” does not mean gone from the chromosomes.",
+     "The source is already in the person’s own cells.",
+     "The provirus is usually the same as before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-17",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements compare a provirus and a prophage correctly? Select all that apply.",
+   "options": [
+    "Both are viral DNA in a chromosome of the host cell",
+    "Both leave the chromosome before new viruses can be made",
+    "Both began as RNA in the virus particle",
+    "Both sit in bacteria"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Same idea, different details.",
+    "options": [
+     "Right: this is what they share.",
+     "Not right: a prophage usually does. A provirus stays and is transcribed where it is.",
+     "Not right: that holds for the provirus. The DNA of temperate phages was DNA all along.",
+     "Not right: a provirus sits in a cell of an animal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-viruses-hiv-18",
+   "unit": "viruses-prokaryotes",
+   "topic": "animal-viruses-hiv",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do flu and the common cold not respond to antibiotics?",
+   "options": [
+    "The viruses are hidden in the nose, out of reach",
+    "Antibiotics act on parts that viruses lack",
+    "The viruses have become resistant to them",
+    "Antibiotics lose their effect outside the stomach"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antiviral drugs aim at viral enzymes or at entry instead.",
+    "options": [
+     "Drugs reach the nose through the blood.",
+     "Right: no cell wall, no ribosomes of their own.",
+     "There was nothing to resist. Antibiotics never worked on viruses.",
+     "Many antibiotics act throughout the body."
+    ]
+   }
+  }
+ ]
+}

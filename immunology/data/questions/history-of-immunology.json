@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "history-of-immunology-s1": {
+   "kind": "quantitative",
+   "title": "Boston, 1721",
+   "text": "During a smallpox epidemic in Boston, the physician Zabdiel Boylston inoculated people with smallpox material. The idea had reached the town through Onesimus, an enslaved man who described the practice he knew from Africa.",
+   "source": "Counts reported for the 1721 Boston epidemic; sources differ slightly in the totals",
+   "table": {
+    "caption": "Smallpox in Boston, 1721 to 1722",
+    "cols": [
+     "Group",
+     "People with smallpox",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "Caught it naturally",
+      "5,759",
+      "844"
+     ],
+     [
+      "Inoculated",
+      "247",
+      "6"
+     ]
+    ]
+   }
+  },
+  "history-of-immunology-s2": {
+   "kind": "quantitative",
+   "title": "Serum from survivors",
+   "text": "Invented data in the style of the experiments of the 1890s. Rabbits survive small, rising doses of toxin T. Their serum, the clear fluid left when blood clots, is injected into mice. A day later each mouse gets a deadly dose of a toxin.",
+   "invented": true,
+   "table": {
+    "caption": "Mice after a toxin (invented data for practice)",
+    "cols": [
+     "Serum given to the mice",
+     "Toxin given",
+     "Mice alive (of 20)"
+    ],
+    "rows": [
+     [
+      "From rabbits that met toxin T",
+      "T",
+      "19"
+     ],
+     [
+      "From rabbits that never met it",
+      "T",
+      "1"
+     ],
+     [
+      "From rabbits that met toxin T",
+      "A different toxin, U",
+      "0"
+     ],
+     [
+      "None",
+      "T",
+      "0"
+     ]
+    ]
+   }
+  },
+  "history-of-immunology-s3": {
+   "kind": "quantitative",
+   "title": "Serum or cells?",
+   "text": "Invented data on the plan of a famous 1942 experiment. Guinea pig donors have become sensitive to a chemical that makes skin swell a day or two after contact. Something from a donor is given to a new animal, and the chemical is put on its skin.",
+   "invented": true,
+   "table": {
+    "caption": "Skin reaction in the new animal (invented data for practice)",
+    "cols": [
+     "Transferred from the donor",
+     "Swelling at 48 hours (mm)"
+    ],
+    "rows": [
+     [
+      "Serum",
+      "0.2"
+     ],
+     [
+      "Living white blood cells",
+      "6.4"
+     ],
+     [
+      "White blood cells killed by freezing and thawing",
+      "0.3"
+     ],
+     [
+      "Living white blood cells from a donor that never met the chemical",
+      "0.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-history-of-immunology-1",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Edward Jenner do in 1796 that differed from variolation?",
+   "options": [
+    "He gave material from a mild smallpox case",
+    "He injected blood serum from a recovered patient",
+    "He used cowpox, a milder related infection",
+    "He heated the smallpox microbe to kill it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The word vaccine comes from <i>vacca</i>, Latin for cow.",
+    "options": [
+     "That is variolation, which was already in use.",
+     "Serum treatment came about a century later.",
+     "Right: cowpox protected against smallpox with far less danger.",
+     "Nobody knew of viruses then, and he used living material from cowpox sores."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-2",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which discovery is Elie Metchnikoff known for?",
+   "options": [
+    "Cells that swallow invaders",
+    "Serum that blocks a toxin",
+    "Blood groups in people",
+    "Weakened microbes as vaccines"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "His work began the study of immunity by cells.",
+    "options": [
+     "Right: he watched cells gather around a thorn in a transparent starfish larva and named the process phagocytosis.",
+     "That was the work of Behring and Kitasato.",
+     "That was the work of Karl Landsteiner.",
+     "That was the work of Louis Pasteur and his colleagues."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-3",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who caught smallpox naturally died?",
+   "stimulus": "history-of-immunology-s1",
+   "why": {
+    "correct": "844/5,759 = 0.147, or 14.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      844,
+      5759
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5759,
+        844
+       ]
+      },
+      "why": "That is patients per death. Divide deaths by patients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-4",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher was the risk of death after natural smallpox than after inoculation?",
+   "stimulus": "history-of-immunology-s1",
+   "why": {
+    "correct": "Natural: 14.7%. Inoculated: 6/247 = 2.4%. The ratio is 14.7/2.43 = 6.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        844,
+        5759
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6,
+        247
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        844,
+        6
+       ]
+      },
+      "why": "You compared numbers of deaths. The groups differ in size, so compare the risks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-5",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does this table alone not prove that inoculation caused the whole difference?",
+   "stimulus": "history-of-immunology-s1",
+   "options": [
+    "The number of deaths in the inoculated group is not known",
+    "The two groups were not chosen by chance",
+    "Smallpox kills too few people to be measured",
+    "Risks are hard to work out for groups of unequal size"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is strong evidence for its time. A fair test would assign people to groups at random.",
+    "options": [
+     "It is in the table: 6.",
+     "Right: people who came to be inoculated may have been younger, healthier or better cared for.",
+     "About 1 in 7 natural cases died, which is easy to measure.",
+     "Percentages allow for different sizes."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-6",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which danger of variolation does the table not show?",
+   "stimulus": "history-of-immunology-s1",
+   "options": [
+    "Some of the inoculated people died",
+    "It was less deadly than natural smallpox",
+    "A few hundred people were inoculated",
+    "Inoculated people could infect others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cowpox removed this danger, because it does not spread as smallpox.",
+    "options": [
+     "The table shows 6 deaths.",
+     "That is a benefit, and the table shows it.",
+     "The table shows 247.",
+     "Right: they carried real smallpox, so they could start new cases."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-7",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first two rows show together?",
+   "stimulus": "history-of-immunology-s2",
+   "options": [
+    "Any rabbit serum protects mice from toxin T",
+    "Mice make the protective substance themselves within a day",
+    "Meeting the toxin put something protective in the serum",
+    "Rabbits are naturally unharmed by toxin T"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Behring and Kitasato called the substance an antitoxin.",
+    "options": [
+     "Serum from the other rabbits saved 1 of 20.",
+     "Then mice with other serum would have survived as well.",
+     "Right: the only difference is what the rabbits had met.",
+     "Then serum from both sets of rabbits should work alike."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-8",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for toxin U add?",
+   "stimulus": "history-of-immunology-s2",
+   "options": [
+    "The protection is specific",
+    "Toxin U is weaker than toxin T",
+    "The serum had lost its strength",
+    "Serum protects by feeding the mice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One target, one matching substance: this is a mark of adaptive immunity.",
+    "options": [
+     "Right: serum raised against T does nothing against U.",
+     "All 20 mice died, so it was deadly.",
+     "The same serum saved 19 of 20 mice from T.",
+     "Then it should have helped against U as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-9",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of immunity does this experiment demonstrate?",
+   "stimulus": "history-of-immunology-s2",
+   "options": [
+    "Phagocytosis",
+    "A barrier",
+    "Cell-mediated immunity",
+    "Humoral immunity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Humor is an old word for a body fluid.",
+    "options": [
+     "Serum holds no cells, so nothing in it could swallow anything.",
+     "The toxin was injected past the skin.",
+     "No living cells were transferred.",
+     "Right: the protection traveled in a cell-free fluid."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-10",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did matching serum raise survival against toxin T, compared with no serum?",
+   "stimulus": "history-of-immunology-s2",
+   "why": {
+    "correct": "19 of 20 is 95%, and 0 of 20 is 0%. The gain is 95 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        19,
+        20
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        0,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is the number of mice. Turn it into a percent of 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-11",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion?",
+   "stimulus": "history-of-immunology-s3",
+   "options": [
+    "The reaction is carried by something dissolved in serum",
+    "The reaction needs living cells that have met the chemical",
+    "Any white blood cells cause swelling in a new animal",
+    "Freezing makes white blood cells more active"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is cell-mediated immunity: living cells carry it.",
+    "options": [
+     "Serum gave 0.2 mm, no more than the controls.",
+     "Right: killed cells and cells from other donors do nothing.",
+     "Cells from the donor that never met the chemical did not.",
+     "Freezing and thawing ended their effect."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-12",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the row with killed cells for?",
+   "stimulus": "history-of-immunology-s3",
+   "options": [
+    "To show that serum has no effect",
+    "To measure the natural swelling of guinea pig skin",
+    "To show that the cells need to be alive to act",
+    "To show that donors differ from one another"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It rules out the idea that some substance carried along with the cells does the work.",
+    "options": [
+     "The serum row shows that.",
+     "That would need an animal given nothing.",
+     "Right: the same material, dead, gives no reaction.",
+     "The last row varies the donor’s history."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-13",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times larger is the swelling with living cells from sensitive donors than with cells from donors that never met the chemical?",
+   "stimulus": "history-of-immunology-s3",
+   "why": {
+    "correct": "6.4 mm / 0.2 mm = 32 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.4,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.4,
+        0.2
+       ]
+      },
+      "why": "That is the difference in millimeters. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-14",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these steps in the history of immunity in order, earliest first.",
+   "options": [
+    "Variolation is used in Asia and Africa",
+    "Jenner uses cowpox against smallpox",
+    "Pasteur protects animals with weakened microbes",
+    "Behring and Kitasato transfer protection with serum",
+    "The world is declared free of smallpox"
+   ],
+   "why": {
+    "correct": "Before 1700, then 1796, about 1880, 1890, and 1980."
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-15",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mice whose thymus is removed at birth grow up with frequent infections and keep skin grafts from other mice. What did this suggest in 1961?",
+   "options": [
+    "The thymus makes the skin barrier",
+    "The thymus stores red blood cells",
+    "The thymus starts to work in adult life",
+    "Cellular immunity needs the thymus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Before that, many thought the thymus had no use in later life.",
+    "options": [
+     "A graft is lost to an immune attack. The barrier is not the cause.",
+     "Infections and grafts point to immunity, not to oxygen transport.",
+     "The effect followed removal at birth.",
+     "Right: Jacques Miller’s mice lacked a whole family of immune cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-16",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the old quarrel between cells and serum is right? Select all that apply.",
+   "options": [
+    "Serum won, because phagocytes turned out not to kill microbes",
+    "Both sides had found a real part of one system",
+    "Cells won, because serum has no effect on toxins",
+    "The quarrel ended when viruses were discovered"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Metchnikoff, for cells, and Paul Ehrlich, for serum, shared the Nobel Prize in 1908.",
+    "options": [
+     "Phagocytes kill large numbers of bacteria.",
+     "Right: fluid and cells each protect, and they work together.",
+     "Serum from protected animals blocks toxins.",
+     "It ended as experiments showed both kinds of protection."
+    ]
+   }
+  },
+  {
+   "id": "imm-history-of-immunology-17",
+   "unit": "immune-overview",
+   "topic": "history-of-immunology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each idea to its method.",
+   "why": {
+    "correct": "The first two train the body. The third lends it protection made by an animal."
+   },
+   "specific": {
+    "frame": "Giving cowpox to prevent smallpox uses ___. Pasteur’s vaccines used ___. Behring’s treatment gave the patient ___.",
+    "slots": {
+     "a": {
+      "label": "Jenner",
+      "options": [
+       "a milder relative of the microbe",
+       "the dead smallpox microbe",
+       "serum from a horse"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Jenner used living material from cowpox.",
+       "2": "Serum treatment came in the 1890s."
+      }
+     },
+     "b": {
+      "label": "Pasteur",
+      "options": [
+       "weakened microbes",
+       "purified toxin",
+       "white blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "His vaccines held microbes that had lost much of their power to cause disease.",
+       "2": "Transfer of cells came in the 1940s."
+      }
+     },
+     "c": {
+      "label": "Behring",
+      "options": [
+       "ready-made antitoxin",
+       "living bacteria",
+       "cowpox material"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He gave serum and no microbes.",
+       "2": "That was Jenner."
+      }
+     }
+    },
+    "model": "Jenner used a milder relative, Pasteur used weakened microbes, and Behring gave ready-made antitoxin in serum."
+   }
+  }
+ ]
+}

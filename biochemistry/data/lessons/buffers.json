@@ -1,0 +1,72 @@
+{
+ "topic": "buffers",
+ "hook": "Add 4 mmol of strong acid to a liter of water and the pH falls from 7 to 2.4. Add the same acid to a liter of 100 mM phosphate at pH 6.86 and it falls by 0.07. The acid is still in there. So where did the protons go?",
+ "prereq": [
+  {
+   "q": "A weak acid is in a solution whose pH equals its p<i>K</i><sub>a</sub>. How much of it has lost its proton?",
+   "options": [
+    "Half",
+    "All of it",
+    "None of it"
+   ],
+   "correct": 0,
+   "why": "The p<i>K</i><sub>a</sub> is the pH where the two forms are equal.",
+   "review": "acids-ph-pka"
+  },
+  {
+   "q": "The pH goes from 7 to 6. What happens to the proton concentration?",
+   "options": [
+    "It goes up tenfold",
+    "It goes down tenfold",
+    "It doubles"
+   ],
+   "correct": 0,
+   "why": "pH is a log scale, so one unit is a factor of ten.",
+   "review": "acids-ph-pka"
+  }
+ ],
+ "figure": {
+  "figure": "buffers-ratio-curve",
+  "caption": "Below the p<i>K</i><sub>a</sub> most molecules hold their proton. Above it, most have lost it. In the shaded band there is plenty of both."
+ },
+ "chain": [
+  {
+   "cause": "A buffer holds plenty of HA and A<sup>-</sup>",
+   "effect": "it can both give up protons and take them up"
+  },
+  {
+   "cause": "Added acid turns A<sup>-</sup> into HA",
+   "effect": "most of the new protons are held, not free"
+  },
+  {
+   "cause": "The ratio [A<sup>-</sup>]/[HA] changes only a little",
+   "effect": "its log, and so the pH, changes even less"
+  },
+  {
+   "cause": "One of the two forms runs out",
+   "effect": "the next protons stay free and the pH moves fast"
+  }
+ ],
+ "ideas": [
+  "<b>Henderson-Hasselbalch:</b> pH = p<i>K</i><sub>a</sub> + log([A<sup>-</sup>]/[HA]). Base goes on top.",
+  "The <b>ratio</b> sets the pH. The <b>amount</b> sets how much acid or base the buffer can take.",
+  "Choose a buffer whose p<i>K</i><sub>a</sub> is within about one unit of the pH you want.",
+  "When strong acid or base is added, change the mmol first. Then use the equation.",
+  "Check the direction: more base form than acid form means a pH above the p<i>K</i><sub>a</sub>."
+ ],
+ "misconception": {
+  "wrong": "A buffer keeps the pH constant.",
+  "right": "A buffer makes the change small. The pH still moves a little with every addition, and it moves fast once one of the two forms is used up."
+ },
+ "check": [
+  "bch-buffers-1",
+  "bch-buffers-2",
+  "bch-buffers-3",
+  "bch-buffers-7",
+  "bch-buffers-8",
+  "bch-buffers-10",
+  "bch-buffers-15",
+  "bch-buffers-16"
+ ],
+ "summary": "A buffer is a weak acid and its conjugate base together. Added protons join the base form and removed protons are replaced by the acid form, so the ratio, and the pH, change only slightly. Use the Henderson-Hasselbalch equation to go between ratio and pH, keep the p<i>K</i><sub>a</sub> close to the pH you need, and use enough buffer that neither form runs out."
+}

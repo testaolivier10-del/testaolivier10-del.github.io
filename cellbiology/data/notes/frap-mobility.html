@@ -1,0 +1,50 @@
+<p>In 1970 Frye and Edidin fused mouse cells with human cells and followed surface proteins from each. Five minutes after fusion, most double cells still had a mouse half and a human half. By 40 minutes at 37 °C, over 90% were mixed. Did the proteins drift, or were new ones made and sent to random places? Blocking protein synthesis did not stop the mixing. Neither did blocking ATP production for a short time. Cooling did. That is what you expect if proteins diffuse in a fluid sheet.</p>
+
+<h2>A liquid in two dimensions</h2>
+<p>Movement within the plane of the membrane is <b>lateral diffusion</b>. It is random, so the distance covered grows with the square root of time. On average, in a flat sheet:</p>
+<p>$$x^2 = 4Dt$$</p>
+<p><i>D</i> is the <b>diffusion coefficient</b>. A lipid in a cell membrane has a <i>D</i> near 1 µm<sup>2</sup>/s. Many membrane proteins are 10 to 100 times slower, and some hardly move at all.</p>
+
+<h2>FRAP: bleach a spot and wait</h2>
+<p>Label a membrane protein so that it glows. Hit a small spot with a strong laser, and the dye there is destroyed for good. The spot can glow again only if labeled molecules move in from outside it. This is <b>FRAP</b>, fluorescence recovery after photobleaching.</p>
+<figure id="fig-curve" data-fig="frap-mobility-curve"><figcaption>Dark dots are bleached molecules. At the end some are still in the spot, because they are tied down. The curve is calculated for diffusion into a round spot.</figcaption></figure>
+<p>A curve gives two separate results.</p>
+<table class="compare">
+<thead><tr><th></th><th>How far it recovers</th><th>How fast it recovers</th></tr></thead>
+<tbody>
+<tr><th>What you read</th><td>The final height</td><td>The time to half of the final rise, <i>t</i><sub>1/2</sub></td></tr>
+<tr><th>What it tells you</th><td>The <b>mobile fraction</b>: the share that is free to move</td><td>The speed of those that move, <i>D</i></td></tr>
+<tr><th>What changes it</th><td>Links to the protein meshwork beneath the membrane, or to a neighboring cell</td><td>Size of the moving unit, crowding, fluidity</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: read a FRAP curve.</b> The glow is 100 before, 30 just after and 86 at the end. The spot has a radius of 1.5 µm, and half of the rise takes 6.0 s. Find the mobile share and <i>D</i>.</p>
+<p><b>1. Recovered over lost.</b> $\frac{86 - 30}{100 - 30} = \frac{56}{70} = 80\%$ is mobile.</p>
+<p><b>2. Use the formula for a round spot.</b> $D = \frac{0.224\,w^2}{t_{1/2}} = \frac{0.224 \times 1.5^2}{6.0} = 0.084$ µm<sup>2</sup>/s.</p>
+<p><b>3. Say it in words.</b> Four of every five copies are free, and they move about ten times more slowly than a lipid.</p>
+</div>
+<p>The formula assumes free diffusion in a flat sheet, a round spot and a very short bleach. Two controls belong beside every curve. First, follow an unbleached region: the light used for taking pictures dims the whole cell a little, and you correct for that. Second, bleach the whole cell once. If glow comes back anyway, the dye is recovering by itself or new protein is arriving.</p>
+<div class="worked">
+<p><b>Worked problem: how long to cross the cell?</b> The protein above has <i>D</i> = 0.084 µm<sup>2</sup>/s. How long does it take to spread 12 µm?</p>
+<p><b>1. Rearrange.</b> $t = \frac{x^2}{4D}$.</p>
+<p><b>2. Put in the numbers.</b> $t = \frac{12^2}{4 \times 0.084} = \frac{144}{0.336} = 430$ s, about 7 minutes.</p>
+<p><b>3. Check the sense.</b> For 1.2 µm it would take 100 times less, about 4 s. Diffusion is quick nearby and slow far away.</p>
+</div>
+
+<h2>What sets the fluidity</h2>
+<p><b>Membrane fluidity</b> depends on how well the tails pack. Below its <b>transition temperature</b>, a bilayer of one lipid is a gel with straight, tightly packed tails. Above it, the tails wave about and the lipids slide.</p>
+<figure id="fig-fluidity" data-fig="frap-mobility-fluidity"><figcaption>Kinks keep tails apart. Cholesterol slows tails when it is warm and keeps them from packing when it is cold. The lower graph is a sketch.</figcaption></figure>
+<ul>
+<li><b>Double bonds.</b> A cis double bond puts a bend in the tail. Neighbors cannot pack against it, so the membrane stays fluid at lower temperatures.</li>
+<li><b>Length.</b> Longer tails have more contact and pack better, so the membrane is stiffer.</li>
+<li><b>Cholesterol.</b> Animal cells have a lot of it. Its stiff rings slow the tails next to them at body temperature, and its bulk keeps tails from freezing together in the cold.</li>
+</ul>
+<p>Living things that cannot hold their temperature change their lipids instead. Bacteria, plants and fish kept in the cold add more unsaturated tails. The aim is the same fluidity at the new temperature, so that transport proteins and enzymes in the membrane can still change shape.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to subtract the starting glow.</b> The spot is rarely bleached to zero.</li>
+<li><b>Mixing up share and speed.</b> A tethered group lowers the final height. It does not stretch the half time of the rest.</li>
+<li><b>Thinking that bleached molecules recover.</b> They stay dark. Others replace them.</li>
+<li><b>Saying cholesterol "makes membranes stiff".</b> It does so at body temperature, and does the reverse in the cold.</li>
+</ul>

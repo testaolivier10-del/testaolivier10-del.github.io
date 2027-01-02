@@ -1,0 +1,72 @@
+{
+ "topic": "stress-strain",
+ "hook": "A tendon as thick as a pencil can hold up several people, and a jump from a low wall can break a leg. Whether something breaks does not depend on the force alone. It depends on how much material shares the force, and on how far that material can give.",
+ "prereq": [
+  {
+   "q": "A spring stretches 2.0 cm under 10 N. How far does it stretch under 30 N?",
+   "options": [
+    "6.0 cm",
+    "2.0 cm",
+    "0.67 cm"
+   ],
+   "correct": 0,
+   "why": "Hooke's law: the stretch grows in step with the force.",
+   "review": "potential-energy"
+  },
+  {
+   "q": "An object is made three times as large in each direction. By what factor does its cross section grow?",
+   "options": [
+    "9",
+    "3",
+    "27"
+   ],
+   "correct": 0,
+   "why": "Areas grow as the square of the scale factor.",
+   "review": "physics-scaling"
+  }
+ ],
+ "figure": {
+  "figure": "stress-strain-tendon",
+  "caption": "The slope is the stiffness. The highest point is the strength. The two are different things."
+ },
+ "chain": [
+  {
+   "cause": "A force acts on a piece of material",
+   "effect": "the area shares it: stress = force / area"
+  },
+  {
+   "cause": "The stress pulls the particles slightly apart",
+   "effect": "the material stretches by a fraction, the strain"
+  },
+  {
+   "cause": "The stress stays below the elastic limit",
+   "effect": "the piece springs back when the force ends"
+  },
+  {
+   "cause": "The stress reaches the ultimate strength",
+   "effect": "the piece breaks"
+  }
+ ],
+ "ideas": [
+  "<b>Stress:</b> $\\sigma = \\frac{F}{A}$, in Pa. 1 MPa = 1 N/mm².",
+  "<b>Strain:</b> $\\varepsilon = \\frac{\\Delta L}{L_0}$, no unit.",
+  "<b>Young's modulus:</b> $Y = \\frac{\\sigma}{\\varepsilon}$, so $\\Delta L = \\frac{FL_0}{AY}$.",
+  "<b>Breaking force:</b> ultimate strength times area. Length does not matter.",
+  "<b>Bone</b> is stronger when it is squeezed than when it is stretched."
+ ],
+ "misconception": {
+  "wrong": "A stiff material is a strong material.",
+  "right": "Stiffness is the slope of the graph, and strength is its highest stress. Glass is as stiff as aluminum, and it snaps far more easily."
+ },
+ "check": [
+  "cph-stress-strain-1",
+  "cph-stress-strain-2",
+  "cph-stress-strain-3",
+  "cph-stress-strain-4",
+  "cph-stress-strain-8",
+  "cph-stress-strain-9",
+  "cph-stress-strain-10",
+  "cph-stress-strain-14"
+ ],
+ "summary": "Divide the force by the area to get the stress, and the change in length by the length to get the strain. In the straight part of the graph their ratio is Young's modulus. Compare the stress with the ultimate strength to see whether something breaks."
+}

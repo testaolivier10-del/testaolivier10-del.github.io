@@ -1,0 +1,65 @@
+<p>A car with a flat battery is joined by cables to a car with a good one. Now there are two batteries in one circuit, and one pushes against the other. You cannot shrink that to a single resistor. You need two rules, written down by Gustav Kirchhoff in 1845, when he was still a student.</p>
+
+<h2>The junction rule</h2>
+<p>A <b>junction</b> is a point where three or more wires meet. Charge does not pile up there. So:</p>
+<p>$$\text{total current in} = \text{total current out}$$</p>
+<p>This is conservation of charge.</p>
+
+<h2>The loop rule</h2>
+<p>Walk around any closed path in a circuit and note each change in potential. When you are back at the start, you are back at the same potential. So:</p>
+<p>$$\text{sum of the changes in potential around a loop} = 0$$</p>
+<p>This is conservation of energy for each coulomb.</p>
+<figure id="fig-loop" data-fig="kirchhoffs-rules-loop-graph"><figcaption>One battery and three resistors with 0.50 A. The rise equals the sum of the falls.</figcaption></figure>
+<p>Signs are the only hard part. Learn this table.</p>
+<table class="compare">
+<thead><tr><th>You cross</th><th>In this direction</th><th>Change in potential</th></tr></thead>
+<tbody>
+<tr><td>A battery</td><td>From − to +</td><td>+<i>V</i></td></tr>
+<tr><td>A battery</td><td>From + to −</td><td>−<i>V</i></td></tr>
+<tr><td>A resistor</td><td>With the current</td><td>−<i>IR</i></td></tr>
+<tr><td>A resistor</td><td>Against the current</td><td>+<i>IR</i></td></tr>
+</tbody>
+</table>
+<p>Whether the current really goes in or out of the battery does not matter for its sign. Only your walking direction does.</p>
+<div class="worked">
+<p><b>Worked problem: two batteries in one loop.</b> A 9.0 V and a 4.5 V battery are in one loop with resistors of 10 Ω and 5.0 Ω. The batteries push in opposite directions. Find the current and the power that goes into the 4.5 V battery.</p>
+<p><b>1. Choose.</b> The current goes the way the 9.0 V battery pushes. Walk the same way.</p>
+<p><b>2. Loop rule.</b> $+9.0 - 10I - 4.5 - 5.0I = 0$.</p>
+<p><b>3. Solve.</b> $15I = 4.5$, so $I = 0.30\ \text{A}$.</p>
+<p><b>4. Power.</b> The current enters the + side of the 4.5 V battery, so it is being charged: $P = IV = (0.30\ \text{A})(4.5\ \text{V}) = 1.35\ \text{W}$.</p>
+<p><b>5. Check the energy.</b> The 9.0 V battery gives $2.70\ \text{W}$. The resistors take $(0.30)^2(15) = 1.35\ \text{W}$, and the other battery takes 1.35 W. The sum fits.</p>
+</div>
+
+<h2>The method for two loops</h2>
+<ol>
+<li>Draw an arrow for the current in each branch. Guess the direction.</li>
+<li>Write the junction rule at one junction.</li>
+<li>Write the loop rule for enough loops to have one equation for each unknown.</li>
+<li>Solve. A negative current runs against its arrow.</li>
+<li>Check with a loop you have not used.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: three branches.</b> Two junctions are joined by three branches. Branch 1 has an 8.0 V battery and 1.0 Ω. Branch 2 has a 10 V battery and 2.0 Ω. Branch 3 is a 2.0 Ω lamp. Both batteries push current toward the top junction. Find all the currents.</p>
+<p><b>1. Junction.</b> $I_1 + I_2 = I_3$.</p>
+<p><b>2. Loop with branches 1 and 3.</b> $8.0 - 1.0I_1 - 2.0I_3 = 0$, so $I_1 = 8.0 - 2.0I_3$.</p>
+<p><b>3. Loop with branches 2 and 3.</b> $10 - 2.0I_2 - 2.0I_3 = 0$, so $I_2 = 5.0 - 1.0I_3$.</p>
+<p><b>4. Put them into the junction equation.</b> $I_3 = 13 - 3.0I_3$, so $I_3 = 3.25\ \text{A}$.</p>
+<p><b>5. The others.</b> $I_1 = 8.0 - 6.5 = 1.5\ \text{A}$ and $I_2 = 5.0 - 3.25 = 1.75\ \text{A}$.</p>
+<p><b>6. Check with the outer loop.</b> $8.0 - 1.0(1.5) + 2.0(1.75) - 10 = 0$. It works.</p>
+</div>
+<p>Notice the trick in steps 2 and 3: solve each loop equation for one outer current, then put both into the junction equation. That leaves one unknown.</p>
+
+<h2>A harder picture</h2>
+<figure id="fig-two" data-fig="kirchhoffs-rules-two-loops"><figcaption>The weaker battery turns out to be charged by the stronger one. The arrow for <i>I</i><sub>2</sub> is a guess, and its value comes out as −1.0 A.</figcaption></figure>
+<p>You will solve this circuit in the questions. Nothing in the picture tells you in advance that <i>I</i><sub>2</sub> runs backward. The equations do.</p>
+
+<h2>When do you need the rules?</h2>
+<p>If a circuit shrinks by series and parallel steps, shrink it. That is faster. Use the rules when there are batteries in more than one branch, or a resistor that bridges two branches. The series and parallel rules themselves come from Kirchhoff: equal current in one path is the junction rule, and voltages that add are the loop rule.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Changing the direction of an arrow halfway.</b> Keep your first choice in all equations.</li>
+<li><b>Writing the junction rule twice.</b> The second junction adds nothing.</li>
+<li><b>Losing a sign at a resistor</b> that you cross against its current.</li>
+<li><b>Dropping a minus sign in the answer.</b> It carries the direction.</li>
+</ul>

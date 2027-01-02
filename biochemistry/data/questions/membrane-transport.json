@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "membrane-transport-s1": {
+   "kind": "quantitative",
+   "title": "Two ways in",
+   "text": "A lab measures how fast two solutes enter cells at the start of an experiment, when there is none inside.",
+   "invented": true,
+   "table": {
+    "caption": "Starting rates of entry for two solutes (invented data for practice)",
+    "cols": [
+     "Concentration outside (mM)",
+     "Solute X (µmol/min)",
+     "Solute Y (µmol/min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.6",
+      "20"
+     ],
+     [
+      "5",
+      "3.0",
+      "60"
+     ],
+     [
+      "20",
+      "12",
+      "96"
+     ],
+     [
+      "45",
+      "27",
+      "108"
+     ]
+    ]
+   }
+  },
+  "membrane-transport-s2": {
+   "kind": "quantitative",
+   "title": "What the pump needs",
+   "text": "A lab seals the sodium-potassium pump into red blood cell membranes and can choose what is on each side. It measures Na<sup>+</sup> moved out and ATP split.",
+   "invented": true,
+   "table": {
+    "caption": "The pump under five conditions (invented data for practice)",
+    "cols": [
+     "Inside",
+     "Outside",
+     "Na<sup>+</sup> out (µmol/min)",
+     "ATP split (µmol/min)"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup>, ATP",
+      "K<sup>+</sup>",
+      "9.0",
+      "3.0"
+     ],
+     [
+      "Na<sup>+</sup>, ATP",
+      "no K<sup>+</sup>",
+      "0.1",
+      "0.0"
+     ],
+     [
+      "K<sup>+</sup>, ATP",
+      "K<sup>+</sup>",
+      "0.0",
+      "0.0"
+     ],
+     [
+      "Na<sup>+</sup>, no ATP",
+      "K<sup>+</sup>",
+      "0.0",
+      "0.0"
+     ],
+     [
+      "Na<sup>+</sup>, ATP",
+      "K<sup>+</sup> and ouabain",
+      "0.1",
+      "0.0"
+     ]
+    ]
+   }
+  },
+  "membrane-transport-s3": {
+   "kind": "quantitative",
+   "title": "Sugar uptake in the gut",
+   "text": "Cells that line the gut take in glucose together with Na<sup>+</sup>, through a symporter on the side that faces the food. The sodium-potassium pump is on the other side. A lab measures glucose uptake under several conditions.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose uptake by gut cells (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Glucose uptake (% of normal)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "100"
+     ],
+     [
+      "No Na<sup>+</sup> in the gut fluid",
+      "5"
+     ],
+     [
+      "Pump blocked for 1 minute",
+      "93"
+     ],
+     [
+      "Pump blocked for 60 minutes",
+      "12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-membrane-transport-1",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solute most likely uses a transporter, and why?",
+   "stimulus": "membrane-transport-s1",
+   "options": [
+    "Solute X, because its rate keeps rising with its concentration",
+    "Solute Y, because its rate levels off when there is a lot",
+    "Solute X, because its rate is the lower one at each point",
+    "Solute Y, because its rate starts from zero at zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A curve that levels off is the mark of binding sites that fill.",
+    "options": [
+     "A steady rise in a straight line fits diffusion through the lipid.",
+     "Right: there is a limited number of transporters, and they fill up.",
+     "A low rate alone does not show how it gets in.",
+     "Both rates would be zero with nothing outside."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-2",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The highest possible rate for solute Y is 120 µmol/min. At what concentration does it enter at half of that rate, in mM?",
+   "stimulus": "membrane-transport-s1",
+   "why": {
+    "correct": "Half of 120 is 60, and the table gives 60 at 5 mM. This is the <i>K</i><sub>m</sub> of the transporter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the rate. The question asks for the concentration that gives it."
+     },
+     {
+      "value": 22.5,
+      "why": "The curve is not a straight line, so half the concentration does not give half the rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-3",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Predict the rate of entry of solute Y at 10 mM, in µmol/min.",
+   "stimulus": "membrane-transport-s1",
+   "why": {
+    "correct": "$\\frac{120 \\times 10}{5 + 10} = 80$ µmol/min. The equation is the one for enzymes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      120,
+      5,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        60,
+        96
+       ]
+      },
+      "why": "That averages two points of the table. The curve bends, so use the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-4",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the two rates if the cell makes twice as many of each membrane protein but keeps the same lipids?",
+   "stimulus": "membrane-transport-s1",
+   "options": [
+    "The rates of X and Y both double",
+    "The rates of X and Y both stay the same",
+    "The rate of Y doubles and X stays the same",
+    "The rate of X doubles and Y stays the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doubling the protein is like doubling the enzyme: the highest rate doubles and <i>K</i><sub>m</sub> stays.",
+    "options": [
+     "Solute X does not use a protein.",
+     "The highest rate of Y depends on the number of transporters.",
+     "Right: twice the transporters give twice the highest rate.",
+     "X crosses the lipid, and that has not changed."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-5",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A third solute, Z, slows the entry of Y at 1 mM but hardly at all at 200 mM. It has no effect on X. What does Z most likely do?",
+   "stimulus": "membrane-transport-s1",
+   "options": [
+    "It makes the lipid bilayer thinner, so more of X can cross",
+    "It competes with Y for the binding site",
+    "It destroys a share of the transporters for good",
+    "It uses up the ATP that solute Y needs to enter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An effect that fades at high concentration points to competition.",
+    "options": [
+     "X is not affected.",
+     "Right: plenty of Y wins the site back, just as with an enzyme.",
+     "Then the rate of Y would be low at 200 mM too.",
+     "A lack of ATP would not be cured by more Y."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-6",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much K<sup>+</sup> moves in during one minute in the first row, in µmol?",
+   "stimulus": "membrane-transport-s2",
+   "why": {
+    "correct": "Each ATP moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in: $3.0 \\times 2 = 6.0$ µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The pump moves 3 Na+ for each 2 K+, so the two amounts differ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-7",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is almost no ATP split when there is no K<sup>+</sup> outside?",
+   "stimulus": "membrane-transport-s2",
+   "options": [
+    "K<sup>+</sup> carries the ATP to its place on the pump",
+    "ATP leaks out of the cell when K<sup>+</sup> is missing",
+    "Na<sup>+</sup> outside splits the ATP first, in place of the pump",
+    "The cycle stops, since K<sup>+</sup> has to reset the pump"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Splitting ATP and moving ions are tied together. Block one step, and all of them stop.",
+    "options": [
+     "ATP binds from the inside, where there is no lack of it.",
+     "ATP is highly charged and does not leak.",
+     "Na<sup>+</sup> is not an enzyme.",
+     "Right: after letting Na<sup>+</sup> go outside, the pump waits for K<sup>+</sup> before it loses its phosphate and turns back."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-8",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ouabain binds only from the outside. What is the best explanation of the last row?",
+   "stimulus": "membrane-transport-s2",
+   "options": [
+    "It locks the pump in one shape",
+    "It uses up the K<sup>+</sup> that the pump needs outside",
+    "It opens a pore that lets Na<sup>+</sup> run back in",
+    "It breaks ATP down before the pump can use it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drugs from the foxglove plant, such as digoxin, act on the same place in heart muscle.",
+    "options": [
+     "Right: the ions cannot move, and ATP is not split.",
+     "A drug that binds the pump does not remove K<sup>+</sup>.",
+     "Then ATP would still be split, and faster.",
+     "It stays outside, and the ATP is inside."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-9",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blocking the pump for one minute hardly matter, while an hour of it does?",
+   "stimulus": "membrane-transport-s3",
+   "options": [
+    "The drug needs an hour to find the pump",
+    "The Na<sup>+</sup> gradient takes time to run down",
+    "The symporter splits its own ATP for the first hour",
+    "The gut cell makes glucose in the first minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is what \"secondary\" means: ATP pays for the gradient, and the gradient pays for the glucose.",
+    "options": [
+     "Then the pump would still run, but the question is about the block itself.",
+     "Right: the symporter lives on the gradient, not on ATP directly.",
+     "The symporter does not split ATP.",
+     "The uptake is measured from the gut fluid."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-10",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rehydration drinks for people with diarrhea contain both glucose and salt. Why both?",
+   "stimulus": "membrane-transport-s3",
+   "options": [
+    "Glucose hides the taste of the salt, so people drink more",
+    "Glucose reacts with Na<sup>+</sup> to form a new compound",
+    "Salt cuts the glucose into smaller pieces that get in",
+    "They enter through one symporter, and water follows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This simple idea has saved many millions of lives since the 1970s.",
+    "options": [
+     "Taste may help, but it is not the reason that the drink works.",
+     "They stay separate in solution.",
+     "Glucose is taken in whole.",
+     "Right: each helps the other in, and the water follows by osmosis."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-11",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the sodium-potassium pump in the whole gut cell. What happens to K<sup>+</sup> and Na<sup>+</sup> inside over an hour?",
+   "stimulus": "membrane-transport-s3",
+   "options": [
+    "Both K<sup>+</sup> and Na<sup>+</sup> rise",
+    "K<sup>+</sup> rises and Na<sup>+</sup> falls",
+    "K<sup>+</sup> falls and Na<sup>+</sup> rises",
+    "Both stay as they are"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gradients are kept up, not stored for good.",
+    "options": [
+     "K<sup>+</sup> leaks out, and nothing brings it back.",
+     "That is what a faster pump would do.",
+     "Right: each ion leaks down its own gradient.",
+     "Leaks go on at all times. The pump is what holds them in balance."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-12",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these crosses a pure lipid bilayer fastest?",
+   "options": [
+    "Oxygen, O<sub>2</sub>",
+    "Glucose",
+    "Sodium ion, Na<sup>+</sup>",
+    "A small protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small and nonpolar is fast. Large, polar or charged is slow.",
+    "options": [
+     "Right: it is small and nonpolar.",
+     "It has many –OH groups that hold on to water.",
+     "Its charge holds water tightly, and the oily core offers nothing in return.",
+     "It is far too large and has many polar groups."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-13",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A K<sup>+</sup> channel lets K<sup>+</sup> through about 10,000 times better than Na<sup>+</sup>, although Na<sup>+</sup> is smaller. How?",
+   "options": [
+    "Na<sup>+</sup> has more charge, so it sticks to the walls",
+    "Its filter has oxygens spaced to hold K<sup>+</sup> as water does",
+    "Na<sup>+</sup> is too wide for the pore once its water is gone",
+    "Its gate opens for K<sup>+</sup> and closes for each Na<sup>+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An ion must shed its water to enter the filter. The filter pays for that in full only with K<sup>+</sup>.",
+    "options": [
+     "Both carry one positive charge.",
+     "Right: Na<sup>+</sup> is too small to touch them all, so it would lose its water for too little.",
+     "Without water, Na<sup>+</sup> is smaller than K<sup>+</sup>.",
+     "A gate opens or closes for all ions. The filter does the choosing."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-14",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An open channel carries a current of 4.0 × 10<sup>−12</sup> C per second. Each K<sup>+</sup> carries 1.6 × 10<sup>−19</sup> C. How many millions of K<sup>+</sup> ions pass in one second?",
+   "why": {
+    "correct": "$\\frac{4.0 \\times 10^{-12}}{1.6 \\times 10^{-19}} = 2.5 \\times 10^7$, or 25 million. A pump manages a hundred or so cycles in the same second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4e-12,
+        1.6e-19
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "Check the powers of ten: 10 to the −12 over 10 to the −19 is 10 to the 7, and 2.5 × 10 to the 7 is 25 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-transport-15",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A channel passes 2.0 × 10<sup>7</sup> ions per second. A transporter moves 500 molecules per second. Write the setup for how long the transporter takes to move as many as the channel does in 1.0 ms (0.0010 s). Then give the number of seconds.",
+   "why": {
+    "correct": "The channel passes $2.0 \\times 10^7 \\times 0.0010 = 20000$ ions. The transporter needs $\\frac{20000}{500} = 40$ s."
+   },
+   "setup": {
+    "answer": "2.0*10^7 * 0.0010 / 500",
+    "mistakes": [
+     {
+      "expr": "500 * 0.0010 / (2.0*10^7)",
+      "why": "That is turned around. Find what the channel moves, then divide by the rate of the transporter."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20000000.0,
+         0.001
+        ]
+       },
+       500
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-membrane-transport-16",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein moves Cl<sup>−</sup> into a red blood cell while HCO<sub>3</sub><sup>−</sup> moves out, both down their gradients, with no ATP. Complete the statement.",
+   "why": {
+    "correct": "An exchange needs both partners."
+   },
+   "specific": {
+    "frame": "The protein is an ___. This is ___ transport. If Cl<sup>−</sup> were missing outside, HCO<sub>3</sub><sup>−</sup> would leave ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "antiporter",
+       "symporter",
+       "uniporter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A symporter moves both in the same direction.",
+       "2": "A uniporter moves one kind of solute alone."
+      }
+     },
+     "b": {
+      "label": "Energy",
+      "options": [
+       "passive",
+       "active"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both ions run down their gradients, and no ATP is used."
+      }
+     },
+     "c": {
+      "label": "Speed",
+      "options": [
+       "much more slowly",
+       "faster"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The protein needs a partner to trade."
+      }
+     }
+    },
+    "model": "The protein is an antiporter. This is passive transport. If Cl⁻ were missing outside, HCO₃⁻ would leave much more slowly."
+   }
+  },
+  {
+   "id": "bch-membrane-transport-17",
+   "unit": "lipids-membranes",
+   "topic": "membrane-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these use energy to move a solute against its gradient? Select all that apply.",
+   "options": [
+    "Oxygen entering a muscle cell",
+    "Glucose entering a gut cell with Na<sup>+</sup> when there is more glucose inside",
+    "K<sup>+</sup> leaving a nerve cell through an open channel",
+    "Ca<sup>2+</sup> moved out of the cytosol by a protein that splits ATP"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask which way the gradient points. Uphill needs a payer.",
+    "options": [
+     "Not this one: oxygen diffuses down its gradient.",
+     "Right: the Na<sup>+</sup> gradient pays.",
+     "Not this one: K<sup>+</sup> runs down its gradient.",
+     "Right: ATP pays directly."
+    ]
+   }
+  }
+ ]
+}

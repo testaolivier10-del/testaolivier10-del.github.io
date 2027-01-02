@@ -1,0 +1,55 @@
+<p>Which way will an ion go when a channel opens? How far can a cell pile up glucose? Both questions have the same answer: work out the free energy of the move. The sign gives the direction. The size gives what the move costs, or what it can pay for.</p>
+
+<h2>The concentration part</h2>
+<p>For a solute with no charge, only the <b>concentration gradient</b> matters:</p>
+<p>$$\Delta G = RT \ln\frac{[to]}{[from]}$$</p>
+<p>Put the side it goes <b>to</b> on top. If that side is less concentrated, the log is negative, and the move is favorable. At body temperature, 310 K, <i>RT</i> is 2.58 kJ/mol. A tenfold difference is worth 5.9 kJ/mol.</p>
+<p>There is no standard term to add. The molecule is the same on both sides, so with equal concentrations nothing is gained by moving.</p>
+
+<h2>The voltage part</h2>
+<p>Cells have a <b>membrane potential</b>, a voltage given as inside minus outside. In animal cells it is often between −50 and −90 mV. The inside is negative, so it pulls positive ions in and pushes negative ions out. For an ion with charge <i>z</i>:</p>
+<p>$$\Delta G = RT \ln\frac{[to]}{[from]} + zFV$$</p>
+<p><i>F</i> is 96.5 kJ for each volt and mole. <i>V</i> is the voltage of the side it goes to minus the side it leaves. Going into a cell at −70 mV, <i>V</i> is −0.070. Coming out, it is +0.070.</p>
+<p>The two parts together are the <b>electrochemical gradient</b>.</p>
+<figure id="fig-cell" data-fig="transport-energetics-cell"><figcaption>Only a thin layer of extra charge sits at the membrane. The bulk on each side is close to neutral.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: Na<sup>+</sup> and K<sup>+</sup> entering a cell.</b> Na<sup>+</sup> is 145 mM outside and 12 mM inside. K<sup>+</sup> is 4 mM outside and 140 mM inside. The potential is −70 mV, at 310 K.</p>
+<p><b>1. Na<sup>+</sup>, concentration part.</b> $2.58 \ln\frac{12}{145} = -6.4$ kJ/mol.</p>
+<p><b>2. Voltage part, the same for both ions.</b> $(1)(96.5)(-0.070) = -6.8$ kJ/mol.</p>
+<p><b>3. Na<sup>+</sup> in total.</b> −13.2 kJ/mol. It runs in, and it can pay for other work.</p>
+<p><b>4. K<sup>+</sup>.</b> $2.58 \ln\frac{140}{4} = +9.2$, so $9.2 - 6.8 = +2.4$ kJ/mol. It tends to leak out, but only gently.</p>
+</div>
+<figure id="fig-bars" data-fig="transport-energetics-bars"><figcaption>For Na<sup>+</sup> the parts add. For K<sup>+</sup> and Cl<sup>−</sup> they work against each other.</figcaption></figure>
+
+<h2>The voltage where an ion is at rest</h2>
+<p>Set the total to zero and solve for the voltage. That is the <b>equilibrium potential</b> of the ion. At 310 K, for an ion of charge <i>z</i>:</p>
+<p>$$V = \frac{61.5}{z} \log\frac{[out]}{[in]}$$</p>
+<p>The answer is in millivolts, inside minus outside. For the K<sup>+</sup> above it is $61.5 \log\frac{4}{140} = -95$ mV. The cell sits at −70, so K<sup>+</sup> is not at rest. For Na<sup>+</sup> it is +67 mV, very far from −70. That is why opening Na<sup>+</sup> channels has such a strong effect in nerve cells.</p>
+
+<h2>Who can pay for what?</h2>
+<p>When moves are tied together, multiply each by its number and add. The whole runs forward only if the sum is negative.</p>
+<table class="compare">
+<thead><tr><th>System</th><th>Pays</th><th>Is paid for</th></tr></thead>
+<tbody>
+<tr><th>Sodium-potassium pump</th><td>ATP, about −50 kJ/mol in many cells</td><td>3 Na<sup>+</sup> out and 2 K<sup>+</sup> in, about +44 kJ</td></tr>
+<tr><th>Gut symporter</th><td>2 Na<sup>+</sup> in, about −26 kJ</td><td>1 glucose in</td></tr>
+<tr><th>Kidney symporter with one Na<sup>+</sup></th><td>1 Na<sup>+</sup> in, about −13 kJ</td><td>1 glucose in</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: how far can glucose go?</b> A symporter uses 2 Na<sup>+</sup> for each glucose, at −13.2 kJ for each mole of Na<sup>+</sup>. What is the largest ratio of glucose inside to outside?</p>
+<p><b>1. Payment.</b> $2 \times (-13.2) = -26.4$ kJ.</p>
+<p><b>2. At the limit, the cost equals the payment.</b> $2.58 \ln(ratio) = 26.4$.</p>
+<p><b>3. Solve.</b> $\ln(ratio) = 10.2$, so the ratio is about 28,000.</p>
+<p><b>4. Compare one Na<sup>+</sup>.</b> $\ln(ratio) = 5.1$, a ratio of about 170. The second Na<sup>+</sup> squares it. Real cells stay well below these limits, since glucose keeps leaving on the other side.</p>
+</div>
+<p>This explains why the gut and the last stretch of the kidney use two Na<sup>+</sup>. They have to catch glucose when hardly any is left outside. The start of the kidney tube, where glucose is still plentiful, uses one. It is cheaper.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> "To" over "from". Then check: downhill must be negative.</li>
+<li><b>Losing the sign of the charge or the voltage.</b> Ask in words first: does the negative inside pull this ion in or push it out?</li>
+<li><b>Using millivolts with <i>F</i>.</b> Change −70 mV to −0.070 V.</li>
+<li><b>Using log for ln.</b> <i>RT</i> goes with ln. The 61.5 mV rule already has the change to log built in, and it holds at 310 K only.</li>
+<li><b>Reading a large ΔG as fast.</b> Free energy tells direction and limits. Speed depends on the protein.</li>
+</ul>

@@ -1,0 +1,71 @@
+{
+ "topic": "force-on-wire",
+ "hook": "A blender, an elevator, a hard drive and the pump of a heart-lung machine all do one thing: they turn electricity into motion. Inside each is a wire in a magnetic field. Every charge that drifts along the wire gets a tiny sideways push. There are so many charges that together they can lift a car.",
+ "prereq": [
+  {
+   "q": "A positive charge moves right across a field into the page. Which way is it pushed?",
+   "options": [
+    "Toward the top of the page",
+    "Toward the bottom of the page",
+    "Out of the page"
+   ],
+   "correct": 0,
+   "why": "A current to the right is pushed the same way.",
+   "review": "force-moving-charge"
+  },
+  {
+   "q": "A force of 6 N acts at 0.5 m from an axle, at right angles to the arm. What is its torque?",
+   "options": [
+    "3 N·m",
+    "12 N·m",
+    "6 N·m"
+   ],
+   "correct": 0,
+   "why": "Torque is force times lever arm. A motor needs a torque.",
+   "review": "torque"
+  }
+ ],
+ "figure": {
+  "figure": "force-on-wire-loop",
+  "caption": "Follow the two force arrows. When do they have a lever arm?"
+ },
+ "chain": [
+  {
+   "cause": "Charges drift along a wire that crosses a field",
+   "effect": "each is pushed sideways, and the wire feels the total: <i>F</i> = <i>BIL</i> sin θ"
+  },
+  {
+   "cause": "The wire is bent into a loop",
+   "effect": "opposite sides carry opposite currents and are pushed in opposite directions"
+  },
+  {
+   "cause": "The two pushes have a lever arm",
+   "effect": "the loop turns"
+  },
+  {
+   "cause": "A commutator reverses the current every half turn",
+   "effect": "the loop keeps turning the same way: a motor"
+  }
+ ],
+ "ideas": [
+  "Force on a straight wire: $F = BIL\\sin\\theta$. Right hand: thumb along the current, fingers along <i>B</i>, palm toward <i>F</i>.",
+  "Torque on a loop: $\\tau = NIAB\\sin\\theta$, with θ between <i>B</i> and the line at right angles to the loop.",
+  "<i>NIA</i> is the magnetic moment of the loop.",
+  "A uniform field turns a loop but does not pull it along."
+ ],
+ "misconception": {
+  "wrong": "The torque on a coil is largest when its face is turned toward the field.",
+  "right": "Then the torque is <i>zero</i>. It is largest when the field lines run along the plane of the coil."
+ },
+ "check": [
+  "cph-force-on-wire-1",
+  "cph-force-on-wire-2",
+  "cph-force-on-wire-3",
+  "cph-force-on-wire-4",
+  "cph-force-on-wire-6",
+  "cph-force-on-wire-7",
+  "cph-force-on-wire-8",
+  "cph-force-on-wire-10"
+ ],
+ "summary": "A magnetic field pushes on a wire that carries a current, with F = BIL sin θ, at right angles to the wire and the field. On a loop the pushes on opposite sides form a torque, NIAB sin θ. It is largest when the loop lies along the field. A commutator keeps the torque in one direction, and that is a motor."
+}

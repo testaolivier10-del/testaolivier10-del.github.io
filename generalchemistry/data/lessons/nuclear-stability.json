@@ -1,0 +1,71 @@
+{
+ "topic": "nuclear-stability",
+ "hook": "A nucleus is a crowd of positive charges packed into a space a hundred thousand times smaller than the atom. It should fly apart. In lead it holds for good. Add two protons to lead and you have polonium, which does not last.",
+ "prereq": [
+  {
+   "q": "How many neutrons does tin-120 (<i>Z</i> = 50) have?",
+   "options": [
+    "70",
+    "50",
+    "120"
+   ],
+   "correct": 0,
+   "why": "120 − 50 = 70.",
+   "review": "isotopes-atomic-mass"
+  },
+  {
+   "q": "What does beta decay do to a nucleus?",
+   "options": [
+    "It turns a neutron into a proton",
+    "It turns a proton into a neutron",
+    "It takes away two protons"
+   ],
+   "correct": 0,
+   "why": "<i>Z</i> goes up by 1.",
+   "review": "nuclear-equations"
+  }
+ ],
+ "figure": {
+  "figure": "nuclear-stability-band",
+  "caption": "Find the nucleus on the chart, and you know how it will decay."
+ },
+ "chain": [
+  {
+   "cause": "Protons repel each other across the whole nucleus",
+   "effect": "large nuclei need extra neutrons"
+  },
+  {
+   "cause": "A nucleus has too many neutrons",
+   "effect": "beta decay turns one into a proton"
+  },
+  {
+   "cause": "A nucleus has too few neutrons",
+   "effect": "positron emission or electron capture turns a proton into one"
+  },
+  {
+   "cause": "A nucleus has more than 83 protons",
+   "effect": "no number of neutrons saves it, and alpha decay is common"
+  }
+ ],
+ "ideas": [
+  "Light and stable: about 1 neutron for each proton. Heavy and stable: about 1.5.",
+  "Above the band: beta decay. Below the band: positron emission or electron capture. Beyond <i>Z</i> = 83: often alpha decay.",
+  "Pairs help: even numbers are far more common among stable nuclei.",
+  "Magic numbers: 2, 8, 20, 28, 50, 82, 126."
+ ],
+ "misconception": {
+  "wrong": "The more neutrons a nucleus has, the more stable it is.",
+  "right": "There is a best number for each element. Beyond it, extra neutrons make a nucleus unstable, and it decays by beta decay."
+ },
+ "check": [
+  "gch-nuclear-stability-1",
+  "gch-nuclear-stability-2",
+  "gch-nuclear-stability-3",
+  "gch-nuclear-stability-8",
+  "gch-nuclear-stability-9",
+  "gch-nuclear-stability-10",
+  "gch-nuclear-stability-13",
+  "gch-nuclear-stability-14"
+ ],
+ "summary": "A nucleus is stable when the strong force beats the repulsion of its protons. That needs the right ratio of neutrons to protons. A nucleus off the band moves back toward it as it decays."
+}

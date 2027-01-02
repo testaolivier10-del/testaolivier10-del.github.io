@@ -1,0 +1,72 @@
+{
+ "topic": "power-efficiency",
+ "hook": "Your body, sitting here, uses energy at about 100 W, like an old light bulb. On a bike you might send 100 W to the pedals for an hour. For that, your body burns nearly 500 W. Most of the rest comes out as heat, and it is why cyclists sweat.",
+ "prereq": [
+  {
+   "q": "A 600 N person climbs 5.0 m of stairs. How much does the potential energy rise?",
+   "options": [
+    "3000 J",
+    "120 J",
+    "605 J"
+   ],
+   "correct": 0,
+   "why": "mgh = (600 N)(5.0 m).",
+   "review": "potential-energy"
+  },
+  {
+   "q": "A machine loses mechanical energy to friction. Where does it go?",
+   "options": [
+    "It becomes thermal energy",
+    "It is destroyed",
+    "It becomes force"
+   ],
+   "correct": 0,
+   "why": "The total energy stays the same.",
+   "review": "energy-friction"
+  }
+ ],
+ "figure": {
+  "figure": "power-efficiency-flow",
+  "caption": "The widths are to scale. About a fifth of the food energy reaches the pedals."
+ },
+ "chain": [
+  {
+   "cause": "Work is done in some time",
+   "effect": "power is the work divided by that time"
+  },
+  {
+   "cause": "The same work in half the time",
+   "effect": "twice the power"
+  },
+  {
+   "cause": "A force F moves something at speed v",
+   "effect": "it delivers power Fv"
+  },
+  {
+   "cause": "A body or motor uses energy",
+   "effect": "a part is useful and the rest becomes thermal energy"
+  }
+ ],
+ "ideas": [
+  "<b>Power:</b> $P = \\frac{W}{t}$ or $\\frac{E}{t}$, in watts (J/s).",
+  "<b>With a steady speed:</b> $P = Fv$, for a force along the motion.",
+  "<b>Efficiency:</b> useful output divided by total input.",
+  "To find the input, <i>divide</i> the output by the efficiency.",
+  "<b>Food:</b> 1 Calorie on a label is 1 kcal = 4184 J."
+ ],
+ "misconception": {
+  "wrong": "More power means more work.",
+  "right": "Power is the rate. A weak motor can do as much work as a strong one if it runs longer."
+ },
+ "check": [
+  "cph-power-efficiency-1",
+  "cph-power-efficiency-2",
+  "cph-power-efficiency-3",
+  "cph-power-efficiency-5",
+  "cph-power-efficiency-6",
+  "cph-power-efficiency-7",
+  "cph-power-efficiency-13",
+  "cph-power-efficiency-16"
+ ],
+ "summary": "Power is the rate of doing work or using energy, in joules per second. A force moving something at speed v delivers Fv. Efficiency is useful output over input. Muscles reach about 20 to 25%, so the body uses four or five times the work it delivers."
+}

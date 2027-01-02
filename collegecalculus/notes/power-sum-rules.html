@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power, constant and sum rules — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The definition gives each derivative as a limit. It always works, and it is slow.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/power-sum-rules.html">
+<meta property="og:title" content="Power, constant and sum rules — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The definition gives each derivative as a limit. It always works, and it is slow.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/power-sum-rules.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/power-sum-rules.html#reading",
+      "name": "Power, constant and sum rules",
+      "url": "https://levlprep.com/collegecalculus/notes/power-sum-rules.html",
+      "description": "The definition gives each derivative as a limit. It always works, and it is slow.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "power constant and sum rules explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Derivative rules",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Power, constant and sum rules: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/power-sum-rules.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="power-sum-rules" data-unit="derivative-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-rules.html">Derivative rules</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Power, constant and sum rules: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.1</p>
+<h1 class="deck bk-title" id="r3Title">Power, constant <span>and sum rules</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=power-sum-rules">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/power-sum-rules.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="power-sum-rules">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-idea.html"><span class="bk-toc-n">4</span>The derivative</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-rules.html"><span class="bk-toc-chap-n">5</span><span><b>Derivative rules</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-rules"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="power-sum-rules"><a href="#main" aria-current="page"><span class="bk-toc-n">5.1</span>Power, constant and sum rules</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-pattern-you-can-see">A pattern you can see</a><a href="#the-power-rule">The power rule</a><a href="#three-helpers">Three helpers</a><a href="#putting-the-derivative-to-work">Putting the derivative to work</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="exponential-derivative"><a href="exponential-derivative.html"><span class="bk-toc-n">5.2</span>The derivative of e to the x</a></li><li data-toc-t="product-rule"><a href="product-rule.html"><span class="bk-toc-n">5.3</span>The product rule</a></li><li data-toc-t="quotient-rule"><a href="quotient-rule.html"><span class="bk-toc-n">5.4</span>The quotient rule</a></li><li data-toc-t="trig-derivatives"><a href="trig-derivatives.html"><span class="bk-toc-n">5.5</span>Derivatives of trig functions</a></li><li data-toc-t="chain-rule"><a href="chain-rule.html"><span class="bk-toc-n">5.6</span>The chain rule</a></li><li data-toc-t="higher-derivatives"><a href="higher-derivatives.html"><span class="bk-toc-n">5.7</span>Higher derivatives and motion</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/more-derivatives.html"><span class="bk-toc-n">6</span>Implicit, inverse and logarithmic derivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The definition gives each <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> as a <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a>. It always works, and it is slow. After a few examples a pattern shows, and once the pattern is proved you can skip the limit. This page collects the four rules that handle every <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a> and every root.</p>
+
+<h2 id="a-pattern-you-can-see">A pattern you can see</h2>
+<p>From the definition we know that <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> has the derivative <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^3</annotation></semantics></math> has <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3x^2</annotation></semantics></math>. Here is a picture of the first one.</p>
+<figure id="fig-square"  class="ccl-figure"><div class="ccl-figimg" data-fig="power-sum-rules-growing-square"><img src="../figures/power-sum-rules-growing-square.svg" alt="A square of side x gains two strips of area x times h and a small corner of area h squared when its side grows by h." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two green strips and one orange corner: that is all the area the square gains. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Let a square with side <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> grow until its side is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">x + h</annotation></semantics></math>. The new area consists of two strips, <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">x \cdot h</annotation></semantics></math> each, and a corner, <math class="ccl-m"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h^2</annotation></semantics></math>. Divide the gain by <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>x</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi><mo>→</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{2xh + h^2}{h} = 2x + h \to 2x</annotation></semantics></math></p>
+<p>The strips decide the derivative. The corner is so small that it is gone in the limit. A cube works the same way: it gains three slabs of area <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>, plus some thin edges that do not matter in the end. So its derivative is <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3x^2</annotation></semantics></math>.</p>
+
+<h2 id="the-power-rule">The power rule</h2>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo fence="true" stretchy="true">(</mo><msup><mi>x</mi><mi>n</mi></msup><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left(x^n\right) = n x^{n - 1}</annotation></semantics></math></p>
+<p>In words: the exponent comes down as a factor, and the new exponent is one less. That is the <b><span class="gl" tabindex="0" data-c="power-rule">power rule</span></b>.</p>
+<p><b>Why it holds for <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">n = 1, 2, 3, \ldots</annotation></semantics></math></b> Multiply out <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(x + h)^n</annotation></semantics></math>, a product of <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> equal brackets. Taking <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> from each bracket gives <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x^n</annotation></semantics></math>. Taking <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> from one bracket and <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> from the others gives <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>h</mi></mrow><annotation encoding="application/x-tex">x^{n - 1}h</annotation></semantics></math>, and there are <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> ways to choose that bracket. Each remaining term contains <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> at least twice. Subtract <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x^n</annotation></semantics></math>, divide by <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>, let <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h \to 0</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n x^{n - 1}</annotation></semantics></math> is all that is left.</p>
+<p>The rule is true for any fixed real exponent, also for negative ones and fractions. The proofs for those come later, with <span class="ccl-nav-ref">the <a class="gl" href="../notes/quotient-rule.html" data-c="quotient-rule">quotient rule</a></span> and with logarithms. Until then we use the rule for them. You have checked two cases already: from the definition, <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> has the derivative <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">-\frac{1}{x^2}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math> has <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2\sqrt{x}}</annotation></semantics></math>, just as the rule says.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Function</th><th>Written as a power</th><th>Derivative</th><th>Without negative exponents</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">x^1</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>⋅</mo><msup><mi>x</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">1 \cdot x^0</annotation></semantics></math></td><td>1</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">x^7</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">x^7</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>7</mn><msup><mi>x</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">7x^6</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>7</mn><msup><mi>x</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">7x^6</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>5</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^5}</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{-5}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-5x^{-6}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>5</mn><msup><mi>x</mi><mn>6</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">-\frac{5}{x^6}</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mroot><mi>x</mi><mn>4</mn></mroot></mrow><annotation encoding="application/x-tex">\sqrt[4]{x}</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{1/4}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{1}{4}x^{-3/4}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>4</mn><mroot><msup><mi>x</mi><mn>3</mn></msup><mn>4</mn></mroot></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4\sqrt[4]{x^3}}</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>Roots and fractions have to be rewritten first. Most mistakes with this rule happen in the rewriting, so give it its own line.</p>
+
+<h2 id="three-helpers">Three helpers</h2>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="constant-rule">Constant rule</span>:</b> <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(c) = 0</annotation></semantics></math>. The graph is a horizontal line.</li>
+<li><b><span class="gl" tabindex="0" data-c="constant-multiple-rule">Constant multiple rule</span>:</b> <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo fence="true" stretchy="true">(</mo><mrow><mi>c</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mi>c</mi><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left(c f(x)\right) = c f'(x)</annotation></semantics></math>. Stretching a graph by the factor <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> stretches each slope by <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>.</li>
+<li><b><span class="gl" tabindex="0" data-c="sum-rule-derivatives">Sum rule for derivatives</span>:</b> <math class="ccl-m"><semantics><mrow><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">\left(f(x) + g(x)\right)'</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f'(x) + g'(x)</annotation></semantics></math>, and the same with a minus sign. If one part climbs 3 per step and the other climbs 2, the sum climbs 5.</li>
+</ul>
+<p>The last two follow from the <a class="gl" href="../notes/limit-laws.html" data-c="limit-laws">limit laws</a>, and they need <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> to be <a class="gl" href="../notes/differentiability.html" data-c="differentiable">differentiable</a> at the input. Together the four rules let you work term by term.</p>
+<div class="worked">
+<p><b>Worked problem: rewrite, then <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a>.</b> Find <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mfrac><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>+</mo><mn>10</mn><msqrt><mi>x</mi></msqrt><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">= 2x^5 - \frac{3}{x^2} + 10\sqrt{x} - 8</annotation></semantics></math>.</p>
+<p><b>1. Rewrite:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mo>+</mo><mn>10</mn><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">= 2x^5 - 3x^{-2} + 10x^{1/2} - 8</annotation></semantics></math>.</p>
+<p><b>2. Term by term:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">2 \cdot 5x^4</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">)</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-3 \cdot (-2)x^{-3}</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mn>10</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10 \cdot \frac{1}{2}x^{-1/2}</annotation></semantics></math>, then 0.</p>
+<p><b>3. Tidy up:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>10</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mfrac><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo>+</mo><mfrac><mn>5</mn><msqrt><mi>x</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">= 10x^4 + \frac{6}{x^3} + \frac{5}{\sqrt{x}}</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>.</p>
+</div>
+<p>There is no rule here for products and quotients. <math class="ccl-m"><semantics><mrow><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mi>x</mi><mo>⋅</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">\left(x \cdot x^2\right)'</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3x^2</annotation></semantics></math>, while the product of the two derivatives is <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">1 \cdot 2x</annotation></semantics></math>. So multiply out, or divide each term, before you start. When that is not possible you need the rules of the next topics.</p>
+
+<h2 id="putting-the-derivative-to-work">Putting the derivative to work</h2>
+<figure id="fig-cubic"  class="ccl-figure"><div class="ccl-figimg" data-fig="power-sum-rules-cubic"><img src="../figures/power-sum-rules-cubic.svg" alt="The curve rises to a turning point at x equals negative 1, falls to a turning point at x equals 3 and then rises again." width="640" height="552" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The tangent is horizontal at the two marked points, so the derivative is 0 there. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>With the rules, questions about slopes turn into algebra. "Where is the tangent horizontal?" means: solve <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(x) = 0</annotation></semantics></math>. "Where is the slope 5?" means: solve <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f'(x) = 5</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: tangents from outside.</b> Which tangent lines of <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y = x^2 + 2</annotation></semantics></math> pass through the origin?</p>
+<p><b>1. Name the unknown.</b> The line touches at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x = a</annotation></semantics></math>, at the point <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, a^2 + 2)</annotation></semantics></math>, with the slope <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math>.</p>
+<p><b>2. Write the line:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>−</mo><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y - (a^2 + 2) = 2a(x - a)</annotation></semantics></math>.</p>
+<p><b>3. Put in the origin:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-(a^2 + 2) = -2a^2</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a^2 = 2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">±</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">a = \pm\sqrt{2}</annotation></semantics></math>.</p>
+<p><b>4. Answer:</b> two lines, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mspace width="0.1667em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">y = 2\sqrt{2}\,x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mspace width="0.1667em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">y = -2\sqrt{2}\,x</annotation></semantics></math>.</p>
+<p><b>5. Check:</b> at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">x = \sqrt{2}</annotation></semantics></math> the first line has the height 4, and so does the parabola.</p>
+</div>
+<p>Step 1 matters most. The origin is not on the parabola, so putting <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> into the derivative tells you nothing about these lines. Whenever a point lies off the curve, give the point of contact a letter.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Going the wrong way with negative exponents.</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">-2 - 1 = -3</annotation></semantics></math>, not <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>.</li>
+<li><b>Using the power rule on <math class="ccl-m"><semantics><mrow><msup><mn>2</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">2^x</annotation></semantics></math>.</b> There <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is the exponent, and the rule is for a changing base with a fixed exponent.</li>
+<li><b>Treating a constant as a variable.</b> <math class="ccl-m"><semantics><mrow><msup><mi>π</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi^2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">e^3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msqrt><mn>7</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{7}</annotation></semantics></math> are numbers. Their derivative is 0.</li>
+<li><b>Losing a factor in the bottom.</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{3x^2}</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{1}{3}x^{-2}</annotation></semantics></math>, not <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3x^{-2}</annotation></semantics></math>.</li>
+<li><b>Mixing up <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>.</b> The slope comes from <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>, the point on the curve from <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:power-sum-rules">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="rates-of-change.html"><span>&larr; Previous topic</span><b>Rates of change in science and economics</b></a><a class="tb-chapter-link next" href="exponential-derivative.html"><span>Next topic &rarr;</span><b>The derivative of e to the x</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/power-sum-rules.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:power-sum-rules">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+ "topic": "microscopy",
+ "hook": "You can enlarge a photo on your phone as much as you like. At some point you see larger squares and nothing new. A microscope has the same problem, and it sets in at about a quarter of a micrometer.",
+ "prereq": [
+  {
+   "q": "How many nanometers are in 1 µm?",
+   "options": [
+    "1,000",
+    "100",
+    "1,000,000"
+   ],
+   "correct": 0,
+   "why": "You will move between the two in nearly every size problem.",
+   "review": "microbe-groups"
+  },
+  {
+   "q": "About how large is a typical virus?",
+   "options": [
+    "0.1 µm",
+    "1 µm",
+    "10 µm"
+   ],
+   "correct": 0,
+   "why": "Keep that number in mind when you meet the limit of the light microscope.",
+   "review": "microbe-groups"
+  }
+ ],
+ "figure": {
+  "figure": "microscopy-resolution",
+  "caption": "The lens on the right collects more light at steep angles."
+ },
+ "chain": [
+  {
+   "cause": "Light spreads a little as it passes a lens",
+   "effect": "each point becomes a small blurred disc"
+  },
+  {
+   "cause": "Two discs overlap when the points are close",
+   "effect": "below the resolution, two points look like one"
+  },
+  {
+   "cause": "A shorter wavelength or a higher numerical aperture shrinks the discs",
+   "effect": "finer detail can be seen"
+  },
+  {
+   "cause": "Electrons have a far shorter wavelength than light",
+   "effect": "electron microscopes show details of a few nanometers"
+  }
+ ],
+ "ideas": [
+  "Total magnification = eyepiece × objective.",
+  "Real size = image size / magnification. Put both in one unit first.",
+  "$d = 0.61\\lambda / NA$. A smaller <i>d</i> is better. At best about 0.2 µm with light.",
+  "Contrast is a separate need: stains, phase contrast or a glowing tag provide it.",
+  "Live cells: light. Finest detail: electrons. Slice: TEM. Surface: SEM."
+ ],
+ "misconception": {
+  "wrong": "With enough magnification, a light microscope can show anything.",
+  "right": "Resolution sets the limit. Beyond about 1000×, a light microscope shows a larger blur."
+ },
+ "check": [
+  "mbi-microscopy-1",
+  "mbi-microscopy-2",
+  "mbi-microscopy-4",
+  "mbi-microscopy-5",
+  "mbi-microscopy-6",
+  "mbi-microscopy-7",
+  "mbi-microscopy-10",
+  "mbi-microscopy-17"
+ ],
+ "summary": "A useful microscope image needs magnification, resolution and contrast. Magnification is image size over real size. Resolution is the closest distance at which two points still look like two, about 0.2 µm at best with light and a few nanometers with electrons. Contrast comes from stains, phase contrast or glowing tags. Choose the microscope by asking whether the cells must be alive and how small the detail is."
+}

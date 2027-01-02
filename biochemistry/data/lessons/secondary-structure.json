@@ -1,0 +1,72 @@
+{
+ "topic": "secondary-structure",
+ "hook": "Most of the backbone in a folded protein is buried where water cannot reach its N–H and C=O groups. Left without partners, those groups would be a heavy cost. Helices and sheets are the neat solution.",
+ "prereq": [
+  {
+   "q": "What does each residue except proline bring for hydrogen bonds in the backbone?",
+   "options": [
+    "One donor, N–H, and one acceptor, C=O",
+    "Two donors",
+    "Two acceptors"
+   ],
+   "correct": 0,
+   "why": "The pattern repeats all along the chain.",
+   "review": "peptide-bond"
+  },
+  {
+   "q": "Which part of the peptide group cannot turn easily?",
+   "options": [
+    "The C–N bond",
+    "The bond from N to the α-carbon",
+    "The bond from the α-carbon to C"
+   ],
+   "correct": 0,
+   "why": "It is a partial double bond.",
+   "review": "peptide-bond"
+  }
+ ],
+ "figure": {
+  "figure": "secondary-structure-helix",
+  "caption": "In a helix, every C=O reaches up to an N–H four residues later."
+ },
+ "chain": [
+  {
+   "cause": "The backbone is buried in oily surroundings",
+   "effect": "its N–H and C=O groups need partners"
+  },
+  {
+   "cause": "The chain coils or lies beside another strand",
+   "effect": "every donor meets an acceptor"
+  },
+  {
+   "cause": "Side chains point away from the backbone",
+   "effect": "many sequences can take the same shape"
+  },
+  {
+   "cause": "Some residues are too stiff or too flexible",
+   "effect": "proline and glycine break helices and favor turns"
+  }
+ ],
+ "ideas": [
+  "<b>α helix:</b> right-handed, 3.6 residues and 5.4 Å in each turn, 1.5 Å for each residue. C=O of residue <i>n</i> pairs with N–H of <i>n</i> + 4.",
+  "<b>β strand:</b> stretched, about 3.5 Å for each residue. Side chains alternate sides.",
+  "<b>β sheet:</b> strands side by side, antiparallel or parallel.",
+  "<b>β turn:</b> four residues, often with proline and glycine.",
+  "<b>Oily pattern:</b> steps of 3 or 4 mean a helix. Steps of 2 mean a strand."
+ ],
+ "misconception": {
+  "wrong": "Side chains form the hydrogen bonds that hold helices and sheets together.",
+  "right": "The backbone does. That is why proteins with very different sequences share the same helices and sheets."
+ },
+ "check": [
+  "bch-secondary-structure-1",
+  "bch-secondary-structure-2",
+  "bch-secondary-structure-3",
+  "bch-secondary-structure-9",
+  "bch-secondary-structure-10",
+  "bch-secondary-structure-11",
+  "bch-secondary-structure-12",
+  "bch-secondary-structure-13"
+ ],
+ "summary": "Secondary structure is the regular folding of the backbone. An α helix coils, with hydrogen bonds from each residue to the one four places on. A β sheet lines up stretched strands. Turns join them. The pattern of oily residues often tells you which one you are looking at."
+}

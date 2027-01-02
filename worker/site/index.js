@@ -3,6 +3,7 @@
    rules GitHub Pages had, so no existing link changes. */
 const HAS_EXT = /\/[^/]*\.[a-z0-9]+$/i;
 import { fromDatacenter } from '../src/umami.js';
+import { MORE_FILE } from './more-files.js';
 
 /* PostHog, first party (docs/tracking-plan.md). levlprep.com/ingest/* is forwarded to PostHog's US cloud, the way
    PostHog's own Cloudflare proxy guide does it: /ingest/static/* and /ingest/array/* (the script, its lazy parts and
@@ -60,6 +61,14 @@ export default {
     if (request.method === 'GET' || request.method === 'HEAD') {
       const ut = unitTestRedirect(p);
       if (ut) return Response.redirect(url.origin + ut, 301);
+      // Files kept in the second static Worker (docs/premium-vault.md, "File limit").
+      const file = HAS_EXT.test(p) ? p : p + '.html';
+      if (env.MORE && MORE_FILE.test(file.slice(1))) {
+        url.pathname = file;
+        const r = await env.MORE.fetch(new Request(url, request));
+        url.pathname = p;
+        if (r.status < 400) return r;
+      }
       if (p.endsWith('/')) {
         const r = await asset(env, request, p + 'index.html');
         if (r) return r;

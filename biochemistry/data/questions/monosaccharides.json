@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "monosaccharides-s1": {
+   "kind": "visual",
+   "title": "Four hexoses",
+   "text": "The figure shows Fischer projections of four sugars, each C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>. Red marks where a sugar differs from D-glucose.",
+   "invented": true,
+   "figure": "monosaccharides-four"
+  },
+  "monosaccharides-s2": {
+   "kind": "quantitative",
+   "title": "One transporter, six sugars",
+   "text": "A bacterial transporter binds sugars at one site. A lab measures the dissociation constant, <i>K</i><sub>d</sub>, for each sugar.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of six sugars (invented data for practice)",
+    "cols": [
+     "Sugar",
+     "How it differs from D-glucose",
+     "<i>K</i><sub>d</sub> (mM)"
+    ],
+    "rows": [
+     [
+      "D-Glucose",
+      "",
+      "1.5"
+     ],
+     [
+      "2-Deoxy-D-glucose",
+      "H in place of –OH at carbon 2",
+      "1.6"
+     ],
+     [
+      "D-Mannose",
+      "Epimer at carbon 2",
+      "2.4"
+     ],
+     [
+      "D-Allose",
+      "Epimer at carbon 3",
+      "48"
+     ],
+     [
+      "D-Galactose",
+      "Epimer at carbon 4",
+      "30"
+     ],
+     [
+      "L-Glucose",
+      "Mirror image",
+      "over 2000"
+     ]
+    ]
+   }
+  },
+  "monosaccharides-s3": {
+   "kind": "quantitative",
+   "title": "Sorting unknown sugars",
+   "text": "A lab finds the chain length and the kind of C=O group in four sugars. In each ketose the C=O is at carbon 2, and every other inner carbon carries one H and one –OH.",
+   "invented": true,
+   "table": {
+    "caption": "Four unknown sugars (invented data for practice)",
+    "cols": [
+     "Sugar",
+     "Carbons",
+     "C=O group"
+    ],
+    "rows": [
+     [
+      "P",
+      "5",
+      "Aldehyde"
+     ],
+     [
+      "Q",
+      "5",
+      "Ketone"
+     ],
+     [
+      "R",
+      "4",
+      "Aldehyde"
+     ],
+     [
+      "S",
+      "7",
+      "Ketone"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-monosaccharides-1",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How is D-galactose related to D-glucose?",
+   "stimulus": "monosaccharides-s1",
+   "options": [
+    "They are mirror images of each other",
+    "They are an aldose and a ketose",
+    "They are epimers at carbon 4",
+    "They are epimers at carbon 2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two chains one carbon at a time. One difference means epimers.",
+    "options": [
+     "A mirror image would have every –OH on the opposite side.",
+     "Both have an aldehyde at carbon 1, so both are aldoses.",
+     "Right: only the –OH on carbon 4 changes sides.",
+     "The epimer at carbon 2 is mannose."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-2",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Are D-mannose and D-galactose epimers of each other?",
+   "stimulus": "monosaccharides-s1",
+   "options": [
+    "Yes, because each one is an epimer of D-glucose",
+    "No, because they differ at two chiral carbons",
+    "Yes, because both of them are D aldohexoses",
+    "No, because they have different formulas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Epimers differ at exactly one chiral carbon. Being an epimer of the same sugar does not make two sugars epimers of each other.",
+    "options": [
+     "Each differs from glucose at one carbon, but not at the same carbon.",
+     "Right: they differ at carbon 2 and at carbon 4.",
+     "There are eight D aldohexoses, and most pairs differ at more than one carbon.",
+     "All four sugars in the figure are C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-3",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chiral carbons does the open chain of D-fructose have?",
+   "stimulus": "monosaccharides-s1",
+   "why": {
+    "correct": "Carbon 1 and carbon 6 each carry two hydrogens. Carbon 2 is the C=O. That leaves carbons 3, 4 and 5: three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the count for an aldohexose. In fructose, carbon 2 is the C=O and is not chiral."
+     },
+     {
+      "value": 6,
+      "why": "A carbon with two hydrogens, or with a double bond to oxygen, is not chiral."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-4",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In base, the H on carbon 2 of glucose comes off and can return from either side. The C=O can also move between carbons 1 and 2. Which sugars from the figure appear?",
+   "stimulus": "monosaccharides-s1",
+   "options": [
+    "Mannose and fructose",
+    "Galactose and mannose",
+    "Galactose and fructose",
+    "Fructose, with no other sugar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at carbons 3 to 6. Glucose, mannose and fructose are the same there.",
+    "options": [
+     "Right: only carbons 1 and 2 are touched, and these two match glucose from carbon 3 down.",
+     "Galactose differs at carbon 4, which this reaction does not touch.",
+     "Fructose does form, but changing carbon 4 would need another reaction.",
+     "The H can return to carbon 2 on the other side, and that gives a second aldose."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-5",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the pair 2-deoxy-D-glucose and D-mannose say about carbon 2?",
+   "stimulus": "monosaccharides-s2",
+   "options": [
+    "Its –OH makes the strongest contact with the protein",
+    "Its –OH has to point to the right for tight binding",
+    "It is the carbon that carries the C=O of the sugar",
+    "Its –OH matters little for binding at this site"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A change that hardly moves the <i>K</i><sub>d</sub> marks a group the protein hardly uses.",
+    "options": [
+     "Then removing it would weaken binding a great deal.",
+     "Mannose has it on the left and still binds almost as well.",
+     "In these sugars the C=O is on carbon 1.",
+     "Right: removing it or turning it over hardly changes the binding."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-6",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sites hold sugar at 6.0 mM D-galactose?",
+   "stimulus": "monosaccharides-s2",
+   "why": {
+    "correct": "$\\frac{[L]}{K_d + [L]} = \\frac{6.0}{30 + 6.0} = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        6,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is 6 divided by 30. The bottom of the fraction is the sum, 36."
+     },
+     {
+      "value": 80,
+      "why": "That uses the value for D-glucose, 1.5 mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-7",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much binding free energy is lost when the –OH on carbon 4 turns over (glucose to galactose)? Use 298 K and give a positive number.",
+   "stimulus": "monosaccharides-s2",
+   "why": {
+    "correct": "The <i>K</i><sub>d</sub> rises 20 times. $RT \\ln 20 = 2.48 \\times 3.00 = 7.4$ kJ/mol, about the size of one good hydrogen bond lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "dG0",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          30,
+          1.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "dG0",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            48,
+            1.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the value for D-allose, which changes carbon 3."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.479,
+        {
+         "fn": "log10",
+         "args": [
+          20
+         ]
+        }
+       ]
+      },
+      "why": "That uses the log to base 10. The equation needs the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-8",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "L-Glucose has the same bonds and the same melting point as D-glucose. Why does it bind so badly here?",
+   "stimulus": "monosaccharides-s2",
+   "options": [
+    "It is less soluble in water than D-glucose",
+    "Its –OH groups point to the wrong places in a chiral site",
+    "It has fewer –OH groups to offer to the protein",
+    "It turns into D-glucose too slowly to be bound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mirror images behave alike with things that are not chiral. A protein is chiral.",
+    "options": [
+     "Mirror images dissolve equally well in water.",
+     "Right: the protein is built from L amino acids, so its site fits one mirror image.",
+     "It has the same number, on the opposite sides.",
+     "It does not turn into D-glucose here. That would mean changing four carbons."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-9",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many stereoisomers have the structure of sugar P, counting both D and L?",
+   "stimulus": "monosaccharides-s3",
+   "why": {
+    "correct": "Carbons 2, 3 and 4 are chiral: $2^3 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of D forms. The question counts L forms too."
+     },
+     {
+      "value": 16,
+      "why": "That needs four chiral carbons. A five-carbon aldose has three."
+     },
+     {
+      "value": 6,
+      "why": "Each chiral carbon doubles the count. Multiply 2 × 2 × 2; do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-10",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the stereoisomers with the structure of sugar S are D sugars?",
+   "stimulus": "monosaccharides-s3",
+   "why": {
+    "correct": "Carbons 3, 4, 5 and 6 are chiral, so there are $2^4 = 16$. Half of them are D: 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That counts D and L together. Fixing carbon 6 leaves half."
+     },
+     {
+      "value": 32,
+      "why": "Carbon 2 is the C=O, so it is not chiral. Count only carbons 3 to 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-11",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which pair in the table could be isomers with the same formula?",
+   "stimulus": "monosaccharides-s3",
+   "options": [
+    "Sugars P and Q",
+    "Sugars P and R",
+    "Sugars Q and S",
+    "Sugars R and S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Isomers share a formula. Moving the C=O from carbon 1 to carbon 2 does not change it.",
+    "options": [
+     "Right: both are C<sub>5</sub>H<sub>10</sub>O<sub>5</sub>, one an aldose and one a ketose.",
+     "They have five and four carbons.",
+     "Both are ketoses, but with five and seven carbons.",
+     "They have four and seven carbons."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-12",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a Fischer projection, which carbon decides whether a sugar is D or L?",
+   "options": [
+    "The carbon of the C=O group",
+    "The chiral carbon nearest the C=O group",
+    "The last carbon, with two hydrogens",
+    "The chiral carbon farthest from the C=O group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count down from the C=O to the last chiral carbon and look at the side of its –OH.",
+    "options": [
+     "That carbon is flat in the open chain and is not chiral.",
+     "It differs among D sugars. It is on the right in glucose and on the left in mannose.",
+     "A carbon with two hydrogens is not chiral.",
+     "Right: carbon 5 in a hexose. –OH on the right means D."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-13",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pure D-fructose turns polarized light to the left. A student says it must be an L sugar. What is wrong?",
+   "options": [
+    "Fructose is a ketose, and ketoses do not rotate light",
+    "A sugar that turns light to the left is a D sugar",
+    "D and L describe the drawing, not the turn of the light",
+    "The measurement was made with too little fructose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "D and L tell you about one carbon. The direction of rotation has to be measured, and is written (+) or (−).",
+    "options": [
+     "It has three chiral carbons and does rotate light.",
+     "D sugars turn light either way. D-Glucose turns it to the right.",
+     "Right: they come from one chiral carbon. The turn is measured.",
+     "More fructose would turn the light further the same way."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-14",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a sugar a ketose?",
+   "options": [
+    "It has more than six carbons in its chain",
+    "Its C=O group is inside the chain",
+    "Its C=O group is at the end of the chain",
+    "It lacks a chiral carbon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Aldehyde at the end: aldose. Ketone inside: ketose.",
+    "options": [
+     "Ketoses and aldoses both come in many lengths.",
+     "Right: a ketone has carbon on both sides of the C=O.",
+     "That is an aldehyde, so the sugar is an aldose.",
+     "Most ketoses do. The three-carbon one is the exception."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-15",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes turn D-glucose into L-glucose? Select all that apply.",
+   "options": [
+    "Moving the –OH on carbon 5 to the other side",
+    "Moving the –OH on carbons 2, 3, 4 and 5 to the other side",
+    "Moving the C=O from carbon 1 to carbon 2",
+    "Turning the paper drawing upside down"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "L-Glucose is the full mirror image of D-glucose.",
+    "options": [
+     "Not enough: that gives an L sugar, but a different one, L-idose.",
+     "Right: a mirror image changes every chiral carbon.",
+     "Not right: that gives a ketose.",
+     "Not right: turning a molecule around does not change what it is."
+    ]
+   }
+  },
+  {
+   "id": "bch-monosaccharides-16",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "D-Ribose has all three –OH groups on the right. D-Arabinose has the one on carbon 2 on the left. Complete the statement.",
+   "why": {
+    "correct": "One change makes an epimer. Changing all of them makes the mirror image."
+   },
+   "specific": {
+    "frame": "Both sugars are ___. They are ___ at carbon 2. The mirror image of D-ribose has ___ of its –OH groups on the left.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "aldopentoses",
+       "ketopentoses"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A chiral carbon 2 rules out a C=O there, so the C=O is at carbon 1."
+      }
+     },
+     "b": {
+      "label": "Relation",
+      "options": [
+       "epimers",
+       "mirror images"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mirror images differ at every chiral carbon, not at one."
+      }
+     },
+     "c": {
+      "label": "How many",
+      "options": [
+       "all three",
+       "one",
+       "two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would give another sugar. The mirror image changes each chiral carbon.",
+       "2": "That would give another sugar. The mirror image changes each chiral carbon."
+      }
+     }
+    },
+    "model": "Both sugars are aldopentoses. They are epimers at carbon 2. The mirror image of D-ribose has all three of its –OH groups on the left."
+   }
+  },
+  {
+   "id": "bch-monosaccharides-17",
+   "unit": "carbohydrates",
+   "topic": "monosaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the molar mass of a monosaccharide with the formula (CH<sub>2</sub>O)<sub>5</sub>? Use C 12.0, H 1.0 and O 16.0 g/mol.",
+   "why": {
+    "correct": "One CH<sub>2</sub>O is 12.0 + 2.0 + 16.0 = 30.0 g/mol, and $5 \\times 30.0 = 150$ g/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is a hexose, with six units."
+     },
+     {
+      "value": 30,
+      "why": "That is one CH2O unit. This sugar has five."
+     }
+    ]
+   }
+  }
+ ]
+}

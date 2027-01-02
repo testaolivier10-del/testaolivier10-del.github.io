@@ -1,0 +1,780 @@
+{
+ "stimuli": {
+  "body-fluid-compartments-s1": {
+   "kind": "quantitative",
+   "title": "Three markers in one adult",
+   "text": "Imani weighs 64 kg. Three markers are injected on the same morning. Each mixes through its own space, and some is lost in urine before the blood sample is taken.",
+   "invented": true,
+   "table": {
+    "caption": "Three markers in one adult (invented data for practice)",
+    "cols": [
+     "Marker",
+     "Spreads through",
+     "Given",
+     "Lost in urine",
+     "Plasma concentration after mixing"
+    ],
+    "rows": [
+     [
+      "Heavy water",
+      "all body water",
+      "36.0 g",
+      "0.9 g",
+      "1.08 g/L"
+     ],
+     [
+      "Inulin (a plant sugar chain)",
+      "fluid outside cells",
+      "4.20 g",
+      "0.66 g",
+      "0.300 g/L"
+     ],
+     [
+      "Evans blue dye (sticks to albumin)",
+      "plasma",
+      "15.6 mg",
+      "0 mg",
+      "5.20 mg/L"
+     ]
+    ]
+   }
+  },
+  "body-fluid-compartments-s2": {
+   "kind": "quantitative",
+   "title": "Three unlabeled samples",
+   "text": "A lab receives three fluid samples from healthy tissue. One is plasma, one is interstitial fluid and one is fluid from inside muscle cells. Concentrations are in mmol/L of fluid, and protein is in g/L.",
+   "invented": true,
+   "table": {
+    "caption": "Three unlabeled samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Na<sup>+</sup>",
+     "K<sup>+</sup>",
+     "Cl<sup>−</sup>",
+     "Protein"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "148",
+      "5",
+      "210"
+     ],
+     [
+      "2",
+      "143",
+      "4.2",
+      "104",
+      "71"
+     ],
+     [
+      "3",
+      "140",
+      "4.1",
+      "113",
+      "4"
+     ]
+    ]
+   }
+  },
+  "body-fluid-compartments-s3": {
+   "kind": "quantitative",
+   "title": "Where did the drug go?",
+   "text": "A volunteer takes part in a study of three invented drugs. Each time, 400 mg reaches the blood, and the plasma concentration is measured after the drug has spread out and before much has left the body. The volunteer has 3.2 L of plasma and 40 L of body water.",
+   "invented": true,
+   "table": {
+    "caption": "Where did the drug go? (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Plasma concentration"
+    ],
+    "rows": [
+     [
+      "Jorvane",
+      "118 mg/L"
+     ],
+     [
+      "Kelimol",
+      "10.0 mg/L"
+     ],
+     [
+      "Mirtosan",
+      "0.50 mg/L"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-body-fluid-compartments-1",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Imani's total body water, in liters?",
+   "stimulus": "body-fluid-compartments-s1",
+   "why": {
+    "correct": "Only the marker still in the body counts: 36.0 − 0.9 = 35.1 g. Volume = 35.1 g ÷ 1.08 g/L = 32.5 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dilutionVolume",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        0.9
+       ]
+      },
+      1.08
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dilutionVolume",
+       "args": [
+        36,
+        1.08
+       ]
+      },
+      "why": "That uses all the marker given. The 0.9 g lost in urine is no longer in the body water, so take it off first."
+     },
+     {
+      "value": 38.4,
+      "why": "That is 60% of 64 kg, a rule of thumb. Use the measurement instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-2",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the volume of the fluid outside Imani's cells, in liters?",
+   "stimulus": "body-fluid-compartments-s1",
+   "why": {
+    "correct": "4.20 − 0.66 = 3.54 g of inulin is left. 3.54 g ÷ 0.300 g/L = 11.8 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dilutionVolume",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.2,
+        0.66
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dilutionVolume",
+       "args": [
+        4.2,
+        0.3
+       ]
+      },
+      "why": "That leaves in the 0.66 g of inulin that went out in the urine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-3",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the volume of fluid inside her cells, using total body water of 32.5 L and extracellular fluid of 11.8 L. Then give the number, in liters.",
+   "stimulus": "body-fluid-compartments-s1",
+   "why": {
+    "correct": "No marker stays only inside cells, so intracellular fluid is found by difference: 32.5 − 11.8 = 20.7 L."
+   },
+   "setup": {
+    "answer": "32.5 - 11.8",
+    "mistakes": [
+     {
+      "expr": "32.5 + 11.8",
+      "why": "The fluid outside cells is part of total body water, so it is taken away, not added."
+     },
+     {
+      "expr": "32.5 * 2 / 3",
+      "why": "Two thirds is the usual share. Here you have her own numbers, so subtract."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       32.5,
+       11.8
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-4",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the volume of her interstitial fluid, in liters?",
+   "stimulus": "body-fluid-compartments-s1",
+   "why": {
+    "correct": "Plasma is 15.6 mg ÷ 5.20 mg/L = 3.0 L. Interstitial fluid is extracellular fluid minus plasma: 11.8 − 3.0 = 8.8 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "dilutionVolume",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          4.2,
+          0.66
+         ]
+        },
+        0.3
+       ]
+      },
+      {
+       "fn": "dilutionVolume",
+       "args": [
+        15.6,
+        5.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the plasma volume. Take it away from the extracellular fluid."
+     },
+     {
+      "value": 20.7,
+      "why": "That is the fluid inside cells. Interstitial fluid is outside cells but not in the blood vessels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-5",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A technician forgets to subtract the inulin lost in urine. What happens to the estimate of fluid inside cells?",
+   "stimulus": "body-fluid-compartments-s1",
+   "options": [
+    "It comes out too large, because extracellular fluid is too small",
+    "It does not change, because inulin stays outside cells",
+    "It comes out too small, because extracellular fluid is too large",
+    "It comes out too large, because inulin leaks into the plasma"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Follow the error: amount too high, extracellular volume too high, difference too low.",
+    "options": [
+     "Leaving in the lost inulin makes the extracellular volume too large, not too small.",
+     "The intracellular volume is found by subtracting the inulin volume, so an error there carries over.",
+     "Right: too much marker on top gives too large a volume, and that is then subtracted from body water.",
+     "Plasma is part of the space that inulin is meant to fill."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-6",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample came from inside cells?",
+   "stimulus": "body-fluid-compartments-s2",
+   "options": [
+    "Sample 1",
+    "Sample 2",
+    "Sample 3",
+    "Either sample 2 or sample 3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at Na<sup>+</sup> and K<sup>+</sup> first. They swap places across the cell membrane.",
+    "options": [
+     "Right: high K<sup>+</sup>, low Na<sup>+</sup> and plenty of protein.",
+     "High Na<sup>+</sup> and low K<sup>+</sup> mark a fluid outside cells.",
+     "High Na<sup>+</sup> and almost no protein mark a fluid outside cells.",
+     "Both have the high Na<sup>+</sup> of extracellular fluid."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-7",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What tells plasma from interstitial fluid in this table?",
+   "stimulus": "body-fluid-compartments-s2",
+   "options": [
+    "The Na<sup>+</sup>, which is far higher in plasma",
+    "The K<sup>+</sup>, which is far higher in plasma",
+    "The Cl<sup>−</sup>, which is absent from plasma",
+    "The protein, which is far higher in plasma"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most capillary walls let small ions through and hold back most protein.",
+    "options": [
+     "143 and 140 are nearly the same.",
+     "4.2 and 4.1 are nearly the same.",
+     "Both fluids have a lot of it.",
+     "Right: 71 g/L against 4 g/L."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-8",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do samples 2 and 3 have such similar Na<sup>+</sup> while sample 1 is so different?",
+   "stimulus": "body-fluid-compartments-s2",
+   "options": [
+    "Capillary walls pump Na<sup>+</sup> until both sides match, and cells do not",
+    "Small ions cross most capillary walls easily but cross cell membranes poorly",
+    "Interstitial fluid is made of the fluid that leaks out of cells",
+    "Plasma protein carries Na<sup>+</sup> across into the interstitial fluid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two walls differ. The capillary wall sorts by size, and the cell membrane stops ions.",
+    "options": [
+     "No pump is needed. Small ions pass through gaps in most capillary walls.",
+     "Right: so plasma and interstitial fluid mix, while the cell keeps its own mix.",
+     "If it were, it would look like sample 1.",
+     "Most of the protein stays in the plasma."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-9",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Muscle cells are crushed by a heavy weight and their contents leak into the blood. Which plasma value changes by the largest factor?",
+   "stimulus": "body-fluid-compartments-s2",
+   "options": [
+    "Na<sup>+</sup>, which rises",
+    "Cl<sup>−</sup>, which rises",
+    "K<sup>+</sup>, which rises",
+    "Protein, which falls"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ion with the steepest gradient and the lowest plasma level changes most.",
+    "options": [
+     "Cell fluid has little Na<sup>+</sup>, so it dilutes plasma Na<sup>+</sup> slightly if anything.",
+     "Cell fluid is low in Cl<sup>−</sup>.",
+     "Right: cells hold about 35 times more K<sup>+</sup> than plasma, so a small leak shows.",
+     "Cells hold more protein than plasma, so a leak would add some."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-10",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the volume of distribution of Mirtosan, in liters?",
+   "stimulus": "body-fluid-compartments-s3",
+   "why": {
+    "correct": "400 mg ÷ 0.50 mg/L = 800 L. No one holds 800 L of water, so this is an apparent volume."
+   },
+   "numeric": {
+    "from": {
+     "fn": "volDistribution",
+     "args": [
+      400,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That multiplies the amount by the concentration. Divide the amount by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-11",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How can Mirtosan have a volume of distribution larger than the whole body?",
+   "stimulus": "body-fluid-compartments-s3",
+   "options": [
+    "Most of it is bound in tissues, so little is left in plasma",
+    "It is held in plasma by proteins, so little reaches the tissues",
+    "It draws water out of cells until the plasma has expanded",
+    "It has been broken down, so the real dose was larger than 400 mg"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method sees only plasma. Drug hidden in fat or bound in tissue looks like extra volume.",
+    "options": [
+     "Right: the low plasma value makes the space look huge.",
+     "That keeps plasma concentration high and the apparent volume small.",
+     "Plasma cannot grow to hundreds of liters.",
+     "The sample was taken before much of the drug had left."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-12",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits Jorvane best?",
+   "stimulus": "body-fluid-compartments-s3",
+   "options": [
+    "It spreads evenly through the body water",
+    "It is taken up and stored by the cells",
+    "It fills the fluid outside cells evenly",
+    "It stays almost entirely within the plasma"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Work out the volume, then match it to a compartment.",
+    "options": [
+     "400 mg in 40 L would give 10 mg/L.",
+     "Plasma would then be low, not high.",
+     "About 13 L would give about 30 mg/L.",
+     "Right: 400 ÷ 118 = 3.4 L, close to the plasma volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-13",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the usual rule of thumb for a young man: water is 60% of body weight, and 1 kg of water is 1 L. How much of the water in an 85 kg man is inside his cells, in liters?",
+   "why": {
+    "correct": "Total body water: 0.60 × 85 = 51 L. Two thirds is inside cells: 34 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      85,
+      0.6,
+      "2/3"
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is all the water. Two thirds of it is inside cells."
+     },
+     {
+      "value": 17,
+      "why": "That is the third outside cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-14",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has 3.3 L of plasma, and red blood cells take up 45% of the blood's volume. What is the blood volume, in liters?",
+   "why": {
+    "correct": "Plasma is the other 55% of the blood. 3.3 ÷ 0.55 = 6.0 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.3,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.3,
+        0.45
+       ]
+      },
+      "why": "45% is the share of the cells. Plasma is the remaining 55%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.3,
+        1.45
+       ]
+      },
+      "why": "45% is a share of the blood, not of the plasma. Divide plasma by 0.55."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-15",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which space holds the most water in a healthy adult?",
+   "options": [
+    "The plasma",
+    "The inside of cells",
+    "The interstitial fluid",
+    "The fluid in the gut, eyes and joints"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Inside cells about 28 L, interstitial fluid about 10.5 L and plasma about 3.5 L in a 70 kg man.",
+    "options": [
+     "About 3 L, the smallest of the main spaces.",
+     "Right: about two thirds of all body water.",
+     "About 10 L, large but well under the total inside cells.",
+     "These special fluids add up to only about a liter or two."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-16",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people weigh 75 kg. One has much more body fat than the other. What do you expect of their body water?",
+   "options": [
+    "The two are equal, because water is 60% of any body",
+    "The person with more fat has more, because fat cells are large",
+    "The person with more fat has less, because fat holds little water",
+    "The person with more fat has less, because fat blocks drinking water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a main reason why average values differ between men and women and change with age.",
+    "options": [
+     "60% is an average. The share depends on fat.",
+     "Fat cells are full of fat, which excludes water.",
+     "Right: fat tissue is only about 10 to 20% water, and muscle is about 75%.",
+     "Fat does not stop water from being absorbed."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-17",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to measure plasma volume with a marker. Which properties does the marker need? Select all that apply.",
+   "options": [
+    "It mixes evenly through the plasma",
+    "It crosses quickly into cells",
+    "It is made by the body in unknown amounts",
+    "It stays in the blood long enough to be sampled"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A good marker spreads evenly, stays in its space, is not made or destroyed, does no harm and is easy to measure.",
+    "options": [
+     "Right: one sample then speaks for the whole space.",
+     "Then it would measure a much larger space.",
+     "You need to know exactly how much is there.",
+     "Right: a marker that leaks out makes the volume look too large."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-18",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these volumes can be measured directly by adding one marker? Select all that apply.",
+   "options": [
+    "Fluid inside cells",
+    "Fluid outside cells",
+    "Interstitial fluid",
+    "Transcellular fluid, such as joint fluid"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Three are measured directly: body water, extracellular fluid and plasma. The others are differences.",
+    "options": [
+     "No safe marker goes into cells and stays out of everything else. It is found by difference.",
+     "Right: inulin or mannitol spreads through it and stays out of cells.",
+     "A marker that reaches it also fills the plasma, so plasma must be subtracted.",
+     "These small pockets are behind their own cell layers and have no marker of their own."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-fluid-compartments-19",
+   "unit": "membrane-transport",
+   "topic": "body-fluid-compartments",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two main fluid spaces.",
+   "why": {
+    "correct": "Cell membranes separate ions. Most capillary walls separate protein."
+   },
+   "specific": {
+    "frame": "The main positive ion inside cells is ___. The main positive ion outside cells is ___. Between the plasma and the interstitial fluid, the main difference is the amount of ___.",
+    "slots": {
+     "a": {
+      "label": "Inside",
+      "options": [
+       "K<sup>+</sup>",
+       "Na<sup>+</sup>",
+       "Ca<sup>2+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Na<sup>+</sup> is kept low inside cells, near 12 mM.",
+       "2": "Free calcium inside cells is extremely low."
+      }
+     },
+     "b": {
+      "label": "Outside",
+      "options": [
+       "Na<sup>+</sup>",
+       "K<sup>+</sup>",
+       "Mg<sup>2+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "K<sup>+</sup> is only about 4 mM outside cells.",
+       "2": "Magnesium is about 1 mM outside cells."
+      }
+     },
+     "c": {
+      "label": "Difference",
+      "options": [
+       "protein",
+       "glucose",
+       "sodium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose crosses most capillary walls and is about equal.",
+       "2": "Sodium crosses most capillary walls and is about equal."
+      }
+     }
+    },
+    "model": "The main positive ion inside cells is potassium. The main positive ion outside cells is sodium. Between plasma and interstitial fluid, the main difference is the amount of protein."
+   }
+  }
+ ]
+}

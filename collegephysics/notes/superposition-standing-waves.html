@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superposition and… waves — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Drop two pebbles into a still pond. Two sets of rings spread out, run into each other, and come out on the other side as if nothing had happened.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/superposition-standing-waves.html">
+<meta property="og:title" content="Superposition and… waves — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Drop two pebbles into a still pond. Two sets of rings spread out, run into each other, and come out on the other side as if nothing had happened.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/superposition-standing-waves.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/superposition-standing-waves.html#reading",
+      "name": "Superposition and standing waves",
+      "url": "https://levlprep.com/collegephysics/notes/superposition-standing-waves.html",
+      "description": "Drop two pebbles into a still pond. Two sets of rings spread out, run into each other, and come out on the other side as if nothing had happened.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "superposition and standing waves explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Waves and sound",
+          "item": "https://levlprep.com/collegephysics/chapters/waves-sound.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Superposition and standing waves: notes",
+          "item": "https://levlprep.com/collegephysics/notes/superposition-standing-waves.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="superposition-standing-waves" data-unit="waves-sound">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/waves-sound.html">Waves and sound</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Superposition and standing waves: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.2</p>
+<h1 class="deck bk-title" id="r3Title">Superposition <span>and standing waves</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=superposition-standing-waves">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/superposition-standing-waves.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="superposition-standing-waves">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/oscillations.html"><span class="bk-toc-n">12</span>Oscillations</a>
+    <a class="bk-toc-chap" href="../chapters/waves-sound.html"><span class="bk-toc-chap-n">13</span><span><b>Waves and sound</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="waves-sound"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="wave-properties"><a href="wave-properties.html"><span class="bk-toc-n">13.1</span>Wave speed, frequency and wavelength</a></li><li class="current" data-toc-t="superposition-standing-waves"><a href="#main" aria-current="page"><span class="bk-toc-n">13.2</span>Superposition and standing waves</a><div class="bk-toc-onpage"><p>On this page</p><a href="#waves-add">Waves add</a><a href="#two-sources-count-the-extra-wavelengths">Two sources: count the extra wavelengths</a><a href="#where-the-energy-goes">Where the energy goes</a><a href="#standing-waves">Standing waves</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="sound-intensity-decibels"><a href="sound-intensity-decibels.html"><span class="bk-toc-n">13.3</span>Sound, intensity and decibels</a></li><li data-toc-t="pipes-strings-beats"><a href="pipes-strings-beats.html"><span class="bk-toc-n">13.4</span>Strings, pipes and beats</a></li><li data-toc-t="doppler-effect"><a href="doppler-effect.html"><span class="bk-toc-n">13.5</span>The Doppler effect and ultrasound</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/temperature-heat.html"><span class="bk-toc-n">14</span>Temperature and heat</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Drop two pebbles into a still pond. Two sets of rings spread out, run into each other, and come out on the other side as if nothing had happened. While they overlap, though, the water does something new. In some places it jumps twice as high. In others it hardly moves.</p>
+
+<h2 id="waves-add">Waves add</h2>
+<p>Balls collide and bounce. Waves do not. Where two waves overlap, the <a class="gl" href="../notes/displacement-velocity.html" data-c="displacement">displacement</a> is the <i>sum</i> of what each would do alone. This is the principle of <b><span class="gl" tabindex="0" data-c="superposition">superposition</span></b>. A bump of +3 cm on a dip of −2 cm gives +1 cm. After the overlap, each wave goes on with its old shape, speed and direction.</p>
+<ul>
+<li>Crest on crest: the <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="amplitude">amplitudes</a> add. This is <b><span class="gl" tabindex="0" data-c="constructive-interference">constructive interference</span></b>. We say that the waves are <b><span class="gl" tabindex="0" data-c="in-phase">in phase</span></b>.</li>
+<li>Crest on trough: they subtract. This is <b><span class="gl" tabindex="0" data-c="destructive-interference">destructive interference</span></b>. Equal waves cancel completely.</li>
+</ul>
+<figure id="fig-phase"  class="cph-figure"><div class="cph-figimg" data-fig="superposition-phase"><img src="../figures/superposition-phase.svg" alt="Two columns. On the left, two equal waves whose crests line up add to a wave with twice the height. On the right, the second wave is shifted by half a wavelength, so that crests line up with troughs, and the sum is a flat line." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The same two waves. On the right, one of them is shifted by half a wavelength. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="two-sources-count-the-extra-wavelengths">Two sources: count the extra wavelengths</h2>
+<p>Two speakers play the same tone in phase. You sit somewhere in the room. One wave travels farther than the other to reach you. That extra distance is the <b><span class="gl" tabindex="0" data-c="path-difference">path difference</span></b>. Count it in <a class="gl" href="../notes/wave-properties.html" data-c="wavelength">wavelengths</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Path difference</th><th>What arrives</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>0, λ, 2λ, 3λ …</th><td>crest with crest</td><td>loud</td></tr>
+<tr><th>½λ, 1½λ, 2½λ …</th><td>crest with trough</td><td>quiet</td></tr>
+<tr><th>anything else</th><td>partly in step</td><td>in between</td></tr>
+</tbody>
+</table></div>
+<p>This holds for sources that are in phase. If one source is reversed, the two rows trade places.</p>
+<div class="worked">
+<p><b>Worked problem: finding the quiet spot.</b> Two speakers 3.00 m apart face each other and play the same 429 <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="frequency">Hz</a> tone in phase. Sound travels at 343 m/s. You walk from the midpoint toward one of them. How far do you go until the sound is first quiet?</p>
+<p><b>1. Wavelength.</b> <math class="cph-m"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>343</mn><mtext> m/s</mtext></mrow><mrow><mn>429</mn><mtext> Hz</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{343\text{ m/s}}{429\text{ Hz}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.800</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">= 0.800\text{ m}</annotation></semantics></math>.</p>
+<p><b>2. Path difference.</b> At the midpoint it is zero. If you walk a distance <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math>, one path gets shorter by <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> and the other longer by <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math>. The difference is <math class="cph-m"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>.</p>
+<p><b>3. First quiet spot.</b> <math class="cph-m"><semantics><mrow><mn>2</mn><mi>d</mi><mo>=</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mo>=</mo><mn>0.400</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">2d = \frac{\lambda}{2} = 0.400\text{ m}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.200</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">d = 0.200\text{ m}</annotation></semantics></math>.</p>
+<p><b>4. Going on.</b> At 0.400 m the difference is a full wavelength and the sound is loud again. Loud spots are 0.400 m apart, half a wavelength.</p>
+</div>
+
+<h2 id="where-the-energy-goes">Where the energy goes</h2>
+<p>At a loud spot two equal waves give twice the amplitude, so <i>four</i> times the energy per second of one wave, not two. At a quiet spot nothing arrives. Averaged over the room, the energy is just what the two sources sent out. Interference moves energy around.</p>
+
+<h2 id="standing-waves">Standing waves</h2>
+<p>Tie a string to a wall and shake the other end. Your wave runs to the wall and comes back upside down, because the wall holds the end still. Now two equal waves run through each other in opposite directions. At certain points they cancel at <i>every</i> moment. These points never move. They are the <b><span class="gl" tabindex="0" data-c="wave-node">nodes</span></b>. Halfway between them the string swings the most, at the <b>antinodes</b>. The pattern does not travel, so it is called a <b><span class="gl" tabindex="0" data-c="standing-wave">standing wave</span></b>.</p>
+<figure id="fig-string"  class="cph-figure"><div class="cph-figimg" data-fig="standing-wave-string"><img src="../figures/standing-wave-string.svg" alt="A string is stretched between two walls 1.50 meters apart. It swings in three loops of equal length. The four nodes, at the walls and at one third and two thirds of the length, are marked with dots. An antinode in the middle of the first loop is labeled." width="640" height="400" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Three loops between two walls. The solid and dashed curves show the string at different moments. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Each loop is half a wavelength. So the distance from node to node is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mfrac><mi>λ</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\lambda}{2}</annotation></semantics></math></p>
+<p>A string held at both ends must have a node at each end. So a whole number of loops has to fit: <math class="cph-m"><semantics><mrow><mi>L</mi><mo>=</mo><mi>n</mi><mfrac><mi>λ</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">L = n\frac{\lambda}{2}</annotation></semantics></math>, with <math class="cph-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>…</mo></mrow><annotation encoding="application/x-tex">n = 1, 2, 3 \ldots</annotation></semantics></math> Just these wavelengths can stand. At other frequencies the reflections do not add up in step, and the string barely moves. A string answers strongly at certain frequencies: this is <a class="gl" href="../notes/damping-resonance.html" data-c="resonance">resonance</a>, with many <a class="gl" href="../notes/damping-resonance.html" data-c="natural-frequency">natural frequencies</a> instead of one.</p>
+<div class="worked">
+<p><b>Worked problem: loops on a clothesline.</b> A clothesline 8.0 m long carries waves at 24 m/s. At which frequencies does a gust that shakes it make 1, 2 and 5 loops?</p>
+<p><b>1. One loop.</b> <math class="cph-m"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn><mi>L</mi><mo>=</mo><mn>16</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">\lambda = 2L = 16\text{ m}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>24</mn><mtext> m/s</mtext></mrow><mrow><mn>16</mn><mtext> m</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{24\text{ m/s}}{16\text{ m}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.5</mn><mtext> Hz</mtext></mrow><annotation encoding="application/x-tex">= 1.5\text{ Hz}</annotation></semantics></math>.</p>
+<p><b>2. Two loops.</b> <math class="cph-m"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>L</mi><mo>=</mo><mn>8.0</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">\lambda = L = 8.0\text{ m}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>f</mi><mo>=</mo><mn>3.0</mn><mtext> Hz</mtext></mrow><annotation encoding="application/x-tex">f = 3.0\text{ Hz}</annotation></semantics></math>.</p>
+<p><b>3. Five loops.</b> <math class="cph-m"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi></mrow><mn>5</mn></mfrac><mo>=</mo><mn>3.2</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">\lambda = \frac{2L}{5} = 3.2\text{ m}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>f</mi><mo>=</mo><mn>7.5</mn><mtext> Hz</mtext></mrow><annotation encoding="application/x-tex">f = 7.5\text{ Hz}</annotation></semantics></math>.</p>
+<p><b>4. The pattern.</b> The frequencies are 1, 2, 5 times the lowest one. Each extra loop adds 1.5 Hz.</p>
+</div>
+
+<p>A standing wave is a sum of two moving waves, so <math class="cph-m"><semantics><mrow><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">v = f\lambda</annotation></semantics></math> still holds. The <math class="cph-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> in it is the speed of each of the two waves on the string, even though the pattern itself goes nowhere. To measure a <a class="gl" href="../notes/wave-properties.html" data-c="wave-speed">wave speed</a> in the laboratory, make a standing wave, measure the distance between nodes with a ruler, double it, and multiply by the frequency.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking the distance between nodes as λ.</b> It is λ/2.</li>
+<li><b>Forgetting the sign.</b> A dip counts as a negative displacement.</li>
+<li><b>Using the distance from one source.</b> What counts is the <i>difference</i> of the two distances.</li>
+<li><b>Forgetting that walking changes both paths.</b> Between two facing speakers, a step of <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> changes the difference by <math class="cph-m"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>.</li>
+<li><b>Adding energies instead of amplitudes.</b> Add first, then square.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:superposition-standing-waves">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="wave-properties.html"><span>&larr; Previous topic</span><b>Wave speed, frequency and wavelength</b></a><a class="tb-chapter-link next" href="sound-intensity-decibels.html"><span>Next topic &rarr;</span><b>Sound, intensity and decibels</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/superposition-standing-waves.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:superposition-standing-waves">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

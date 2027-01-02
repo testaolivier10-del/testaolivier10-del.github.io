@@ -1,0 +1,200 @@
+{
+ "id": "frq-two-ponds-one-net",
+ "type": "problem",
+ "points": 9,
+ "title": "Two ponds, one net",
+ "units": [
+  "hardy-weinberg"
+ ],
+ "topics": [
+  "testing-hardy-weinberg",
+  "gene-pools",
+  "inbreeding",
+  "linkage-disequilibrium"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Freshwater shrimp",
+  "invented": true,
+  "text": "A student nets 200 freshwater shrimp in a flooded field and types one gene with codominant alleles <i>D</i> and <i>E</i>. The critical value of chi-square for 1 degree of freedom at the 0.05 level is 3.841. The student later learns that two ponds had joined in the flood, and sorts the shrimp by a natural mark that shows their pond of origin.",
+  "table": {
+   "caption": "Genotype counts (invented data for practice)",
+   "cols": [
+    "Sample",
+    "<i>DD</i>",
+    "<i>DE</i>",
+    "<i>EE</i>"
+   ],
+   "rows": [
+    [
+     "All shrimp",
+     "74",
+     "52",
+     "74"
+    ],
+    [
+     "North pond",
+     "72",
+     "26",
+     "2"
+    ],
+    [
+     "South pond",
+     "2",
+     "26",
+     "72"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Test the whole sample of 200 against Hardy-Weinberg proportions.",
+   "rubric": [
+    {
+     "point": "The frequency of <i>D</i> is 0.50.",
+     "accept": [
+      "200 of 400 copies"
+     ]
+    },
+    {
+     "point": "Expected counts are 50, 100 and 50.",
+     "accept": [
+      "p², 2pq, q² times 200"
+     ]
+    },
+    {
+     "point": "Chi-square is 46.1, above 3.841, so reject.",
+     "accept": [
+      "46"
+     ]
+    }
+   ],
+   "sample": "<i>D</i>: $\\frac{148 + 52}{400} = 0.50$. Expected: 50, 100 and 50. Chi-square: $\\frac{24^2}{50} + \\frac{48^2}{100} + \\frac{24^2}{50} = 11.52 + 23.04 + 11.52 = 46.1$. This is far above 3.841, so the sample does not fit.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hwChiSquare",
+      "args": [
+       [
+        74,
+        52,
+        74
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2304,
+         100
+        ]
+       },
+       "why": "That is the term for heterozygotes. Add the two others."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that the North pond by itself is close to Hardy-Weinberg proportions.",
+   "rubric": [
+    {
+     "point": "The frequency of <i>D</i> in the North pond is 0.85.",
+     "accept": [
+      "170 of 200 copies"
+     ]
+    },
+    {
+     "point": "Expected counts of 72.25, 25.5 and 2.25 are close to 72, 26 and 2.",
+     "accept": [
+      "chi-square about 0.04"
+     ]
+    }
+   ],
+   "sample": "<i>D</i>: $\\frac{144 + 26}{200} = 0.85$. Expected in 100 shrimp: $0.7225 \\times 100 = 72.3$, $0.255 \\times 100 = 25.5$ and $0.0225 \\times 100 = 2.3$. The counts 72, 26 and 2 are very close.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "alleleFreq",
+      "args": [
+       72,
+       26,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         98,
+         100
+        ]
+       },
+       "why": "That is the share of shrimp with a <i>D</i>. Count copies out of 200."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the whole sample lacks heterozygotes although each pond fits.",
+   "rubric": [
+    {
+     "point": "The ponds have very different allele frequencies, 0.85 and 0.15.",
+     "accept": [
+      "D common in one, rare in the other"
+     ]
+    },
+    {
+     "point": "Shrimp mated within their pond, so few had one allele from each. The prediction of 100 assumes that all shrimp shared one gene pool.",
+     "accept": [
+      "the average of the two ponds is 0.26, below 0.50"
+     ]
+    }
+   ],
+   "sample": "<i>D</i> is at 0.85 in the North pond and 0.15 in the South pond. In each, 26% are heterozygous. The pooled frequency of 0.50 predicts 50%, but only if all shrimp had mated as one population. They had not."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Before learning about the ponds, the student suspected inbreeding. Would typing ten more genes have separated the two ideas? Explain.",
+   "rubric": [
+    {
+     "point": "Inbreeding lowers heterozygotes at all genes by about the same share.",
+     "accept": [
+      "same F at each gene"
+     ]
+    },
+    {
+     "point": "A mixture lowers them at genes where the ponds differ, by unequal amounts, and also creates associations between genes.",
+     "accept": [
+      "no deficit at genes with equal frequencies",
+      "linkage disequilibrium in the mixture"
+     ]
+    }
+   ],
+   "sample": "Yes, to a large degree. Inbreeding would take about the same share of heterozygotes from every gene. A mixture has a deficit just at genes where the two ponds differ, larger where they differ more. It also makes alleles from one pond occur together, even at unlinked genes."
+  }
+ ]
+}

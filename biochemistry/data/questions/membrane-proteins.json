@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "membrane-proteins-s1": {
+   "kind": "quantitative",
+   "title": "Getting proteins off a membrane",
+   "text": "A lab washes pieces of cell membrane in different ways and spins them down. Lipids and whatever is still attached go into the pellet. The table shows where each protein is found.",
+   "invented": true,
+   "table": {
+    "caption": "Where three proteins are found after each wash (invented data for practice)",
+    "cols": [
+     "Protein",
+     "High salt",
+     "Enzyme that cuts lipid anchors",
+     "Detergent"
+    ],
+    "rows": [
+     [
+      "K",
+      "Dissolved",
+      "Pellet",
+      "Dissolved"
+     ],
+     [
+      "L",
+      "Pellet",
+      "Pellet",
+      "Dissolved"
+     ],
+     [
+      "M",
+      "Pellet",
+      "Dissolved",
+      "Dissolved"
+     ]
+    ]
+   }
+  },
+  "membrane-proteins-s2": {
+   "kind": "visual",
+   "title": "Reading a hydropathy plot",
+   "text": "The figure shows the hydropathy plot of an invented protein with a window of 19 residues. The dashed line at 1.6 is a common cutoff for a helix that crosses a membrane. Experiments show that the N-terminus is in the cytosol.",
+   "invented": true,
+   "figure": "membrane-proteins-five"
+  },
+  "membrane-proteins-s3": {
+   "kind": "quantitative",
+   "title": "Which part is outside?",
+   "text": "A protein crosses the cell membrane once and has a mass of 60 kDa. Its C-terminus carries a tag that an antibody finds on a blot. The lab makes sealed vesicles that keep the outside of the cell facing out. It adds a protease that cannot cross the membrane, then stops it and runs a blot.",
+   "invented": true,
+   "table": {
+    "caption": "Tagged pieces after protease (invented data for practice)",
+    "cols": [
+     "Treatment of the vesicles",
+     "Tagged piece on the blot"
+    ],
+    "rows": [
+     [
+      "None",
+      "60 kDa"
+     ],
+     [
+      "Protease",
+      "24 kDa"
+     ],
+     [
+      "Protease and detergent",
+      "none"
+     ],
+     [
+      "Detergent alone",
+      "60 kDa"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-membrane-proteins-1",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which protein is a peripheral membrane protein?",
+   "stimulus": "membrane-proteins-s1",
+   "options": [
+    "Protein K",
+    "Protein L",
+    "Protein M",
+    "Not one of the three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Salt weakens ionic interactions and leaves the oily core alone.",
+    "options": [
+     "Right: salt alone sets it free, so charges held it on.",
+     "It stays until detergent breaks up the membrane.",
+     "Salt does not free it. Cutting its lipid anchor does.",
+     "One of them comes off with salt, as peripheral proteins do."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-2",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does detergent dissolve protein L?",
+   "stimulus": "membrane-proteins-s1",
+   "options": [
+    "It cuts the chain where it enters the membrane",
+    "It adds charges that turn the protein into a salt",
+    "It covers the oily parts of the protein",
+    "It cools the lipids until they become a solid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Detergents are amphipathic. Their tails cover the oily belt, and their heads face the water.",
+    "options": [
+     "Detergents cut no covalent bonds.",
+     "Its job here is done by its oily tails.",
+     "Right: the detergent tails take over from the lipid tails.",
+     "Detergent breaks the membrane up. It does not freeze it."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-3",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protein M is on the outside of the cell. What most likely holds it there?",
+   "stimulus": "membrane-proteins-s1",
+   "options": [
+    "A single helix that crosses the membrane",
+    "A lipid bonded to the protein",
+    "Ionic interactions with the heads of the lipids",
+    "Its own oily core, spread among the tails"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "On the outer face this is often a GPI anchor: a lipid with a short chain of sugars.",
+    "options": [
+     "Then cutting lipid anchors would not free it.",
+     "Right: the enzyme cuts it, and the protein floats off.",
+     "Then high salt would free it.",
+     "Then it would need detergent."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-4",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lab wants to purify protein L in a working form. Which plan is best?",
+   "stimulus": "membrane-proteins-s1",
+   "options": [
+    "Wash with high salt, then work in plain buffer",
+    "Dissolve it in detergent, then take all of the detergent away",
+    "Boil the membranes in SDS, then work in plain buffer",
+    "Dissolve it in a mild detergent and keep some in each buffer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An integral protein needs something oily around it at each step.",
+    "options": [
+     "Salt leaves protein L in the pellet.",
+     "Without detergent or lipid its oily belts stick together, and it falls out of solution.",
+     "SDS unfolds most proteins.",
+     "Right: the oily belt stays covered and the fold stays whole."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-5",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many membrane-spanning helices does the plot predict?",
+   "stimulus": "membrane-proteins-s2",
+   "why": {
+    "correct": "Five peaks rise above the dashed line. The low hump near residue 170 stays below it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The hump near residue 170 does not reach the cutoff."
+     },
+     {
+      "value": 1,
+      "why": "Each separate peak is one helix."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-6",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the C-terminus?",
+   "stimulus": "membrane-proteins-s2",
+   "options": [
+    "In the cytosol, on the same side as the N-terminus",
+    "In the oily core, between the two leaflets",
+    "On either side, changing from one copy to the next",
+    "Outside, across from the N-terminus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each helix takes the chain to the other side. Odd: the ends are on opposite sides. Even: the same side.",
+    "options": [
+     "That would need an even number of crossings.",
+     "The last 30 or so residues are polar, so they sit in water.",
+     "A given protein nearly always has one arrangement.",
+     "Right: five crossings is an odd number."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-7",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which loop should have the most Lys and Arg if the protein follows the positive-inside rule?",
+   "stimulus": "membrane-proteins-s2",
+   "options": [
+    "The loop between helix 1 and helix 2",
+    "The loop between helix 2 and helix 3",
+    "The loop between helix 3 and helix 4",
+    "The tail that follows helix 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start inside and count: out after 1, in after 2, out after 3, in after 4, out after 5.",
+    "options": [
+     "The N-terminus is inside, so this loop is outside.",
+     "Right: after two crossings the chain is back in the cytosol.",
+     "After three crossings the chain is outside.",
+     "After five crossings the chain is outside."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-8",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to the third peak if four Leu residues in that helix were changed to Arg?",
+   "stimulus": "membrane-proteins-s2",
+   "options": [
+    "It would drop, perhaps below the cutoff",
+    "It would rise, since Arg has a longer side chain",
+    "It would move to the right by four residues",
+    "It would stay, since the window averages it out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change in the average: $4 \\times (3.8 + 4.5) \\div 19 = 1.7$.",
+    "options": [
+     "Right: each change takes away 8.3, which lowers the average of 19 by 1.7 in all.",
+     "Arg has the lowest value on the scale, −4.5.",
+     "Changing residues does not move their places.",
+     "A window of 19 softens one change, but four of them are a large share."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-9",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which end of the protein is outside the cell?",
+   "stimulus": "membrane-proteins-s3",
+   "options": [
+    "The N-terminus",
+    "The C-terminus",
+    "Both ends",
+    "Neither end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What survives is what the protease could not reach.",
+    "options": [
+     "Right: the tag on the C-terminus is protected inside the vesicle.",
+     "Then the protease would destroy the tag.",
+     "A single crossing puts the ends on opposite sides.",
+     "A single crossing puts one end on each side."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-10",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how much of the protein, in kDa, does the protease cut away from outside the vesicle?",
+   "stimulus": "membrane-proteins-s3",
+   "why": {
+    "correct": "60 − 24 = 36 kDa was outside. The 24 kDa left is the helix and the part inside."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      60,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the part that was protected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-11",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the lab include the tube with both protease and detergent?",
+   "stimulus": "membrane-proteins-s3",
+   "options": [
+    "To show that the detergent alone can cut the protein",
+    "To wash away the protease before the blot",
+    "To show that the protease can cut the tagged part",
+    "To make the vesicles seal more tightly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without this control, the 24 kDa piece might just be hard to cut.",
+    "options": [
+     "That is the job of the tube with detergent alone, and it does not cut.",
+     "The protease is stopped in another way.",
+     "Right: so the piece survived because the membrane protected it.",
+     "Detergent breaks them open."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-12",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The oily core of a membrane is 3.0 nm thick. An α helix rises 0.15 nm for each residue. How many residues does a helix need to cross it straight?",
+   "why": {
+    "correct": "$\\frac{3.0}{0.15} = 20$ residues."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        0.54
+       ]
+      },
+      "why": "0.54 nm is the rise of a whole turn. Use the rise for one residue."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-13",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average hydropathy of the stretch Leu–Ile–Ala–Gly–Val? Use Leu 3.8, Ile 4.5, Ala 1.8, Gly −0.4 and Val 4.2.",
+   "why": {
+    "correct": "The sum is 13.9, and $\\frac{13.9}{5} = 2.8$. It is oily, but five residues are too few to cross a membrane."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      3.8,
+      4.5,
+      1.8,
+      -0.4,
+      4.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          3.8,
+          4.5,
+          1.8,
+          0.4,
+          4.2
+         ]
+        },
+        5
+       ]
+      },
+      "why": "The value for Gly is negative. Subtract it."
+     },
+     {
+      "value": 13.9,
+      "why": "That is the sum. Divide by the number of residues."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-14",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A window of 19 residues has an average hydropathy of 1.9. One Leu (3.8) in it is changed to Lys (−3.9). What is the new average?",
+   "why": {
+    "correct": "The sum falls by $3.8 + 3.9 = 7.7$, so the average falls by $\\frac{7.7}{19} = 0.41$, to 1.5. That is just under the usual cutoff."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.9,
+      {
+       "fn": "div",
+       "args": [
+        7.7,
+        19
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1.9,
+        {
+         "fn": "div",
+         "args": [
+          7.7,
+          19
+         ]
+        }
+       ]
+      },
+      "why": "Lys is less oily than Leu, so the average goes down."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.9,
+        {
+         "fn": "div",
+         "args": [
+          3.9,
+          19
+         ]
+        }
+       ]
+      },
+      "why": "Leu is also lost. The sum changes by 3.8 + 3.9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-15",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are true of a single helix that crosses a membrane? Select all that apply.",
+   "options": [
+    "Its side chains that touch lipid tails are mostly nonpolar",
+    "Its backbone hydrogen bonds go to the lipid tails",
+    "Its ends often carry polar or charged residues",
+    "It turns over in the membrane many times a second"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Oily in the middle, polar at the ends, and fixed in direction.",
+    "options": [
+     "Right: that part is hidden from water.",
+     "Not right: tails have nothing to bond with. The bonds are inside the helix.",
+     "Right: the ends lie near the heads and the water.",
+     "Not right: that would drag polar parts through the oil."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-16",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bacterial pore protein lies fully in the membrane, yet its hydropathy plot shows no high peaks. Why?",
+   "options": [
+    "It is likely a peripheral protein after all",
+    "It is a β barrel, with every second residue nonpolar",
+    "Its helices are too short to show with a window of 19",
+    "Its residues have no hydropathy values"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A strand crosses the core with about 10 residues, and only half of them need to be nonpolar.",
+    "options": [
+     "The stem says that it lies in the membrane.",
+     "Right: one side faces lipid and the other faces the watery pore, so the average stays low.",
+     "Pore proteins of this kind have strands, not helices.",
+     "Every amino acid has one."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-proteins-17",
+   "unit": "lipids-membranes",
+   "topic": "membrane-proteins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why must a chain cross the oily core as a helix or a closed barrel, not as a loose chain?",
+   "options": [
+    "Loose chains are too short to reach the other side",
+    "Loose chains would be cut by enzymes in the core",
+    "Its backbone N–H and C=O groups need partners",
+    "Its side chains would turn toward the water outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A helix or a barrel makes every backbone hydrogen bond within the protein.",
+    "options": [
+     "A loose chain is longer than a helix of the same residues.",
+     "There are no such enzymes at work in the core.",
+     "Right: there is no water to hydrogen bond with, so they must bond to each other.",
+     "Side chains cannot reach the water from the middle of the core."
+    ]
+   }
+  }
+ ]
+}

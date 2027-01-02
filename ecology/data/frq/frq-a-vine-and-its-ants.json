@@ -1,0 +1,190 @@
+{
+ "id": "frq-a-vine-and-its-ants",
+ "type": "problem",
+ "points": 10,
+ "title": "A vine and its ants",
+ "units": [
+  "parasites-mutualists"
+ ],
+ "topics": [
+  "mutualism-ecology",
+  "mutualism-costs",
+  "coevolution-ecology",
+  "commensalism-facilitation"
+ ],
+ "practices": [
+  "4",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Ants on and off",
+  "invented": true,
+  "text": "A vine makes nectar on its leaf stalks. Ants drink it and attack insects on the leaves. At two sites, biologists choose 60 vines. They keep ants off 30 of them, picked by lot, with a ring of sticky paste on the stem. The other 30 get paste on one side only, so that ants can still pass. The table gives means for one season.",
+  "table": {
+   "caption": "Leaves and seeds of the vines (invented data for practice)",
+   "cols": [
+    "Site",
+    "Ants",
+    "Leaf area lost",
+    "Seeds per vine"
+   ],
+   "rows": [
+    [
+     "Valley (many beetles)",
+     "present",
+     "10%",
+     "270"
+    ],
+    [
+     "Valley (many beetles)",
+     "kept off",
+     "45%",
+     "150"
+    ],
+    [
+     "Ridge (few beetles)",
+     "present",
+     "3%",
+     "255"
+    ],
+    [
+     "Ridge (few beetles)",
+     "kept off",
+     "5%",
+     "300"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "By what percent do the ants raise the number of seeds in the valley? By what percent do they change it on the ridge?",
+   "rubric": [
+    {
+     "point": "Valley: (270 − 150)/150 = 80% more.",
+     "accept": [
+      "+80%"
+     ]
+    },
+    {
+     "point": "Ridge: (255 − 300)/300 = 15% fewer.",
+     "accept": [
+      "−15%"
+     ]
+    }
+   ],
+   "sample": "In the valley, vines with ants make 270 seeds and vines without make 150: 120/150 = 80% more. On the ridge it is 255 against 300: 45/300 = 15% fewer.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       120,
+       150
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         120,
+         270
+        ]
+       },
+       "why": "You divided by the vines with ants. Compare with the vines without them, 150."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why the effect of the ants differs between the sites.",
+   "rubric": [
+    {
+     "point": "The nectar and the ants cost the vine something at both sites.",
+     "accept": [
+      "making nectar uses sugar that could go into seeds"
+     ]
+    },
+    {
+     "point": "In the valley the protection from beetles is worth more than the cost. On the ridge there are few beetles, so the cost is larger than the gain.",
+     "accept": [
+      "the interaction depends on the context"
+     ]
+    }
+   ],
+   "sample": "Nectar costs sugar at both sites. In the valley the ants cut leaf losses from 45% to 10%, which is worth far more than the nectar. On the ridge they save just 2% of the leaf area, so the cost is larger than the gain. The outcome depends on the setting."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why did the vines with ants also get paste, on one side of the stem? What else has to be measured before you may call the interaction in the valley a mutualism?",
+   "rubric": [
+    {
+     "point": "It controls for effects of the paste itself, so that the groups differ in ants only.",
+     "accept": [
+      "the paste might harm the vine"
+     ]
+    },
+    {
+     "point": "The gain of the ants from the vine, such as growth or number of young of colonies with and without the nectar.",
+     "accept": [
+      "that the ants benefit as well"
+     ]
+    }
+   ],
+   "sample": "The paste might harm the stem. With paste on both groups, ants are the only difference. So far the data show a gain for the vine alone. For a mutualism the ants must gain as well, for example by raising more young with nectar than without."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A second ant species drinks the nectar but does not attack beetles. Name this kind of partner, and predict how its spread would change the seeds of vines in the valley.",
+   "rubric": [
+    {
+     "point": "It is a cheater.",
+     "accept": [
+      "it takes the reward without giving the service"
+     ]
+    },
+    {
+     "point": "Seeds would fall, to about 150 or somewhat below, since the vine loses the protection and still pays for the nectar.",
+     "accept": [
+      "below the 270 of guarded vines"
+     ]
+    }
+   ],
+   "sample": "It is a cheater. If it pushes out the good ants, the vines lose as many leaves as without ants and still pay for nectar. I would expect about 150 seeds or somewhat fewer."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Vines in the valley make more nectar than vines on the ridge, also when both are grown in the same garden. A student calls this coevolution. What do the data support, and what is missing?",
+   "rubric": [
+    {
+     "point": "They support that the vines have evolved: the difference is inherited, and it fits the selection at each site.",
+     "accept": [
+      "local adaptation of the vine"
+     ]
+    },
+    {
+     "point": "Missing is evidence that the ants have evolved in response to the vine.",
+     "accept": [
+      "selection in the other direction",
+      "coevolution needs change in both species"
+     ]
+    }
+   ],
+   "sample": "The common garden shows that the difference in nectar is inherited. It fits the numbers: ants pay off in the valley and not on the ridge. So the vines have adapted. For coevolution we also need to see that ants have changed in response to the vines, and nothing here shows it."
+  }
+ ]
+}

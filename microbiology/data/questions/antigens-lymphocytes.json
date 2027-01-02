@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "antigens-lymphocytes-s1": {
+   "kind": "quantitative",
+   "title": "Two proteins, two sets of B cells",
+   "text": "A mouse is injected with protein X. Researchers count the B cells in its spleen that bind protein X and those that bind an unrelated protein, Y.",
+   "invented": true,
+   "table": {
+    "caption": "B cells that bind each protein (invented data for practice)",
+    "cols": [
+     "Day",
+     "B cells that bind X (per million)",
+     "B cells that bind Y (per million)"
+    ],
+    "rows": [
+     [
+      "0",
+      "12",
+      "15"
+     ],
+     [
+      "3",
+      "210",
+      "15"
+     ],
+     [
+      "7",
+      "9,600",
+      "14"
+     ]
+    ]
+   }
+  },
+  "antigens-lymphocytes-s2": {
+   "kind": "quantitative",
+   "title": "Where on the protein?",
+   "text": "Protein Z is a chain of 300 amino acids. Four B cell clones each make an antibody against it. The antibodies are tested on the whole folded protein, on the whole protein after it has been unfolded, and on three pieces of the chain. A plus sign means that the antibody binds.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of four antibodies (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Clone P",
+     "Clone Q",
+     "Clone R",
+     "Clone S"
+    ],
+    "rows": [
+     [
+      "Whole, folded",
+      "+",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "Whole, unfolded",
+      "+",
+      "+",
+      "+",
+      "−"
+     ],
+     [
+      "Amino acids 1 to 100",
+      "+",
+      "−",
+      "−",
+      "−"
+     ],
+     [
+      "Amino acids 81 to 200",
+      "+",
+      "−",
+      "+",
+      "−"
+     ],
+     [
+      "Amino acids 151 to 300",
+      "−",
+      "+",
+      "−",
+      "−"
+     ]
+    ]
+   }
+  },
+  "antigens-lymphocytes-s3": {
+   "kind": "quantitative",
+   "title": "Three children and their lymphocytes",
+   "text": "A clinic compares lymphocytes in the blood of three children of the same age.",
+   "invented": true,
+   "table": {
+    "caption": "Lymphocytes in blood (invented data for practice)",
+    "cols": [
+     "Child",
+     "B cells per µL",
+     "T cells per µL"
+    ],
+    "rows": [
+     [
+      "1, healthy",
+      "400",
+      "1,600"
+     ],
+     [
+      "2, born without a working thymus",
+      "380",
+      "40"
+     ],
+     [
+      "3, B cells stop developing early in the bone marrow",
+      "4",
+      "1,550"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-antigens-lymphocytes-1",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature belongs to adaptive immunity and not to innate immunity?",
+   "options": [
+    "It acts within minutes of an infection",
+    "It is carried out by white blood cells",
+    "It responds faster to a pathogen it has met before",
+    "It recognizes patterns shared by many microbes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two marks of adaptive immunity are an exact target and memory.",
+    "options": [
+     "That is the innate response. The adaptive one needs days the first time.",
+     "White blood cells do both jobs. Neutrophils and macrophages are innate cells.",
+     "Right: adaptive immunity remembers, so a second meeting goes better than the first.",
+     "Shared patterns are how innate cells recognize microbes. Lymphocytes recognize exact shapes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-2",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did the B cells that bind X increase from day 0 to day 7?",
+   "stimulus": "antigens-lymphocytes-s1",
+   "why": {
+    "correct": "$\\frac{9600}{12} = 800$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      9600,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 9588,
+      "why": "That is the difference. A factor is the end divided by the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-3",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many rounds of division would turn 12 of these cells into 9,600 if none died? Give one decimal place.",
+   "stimulus": "antigens-lymphocytes-s1",
+   "why": {
+    "correct": "Each round doubles the number: $\\frac{\\log 800}{\\log 2} = 9.6$ rounds. Cells do die along the way, so the true number is a little higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      12,
+      9600
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "That is the fold increase. Ask how many doublings make 800."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-4",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the B cells that bind Y stay near 15 per million?",
+   "stimulus": "antigens-lymphocytes-s1",
+   "options": [
+    "Protein Y blocks the division of the cells that bind it",
+    "No antigen that fits their receptors was present",
+    "They had already divided as often as they could",
+    "They changed their receptors so that they now bind protein X"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protein X picked out the cells that already fit it and left the others alone.",
+    "options": [
+     "Protein Y was not in the mouse at all.",
+     "Right: a lymphocyte multiplies when it meets an antigen that fits. These cells met none.",
+     "They were rare at the start, so there is no sign of earlier division.",
+     "A mature B cell does not switch to a different target. If it had, this count would have dropped sharply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-5",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells that bind X were present on day 0. What does this show?",
+   "stimulus": "antigens-lymphocytes-s1",
+   "options": [
+    "The mouse had been given protein X before",
+    "Protein X is one of the proteins that the mouse makes itself",
+    "B cells build a receptor to match each new antigen",
+    "Receptors for X existed before the antigen arrived"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the heart of clonal selection: variety first, selection second.",
+    "options": [
+     "That is possible for a real mouse, but it is not needed. Unexposed animals also have a few cells that fit.",
+     "Cells that bind the body's own proteins are mostly removed. A few cells that fit a foreign protein is what we expect.",
+     "Then no cell would bind X until after the injection.",
+     "Right: the antigen selects from receptors that are already there."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-6",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 7 the mouse gets a first injection of protein Y. What do you expect a week later?",
+   "stimulus": "antigens-lymphocytes-s1",
+   "options": [
+    "The count of cells that bind Y rises many times",
+    "The count stays the same, because the response is used up",
+    "The cells that bind X change so that they bind Y",
+    "The count rises tenfold within an hour"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Millions of different lymphocytes wait in the body, and each is ready for its own target.",
+    "options": [
+     "Right: the 14 per million that fit Y can now be selected, just as the others were.",
+     "Each clone responds on its own. A response to X does not use up the cells that fit Y.",
+     "Their receptors stay with their own target.",
+     "Division takes hours a round, so a clone needs days to grow."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-7",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The epitope of clone P is short and lies in a stretch shared by two of the pieces. How many amino acids long is that stretch?",
+   "stimulus": "antigens-lymphocytes-s2",
+   "why": {
+    "correct": "Clone P binds the pieces 1 to 100 and 81 to 200. They share amino acids 81 to 100, which is $100 - 81 + 1 = 20$ amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        81
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        81
+       ]
+      },
+      "why": "Count both ends: 81 and 100 are both in the stretch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-8",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the results for clone S?",
+   "stimulus": "antigens-lymphocytes-s2",
+   "options": [
+    "Clone S does not recognize protein Z",
+    "Its epitope is a run of amino acids near the start of the chain",
+    "Its epitope exists only when the chain is folded",
+    "Its antibody is too large to reach the short pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many epitopes on proteins are shapes made by folding, not a run of neighbors in the chain.",
+    "options": [
+     "It binds the whole folded protein.",
+     "Then it would bind the first piece, and also the unfolded protein.",
+     "Right: folding brings parts of the chain together into a shape. Unfold the protein or cut it, and the shape is gone.",
+     "A short piece is easier to reach than a folded protein."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-9",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation changes amino acid 250. Of clones P, Q and R, which is most likely to stop binding?",
+   "stimulus": "antigens-lymphocytes-s2",
+   "options": [
+    "Clone P",
+    "Clone Q",
+    "Clone R",
+    "Clones P, Q and R alike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An antibody notices a change only in the patch that it touches. That is one reason why a mutated virus can still be partly recognized.",
+    "options": [
+     "Its epitope lies between amino acids 81 and 100, far from the change.",
+     "Right: it binds amino acids 151 to 300 but not 81 to 200, so its epitope includes amino acids past 200.",
+     "It binds the piece 81 to 200, which does not contain amino acid 250.",
+     "One changed amino acid alters one patch. Other epitopes stay as they were."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-10",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many different epitopes do these four clones recognize?",
+   "stimulus": "antigens-lymphocytes-s2",
+   "options": [
+    "One, because there is one protein",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Four clones, four patterns, four patches on one antigen.",
+    "options": [
+     "One antigen can carry many epitopes.",
+     "Follow the pluses down each column. No two columns are the same.",
+     "Clone S also stands alone, because it needs the folded shape.",
+     "Right: each clone has its own pattern of binding, so each touches a different patch."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-11",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of child 1's B and T cells are B cells?",
+   "stimulus": "antigens-lymphocytes-s3",
+   "why": {
+    "correct": "$\\frac{400}{400 + 1600} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      400,
+      {
+       "fn": "add",
+       "args": [
+        400,
+        1600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "You divided B cells by T cells. Divide by the two together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-12",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage is child 2's T cell count lower than child 1's?",
+   "stimulus": "antigens-lymphocytes-s3",
+   "why": {
+    "correct": "$\\frac{1600 - 40}{1600} = 97.5\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1600,
+        40
+       ]
+      },
+      1600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the share that is left. The question asks how much is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-13",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Why is child 2's B cell count close to child 1's?",
+   "stimulus": "antigens-lymphocytes-s3",
+   "options": [
+    "B cells mature in the bone marrow, not the thymus",
+    "B cells take over the work of the missing T cells",
+    "B cells are made from T cells in the blood",
+    "B cells mature in the thymus before birth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "B for bone marrow and T for thymus is a handy way to remember it.",
+    "options": [
+     "Right: losing the thymus takes away the place where T cells mature.",
+     "The two kinds do different jobs. A normal count is no sign of a takeover.",
+     "Both come from stem cells in the bone marrow, along separate paths.",
+     "This child never had a working thymus, and still has B cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-14",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect to find in child 3?",
+   "stimulus": "antigens-lymphocytes-s3",
+   "options": [
+    "Normal amounts of antibody, made by the T cells",
+    "No lymphocytes able to recognize any antigen",
+    "Very little antibody, and T cells that can still respond",
+    "Extra antibody, to make up for the few B cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The arm that is missing tells you which job is missing.",
+    "options": [
+     "T cells do not make antibody.",
+     "The T cell count is normal, and T cells have receptors too.",
+     "Right: antibody comes from the descendants of B cells, and those are missing.",
+     "Fewer B cells means fewer cells that can go on to make antibody."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-15",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two friends catch the same cold virus. Their antibodies bind different patches of the same viral protein. How is that possible?",
+   "options": [
+    "One of the two did not really have the virus",
+    "The protein has several epitopes, and their B cells differ",
+    "Antibodies bind any patch of any protein that they meet",
+    "The virus made a different protein in each friend"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One antigen offers many targets, and each immune system picks its own.",
+    "options": [
+     "Both made antibodies to a protein of the virus.",
+     "Right: receptors are built partly at random, so two people have different clones ready to be selected.",
+     "An antibody binds the patch that fits it, and few others.",
+     "The protein is the same. The lymphocytes differ."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-16",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would you expect to act as an antigen? Select all that apply.",
+   "options": [
+    "A protein on the surface of a virus",
+    "The table salt in a saline drip",
+    "The polysaccharide capsule of a bacterium",
+    "The water in the blood"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Large and complex molecules make good antigens. Very small ones do not do it alone.",
+    "options": [
+     "Right: proteins offer many shapes, so they are strong antigens.",
+     "Sodium and chloride ions are too small and simple to form an epitope that a receptor can hold.",
+     "Right: large sugars have repeating patches that B cells can bind.",
+     "Water is a tiny molecule that is everywhere in the body."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-17",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements describe clonal selection correctly? Select all that apply.",
+   "options": [
+    "Each B cell carries many kinds of receptor and uses the one that fits",
+    "The offspring of a selected cell bind the same antigen as that cell did",
+    "The antigen tells a lymphocyte what receptor to make",
+    "A selected cell releases its receptors and dies at once"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Variety comes first. The antigen then picks the cells that fit, and those multiply.",
+    "options": [
+     "Not right: the receptors on one B cell all bind the same epitope.",
+     "Right: they are a clone, and they inherit the same receptor genes.",
+     "Not right: the receptors exist before the antigen arrives.",
+     "Not right: it multiplies first, for days."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-18",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has 6.0 × 10<sup>9</sup> B cells in one region of the body, and 1 in 200,000 fits a certain viral protein. How many cells fit?",
+   "why": {
+    "correct": "$\\frac{6.0 \\times 10^9}{2 \\times 10^5} = 30{,}000$ cells. That is a tiny share, yet enough to start a response."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6000000000.0,
+      200000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3000.0,
+      "why": "Check the powers of ten: $10^9 / 10^5 = 10^4$, and 6/2 = 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antigens-lymphocytes-19",
+   "unit": "adaptive-immunity",
+   "topic": "antigens-lymphocytes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two kinds of lymphocyte.",
+   "why": {
+    "correct": "Where they mature gives them their letters, and how they meet antigen decides their jobs."
+   },
+   "specific": {
+    "frame": "B cells mature in the ___ and bind antigen ___. T cells mature in the ___.",
+    "slots": {
+     "a": {
+      "label": "Where B cells mature",
+      "options": [
+       "bone marrow",
+       "thymus",
+       "liver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The thymus is where T cells mature.",
+       "2": "The liver makes blood cells before birth. In adults, B cells mature in the marrow."
+      }
+     },
+     "b": {
+      "label": "How B cells meet antigen",
+      "options": [
+       "directly, even when it floats free",
+       "only as pieces shown on another cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes T cells. B cell receptors can bind a free, whole antigen."
+      }
+     },
+     "c": {
+      "label": "Where T cells mature",
+      "options": [
+       "thymus",
+       "spleen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lymphocytes meet antigen in the spleen. They do not mature there."
+      }
+     }
+    },
+    "model": "B cells mature in the bone marrow and bind antigen directly, even when it floats free. T cells mature in the thymus."
+   }
+  }
+ ]
+}

@@ -1,0 +1,750 @@
+{
+ "stimuli": {
+  "vapor-pressure-lowering-s1": {
+   "kind": "quantitative",
+   "title": "Keeping a violin from cracking",
+   "text": "Dry air shrinks wood. Some instrument cases hold a sponge with water and glycerol, C<sub>3</sub>H<sub>8</sub>O<sub>3</sub> (92.09 g/mol), which hardly evaporates. The relative humidity in the closed case is the vapor pressure of the mixture as a percent of that of pure water (23.8 mmHg at 25 °C). Treat the mixture as ideal.",
+   "invented": true,
+   "table": {
+    "caption": "The case and the sponge (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Glycerol",
+      "92.09 g/mol, hardly evaporates"
+     ],
+     [
+      "Water",
+      "18.02 g/mol"
+     ],
+     [
+      "Vapor pressure of pure water, 25 °C",
+      "23.8 mmHg"
+     ]
+    ]
+   }
+  },
+  "vapor-pressure-lowering-s2": {
+   "kind": "visual",
+   "title": "Two liquids from gasoline",
+   "text": "Hexane and octane are nonpolar liquids that mix as an almost ideal solution. The graph is for 25 °C, where the pure vapor pressures are 151 mmHg for hexane and 14 mmHg for octane.",
+   "source": "Pure vapor pressures at 25 °C, rounded from standard tables. Lines from Raoult's law.",
+   "figure": "vapor-pressure-lowering-two-liquids"
+  },
+  "vapor-pressure-lowering-s3": {
+   "kind": "visual",
+   "title": "Liquids that are not ideal",
+   "text": "Two pairs of liquids are mixed at a fixed temperature. The solid curves show the measured total vapor pressure.",
+   "invented": true,
+   "figure": "vapor-pressure-lowering-deviations"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-vapor-pressure-lowering-1",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Raoult's law say about a sugar solution?",
+   "options": [
+    "The vapor pressure of the water falls in proportion to the mass of the sugar",
+    "The vapor pressure of the water rises, since the liquid is more crowded",
+    "The sugar adds its own vapor pressure to that of the water",
+    "The vapor pressure of the water falls in proportion to its mole fraction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Multiply the pure vapor pressure by the mole fraction of the solvent.",
+    "options": [
+     "Moles count, not grams.",
+     "Fewer of the molecules are water, so less evaporates.",
+     "Sugar has almost no vapor pressure.",
+     "Right: $P = X_{\\text{water}}P^{\\circ}_{\\text{water}}$."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-2",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sponge holds 50.0 g of glycerol and 50.0 g of water (18.02 g/mol). What vapor pressure of water does it give, in mmHg?",
+   "stimulus": "vapor-pressure-lowering-s1",
+   "why": {
+    "correct": "Water: $\\frac{50.0 \\text{ g}}{18.02 \\text{ g/mol}} = 2.77 \\text{ mol}$. Glycerol: $\\frac{50.0 \\text{ g}}{92.09 \\text{ g/mol}} = 0.543 \\text{ mol}$. Mole fraction of water: $\\frac{2.77}{2.77 + 0.543} = 0.836$. $0.836 \\times 23.8 \\text{ mmHg} = 19.9 \\text{ mmHg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "raoult",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          50,
+          "H2O"
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            50,
+            "H2O"
+           ]
+          },
+          {
+           "fn": "moles",
+           "args": [
+            50,
+            "C3H8O3"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      23.8
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 11.9,
+      "why": "Half the mass is water, but far more than half of the moles."
+     },
+     {
+      "value": 3.9,
+      "why": "That is how much the pressure falls. It is what the glycerol takes away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-3",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many grams of glycerol should go with 100.0 g of water to hold the case at 55% relative humidity?",
+   "stimulus": "vapor-pressure-lowering-s1",
+   "why": {
+    "correct": "55% humidity needs a mole fraction of water of 0.55. Water: 5.55 mol. Glycerol: $5.55 \\text{ mol} \\times \\frac{0.45}{0.55} = 4.54 \\text{ mol}$. $4.54 \\text{ mol} \\times 92.09 \\text{ g/mol} = 418 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          100,
+          "H2O"
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.45,
+          0.55
+         ]
+        }
+       ]
+      },
+      "C3H8O3"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 230,
+      "why": "Multiply 5.55 mol by 0.45/0.55, not by 0.45. The total moles change when you add glycerol."
+     },
+     {
+      "value": 81.8,
+      "why": "That treats 0.55 as a fraction of the mass. It is a fraction of the moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-4",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Over the months, some water leaves the sponge. What happens to the humidity it gives?",
+   "stimulus": "vapor-pressure-lowering-s1",
+   "options": [
+    "It falls, as the mole fraction of water falls",
+    "It rises, as the sponge now has more glycerol in it",
+    "It stays the same, as the temperature has not changed",
+    "It falls to zero as soon as any water is lost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The owner adds plain water, not more mixture, to bring it back.",
+    "options": [
+     "Right: the glycerol stays behind.",
+     "The amount of glycerol is the same. It is now a larger share.",
+     "The composition has changed, and that matters too.",
+     "Water is still there, with a smaller mole fraction."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-5",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mixture holds 2.00 mol of hexane and 6.00 mol of octane. What is the total vapor pressure, in mmHg?",
+   "stimulus": "vapor-pressure-lowering-s2",
+   "why": {
+    "correct": "Hexane: $0.250 \\times 151 \\text{ mmHg} = 37.8 \\text{ mmHg}$. Octane: $0.750 \\times 14 \\text{ mmHg} = 10.5 \\text{ mmHg}$. Total: $37.8 \\text{ mmHg} + 10.5 \\text{ mmHg} = 48.3 \\text{ mmHg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        151
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 165,
+      "why": "Each pressure is multiplied by a mole fraction first."
+     },
+     {
+      "value": 82.5,
+      "why": "That is a plain average. Weight each pressure by its mole fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-6",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the mole fraction of hexane in the vapor above that mixture?",
+   "stimulus": "vapor-pressure-lowering-s2",
+   "why": {
+    "correct": "In the vapor, the share of the moles is the share of the pressure: $\\frac{37.8 \\text{ mmHg}}{48.3 \\text{ mmHg}} = 0.783$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        151
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          151
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.75,
+          14
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the liquid. The vapor is richer in the liquid that evaporates more easily."
+     },
+     {
+      "value": 0.217,
+      "why": "That is the share of the octane. Put the pressure of the hexane on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-7",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "That vapor is cooled until all of it is liquid, and the new liquid is warmed back to 25 °C. What is the mole fraction of hexane in the vapor above it now?",
+   "stimulus": "vapor-pressure-lowering-s2",
+   "why": {
+    "correct": "Use 0.782 for the liquid. Hexane: $0.782 \\times 151 = 118$. Octane: $0.218 \\times 14 = 3.05$. $\\frac{118}{118 + 3.05} = 0.975$. Two rounds took it from 25% to 97% hexane."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.7824,
+        151
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.7824,
+          151
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.2176,
+          14
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.783,
+      "why": "That is the composition of the new liquid. Apply Raoult's law once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-8",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which pair do unlike molecules attract each other more than like ones?",
+   "stimulus": "vapor-pressure-lowering-s3",
+   "options": [
+    "Pair 2, since the curve rises above the line",
+    "Both pairs, since neither follows the straight line",
+    "Neither pair, since the ends of each curve are on the line",
+    "Pair 1, since less vapor forms than Raoult's law predicts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Strong attraction keeps molecules in the liquid and lowers the vapor pressure.",
+    "options": [
+     "More vapor means that the molecules hold each other less.",
+     "The two differ in opposite directions.",
+     "The ends are the pure liquids. Look at the middle.",
+     "Right: the molecules hold each other back in the liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-9",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect to feel as the liquids of pair 1 are mixed?",
+   "stimulus": "vapor-pressure-lowering-s3",
+   "options": [
+    "The mixture warms",
+    "No change in temperature",
+    "The mixture freezes",
+    "The mixture cools"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Below the line: stronger attractions and heat released. Above the line: weaker attractions and heat taken in.",
+    "options": [
+     "Right: the new attractions are stronger, so energy is released.",
+     "That goes with an ideal solution.",
+     "Nothing here suggests that.",
+     "That goes with weaker new attractions, as in pair 2."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-10",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an equal mixture of the liquids of pair 1, about how far is the measured pressure below the value of Raoult's law, in mmHg?",
+   "stimulus": "vapor-pressure-lowering-s3",
+   "why": {
+    "correct": "At a mole fraction of 0.5 the dashed line is at 80 mmHg and the curve is near 49 mmHg. The gap is about 31 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      80,
+      49
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "units": [
+     "torr",
+     "mm Hg"
+    ],
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 49,
+      "why": "That is the measured pressure. Take it away from the value on the dashed line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-11",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "12.0 g of an unknown nonvolatile solid that does not form ions is dissolved in 100.0 g of water (18.02 g/mol). At 25 °C the vapor pressure is 23.3 mmHg. Pure water gives 23.8 mmHg. What is the molar mass of the solid, in g/mol?",
+   "why": {
+    "correct": "Mole fraction of water: $\\frac{23.3}{23.8} = 0.979$, so the solid has 0.021. Water: 5.55 mol. Solid: $5.55 \\text{ mol} \\times \\frac{0.021}{0.979} = 0.119 \\text{ mol}$. $\\frac{12.0 \\text{ g}}{0.119 \\text{ mol}} = 101 \\text{ g/mol}$. The drop is small, so a real measurement of this kind is not very exact."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          100,
+          "H2O"
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          23.3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 571,
+      "why": "You divided by the mole fraction, 0.021. Turn it into moles of solid first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-12",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The vapor pressure of water at 30 °C is 31.8 mmHg. A solution of a sugar has a vapor pressure of 30.9 mmHg. What is the mole fraction of the sugar?",
+   "why": {
+    "correct": "Water: $\\frac{30.9}{31.8} = 0.972$. Sugar: $1 - 0.972 = 0.028$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        30.9,
+        31.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.972,
+      "why": "That is the mole fraction of the water."
+     },
+     {
+      "value": 0.9,
+      "why": "That is the drop in mmHg. Divide it by 31.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-13",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution holds 0.300 mol of urea in 5.00 mol of water at 25 °C, where pure water has a vapor pressure of 23.8 mmHg. Write the setup for the vapor pressure. Then give the number in mmHg.",
+   "why": {
+    "correct": "$\\frac{5.00}{5.00 + 0.300} \\times 23.8 \\text{ mmHg} = 22.5 \\text{ mmHg}$."
+   },
+   "setup": {
+    "answer": "5.00 / (5.00 + 0.300) * 23.8",
+    "mistakes": [
+     {
+      "expr": "0.300 / (5.00 + 0.300) * 23.8",
+      "why": "That is the drop. Use the mole fraction of the water."
+     },
+     {
+      "expr": "5.00 / 0.300 * 23.8",
+      "why": "Divide by the total moles."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "raoult",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         5,
+         5.3
+        ]
+       },
+       23.8
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-14",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Beaker 1 holds pure water. Beaker 2 holds the same volume of strong sugar water. They stand side by side in one sealed box for weeks. What happens?",
+   "options": [
+    "Water moves through the vapor from beaker 1 into beaker 2",
+    "Water moves through the vapor from beaker 2 into beaker 1",
+    "Sugar moves through the vapor until both are equally sweet",
+    "The two levels stay as they were"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The vapor is too rich for the solution and too poor for the pure water.",
+    "options": [
+     "Right: beaker 1 gives off more vapor than beaker 2 can balance.",
+     "Beaker 2 has the lower vapor pressure, so it takes in water.",
+     "Sugar does not evaporate.",
+     "Their vapor pressures differ, so the box is not balanced."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-15",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You compare two solutions, each with 0.10 mol of solute in 1.00 kg of water. One solute is glucose (180 g/mol) and the other is sucrose (342 g/mol). What is true? Select all that apply.",
+   "options": [
+    "Sucrose lowers it more, since more grams were added",
+    "Neither lowers it, since sugars do not evaporate",
+    "Both lower the vapor pressure by the same amount",
+    "Sucrose lowers it more, since its molecules are larger"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "That is what colligative means: how many, not what kind.",
+    "options": [
+     "Moles decide, not grams.",
+     "That is why they lower it. They take up a share of the liquid.",
+     "Right: the number of solute particles is the same.",
+     "Raoult's law counts molecules. Size does not enter."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-16",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pairs of liquids should come close to an ideal solution? Select all that apply.",
+   "options": [
+    "Water and acetone",
+    "Ethanol and hexane",
+    "Benzene and toluene",
+    "Heptane and hexane"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Look for molecules with the same kind of attractions and similar sizes.",
+    "options": [
+     "Water forms strong hydrogen bonds with itself, so the attractions do not match.",
+     "Ethanol has hydrogen bonds with itself that hexane breaks up.",
+     "Right: two similar nonpolar ring molecules.",
+     "Right: they differ by one carbon atom."
+    ]
+   }
+  },
+  {
+   "id": "gch-vapor-pressure-lowering-17",
+   "unit": "solutions-colligative",
+   "topic": "vapor-pressure-lowering",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a mixture of two liquids that both evaporate.",
+   "why": {
+    "correct": "This is how a refinery separates crude oil."
+   },
+   "specific": {
+    "frame": "The vapor is richer in the liquid with the ___ vapor pressure. This is the one with the ___ boiling point. Boiling and condensing again and again is called ___.",
+    "slots": {
+     "a": {
+      "label": "Vapor pressure",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The one that evaporates more easily makes up more of the vapor."
+      }
+     },
+     "b": {
+      "label": "Boiling point",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A high vapor pressure reaches the air pressure at a lower temperature."
+      }
+     },
+     "c": {
+      "label": "Method",
+      "options": [
+       "fractional distillation",
+       "recrystallization",
+       "extraction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for solids.",
+       "2": "That uses two layers."
+      }
+     }
+    },
+    "model": "The vapor is richer in the liquid with the higher vapor pressure. This is the one with the lower boiling point. Boiling and condensing again and again is called fractional distillation."
+   }
+  }
+ ]
+}

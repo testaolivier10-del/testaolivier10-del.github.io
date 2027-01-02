@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "monoclonal-polyclonal-antibodies-s1": {
+   "kind": "quantitative",
+   "title": "Who survives in HAT?",
+   "text": "B cells from the spleen of an immunized mouse are fused with myeloma cells. Myeloma cells are tumor cells that divide without limit. This line lacks the enzyme HGPRT. In HAT medium one route for making DNA building blocks is blocked, and the other route needs HGPRT.",
+   "invented": true,
+   "table": {
+    "caption": "Cells after the fusion (invented data for practice)",
+    "cols": [
+     "Cell",
+     "HGPRT",
+     "Alive after 2 days in HAT",
+     "Alive after 14 days in HAT"
+    ],
+    "rows": [
+     [
+      "Myeloma cell, not fused",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "B cell, not fused",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "B cell with myeloma cell",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Myeloma cell with myeloma cell",
+      "no",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  },
+  "monoclonal-polyclonal-antibodies-s2": {
+   "kind": "quantitative",
+   "title": "One cell per well",
+   "text": "Hybridomas are thinned so that a well receives 0.4 cells on average. With an average of <i>m</i>, the chance of no cell is e<sup>−<i>m</i></sup> and the chance of exactly one is <i>m</i> × e<sup>−<i>m</i></sup>.",
+   "invented": true,
+   "table": {
+    "caption": "An average of 0.4 cells per well (invented data for practice)",
+    "cols": [
+     "Cells in the well",
+     "Chance"
+    ],
+    "rows": [
+     [
+      "0",
+      "?"
+     ],
+     [
+      "1",
+      "0.268"
+     ],
+     [
+      "2 or more",
+      "0.062"
+     ]
+    ]
+   }
+  },
+  "monoclonal-polyclonal-antibodies-s3": {
+   "kind": "quantitative",
+   "title": "Three clones and a serum",
+   "text": "A lab has three monoclonal antibodies and a rabbit antiserum against the same viral protein. In variant 1 one loop of the protein is changed, in variant 2 another loop. \"Unfolded\" means that the protein was boiled with detergent.",
+   "invented": true,
+   "table": {
+    "caption": "Binding (% of that to the original protein) (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "Original",
+     "Variant 1",
+     "Variant 2",
+     "Unfolded"
+    ],
+    "rows": [
+     [
+      "Clone 1",
+      "100",
+      "2",
+      "99",
+      "1"
+     ],
+     [
+      "Clone 2",
+      "100",
+      "98",
+      "3",
+      "1"
+     ],
+     [
+      "Clone 3",
+      "100",
+      "97",
+      "101",
+      "96"
+     ],
+     [
+      "Rabbit antiserum",
+      "100",
+      "84",
+      "88",
+      "61"
+     ]
+    ]
+   }
+  },
+  "monoclonal-polyclonal-antibodies-s4": {
+   "kind": "quantitative",
+   "title": "Cleaning a serum",
+   "text": "A goat is immunized with human albumin. Its serum is tested on three albumins, before and after it has passed over beads that carry horse albumin.",
+   "invented": true,
+   "table": {
+    "caption": "Binding (signal units) (invented data for practice)",
+    "cols": [
+     "Albumin tested",
+     "Before the beads",
+     "After the beads"
+    ],
+    "rows": [
+     [
+      "human",
+      "120",
+      "78"
+     ],
+     [
+      "horse",
+      "45",
+      "1"
+     ],
+     [
+      "chicken",
+      "2",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-1",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an antibody preparation monoclonal?",
+   "options": [
+    "Its antibodies bind one molecule at a time each",
+    "Its antibodies come from one animal",
+    "Its antibodies come from one B cell clone",
+    "Its antibodies belong to one class"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count clones, not animals.",
+    "options": [
+     "Any antibody arm holds one epitope at a time. That does not make a mixture monoclonal.",
+     "One animal makes many clones, so its serum is polyclonal.",
+     "Right: so they are identical and bind the same epitope.",
+     "Many different clones can make the same class."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-2",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do unfused myeloma cells die in HAT medium?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s1",
+   "options": [
+    "They are killed by the antibodies of the B cells",
+    "They are able to divide just a few times in a dish",
+    "They need antigen from the mouse to live",
+    "They can no longer make DNA building blocks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The trick is in the choice of a crippled myeloma line.",
+    "options": [
+     "The medium selects them, not the antibodies.",
+     "They divide without limit. That is a tumor cell's problem, not theirs.",
+     "They grow well in ordinary medium without antigen.",
+     "Right: one route is blocked by the drug, and the other needs the enzyme they lack."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-3",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Unfused B cells have HGPRT. Why are they gone after 14 days?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s1",
+   "options": [
+    "They have fused with each other by then",
+    "B cells do not live long in a dish",
+    "HAT medium blocks both routes in B cells",
+    "They have turned into myeloma cells by then"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Time removes the B cells. HAT removes the myeloma cells. What is left is both.",
+    "options": [
+     "Even fused B cells would lack the power to divide without limit.",
+     "Right: they divide a few times at most and die, with or without HAT.",
+     "They have HGPRT, so the second route is open. They are alive after 2 days.",
+     "Turning into a tumor cell takes mutations. It does not happen in two weeks here."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-4",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does a hybridoma get from each parent?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s1",
+   "options": [
+    "Its growth from the B cell, its antibody from the myeloma cell",
+    "HGPRT from the myeloma and antigen from the B cell",
+    "Its antibody from both, and endless growth from the medium",
+    "Its antibody from the B cell, its growth from the myeloma"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The name says it: a hybrid with the growth of a myeloma.",
+    "options": [
+     "It is the other way round.",
+     "The myeloma lacks HGPRT, and the B cell brings an antibody, not antigen.",
+     "Lines are chosen whose myeloma parent makes no antibody. No medium gives endless growth.",
+     "Right: together they give a cell line that makes one antibody for years."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-5",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some cells in the myeloma stock have regained a working HGPRT gene. What happens in the experiment?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s1",
+   "options": [
+    "Hybridomas die, because they now have too much enzyme",
+    "Unfused B cells live longer, thanks to the enzyme",
+    "Unfused myeloma cells grow in HAT as well",
+    "Fewer hybridomas form, because fusion needs a broken gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why labs regularly kill off such cells before a fusion.",
+    "options": [
+     "An extra working copy does no harm.",
+     "They had it all along and died anyway.",
+     "Right: they no longer need a partner, and they crowd the wells without making the wanted antibody.",
+     "Fusion joins membranes. It does not depend on HGPRT."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-6",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance that a well receives no cell?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s2",
+   "why": {
+    "correct": "$e^{-0.4} = 0.670$. The three chances add up to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      -0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "1 − 0.4 would be right if no well could get two cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-7",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells grow in a well. What is the chance that they all come from one cell?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s2",
+   "why": {
+    "correct": "Growth means at least one cell: $1 - 0.670 = 0.330$. Of these wells, $\\frac{0.268}{0.330} = 0.81$ started with one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        {
+         "fn": "exp",
+         "args": [
+          -0.4
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -0.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        {
+         "fn": "exp",
+         "args": [
+          -0.4
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of all wells. The question is about wells with growth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-8",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of 960 wells will show growth?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s2",
+   "why": {
+    "correct": "$960 \\times 0.330 = 316$ wells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      960,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -0.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        960,
+        0.4
+       ]
+      },
+      "why": "384 is the number of cells. Some wells get two or more, so fewer wells are filled."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-9",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do labs thin and grow the best well a second time?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s2",
+   "options": [
+    "To remove the last unfused B cells",
+    "To make each cell release more antibody",
+    "To be more sure that it holds one clone",
+    "To let the cells mutate toward a better antibody"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If each round is right 81% of the time, two rounds leave about 1 chance in 25 of a mixture, or less.",
+    "options": [
+     "Those died within the first two weeks.",
+     "Thinning does not change how much a cell releases.",
+     "Right: about one growing well in five began with two or more cells, so a second round is worth it.",
+     "The goal is a stable line that stays the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-10",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does clone 1 bind?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s3",
+   "options": [
+    "In both of the loops at once",
+    "In the loop that is changed in variant 1",
+    "In a part that the variants have in common",
+    "In the loop that is changed in variant 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change one piece at a time to find the epitope.",
+    "options": [
+     "Then a change in either would matter.",
+     "Right: binding is lost when this loop changes and stays when the other does.",
+     "Then variant 1 would bind as well.",
+     "Binding to variant 2 is 99%."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-11",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clone 3 still binds the unfolded protein, and clones 1 and 2 do not. What does this say about their epitopes?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s3",
+   "options": [
+    "Clone 3 sees the whole surface of the protein",
+    "Clone 3 binds more weakly than the other two",
+    "Clone 3 sees a short stretch of the chain itself",
+    "Clone 3 is a mixture of several antibodies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Remember linear and folded epitopes from Antigens, epitopes and haptens.",
+    "options": [
+     "An antibody covers a small patch.",
+     "The table gives no strength. It shows where binding is kept.",
+     "Right: a linear epitope survives unfolding. Clones 1 and 2 need the folded shape.",
+     "It is one clone. Its epitope just does not depend on folding."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-12",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the antiserum keep most of its binding to variant 1?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s3",
+   "options": [
+    "Its antibodies adjust their shape to the changed loop",
+    "Most of its antibodies bind other epitopes",
+    "Its antibodies are larger than those of clone 1",
+    "Rabbits were immunized with variant 1 as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A crowd survives the loss of one member.",
+    "options": [
+     "An antibody does not learn. Its binding site is fixed by its genes.",
+     "Right: many clones, many epitopes. One changed loop costs a small share.",
+     "Size does not decide this. IgG from rabbit and mouse are about the same size.",
+     "Nothing says so, and the original protein was used."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-13",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want a test that tells variant 1 from variant 2. What should you use?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s3",
+   "options": [
+    "Clones 1 and 2 side by side",
+    "Clone 3 at several strengths",
+    "Clone 3 with the antiserum",
+    "The antiserum alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being picky is a strength when you want to tell close relatives apart.",
+    "options": [
+     "Right: each is blind to one variant, so the pattern gives the answer.",
+     "It binds both variants equally.",
+     "Both bind both variants well.",
+     "84% against 88% is too close to tell."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-14",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the binding to human albumin was lost on the beads?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s4",
+   "why": {
+    "correct": "$\\frac{120 - 78}{120} = 0.35$, or 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        78
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        78,
+        120
+       ]
+      },
+      "why": "That is what is left. The question asks what was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-15",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which antibodies stayed on the beads?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s4",
+   "options": [
+    "Those for epitopes that both albumins share",
+    "Those that had not met albumin before",
+    "Those for epitopes found in human albumin alone",
+    "Those with the weakest binding to human albumin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After this step the serum tells human from horse albumin.",
+    "options": [
+     "Right: they bind both. This is cross-reactivity, and the beads remove it.",
+     "Antibodies without a fit wash through.",
+     "They have nothing to hold on the beads, so they pass.",
+     "The beads sort by what is bound, not by strength."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-16",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Could you clean one monoclonal antibody in the same way if it binds human and horse albumin equally?",
+   "stimulus": "monoclonal-polyclonal-antibodies-s4",
+   "options": [
+    "No, since each molecule binds both albumins",
+    "No, since monoclonal antibodies do not cross-react",
+    "Yes, and about a third of it would be lost",
+    "Yes, but the beads would need chicken albumin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You can sort a mixture. You cannot sort identical molecules.",
+    "options": [
+     "Right: the beads would hold all of it. You need another clone.",
+     "They can, if two antigens share the epitope.",
+     "That is what happens to a mixture. A clone has no parts to sort.",
+     "Chicken albumin binds none of it, so nothing would be removed."
+    ]
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-17",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about choosing an antibody.",
+   "why": {
+    "correct": "Identical means repeatable. Mixed means forgiving."
+   },
+   "specific": {
+    "frame": "For a hospital test that must give the same result for twenty years, ___ is the better choice. To pull a protein out of a mixture whatever its small changes, ___ is often better.",
+    "slots": {
+     "a": {
+      "label": "Same result for years",
+      "options": [
+       "a monoclonal antibody",
+       "an antiserum",
+       "a mix of ten antisera"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each animal and each bleed gives another mixture, and the supply ends.",
+       "2": "That averages the differences but still runs out."
+      }
+     },
+     "b": {
+      "label": "Robust to small changes",
+      "options": [
+       "a polyclonal antibody",
+       "one monoclonal antibody",
+       "a hapten"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One change in its epitope and binding is lost.",
+       "2": "A hapten is a small molecule, not an antibody."
+      }
+     }
+    },
+    "model": "A monoclonal antibody gives the same result for years. A polyclonal antibody is more robust to small changes in the antigen."
+   }
+  },
+  {
+   "id": "imm-monoclonal-polyclonal-antibodies-18",
+   "unit": "antibody-methods",
+   "topic": "monoclonal-polyclonal-antibodies",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about monoclonal antibodies are right? Select all that apply.",
+   "options": [
+    "One binds more strongly than any polyclonal antibody",
+    "One binds several epitopes of a protein at once",
+    "One can cross-react with a second antigen",
+    "One can be made without a mouse"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Monoclonal says how many clones there are. It says nothing about quality.",
+    "options": [
+     "Purity is not strength. Some clones bind weakly.",
+     "One clone means one binding site, and so one epitope.",
+     "If the second antigen carries a similar epitope, it binds too.",
+     "Phage display and the genes of single human B cells are other routes."
+    ]
+   }
+  }
+ ]
+}

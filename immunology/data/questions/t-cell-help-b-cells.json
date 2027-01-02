@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "t-cell-help-b-cells-s1": {
+   "kind": "quantitative",
+   "title": "Whose help counts?",
+   "text": "A small molecule H can be attached to protein P or to protein Q. By itself H causes no response. Mice get two injections four weeks apart. Antibody against H is measured a week after the second one.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody to H after two injections (invented data for practice)",
+    "cols": [
+     "Group",
+     "First injection",
+     "Second injection",
+     "Antibody to H (units)"
+    ],
+    "rows": [
+     [
+      "1",
+      "H on P",
+      "H on P",
+      "900"
+     ],
+     [
+      "2",
+      "H on P",
+      "H on Q",
+      "45"
+     ],
+     [
+      "3",
+      "H on P, and plain Q",
+      "H on Q",
+      "840"
+     ],
+     [
+      "4",
+      "H on P, and plain Q",
+      "free H mixed with plain Q",
+      "4"
+     ],
+     [
+      "5",
+      "plain P and plain Q",
+      "H on P",
+      "70"
+     ]
+    ]
+   }
+  },
+  "t-cell-help-b-cells-s2": {
+   "kind": "quantitative",
+   "title": "Who shows the peptide best?",
+   "text": "Helper T cells that know toxin X are mixed with cells that can show it. The table gives the amount of toxin at which half of the T cells respond.",
+   "invented": true,
+   "table": {
+    "caption": "Toxin needed to make T cells respond (invented data for practice)",
+    "cols": [
+     "Cells that show the toxin",
+     "Toxin needed (nM)"
+    ],
+    "rows": [
+     [
+      "B cells whose receptor binds toxin X",
+      "0.05"
+     ],
+     [
+      "B cells with other receptors",
+      "600"
+     ],
+     [
+      "macrophages",
+      "150"
+     ],
+     [
+      "B cells for toxin X, uptake blocked by cold",
+      "no response at any dose"
+     ]
+    ]
+   }
+  },
+  "t-cell-help-b-cells-s3": {
+   "kind": "quantitative",
+   "title": "Three messages in a dish",
+   "text": "Naive human B cells get one or more signals. After six days the lab counts cells that have divided and cells that release antibody.",
+   "invented": true,
+   "table": {
+    "caption": "B cells after six days (invented data for practice)",
+    "cols": [
+     "Signals",
+     "Divided (%)",
+     "Release antibody (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "1",
+      "0"
+     ],
+     [
+      "receptor alone",
+      "9",
+      "0"
+     ],
+     [
+      "IL-21 alone",
+      "2",
+      "0"
+     ],
+     [
+      "receptor and CD40 ligand",
+      "64",
+      "5"
+     ],
+     [
+      "receptor, CD40 ligand and IL-21",
+      "78",
+      "41"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-t-cell-help-b-cells-1",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Groups 2 and 3 get the same second injection. Why does group 3 do so much better?",
+   "stimulus": "t-cell-help-b-cells-s1",
+   "options": [
+    "It has more H in its body from the first injection",
+    "It has helper T cells ready that know Q",
+    "It has antibody to Q that binds H as well",
+    "It has B cells ready that know H, and group 2 lacks them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The B cells know H and the T cells know the protein. Both are needed.",
+    "options": [
+     "Both groups got the same amount of H.",
+     "Right: plain Q in the first injection prepared T cells. Now they help B cells that hold H on Q.",
+     "Q and H are different. Antibody to Q would not count as antibody to H.",
+     "Both groups got H on P first, so both have such B cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-2",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Group 4 has B cells that know H and T cells that know Q. Both antigens are given. Why is there no answer?",
+   "stimulus": "t-cell-help-b-cells-s1",
+   "options": [
+    "Q was given twice, so its T cells are used up",
+    "H without a protein kills the B cells that bind it",
+    "B cells for H take up no Q, as the two are not joined",
+    "H and Q compete for the same B cell receptor, so each blocks the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is what \"linked\" means: what the B cell grabs has to bring along what the T cell knows.",
+    "options": [
+     "In group 3 the second dose of Q works very well.",
+     "Nothing shows this. The cells simply get no help.",
+     "Right: a B cell for H then has no Q peptides to show to the T cells.",
+     "They are different antigens and bind different receptors."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-3",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the protein used in the second injection change the response of mice that got H on P first? Compare groups 1 and 2.",
+   "stimulus": "t-cell-help-b-cells-s1",
+   "why": {
+    "correct": "$\\frac{900}{45} = 20$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      900,
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        840,
+        45
+       ]
+      },
+      "why": "That compares groups 3 and 2."
+     },
+     {
+      "value": 855,
+      "why": "That is the difference in units. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-4",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the role of group 5?",
+   "stimulus": "t-cell-help-b-cells-s1",
+   "options": [
+    "It shows the answer of B cells that meet H for the first time",
+    "It shows that Q is a better carrier than P",
+    "It shows the answer of mice whose T cells for P are still naive as well",
+    "It shows that H on P is harmful to mice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare 70 with 900. Prepared T cells are half of the story, and prepared B cells are the other half.",
+    "options": [
+     "Right: T cells for P are ready, but the B cells for H are still naive.",
+     "Q is not part of the second injection here.",
+     "These mice got P in the first injection.",
+     "Nothing about harm was measured."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-5",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times less toxin do the matching B cells need than other B cells?",
+   "stimulus": "t-cell-help-b-cells-s2",
+   "why": {
+    "correct": "$\\frac{600}{0.05} = 12{,}000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      600,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        150,
+        0.05
+       ]
+      },
+      "why": "You compared with macrophages."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        0.05
+       ]
+      },
+      "why": "You multiplied. Divide the larger dose by the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-6",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What gives the matching B cells this lead?",
+   "stimulus": "t-cell-help-b-cells-s2",
+   "options": [
+    "Their T cell receptor binds the toxin directly",
+    "Their receptor catches the toxin and pulls it in",
+    "Their MHC class II binds whole toxin at the surface",
+    "Their receptor cuts the toxin into peptides outside the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For one antigen, the B cells that fit it are the best at showing it when it is scarce.",
+    "options": [
+     "B cells have no T cell receptor.",
+     "Right: the receptor gathers scarce toxin from the fluid. Other cells take in whatever drifts by.",
+     "Class II binds peptides that were cut inside the cell.",
+     "Cutting takes place in vesicles after uptake. Cold stops this."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-7",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the body toxin X is present at 1 nM. Which B cells will get help from these T cells, and why is that useful?",
+   "stimulus": "t-cell-help-b-cells-s2",
+   "options": [
+    "B cells of each kind, so that many antibodies are made",
+    "B cells that bind the toxin, so useful antibody is made",
+    "B cells with other receptors, so that new targets are covered",
+    "No B cells, so that macrophages can do the work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So a T cell finds the right B cell without knowing what its receptor binds.",
+    "options": [
+     "At 1 nM, B cells with other receptors are far below the 600 nM they need.",
+     "Right: at 1 nM the others show too little to be noticed.",
+     "These cells need 600 nM.",
+     "The matching B cells need 0.05 nM, and macrophages need 150."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-8",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does CD40 ligand add, and what does IL-21 add?",
+   "stimulus": "t-cell-help-b-cells-s3",
+   "options": [
+    "CD40 ligand mostly plasmablasts, and IL-21 mostly further division",
+    "CD40 ligand mostly division, IL-21 mostly plasmablasts",
+    "CD40 ligand does the work, and IL-21 adds nothing",
+    "IL-21 does the work, and CD40 ligand adds nothing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Contact says go on. The cytokine says what to become.",
+    "options": [
+     "With CD40 ligand 5% release antibody. With IL-21 on top division rises by a little.",
+     "Right: division jumps from 9% to 64%. With IL-21, release of antibody jumps from 5% to 41%.",
+     "IL-21 raises the share that release antibody about eight times.",
+     "IL-21 alone leaves the cells almost as they were."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-9",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dish holds 50,000 naive B cells that get all three signals. Suppose the table gives shares of the starting cells. How many release antibody?",
+   "stimulus": "t-cell-help-b-cells-s3",
+   "why": {
+    "correct": "$50{,}000 \\times 0.41 = 20{,}500$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50000,
+      0.41
+     ]
+    },
+    "prob": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.78,
+        0.41
+       ]
+      },
+      "why": "You took 41% of the divided cells. The table gives 41% of all cells."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.78
+       ]
+      },
+      "why": "That is the number that divided."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-10",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A boy is born with T cells that cannot make CD40 ligand. Which row comes closest to what his B cells experience when they meet a protein antigen?",
+   "stimulus": "t-cell-help-b-cells-s3",
+   "options": [
+    "Receptor alone",
+    "The row without signals",
+    "Receptor and CD40 ligand",
+    "Receptor, CD40 ligand and IL-21"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children like him have B cells and T cells in normal numbers, and still they make little IgG after vaccines and infections.",
+    "options": [
+     "Right: they bind antigen, but the key message of the T cell is missing.",
+     "His B cells have receptors and meet antigen.",
+     "CD40 ligand is what he lacks.",
+     "That is full help, as in other people."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-11",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the row with IL-21 alone in the table?",
+   "stimulus": "t-cell-help-b-cells-s3",
+   "options": [
+    "To test whether IL-21 harms cells that have not divided",
+    "To test whether CD40 ligand is already in the dish",
+    "To test whether IL-21 works without the other two",
+    "To test whether naive B cells can make IL-21 on their own"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To learn what a signal adds, you need to see it alone and in company.",
+    "options": [
+     "No harm is measured. The values are close to those without signals.",
+     "The other rows do that work better.",
+     "Right: it does almost nothing alone, so it adds to the others and does not replace them.",
+     "The lab adds IL-21. It does not measure whether B cells make it."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-12",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A B cell that weakly binds one of the body's own proteins has left the marrow. It meets the protein in a lymph node. Why does it usually make no antibody?",
+   "options": [
+    "B cells do not show peptides of the body's own proteins",
+    "T cells that know this protein were mostly removed",
+    "Its receptor changes until it no longer binds",
+    "CD40 on this B cell does not bind CD40 ligand"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The need for a second cell is a safety catch. A mistake in one of the two is not enough.",
+    "options": [
+     "They do. MHC class II holds self peptides too.",
+     "Right: negative selection in the thymus leaves few T cells that could help this B cell.",
+     "Editing of the light chain takes place in the marrow.",
+     "CD40 is the same on each B cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-13",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about linked recognition is true? Select all that apply.",
+   "options": [
+    "The B cell and the T cell have to know the same epitope",
+    "The link is a chemical bond between the two cells",
+    "The T cell may know a part from the inside of a virus and the B cell a part from its outside",
+    "The T cell binds the antigen while it is held by the B cell receptor"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One particle, two readers. The B cell reads the surface, and the T cell reads the pieces.",
+    "options": [
+     "They usually know different ones. The epitopes have to belong to the same particle.",
+     "The link is in the antigen. The cells touch through surface proteins.",
+     "The B cell swallows the whole virus and shows peptides of each of its proteins.",
+     "The T cell sees a peptide on MHC class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-14",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus protein reaches a lymph node. Put the events in order.",
+   "options": [
+    "A B cell in the follicle binds the protein",
+    "It takes the protein in and moves to the edge of the T cell zone",
+    "A helper T cell recognizes the peptide it shows",
+    "CD40 ligand and IL-21 reach the B cell",
+    "Plasmablasts release the first IgM"
+   ],
+   "why": {
+    "correct": "Bind, move, show, get help, act."
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-15",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe how the two cells find each other.",
+   "why": {
+    "correct": "Each cell takes on the address of the other."
+   },
+   "specific": {
+    "frame": "After it binds antigen, the B cell makes more ___ and moves toward the T cell zone. The helper T cell makes more ___ and moves toward the follicle. They meet at the ___.",
+    "slots": {
+     "a": {
+      "label": "B cell",
+      "options": [
+       "CCR7",
+       "CXCR5",
+       "CD40"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The B cell has this already. It holds cells in the follicle.",
+       "2": "CD40 receives the message later. It does not guide movement."
+      }
+     },
+     "b": {
+      "label": "T cell",
+      "options": [
+       "CXCR5",
+       "CCR7",
+       "CD4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This receptor holds cells in the T cell zone. The T cell makes less of it.",
+       "2": "CD4 helps with recognition, not with movement."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "T-B border",
+       "red pulp of the spleen",
+       "thymic cortex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where blood is filtered.",
+       "2": "T cells develop there."
+      }
+     }
+    },
+    "model": "CCR7, CXCR5, and the T-B border."
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-16",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lymph node holds 3 million naive B cells and 5 million naive helper T cells. One in 60,000 B cells and one in 200,000 T cells fit a new protein. How many matching cells of both kinds are there together?",
+   "why": {
+    "correct": "B cells: $\\frac{3{,}000{,}000}{60{,}000} = 50$. T cells: $\\frac{5{,}000{,}000}{200{,}000} = 25$. Together 75 among 8 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3000000,
+        60000
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        5000000,
+        200000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "These are the B cells alone. Add the T cells."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8000000,
+        260000
+       ]
+      },
+      "why": "You added the cells and the frequencies first. Work out each kind by itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-17",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rare matching cells have to meet in time. Which features of a lymph node make this more likely? Select all that apply.",
+   "options": [
+    "The T cell and the B cell carry the same receptor",
+    "Matching T cells divide before the meeting",
+    "B cells leave for the thymus to find T cells",
+    "Activated B cells and T cells both move to the same border"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Order in space makes up for small numbers.",
+    "options": [
+     "They have different kinds of receptors and see different parts.",
+     "More copies raise the chance that one is close.",
+     "They meet in lymph nodes and spleen.",
+     "A line is easier to search than a whole organ."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-cell-help-b-cells-18",
+   "unit": "b-cell-responses",
+   "topic": "t-cell-help-b-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "About four days after a vaccine, a cluster of plasmablasts appears outside the follicle. What is its use?",
+   "options": [
+    "Slow antibody of the highest affinity",
+    "A place where T cells learn about self",
+    "Early antibody of modest affinity",
+    "A lasting store of cells for many years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the extrafollicular response. Other B cells of the same clone go back into the follicle.",
+    "options": [
+     "Those come later, from the follicle.",
+     "That is the thymus.",
+     "Right: it covers the time until better antibodies are ready.",
+     "Most of these cells live for days."
+    ]
+   }
+  }
+ ]
+}

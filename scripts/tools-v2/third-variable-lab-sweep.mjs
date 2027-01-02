@@ -1,0 +1,20 @@
+/* Sweep for the Third Variable Lab (docs/tools-v2-third-variable-lab-brief.md): see ips-sweep-lib.mjs for how to run it. Real drags of the
+   gate posts and the coin in every case; at every moment r on the picture is worked out again from the drawn things, and while they
+   still move neither the line under the picture nor the signs may give a verdict; a wrong and a right answer to every kind of problem. */
+import { sweep } from './ips-sweep-lib.mjs';
+const CTL = '.tv-scene .tk2-knob, .tv-case';
+await sweep('third-variable-lab', async ({ p, tag, w, ok, open, box, drag, wait, shot, answer, reduced }) => {
+  const look = () => p.evaluate(() => { const { S, A, now, settled, r } = __tv, L = now(), n = L.reduce((a, u) => a + u.g, 0), m = v => L.reduce((a, u) => a + u.g * u[v], 0) / n, X = m('x'), Y = m('y'); let a = 0, b = 0, c = 0; for (const u of L) { a += u.g * (u.x - X) ** 2; b += u.g * (u.y - Y) ** 2; c += u.g * (u.x - X) * (u.y - Y); } return { r: c / Math.sqrt(a * b), tool: r(), settled: settled(), why: document.querySelector('.tv-why').textContent, signs: [...document.querySelectorAll('.tv-sign')].map(e => e.dataset.v), lo: S.st.lo, hi: S.st.hi, t: S.st.t, n }; });
+  const say = (o, at) => { ok(Math.abs(o.r - o.tool) < 1e-9, `${tag} ${at}: r`); if (!o.settled) ok(!/gone|still there|turned|part of the link|So |had made/.test(o.why) && o.signs.every(v => v === 'ok'), `${tag} ${at}: a verdict while things move: ${o.why} ${o.signs}`); else { const m = [...o.why.matchAll(/[+−]?\d\.\d\d/g)].pop(), v = m && +m[0].replace('−', '-'); if (m) ok(Math.abs(v - o.r) < 0.0051, `${tag} ${at}: the line says ${m[0]}, the picture ${o.r.toFixed(3)}`); } };
+  await open(); await box('start', '.tv-stage', CTL); await shot('start');
+  for (let i = 0; i < 5; i++) {
+    await p.click(`.tv-case:nth-child(${i + 1})`); await wait(150); const track = await p.evaluate(() => __tv.G().gw * (document.querySelector('.tv-scene').getBoundingClientRect().width / __tv.G().W));
+    await drag('.is-gate:nth-of-type(2) .tk2-knob, .is-gate + .is-gate .tk2-knob', -track * 2.05); for (let j = 0; j < 4; j++) { say(await look(), `case ${i} gate`); await wait(120); }
+    await drag('.is-gate .tk2-knob', track * 2.05); await wait(1300); const o = await look(); ok(o.lo === 2 && o.hi === 2, `${tag} case ${i}: the posts are at ${o.lo} to ${o.hi}`); ok(o.settled && o.signs.includes('yes') || o.signs.includes('part') || o.signs.includes('out'), `${tag} case ${i}: no verdict`); say(o, `case ${i} one size`); await box(`case ${i}`, '.tv-stage', CTL); await shot(`gate-${i}`);
+    await p.click('.tv-again'); await wait(1200); const z = await look(); ok(z.lo === 0 && z.hi === 4 && Math.abs(z.n - 48) < 1e-6, `${tag} case ${i}: Start again`);
+  }
+  await p.focus('.is-gate input'); await p.keyboard.press('ArrowRight'); await wait(900); ok((await look()).lo === 1, `${tag}: arrow keys on the gate`);
+  await p.click('[data-v="step"]'); await wait(300);
+  for (let i = 0; i < 5; i++) { await p.click(`.tv-case:nth-child(${i + 1})`); await wait(100); const L = await p.evaluate(() => (__tv.G().cx1 - __tv.G().cx0) * document.querySelector('.tv-scene').getBoundingClientRect().width / __tv.G().W); await drag('.is-coin .tk2-knob', L * 1.02); for (let j = 0; j < 4; j++) { say(await look(), `case ${i} coin`); await wait(130); } await wait(900); const o = await look(); ok(o.t === 1 && o.signs[0] === ([1, 2, 3].includes(i) ? 'yes' : 'out'), `${tag} case ${i}: coin ${o.t} ${o.signs}`); await box(`coin ${i}`, '.tv-stage', CTL); await shot(`coin-${i}`); }
+  for (const t of ['mystery', 'inside', 'third', 'arrows', 'claim', 'check']) for (const seed of [4242, 777]) { await open(`?seed=${seed}&type=${t}`); await box(t, '.tv-scene', '.tv-scene .tk2-knob'); const q = await p.evaluate(() => JSON.parse(JSON.stringify(__tv.S.q.p))); if (seed === 4242) await shot(t); await answer('tv', q, `${t} ${seed}`); if (t === 'inside') { await wait(900); const o = await look(); ok(o.lo === q.keep && Math.abs(o.r - q.now) < 1e-6, `${tag} inside: the gate shows ${o.r}, said ${q.now}`); } if (seed === 4242) await shot(t + '-done'); }
+});

@@ -1,0 +1,71 @@
+{
+ "topic": "measuring-agreement",
+ "hook": "A phone app measures how far your knee bends. Against the tool of a physical therapist it has a correlation of 1.00. Perfect? It reads 20 degrees too high, every single time.",
+ "prereq": [
+  {
+   "q": "Two events are independent. How do you find the chance of both?",
+   "options": [
+    "Multiply their probabilities",
+    "Add their probabilities",
+    "Take the larger one"
+   ],
+   "correct": 0,
+   "why": "That is the multiplication rule for independent events.",
+   "review": "independence-multiplication-rule"
+  },
+  {
+   "q": "Which range holds about 95% of values from a normal distribution?",
+   "options": [
+    "Mean ± 1.96 standard deviations",
+    "Mean ± 1.96 standard errors",
+    "Mean ± 1 standard deviation"
+   ],
+   "correct": 0,
+   "why": "The standard error is about means, not about single values.",
+   "review": "z-scores-normal-areas"
+  }
+ ],
+ "figure": {
+  "figure": "agreement-two-apps",
+  "caption": "Points can lie on a perfect line and still be wrong by 20 degrees."
+ },
+ "chain": [
+  {
+   "cause": "Two raters sort the same units into categories",
+   "effect": "count how often they agree"
+  },
+  {
+   "cause": "Some agreement comes from luck alone",
+   "effect": "take off the chance part: kappa"
+  },
+  {
+   "cause": "Two methods measure the same units in numbers",
+   "effect": "look at the differences, not at <i>r</i>"
+  },
+  {
+   "cause": "Mean difference ± 1.96 SD gives the limits of agreement",
+   "effect": "judge whether errors of that size matter"
+  }
+ ],
+ "ideas": [
+  "$\\kappa = \\frac{p_o - p_e}{1 - p_e}$: 1 is perfect, 0 is no better than chance.",
+  "$p_e$ comes from the row and column totals, as in a chi-square table.",
+  "Limits of agreement: mean difference ± 1.96 × SD of the differences.",
+  "Correlation shows that two methods go together. It does not show that they give the same value."
+ ],
+ "misconception": {
+  "wrong": "A correlation of 0.95 shows that two methods agree.",
+  "right": "They can go together closely and still differ by a constant or a factor. Look at the differences."
+ },
+ "check": [
+  "bst-measuring-agreement-1",
+  "bst-measuring-agreement-3",
+  "bst-measuring-agreement-4",
+  "bst-measuring-agreement-5",
+  "bst-measuring-agreement-6",
+  "bst-measuring-agreement-8",
+  "bst-measuring-agreement-11",
+  "bst-measuring-agreement-12"
+ ],
+ "summary": "For categories, Cohen’s kappa gives the agreement beyond chance. For numbers, a Bland-Altman plot shows the differences and the limits of agreement. The correlation coefficient is the wrong tool for both. Neither method says which rater is right."
+}

@@ -1,0 +1,61 @@
+<p>A lab wants to know whether an enzyme in a patient's sample is slow. One person reads the product after 1 minute, another after 20. The second gets a rate a third lower, from the same tube. Before you can say anything about an enzyme, you need to know <i>which</i> rate you measured.</p>
+
+<h2>The curve bends, so use its start</h2>
+<p>Plot the product against time and you have a <b>progress curve</b>. It starts as a straight line and then bends over. There are several reasons:</p>
+<ul>
+<li>Substrate is used up, so the enzyme waits longer for the next one.</li>
+<li>Product builds up. It can sit in the active site or go backward to substrate.</li>
+<li>Some enzymes lose activity as the minutes pass.</li>
+</ul>
+<p>At time zero none of this has happened yet. You know the substrate concentration, because you just pipetted it, and there is no product. The slope there is the <b>initial rate</b>, <i>v</i><sub>0</sub>.</p>
+<figure id="fig-curve" data-fig="initial-rates-curve"><figcaption>The enzyme starts with 300 μM of substrate. For about two minutes the curve follows the dashed line. After that a single reading gives a rate that is too low.</figcaption></figure>
+<p>A useful rule: read the slope while less than about 10% of the substrate has been used.</p>
+<div class="worked">
+<p><b>Worked problem: which points can you use?</b> A reaction starts with 80 μM of substrate. Product is 3.0 μM at 1 min, 6.0 at 2 min, 11 at 4 min and 18 at 8 min. Find <i>v</i><sub>0</sub>.</p>
+<p><b>1. Mark 10%.</b> 10% of 80 μM is 8 μM, so the first two points qualify.</p>
+<p><b>2. Check for a straight line.</b> 3.0 per minute, then another 3.0. Good.</p>
+<p><b>3. Slope.</b> $\frac{6.0}{2} = 3.0$ μM/min.</p>
+<p><b>4. See the cost of a late reading.</b> $\frac{18}{8} = 2.3$ μM/min, which is 25% too low.</p>
+</div>
+
+<h2>Three checks for a good measurement</h2>
+<ol>
+<li><b>Linear in time.</b> Twice the time gives twice the product.</li>
+<li><b>Linear in enzyme.</b> Twice the enzyme gives twice the rate. If not, the tube has left the <b>linear range</b>, often because the substrate ran low.</li>
+<li><b>A blank.</b> A tube without enzyme shows how much product forms by itself. Subtract it.</li>
+</ol>
+<p>If a sample is too active, dilute it or read sooner. Do not wait longer.</p>
+
+<h2>Inside the tube: the steady state</h2>
+<p>The simplest scheme for an enzyme has three rate constants:</p>
+<p>$$E + S \to ES \quad (k_1) \qquad ES \to E + S \quad (k_{-1}) \qquad ES \to E + P \quad (k_2)$$</p>
+<p>When you mix enzyme and substrate, ES builds up within milliseconds. This is the <b>pre-steady state</b>. Then ES forms exactly as fast as it breaks down, and its concentration holds. This is the <b>steady state</b>:</p>
+<p>$$k_1 [E][S] = (k_{-1} + k_2)[ES]$$</p>
+<figure id="fig-steady" data-fig="initial-rates-steady"><figcaption>Computed for 1 μM enzyme and 10 μM substrate. After about 12 ms, ES changes only slowly while S keeps falling and P keeps rising. With far more substrate than enzyme, as in most experiments, ES would hold almost perfectly flat.</figcaption></figure>
+<p>There are two ways out of ES, back to substrate and forward to product. Both empty it, so both belong on the right side. The rate you measure is the forward one: <i>v</i><sub>0</sub> = <i>k</i><sub>2</sub>[ES].</p>
+<div class="worked">
+<p><b>Worked problem: how much enzyme is busy?</b> <i>k</i><sub>1</sub> is 10 μM<sup>−1</sup> s<sup>−1</sup>, <i>k</i><sub>−1</sub> is 60 s<sup>−1</sup> and <i>k</i><sub>2</sub> is 20 s<sup>−1</sup>. Free enzyme is 0.10 μM and substrate is 24 μM. Find [ES] and <i>v</i><sub>0</sub>.</p>
+<p><b>1. ES forms at</b> 10 × 0.10 × 24 = 24 μM/s.</p>
+<p><b>2. ES breaks down at</b> (60 + 20)[ES] = 80[ES].</p>
+<p><b>3. Set them equal.</b> $[ES] = \frac{24}{80} = 0.30$ μM. Total enzyme is 0.10 + 0.30 = 0.40 μM, so 75% is busy.</p>
+<p><b>4. Rate.</b> <i>v</i><sub>0</sub> = 20 × 0.30 = 6.0 μM/s.</p>
+</div>
+
+<h2>Steady state or equilibrium?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Steady state</th><th>Equilibrium</th></tr></thead>
+<tbody>
+<tr><th>What holds still</th><td>[ES]</td><td>[S] and [P]</td></tr>
+<tr><th>Is product still forming?</th><td>Yes, at a constant rate</td><td>No net change</td></tr>
+<tr><th>When</th><td>Milliseconds after mixing, until substrate runs low</td><td>At the very end</td></tr>
+</tbody>
+</table>
+<p>For this to work, there must be far more substrate than enzyme. Then binding some of it to the enzyme hardly lowers the free substrate, and the steady state lasts long enough to measure.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing one late reading by the time.</b> That gives an average, not <i>v</i><sub>0</sub>.</li>
+<li><b>Waiting longer because a sample is very active.</b> Dilute it instead.</li>
+<li><b>Forgetting that ES can fall apart.</b> Both <i>k</i><sub>−1</sub> and <i>k</i><sub>2</sub> empty it.</li>
+<li><b>Comparing rates at different substrate concentrations.</b> The next topic shows how much that matters.</li>
+</ul>

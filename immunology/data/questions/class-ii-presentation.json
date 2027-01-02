@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "class-ii-presentation-s1": {
+   "kind": "quantitative",
+   "title": "Stopping the clock",
+   "text": "Macrophages are given a bacterial protein. At different times some of the cells are fixed, a treatment that stops all traffic and cutting but leaves surface molecules in shape. T cells are then added. Other fixed cells are given a ready-cut peptide of the same protein instead.",
+   "invented": true,
+   "table": {
+    "caption": "Response to fixed macrophages (invented data for practice)",
+    "cols": [
+     "Fixed after (minutes)",
+     "T cell response, whole protein (%)",
+     "T cell response, ready-cut peptide (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2",
+      "95"
+     ],
+     [
+      "15",
+      "7",
+      "97"
+     ],
+     [
+      "30",
+      "36",
+      "96"
+     ],
+     [
+      "60",
+      "86",
+      "98"
+     ],
+     [
+      "90",
+      "100",
+      "100"
+     ]
+    ]
+   }
+  },
+  "class-ii-presentation-s2": {
+   "kind": "quantitative",
+   "title": "Missing helpers",
+   "text": "B cell lines lacking one protein are compared. The groove column gives the share of surface class II molecules that hold CLIP.",
+   "invented": true,
+   "table": {
+    "caption": "Class II in three cell lines (invented data for practice)",
+    "cols": [
+     "Missing protein",
+     "Class II on surface (%)",
+     "Grooves holding CLIP (%)",
+     "T cell response to whole protein (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "100",
+      "4",
+      "100"
+     ],
+     [
+      "HLA-DM",
+      "91",
+      "72",
+      "7"
+     ],
+     [
+      "Invariant chain",
+      "17",
+      "0",
+      "19"
+     ]
+    ]
+   }
+  },
+  "class-ii-presentation-s3": {
+   "kind": "quantitative",
+   "title": "Who catches the antigen?",
+   "text": "Two kinds of B cells and some macrophages are given a protein. The table shows how much protein is needed for half of the largest T cell response.",
+   "invented": true,
+   "table": {
+    "caption": "Protein needed for a T cell response (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Given",
+     "Needed for half response (ng/mL)"
+    ],
+    "rows": [
+     [
+      "B cells whose receptor binds the protein",
+      "whole protein",
+      "0.5"
+     ],
+     [
+      "B cells with other receptors",
+      "whole protein",
+      "2,500"
+     ],
+     [
+      "Macrophages",
+      "whole protein",
+      "600"
+     ],
+     [
+      "B cells whose receptor binds the protein",
+      "ready-cut peptide",
+      "700"
+     ],
+     [
+      "B cells with other receptors",
+      "ready-cut peptide",
+      "720"
+     ]
+    ]
+   }
+  },
+  "class-ii-presentation-s4": {
+   "kind": "quantitative",
+   "title": "Finding the core of a peptide",
+   "text": "A protein is covered with synthetic peptides of 15 amino acids that overlap. Each is given to antigen-presenting cells together with one CD4 T cell clone. A response above 10% counts as positive.",
+   "invented": true,
+   "table": {
+    "caption": "Overlapping peptides (invented data for practice)",
+    "cols": [
+     "Peptide covers positions",
+     "T cell response (%)"
+    ],
+    "rows": [
+     [
+      "61 to 75",
+      "3"
+     ],
+     [
+      "64 to 78",
+      "58"
+     ],
+     [
+      "67 to 81",
+      "100"
+     ],
+     [
+      "70 to 84",
+      "73"
+     ],
+     [
+      "73 to 87",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-class-ii-presentation-1",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the invariant chain do for a new MHC class II molecule?",
+   "options": [
+    "It fills the groove and leads it to endosomes",
+    "It cuts swallowed proteins into short peptides",
+    "It pumps peptides from the cytosol into the ER",
+    "It binds CD4 while the T cell reads the peptide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without it, class II would be open in the ER, where peptides for class I are waiting.",
+    "options": [
+     "Right: it keeps other peptides out in the ER and carries the address of the right compartment.",
+     "Cathepsins and other enzymes do the cutting.",
+     "That is TAP, on the class I route.",
+     "CD4 binds the class II molecule itself. The invariant chain is gone by then."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-2",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row for 0 minutes show?",
+   "stimulus": "class-ii-presentation-s1",
+   "options": [
+    "Whole protein has to be processed before display",
+    "Macrophages need the T cells in order to swallow",
+    "Fixed cells have lost their MHC class II molecules",
+    "T cells respond to whole protein stuck to the surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The peptide column is the control. It proves that the last step still works.",
+    "options": [
+     "Right: cells fixed at once show peptide well but cannot show the protein.",
+     "The time series shows that processing goes on before T cells are added.",
+     "They present the ready-cut peptide well, so class II is there.",
+     "The response to whole protein is just 2%."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-3",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "By drawing a straight line between the points at 30 and 60 minutes, estimate when the response reaches 50%. Answer in minutes.",
+   "stimulus": "class-ii-presentation-s1",
+   "why": {
+    "correct": "The response rises by $86 - 36 = 50$ points in 30 minutes. It needs 14 points: $30 + 30 \\times \\frac{14}{50} = 38.4$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      30,
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            50,
+            36
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            86,
+            36
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is halfway in time. The response has to climb 14 of 50 points, which is less than half of the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-4",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cells are treated with a drug that keeps endosomes from turning acidic. What do you predict for cells fixed after 90 minutes?",
+   "stimulus": "class-ii-presentation-s1",
+   "options": [
+    "High with whole protein, high with ready-cut peptide",
+    "High with whole protein, low with ready-cut peptide",
+    "Low with whole protein, low with ready-cut peptide",
+    "Low with whole protein, high with ready-cut peptide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acid does two jobs here: it wakes the cutting enzymes and it helps class II to swap its peptide.",
+    "options": [
+     "Without acid, cathepsins cut poorly, and the invariant chain stays on.",
+     "The drug blocks the cutting, so it is the whole protein that fails.",
+     "Surface class II that is already there can still take up a ready peptide.",
+     "Right: cutting needs acid, while binding of peptide at the surface does not depend on it."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-5",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do T cells hardly respond to the cells without HLA-DM?",
+   "stimulus": "class-ii-presentation-s2",
+   "options": [
+    "Most grooves still hold CLIP",
+    "The cells no longer swallow protein",
+    "Most class II molecules stay in the ER",
+    "CLIP blocks CD4 on the T cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at both columns. The number of molecules is fine, and the contents are wrong.",
+    "options": [
+     "Right: class II is on the surface, but it shows a piece of the invariant chain.",
+     "HLA-DM works on class II in the endosome. It has no part in uptake.",
+     "The surface level is 91%.",
+     "CLIP lies in the groove. CD4 binds lower down."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-6",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of a normal cell's number of CLIP-free class II molecules do the cells without HLA-DM have?",
+   "stimulus": "class-ii-presentation-s2",
+   "why": {
+    "correct": "Without HLA-DM: $91 \\times (1 - 0.72) = 25.5$. Normal: $100 \\times (1 - 0.04) = 96$. So $\\frac{25.5}{96} = 26.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        91,
+        0.28
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        0.96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        91,
+        0.72
+       ]
+      },
+      "why": "That counts the molecules with CLIP. Use the ones without it, 28%."
+     },
+     {
+      "value": 91,
+      "why": "That is all class II on the surface. Many of these hold CLIP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-7",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The response in cells without HLA-DM is 7%, although about a quarter of the molecules are free of CLIP. What is a likely reason?",
+   "stimulus": "class-ii-presentation-s2",
+   "options": [
+    "The free molecules have lost their alpha chains",
+    "Peptides that replaced CLIP are often poor fits",
+    "The T cells recognize CLIP and are killed by it",
+    "The free molecules are inside the endosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "HLA-DM is an editor. It does for class II what tapasin does for class I.",
+    "options": [
+     "A class II molecule without its alpha chain would not reach the surface.",
+     "Right: HLA-DM also removes weak peptides, so without it the good ones win less often.",
+     "T cells that respond to this common self peptide are rare, and none are reported here.",
+     "The table describes class II at the surface."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-8",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times less whole protein do the matching B cells need than the B cells with other receptors?",
+   "stimulus": "class-ii-presentation-s3",
+   "why": {
+    "correct": "$\\frac{2500}{0.5} = 5000$ times less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2500,
+      0.5
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        0.5
+       ]
+      },
+      "why": "You multiplied. Divide the larger amount by the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-9",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two rows with ready-cut peptide tell you?",
+   "stimulus": "class-ii-presentation-s3",
+   "options": [
+    "The ready-cut peptide binds to the B cell receptor well",
+    "The matching B cells carry far more class II molecules",
+    "The two kinds of B cells present equally well once cut",
+    "The T cells respond to B cells but not to macrophages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A receptor that grabs its antigen concentrates it thousands of times.",
+    "options": [
+     "If it did, the matching cells would need far less of it.",
+     "Then they would need less of the ready-cut peptide too. The numbers are nearly the same.",
+     "Right: the difference lies in catching the protein, not in class II or in the T cells.",
+     "Macrophages give a response with 600 ng/mL of whole protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-10",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Early in an infection there is little microbial protein around. Which B cells are most likely to get help from CD4 T cells?",
+   "stimulus": "class-ii-presentation-s3",
+   "options": [
+    "Those that have already become plasma cells",
+    "Those that swallow the most fluid",
+    "Those whose receptors bind the microbe",
+    "Those with the most class I molecules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So help goes to the B cells that can make useful antibody. Chapter 11 builds on this.",
+    "options": [
+     "Plasma cells have little class II and little receptor on the surface.",
+     "The fluid holds little of the protein, so it is a poor source.",
+     "Right: they catch enough protein to show its peptides on class II.",
+     "CD4 T cells read class II."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-11",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many amino acids are shared by all the positive peptides?",
+   "stimulus": "class-ii-presentation-s4",
+   "why": {
+    "correct": "The positive ones cover 64 to 78, 67 to 81 and 70 to 84. All three contain 70 to 78, which is $78 - 70 + 1 = 9$ amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        78,
+        70
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Count both ends: 70 and 78 both belong to the stretch."
+     },
+     {
+      "value": 21,
+      "why": "That is the whole stretch from 64 to 84. Find the part that is in each of the three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-12",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can three peptides with different ends all work on class II?",
+   "stimulus": "class-ii-presentation-s4",
+   "options": [
+    "The groove is open, so extra amino acids hang out",
+    "The cells cut each one to nine before it can bind",
+    "The three peptides bind to three class II molecules",
+    "The T cell receptor reads the ends of the peptide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same core in different frames gives a family of peptides.",
+    "options": [
+     "Right: what counts is that the core of nine is present.",
+     "Class II holds peptides longer than nine. The ends need not be removed.",
+     "One clone reads one combination of peptide and class II molecule.",
+     "The receptor reads the part in the groove. If the ends mattered, the three would not all work."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-13",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Peptide 73 to 87 gives no response. What is the simplest explanation?",
+   "stimulus": "class-ii-presentation-s4",
+   "options": [
+    "It has been cut by the proteasome",
+    "It is too long for the groove of class II",
+    "It lacks the first part of the core",
+    "It comes from outside the protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An anchor at the first position of the core may be missing as well.",
+    "options": [
+     "Nothing in the experiment suggests that, and the others were treated alike.",
+     "It has 15 amino acids, like the ones that work.",
+     "Right: the core is 70 to 78, and this peptide starts at 73.",
+     "Positions 73 to 87 belong to the protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-14",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child is born without working CIITA. What do you expect? Select all that apply.",
+   "options": [
+    "Few CD4 T cells in the blood",
+    "No MHC class I on liver cells",
+    "Little or no MHC class II on antigen-presenting cells",
+    "Few B cells in the blood"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "This is the class II form of bare lymphocyte syndrome.",
+    "options": [
+     "CD4 T cells need class II in the thymus to develop.",
+     "Class I genes have other switches as well, so class I stays, sometimes at a lower level.",
+     "CIITA is the master switch for these genes.",
+     "B cells develop without class II. They are present but get little help."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-15",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Losing which one of these would harm display on class II but leave class I mostly alone? Select all that apply.",
+   "options": [
+    "The proteasome",
+    "Cathepsins",
+    "Beta-2 microglobulin",
+    "TAP"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Sort each helper by its route first.",
+    "options": [
+     "It supplies most peptides for class I.",
+     "They cut swallowed proteins and the invariant chain in the endosomes.",
+     "It is a part of class I.",
+     "TAP feeds the class I route in the ER."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-16",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A macrophage eats influenza virus particles that have been killed by heat. The macrophage is not infected. Which display do you expect above all?",
+   "options": [
+    "No viral peptides, since the virus is dead",
+    "Viral peptides on class I, since it is a virus",
+    "Whole virus on class II, for B cells",
+    "Viral peptides on class II, for CD4 T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask \"where is the protein?\" and not \"what is the microbe?\"",
+    "options": [
+     "Killed virus still has proteins, and these can be cut and shown.",
+     "The route depends on where the protein is, not on what kind of microbe it comes from.",
+     "Class II holds peptides, and B cells do not read MHC molecules with their receptors.",
+     "Right: the proteins came in through endosomes, and that decides the route."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-ii-presentation-17",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-ii-presentation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow one MHC class II molecule.",
+   "why": {
+    "correct": "Block, cut, swap."
+   },
+   "specific": {
+    "frame": "In the ER its groove is blocked by the ___. In the late endosome this is cut down to ___, which ___ helps to remove.",
+    "slots": {
+     "a": {
+      "label": "Blocker",
+      "options": [
+       "invariant chain",
+       "beta-2 microglobulin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the partner of class I, and it does not sit in a groove."
+      }
+     },
+     "b": {
+      "label": "What is left",
+      "options": [
+       "CLIP",
+       "ubiquitin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ubiquitin marks proteins for the proteasome."
+      }
+     },
+     "c": {
+      "label": "Editor",
+      "options": [
+       "HLA-DM",
+       "HLA-DR",
+       "TAP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "HLA-DR is a class II molecule that shows peptides to T cells.",
+       "2": "TAP works in the ER membrane for class I."
+      }
+     }
+    },
+    "model": "The invariant chain blocks the groove, CLIP is what is left of it, and HLA-DM helps to remove CLIP."
+   }
+  }
+ ]
+}

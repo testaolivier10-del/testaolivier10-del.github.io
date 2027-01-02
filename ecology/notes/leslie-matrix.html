@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leslie matrices — Ecology Notes | LevlPrep</title>
+<meta name="description" content="For a long time, the main way to help loggerhead turtles was to guard their nests.">
+<link rel="canonical" href="https://levlprep.com/ecology/notes/leslie-matrix.html">
+<meta property="og:title" content="Leslie matrices — Ecology Notes | LevlPrep">
+<meta property="og:description" content="For a long time, the main way to help loggerhead turtles was to guard their nests.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/notes/leslie-matrix.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/notes/leslie-matrix.html#reading",
+      "name": "Leslie matrices",
+      "url": "https://levlprep.com/ecology/notes/leslie-matrix.html",
+      "description": "For a long time, the main way to help loggerhead turtles was to guard their nests.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "leslie matrices explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Life tables and life histories",
+          "item": "https://levlprep.com/ecology/chapters/life-tables-histories.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Leslie matrices: notes",
+          "item": "https://levlprep.com/ecology/notes/leslie-matrix.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="leslie-matrix" data-unit="life-tables-histories">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="ecology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/life-tables-histories.html">Life tables and life histories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Leslie matrices: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.5</p>
+<h1 class="deck bk-title" id="r3Title">Leslie <span>matrices</span></h1>
+<p class="hand eco-nav-ref">everything is connected</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=leslie-matrix">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/ecology/notes/leslie-matrix.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta eco-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="leslie-matrix">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="ecology">
+  <button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail eco-nav-ref bk-rail" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/population-growth.html"><span class="bk-toc-n">7</span>Population growth</a>
+    <a class="bk-toc-chap" href="../chapters/life-tables-histories.html"><span class="bk-toc-chap-n">8</span><span><b>Life tables and life histories</b><small>8 topics</small></span></a>
+    <div class="eco-toc-prog" data-toc-prog="life-tables-histories"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="life-table-basics"><a href="life-table-basics.html"><span class="bk-toc-n">8.1</span>Life tables</a></li><li data-toc-t="survivorship-types"><a href="survivorship-types.html"><span class="bk-toc-n">8.2</span>Survivorship curves</a></li><li data-toc-t="net-reproductive-rate"><a href="net-reproductive-rate.html"><span class="bk-toc-n">8.3</span>Net reproductive rate and generation time</a></li><li data-toc-t="population-age-structure"><a href="population-age-structure.html"><span class="bk-toc-n">8.4</span>Age structure</a></li><li class="current" data-toc-t="leslie-matrix"><a href="#main" aria-current="page"><span class="bk-toc-n">8.5</span>Leslie matrices</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-table-that-moves-a-population">A table that moves a population one step</a><a href="#where-the-present-rates-lead">Where the present rates lead</a><a href="#stages-in-place-of-ages">Stages in place of ages</a><a href="#which-rate-matters-most">Which rate matters most?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="life-history-trade-offs"><a href="life-history-trade-offs.html"><span class="bk-toc-n">8.6</span>Life history trade-offs and offspring number</a></li><li data-toc-t="semelparity-iteroparity"><a href="semelparity-iteroparity.html"><span class="bk-toc-n">8.7</span>When to breed, once or many times</a></li><li data-toc-t="r-k-strategies"><a href="r-k-strategies.html"><span class="bk-toc-n">8.8</span>r and K selection and plant strategies</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/populations-space-risk.html"><span class="bk-toc-n">9</span>Populations in space, at risk and in use</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="eco-prose bk-prose">
+<p>For a long time, the main way to help loggerhead turtles was to guard their nests. In 1987 Deborah Crouse, Larry Crowder and Hal Caswell put the known survival and birth rates of loggerheads into a table. The model declined by about 5% a year. When they let every egg and hatchling live through its first year, it still declined. When they raised the yearly survival of large juveniles from 0.68 to 0.77, the decline stopped.</p>
+
+<h2 id="a-table-that-moves-a-population">A table that moves a population one step</h2>
+<p>You know from <a class="gl" href="../notes/population-age-structure.html" data-c="age-structure">age structure</a> how to find next year's classes. The young come from the births of all older classes. Every other class comes from the survivors of the class before. A <b><span class="gl" tabindex="0" data-c="leslie-matrix">Leslie matrix</span></b> writes these rates in a square. Columns say where individuals come <i>from</i>. Rows say where they go <i>to</i>.</p>
+<figure id="fig-cycle"  class="eco-figure"><div class="eco-figimg" data-fig="leslie-matrix-life-cycle"><img src="../figures/leslie-matrix-life-cycle.svg" alt="Top: three circles with a small, a medium and a large game bird for classes 0, 1 and 2. Blue arrows with 0.5 and 0.6 lead from each class to the next. Green arrows with 1 and 3 lead back to class 0. An orange loop with 0.5 stays in the oldest class. Bottom: the same numbers in a 3 by 3 matrix, births in the top row, survival below the diagonal and the loop in the lower right corner." width="640" height="534" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> An invented game bird. The arrow from class 1 to class 2 has 0.6, so 0.6 stands in the column "from 1" and the row "to 2". <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<ul>
+<li><b>Top row:</b> daughters that each female adds to class 0 by the next count.</li>
+<li><b>Just below the diagonal:</b> the chance of living to the next class.</li>
+<li><b>Lower right corner:</b> used when the last class is "this age and older", so that its members can stay.</li>
+</ul>
+<p>One detail differs between books. If you count just before breeding, the daughters in the top row must also have lived through their first year. If you count just after, the mothers must have lived until they bred. The rates in this topic have that built in already.</p>
+<div class="worked">
+<p><b>Worked problem: one year ahead.</b> Use the matrix in the figure. There are 60, 20 and 10 females in classes 0, 1 and 2 and older. What will the next count show?</p>
+<p><b>1. Class 0, top row:</b> 0 × 60 + 1 × 20 + 3 × 10 = 50.</p>
+<p><b>2. Class 1, second row:</b> 0.5 × 60 = 30.</p>
+<p><b>3. Class 2 and older, third row:</b> 0.6 × 20 + 0.5 × 10 = 12 + 5 = 17.</p>
+<p><b>4. Total:</b> 50 + 30 + 17 = 97, up from 90. For this year λ = 97/90 = 1.08.</p>
+<p><b>5. Another year:</b> use 50, 30 and 17. Class 0 = 30 + 51 = 81, class 1 = 25, and class 2 and older = 18 + 8.5 = 26.5. The total is 132.5, so λ = 1.37.</p>
+</div>
+
+<h2 id="where-the-present-rates-lead">Where the present rates lead</h2>
+<p>Using the same matrix again and again is a <b><span class="gl" tabindex="0" data-c="population-projection">population projection</span></b>. At first the yearly λ jumps about, because the starting ages are uneven. Then the shares become stable and λ settles. For this bird it settles at 1.28. Any starting numbers end at the same λ and the same shares. The matrix decides, not the start.</p>
+<figure id="fig-settle"  class="eco-figure"><div class="eco-figimg" data-fig="leslie-matrix-lines-settle"><img src="../figures/leslie-matrix-lines-settle.svg" alt="A graph on a log scale of the number of females in three age classes over 12 years. In the first years the lines rise and fall. From about year 6 on they are straight and parallel, with class 0 on top." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Twelve steps with the matrix above. On a log scale, parallel straight lines mean equal growth. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In mathematics the final λ is called the dominant eigenvalue of the matrix, and a computer finds it at once. You can always get close by projecting for many steps and dividing the last total by the one before.</p>
+<p>A projection is a "what if": what if these rates went on? It does not include crowding or bad years.</p>
+
+<h2 id="stages-in-place-of-ages">Stages in place of ages</h2>
+<p>Age is not always known, and size may matter more. A <b><span class="gl" tabindex="0" data-c="stage-matrix">stage-based matrix</span></b> uses stages such as seed, seedling and tree. An individual can stay in a stage for years, so there are numbers on the diagonal too. The turtle model had seven stages.</p>
+<div class="worked">
+<p><b>Worked problem: find λ for two stages.</b> A shrub has seedlings and adults. A seedling becomes an adult with a chance of 0.2 or dies. 90% of adults live each year, and each adult adds 0.5 seedlings. Is the shrub growing?</p>
+<p><b>1. Matrix:</b> top row 0 and 0.5. Second row 0.2 and 0.9.</p>
+<p><b>2. Equation:</b> with stable shares, seedlings × λ = 0.5 × adults, and adults × λ = 0.2 × seedlings + 0.9 × adults. Put the first into the second: λ² − 0.9λ − 0.1 = 0.</p>
+<p><b>3. Solve:</b> <math class="eco-m"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math><wbr><math class="eco-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.9</mn><mo>+</mo><msqrt><mrow><mn>0.81</mn><mo>+</mo><mn>0.40</mn></mrow></msqrt></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.9 + \sqrt{0.81 + 0.40}}{2}</annotation></semantics></math><wbr><math class="eco-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.9</mn><mo>+</mo><mn>1.1</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.9 + 1.1}{2}</annotation></semantics></math><wbr><math class="eco-m"><semantics><mrow><mo form="infix">=</mo><mn>1.00</mn></mrow><annotation encoding="application/x-tex">= 1.00</annotation></semantics></math>.</p>
+<p><b>4. Read it:</b> the shrub just holds. Any loss of adults would start a decline.</p>
+</div>
+
+<h2 id="which-rate-matters-most">Which rate matters most?</h2>
+<p>Raise one rate by a small percent, find λ again, and compare. The percent change in λ for a 1% change in a rate is its <b><span class="gl" tabindex="0" data-c="elasticity-analysis">elasticity</span></b>. (Sensitivity is a relative: the change in λ for a small change of the rate itself, not a percent.)</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Life</th><th>λ usually responds most to</th></tr></thead>
+<tbody>
+<tr><th>Long, late breeding, few young a year (turtles, whales, albatrosses)</th><td>Survival of adults and older juveniles</td></tr>
+<tr><th>Short, early breeding, many young (voles, annual weeds)</th><td>Births and survival of the young</td></tr>
+</tbody>
+</table></div>
+<p>The reason is <b><span class="gl" tabindex="0" data-c="reproductive-value">reproductive value</span></b>: what an individual of a given age can still add to the future, compared with a newborn. It is low at birth, because most newborns never breed. It peaks near the age of first breeding, and it falls in old age. Losing a turtle that is about to breed costs far more than losing an egg.</p>
+<p>The turtle result had consequences. Many large juveniles and adults were drowning in shrimp nets. The United States went on to require turtle excluder devices, openings that let turtles out of the net.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Mixing rows and columns.</b> Column = from. Row = to.</li>
+<li><b>Reading one early step as the λ of the matrix.</b> Wait until it is steady.</li>
+<li><b>Calling a projection a forecast.</b> Rates change.</li>
+<li><b>Guarding the stage with the most deaths by reflex.</b> Look at what moves λ.</li>
+</ul>
+
+    </article>
+    <p class="eco-report-page eco-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:leslie-matrix">Report a problem</button></p>
+    <nav class="tb-chapter-nav eco-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="population-age-structure.html"><span>&larr; Previous topic</span><b>Age structure</b></a><a class="tb-chapter-link next" href="life-history-trade-offs.html"><span>Next topic &rarr;</span><b>Life history trade-offs and offspring number</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/leslie-matrix.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:leslie-matrix">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "classical-processes-s1": {
+   "kind": "quantitative",
+   "title": "A tone and a cold spray",
+   "text": "Forty volunteers heard a soft tone just before a light spray of cold water hit the neck. Later the tone came without any spray. On the next day they heard the tone again. The table gives the percent of volunteers whose skin showed a clear jump in sweating at the tone.",
+   "invented": true,
+   "table": {
+    "caption": "A tone and a cold spray (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Tones so far in this stage",
+     "Percent who responded"
+    ],
+    "rows": [
+     [
+      "Tone, then spray",
+      "2",
+      "20"
+     ],
+     [
+      "Tone, then spray",
+      "6",
+      "55"
+     ],
+     [
+      "Tone, then spray",
+      "10",
+      "80"
+     ],
+     [
+      "Tone alone",
+      "4",
+      "50"
+     ],
+     [
+      "Tone alone",
+      "8",
+      "25"
+     ],
+     [
+      "Tone alone",
+      "12",
+      "10"
+     ],
+     [
+      "Next day, tone alone",
+      "1",
+      "36"
+     ]
+    ]
+   }
+  },
+  "classical-processes-s2": {
+   "kind": "quantitative",
+   "title": "How far does the lesson spread?",
+   "text": "A pigeon in a laboratory learned that a green light was followed by grain, and it began to bob its head at the light. Then the researchers showed other lights, with no grain, and counted the head bobs. Afterward a second phase began: green was still followed by grain, and yellow-green never was.",
+   "invented": true,
+   "table": {
+    "caption": "Head bobs in ten showings (invented data for practice)",
+    "cols": [
+     "Light",
+     "Bobs after phase 1",
+     "Bobs after phase 2"
+    ],
+    "rows": [
+     [
+      "Blue",
+      "6",
+      "2"
+     ],
+     [
+      "Blue-green",
+      "22",
+      "11"
+     ],
+     [
+      "Green (trained)",
+      "40",
+      "42"
+     ],
+     [
+      "Yellow-green",
+      "25",
+      "5"
+     ],
+     [
+      "Yellow",
+      "8",
+      "2"
+     ]
+    ]
+   }
+  },
+  "classical-processes-s3": {
+   "kind": "text",
+   "title": "Watson, Rayner and Albert",
+   "text": "",
+   "source": "Our summary of Watson and Rayner, 1920, and later discussion",
+   "passage": "<p>In 1920 John Watson and Rosalie Rayner published a study of one baby, whom they called Albert B. At about nine months he was shown a white rat and other animals, and he reached for them. At about eleven months the rat was brought out again. When he touched it, a steel bar behind him was struck with a hammer, and he startled and cried. After several pairings he cried and turned away when he saw the rat alone. Some days later he also reacted to a rabbit, a dog and a fur coat, though not to his wooden blocks.</p><p>Watson and Rayner judged the reactions themselves from what they saw. Albert left the hospital before anyone tried to undo the fear. Who he was, and whether he was healthy, is still argued about.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-classical-processes-1",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which stage do the first three rows show?",
+   "stimulus": "classical-processes-s1",
+   "options": [
+    "Spontaneous recovery",
+    "Stimulus generalization",
+    "Acquisition",
+    "Extinction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The response usually grows fast at first and then more slowly.",
+    "options": [
+     "That is the last row, after a night without any trial.",
+     "For that you would need other tones that are similar to this one.",
+     "Right: with each pairing more people respond to the tone.",
+     "That begins when the tone comes without the spray."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-2",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the level reached at the end of the training came back on the next day?",
+   "stimulus": "classical-processes-s1",
+   "why": {
+    "correct": "The training ended at 80%, and the next day 36% responded: $36/80 = 0.45$, or 45% of the earlier level."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the rise from the last tone of the day before. The question compares the next day with the end of the training."
+     },
+     {
+      "value": 44,
+      "why": "You subtracted. The question asks for 36 as a part of 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-3",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row tell us about the twelve tones without a spray?",
+   "stimulus": "classical-processes-s1",
+   "options": [
+    "They taught people to respond to cold water",
+    "They did not wipe out the link",
+    "They were useless, since people responded as before",
+    "They made the volunteers afraid of the laboratory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Extinction seems to be new learning (\"the tone is safe now\") laid over the old, not an eraser.",
+    "options": [
+     "Cold water needs no lesson. It works from the start.",
+     "Right: with no new spray, the response came back in more people than the evening before.",
+     "The response is far below the 80% at the end of the training.",
+     "The measure rises at the tone, and nothing is said about the room."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-4",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tone goes on alone on the second day, twelve more times. What do you expect?",
+   "stimulus": "classical-processes-s1",
+   "options": [
+    "People begin to respond to the spray in a new way",
+    "The response climbs to 80% again and stays there",
+    "The response stays at 36% from now on",
+    "The response fades again, and probably faster"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After several rounds of this, little is left to recover.",
+    "options": [
+     "There is no spray on this day.",
+     "Without the spray, nothing builds it up again.",
+     "A recovered response needs the spray to keep going.",
+     "Right: a recovered response is weak, and it goes out again without the spray."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-5",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the numbers after phase 1 show?",
+   "stimulus": "classical-processes-s2",
+   "options": [
+    "Stimulus discrimination",
+    "Spontaneous recovery",
+    "Stimulus generalization",
+    "Higher-order conditioning"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plotted on a graph, these numbers make a hill with its top at green. It is called a generalization gradient.",
+    "options": [
+     "The bird does tell blue from green, but a good deal of the response has spread to the neighbors.",
+     "No response had been extinguished and rested.",
+     "Right: the closer a color is to green, the more the bird responds.",
+     "No new signal was paired with the green light."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-6",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the response to yellow-green fall from phase 1 to phase 2?",
+   "stimulus": "classical-processes-s2",
+   "why": {
+    "correct": "$(25 - 5)/25 = 0.80$, a fall of 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        25,
+        5
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the drop in bobs. Divide it by the 25 bobs of phase 1."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        25
+       ]
+      },
+      "why": "That is the part that is left. The question asks for the part that is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-7",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did phase 2 teach the pigeon?",
+   "stimulus": "classical-processes-s2",
+   "options": [
+    "To stop responding to the green light",
+    "Which light counts and which does not",
+    "That lights of any color are followed by grain",
+    "To see colors that it could not see in phase 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Animals often see a difference long before it makes a difference to them.",
+    "options": [
+     "The response to green rose from 40 to 42.",
+     "Right: this is stimulus discrimination. The response to green stayed, and its neighbors lost theirs.",
+     "The response to four of the five lights fell.",
+     "It bobbed less at blue than at green in phase 1, so it saw the difference."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-8",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the unconditioned stimulus?",
+   "stimulus": "classical-processes-s3",
+   "options": [
+    "The rabbit and the fur coat",
+    "The crying",
+    "The loud clang of the bar",
+    "The white rat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The learned fear of the rat is an example of a conditioned emotional response.",
+    "options": [
+     "He had never heard the clang with these. His fear had spread to them.",
+     "Crying is what Albert did, so it is a response.",
+     "Right: a sudden loud noise makes babies cry with no learning.",
+     "Albert reached for the rat at first. It became the conditioned stimulus."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-9",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Albert cried at a rabbit but played with his blocks. What does this show?",
+   "stimulus": "classical-processes-s3",
+   "options": [
+    "The fear had been wiped out by then",
+    "He had been taught to fear each furry thing one by one",
+    "He had been frightened by a rabbit before the study",
+    "The fear spread to things that looked like the rat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The blocks matter. They show that he had not simply become a child who cried at everything.",
+    "options": [
+     "He would not have cried at the rabbit in that case.",
+     "Only the rat was paired with the noise.",
+     "He had reached for it two months earlier.",
+     "Right: this is stimulus generalization, and the blocks were too different."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-10",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which is the most serious scientific weakness of the study, leaving ethics aside?",
+   "stimulus": "classical-processes-s3",
+   "options": [
+    "The noise was not loud enough to upset him",
+    "A baby is too young to learn anything by conditioning",
+    "It was published too long ago to be true",
+    "One child was judged by the people who expected the result"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is famous, but it is weak evidence. Later laboratory work, with many people and mild signals, supports the idea far better.",
+    "options": [
+     "He startled and cried at it.",
+     "Babies are conditioned easily, and much earlier than this.",
+     "Age does not make a finding false. Weak methods make it uncertain.",
+     "Right: there was no comparison, no second child, and no judge who did not know what was hoped for."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-11",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cough syrup has made Lin feel sick more than once, so the taste of cherry now turns Lin’s stomach. A new brand of tea with a picture of cherries on the box makes Lin uneasy too, although it has never been tasted. The picture has been linked only with the cherry taste. What is this?",
+   "options": [
+    "Extinction",
+    "Habituation",
+    "Higher-order conditioning",
+    "Spontaneous recovery of an old response"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One conditioned stimulus did the work of an unconditioned one. Links made at second hand are usually weaker.",
+    "options": [
+     "The feeling has grown to cover more, not less.",
+     "That would be a shrinking response to something harmless.",
+     "Right: the taste was already conditioned, and it passed the feeling on to the picture.",
+     "No response had faded and returned."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-12",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rashida got over her fear of a barking dog by visiting it at a training center, week after week, with nothing bad happening. In her own street she meets a barking dog and her heart races again. Which idea fits best?",
+   "options": [
+    "Stimulus discrimination that was learned at the center",
+    "Higher-order conditioning in her own street",
+    "Acquisition",
+    "The renewal effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is learned in extinction seems to be tied to the place. Practice in several places helps it last.",
+    "options": [
+     "Discrimination between dogs is not what changed. The place did.",
+     "No new signal has been paired with the dog.",
+     "Nothing new and bad has happened. An old response is back.",
+     "Right: the fear was extinguished in one place and came back in another."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-13",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under which conditions does a signal usually gain its power fastest? Select all that apply.",
+   "options": [
+    "The event follows the signal nearly each time",
+    "The signal comes well after the event",
+    "The signal comes just before the event",
+    "The signal was heard hundreds of times before with nothing after it"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Order, timing and reliability all matter. Topic 6.6 shows that for some links, such as taste and illness, the gap can be hours.",
+    "options": [
+     "Right: a reliable signal is worth learning.",
+     "A warning that comes too late is of no use, and little is learned.",
+     "Right: then it can serve as a warning.",
+     "A signal that has long meant nothing is slow to gain a meaning."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-14",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What has to happen for extinction to take place?",
+   "options": [
+    "Several months have to pass without the signal",
+    "The learner has to be told that the link is over",
+    "The signal keeps coming without the event that followed it",
+    "The unconditioned stimulus has to become stronger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is also why avoiding a feared thing keeps the fear alive.",
+    "options": [
+     "Waiting changes little. A fear can last for years if the feared thing is avoided.",
+     "Being told may help a person, but it is not the definition, and animals manage without it.",
+     "Right: it takes experience with the signal. Time alone is not enough.",
+     "That would strengthen the response."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-15",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a test, a rat freezes for 24 seconds at a buzzer that was paired with a mild shock, and for 9 seconds at a similar buzzer. After discrimination training the times are 25 and 3 seconds. How many times as long as the freezing at the similar buzzer is the freezing at the trained buzzer after this training? Give one decimal.",
+   "why": {
+    "correct": "$25/3 = 8.3$ times as long. Before, it was $24/9 = 2.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        9
+       ]
+      },
+      "why": "These are the times before the discrimination training."
+     },
+     {
+      "value": 22,
+      "why": "You subtracted. \"How many times as long\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-16",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child who was knocked over by a wave is now afraid of the beach. Which statements describe stimulus generalization? Select all that apply.",
+   "options": [
+    "She is also nervous at the edge of a lake",
+    "She is nervous again on the first day of the next summer",
+    "She is less afraid after ten calm days at the beach",
+    "She fears the sea but is happy in a paddling pool"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Generalization spreads a response to what is similar. Discrimination draws a line.",
+    "options": [
+     "Right: a lake is similar to the sea.",
+     "After calm days and a long break, this is spontaneous recovery.",
+     "This is extinction.",
+     "This is discrimination: the two are treated differently."
+    ]
+   }
+  },
+  {
+   "id": "ips-classical-processes-17",
+   "unit": "learning",
+   "topic": "classical-processes",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Generalization and discrimination pull in opposite directions. Complete the sentences.",
+   "why": {
+    "correct": "Both are useful. The first keeps you safe with little evidence. The second saves you from false alarms."
+   },
+   "specific": {
+    "frame": "A soldier who comes home and jumps at fireworks shows ___. A nurse who reacts to one alarm and ignores a harmless one that sounds almost the same shows ___.",
+    "slots": {
+     "a": {
+      "label": "The soldier",
+      "options": [
+       "stimulus generalization",
+       "stimulus discrimination"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The soldier responds to something similar as if it were the same."
+      }
+     },
+     "b": {
+      "label": "The nurse",
+      "options": [
+       "stimulus discrimination",
+       "stimulus generalization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The nurse responds to two similar sounds in different ways."
+      }
+     }
+    },
+    "model": "The soldier shows stimulus generalization, and the nurse shows stimulus discrimination."
+   }
+  }
+ ]
+}

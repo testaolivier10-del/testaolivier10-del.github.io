@@ -1,0 +1,497 @@
+/* General Chemistry course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/generalchemistry-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed gch-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.gch; docs/generalchemistry-spec.md decision 5, provisional), the
+   same values as body[data-course="generalchemistry"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/generalchemistry-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from gch-math.js), data figures (gch-plot.js), pedigrees
+   (gch-pedigree.js), typed setups and numbers. */
+body.gch{--ctint:#E1F3F5;--cink:#00616F;}
+:root[data-theme="dark"] body.gch{--ctint:rgba(100,205,220,0.12);--cink:#9ADFE9;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.gch-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.gch-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.gch-m mtext{font-family:var(--font-body,inherit);}
+.gch-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (gch-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.gch-plot-wrap{overflow-x:auto;max-width:100%;}
+.gch-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.gch-plot text{fill:var(--ink-2,var(--ink));}
+.gch-plot .gch-plot-axlabel,.gch-plot .gch-plot-label{font-weight:800;fill:var(--ink);}
+.gch-plot-grid line{stroke:var(--line);stroke-width:1;}
+.gch-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.gch-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.gch-plot-curve.is-dashed,.gch-plot-line.is-dashed{stroke-dasharray:6 5;}
+.gch-plot-line{stroke-width:1.8;}
+.gch-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.gch-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.gch-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.gch-plot-pt{stroke-width:2;}
+.gch-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.gch-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.gch-plot-bar.is-box{fill-opacity:.12;}
+.gch-plot-bar.is-shaded{fill-opacity:.6;}
+.gch-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.gch-plot .gch-plot-legend .gch-plot-bar{fill-opacity:.5;}
+.gch-plot text.gch-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.gch-plot .s1{stroke:#00616F;color:#00616F;} .gch-plot .s2{stroke:#0072B2;color:#0072B2;} .gch-plot .s3{stroke:#009E73;color:#009E73;}
+.gch-plot .s4{stroke:#D55E00;color:#D55E00;} .gch-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.gch-plot .gch-plot-pt.s1:not(.is-open){fill:#00616F;} .gch-plot .gch-plot-pt.s2:not(.is-open){fill:#0072B2;} .gch-plot .gch-plot-pt.s3:not(.is-open){fill:#009E73;}
+.gch-plot .gch-plot-pt.s4:not(.is-open){fill:#D55E00;} .gch-plot .gch-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.gch-plot text.s1{fill:#00616F;stroke:none;} .gch-plot text.s2{fill:#0072B2;stroke:none;} .gch-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .gch-plot .s1{stroke:#9ADFE9;color:#9ADFE9;} :root[data-theme="dark"] .gch-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .gch-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .gch-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .gch-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .gch-plot .gch-plot-pt.s1:not(.is-open){fill:#9ADFE9;} :root[data-theme="dark"] .gch-plot .gch-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .gch-plot text.s1{fill:#9ADFE9;} :root[data-theme="dark"] .gch-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .gch-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.gch-plot text.s4,.gch-plot text.s5,:root[data-theme="dark"] .gch-plot text.s1,:root[data-theme="dark"] .gch-plot text.s2,:root[data-theme="dark"] .gch-plot text.s3,:root[data-theme="dark"] .gch-plot text.s4,:root[data-theme="dark"] .gch-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.gch-expr{display:grid;gap:6px;}
+.gch-expr label{font:800 14px var(--font-ui);}
+.gch-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.gch-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.gch-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.gch-expr-lhs{font-size:18px;white-space:nowrap;}
+.gch-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.gch-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.gch-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --gch-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --gch-o2-fill:#F6D2BD;
+  --gch-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --gch-deo2-fill:#C3DDF0;
+  --gch-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --gch-symp-fill:#F1DAE7;
+  --gch-para:#009E73;      /* parasympathetic: bluish green */
+  --gch-para-fill:#C4E8DC;
+  --gch-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --gch-aff-fill:#F8E3B8;
+  --gch-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --gch-eff-fill:#D2EAF8;
+  --gch-hi:#8E3B2E;        /* the high side of a gradient */
+  --gch-hi-fill:#EFD5CF;
+  --gch-lo:#5B6B8C;        /* the low side */
+  --gch-lo-fill:#E1E6F0;
+  --gch-memb:#6B5E3C;      /* membranes */
+  --gch-shape:#5D6B69;     /* neutral structure */
+  --gch-shape-fill:#EEF2F1;
+  --gch-causes:#1F2A28;    /* "causes" arrows */
+  --gch-flows:#1F2A28;     /* "flows to" arrows */
+  --gch-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --gch-o2:#FF9A5C;  --gch-o2-fill:rgba(213,94,0,0.28);
+  --gch-deo2:#6CB8EC; --gch-deo2-fill:rgba(0,114,178,0.30);
+  --gch-symp:#E7A5CA; --gch-symp-fill:rgba(204,121,167,0.26);
+  --gch-para:#4FD1AA; --gch-para-fill:rgba(0,158,115,0.26);
+  --gch-aff:#F3C04F;  --gch-aff-fill:rgba(230,159,0,0.26);
+  --gch-eff:#8FD0F5;  --gch-eff-fill:rgba(86,180,233,0.24);
+  --gch-hi:#F0A08F;   --gch-hi-fill:rgba(142,59,46,0.34);
+  --gch-lo:#AEBBD6;   --gch-lo-fill:rgba(91,107,140,0.30);
+  --gch-memb:#D8C58F;
+  --gch-shape:#B7C4C1; --gch-shape-fill:rgba(183,196,193,0.10);
+  --gch-causes:#E6EEEC; --gch-flows:#E6EEEC;
+  --gch-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.gch-fig svg, svg.gch-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.gch-stim-html svg{max-width:100%;height:auto;}
+.gch-fig .shape{fill:var(--gch-shape-fill);stroke:var(--gch-shape);stroke-width:2;}
+.gch-fig .o2{fill:var(--gch-o2-fill);stroke:var(--gch-o2);stroke-width:2;}
+.gch-fig .deo2{fill:var(--gch-deo2-fill);stroke:var(--gch-deo2);stroke-width:2;}
+.gch-fig .symp{fill:var(--gch-symp-fill);stroke:var(--gch-symp);stroke-width:2;}
+.gch-fig .para{fill:var(--gch-para-fill);stroke:var(--gch-para);stroke-width:2;}
+.gch-fig .aff{fill:var(--gch-aff-fill);stroke:var(--gch-aff);stroke-width:2;}
+.gch-fig .eff{fill:var(--gch-eff-fill);stroke:var(--gch-eff);stroke-width:2;}
+.gch-fig .hi{fill:var(--gch-hi-fill);stroke:var(--gch-hi);stroke-width:2;}
+.gch-fig .lo{fill:var(--gch-lo-fill);stroke:var(--gch-lo);stroke-width:2;}
+.gch-fig .memb{fill:none;stroke:var(--gch-memb);stroke-width:3;}
+.gch-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.gch-fig .line{fill:none !important;}
+.gch-fig .o2.line{stroke:var(--gch-o2);} .gch-fig .deo2.line{stroke:var(--gch-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   gch-core.js, so an author only writes class="causes" or class="flows". */
+.gch-fig .causes{fill:none;stroke:var(--gch-causes);stroke-width:2.5;marker-end:url(#gch-head-causes);}
+.gch-fig .flows{fill:none;stroke:var(--gch-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#gch-head-flows);}
+.gch-fig .o2.flows{stroke:var(--gch-o2);} .gch-fig .deo2.flows{stroke:var(--gch-deo2);}
+.gch-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.gch-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.gch-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#gch-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.gch-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.gch-crumb a{color:var(--muted);text-decoration:none;}
+.gch-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.gch-hero{padding-top:22px;}
+.gch-hero h1{max-width:24ch;}
+.gch-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.gch-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.gch-tag:hover{text-decoration:underline;}
+.gch-part{margin:0 0 30px;max-width:760px;}
+.gch-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.gch-part p,.gch-prose p,.gch-prose li{font-weight:600;line-height:1.7;}
+.gch-hint{color:var(--muted);font-size:14px;}
+.gch-small{color:var(--muted);font:700 14px var(--font-ui);}
+.gch-unbuilt{color:var(--muted);}
+.gch-links{margin:0;padding-left:20px;}
+.gch-links li{margin:4px 0;}
+.gch-plain{margin:6px 0 14px;padding-left:20px;}
+.gch-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.gch-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.gch-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.gch-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.gch-chain .gch-arrow{color:var(--cink);font-weight:900;}
+.gch-chain .gch-cause{font-weight:700;}
+.gch-ideas{margin:0;padding-left:20px;}.gch-ideas li{margin:0 0 10px;}
+.gch-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.gch-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.gch-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.gch-wrong b{color:var(--bad-text, #B3261E);}
+.gch-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.gch-figure{margin:18px 0 24px;}
+.gch-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.gch-credit{display:block;font-size:12px;margin-top:3px;}
+.gch-figimg{position:relative;display:inline-block;max-width:100%;}
+.gch-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .gch-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .gch-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.gch-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.gch-mask span{position:absolute;left:-9999px;}
+.gch-labels-hidden .gch-mask{background:var(--gch-mask);outline:2px solid var(--cink);cursor:pointer;}
+.gch-labels-hidden .gch-mask:focus-visible{outline:3px solid var(--accent);}
+.gch-labels-hidden .gch-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.gch-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.gch-prose{max-width:760px;}
+.gch-prose h2{font-size:26px;margin:34px 0 10px;}
+.gch-prose h3{font-size:18px;margin:24px 0 8px;}
+.gch-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.gch-prose table.compare th,.gch-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.gch-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.gch-prose table.compare tbody th{font-weight:800;}
+.gch-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.gch-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.gch-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.gch-preview{border:2px dashed var(--cink);}
+.gch-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.gch-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.gch-foot{padding:26px 0 40px;}
+.gch-gate{margin:0 0 18px;}.gch-gate .premium-card{margin:0;}.gch-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.gch-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.gch-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.gch-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; gch-lesson.js adds .gch-stepped (one part a step). */
+.gch-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.gch-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.gch-ls-main{min-width:0;}
+.gch-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.gch-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.gch-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.gch-ls-links a:hover,.gch-ls-chips a:hover{color:var(--cink);}
+.gch-ls-prog{display:flex;align-items:center;gap:12px;}
+.gch-ls-prog[hidden]{display:none;}
+.gch-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.gch-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.gch-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.gch-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.gch-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.gch-ls-steps a:hover{background:var(--hover-tint);}
+.gch-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.gch-ls-steps .done a{color:var(--ink);}
+.gch-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.gch-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.gch-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.gch-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.gch-ls-hint:empty{display:none;}
+.gch-ls-hint + .gch-ls-go{margin-left:0;}
+.gch-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.gch-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.gch-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.gch-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.gch-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.gch-ls-hero .eyebrow{color:var(--cink);}
+.gch-ls-hero .gch-tag{background:var(--white);}
+.gch-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.gch-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.gch-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.gch-ls [id],.gch-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.gch-ls [id],.gch-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.gch-stepped .gch-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.gch-ls-card .gch-part{max-width:72ch;}
+.gch-ls-card #figure{max-width:none;}
+.gch-stepped .gch-step{display:none;flex:1;margin:0;}
+.gch-stepped .gch-step.is-on{display:block;}
+.gch-step .gch-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.gch-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.gch-step h2:focus{outline:none;}
+.gch-step-body > :first-child{margin-top:0;}
+.gch-step-body > :last-child{margin-bottom:0;}
+.gch-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.gch-ls-actions[hidden],.gch-ls-actions [hidden]{display:none;}
+.gch-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.gch-ls-back:hover{color:var(--ink);}
+.gch-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.gch-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.gch-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.gch-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.gch-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.gch-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.gch-ls-chips a,.gch-ls-chips .gch-unbuilt,.gch-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.gch-ls-chips details{display:contents;}
+.gch-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.gch-stepped .gch-step.is-on{animation:gch-step-in .25s ease both;}}
+@keyframes gch-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .gch-ls{display:block;}
+  .gch-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .gch-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .gch-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .gch-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .gch-stepped .gch-ls-steps .t{display:none;}
+  .gch-stepped .gch-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.gch-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.gch-stepped .gch-step{display:block;margin:0 0 28px;}.gch-ls-prog,.gch-ls-actions{display:none;}.gch-stepped .gch-ls-steps .t{display:inline;}}
+@media print{.gch-ls{display:block;}.gch-ls-rail,.gch-ls-actions{display:none !important;}.gch-stepped .gch-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (gch-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.gch-qs{display:grid;gap:14px;}
+.gch-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.gch-q-stem{margin:0 0 10px;font-weight:700;}
+.gch-q-n{color:var(--cink);font-weight:900;}
+.gch-opts{margin:0;padding-left:20px;}
+.gch-opt-btns{display:grid;gap:8px;}
+.gch-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.gch-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.gch-opt[aria-disabled="true"]{cursor:default;}
+.gch-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.gch-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.gch-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.gch-opt .gch-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.gch-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.gch-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.gch-q-feedback .gch-verdict{font-weight:900;}
+.gch-q-feedback .ok{color:var(--good-text, #1B7B5B);} .gch-q-feedback .no{color:var(--bad-text, #B3261E);}
+.gch-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.gch-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.gch-order li.pos-ok{border-color:var(--good, #1B7B5B);} .gch-order li.pos-no{border-color:var(--bad, #B3261E);}
+.gch-order .gch-order-text{flex:1;font-weight:700;}
+.gch-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.gch-predict{width:100%;border-collapse:collapse;}
+.gch-predict th,.gch-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.gch-predict .gch-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.gch-predict .gch-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.gch-predict .gch-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.gch-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .gch-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.gch-predict .gch-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.gch-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .gch-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.gch-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.gch-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.gch-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.gch-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.gch-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.gch-filter input,.gch-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .gch-part h2{font-size:20px;}
+}
+@media print{
+  .gch-toggle-labels,.gch-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .gch-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.gch .table-wrap table.compare{display:table;overflow:visible;}
+.gch-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.gch-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.gch-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.gch-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (gch-book.js), so nothing on screen moves. */
+#gch-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.gch-opt,.gch-ls-go,.gch-ls-back,.bk-btn,.gch-check,.gch-dir button,.gch-order button,.gch-num input{min-height:44px;}
+.gch-order button{min-width:44px;}
+.gch-foot .report-btn,.gch-report-page .report-btn{min-height:44px;}
+.gch-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.gch-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.gch-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.gch-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.gch-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.gch-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.gch-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.gch-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.gch-mark.ok::before{content:"\2713  ";}.gch-mark.no::before{content:"\2715  ";}
+.gch-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.gch-predict .gch-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.gch-predict .gch-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.gch-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.gch-set>*,.gch-qs>*{min-width:0;}
+.gch-qs{grid-template-columns:minmax(0,1fr);}
+.gch-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.gch-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.gch-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.gch-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.gch-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.gch-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.gch-data th,table.gch-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.gch-data thead th{background:var(--ctint);color:var(--cink);}
+table.gch-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/generalchemistry-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--gch-s1:#0072B2;--gch-s2:#D55E00;--gch-s3:#009E73;--gch-s4:#CC79A7;--gch-s5:#5E5E5E;}
+:root[data-theme="dark"]{--gch-s1:#6CB8EC;--gch-s2:#FF9A5C;--gch-s3:#4FD1AA;--gch-s4:#E7A5CA;--gch-s5:#C9C9C9;}
+.gch-chart{margin:4px 0;}
+.gch-svg{width:100%;max-width:560px;height:auto;display:block;}
+.gch-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.gch-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.gch-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.gch-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.gch-svg .series{fill:none;stroke-width:2.5;}
+.gch-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.gch-svg .s1{stroke:var(--gch-s1);} .gch-svg .s2{stroke:var(--gch-s2);} .gch-svg .s3{stroke:var(--gch-s3);} .gch-svg .s4{stroke:var(--gch-s4);} .gch-svg .s5{stroke:var(--gch-s5);} .gch-svg .series.s5{stroke-dasharray:7 4;}
+.gch-svg .pt.s1,.gch-svg .bar.s1{fill:var(--gch-s1);} .gch-svg .pt.s2,.gch-svg .bar.s2{fill:var(--gch-s2);} .gch-svg .pt.s3,.gch-svg .bar.s3{fill:var(--gch-s3);} .gch-svg .pt.s4,.gch-svg .bar.s4{fill:var(--gch-s4);} .gch-svg .pt.s5,.gch-svg .bar.s5{fill:var(--gch-s5);}
+.gch-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.gch-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.gch-legend .s1 i{background:var(--gch-s1);} .gch-legend .s2 i{background:var(--gch-s2);} .gch-legend .s3 i{background:var(--gch-s3);} .gch-legend .s4 i{background:var(--gch-s4);} .gch-legend .s5 i{background:var(--gch-s5);}
+.gch-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.gch-num{display:flex;flex-direction:column;gap:6px;}
+.gch-num label{font:800 14px var(--font-ui);}
+.gch-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.gch-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.gch-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.gch-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.gch-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.gch-num input.gch-num-u{width:10ch;}
+.gch-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.gch-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.gch-num-parts li{display:flex;align-items:center;gap:6px;}
+.gch-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.gch-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in gch-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.gch-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.gch-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.gch-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.gch-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.gch-cl-slot .gch-mark{margin-left:0;}
+.gch-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.gch-cl-write label{font:800 14px var(--font-ui);}
+.gch-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in generalchemistry/glossary.html (build-generalchemistry.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.gch-sheet-head h1{margin:6px 0 10px;}
+.gch-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.gch-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.gch-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.gch-sheet-topic h2 span{color:var(--cink);}
+.gch-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.gch-sheet-chain{color:var(--muted);}
+.gch-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.gch-sheet-terms dt{display:inline;font-weight:900;}
+.gch-sheet-terms dt::after{content:": ";}
+.gch-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.gch{background:#fff;color:#000;}
+  .gch-foot .privacy-link,.gch-crumb,.gch-nav-ref .btn-press,.report-btn{display:none !important;}
+  .gch-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .gch-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .gch-sheet-head h1{font-size:16pt;}
+  .gch-set{border-color:#999;}
+}
+@media (max-width:560px){.gch-sheet-grid{grid-template-columns:minmax(0,1fr);}.gch-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-generalchemistry.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.gch-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.gch-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.gch-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.gch-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.gch-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/gch-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.gch-ped{margin:10px 0 4px;}
+.gch-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.gch-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.gch-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.gch-ped-off,.gch-ped-on,.gch-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.gch-ped-line{fill:none;}
+.gch-ped-off{fill:var(--white,#fff);}
+.gch-ped-on,.gch-ped-mark{fill:var(--cink);}
+.gch-ped-mark{stroke:var(--ink);stroke-width:2;}
+.gch-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.gch-ped-svg .gch-ped-gch{font-weight:900;font-size:15px;fill:var(--cink);}
+.gch-ped-svg .gch-ped-label{font-weight:600;font-style:italic;}
+.gch-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.gch-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.gch-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.gch-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.gch-stim-src{margin:6px 0 0;}

@@ -499,6 +499,8 @@
       return to;
     }
     function kidSvg(x, y, h, mood){
+      var rk = window.LevlFx.art.cast({ x: x - h * 0.12, y: y, h: h * 1.12, age: 9, pose: 'write', facing: 1 });
+      if(rk) return '<rect class="cl2-chair" x="' + r1(x - h * 0.34) + '" y="' + r1(y - h * 0.3) + '" width="' + r1(h * 0.36) + '" height="8" rx="3"/><path class="cl2-chairl" fill="none" d="M' + r1(x - h * 0.31) + ' ' + r1(y) + 'V' + r1(y - h * 0.72) + 'M' + r1(x - h * 0.02) + ' ' + r1(y - h * 0.3) + 'V' + r1(y) + '"/>' + rk.svg;
       var hr = h * 0.13, o = [];
       // the chair, the child seated at the desk (side view), an arm on the homework
       o.push('<rect class="cl2-chair" x="' + r1(x - h * 0.3) + '" y="' + r1(y - h * 0.42) + '" width="' + r1(h * 0.34) + '" height="8" rx="3"/><line class="cl2-chairl" x1="' + r1(x - h * 0.27) + '" y1="' + r1(y - h * 0.42) + '" x2="' + r1(x - h * 0.27) + '" y2="' + r1(y) + '"/><line class="cl2-chairl" x1="' + r1(x + h * 0.02) + '" y1="' + r1(y - h * 0.42) + '" x2="' + r1(x + h * 0.02) + '" y2="' + r1(y) + '"/><line class="cl2-chairl" x1="' + r1(x - h * 0.3) + '" y1="' + r1(y - h * 0.42) + '" x2="' + r1(x - h * 0.33) + '" y2="' + r1(y - h * 0.9) + '"/>');

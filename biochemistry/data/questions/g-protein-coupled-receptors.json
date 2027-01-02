@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "g-protein-coupled-receptors-s1": {
+   "kind": "quantitative",
+   "title": "Which part is broken?",
+   "text": "You measure cyclic AMP in four cell lines after three treatments. The hormone acts through a receptor that switches on adenylyl cyclase. GTPγS is a form of GTP that G proteins can bind but cannot break down; it is put into opened cells. Forskolin switches on adenylyl cyclase directly.",
+   "invented": true,
+   "table": {
+    "caption": "Cyclic AMP, as a percent of the parent line (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "Hormone",
+     "GTPγS",
+     "Forskolin"
+    ],
+    "rows": [
+     [
+      "Parent line",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "Line J",
+      "4",
+      "97",
+      "101"
+     ],
+     [
+      "Line K",
+      "5",
+      "6",
+      "96"
+     ],
+     [
+      "Line L",
+      "3",
+      "4",
+      "5"
+     ]
+    ]
+   }
+  },
+  "g-protein-coupled-receptors-s2": {
+   "kind": "quantitative",
+   "title": "A switch with a timer",
+   "text": "In a membrane, the active receptor swaps GDP for GTP on each G protein at a rate constant <i>k</i><sub>on</sub>. The alpha subunit breaks down its own GTP at a rate constant <i>k</i><sub>off</sub>. In the steady state, the share that is on is <i>k</i><sub>on</sub>/(<i>k</i><sub>on</sub> + <i>k</i><sub>off</sub>).",
+   "invented": true,
+   "table": {
+    "caption": "Rate constants for the switch (invented data for practice)",
+    "cols": [
+     "G protein",
+     "<i>k</i><sub>on</sub> (per min)",
+     "<i>k</i><sub>off</sub> (per min)"
+    ],
+    "rows": [
+     [
+      "Unchanged, no hormone",
+      "0.02",
+      "4.0"
+     ],
+     [
+      "Unchanged, with hormone",
+      "1.0",
+      "4.0"
+     ],
+     [
+      "Mutant, no hormone",
+      "0.02",
+      "0.02"
+     ],
+     [
+      "Mutant, with hormone",
+      "1.0",
+      "0.02"
+     ]
+    ]
+   }
+  },
+  "g-protein-coupled-receptors-s3": {
+   "kind": "quantitative",
+   "title": "Making and breaking cyclic AMP",
+   "text": "A cell makes cyclic AMP at a steady rate. Phosphodiesterase removes it at a rate equal to a constant <i>k</i> times its concentration. The level settles where the two rates are equal.",
+   "invented": true,
+   "table": {
+    "caption": "Rates in one cell (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Made (µM per min)",
+     "<i>k</i> (per min)"
+    ],
+    "rows": [
+     [
+      "At rest",
+      "0.30",
+      "1.5"
+     ],
+     [
+      "With hormone",
+      "6.0",
+      "1.5"
+     ],
+     [
+      "With hormone and a phosphodiesterase inhibitor",
+      "6.0",
+      "0.30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-g-protein-coupled-receptors-1",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an active G protein-coupled receptor do to its G protein?",
+   "options": [
+    "It adds a phosphate to the GDP that is held on the alpha subunit",
+    "It breaks down the GTP on the alpha subunit to give GDP",
+    "It makes the alpha subunit let go of GDP, so GTP can bind",
+    "It joins the three subunits together so they can act"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The receptor swaps nucleotides. GDP bound is off, GTP bound is on.",
+    "options": [
+     "The nucleotide is swapped. No phosphate is added to it.",
+     "That is the off step, and the alpha subunit does it itself.",
+     "Right: GTP is far more common in the cell than GDP, so it takes the empty place.",
+     "The subunits start out together. They part when GTP binds."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-2",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part does line J lack?",
+   "stimulus": "g-protein-coupled-receptors-s1",
+   "options": [
+    "A working receptor",
+    "A working G protein",
+    "Working adenylyl cyclase",
+    "ATP to make cyclic AMP from"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Start the pathway further and further down. The broken part lies just before the first treatment that works.",
+    "options": [
+     "Right: the G protein and the cyclase both answer when you start with them.",
+     "GTPγS switches the G protein on, and cyclic AMP rises to 97%.",
+     "Forskolin gives 101%, so the enzyme is fine.",
+     "The other two treatments make plenty of cyclic AMP."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-3",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part does line K lack?",
+   "stimulus": "g-protein-coupled-receptors-s1",
+   "options": [
+    "The receptor for the hormone",
+    "The adenylyl cyclase in the membrane",
+    "The enzyme that breaks down cyclic AMP",
+    "The alpha subunit that switches on the cyclase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "GTPγS acts on the G protein and forskolin acts on the cyclase. Only the first of these fails, so the fault is in the G protein.",
+    "options": [
+     "Then GTPγS would still work, as it does in line J.",
+     "Forskolin acts on that enzyme directly and gives 96%.",
+     "Without that enzyme, cyclic AMP would be higher, not lower.",
+     "Right: forskolin works, but starting from the G protein does not."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-4",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You add working adenylyl cyclase to line L. Which treatments now raise its cyclic AMP, if nothing else was wrong?",
+   "stimulus": "g-protein-coupled-receptors-s1",
+   "options": [
+    "Forskolin, but not the other two",
+    "Hormone, GTPγS and forskolin",
+    "Hormone, but not the other two",
+    "GTPγS and forskolin, but not hormone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One missing part at the end of the path stops the signal wherever you start it.",
+    "options": [
+     "The receptor and G protein are assumed to be fine, so they can now reach the enzyme.",
+     "Right: the missing cyclase explains why all three failed.",
+     "If the whole path from the hormone works, so do the shorter ones.",
+     "That would mean that the receptor is missing too."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-5",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With hormone, what percent of the unchanged G protein is on?",
+   "stimulus": "g-protein-coupled-receptors-s2",
+   "why": {
+    "correct": "$\\frac{1.0}{1.0 + 4.0} = 0.20$, or 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is on divided by off. The share is on divided by the total, 1.0 + 4.0."
+     },
+     {
+      "value": 80,
+      "why": "That is the share that is off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-6",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With no hormone, what percent of the mutant G protein is on?",
+   "stimulus": "g-protein-coupled-receptors-s2",
+   "why": {
+    "correct": "$\\frac{0.02}{0.02 + 0.02} = 50\\%$. The unchanged protein is only 0.5% on without hormone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        {
+         "fn": "add",
+         "args": [
+          0.02,
+          0.02
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.02,
+          4.02
+         ]
+        }
+       ]
+      },
+      "why": "That is the unchanged protein. The mutant breaks down GTP at 0.02 per min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-7",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the mutant change the cell's behavior?",
+   "stimulus": "g-protein-coupled-receptors-s2",
+   "options": [
+    "Cyclic AMP is low even with hormone",
+    "Cyclic AMP is high even without hormone",
+    "The cell needs more hormone to respond",
+    "The hormone binds its receptor less well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The slow GTP breakdown is a timer. Break the timer and the signal does not end.",
+    "options": [
+     "The mutant is 98% on with hormone.",
+     "Right: the switch turns on slowly by itself and hardly ever turns off.",
+     "Half of the switch is already on with none.",
+     "The change is in the G protein, not in the receptor's binding site."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-8",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cholera toxin attaches a group to the alpha subunit that switches on adenylyl cyclase, and stops it from breaking down GTP. In cells that line the gut, cyclic AMP then opens a chloride channel. What follows?",
+   "stimulus": "g-protein-coupled-receptors-s2",
+   "options": [
+    "Chloride enters the cells and the gut dries out",
+    "The cells stop making cyclic AMP within minutes",
+    "The hormone can no longer bind to its receptor",
+    "Chloride leaves the cells and water goes with it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The toxin acts like the mutant in the table: the off step is lost. Replacing water and salts is the main treatment.",
+    "options": [
+     "The open channel lets chloride out into the gut.",
+     "With GTP kept in place, the cyclase stays on.",
+     "The toxin acts on the G protein, inside the cell.",
+     "Right: the lasting signal gives the severe loss of water seen in cholera."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-9",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What level of cyclic AMP does the cell reach with hormone alone, in µM?",
+   "stimulus": "g-protein-coupled-receptors-s3",
+   "why": {
+    "correct": "At the steady level, made = removed: $6.0 = 1.5 \\times [cAMP]$, so $[cAMP] = 4.0$ µM. At rest it is 0.20 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        1.5
+       ]
+      },
+      "why": "Set the rates equal: 6.0 = 1.5 × [cAMP]. That means dividing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-10",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Half of protein kinase A is active at 1.0 µM cyclic AMP, and the Hill coefficient is 1.6. What percent is active with hormone alone?",
+   "stimulus": "g-protein-coupled-receptors-s3",
+   "why": {
+    "correct": "$4.0^{1.6} = 9.2$, and $\\frac{9.2}{1 + 9.2} = 90\\%$. At rest, with 0.20 µM, the same equation gives 7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6,
+          1.5
+         ]
+        },
+        1,
+        1.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the answer for a Hill coefficient of 1: 4/(1 + 4). Raise 4.0 to the power 1.6 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-11",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The hormone is washed away and no new cyclic AMP is made. How long does its level take to fall by half in the cell without the inhibitor, in seconds?",
+   "stimulus": "g-protein-coupled-receptors-s3",
+   "why": {
+    "correct": "For a constant share removed per minute, $t_{1/2} = \\frac{\\ln 2}{k} = \\frac{0.693}{1.5} = 0.46$ min, or 28 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        0.693147,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          0.693147,
+          0.3
+         ]
+        }
+       ]
+      },
+      "why": "That uses k with the inhibitor. Without it, k is 1.5 per min."
+     },
+     {
+      "value": 0.462,
+      "why": "That is in minutes. Multiply by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-12",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the inhibitor do to the size and the length of the signal?",
+   "stimulus": "g-protein-coupled-receptors-s3",
+   "options": [
+    "It makes the signal larger and longer",
+    "It makes the signal larger but shorter",
+    "It makes the signal smaller and longer",
+    "It makes the signal smaller and shorter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocking the off step has the same direction of effect as strengthening the on step, and it also delays the end.",
+    "options": [
+     "Right: the level rises to 20 µM and falls five times more slowly.",
+     "A smaller <i>k</i> means a slower fall.",
+     "Slower removal lets the level climb higher.",
+     "That is what a faster phosphodiesterase would do."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-13",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does cyclic AMP switch on protein kinase A?",
+   "options": [
+    "It binds the active site and takes the place of ATP as phosphate donor",
+    "It adds its own phosphate group to the catalytic subunits of the kinase",
+    "It binds the regulatory subunits, which let go of the catalytic ones",
+    "It carries the kinase to the membrane, where the receptor activates it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The regulatory subunits block the active site. Cyclic AMP removes the block.",
+    "options": [
+     "ATP is still the donor. Cyclic AMP binds other subunits.",
+     "Cyclic AMP acts by binding. It does not give away its phosphate.",
+     "Right: four cyclic AMP molecules bind each complex of two regulatory and two catalytic subunits.",
+     "The receptor does not act on the kinase directly."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-14",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which list puts the steps in order after epinephrine binds a beta receptor?",
+   "options": [
+    "Cyclase makes cAMP, G protein takes GTP, PKA is freed, targets are phosphorylated",
+    "G protein takes GTP, PKA is freed, cyclase makes cAMP, targets are phosphorylated",
+    "G protein takes GTP, cyclase makes cAMP, PKA is freed, targets are phosphorylated",
+    "PKA is freed, G protein takes GTP, targets are phosphorylated, cyclase makes cAMP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say it as a chain: receptor, G protein, cyclase, cyclic AMP, kinase, target.",
+    "options": [
+     "The cyclase is switched on by the G protein, so the G protein comes first.",
+     "PKA is freed by cAMP, so the cyclase has to act first.",
+     "Right: receptor, G protein, enzyme, messenger, kinase, target.",
+     "The kinase is near the end of the path, not at its start."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-15",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Signal X acts through a G protein that slows adenylyl cyclase. A cell gets epinephrine and signal X together. What do you expect, compared with epinephrine alone?",
+   "options": [
+    "Less cyclic AMP",
+    "More cyclic AMP",
+    "The same amount of cyclic AMP",
+    "No binding of epinephrine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adenylyl cyclase adds up \"go\" and \"slow\" messages. That is how one enzyme can weigh several signals.",
+    "options": [
+     "Right: one alpha subunit pushes the enzyme up and the other holds it down.",
+     "Two signals add up only when they push the same way.",
+     "The enzyme answers to both kinds of alpha subunit.",
+     "Signal X uses its own receptor, so epinephrine still binds."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-16",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would make a cyclic AMP signal last longer? Select all that apply.",
+   "options": [
+    "Blocking phosphodiesterase",
+    "Slowing GTP breakdown by the alpha subunit",
+    "Adding more arrestin",
+    "Adding a phosphatase that acts on the target proteins"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "List the off steps: hormone leaves, GTP is broken down, cyclic AMP is broken down, phosphates come off, arrestin blocks the receptor. Slowing any of them makes the signal longer.",
+    "options": [
+     "Right: cyclic AMP is broken down more slowly.",
+     "Right: the cyclase stays on for longer.",
+     "Not right: it blocks the receptor, so the signal ends sooner.",
+     "Not right: it removes the phosphates that PKA added."
+    ]
+   }
+  },
+  {
+   "id": "bch-g-protein-coupled-receptors-17",
+   "unit": "signal-transduction",
+   "topic": "g-protein-coupled-receptors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has been exposed to epinephrine for 20 minutes and now responds weakly. A kinase has phosphorylated its receptors. What happens next to those receptors? Select all that apply.",
+   "options": [
+    "Arrestin binds them, and they no longer reach G proteins",
+    "They break down cyclic AMP themselves",
+    "They take GTP in place of the alpha subunit",
+    "They turn into receptors for another hormone"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Desensitization of these receptors goes in steps: phosphorylation, arrestin, and then often removal from the surface.",
+    "options": [
+     "Right: the phosphates make a landing place for arrestin.",
+     "Not right: that is the job of phosphodiesterase.",
+     "Not right: the receptor swaps the nucleotide on the G protein but does not hold it.",
+     "Not right: their binding site does not change."
+    ]
+   }
+  }
+ ]
+}

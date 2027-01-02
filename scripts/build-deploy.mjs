@@ -10,6 +10,7 @@
 
    Which pages are Premium is decided by scripts/vault/rules.mjs from each
    page's own markup, the same signal the page's lock reads in the browser. */
+import { MORE_FILE } from '../worker/site/more-files.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -117,7 +118,7 @@ https://:project.:account.workers.dev/*
 `;
 
 function main() {
-  const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT }).toString().split('\0').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString().split('\0').filter(Boolean);
   const site = files.filter(published);
   const vaulted = {};
   const counts = {};
@@ -132,7 +133,9 @@ function main() {
     console.log(Object.keys(vaulted).length, 'pages vaulted of', site.length, 'published files');
     return;
   }
-  if (site.length > MAX_FILES) throw new Error(`deploy: ${site.length} files is over the ${MAX_FILES} limit (docs/premium-vault.md, File limit)`);
+  // scripts/split-deploy.mjs moves the MORE_FILE ones to the second static Worker.
+  const kept = site.filter((rel) => !MORE_FILE.test(rel)).length;
+  if (kept > MAX_FILES || site.length - kept > MAX_FILES) throw new Error(`deploy: ${kept} files is over the ${MAX_FILES} limit (docs/premium-vault.md, File limit)`);
 
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const rel of site) {

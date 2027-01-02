@@ -1,0 +1,72 @@
+{
+ "topic": "molar-mass-vant-hoff",
+ "hook": "Hemoglobin is far too large to turn into a gas and weigh. In 1925 Gilbert Adair measured something simpler: how hard its solution pulled in water through a membrane. From that he found a molar mass close to 67,000 g/mol, about four times the smallest value that its iron content allowed.",
+ "prereq": [
+  {
+   "q": "Which formula gives the freezing point depression?",
+   "options": [
+    "Constant × molality",
+    "Constant ÷ molality",
+    "Molarity × RT"
+   ],
+   "correct": 0,
+   "why": "The constant belongs to the solvent.",
+   "review": "boiling-freezing-osmosis"
+  },
+  {
+   "q": "Which ions form when K<sub>2</sub>SO<sub>4</sub> dissolves?",
+   "options": [
+    "2 K<sup>+</sup> and 1 SO<sub>4</sub><sup>2−</sup>",
+    "1 K<sub>2</sub><sup>2+</sup> and 1 SO<sub>4</sub><sup>2−</sup>",
+    "2 K<sup>+</sup>, 1 S and 4 O"
+   ],
+   "correct": 0,
+   "why": "Polyatomic ions stay together.",
+   "review": "electrolytes-solutions"
+  }
+ ],
+ "figure": {
+  "figure": "molar-mass-vant-hoff-particles",
+  "caption": "The same six units. Different numbers of particles."
+ },
+ "chain": [
+  {
+   "cause": "Colligative properties count particles",
+   "effect": "a measured change tells you how many moles of particles there are"
+  },
+  {
+   "cause": "You know the grams you added",
+   "effect": "grams divided by moles gives the molar mass"
+  },
+  {
+   "cause": "A salt splits into ions",
+   "effect": "each formula unit counts as several particles"
+  },
+  {
+   "cause": "Ions with large charges pair up",
+   "effect": "the count is lower than the formula says"
+  }
+ ],
+ "ideas": [
+  "<b>Van 't Hoff factor:</b> <i>i</i> = particles in solution for each formula unit dissolved.",
+  "$\\Delta T_{\\text{f}} = iK_{\\text{f}}m$, $\\Delta T_{\\text{b}} = iK_{\\text{b}}m$, $\\Pi = iMRT$",
+  "<b>Molar mass:</b> change → molality or molarity → moles → grams ÷ moles.",
+  "<i>i</i> is a little below the ideal count, and it drops further for 2+ and 3+ ions.",
+  "For large molecules use osmotic pressure. The other effects are too small to read."
+ ],
+ "misconception": {
+  "wrong": "0.10 m CaCl<sub>2</sub> lowers the freezing point as much as 0.10 m sugar does.",
+  "right": "CaCl<sub>2</sub> gives three ions for each formula unit. The effect is close to three times as large."
+ },
+ "check": [
+  "gch-molar-mass-vant-hoff-1",
+  "gch-molar-mass-vant-hoff-2",
+  "gch-molar-mass-vant-hoff-3",
+  "gch-molar-mass-vant-hoff-6",
+  "gch-molar-mass-vant-hoff-7",
+  "gch-molar-mass-vant-hoff-12",
+  "gch-molar-mass-vant-hoff-13",
+  "gch-molar-mass-vant-hoff-17"
+ ],
+ "summary": "Colligative effects count particles. Multiply by the van 't Hoff factor when a solute splits into ions. Run the equations backward and they turn a measured change into moles, and so into a molar mass."
+}

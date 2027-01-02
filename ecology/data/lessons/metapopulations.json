@@ -1,0 +1,71 @@
+{
+ "topic": "metapopulations",
+ "hook": "In the Åland Islands of Finland, an orange butterfly lives on small dry meadows. Each year about 100 of its populations vanish. Each year about 100 empty meadows get a new one. Of 464 meadows that were in use in 1993, just 5 were in use in each year up to 2010. And yet the butterfly is still there.",
+ "prereq": [
+  {
+   "q": "What puts a very small population at risk, even in good habitat?",
+   "options": [
+    "Chance in births, deaths and sex",
+    "Too much food for each member",
+    "A growth rate that is too high"
+   ],
+   "correct": 0,
+   "why": "In a handful of individuals, single strokes of luck are not averaged out.",
+   "review": "allee-effects-chance"
+  },
+  {
+   "q": "What does it mean that a model is at equilibrium?",
+   "options": [
+    "Gains equal losses, so the value stays put",
+    "Nothing happens any more",
+    "The value has reached its highest point"
+   ],
+   "correct": 0,
+   "why": "Changes go on in both directions and cancel.",
+   "review": "ecological-models"
+  }
+ ],
+ "figure": {
+  "figure": "metapopulations-two-years",
+  "caption": "Eight meadows (invented). The number in use is the same, but not the same meadows."
+ },
+ "chain": [
+  {
+   "cause": "A small population runs into bad luck",
+   "effect": "its patch goes empty: a local extinction"
+  },
+  {
+   "cause": "Some individuals leave other patches",
+   "effect": "one of them finds the empty patch and starts a new population"
+  },
+  {
+   "cause": "Gains and losses of patches balance",
+   "effect": "a steady share of patches is occupied, 1 − <i>e/c</i>"
+  },
+  {
+   "cause": "Patches are destroyed or cut off",
+   "effect": "fewer empty ones are refilled, and the whole set can fade out"
+  }
+ ],
+ "ideas": [
+  "Levins model: <i>dP/dt</i> = <i>cP</i>(1 − <i>P</i>) − <i>eP</i>. It counts patches, not individuals.",
+  "Balance at <i>P</i> = 1 − <i>e/c</i>, if <i>c</i> is larger than <i>e</i>.",
+  "Small patches lose their populations more often. Far patches are refilled more slowly.",
+  "Source: births exceed deaths. Sink: deaths exceed births, and newcomers fill the gap."
+ ],
+ "misconception": {
+  "wrong": "An empty patch is useless, so it can be built over.",
+  "right": "Empty patches are where the next populations start. Take them away and the whole set may be lost."
+ },
+ "check": [
+  "eco-metapopulations-2",
+  "eco-metapopulations-3",
+  "eco-metapopulations-4",
+  "eco-metapopulations-7",
+  "eco-metapopulations-8",
+  "eco-metapopulations-10",
+  "eco-metapopulations-11",
+  "eco-metapopulations-16"
+ ],
+ "summary": "Many species live as a metapopulation: separate patches linked by a few movers. Single populations die out, and empty patches are colonized again. In the Levins model the share of occupied patches settles at 1 − <i>e/c</i>. Losing patches, or the links between them, can end the species while good habitat is still there. Patches also differ. Sources make a surplus, and sinks live on it, so counts alone can mislead."
+}

@@ -1,0 +1,75 @@
+{
+ "topic": "rna-splicing",
+ "hook": "In 1977, two groups paired a virus mRNA with the virus DNA and looked at the pair in an electron microscope. They expected one smooth line. They saw large loops of DNA sticking out. The genes were in pieces, and nobody had seen that coming.",
+ "prereq": [
+  {
+   "q": "What does an RNA nucleotide have that a DNA nucleotide lacks?",
+   "options": [
+    "An OH on the 2′ carbon",
+    "A phosphate on the 5′ carbon",
+    "A sugar with five carbons"
+   ],
+   "correct": 0,
+   "why": "That extra OH does the attack at the branch point.",
+   "review": "nucleic-acid-structure"
+  },
+  {
+   "q": "Where does RNA polymerase II carry its phosphates?",
+   "options": [
+    "On its long tail, the CTD",
+    "On the DNA it is reading",
+    "On the new RNA"
+   ],
+   "correct": 0,
+   "why": "Proteins that finish the RNA ride on that tail.",
+   "review": "eukaryotic-transcription"
+  }
+ ],
+ "figure": {
+  "figure": "rna-splicing-two-steps",
+  "caption": "Two attacks by an OH group. The number of bonds stays the same."
+ },
+ "chain": [
+  {
+   "cause": "The new RNA leaves the polymerase",
+   "effect": "a cap is added when it is 20 to 30 nucleotides long"
+  },
+  {
+   "cause": "U1 pairs with the start of the intron, and U2 with the branch point",
+   "effect": "the spliceosome builds up around the intron"
+  },
+  {
+   "cause": "The branch point A attacks the start of the intron",
+   "effect": "exon 1 comes free, and a lariat forms"
+  },
+  {
+   "cause": "Exon 1 attacks the start of exon 2",
+   "effect": "the exons are joined, and the lariat is released"
+  },
+  {
+   "cause": "Proteins find AAUAAA",
+   "effect": "the RNA is cut there, and about 200 A are added"
+  }
+ ],
+ "ideas": [
+  "Introns begin with <b>GU</b> and end with <b>AG</b>, with a branch point A about 20 to 50 nucleotides before the end.",
+  "Finished mRNA = cap + exons + tail. Introns are not in it, and the tail is not in the gene.",
+  "Small RNAs in the spliceosome find the sites by base pairing and carry out the chemistry.",
+  "Most splicing happens while the RNA is still being copied."
+ ],
+ "misconception": {
+  "wrong": "Exons are the parts that code for protein, and introns are everything else.",
+  "right": "Exons are the parts that stay in the finished RNA. The first and last exons usually hold stretches that are not translated."
+ },
+ "check": [
+  "cel-rna-splicing-1",
+  "cel-rna-splicing-2",
+  "cel-rna-splicing-5",
+  "cel-rna-splicing-6",
+  "cel-rna-splicing-8",
+  "cel-rna-splicing-10",
+  "cel-rna-splicing-12",
+  "cel-rna-splicing-17"
+ ],
+ "summary": "A pre-mRNA gets a cap at its 5′ end, loses its introns and gains a tail at its 3′ end. Splicing takes two attacks: the branch point A on the start of the intron, then exon 1 on exon 2. Small RNAs in the spliceosome find the sites by pairing. The cap and the tail protect the mRNA and help it to be translated."
+}

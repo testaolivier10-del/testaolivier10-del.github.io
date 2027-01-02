@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "clonal-selection-s1": {
+   "kind": "quantitative",
+   "title": "Take out the cells that fit",
+   "text": "Invented data. B cells from a quail that never met protein V run over a bed of beads. Cells that fit what is on the beads stick to them and are held back. The other cells go into quail without B cells of their own, which then get proteins V and W. On day 8 the cells that bind each protein are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Cells per spleen on day 8 (invented data for practice)",
+    "cols": [
+     "The B cells ran over",
+     "Cells that bind V",
+     "Cells that bind W"
+    ],
+    "rows": [
+     [
+      "Plain beads",
+      "15,360",
+      "13,900"
+     ],
+     [
+      "Beads coated with V",
+      "40",
+      "14,100"
+     ],
+     [
+      "Beads coated with W",
+      "15,100",
+      "35"
+     ]
+    ]
+   }
+  },
+  "clonal-selection-s2": {
+   "kind": "quantitative",
+   "title": "Three flocks, one injection",
+   "text": "Invented data. Three groups of geese have different histories. In group 2 the first injection of P, ten weeks ago, gave a peak of 25 units after two weeks. Now each goose gets antigen P. Antibody to P is measured just before and a week later.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody to P in the blood (units) (invented data for practice)",
+    "cols": [
+     "Group and history",
+     "Just before",
+     "A week later"
+    ],
+    "rows": [
+     [
+      "1: no earlier injection",
+      "0",
+      "3"
+     ],
+     [
+      "2: antigen P ten weeks ago",
+      "5",
+      "450"
+     ],
+     [
+      "3: antigen Q ten weeks ago",
+      "0",
+      "3"
+     ]
+    ]
+   }
+  },
+  "clonal-selection-s3": {
+   "kind": "quantitative",
+   "title": "Mixed or separate?",
+   "text": "Invented data. Each of 40 wells gets one B cell. All 40 cells bind either antigen G or antigen H. After a week of growth with the needed signals, the antibody in each well is tested.",
+   "invented": true,
+   "table": {
+    "caption": "What single B cells make (invented data for practice)",
+    "cols": [
+     "Antibody in the well binds",
+     "Wells"
+    ],
+    "rows": [
+     [
+      "G only",
+      "23"
+     ],
+     [
+      "H only",
+      "17"
+     ],
+     [
+      "Both G and H",
+      "0"
+     ],
+     [
+      "Neither",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-clonal-selection-1",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an antigen?",
+   "options": [
+    "A protein that B cells release to block toxins",
+    "Anything a B or T cell receptor can bind",
+    "A microbe that causes disease",
+    "A cell that remembers an infection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antigen is a role. A piece of pollen, a toxin and a transplanted cell can all play it.",
+    "options": [
+     "That is an antibody.",
+     "Right: the word names a target, not a kind of substance.",
+     "That is a pathogen. It carries many antigens, but antigens can be harmless too.",
+     "That is a memory cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-2",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How is an antibody related to the B cell that started the response?",
+   "options": [
+    "It is a piece of the microbe that the B cell swallowed",
+    "It is a receptor that T cells borrow from the B cell",
+    "It is a poison that kills on contact",
+    "It is a free copy of the cell’s own receptor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is how a rare cell can protect the whole body: it sends out its receptor.",
+    "options": [
+     "An antibody is made by the body, from its own genes.",
+     "T cells have their own receptors and do not release them.",
+     "Most antibodies block or mark their target. Other defenses often do the killing.",
+     "Right: so it binds the same antigen as the cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-3",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The donor quail had never met V, yet beads coated with V held back the cells that would have responded to it. What does this show?",
+   "stimulus": "clonal-selection-s1",
+   "options": [
+    "The donor had met V earlier in life",
+    "Protein V makes B cells change their receptor",
+    "Cells that fit V exist before V arrives",
+    "Protein W is the same as protein V"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the heart of clonal selection: diversity first, choice second.",
+    "options": [
+     "The set says that it had not.",
+     "The cells ran past the beads once. If V could reshape any B cell, the cells that passed would respond to V later, and they do not.",
+     "Right: the fit is made first, by chance, and V finds it.",
+     "Each kind of bead takes away the response to its own protein and leaves the other."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-4",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that 15 of the cells that ran over plain beads and settled in the spleen fit V. How many rounds of division take 15 cells to 15,360, if none die?",
+   "stimulus": "clonal-selection-s1",
+   "why": {
+    "correct": "15,360/15 = 1,024 = 2<sup>10</sup>, so 10 rounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      15,
+      15360
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1024,
+      "why": "That is the fold increase. Count how many doublings give 1,024."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-5",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If those rounds were spread evenly over 7 days, after a first day without division, how long did one round take, in hours?",
+   "stimulus": "clonal-selection-s1",
+   "why": {
+    "correct": "7 days is 168 hours, and 168/10 = 16.8 hours for each round. At their peak, real lymphocytes divide two or more times a day, and many cells die as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7,
+        24
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        192,
+        10
+       ]
+      },
+      "why": "You used all 8 days. The first day had no division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-6",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Beads coated with V hardly change the last column. Why does that matter?",
+   "stimulus": "clonal-selection-s1",
+   "options": [
+    "It shows that V holds back just the cells that fit it",
+    "It shows that W is harmless to the quail",
+    "It shows that B cells for W have died",
+    "It shows that the quail have too few B cells of any kind to respond"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without this control, the beads might simply have harmed all the cells.",
+    "options": [
+     "Right: 14,100 cells still bind W, so the other B cells came through and work.",
+     "The count says nothing about harm.",
+     "They are there in large numbers after plain beads and after beads with V.",
+     "The same birds respond well to W."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-7",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the antibody to P a week later in group 2 than in group 1?",
+   "stimulus": "clonal-selection-s2",
+   "why": {
+    "correct": "450/3 = 150 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      450,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        450,
+        5
+       ]
+      },
+      "why": "You compared with the level just before in the same group. Use group 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-8",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Group 3 has had an injection before. Why does it respond like group 1?",
+   "stimulus": "clonal-selection-s2",
+   "options": [
+    "Antigen Q used up its B cells",
+    "This is its primary response to P",
+    "Its memory of Q blocks new responses",
+    "Antigen P is too weak to cause a response"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts is the history with this antigen, not the number of injections.",
+    "options": [
+     "The B cells that fit P are different cells, and Q does not use them up.",
+     "Right: it has never met P, so few cells fit and the start is slow.",
+     "Group 1 has no memory of Q and responds in the same way.",
+     "In group 2 the same antigen gives 450 units."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-9",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ten weeks later group 3 gets P and Q together. What do you predict within a week?",
+   "stimulus": "clonal-selection-s2",
+   "options": [
+    "No antibody to P, since the response to it is over",
+    "About 3 units of antibody to P, as before",
+    "A jump in antibody to Q but not to P",
+    "A jump in antibody to P and also to Q"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each antigen has its own history in the same body.",
+    "options": [
+     "Memory cells remain after a response ends.",
+     "That was the first response. The second is faster and stronger.",
+     "By then the geese have met P as well.",
+     "Right: by then the geese have met both, so memory cells for each exist."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-10",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In group 2 the antibody to P fell from 25 units to 5 before the second injection. What happened?",
+   "stimulus": "clonal-selection-s2",
+   "options": [
+    "The geese lost their memory of P",
+    "Antigen P was injected a second time",
+    "Most plasma cells died and antibody broke down",
+    "The B cells changed their receptor to fit Q"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A response shrinks after its work is done. Memory cells, and some plasma cells, stay.",
+    "options": [
+     "The strong second response shows that memory was there.",
+     "The fall came before that injection.",
+     "Right: when the antigen is gone, most effector cells die, and old antibody is lost.",
+     "This group never got Q, and B cells do not swap one target for another."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-11",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do the wells support?",
+   "stimulus": "clonal-selection-s3",
+   "options": [
+    "One B cell makes one kind of antibody",
+    "Each B cell can make any antibody it needs",
+    "Antigen teaches the B cell which antibody to make",
+    "B cells for G turn into B cells for H"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One cell, one receptor, one antibody. This is why selection works on cells.",
+    "options": [
+     "Right: not one of 40 wells held both.",
+     "Then wells with both kinds would be expected.",
+     "Each cell already bound its antigen at the start.",
+     "A well that began with a G cell gave only G antibody."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-12",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One well began with a cell that binds G. The cell and its descendants went through 10 rounds of division, and none died. How many cells in this well bind G?",
+   "stimulus": "clonal-selection-s3",
+   "why": {
+    "correct": "All descendants keep the receptor of the first cell: 2<sup>10</sup> = 1,024 cells, and each of them binds G."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divide",
+     "args": [
+      1,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "divide",
+       "args": [
+        1,
+        9
+       ]
+      },
+      "why": "That is half of them. Division does not make a cell that binds something else, so count them all."
+     },
+     {
+      "value": 20,
+      "why": "Each round doubles the number. Multiply by 2 ten times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-13",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A culture is started with all 40 cells in one flask, and antigen G is added. What happens to the mix of antibodies?",
+   "stimulus": "clonal-selection-s3",
+   "options": [
+    "It stays at 23 to 17",
+    "It moves toward antibody to H",
+    "It moves toward antibody to G",
+    "Each antibody comes to bind both G and H"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The antigen changes how many cells of each kind there are, not what a cell makes.",
+    "options": [
+     "The antigen favors the cells that fit it.",
+     "H was not added, so nothing selects those cells.",
+     "Right: G picks out the cells that fit it, and they multiply.",
+     "The cells keep their receptors. The numbers of cells change."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-14",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of clonal selection in order.",
+   "options": [
+    "Lymphocytes are made, each with its own receptor",
+    "An antigen binds the few cells that fit",
+    "The chosen cells divide many times",
+    "Descendants become effector cells and memory cells",
+    "Most effector cells die, and memory cells remain"
+   ],
+   "why": {
+    "correct": "Diversity, selection, expansion, action, memory."
+   }
+  },
+  {
+   "id": "imm-clonal-selection-15",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements follow from clonal selection? Select all that apply.",
+   "options": [
+    "An antigen shapes the receptor so that it fits",
+    "All the cells of one clone bind the same antigen",
+    "A lymphocyte carries receptors for many different antigens",
+    "Cells that fit the body’s own molecules can be removed early"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "One receptor per cell explains specificity, memory and tolerance of the self in a single idea.",
+    "options": [
+     "The receptor is there first. This older idea was dropped.",
+     "Right: they descend from one cell and share its receptor.",
+     "Each cell has one kind of receptor in many copies.",
+     "Right: a cell with one fixed receptor can be tested and deleted."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-16",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these cells makes and releases large amounts of antibody? Select all that apply.",
+   "options": [
+    "A cytotoxic T cell",
+    "A naive B cell",
+    "A plasma cell",
+    "A dendritic cell"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Plasma cells give up almost everything else to make antibody.",
+    "options": [
+     "It kills infected cells.",
+     "It carries its receptor on the surface and releases next to nothing.",
+     "Right: it is a B cell’s descendant turned into an antibody factory.",
+     "It shows antigens to T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-clonal-selection-17",
+   "unit": "immune-overview",
+   "topic": "clonal-selection",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A child is vaccinated with a harmless piece of a toxin. Complete the statement.",
+   "why": {
+    "correct": "Target, factory, product."
+   },
+   "specific": {
+    "frame": "The piece of toxin is the ___. The proteins that bind it, released by ___, are the ___.",
+    "slots": {
+     "a": {
+      "label": "Role of the toxin piece",
+      "options": [
+       "antigen",
+       "antibody",
+       "effector cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibodies are made by the child, not given in the vaccine.",
+       "2": "An effector cell is a lymphocyte at work."
+      }
+     },
+     "b": {
+      "label": "Made by",
+      "options": [
+       "plasma cells",
+       "cytotoxic T cells",
+       "mast cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They kill infected cells and release no antibody.",
+       "2": "They store histamine."
+      }
+     },
+     "c": {
+      "label": "What binds",
+      "options": [
+       "antibodies",
+       "antigens",
+       "memory cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An antigen is the target that is bound.",
+       "2": "These are cells, not proteins."
+      }
+     }
+    },
+    "model": "The piece of toxin is the antigen. Plasma cells release the antibodies that bind it."
+   }
+  }
+ ]
+}

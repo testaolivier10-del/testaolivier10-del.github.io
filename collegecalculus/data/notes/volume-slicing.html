@@ -1,0 +1,58 @@
+<p>How much bread is in a loaf? Slice it. Each slice is thin, so its volume is almost the area of its face times its thickness. Add the slices. With thinner and thinner slices the sum becomes exact. That is the whole idea of this page.</p>
+
+<h2>From slices to an integral</h2>
+<p>Put the solid along the $x$-axis, from $x = a$ to $x = b$. Cut it at right angles to the axis. The face that you see at the place $x$ is a <b>cross section of the solid</b>, and we call its area $A(x)$. A slice with the thickness $\Delta x$ has about the volume $A(x)\,\Delta x$. Add up all slices and take the limit:</p>
+<p>$$V = \int_a^b A(x)\,dx$$</p>
+<p>This is <b>volume by slicing</b>. It holds whenever $A$ is a continuous function. The units agree: square meters times meters are cubic meters.</p>
+<div class="worked">
+<p><b>Worked problem: where the one third comes from.</b> A pyramid has a square base with the side 8 and the height 9. Find its volume.</p>
+<p><b>1. Axis:</b> lay the pyramid on its side, with the tip at $x = 0$ and the base at $x = 9$.</p>
+<p><b>2. One slice:</b> at the distance $x$ the slice is a square. Its side grows in step with $x$ and is 8 at $x = 9$. So the side is $\frac{8x}{9}$.</p>
+<p><b>3. Area:</b> $A(x) = \left(\frac{8x}{9}\right)^2 = \frac{64x^2}{81}$.</p>
+<p><b>4. Integrate:</b> $\int_0^9 \frac{64x^2}{81}\,dx = \frac{64}{81} \cdot \frac{9^3}{3} = 192$.</p>
+<p>That is one third of the box $8 \cdot 8 \cdot 9 = 576$. The third comes from the antiderivative of $x^2$. So each pyramid or cone, with a base of any shape, has the volume $\frac{1}{3} \cdot$ base $\cdot$ height.</p>
+</div>
+<figure id="fig-pyr" data-fig="volume-slicing-pyramid"><figcaption>Left: the slice of the pyramid at distance $x$ from the tip. Right: pushing the cards of a stack sideways changes its shape, but not its volume.</figcaption></figure>
+
+<h2>Solids that stand on a region</h2>
+<p>Many solids are described like this: "The <b>base of the solid</b> is this flat region. Slices at right angles to the $x$-axis are squares." Think of a field on which walls stand, one behind the other. You find the volume in three steps.</p>
+<ol>
+<li>Find the length $s$ of the strip on the base. For upright strips it is top minus bottom, as in the area problems.</li>
+<li>Turn $s$ into the area of the slice.</li>
+<li>Integrate.</li>
+</ol>
+<table class="compare">
+<thead><tr><th>Slice that stands on the length $s$</th><th>Area</th></tr></thead>
+<tbody>
+<tr><th>square</th><td>$s^2$</td></tr>
+<tr><th>rectangle with the height $h$</th><td>$s \cdot h$</td></tr>
+<tr><th>half circle, diameter $s$</th><td>$\frac{\pi}{8}s^2$</td></tr>
+<tr><th>triangle with three equal sides</th><td>$\frac{\sqrt{3}}{4}s^2$</td></tr>
+<tr><th>right triangle with equal legs, one leg $s$</th><td>$\frac{1}{2}s^2$</td></tr>
+<tr><th>right triangle with equal legs, longest side $s$</th><td>$\frac{1}{4}s^2$</td></tr>
+</tbody>
+</table>
+<p>You need not learn this table by heart. Draw the slice, mark $s$, and work out the area.</p>
+<figure id="fig-sq" data-fig="volume-slicing-squares"><figcaption>The base lies flat on the ground. The squares stand on it, and their sides follow its edge.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: triangles on a parabola.</b> The base is the region between $y = 1 - x^2$ and the $x$-axis. Slices at right angles to the $x$-axis are triangles with three equal sides. Find the volume.</p>
+<p><b>1. Length:</b> the strip at $x$ goes from 0 up to $1 - x^2$. So $s = 1 - x^2$, for $-1 \le x \le 1$.</p>
+<p><b>2. Area:</b> $A(x) = \frac{\sqrt{3}}{4}(1 - x^2)^2 = \frac{\sqrt{3}}{4}(1 - 2x^2 + x^4)$.</p>
+<p><b>3. Integrate:</b> $\int_{-1}^{1} (1 - 2x^2 + x^4)\,dx = 2 - \frac{4}{3} + \frac{2}{5} = \frac{16}{15}$.</p>
+<p><b>4. Volume:</b> $V = \frac{\sqrt{3}}{4} \cdot \frac{16}{15} = \frac{4\sqrt{3}}{15} \approx 0.46$.</p>
+</div>
+<p>The direction of the cut matters. If the slices stand at right angles to the $y$-axis, the strip on the base lies flat. Its length is right minus left, in terms of $y$, and you integrate with $dy$. The same base with squares in the other direction is a different solid, and usually has a different volume.</p>
+
+<h2>Same areas, same volume</h2>
+<p>The formula uses the areas of the slices and nothing else. So two solids with the same height and the same area at each level have the same volume. This is <b>Cavalieri's principle</b>. A straight stack of cards and a leaning stack hold the same amount of paper. A leaning cylinder has the volume $\pi r^2 h$, where $h$ is the height measured straight up, not along the side.</p>
+
+<h2>When you have measurements instead of a formula</h2>
+<p>A boat, a bone or a lake has no equation. But you can measure the area of a few cross sections. Then add face times thickness, as in a Riemann sum. The midpoint sum is often a good choice. This is how scans are turned into volumes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Integrating the length.</b> $\int s\,dx$ is the area of the base. Square first, then integrate.</li>
+<li><b>Squaring after integrating.</b> $\int s^2\,dx$ is not $\left(\int s\,dx\right)^2$.</li>
+<li><b>Half circles.</b> The length on the base is the diameter, so the radius is $\frac{s}{2}$.</li>
+<li><b>A lost half of the base.</b> For the circle $x^2 + y^2 = r^2$ the strip has the length $2\sqrt{r^2 - x^2}$, above and below the axis.</li>
+</ul>

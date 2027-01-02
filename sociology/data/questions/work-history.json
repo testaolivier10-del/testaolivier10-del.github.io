@@ -1,0 +1,658 @@
+{
+ "stimuli": {
+  "work-history-s1": {
+   "kind": "quantitative",
+   "title": "Farm work in the United States",
+   "text": "The table shows the share of workers employed in farming, with the number of tractors and of horses and mules on farms.",
+   "source": "US Department of Agriculture, The 20th Century Transformation of U.S. Agriculture and Farm Policy (2005)",
+   "table": {
+    "caption": "Farm work in the United States",
+    "cols": [
+     "Year",
+     "Share of workers",
+     "Tractors",
+     "Horses and mules"
+    ],
+    "rows": [
+     [
+      "1930",
+      "21.5%",
+      "0.92 million",
+      "18.7 million"
+     ],
+     [
+      "1945",
+      "16%",
+      "2.4 million",
+      "11.6 million"
+     ],
+     [
+      "1970",
+      "4%",
+      "no figure given",
+      "no figure given"
+     ],
+     [
+      "2000",
+      "1.9%",
+      "no figure given",
+      "no figure given"
+     ]
+    ]
+   }
+  },
+  "work-history-s2": {
+   "kind": "quantitative",
+   "title": "Lamps by the piece, lamps by the line",
+   "text": "In an invented workshop ten workers used to build whole lamps. Then the owner split the job into ten steps, each timed with a stopwatch.",
+   "invented": true,
+   "table": {
+    "caption": "One workshop, two ways to work (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Workers",
+      "10",
+      "10"
+     ],
+     [
+      "Lamps a day, all workers",
+      "40",
+      "90"
+     ],
+     [
+      "Pay for each worker a day",
+      "\\$120",
+      "\\$144"
+     ],
+     [
+      "Workers who quit in a year",
+      "1",
+      "8"
+     ]
+    ]
+   }
+  },
+  "work-history-s3": {
+   "kind": "text",
+   "title": "Three women, one street",
+   "text": "Three women from an invented mill town talk about work. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Edith, 88:</b> ‘The whistle went at six and the whole street walked down together. It was loud and I lost two fingers. But you never had to explain who you were.’<br><b>Carol, 63:</b> ‘They shut the mill in 1984. The looms went to another country. My husband sat in the kitchen for a year. The hall, the choir, the football team, they all went one after the other.’<br><b>Jess, 36:</b> ‘I am at the hospital from Monday to Wednesday and at a hotel desk at weekends. The hospital is good work. I like the patients. I could not tell you the name of my neighbor.’"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-work-history-1",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is deindustrialization?",
+   "options": [
+    "The loss of factory jobs in a place",
+    "The move of craft work from homes into factories",
+    "The use of machines in farming",
+    "The splitting of a job into small tasks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A country can lose factory jobs and still make more goods than before, since each worker makes more.",
+    "options": [
+     "Right: plants close, move away or need fewer hands.",
+     "That is industrialization, some two centuries earlier in Britain.",
+     "That freed people for the factories. It is another change.",
+     "That is division of labor, taken far by scientific management."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-2",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of workers in farming fall from 1930 to 1970?",
+   "stimulus": "work-history-s1",
+   "why": {
+    "correct": "$21.5 - 4 = 17.5$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21.5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        21.5,
+        4
+       ]
+      },
+      "why": "That is the percent change. The question asks for points."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        21.5,
+        16
+       ]
+      },
+      "why": "That is the fall up to 1945."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-3",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the number of horses and mules fall from 1930 to 1945?",
+   "stimulus": "work-history-s1",
+   "why": {
+    "correct": "$\\frac{18.7 - 11.6}{18.7} = \\frac{7.1}{18.7} = 38\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pctChange",
+       "args": [
+        18.7,
+        11.6
+       ]
+      },
+      -1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        18.7,
+        11.6
+       ]
+      },
+      "why": "That is the fall in millions. Divide by the number in 1930."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11.6,
+        18.7
+       ]
+      },
+      "why": "That is the share that was left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-4",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the columns suggest together for 1930 to 1945?",
+   "stimulus": "work-history-s1",
+   "options": [
+    "People stopped eating as much as before",
+    "Machines took over work once done by people and animals",
+    "Farmers sold their tractors to buy horses",
+    "Farm workers were replaced by horses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wars, prices and laws played a part too. Three columns that move together suggest a link and do not prove how it worked.",
+    "options": [
+     "The table has no food in it, and harvests rose in these years.",
+     "Right: tractors rose while the other two fell.",
+     "The numbers move the other way.",
+     "The horses became fewer as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-5",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2000 fewer than 2 in 100 workers farmed. Which conclusion does the table not support?",
+   "stimulus": "work-history-s1",
+   "options": [
+    "That the country grew less food than in 1930",
+    "That most families no longer lived from farm work",
+    "That a worker in 1930 was more likely to farm than one in 2000",
+    "That most of the fall came before 1970"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sector can shrink in workers and grow in output. The same mistake is often made about factories.",
+    "options": [
+     "Right: the table counts workers, and each one produced far more.",
+     "With under 2% of workers this is safe to say.",
+     "21.5% against 1.9% shows it.",
+     "From 21.5% to 4%, and then by about two points more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-6",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the labor cost for one lamp after the change? (Total pay a day, divided by lamps a day.)",
+   "stimulus": "work-history-s2",
+   "why": {
+    "correct": "$\\frac{10 \\times 144}{90} = \\frac{1440}{90} = \\$16$ for each lamp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        144
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          120
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That is the cost before the change."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        144,
+        90
+       ]
+      },
+      "why": "That is the pay of one worker. All ten work on the 90 lamps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-7",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who worked out the idea of timing each step and telling workers how to move?",
+   "stimulus": "work-history-s2",
+   "options": [
+    "Henry Ford, in the welfare state",
+    "Émile Durkheim, in organic solidarity",
+    "Frederick Taylor, in scientific management",
+    "Karl Marx, in class consciousness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Taylor split planning from doing: managers think, workers carry out. He believed that both would gain from the higher output.",
+    "options": [
+     "Ford used moving lines. The welfare state is about public services.",
+     "He asked what binds people who do different jobs.",
+     "Right: he published his method in 1911.",
+     "He criticized the splitting of work. He did not design it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-8",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Output more than doubled and pay rose by a fifth, yet eight of ten quit. How would Marx explain this?",
+   "stimulus": "work-history-s2",
+   "options": [
+    "The workers did not know that they earned more",
+    "The work no longer belonged to those who did it",
+    "The workers needed more time with the stopwatch",
+    "The lamps were of poor quality"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is alienation. Something like it happened at Ford's plant in 1913: so many quit that the company had to hire several people for each job to keep it filled.",
+    "options": [
+     "They did know. Pay was not what troubled them.",
+     "Right: one step, repeated all day, planned by someone else.",
+     "The stopwatch was a part of what they left behind.",
+     "The table says nothing on quality."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-9",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would Taylor reply, going by the table?",
+   "stimulus": "work-history-s2",
+   "options": [
+    "Workers and owner both have more than before",
+    "The old way of working was more satisfying",
+    "Workers should plan the steps for themselves",
+    "The owner should keep the whole gain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The labor cost fell from 30 to 16 dollars a lamp. Whether a fifth more pay is a fair share of that gain is a question on which people differ.",
+    "options": [
+     "Right: pay went up, and the cost of a lamp went down.",
+     "He might even agree. It was not his measure.",
+     "He held the opposite: planning belongs to managers.",
+     "He argued for sharing it through higher pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-10",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Carol says that choir and team disappeared after the mill. Which idea fits best?",
+   "stimulus": "work-history-s3",
+   "options": [
+    "Choirs need looms to practice",
+    "Work had no meaning for people in the town",
+    "Teams close when people grow richer",
+    "A plant holds up more than jobs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Durkheim would add a word: with the shared routine gone and nothing yet in its place, a town can slide into anomie.",
+    "options": [
+     "The link was the people who met at work.",
+     "Edith says the opposite.",
+     "The town had less money and not more.",
+     "Right: ties, clubs and pride hung on it, and they went too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-11",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change of sector do the three lives trace?",
+   "stimulus": "work-history-s3",
+   "options": [
+    "From the primary to the secondary sector",
+    "From the tertiary to the primary sector",
+    "From the secondary to the tertiary sector",
+    "No change, since the three women work for wages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most service work cannot be shipped abroad: a patient has to be washed here. That does not make it well paid.",
+    "options": [
+     "That would be from farm to mill, a step before Edith.",
+     "No one here goes to a farm, a mine or a fishing boat.",
+     "Right: from making cloth to caring for patients and guests.",
+     "The kind of work changed although wages stayed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-12",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should we not conclude from the three voices?",
+   "stimulus": "work-history-s3",
+   "options": [
+    "That a closed plant can change family life",
+    "That factory work was better than service work",
+    "That mill work could be dangerous",
+    "That a person may hold two jobs in a week"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Memory tends to polish the past. Records on wages, injuries and hours would give a fuller picture.",
+    "options": [
+     "Carol's year with her husband in the kitchen shows that it can.",
+     "Right: they show gains and losses on both sides.",
+     "Edith lost two fingers.",
+     "Jess does."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-13",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort three workers by economic sector.",
+   "why": {
+    "correct": "Ask what comes out of the work: something taken from nature, something made, or something done for others."
+   },
+   "specific": {
+    "frame": "A miner works in the ___ sector, a welder in a shipyard in the ___ sector, and a bus driver in the ___ sector.",
+    "slots": {
+     "a": {
+      "label": "The miner",
+      "options": [
+       "primary",
+       "tertiary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is services. The miner takes coal or ore from the ground."
+      }
+     },
+     "b": {
+      "label": "The welder",
+      "options": [
+       "secondary",
+       "primary",
+       "tertiary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That sector takes from nature. The welder makes a ship.",
+       "2": "The welder makes a thing and does not serve a passenger."
+      }
+     },
+     "c": {
+      "label": "The driver",
+      "options": [
+       "tertiary",
+       "secondary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is made on the bus. People are taken from place to place."
+      }
+     }
+    },
+    "model": "A miner works in the primary sector, a welder in a shipyard in the secondary sector, and a bus driver in the tertiary sector."
+   }
+  },
+  {
+   "id": "sgy-work-history-14",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From 2015 to 2025 US factories went from 12.3 to 12.6 million jobs, but from 8.0% to 7.4% of all jobs (Bureau of Labor Statistics). How is this possible?",
+   "options": [
+    "Factories closed and jobs were lost",
+    "One of the two figures has to be a mistake",
+    "Workers in factories were paid less than before",
+    "Other kinds of work grew faster"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Health care added more than four million jobs in the same years. When you read that a sector \"shrinks\", ask whether the number or the share is meant.",
+    "options": [
+     "There were a few more factory jobs in 2025 than in 2015.",
+     "Number and share can move in opposite directions.",
+     "The figures count jobs and not pay.",
+     "Right: the whole grew more than this part."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-15",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1770 a merchant brings wool to forty cottages and fetches the cloth on Saturday. In 1830 their grandchildren work in his mill from six to six. What changed most for the workers?",
+   "options": [
+    "They began to work for a merchant",
+    "They began to make cloth",
+    "They lost control over their hours and pace",
+    "They began to work with other members of their family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work at home followed the task: long days before Saturday, slow Mondays. E. P. Thompson wrote in 1967 how clocks, fines and schools taught people a new sense of time.",
+    "options": [
+     "Their grandparents did so already.",
+     "So did the cottages.",
+     "Right: the bell now set the day.",
+     "Families worked together at home, and in early mills too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-16",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which belong to Fordism? Select all that apply.",
+   "options": [
+    "One model in one color, made by the million",
+    "Small batches that change with each season's fashion",
+    "Pay that lets workers buy what they make",
+    "Tailors who make each coat to measure"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Post-Fordism turned the first point around: many versions, small runs, quick changes, and more workers on short contracts or with suppliers.",
+    "options": [
+     "Right: long runs of a standard product kept costs low.",
+     "Not right: this is what came after it.",
+     "Right: Ford doubled pay to five dollars a day in 1914 for many of his workers.",
+     "Not right: this is craft work, before mass production."
+    ]
+   }
+  },
+  {
+   "id": "sgy-work-history-17",
+   "unit": "economy-work",
+   "topic": "work-history",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After the mill in her town closed, Greta, a skilled weaver of 52, took a job at half the pay. Her son says, \"You should have learned computers.\" Which reply uses the sociological imagination?",
+   "options": [
+    "\"So should 900 others? The whole trade left\"",
+    "\"You are right, I was lazy when I was young\"",
+    "\"The mill owner was a bad person\"",
+    "\"Weaving is an art, and computers are not\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Training may still help Greta. The point is that advice to one person cannot replace the work of a town.",
+    "options": [
+     "Right: her loss is one of hundreds with one cause.",
+     "This takes the blame on herself for a change that hit a whole town.",
+     "One person's character does not explain why mills closed in many towns.",
+     "This compares two kinds of work. It does not look for the cause of her loss."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "checkpoint-inhibitors",
+ "hook": "Until about 2010, a person with melanoma in the lungs or liver lived for less than a year on average. In a trial that began in 2013, more than 4 in 10 people who got two new antibodies were alive ten years later. Neither antibody touches the tumor. Both bind T cells.",
+ "prereq": [
+  {
+   "q": "Which molecules does CTLA-4 take away from CD28?",
+   "options": [
+    "CD80 and CD86",
+    "PD-L1 and PD-L2",
+    "CD3 and CD4"
+   ],
+   "correct": 0,
+   "why": "With less CD28 signal the T cell slows down.",
+   "review": "ctla4-pd1-anergy"
+  },
+  {
+   "q": "Why does a tumor without MHC class I escape CD8 T cells?",
+   "options": [
+    "They have no peptide to read",
+    "They are killed by it",
+    "They lose their granules"
+   ],
+   "correct": 0,
+   "why": "No class I, no peptide on the surface.",
+   "review": "tumor-immune-evasion"
+  }
+ ],
+ "figure": {
+  "figure": "checkpoint-inhibitors-two-places",
+  "caption": "The antibody (purple) sits on the brake."
+ },
+ "chain": [
+  {
+   "cause": "T cells recognize a neoantigen but carry CTLA-4 and PD-1",
+   "effect": "they start weakly or wear out"
+  },
+  {
+   "cause": "An antibody covers CTLA-4",
+   "effect": "CD28 gets its partners back, and more clones start to divide"
+  },
+  {
+   "cause": "An antibody covers PD-1 or PD-L1",
+   "effect": "T cells in the tumor keep their signals and go on killing"
+  },
+  {
+   "cause": "Brakes are off for T cells against healthy tissue as well",
+   "effect": "gut, skin, thyroid or other organs can become inflamed"
+  }
+ ],
+ "ideas": [
+  "Targets: CTLA-4, PD-1, PD-L1 and, since 2022, LAG-3.",
+  "The drugs act on T cells. The T cells act on the tumor.",
+  "More likely to work: T cells inside, PD-L1, many mutations.",
+  "Not enough: no T cells, no neoantigens, no class I.",
+  "Side effects look like autoimmunity and can appear months later."
+ ],
+ "misconception": {
+  "wrong": "Checkpoint inhibitors are a kind of chemotherapy that is easier on the body.",
+  "right": "Chemotherapy harms dividing cells. Checkpoint inhibitors take brakes off T cells. Their side effects are inflammation of healthy organs, and they can be severe."
+ },
+ "check": [
+  "imm-checkpoint-inhibitors-1",
+  "imm-checkpoint-inhibitors-2",
+  "imm-checkpoint-inhibitors-3",
+  "imm-checkpoint-inhibitors-5",
+  "imm-checkpoint-inhibitors-7",
+  "imm-checkpoint-inhibitors-12",
+  "imm-checkpoint-inhibitors-13",
+  "imm-checkpoint-inhibitors-16"
+ ],
+ "summary": "Checkpoint inhibitors are antibodies that block CTLA-4, PD-1, PD-L1 or LAG-3. CTLA-4 blockers mainly widen the start of a T cell response, and PD-1 blockers mainly keep T cells working in the tumor. They help some people for many years. They fail when T cells have nothing to see. Without brakes, T cells can also attack healthy organs."
+}

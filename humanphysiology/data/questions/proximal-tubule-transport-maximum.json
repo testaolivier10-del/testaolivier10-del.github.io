@@ -1,0 +1,790 @@
+{
+ "stimuli": {
+  "proximal-tubule-transport-maximum-s1": {
+   "kind": "quantitative",
+   "title": "A glucose test",
+   "text": "Glucose is dripped into a vein of a volunteer to raise the plasma level step by step. GFR is 110 mL/min all the time. (1 dL is 100 mL.)",
+   "invented": true,
+   "table": {
+    "caption": "Glucose that escapes (invented data for practice)",
+    "cols": [
+     "Plasma glucose (mg/dL)",
+     "Glucose in the urine (mg/min)"
+    ],
+    "rows": [
+     [
+      "100",
+      "0"
+     ],
+     [
+      "200",
+      "6"
+     ],
+     [
+      "300",
+      "40"
+     ],
+     [
+      "400",
+      "115"
+     ],
+     [
+      "600",
+      "330"
+     ]
+    ]
+   }
+  },
+  "proximal-tubule-transport-maximum-s2": {
+   "kind": "quantitative",
+   "title": "Along the proximal tubule",
+   "text": "Fluid is taken with a fine pipette from three points of a proximal tubule. Each number is the concentration in the tubule fluid divided by the concentration in plasma.",
+   "invented": true,
+   "table": {
+    "caption": "Fluid to plasma ratios (invented data for practice)",
+    "cols": [
+     "Point",
+     "Inulin",
+     "Sodium",
+     "Glucose",
+     "Urea"
+    ],
+    "rows": [
+     [
+      "Start",
+      "1.0",
+      "1.0",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "Halfway",
+      "2.0",
+      "1.0",
+      "0.05",
+      "1.3"
+     ],
+     [
+      "End",
+      "3.0",
+      "1.0",
+      "0.01",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "proximal-tubule-transport-maximum-s3": {
+   "kind": "quantitative",
+   "title": "Blocked carriers",
+   "text": "Three groups of invented volunteers each filter 160 g of glucose a day at usual plasma levels.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose lost in a day (invented data for practice)",
+    "cols": [
+     "Group",
+     "Glucose in the urine (g/day)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "0.1"
+     ],
+     [
+      "Drug that blocks SGLT2",
+      "62"
+     ],
+     [
+      "Drug that blocks SGLT1 and SGLT2",
+      "156"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-proximal-tubule-transport-maximum-1",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the fluid at the end of the proximal tubule look like, compared with the filtrate?",
+   "options": [
+    "One third of the volume, at three times the osmolarity",
+    "One third of the volume, at about the same osmolarity",
+    "Two thirds of the volume, at a third of the osmolarity",
+    "The same volume, with the glucose and salt removed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The proximal tubule changes the volume a lot and the osmolarity hardly at all.",
+    "options": [
+     "Water leaves along with the solutes, so the osmolarity does not triple.",
+     "Right: two thirds of the salt and two thirds of the water have gone together.",
+     "Two thirds is what was taken back, and the fluid is not diluted here.",
+     "Water follows the solutes. The wall is very permeable to it."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-2",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much glucose is filtered each minute at a plasma level of 400 mg/dL?",
+   "stimulus": "proximal-tubule-transport-maximum-s1",
+   "why": {
+    "correct": "400 mg/dL = 4.0 mg/mL, and 110 × 4.0 = 440 mg/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "filteredLoad",
+     "args": [
+      110,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mg/min",
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 44000,
+      "why": "A dL is 100 mL, so change to 4.0 mg/mL first."
+     },
+     {
+      "value": 115,
+      "why": "That is what was excreted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-3",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much is reabsorbed each minute at 400 mg/dL?",
+   "stimulus": "proximal-tubule-transport-maximum-s1",
+   "why": {
+    "correct": "440 − 115 = 325 mg/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "filteredLoad",
+       "args": [
+        110,
+        4
+       ]
+      },
+      115
+     ]
+    },
+    "prob": false,
+    "unit": "mg/min",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        440,
+        115
+       ]
+      },
+      "why": "What is in the urine was not taken back. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-4",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the transport maximum for glucose in this person?",
+   "stimulus": "proximal-tubule-transport-maximum-s1",
+   "why": {
+    "correct": "At 600 mg/dL, 660 are filtered and 330 excreted, so 330 mg/min are reabsorbed. At 400 it was 325, so the curve has leveled off."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "filteredLoad",
+       "args": [
+        110,
+        6
+       ]
+      },
+      330
+     ]
+    },
+    "prob": false,
+    "unit": "mg/min",
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 660,
+      "why": "That is the filtered load at 600 mg/dL. Subtract what was excreted."
+     },
+     {
+      "value": 214,
+      "why": "That is the amount reabsorbed at 200 mg/dL, before the carriers are full."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-5",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what plasma level would glucose first appear in the urine if every nephron worked perfectly up to the maximum? Write the setup, then the number in mg/mL.",
+   "stimulus": "proximal-tubule-transport-maximum-s1",
+   "why": {
+    "correct": "The filtered load just equals the maximum: 110 × P = 330, so P = 3.0 mg/mL, or 300 mg/dL."
+   },
+   "setup": {
+    "answer": "330 / 110",
+    "mistakes": [
+     {
+      "expr": "330 * 110",
+      "why": "Filtered load = GFR × P, so solve for P by dividing."
+     },
+     {
+      "expr": "110 / 330",
+      "why": "That is upside down."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       330,
+       110
+      ]
+     },
+     "prob": false,
+     "unit": "mg/mL",
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-6",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucose shows up in the urine at 200 mg/dL, long before that point. Why?",
+   "stimulus": "proximal-tubule-transport-maximum-s1",
+   "options": [
+    "The filter lets more glucose through at higher levels",
+    "The carriers run backward once the plasma level is high",
+    "Some glucose is secreted as soon as the level goes up",
+    "Some nephrons are overloaded sooner than others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rounded bend of the curve is called splay.",
+    "options": [
+     "It passes freely at every level. The load rises in a straight line.",
+     "Glucose still moves into the cells.",
+     "Tubules do not secrete glucose in any real amount.",
+     "Right: nephrons differ in filtration and in the number of carriers. A carrier that is nearly full also misses a few molecules."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-7",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered water has been reabsorbed by the end?",
+   "stimulus": "proximal-tubule-transport-maximum-s2",
+   "why": {
+    "correct": "Inulin stays in the tubule. It is 3.0 times more concentrated, so a third of the water is left and 67% has gone back."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is what is left in the tubule."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the value halfway along."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-8",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two thirds of the sodium has left by the end, and yet its ratio is still 1.0. How can that be?",
+   "stimulus": "proximal-tubule-transport-maximum-s2",
+   "options": [
+    "Two thirds of the water has left with it",
+    "Sodium is secreted again as fast as it is taken up",
+    "Sodium is not reabsorbed until the loop of Henle",
+    "The plasma has lost two thirds of its sodium too"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A ratio tells about concentration. Amount = concentration × volume.",
+    "options": [
+     "Right: water follows through the leaky wall, so the concentration does not change.",
+     "Then the sodium would not have left.",
+     "The proximal tubule takes back more sodium than any other part.",
+     "What is taken back returns to the plasma."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-9",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the filtered urea is still in the tubule at the end?",
+   "stimulus": "proximal-tubule-transport-maximum-s2",
+   "why": {
+    "correct": "A third of the water is left, with 1.5 times the urea concentration: 1.5/3.0 = 0.50, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "The concentration rose, but the volume shrank to a third."
+     },
+     {
+      "value": 33,
+      "why": "That is the share of the water. Urea is 1.5 times more concentrated in it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-10",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement compares glucose and urea correctly?",
+   "stimulus": "proximal-tubule-transport-maximum-s2",
+   "options": [
+    "Both use carriers driven by sodium, and glucose has more of them",
+    "Both leave passively, and urea does so more slowly",
+    "Glucose is pulled in by sodium, and urea leaks out",
+    "Glucose waits until water has left, and urea goes first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Below 1.0 against a gradient: an energy source must be at work.",
+    "options": [
+     "Urea has no such carrier here.",
+     "Glucose is driven into the cells by sodium.",
+     "Right: glucose falls below the plasma level, which takes energy. Urea stays above it and leaks down its gradient.",
+     "Halfway along, glucose is almost gone and most of the urea is still there."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-11",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the filtered glucose is still reabsorbed when SGLT2 is blocked?",
+   "stimulus": "proximal-tubule-transport-maximum-s3",
+   "why": {
+    "correct": "160 − 62 = 98 g go back, and 98/160 = 61%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        160,
+        62
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        62,
+        160
+       ]
+      },
+      "why": "That is the share that is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-12",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "SGLT2 usually takes back about 90% of the glucose. Why is less than 90% lost when it is blocked?",
+   "stimulus": "proximal-tubule-transport-maximum-s3",
+   "options": [
+    "The drug raises GFR, so that more glucose is filtered",
+    "SGLT1, further along, has carriers to spare",
+    "SGLT2 works in reverse and brings glucose back to the tubule",
+    "The liver makes less glucose when some of it is lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A share of the work in health is not the same as a maximum.",
+    "options": [
+     "Each group filters 160 g a day.",
+     "Right: in health little glucose reaches SGLT1, so it works far below its maximum.",
+     "A blocked carrier does not move glucose.",
+     "That would not change what the tubule takes back from 160 g."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-13",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 62 g of glucose stay in the tubule and hold water. How many liters of extra urine is that, if the glucose is in water at 500 mOsm/L? One mole of glucose is 180 g.",
+   "stimulus": "proximal-tubule-transport-maximum-s3",
+   "why": {
+    "correct": "62/180 = 0.344 mol = 344 mOsm. Divided by 500 mOsm/L that is 0.69 L more a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          62,
+          180
+         ]
+        }
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62,
+        500
+       ]
+      },
+      "why": "Change grams to osmoles first: divide by 180 g/mol."
+     },
+     {
+      "value": 344,
+      "why": "That is the number of milliosmoles. Divide by 500 per liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-14",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes back 67% of the filtrate in the proximal tubule. GFR rises from 114 to 132 mL/min, and the fraction stays the same. By how many mL/min does the flow into the loop of Henle rise?",
+   "why": {
+    "correct": "A third is passed on: 0.33 × 18 = 5.9 mL/min. If the tubule took back a fixed volume, the whole 18 would be passed on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.33,
+      {
+       "fn": "sub",
+       "args": [
+        132,
+        114
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That would be so if reabsorption did not rise at all. It rises with the load."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.67,
+        18
+       ]
+      },
+      "why": "That is the extra amount taken back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-15",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of glucose through a proximal tubule cell.",
+   "why": {
+    "correct": "Secondary active entry, passive exit, and one pump behind it all."
+   },
+   "specific": {
+    "frame": "Glucose enters the cell from the tubule ___ with Na<sup>+</sup>. It leaves on the blood side by ___. The process as a whole is driven by the ___ on the blood side.",
+    "slots": {
+     "a": {
+      "label": "Entry",
+      "options": [
+       "on a symporter",
+       "through a channel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No channel for glucose exists here. A channel could not move it uphill either."
+      }
+     },
+     "b": {
+      "label": "Exit",
+      "options": [
+       "facilitated diffusion",
+       "a pump that splits ATP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose is higher in the cell than in the blood, so it runs downhill."
+      }
+     },
+     "c": {
+      "label": "Source",
+      "options": [
+       "sodium-potassium pump",
+       "glucose carrier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That exit is passive. The energy comes from ATP."
+      }
+     }
+    },
+    "model": "Glucose enters the cell from the tubule on a symporter with Na<sup>+</sup>. It leaves on the blood side by facilitated diffusion. The process as a whole is driven by the sodium-potassium pump on the blood side."
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-16",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "In pregnancy GFR rises by about half. Glucose may appear in the urine although plasma glucose is in the usual range. Why?",
+   "options": [
+    "The carriers for glucose vanish during pregnancy",
+    "The baby passes its glucose into the urine of the mother",
+    "The filter becomes leaky for large molecules",
+    "More is filtered, so the carriers fill up sooner"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The load depends on GFR as well as on the plasma level.",
+    "options": [
+     "That is not needed to explain it, and it is not what happens.",
+     "Glucose moves from mother to baby.",
+     "Glucose is small and passes freely at any time.",
+     "Right: threshold = maximum / GFR. A larger GFR lowers it."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-17",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has untreated diabetes and a plasma glucose of 450 mg/dL. What follows? Select all that apply.",
+   "options": [
+    "Glucose is lost in the urine",
+    "The urine volume falls, because sugar draws water into the blood",
+    "The proximal carriers for glucose slow down",
+    "The person gets thirsty from losing water"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Too much load for the carriers: sugar and water are lost together.",
+    "options": [
+     "Right: the filtered load is above the transport maximum.",
+     "Not right: glucose in the tubule holds water there, so more is lost.",
+     "Not right: they run at top speed.",
+     "Right: the extra urine takes water out of the body."
+    ]
+   }
+  },
+  {
+   "id": "hph-proximal-tubule-transport-maximum-18",
+   "unit": "kidney-physiology",
+   "topic": "proximal-tubule-transport-maximum",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about transport maxima is right? Select all that apply.",
+   "options": [
+    "Sodium has a low maximum, so a salty meal ends up in the urine",
+    "A maximum is given as a concentration, such as 200 mg/dL",
+    "Glucose and amino acids each have their own",
+    "A maximum is reached when the cells run out of ATP"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Carriers are countable, so transport has a ceiling.",
+    "options": [
+     "Not right: in the proximal tubule sodium reabsorption is limited by gradient and time and shows no clear maximum.",
+     "Not right: that is a threshold. A maximum is an amount per minute.",
+     "Right: they use different carriers, each with a limited number.",
+     "Not right: it is reached when the carriers are full."
+    ]
+   }
+  }
+ ]
+}

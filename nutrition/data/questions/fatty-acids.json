@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "fatty-acids-s1": {
+   "kind": "quantitative",
+   "title": "Counting hydrogens",
+   "text": "A saturated fatty acid with <i>n</i> carbons has 2<i>n</i> hydrogens. Each double bond takes the place of 2 of them.",
+   "source": "Chemical formulas of the four acids",
+   "table": {
+    "caption": "Four fatty acids found in food",
+    "cols": [
+     "Fatty acid",
+     "Carbons",
+     "Hydrogens"
+    ],
+    "rows": [
+     [
+      "Lauric acid",
+      "12",
+      "24"
+     ],
+     [
+      "Palmitoleic acid",
+      "16",
+      "30"
+     ],
+     [
+      "Stearic acid",
+      "18",
+      "36"
+     ],
+     [
+      "Alpha-linolenic acid",
+      "18",
+      "30"
+     ]
+    ]
+   }
+  },
+  "fatty-acids-s2": {
+   "kind": "quantitative",
+   "title": "Solid or liquid?",
+   "text": "Four pure fats are melted, poured into glass tubes and left for a day at three temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "What the tubes look like (invented data for practice)",
+    "cols": [
+     "Fat",
+     "Saturated (% of its fatty acids)",
+     "Refrigerator, 4 °C",
+     "Room, 21 °C",
+     "Warm hand, 34 °C"
+    ],
+    "rows": [
+     [
+      "K",
+      "62",
+      "solid",
+      "solid",
+      "liquid"
+     ],
+     [
+      "L",
+      "15",
+      "cloudy",
+      "liquid",
+      "liquid"
+     ],
+     [
+      "M",
+      "9",
+      "liquid",
+      "liquid",
+      "liquid"
+     ],
+     [
+      "N",
+      "88",
+      "solid",
+      "solid",
+      "solid"
+     ]
+    ]
+   }
+  },
+  "fatty-acids-s3": {
+   "kind": "quantitative",
+   "title": "Two bottles from a lab",
+   "text": "A lab reports which fatty acids it found in two seed oils.",
+   "invented": true,
+   "table": {
+    "caption": "Share of all fatty acids (invented data for practice)",
+    "cols": [
+     "Fatty acid",
+     "Double bonds",
+     "Oil P (%)",
+     "Oil Q (%)"
+    ],
+    "rows": [
+     [
+      "Palmitic (16 carbons)",
+      "0",
+      "6",
+      "11"
+     ],
+     [
+      "Stearic (18 carbons)",
+      "0",
+      "3",
+      "4"
+     ],
+     [
+      "Oleic (18 carbons)",
+      "1",
+      "62",
+      "24"
+     ],
+     [
+      "Linoleic (18 carbons)",
+      "2",
+      "20",
+      "53"
+     ],
+     [
+      "Alpha-linolenic (18 carbons)",
+      "3",
+      "9",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fatty-acids-1",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a fatty acid saturated?",
+   "options": [
+    "It has dissolved as much water as it can",
+    "It has no double bonds",
+    "It comes from an animal",
+    "It has more than 12 carbons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Saturated means full: full of hydrogen.",
+    "options": [
+     "Fatty acids barely mix with water. The word refers to hydrogen.",
+     "Right: every carbon in the chain holds as much hydrogen as it can.",
+     "Coconut oil is mostly saturated, and it comes from a plant.",
+     "That makes it a long chain, with or without double bonds."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-2",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many double bonds does alpha-linolenic acid have?",
+   "stimulus": "fatty-acids-s1",
+   "why": {
+    "correct": "A saturated chain of 18 carbons has 36 hydrogens. $36 - 30 = 6$ are missing, and $\\frac{6}{2} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        30
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number of missing hydrogens. Each double bond accounts for two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-3",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which acid in the table is monounsaturated?",
+   "stimulus": "fatty-acids-s1",
+   "options": [
+    "Lauric acid",
+    "Stearic acid",
+    "Alpha-linolenic acid",
+    "Palmitoleic acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the hydrogens with twice the carbons.",
+    "options": [
+     "12 carbons and 24 hydrogens: it is full, so it is saturated.",
+     "18 carbons and 36 hydrogens: it is full, so it is saturated.",
+     "Six hydrogens are missing, so it is polyunsaturated.",
+     "Right: 16 carbons could hold 32 hydrogens. Two are missing, so there is one double bond."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-4",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fatty acid in fish oil has 20 carbons and 5 double bonds. How many hydrogens does it have?",
+   "stimulus": "fatty-acids-s1",
+   "why": {
+    "correct": "$2 \\times 20 = 40$, and five double bonds remove $2 \\times 5 = 10$. That leaves 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        20
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "You removed one hydrogen for each double bond. Each one removes two."
+     },
+     {
+      "value": 40,
+      "why": "That is the saturated chain. Now take away two for each double bond."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-5",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A factory adds hydrogen to alpha-linolenic acid until no more goes in. What does it get?",
+   "stimulus": "fatty-acids-s1",
+   "options": [
+    "Stearic acid",
+    "Lauric acid",
+    "Palmitoleic acid",
+    "Two smaller fatty acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Filling the double bonds changes the kind of fatty acid and not its length.",
+    "options": [
+     "Right: still 18 carbons, now with 36 hydrogens and no double bond.",
+     "That chain is shorter. Adding hydrogen does not cut it.",
+     "It has 16 carbons and still has a double bond.",
+     "Cutting a chain is a different reaction."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-6",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern does the table show?",
+   "stimulus": "fatty-acids-s2",
+   "options": [
+    "More saturated fatty acids, lower melting point",
+    "The four fats melt at the same temperature",
+    "More saturated fatty acids, higher melting point",
+    "The share of saturated fatty acids has no link to melting"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Straight chains pack closely, so it takes more warmth to pull them apart.",
+    "options": [
+     "N is the most saturated and stays solid even in a warm hand.",
+     "At 34 °C one is solid, and at 4 °C one is still liquid.",
+     "Right: in the order M, L, K, N, the fats stay solid at higher and higher temperatures.",
+     "The order by saturation and the order by melting are the same here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-7",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook wants a bar that is firm on the shelf and melts on the tongue. Which fat fits?",
+   "stimulus": "fatty-acids-s2",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cocoa butter behaves like this. It is why chocolate melts in the mouth.",
+    "options": [
+     "Right: it is solid at 21 °C and liquid at 34 °C.",
+     "It is already liquid at room temperature.",
+     "It is liquid even in the refrigerator.",
+     "It would stay waxy in the mouth."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-8",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fat L is cloudy at 4 °C and clear again at 21 °C. What happened?",
+   "stimulus": "fatty-acids-s2",
+   "options": [
+    "It spoiled in the cold and recovered",
+    "Some of its fatty acids packed into crystals and then melted",
+    "Its double bonds broke in the cold",
+    "Water froze inside the oil"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Olive oil does this in a cold kitchen. It is harmless.",
+    "options": [
+     "Spoiling does not undo itself on warming.",
+     "Right: the straighter chains go solid first, and the change is reversible.",
+     "Cold does not break them, and the oil came back unchanged.",
+     "The tubes hold pure fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-9",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the fatty acids in oil Q are polyunsaturated?",
+   "stimulus": "fatty-acids-s3",
+   "why": {
+    "correct": "Linoleic (2 double bonds) and alpha-linolenic (3) count: $53 + 8 = 61\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      53,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          24,
+          53
+         ]
+        },
+        8
+       ]
+      },
+      "why": "You counted oleic acid too. It has one double bond, so it is monounsaturated."
+     },
+     {
+      "value": 53,
+      "why": "Alpha-linolenic acid has three double bonds and counts as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-10",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dressing is 3 parts oil P and 1 part oil Q by weight. Write the setup for the percent of saturated fatty acids in the mix. Then give the number.",
+   "stimulus": "fatty-acids-s3",
+   "why": {
+    "correct": "Oil P is $6 + 3 = 9\\%$ saturated and oil Q is $11 + 4 = 15\\%$. Three parts and one part: $\\frac{27 + 15}{4} = 10.5\\%$."
+   },
+   "setup": {
+    "answer": "(3 * 9 + 1 * 15) / 4",
+    "mistakes": [
+     {
+      "expr": "(9 + 15) / 2",
+      "why": "That is a mix of equal parts. Here oil P counts three times."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           9
+          ]
+         },
+         15
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-11",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which oil could be called \"high in monounsaturated fat\"?",
+   "stimulus": "fatty-acids-s3",
+   "options": [
+    "Oil P, for its 62% oleic acid",
+    "Oil Q, for its 53% linoleic acid",
+    "Oil P, for its 9% alpha-linolenic acid",
+    "Oil Q, for its 15% saturated fatty acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at the number of double bonds first, then at the share.",
+    "options": [
+     "Right: oleic acid has one double bond.",
+     "Linoleic acid has two double bonds.",
+     "That acid has three double bonds.",
+     "Saturated fatty acids have no double bond."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-12",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why butter is firm and olive oil flows.",
+   "why": {
+    "correct": "Shape decides packing, and packing decides whether a fat is solid at room temperature."
+   },
+   "specific": {
+    "frame": "Saturated chains are ___, so they pack ___ and melt at a ___ temperature.",
+    "slots": {
+     "a": {
+      "label": "Shape",
+      "options": [
+       "straight",
+       "bent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bend comes from a double bond, and saturated chains have none."
+      }
+     },
+     "b": {
+      "label": "Packing",
+      "options": [
+       "closely",
+       "loosely"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Loose packing is what bent chains do."
+      }
+     },
+     "c": {
+      "label": "Melting",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Closely packed chains need more warmth to come apart."
+      }
+     }
+    },
+    "model": "Saturated chains are straight, so they pack closely and melt at a higher temperature."
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-13",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two saturated fatty acids have 10 and 18 carbons. Which one melts at the lower temperature?",
+   "options": [
+    "The longer one, because it is heavier",
+    "The longer one, because it has more double bonds",
+    "Neither, because both are saturated",
+    "The shorter one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The acid with 10 carbons melts near 32 °C and the one with 18 near 69 °C.",
+    "options": [
+     "More length gives more contact between chains, so it holds together better.",
+     "Both are saturated and have none.",
+     "Length matters as well as double bonds.",
+     "Right: short chains touch along a shorter stretch and come apart more easily."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-14",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An advertisement says: \"Our coconut oil is a plant oil, so it is low in saturated fat.\" What is wrong?",
+   "options": [
+    "Coconut oil is an animal fat",
+    "Plant oils have no fatty acids",
+    "Its source does not tell you its fatty acids",
+    "Plant oils are mostly saturated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Coconut and palm kernel oil are the main exceptions among plant oils.",
+    "options": [
+     "It is pressed from the flesh of the coconut, a plant.",
+     "Every fat and oil is built with fatty acids.",
+     "Right: more than 80% of the fatty acids in coconut oil are saturated.",
+     "Most of them, such as olive and soybean oil, are mostly unsaturated."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-15",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about olive oil and butter are right? Select all that apply.",
+   "options": [
+    "Olive oil has one kind of fatty acid",
+    "Both contain saturated and unsaturated fatty acids",
+    "Butter has about twice the kcal per gram of its fatty acids",
+    "Olive oil is richest in oleic acid"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "We name a fat after its largest share, but none is pure.",
+    "options": [
+     "Not right: every food fat is a mixture. Olive oil has about 14% saturated fatty acids.",
+     "Right: they differ in the shares.",
+     "Not right: a gram of either kind gives about 9 kcal.",
+     "Right: oleic acid makes up about 70% of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-16",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient whose lacteals leak is given a special fat made of fatty acids with 8 and 10 carbons. Why can it help? Select all that apply.",
+   "options": [
+    "These chains are polyunsaturated and stay liquid",
+    "These chains give more kcal per gram than other fats",
+    "These chains can go straight into the blood of the portal vein",
+    "These chains are found in most common foods"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Long chains take the lymph road. Shorter ones dissolve better in water and can take the blood road.",
+    "options": [
+     "Not right: they are saturated. Their length is what matters.",
+     "Not right: they give a little less, about 8 kcal.",
+     "Right: most of them do not need the packages that travel in lymph.",
+     "Not right: coconut oil and milk fat are the main sources."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fatty-acids-17",
+   "unit": "lipids",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab writes a fatty acid as 20:4. What does that tell you?",
+   "options": [
+    "20 hydrogens and 4 carbons",
+    "20 carbons and 4 hydrogens",
+    "20 carbons and 4 double bonds",
+    "20% saturated and 4% unsaturated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With 4 double bonds it has $40 - 8 = 32$ hydrogens.",
+    "options": [
+     "Carbons come first, and a chain needs far more hydrogens than that.",
+     "The second number counts double bonds.",
+     "Right: so it is a long chain and polyunsaturated.",
+     "The numbers describe one molecule and not a mixture."
+    ]
+   }
+  }
+ ]
+}

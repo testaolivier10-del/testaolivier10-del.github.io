@@ -1,0 +1,1053 @@
+{
+ "stimuli": {
+  "calorimetry-s1": {
+   "kind": "quantitative",
+   "title": "What is the energy in an almond?",
+   "text": "A student burns samples in a bomb calorimeter filled with oxygen. The first run uses benzoic acid, which is known to release 26.43 kJ for each gram burned. It calibrates the instrument. The second run burns dried almond.",
+   "invented": true,
+   "table": {
+    "caption": "Two runs in the same calorimeter (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Mass (g)",
+     "Start (°C)",
+     "Highest (°C)"
+    ],
+    "rows": [
+     [
+      "Benzoic acid",
+      "0.985",
+      "23.114",
+      "25.697"
+     ],
+     [
+      "Dried almond",
+      "1.250",
+      "23.082",
+      "26.452"
+     ]
+    ]
+   }
+  },
+  "calorimetry-s2": {
+   "kind": "quantitative",
+   "title": "Zinc in a foam cup",
+   "text": "Extra zinc powder is stirred into 100.0 mL of 0.200 M CuSO<sub>4</sub>. The reaction is Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s). Treat the contents as a solution with a specific heat of 4.18 J/(g °C). The cup, stirrer and thermometer together have a heat capacity of 18.0 J/°C.",
+   "invented": true,
+   "table": {
+    "caption": "Readings from the foam cup (invented data for practice)",
+    "cols": [
+     "Reading",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of cup contents",
+      "102.0 g"
+     ],
+     [
+      "Starting temperature",
+      "21.40 °C"
+     ],
+     [
+      "Highest temperature",
+      "31.05 °C"
+     ]
+    ]
+   }
+  },
+  "calorimetry-s3": {
+   "kind": "quantitative",
+   "title": "Storing heat for the night",
+   "text": "A house can store heat from the day in a heavy material and give it back at night. These are four candidates.",
+   "source": "Rounded handbook values near 25 °C",
+   "table": {
+    "caption": "Four ways to store heat",
+    "cols": [
+     "Material",
+     "Specific heat, J/(g °C)",
+     "Density (g/mL)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "4.18",
+      "1.00"
+     ],
+     [
+      "Concrete",
+      "0.88",
+      "2.40"
+     ],
+     [
+      "Soapstone",
+      "0.98",
+      "2.98"
+     ],
+     [
+      "Iron",
+      "0.45",
+      "7.87"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-calorimetry-1",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the heat capacity of the calorimeter, in kJ/°C?",
+   "stimulus": "calorimetry-s1",
+   "why": {
+    "correct": "The benzoic acid releases $0.985\\ \\text{g} \\times 26.43\\ \\text{kJ/g} = 26.03\\ \\text{kJ}$. The temperature rises $25.697 - 23.114 = 2.583\\ \\text{°C}$. So $C = \\frac{26.03\\ \\text{kJ}}{2.583\\ \\text{°C}} = 10.08\\ \\text{kJ/°C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.985,
+        26.43
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        25.697,
+        23.114
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/°C",
+    "units": [
+     "kJ/K",
+     "kJ/C"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        26.0336,
+        2.583
+       ]
+      },
+      "why": "Heat capacity is heat for each degree, so divide by the change in temperature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-2",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat does the almond release for each gram, in kJ/g?",
+   "stimulus": "calorimetry-s1",
+   "why": {
+    "correct": "$q = 10.08\\ \\text{kJ/°C} \\times 3.370\\ \\text{°C} = 33.97\\ \\text{kJ}$. Then $\\frac{33.97\\ \\text{kJ}}{1.250\\ \\text{g}} = 27.2\\ \\text{kJ/g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.985,
+            26.43
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            25.697,
+            23.114
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          26.452,
+          23.082
+         ]
+        }
+       ]
+      },
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.985,
+            26.43
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            25.697,
+            23.114
+           ]
+          }
+         ]
+        },
+        3.37
+       ]
+      },
+      "why": "That is the heat from the whole sample. Divide by its mass, 1.250 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-3",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From these data, how many food Calories (kcal) are in a 28.0 g handful of dried almonds? (1 kcal = 4.184 kJ)",
+   "stimulus": "calorimetry-s1",
+   "why": {
+    "correct": "$28.0\\ \\text{g} \\times 27.2\\ \\text{kJ/g} = 761\\ \\text{kJ}$, and $\\frac{761\\ \\text{kJ}}{4.184\\ \\text{kJ/kcal}} = 182\\ \\text{kcal}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                0.985,
+                26.43
+               ]
+              },
+              {
+               "fn": "sub",
+               "args": [
+                25.697,
+                23.114
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "sub",
+             "args": [
+              26.452,
+              23.082
+             ]
+            }
+           ]
+          },
+          1.25
+         ]
+        }
+       ]
+      },
+      4.184
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "units": [
+     "Cal",
+     "Calories",
+     "kilocalories"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                0.985,
+                26.43
+               ]
+              },
+              {
+               "fn": "sub",
+               "args": [
+                25.697,
+                23.114
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "sub",
+             "args": [
+              26.452,
+              23.082
+             ]
+            }
+           ]
+          },
+          1.25
+         ]
+        }
+       ]
+      },
+      "why": "That is in kJ. Divide by 4.184 to get kcal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-4",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some of the almond is left as black soot at the end of the run. How does that affect the energy found per gram?",
+   "stimulus": "calorimetry-s1",
+   "options": [
+    "It comes out too high, because the soot keeps the calorimeter warm",
+    "It comes out too low, because not all of the sample burned fully",
+    "It comes out too high, because soot adds to the mass of the sample",
+    "It is not affected, because the calorimeter was calibrated first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Carbon that stays as soot has not released its heat of burning. Labs add extra oxygen to avoid this.",
+    "options": [
+     "The soot is a tiny mass at the same temperature as everything else.",
+     "Right: less heat reaches the water, but the full 1.250 g is still in the denominator.",
+     "The mass was measured before the run, so soot does not change it.",
+     "Calibration gives the heat capacity. It cannot supply heat that was not released."
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-5",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat, in kJ, do the solution and the cup gain together?",
+   "stimulus": "calorimetry-s2",
+   "why": {
+    "correct": "$\\Delta T = 9.65\\ \\text{°C}$. The solution gains $(102.0\\ \\text{g})(4.18\\ \\frac{\\text{J}}{\\text{g °C}})(9.65\\ \\text{°C}) = 4114\\ \\text{J}$. The cup gains $(18.0\\ \\text{J/°C})(9.65\\ \\text{°C}) = 174\\ \\text{J}$. The total is 4288 J, or 4.29 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            102,
+            4.18
+           ]
+          },
+          18
+         ]
+        },
+        9.65
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          102,
+          4.18,
+          9.65
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That leaves out the cup, which warms by 9.65 °C as well."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        102,
+        4.18,
+        9.65
+       ]
+      },
+      "why": "That is in joules and leaves out the cup."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-6",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is Δ<i>H</i> for the reaction, in kJ for each mole of Cu<sup>2+</sup>?",
+   "stimulus": "calorimetry-s2",
+   "why": {
+    "correct": "$n = 0.1000\\ \\text{L} \\times 0.200\\ \\text{M} = 0.0200\\ \\text{mol}$. The reaction lost what the cup gained: $\\Delta H = \\frac{-4.288\\ \\text{kJ}}{0.0200\\ \\text{mol}} = -214\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                102,
+                4.18
+               ]
+              },
+              18
+             ]
+            },
+            9.65
+           ]
+          },
+          1000
+         ]
+        }
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                102,
+                4.18
+               ]
+              },
+              18
+             ]
+            },
+            9.65
+           ]
+          },
+          1000
+         ]
+        },
+        0.02
+       ]
+      },
+      "why": "The cup got warmer, so the reaction gave off heat. Δ<i>H</i> is negative."
+     },
+     {
+      "value": -4.288,
+      "why": "That is for 0.0200 mol. Divide by the moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-7",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The value in reference tables is −218.7 kJ/mol. Which cause fits the small difference?",
+   "stimulus": "calorimetry-s2",
+   "options": [
+    "More zinc was added than the reaction needed",
+    "Some heat escaped to the air before the highest reading",
+    "The heat capacity of the cup was included",
+    "The solution was stirred during the reaction"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The measured size is about 2% low. Heat leaks are the usual reason in a foam cup.",
+    "options": [
+     "Copper ions limit the reaction, so extra zinc does not change the moles.",
+     "Right: lost heat makes the rise in temperature, and so the size of Δ<i>H</i>, too small.",
+     "Including it is right. Leaving it out would make the answer smaller still.",
+     "Stirring evens out the temperature, and any heat it adds would make the size too large."
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-8",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The student repeats the run with 200.0 mL of the same 0.200 M solution. What rise in temperature should they expect?",
+   "stimulus": "calorimetry-s2",
+   "options": [
+    "About the same, a little over 9.65 °C",
+    "About twice as large, close to 19.3 °C",
+    "About half as large, close to 4.8 °C",
+    "Exactly the same, 9.65 °C, because concentration is unchanged"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Δ<i>T</i> is heat over heat capacity. Both double, except for the small part that belongs to the cup.",
+    "options": [
+     "Right: twice the heat warms twice the solution, and the cup now takes a smaller share.",
+     "The heat doubles, but there is also twice as much solution to warm.",
+     "The mass doubles, but so do the moles of copper ions that react.",
+     "Close, but the 18.0 J/°C of the cup does not double, so the rise is slightly larger."
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-9",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 150 kg concrete slab warms from 16.0 °C to 27.0 °C in the sun. How much heat does it store, in kJ?",
+   "stimulus": "calorimetry-s3",
+   "why": {
+    "correct": "$q = mc\\Delta T = (1.50 \\times 10^5\\ \\text{g})(0.88\\ \\frac{\\text{J}}{\\text{g °C}})(11.0\\ \\text{°C}) = 1.45 \\times 10^6\\ \\text{J} = 1.45 \\times 10^3\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      0.88,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        0.88,
+        27
+       ]
+      },
+      "why": "Use the change in temperature, 11.0 °C, not the final temperature."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.15,
+        0.88,
+        11
+       ]
+      },
+      "why": "1 kg is 1000 g. Check the powers of ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-10",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which material stores the most heat in 1 L of space for each degree of warming?",
+   "stimulus": "calorimetry-s3",
+   "options": [
+    "Concrete",
+    "Water",
+    "Soapstone",
+    "Iron"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiply specific heat by density to compare equal volumes.",
+    "options": [
+     "2400 g × 0.88 J/(g °C) is about 2110 J for each degree.",
+     "Right: 1000 g × 4.18 J/(g °C) is 4180 J for each degree.",
+     "2980 g × 0.98 J/(g °C) is about 2920 J for each degree.",
+     "7870 g × 0.45 J/(g °C) is about 3540 J for each degree. Its great density does not quite make up for its low specific heat."
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-11",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 2.00 kg soapstone block at 180.0 °C is lowered into 5.00 kg of water at 18.0 °C in an insulated tub. What temperature do they reach?",
+   "stimulus": "calorimetry-s3",
+   "why": {
+    "correct": "Heat lost equals heat gained: $(2000)(0.98)(180.0 - T) = (5000)(4.18)(T - 18.0)$. So $1960(180.0 - T) = 20900(T - 18.0)$, which gives $T = \\frac{352800 + 376200}{22860} = 31.9\\ \\text{°C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5000,
+          4.18,
+          18
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2000,
+          0.98,
+          180
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5000,
+          4.18
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2000,
+          0.98
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.6,
+    "units": [
+     "C"
+    ],
+    "mistakes": [
+     {
+      "value": 99,
+      "why": "That is the average of the two temperatures. Water has a much larger heat capacity here, so the final value is close to where the water began."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          90000,
+          360000
+         ]
+        },
+        7000
+       ]
+      },
+      "why": "That weights by mass alone. Weight by mass times specific heat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-12",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bomb calorimeter has rigid steel walls. Which quantity does its heat measure directly?",
+   "options": [
+    "Δ<i>H</i>, because the pressure inside stays constant",
+    "Δ<i>H</i>, because burning gives off heat",
+    "Δ<i>U</i>, because no volume change means no work",
+    "The work, because the steel walls hold back the gas"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Constant volume gives Δ<i>U</i>. Constant pressure gives Δ<i>H</i>.",
+    "options": [
+     "The pressure inside changes. The volume is what stays constant.",
+     "Giving off heat does not decide between Δ<i>H</i> and Δ<i>U</i>. The fixed volume does.",
+     "Right: with <i>w</i> = 0, the first law gives Δ<i>U</i> = <i>q</i>.",
+     "Walls that do not move do no work."
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-13",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 42.0 g piece of an alloy at 98.0 °C is dropped into 60.0 g of water at 21.5 °C. Both end at 24.1 °C. Ignore the cup. What is the specific heat of the alloy, in J/(g °C)? (Water: 4.184 J/(g °C))",
+   "why": {
+    "correct": "The water gains $(60.0)(4.184)(2.6) = 653\\ \\text{J}$. The alloy cools by $98.0 - 24.1 = 73.9\\ \\text{°C}$. So $c = \\frac{653\\ \\text{J}}{(42.0\\ \\text{g})(73.9\\ \\text{°C})} = 0.21\\ \\text{J/(g °C)}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        4.184,
+        2.6
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        42,
+        73.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/(g °C)",
+    "rel": 0.04,
+    "units": [
+     "J/g°C",
+     "J/(g K)",
+     "J/gK",
+     "J/(g C)",
+     "J/gC"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          4.184,
+          2.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          42,
+          2.6
+         ]
+        }
+       ]
+      },
+      "why": "The alloy and the water have different temperature changes. The alloy cooled by 73.9 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-14",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Solid naphthalene burns: C<sub>10</sub>H<sub>8</sub>(s) + 12O<sub>2</sub>(g) → 10CO<sub>2</sub>(g) + 4H<sub>2</sub>O(l). A bomb calorimeter gives Δ<i>U</i> = −5151 kJ/mol at 298.15 K. What is Δ<i>H</i>, in kJ/mol? Give four digits. (<i>R</i> = 8.314 J/(mol K))",
+   "why": {
+    "correct": "12 mol of gas becomes 10 mol, so $\\Delta n = -2$. $\\Delta n\\,RT = (-2)(8.314)(298.15) = -4.96\\ \\text{kJ}$. Then $\\Delta H = \\Delta U + \\Delta n\\,RT = -5151 - 4.96 = -5156\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -5151,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          8.314462618,
+          298.15
+         ]
+        },
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 1.5,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": -5146,
+      "why": "The moles of gas fall, so Δ<i>n RT</i> is negative. Add −4.96 kJ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-15",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reaction in a foam cup is exothermic. Which mistakes make the calculated size of Δ<i>H</i> too small? Select all that apply.",
+   "options": [
+    "Reading the thermometer long after the highest temperature",
+    "Leaving the cup's own heat capacity out of the calculation",
+    "Adding extra of the reactant that was already left over",
+    "Recording fewer moles than really reacted"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Follow the error through: <i>q</i> is on top and moles are on the bottom.",
+    "options": [
+     "Right: the cup has cooled by then, so Δ<i>T</i> is too small.",
+     "Right: the heat that warmed the cup is then not counted.",
+     "Not right: that does not change the moles that react or the heat they give.",
+     "Not right: dividing by too few moles makes the size too large."
+    ]
+   }
+  },
+  {
+   "id": "gch-calorimetry-16",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "An 85.0 kg person makes 6.0 × 10<sup>3</sup> kJ of heat in a day of rest. Write the setup for how many °C they would warm if none of it escaped. Use a body specific heat of 3.5 J/(g °C), which is 3.5 kJ/(kg °C). Then give the number.",
+   "why": {
+    "correct": "$\\Delta T = \\frac{q}{mc} = \\frac{6000\\ \\text{kJ}}{(85.0\\ \\text{kg})(3.5\\ \\frac{\\text{kJ}}{\\text{kg °C}})} = 20\\ \\text{°C}$. The body must lose nearly all of its heat to stay near 37 °C."
+   },
+   "setup": {
+    "answer": "6000 / (85.0 * 3.5)",
+    "mistakes": [
+     {
+      "expr": "6000 * 3.5 / 85.0",
+      "why": "Solve <i>q</i> = <i>mc</i>Δ<i>T</i> for Δ<i>T</i>. Both <i>m</i> and <i>c</i> go in the denominator."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6000,
+       {
+        "fn": "mul",
+        "args": [
+         85,
+         3.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°C",
+     "rel": 0.03,
+     "units": [
+      "C"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-calorimetry-17",
+   "unit": "thermochemistry",
+   "topic": "calorimetry",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Equal masses of water and copper at 20 °C are given the same amount of heat. Copper has a specific heat of 0.385 J/(g °C). Complete the statement.",
+   "why": {
+    "correct": "Δ<i>T</i> = <i>q</i>/(<i>mc</i>): a small <i>c</i> gives a large Δ<i>T</i>."
+   },
+   "specific": {
+    "frame": "The ___ ends hotter, because its specific heat is ___. If the two are then pressed together, heat flows from the ___.",
+    "slots": {
+     "a": {
+      "label": "Hotter one",
+      "options": [
+       "copper",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water has the larger specific heat, so it warms less for the same heat."
+      }
+     },
+     "b": {
+      "label": "Specific heat",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A larger specific heat means more joules are needed for each degree."
+      }
+     },
+     "c": {
+      "label": "Direction",
+      "options": [
+       "copper to the water",
+       "water to the copper"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Heat flows from hotter to cooler, and the copper is hotter."
+      }
+     }
+    },
+    "model": "The copper ends hotter, because its specific heat is smaller. If the two are then pressed together, heat flows from the copper to the water."
+   }
+  }
+ ]
+}

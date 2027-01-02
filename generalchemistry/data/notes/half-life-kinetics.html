@@ -1,0 +1,87 @@
+<p>A doctor wants to know when to give the next pill. A farmer wants to know when a weed killer is gone from the soil. Both ask the same first question: how long until half of it is left?</p>
+
+<h2>The idea</h2>
+
+<p>The <b>half-life</b>, <i>t</i><sub>1/2</sub>, is the time it takes for the amount of a reactant to fall to half.</p>
+
+<figure id="fig-f-life-kinetics-caffeine" data-fig="half-life-kinetics-caffeine"><figcaption>100 mg becomes 50, then 25, then 12.5. Each halving takes the same five hours.</figcaption></figure>
+
+<p>Most drugs leave the body in a first order way, and so do many pollutants. For these the half-life does not depend on how much there is. Large cup or small cup, half the caffeine is gone in about 5 h.</p>
+
+<h2>First order: one half-life for the whole run</h2>
+
+<p>Put [A] = ½[A]<sub>0</sub> into the first order law:</p>
+
+<p>$$\ln\left(\frac{[\text{A}]_0}{\frac{1}{2}[\text{A}]_0}\right) = kt_{1/2} \qquad t_{1/2} = \frac{\ln 2}{k} = \frac{0.693}{k}$$</p>
+
+<p>The starting amount cancels. That is why the half-life is constant. After <i>n</i> half-lives the fraction left is (1/2)<sup>n</sup>:</p>
+
+<table class="compare">
+<thead><tr><th>Half-lives</th><th>Fraction left</th><th>Percent left</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>1/2</td><td>50%</td></tr>
+<tr><th>2</th><td>1/4</td><td>25%</td></tr>
+<tr><th>3</th><td>1/8</td><td>12.5%</td></tr>
+<tr><th>5</th><td>1/32</td><td>3.1%</td></tr>
+<tr><th>7</th><td>1/128</td><td>0.8%</td></tr>
+<tr><th>10</th><td>1/1024</td><td>0.1%</td></tr>
+</tbody>
+</table>
+
+<div class="worked">
+<p><b>Worked problem: a painkiller.</b> A painkiller has a half-life of 2.5 h. A person takes 400 mg. How much is left after 9.0 h?</p>
+<p><b>1. Estimate.</b> 9.0 h is between 3 and 4 half-lives, so the answer is between 50 and 25 mg.</p>
+<p><b>2. Rate constant.</b> $k = \frac{0.693}{2.5 \text{ h}} = 0.277 \text{ h}^{-1}$</p>
+<p><b>3. Amount.</b> $400 \text{ mg} \times e^{-0.277 \times 9.0} = 33 \text{ mg}$</p>
+<p><b>4. Shortcut.</b> The number of half-lives is $\frac{9.0}{2.5} = 3.6$, and (1/2)<sup>3.6</sup> = 0.082. This gives 33 mg too.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: working backward.</b> In a lake, 15% of a pollutant is left after 45 days. The loss is first order. What is the half-life?</p>
+<p><b>1. Rate constant.</b> $k = \frac{\ln\left(\frac{100}{15}\right)}{45} = 0.0422$ day<sup>−1</sup></p>
+<p><b>2. Half-life.</b> $\frac{0.693}{0.0422} = 16.4$ days</p>
+<p><b>3. Check.</b> 45 days is 2.7 half-lives. Two leave 25% and three leave 12.5%, and 15% is between them.</p>
+</div>
+
+<h2>How long until it is gone?</h2>
+
+<p>A first order reactant never quite reaches zero on paper, since each half-life takes only half of what is left. In practice you choose a level that is low enough. After five half-lives about 3% is left. After ten, about one part in a thousand is left. A common rule in medicine is that a drug is as good as gone after five half-lives. For caffeine in most adults that is about a day.</p>
+
+<p>This is also why two samples of different size take different times to reach the same safe level. A field sprayed with twice the dose needs exactly one more half-life to get there, not twice the time.</p>
+
+<h2>Other orders</h2>
+
+<p>For the other orders the starting concentration does not cancel.</p>
+
+<p>$$\text{zero: } t_{1/2} = \frac{[\text{A}]_0}{2k} \qquad \text{second: } t_{1/2} = \frac{1}{k[\text{A}]_0}$$</p>
+
+<figure id="fig-alf-life-kinetics-orders" data-fig="half-life-kinetics-orders"><figcaption>Shorter, equal or longer: the pattern of half-lives tells you the order.</figcaption></figure>
+
+<ul>
+<li><b>Zero order:</b> each half-life is half as long as the one before.</li>
+<li><b>First order:</b> all are the same.</li>
+<li><b>Second order:</b> each is twice as long as the one before.</li>
+</ul>
+
+<p>This is a quick test of data. Find the time for the first halving and for the second, and compare.</p>
+
+<div class="worked">
+<p><b>Worked problem: which order?.</b> [A] is 0.600 M at the start, 0.300 M at 12 min and 0.150 M at 36 min. What are the order and <i>k</i>?</p>
+<p><b>1. Half-lives.</b> The first takes 12 min. The second takes $36 - 12 = 24$ min.</p>
+<p><b>2. Order.</b> The second is twice as long, so the reaction is second order.</p>
+<p><b>3. Rate constant.</b> $k = \frac{1}{12 \times 0.600} = 0.139$ M<sup>−1</sup> min<sup>−1</sup></p>
+</div>
+
+<h2>Doses that add up</h2>
+
+<p>Take a pill every half-life. Just before each new dose, half of what was there has gone. At first the level climbs. Then it settles, because the more there is, the more is lost between doses. It settles where the loss between doses equals one dose. This takes about five half-lives, which is why some medicines need days to reach their full effect.</p>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Halving the starting amount each time.</b> Halve what is left.</li>
+<li><b>Using 0.693/<i>k</i> for any order.</b> It is only for first order.</li>
+<li><b>Counting half-lives in whole numbers</b> when the time is not a multiple. Use the log, or a power that is not whole.</li>
+<li><b>Mixing up left and reacted.</b> After three half-lives 12.5% is left and 87.5% has reacted.</li>
+<li><b>Forgetting units.</b> If <i>k</i> is per hour, the half-life is in hours.</li>
+</ul>

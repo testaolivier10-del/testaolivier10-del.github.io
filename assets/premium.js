@@ -85,7 +85,7 @@
         'Your progress, XP, streak and weak topics',
       ],
       premium: [
-        'The full 2,093-question bank, unlimited', // count:nremt
+        'The full 2,113-question bank, unlimited', // count:nremt
         'Unlimited timed and adaptive exams',
         'Unlimited missed-question review and spaced repetition',
         'Readiness score and domain breakdowns',
@@ -122,7 +122,7 @@
       ],
       premium: [
         'Every interactive lesson and mechanism walkthrough',
-        'The full 3,675-question bank, unlimited practice and review', // count:ochem
+        'The full 3,698-question bank, unlimited practice and review', // count:ochem
         'Unlimited exams',
         'Mastery dashboard and gap detection',
         'All nine interactive tools',
@@ -156,7 +156,7 @@
       ],
       premium: [
         'Every interactive lesson',
-        'The full 3,321-question bank, unlimited practice and review', // count:anp
+        'The full 3,336-question bank, unlimited practice and review', // count:anp
         'Unlimited exams',
         'All the interactive tools, including the lab practical',
         'Detailed dashboard analytics',
@@ -712,6 +712,228 @@
         'The notes page for every topic, the glossary and the flashcards',
         'The first two chapters, fully interactive',
         '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    biochemistry: {
+      name: 'Biochemistry',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/biochemistry-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['water-ph-buffers', 'amino-acids-peptides'],
+      passes: [
+        { id: 'biochemistry-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'biochemistry-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    microbiology: {
+      name: 'Microbiology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/microbiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['microbial-world', 'prokaryotic-cells'],
+      passes: [
+        { id: 'microbiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'microbiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    cellbiology: {
+      name: 'Cell and Molecular Biology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/cellbiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['cells-and-methods', 'molecules-of-cells'],
+      passes: [
+        { id: 'cellbiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'cellbiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    generalchemistry: {
+      name: 'General Chemistry',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/generalchemistry-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['matter-measurement', 'atoms-molecules-ions'],
+      passes: [
+        { id: 'generalchemistry-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'generalchemistry-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    collegephysics: {
+      name: 'College Physics',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/collegephysics-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['measurement-vectors', 'motion-one-dimension'],
+      passes: [
+        { id: 'collegephysics-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'collegephysics-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    evolution: {
+      name: 'Evolution',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/evolution-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['evidence-evolution', 'natural-selection'],
+      passes: [
+        { id: 'evolution-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'evolution-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
         'One full exam, and two of the interactive tools',
         'Your progress, XP, streak and weak topics',
       ],
@@ -731,6 +953,376 @@
         ['Full exams', 'One', 'Unlimited'],
         ['Written problems', 'no', 'yes'],
         ['Interactive tools', 'Two', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    generalbiology: {
+      name: 'General Biology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/generalbiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['science-of-life', 'atoms-water'],
+      passes: [
+        { id: 'generalbiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'generalbiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    biostatistics: {
+      name: 'Biostatistics',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/biostatistics-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['data-samples', 'graphs-summaries'],
+      passes: [
+        { id: 'biostatistics-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'biostatistics-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    humanphysiology: {
+      name: 'Human Physiology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/humanphysiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['physiology-foundations', 'cells-molecules'],
+      passes: [
+        { id: 'humanphysiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'humanphysiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    ecology: {
+      name: 'Ecology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/ecology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['ecology-science', 'climate-soils'],
+      passes: [
+        { id: 'ecology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'ecology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    immunology: {
+      name: 'Immunology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/immunology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['immune-overview', 'innate-immune-recognition'],
+      passes: [
+        { id: 'immunology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'immunology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    collegecalculus: {
+      name: 'Calculus',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/collegecalculus-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['functions-review', 'limits'],
+      passes: [
+        { id: 'collegecalculus-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'collegecalculus-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    intropsychology: {
+      name: 'Introductory Psychology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/intropsychology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['psychology-science', 'research-methods'],
+      passes: [
+        { id: 'intropsychology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'intropsychology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    sociology: {
+      name: 'Sociology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/sociology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['sociological-perspective', 'theories'],
+      passes: [
+        { id: 'sociology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'sociology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    developmentalpsychology: {
+      name: 'Developmental Psychology',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/developmentalpsychology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['studying-development', 'development-theories'],
+      passes: [
+        { id: 'developmentalpsychology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'developmentalpsychology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    nutrition: {
+      name: 'Nutrition',
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/nutrition-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['nutrition-science', 'diet-planning'],
+      passes: [
+        { id: 'nutrition-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'nutrition-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and three of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Three', 'Every tool'],
         ['Detailed dashboard analytics', 'no', 'yes'],
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
@@ -756,6 +1348,22 @@
     { key: 'apmicro', path: '/microeconomics/' },
     { key: 'aphug', path: '/human-geography/' },
     { key: 'genetics', path: '/genetics/' },
+    { key: 'biochemistry', path: '/biochemistry/' },
+    { key: 'microbiology', path: '/microbiology/' },
+    { key: 'cellbiology', path: '/cellbiology/' },
+    { key: 'generalchemistry', path: '/generalchemistry/' },
+    { key: 'collegephysics', path: '/collegephysics/' },
+    { key: 'evolution', path: '/evolution/' },
+    { key: 'generalbiology', path: '/generalbiology/' },
+    { key: 'biostatistics', path: '/biostatistics/' },
+    { key: 'humanphysiology', path: '/humanphysiology/' },
+    { key: 'ecology', path: '/ecology/' },
+    { key: 'immunology', path: '/immunology/' },
+    { key: 'collegecalculus', path: '/collegecalculus/' },
+    { key: 'intropsychology', path: '/intropsychology/' },
+    { key: 'sociology', path: '/sociology/' },
+    { key: 'developmentalpsychology', path: '/developmentalpsychology/' },
+    { key: 'nutrition', path: '/nutrition/' },
   ];
   // courses:end
 
@@ -1318,7 +1926,7 @@
       '<span class="premium-card__tag">Premium</span>' +
       '<b>' + esc(lockTitle(feature)) + '</b>' +
       progressLine(course, feature) +
-      '<p>' + esc(c.premium.slice(0, 3).join(' · ')) + '.</p>' +
+      '<p>' + esc(lockLines(c, feature).join(' · ')) + '.</p>' +
       '<span class="premium-card__price">From ' + fromPrice(c) + ' for ' + passLength(c) + ', one-time. No subscription.</span>' +
       yearLine(c) +
       (c.guarantee ? '<p class="premium-card__guarantee">Includes Pass-or-extend: don’t pass the NREMT, and you can claim a free extension (conditions apply).</p>' : '') +
@@ -1388,6 +1996,23 @@
     if (!low.until) return '';
     return '<p class="premium-card__year">It runs through ' + untilText(low.until) +
       ' whenever you buy it, so the sooner you start, the more of this school year it covers.</p>';
+  }
+
+  /* The three lines on a lock card. The feature the student just hit comes
+     first, so someone locked out of a tool is told tools are included
+     (every course lists tools after the first three). */
+  var FEATURE_WORDS = { tools: ['tool', 'simulator'], lesson: ['lesson'], lessons: ['lesson'],
+    exam: ['exam'], cat: ['exam', 'adaptive'], 'question-bank': ['question'], frq: ['written', 'free-response'],
+    dashboard: ['dashboard'], cards: ['flashcard', 'spaced'] };
+  function lockLines(c, feature) {
+    var all = c.premium || [], words = FEATURE_WORDS[feature];
+    if (!words) return all.slice(0, 3);
+    var hit = -1, i, j;
+    for (i = 0; i < all.length && hit < 0; i++) {
+      for (j = 0; j < words.length; j++) if (all[i].toLowerCase().indexOf(words[j]) >= 0) { hit = i; break; }
+    }
+    if (hit < 0 || hit < 3) return all.slice(0, 3);
+    return [all[hit]].concat(all.slice(0, 2));
   }
 
   function lockTitle(feature) {

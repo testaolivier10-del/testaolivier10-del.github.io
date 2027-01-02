@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "t-helper-differentiation-s1": {
+   "kind": "quantitative",
+   "title": "One kind of cell, five dishes",
+   "text": "Naive CD4 T cells from one mouse are activated in five dishes in the same way. Each dish gets different cytokines. After six days the lab counts the cells that make three products.",
+   "invented": true,
+   "table": {
+    "caption": "Products of helper T cells after six days (invented data for practice)",
+    "cols": [
+     "Added to the dish",
+     "Make interferon gamma (%)",
+     "Make IL-4 (%)",
+     "Make IL-17 (%)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "6",
+      "4",
+      "1"
+     ],
+     [
+      "IL-12",
+      "57",
+      "1",
+      "0"
+     ],
+     [
+      "IL-4",
+      "2",
+      "44",
+      "0"
+     ],
+     [
+      "TGF-β and IL-6",
+      "3",
+      "2",
+      "26"
+     ],
+     [
+      "TGF-β, IL-6 and antibodies that block interferon gamma and IL-4",
+      "0",
+      "0",
+      "39"
+     ]
+    ]
+   }
+  },
+  "t-helper-differentiation-s2": {
+   "kind": "quantitative",
+   "title": "Which messenger is missing?",
+   "text": "Three strains of mice each lack one STAT protein. Their naive helper T cells are activated in the best mixture for each kind. The table gives the share of cells that become that kind, as a percentage of the share in complete mice.",
+   "invented": true,
+   "table": {
+    "caption": "Fate of helper T cells in three strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Th1 (%)",
+     "Th2 (%)",
+     "Th17 (%)"
+    ],
+    "rows": [
+     [
+      "P",
+      "11",
+      "96",
+      "104"
+     ],
+     [
+      "Q",
+      "108",
+      "7",
+      "99"
+     ],
+     [
+      "R",
+      "95",
+      "90",
+      "4"
+     ]
+    ]
+   }
+  },
+  "t-helper-differentiation-s3": {
+   "kind": "quantitative",
+   "title": "When does the choice become firm?",
+   "text": "Naive helper T cells are activated with IL-12. At different times some are washed and moved to a dish with IL-4 instead. On day 14 the lab counts the cells that make IL-4.",
+   "invented": true,
+   "table": {
+    "caption": "Switching from IL-12 to IL-4 (invented data for practice)",
+    "cols": [
+     "Moved to IL-4 on day",
+     "Make IL-4 on day 14 (%)",
+     "Make interferon gamma on day 14 (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "42",
+      "3"
+     ],
+     [
+      "2",
+      "24",
+      "19"
+     ],
+     [
+      "5",
+      "5",
+      "52"
+     ],
+     [
+      "9",
+      "1",
+      "58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-t-helper-differentiation-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What decides mostly which kind of effector cell a naive helper T cell becomes?",
+   "options": [
+    "The number of times its receptor genes were joined",
+    "The cytokines around it while it is being activated",
+    "The length of the peptide in the MHC class II groove",
+    "The blood type of the person whose T cell it is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antigen says \"divide\". The cytokines nearby say \"become this kind\".",
+    "options": [
+     "Receptor genes are joined in the thymus, long before the cell meets its antigen.",
+     "Right: cytokines from the dendritic cell and its neighbors act as a third signal.",
+     "The length depends on the groove. It does not carry a message about the kind of microbe.",
+     "Blood type is about sugars on red blood cells and plays no part here."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which dish did most of the effector cells become Th2 cells?",
+   "stimulus": "t-helper-differentiation-s1",
+   "options": [
+    "The dish with IL-4",
+    "The dish with nothing added",
+    "The dish with IL-12",
+    "The dish with TGF-β and IL-6"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "IL-4 is both the signal for Th2 cells and one of their products.",
+    "options": [
+     "Right: IL-4 is the typical product of Th2 cells, and 44% of the cells make it there.",
+     "Only small groups of each kind arise there.",
+     "Those cells make interferon gamma, the product of Th1 cells.",
+     "Those cells make IL-17, the product of Th17 cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does IL-12 raise the share of cells that make interferon gamma, compared with the dish with nothing added?",
+   "stimulus": "t-helper-differentiation-s1",
+   "why": {
+    "correct": "$\\frac{57}{6} = 9.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      57,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is the difference in percentage points. A factor is one value divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does blocking interferon gamma and IL-4 raise the share of cells that make IL-17?",
+   "stimulus": "t-helper-differentiation-s1",
+   "options": [
+    "The T cells now recognize a different peptide",
+    "Traces of both hold back the Th17 path",
+    "IL-17 is made from pieces of interferon gamma",
+    "Both antibodies act as growth factors for Th17 cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each path blocks the others. Labs that want one pure kind add its signals and also block the signals of the rest.",
+    "options": [
+     "The receptor of a T cell does not change in the dish.",
+     "Right: a few cells of the other kinds arise and release these cytokines, which turn their neighbors away from Th17.",
+     "They are separate proteins from separate genes.",
+     "The antibodies remove two cytokines. Nothing here suggests that they feed cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions do the data support? Select all that apply.",
+   "stimulus": "t-helper-differentiation-s1",
+   "options": [
+    "Each naive cell has its fate fixed before activation",
+    "One pool of naive cells can give rise to several kinds",
+    "IL-12 lowers the share of cells that make IL-4",
+    "IL-6 alone is enough to make Th17 cells"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Conclude only what the dishes tested.",
+    "options": [
+     "Then the dishes would have given the same mixture.",
+     "All five dishes started with the same cells.",
+     "It falls from 4% to 1%.",
+     "No dish had IL-6 alone, so this was not tested."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "IL-12 signals through STAT4, IL-4 through STAT6, and IL-6 through STAT3. Which strain lacks STAT6?",
+   "stimulus": "t-helper-differentiation-s2",
+   "options": [
+    "Strain P",
+    "The table does not tell",
+    "Strain Q",
+    "Strain R"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Go from cytokine to STAT to fate. You met the STATs in the topic JAK-STAT signaling.",
+    "options": [
+     "It fails to make Th1 cells, so it lacks STAT4, the messenger for IL-12.",
+     "Strain Q makes 7% of the usual Th2 cells, which is the pattern expected.",
+     "Right: the Th2 path, which needs IL-4, is the one that fails.",
+     "It fails to make Th17 cells, so it lacks STAT3, the messenger for IL-6."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which infection would you expect to trouble strain P most?",
+   "stimulus": "t-helper-differentiation-s2",
+   "options": [
+    "Yeast on the lining of the mouth",
+    "A toxin that circulates in the blood",
+    "Worms in the gut",
+    "Bacteria living in macrophages"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the missing kind of cell to its usual enemy.",
+    "options": [
+     "This is held in check by Th17 cells, which strain P makes well.",
+     "Antibody deals with it. Strain P still has Th2 cells, and nothing here points to a lack of antibody.",
+     "These are met by Th2 cells, which strain P makes well.",
+     "Right: without Th1 cells there is little interferon gamma, and macrophages stay weak."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In complete mice, 40% of the cells become Th2 cells in this test. What percentage does so in strain Q?",
+   "stimulus": "t-helper-differentiation-s2",
+   "why": {
+    "correct": "7% of 40% is $0.07 \\times 40 = 2.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ofParent",
+     "args": [
+      40,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "The 7% is relative to complete mice. Take 7% of the 40%."
+     },
+     {
+      "value": 33,
+      "why": "You subtracted 7 from 40. The table gives a share of the usual value, not a loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results show about the choice?",
+   "stimulus": "t-helper-differentiation-s3",
+   "options": [
+    "It stays open for as long as the cells live",
+    "It is fixed before the cells are activated",
+    "It is easy to change early and becomes firm within days",
+    "It depends on the last cytokine the cells meet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first days count most.",
+    "options": [
+     "After nine days in IL-12 the cells hardly respond to the change.",
+     "Then the day of the move would make no difference.",
+     "Right: a move on day 2 still gives 24% IL-4 makers, and a move on day 9 gives 1%.",
+     "All four groups end with IL-4, and yet their products differ."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which mechanism explains best why cells moved on day 9 keep making interferon gamma?",
+   "stimulus": "t-helper-differentiation-s3",
+   "options": [
+    "IL-12 stays bound to their receptors for the rest of their lives",
+    "Their receptor has changed and reads a new peptide",
+    "The gene for IL-4 has been cut out of their DNA",
+    "T-bet has opened that gene and helps keep GATA3 low"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A master transcription factor supports its own fate and holds back the others.",
+    "options": [
+     "The cells were washed, and cytokines break down in hours to days.",
+     "The receptor stays the same. What changes is which genes can be read.",
+     "T cells cut out DNA when they build receptors. They do not cut out cytokine genes.",
+     "Right: the switch feeds itself, and changes in how DNA is packed are passed on to daughter cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose 150,000 cells are in the dish that was moved on day 2. How many make IL-4 on day 14?",
+   "stimulus": "t-helper-differentiation-s3",
+   "why": {
+    "correct": "$150{,}000 \\times 0.24 = 36{,}000$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      150000,
+      [
+       24
+      ]
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cellCount",
+       "args": [
+        150000,
+        [
+         19
+        ]
+       ]
+      },
+      "why": "That is the number that makes interferon gamma. Use the IL-4 column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pair of helper cell and master transcription factor is right?",
+   "options": [
+    "Th17 cell and RORγt",
+    "Th1 cell and GATA3",
+    "Follicular helper T cell and T-bet",
+    "Th2 cell and BCL6"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "T-bet for Th1, GATA3 for Th2, RORγt for Th17, BCL6 for Tfh.",
+    "options": [
+     "Right: RORγt switches on the genes for IL-17.",
+     "GATA3 belongs to Th2 cells. Th1 cells use T-bet.",
+     "T-bet belongs to Th1 cells. The follicular kind uses BCL6.",
+     "BCL6 belongs to follicular helper T cells. Th2 cells use GATA3."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps that turn a naive helper T cell into a Th1 cell in order.",
+   "options": [
+    "A dendritic cell senses bacteria and releases IL-12",
+    "The naive T cell recognizes its peptide and is activated",
+    "IL-12 signals through STAT4 in the T cell",
+    "T-bet rises and holds GATA3 down",
+    "The daughter cells release interferon gamma"
+   ],
+   "why": {
+    "correct": "The dendritic cell reads the danger first. The T cell then receives antigen and cytokine, sets its switch, and acts."
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A naive helper T cell has just become a Tfh cell. Where does it go, and what for?",
+   "options": [
+    "Back to the thymus, to be tested again",
+    "To a follicle, to help B cells",
+    "To the gut lining, to call eosinophils",
+    "To infected skin, to call neutrophils"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The name tells you: follicular helper.",
+    "options": [
+     "Mature T cells are not sent back for another test.",
+     "Right: it lowers CCR7 and raises CXCR5, a chemokine receptor that leads toward the follicle.",
+     "That is typical work of Th2 cells.",
+     "That is typical work of Th17 cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would favor Th2 cells during activation? Select all that apply.",
+   "options": [
+    "IL-4",
+    "IL-6 together with TGF-β",
+    "IL-12",
+    "Interferon gamma"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "IL-4 drives Th2 cells, and Th2 cells make more IL-4.",
+    "options": [
+     "It acts through STAT6 and raises GATA3.",
+     "In mice this pair starts the Th17 path.",
+     "It acts through STAT4 and favors Th1 cells.",
+     "It acts through STAT1, raises T-bet and favors Th1 cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the IL-12 receptor on T cells. A person takes it for a year. Which prediction is best supported?",
+   "options": [
+    "Naive T cells stop recognizing their peptides",
+    "Fewer new Th1 cells form, old ones may stay",
+    "Dendritic cells lose their Toll-like receptors",
+    "More new Th1 cells form, since IL-12 is left over"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask when a signal is needed, not only whether it is needed.",
+    "options": [
+     "Recognition uses the T cell receptor, which the drug does not touch.",
+     "Right: IL-12 matters most during the choice. Cells that already have T-bet can keep their product for a long time.",
+     "The drug acts on T cells and does not change how dendritic cells sense microbes.",
+     "IL-12 that cannot bind its receptor gives no signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lymph node holds 3.0 million CD4 T cells. During an infection 2.0% of them recognize the microbe. Of these, 35% are Th1 cells and 25% are Tfh cells. How many Tfh cells recognize the microbe?",
+   "why": {
+    "correct": "$3.0 \\times 10^6 \\times 0.02 = 60{,}000$ cells recognize it, and 25% of these is 15,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      3000000.0,
+      [
+       2,
+       25
+      ]
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cellCount",
+       "args": [
+        3000000.0,
+        [
+         25
+        ]
+       ]
+      },
+      "why": "You took 25% of all CD4 T cells. The 25% is a share of the 60,000 that recognize the microbe."
+     },
+     {
+      "from": {
+       "fn": "cellCount",
+       "args": [
+        3000000.0,
+        [
+         2,
+         35
+        ]
+       ]
+      },
+      "why": "That is the number of Th1 cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-helper-differentiation-18",
+   "unit": "effector-t-nk-cells",
+   "topic": "t-helper-differentiation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow a yeast infection of the skin.",
+   "why": {
+    "correct": "IL-1β often helps as well. IL-23 mostly supports and matures cells that have already started on this path."
+   },
+   "specific": {
+    "frame": "Dendritic cells sense the yeast and release IL-6 and IL-23. In the T cell these signal through ___. The gene switch ___ rises, and the cell becomes a ___ cell.",
+    "slots": {
+     "a": {
+      "label": "Messenger",
+      "options": [
+       "STAT3",
+       "STAT4",
+       "STAT6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "STAT4 carries the signal of IL-12.",
+       "2": "STAT6 carries the signal of IL-4."
+      }
+     },
+     "b": {
+      "label": "Gene switch",
+      "options": [
+       "RORγt",
+       "GATA3",
+       "T-bet"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "GATA3 is the switch for Th2 cells.",
+       "2": "T-bet is the switch for Th1 cells."
+      }
+     },
+     "c": {
+      "label": "Kind of cell",
+      "options": [
+       "Th17",
+       "Th2",
+       "Th1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Th2 cells follow from IL-4.",
+       "2": "Th1 cells follow from IL-12."
+      }
+     }
+    },
+    "model": "STAT3, then RORγt, then a Th17 cell."
+   }
+  }
+ ]
+}

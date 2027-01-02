@@ -1,0 +1,744 @@
+{
+ "stimuli": {
+  "automation-gig-s1": {
+   "kind": "quantitative",
+   "title": "One clerk's week",
+   "text": "A law office of an invented town has 20 clerks. The table shows how each of them spends a 40-hour week.",
+   "invented": true,
+   "table": {
+    "caption": "A clerk's 40 hours (invented data for practice)",
+    "cols": [
+     "Task",
+     "Hours",
+     "New software can do it"
+    ],
+    "rows": [
+     [
+      "Typing standard letters",
+      "14",
+      "yes"
+     ],
+     [
+      "Filing and finding papers",
+      "8",
+      "yes"
+     ],
+     [
+      "Answering the phone",
+      "10",
+      "no"
+     ],
+     [
+      "Helping upset clients",
+      "8",
+      "no"
+     ]
+    ]
+   }
+  },
+  "automation-gig-s2": {
+   "kind": "quantitative",
+   "title": "Work without a steady job",
+   "text": "The table shows people whose main job was of each kind in July 2023.",
+   "source": "Bureau of Labor Statistics, Contingent and Alternative Employment Arrangements, July 2023 (released November 8, 2024)",
+   "table": {
+    "caption": "Kinds of work, United States",
+    "cols": [
+     "Kind of work",
+     "Share of workers",
+     "Prefer this kind",
+     "Health insurance from any source",
+     "Median pay a week, full time"
+    ],
+    "rows": [
+     [
+      "Independent contractors",
+      "7.4%",
+      "80.3%",
+      "74.2%",
+      "\\$949"
+     ],
+     [
+      "On call",
+      "1.7%",
+      "40.6%",
+      "78.2%",
+      "\\$1,125"
+     ],
+     [
+      "Temporary help agency",
+      "0.6%",
+      "48.2%",
+      "60.8%",
+      "\\$818"
+     ],
+     [
+      "Traditional jobs",
+      "about 90%",
+      "no figure",
+      "84.9%",
+      "\\$1,132"
+     ]
+    ]
+   }
+  },
+  "automation-gig-s3": {
+   "kind": "text",
+   "title": "Bram's Tuesday",
+   "text": "Read about an invented courier. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Bram turned on the app at ten and off at seven: nine hours. For six and a half of them he had an order. The app chose the orders, showed the route and counted the minutes. When he turned down two trips in a row, it went silent for half an hour. He took in \\$168 and spent \\$33 on fuel and phone. The company writes: ‘Our partners are their own bosses. They log in when they like.’ Bram says: ‘That is true. I can work any hour I want. I just cannot say what an hour is worth.’"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-automation-gig-1",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does automation replace, strictly speaking?",
+   "options": [
+    "Workers",
+    "Industries",
+    "Tasks",
+    "Skills in general"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of a pharmacist: a machine counts the pills, and the pharmacist talks with the patient.",
+    "options": [
+     "They may lose a job, change it or keep it. This depends on what is left of the bundle.",
+     "An industry can go on with fewer or other workers.",
+     "Right: a job is a bundle of tasks, and some of them may stay.",
+     "It lowers the value of some skills and raises that of others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-2",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of a clerk's hours could the software take over?",
+   "stimulus": "automation-gig-s1",
+   "why": {
+    "correct": "$14 + 8 = 22$ hours. $\\frac{22}{40} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      22,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        40
+       ]
+      },
+      "why": "That is the part that stays with the clerk."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        40
+       ]
+      },
+      "why": "You left out filing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-3",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many full-time jobs of 40 hours do the freed hours of all 20 clerks add up to?",
+   "stimulus": "automation-gig-s1",
+   "why": {
+    "correct": "$20 \\times 22 = 440$ hours. $\\frac{440}{40} = 11$ jobs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        22
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        22
+       ]
+      },
+      "why": "That is the number of hours. Divide by 40."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          18
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That is the number of jobs' worth of work that stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-4",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The office manager says, \"So eleven clerks will have to go.\" What does this step assume?",
+   "stimulus": "automation-gig-s1",
+   "options": [
+    "The software makes no mistakes",
+    "Clerks are paid by the hour",
+    "Each clerk likes typing",
+    "The amount of work for the office stays the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When cash machines spread in the United States, banks needed fewer tellers in each branch and opened more branches. For years the number of tellers did not fall. In other trades it did.",
+    "options": [
+     "Mistakes would matter. The bigger step is from hours to jobs.",
+     "How they are paid does not change the sum.",
+     "What they like has no part in the calculation.",
+     "Right: with cheaper letters it might take on more cases."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-5",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clerks keep their jobs. They now follow a script on the phone and pass each hard case on. What would Harry Braverman call this?",
+   "stimulus": "automation-gig-s1",
+   "options": [
+    "Job polarization",
+    "Collective bargaining",
+    "Deskilling",
+    "Embeddedness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Braverman wrote in 1974. Others found cases in which clerks learned to run the software and got more interesting work. Which way it goes depends on choices, and on who makes them.",
+    "options": [
+     "That is about the mix of jobs in a whole economy.",
+     "No one has made a deal for the group here.",
+     "Right: judgment has moved from the clerk to the software and the boss.",
+     "That is the idea that markets rest on social ties."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-6",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pay of temporary agency workers was what percent of the pay in traditional jobs?",
+   "stimulus": "automation-gig-s2",
+   "why": {
+    "correct": "$\\frac{818}{1132} = 72.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      818,
+      1132
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        949,
+        1132
+       ]
+      },
+      "why": "That is the figure for independent contractors."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1132,
+          818
+         ]
+        },
+        1132
+       ]
+      },
+      "why": "That is how much less they earned. The question asks what their pay was, as a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-7",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence is supported by the table?",
+   "stimulus": "automation-gig-s2",
+   "options": [
+    "Most contractors like the arrangement, most on-call workers do not say so",
+    "Contractors earn more than people in traditional jobs",
+    "Agency workers are the largest of the three groups",
+    "Work without a steady job leaves most of the people in it without health insurance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word contractor covers a dentist with her own practice and a man who paints fences for cash. An average hides how unlike they are.",
+    "options": [
+     "Right: 80.3% against 40.6%.",
+     "Their median pay is lower: 949 against 1,132 dollars.",
+     "At 0.6% they are the smallest.",
+     "Most in each group have it, though fewer than in traditional jobs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-8",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The survey asked about people's main job. Why might it miss much of the gig economy?",
+   "stimulus": "automation-gig-s2",
+   "options": [
+    "Gig workers have no telephone",
+    "Gig work was forbidden in 2023",
+    "People who work through apps are counted as retired",
+    "Many drive or deliver on the side"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Counts of gig work run from 1% to more than a third of workers. Check each time: main job or any job, last week or last year, apps or all odd jobs?",
+    "options": [
+     "They could hardly work through an app without one.",
+     "It was not.",
+     "They are counted by their main job, if they have one.",
+     "Right: extra work beside a main job is not counted here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-9",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did Bram earn for each hour that he was logged in, after costs?",
+   "stimulus": "automation-gig-s3",
+   "why": {
+    "correct": "$168 - 33 = 135$ dollars. $\\frac{135}{9} = \\$15$ an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        168,
+        33
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        168,
+        9
+       ]
+      },
+      "why": "You forgot the costs of 33 dollars."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          168,
+          33
+         ]
+        },
+        6.5
+       ]
+      },
+      "why": "That counts just the hours with an order. The question asks about all hours logged in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-10",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of the story shows algorithmic management?",
+   "stimulus": "automation-gig-s3",
+   "options": [
+    "Bram pays for his own fuel",
+    "The app picks orders, times them and goes silent after refusals",
+    "Bram can choose his hours, and logs in at ten and off at seven",
+    "The company calls him a partner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Taylor needed a man with a stopwatch beside each worker. The phone does it for thousands at once.",
+    "options": [
+     "This is a point about who bears the costs.",
+     "Right: software does what a supervisor used to do.",
+     "This is the freedom that the company points to.",
+     "That is a word, and it does not direct his work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-11",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Courts in several countries have had to decide if people like Bram are employees. Which fact speaks for employee, and which for contractor?",
+   "stimulus": "automation-gig-s3",
+   "options": [
+    "For employee: the app controls the work. For contractor: he sets his hours",
+    "For employee: he sets his hours. For contractor: the app controls the work",
+    "For employee: he uses a phone. For contractor: he uses a car",
+    "For employee: he earned 168 dollars. For contractor: he spent 33"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Results differ from place to place. A worker counted as a contractor gets no minimum wage, overtime or sick pay. Companies reply that many value the freedom and would lose it.",
+    "options": [
+     "Right: both facts are in the passage.",
+     "These are swapped. Control points to an employer.",
+     "Tools of this kind do not decide the matter.",
+     "The amounts do not show who controls the work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-12",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented region jobs with middle pay went from 500,000 of 1,000,000 to 420,000 of 1,100,000. By how many percentage points did their share fall?",
+   "why": {
+    "correct": "$\\frac{500}{1000} = 50\\%$ and $\\frac{420}{1100} = 38.2\\%$. Fall: $11.8$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      {
+       "fn": "pct",
+       "args": [
+        420,
+        1100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        80,
+        500
+       ]
+      },
+      "why": "That is the percent fall in the number of these jobs. The question asks about their share."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        42
+       ]
+      },
+      "why": "You divided 420,000 by the old total. The total has grown to 1,100,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-13",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the same region jobs for cleaners and for engineers grew. What is this pattern called, and what is one likely cause?",
+   "options": [
+    "Job polarization; cleaners and engineers joined forces",
+    "Deindustrialization; engineers refuse to clean",
+    "Job polarization; routine tasks in the middle are easiest to automate",
+    "The feminization of poverty; most engineers are women"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trade and weaker unions count as causes too. For workers the effect is a ladder with its middle rungs missing.",
+    "options": [
+     "The two groups need not have anything to do with each other.",
+     "No one's refusal explains a change across a region.",
+     "Right: bookkeeping follows rules, and cleaning a cluttered room does not.",
+     "The pattern is about pay levels, and the claim about engineers is false."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-14",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nadia, 29, has had seven short contracts in five years. She has put off having a child and cannot get a loan. \"I am just bad at planning,\" she says. What would Arne Kalleberg, who writes about precarious work, point out?",
+   "options": [
+    "Short contracts are the best way to learn a trade",
+    "The risk was moved from employers to her",
+    "She is right, since planning is a matter of character",
+    "She should ask her parents for a loan"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Insecure work reaches into family life: when to marry, where to live, whether to have a child.",
+    "options": [
+     "This may hold for some. It is not his point, and it does not help Nadia.",
+     "Right: no one can plan on contracts of eight months.",
+     "Seven contracts in a row are a pattern in the labor market.",
+     "This is private advice and leaves the pattern out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-15",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report claims, \"Artificial intelligence will destroy 40% of jobs.\" Which questions should a careful reader ask? Select all that apply.",
+   "options": [
+    "Does it count whole jobs, or jobs in which some tasks could change?",
+    "Does the author own a computer?",
+    "Does it count new jobs that may come up?",
+    "Is 40% an even number?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "\"Could be automated\" is not \"will be\". Cost, law, customers and the workers themselves have a say.",
+    "options": [
+     "Right: the two numbers can lie far apart.",
+     "Not right: this tells you nothing about the claim.",
+     "Right: a figure for losses alone is half a balance.",
+     "Not right: that has no bearing on how it was found."
+    ]
+   }
+  },
+  {
+   "id": "sgy-automation-gig-16",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on new forms of work.",
+   "why": {
+    "correct": "A job can be two of these at once, or all three."
+   },
+   "specific": {
+    "frame": "Paid work found task by task through an app is ___ work. When software sets the pace and rates the worker, management is ___. Work with uncertain hours and income is ___.",
+    "slots": {
+     "a": {
+      "label": "Task by task",
+      "options": [
+       "gig",
+       "craft"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Craft work means making a whole thing with skill."
+      }
+     },
+     "b": {
+      "label": "Software",
+      "options": [
+       "algorithmic",
+       "collective",
+       "informal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word belongs to bargaining by a group.",
+       "2": "Informal means outside contracts and law. The software may be quite formal."
+      }
+     },
+     "c": {
+      "label": "Uncertain",
+      "options": [
+       "precarious",
+       "primary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Jobs in the primary labor market are the secure ones."
+      }
+     }
+    },
+    "model": "Paid work found task by task through an app is gig work. When software sets the pace and rates the worker, management is algorithmic. Work with uncertain hours and income is precarious."
+   }
+  },
+  {
+   "id": "sgy-automation-gig-17",
+   "unit": "economy-work",
+   "topic": "automation-gig",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In July 2023 there were 11.9 million independent contractors in the United States, 7.4% of all workers (Bureau of Labor Statistics). How many million workers were there in all?",
+   "why": {
+    "correct": "$\\frac{11.9}{0.074} \\approx 161$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11.9,
+      0.074
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 1.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        11.9,
+        0.074
+       ]
+      },
+      "why": "You took 7.4% of the contractors. They are the 7.4%, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11.9,
+        0.926
+       ]
+      },
+      "why": "92.6% is the share of all other workers."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "empirical-molecular-formulas",
+ "hook": "A chemist isolates a new compound from a rainforest plant. The first question is always \"what is its formula?\" Nobody can count the atoms by looking. But a balance and the periodic table are enough to find their ratio.",
+ "prereq": [
+  {
+   "q": "How do you change 27.55 g of oxygen atoms into moles?",
+   "options": [
+    "Divide by 15.999 g/mol",
+    "Multiply by 15.999 g/mol",
+    "Divide by 6.022 × 10<sup>23</sup>"
+   ],
+   "correct": 0,
+   "why": "Grams over grams per mole leaves moles.",
+   "review": "mole-molar-mass"
+  },
+  {
+   "q": "A compound is 62.04% carbon. How much carbon is in 100. g?",
+   "options": [
+    "62.0 g",
+    "62.0 mol",
+    "5.17 g"
+   ],
+   "correct": 0,
+   "why": "With a 100. g sample, each percent becomes grams.",
+   "review": "percent-composition"
+  }
+ ],
+ "figure": {
+  "figure": "empirical-molecular-formulas-bars",
+  "caption": "Hydrogen is the shortest bar in grams and the tallest in moles."
+ },
+ "chain": [
+  {
+   "cause": "Percents give the mass of each element",
+   "effect": "a 100. g sample turns them into grams"
+  },
+  {
+   "cause": "Atoms of different elements have different masses",
+   "effect": "you must change grams to moles before comparing"
+  },
+  {
+   "cause": "Dividing by the smallest amount sets it to 1",
+   "effect": "the ratio of atoms appears: the empirical formula"
+  },
+  {
+   "cause": "The molar mass comes from another experiment",
+   "effect": "it tells you how many empirical units are in the molecule"
+  }
+ ],
+ "ideas": [
+  "Percent → grams → moles → divide by the smallest → whole numbers.",
+  "Near .5, .33, .67, .25 or .75? Multiply all numbers. Do not round.",
+  "Multiple = molar mass / empirical formula mass.",
+  "Multiply every number in the formula by it.",
+  "Hydrate: find moles of water for each mole of the dry compound."
+ ],
+ "misconception": {
+  "wrong": "If a compound is 62% C, 10% H and 28% O, its formula has about six C, one H and three O.",
+  "right": "Percents are masses. Hydrogen atoms are so light that 10 g of them outnumbers 62 g of carbon atoms two to one. Go through moles."
+ },
+ "check": [
+  "gch-empirical-molecular-formulas-1",
+  "gch-empirical-molecular-formulas-2",
+  "gch-empirical-molecular-formulas-3",
+  "gch-empirical-molecular-formulas-4",
+  "gch-empirical-molecular-formulas-8",
+  "gch-empirical-molecular-formulas-9",
+  "gch-empirical-molecular-formulas-11",
+  "gch-empirical-molecular-formulas-13"
+ ],
+ "summary": "To find an empirical formula, change the mass of each element into moles, divide by the smallest and clear any fractions. It gives the simplest ratio of atoms. The molecular formula is a whole-number multiple of it, found by dividing the real molar mass by the mass of the empirical formula."
+}

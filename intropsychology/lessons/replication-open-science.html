@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reliability, validity… — Introductory Psychology | LevlPrep</title>
+<meta name="description" content="A good measure is reliable (consistent) and valid (it captures what it should).">
+<link rel="canonical" href="https://levlprep.com/intropsychology/lessons/replication-open-science.html">
+<meta property="og:title" content="Reliability, validity… — Introductory Psychology | LevlPrep">
+<meta property="og:description" content="A good measure is reliable (consistent) and valid (it captures what it should).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/lessons/replication-open-science.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/lessons/replication-open-science.html#lesson",
+      "name": "Reliability, validity and replication",
+      "url": "https://levlprep.com/intropsychology/lessons/replication-open-science.html",
+      "description": "A good measure is reliable (consistent) and valid (it captures what it should).",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "reliability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "validity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "internal validity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "external validity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "replication"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "publication bias"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "p-hacking"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "preregistration"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "meta-analysis"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reliability, validity and replication",
+          "item": "https://levlprep.com/intropsychology/lessons/replication-open-science.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="replication-open-science" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="intropsychology">
+<section class="band short r3-lband" aria-label="Introductory Psychology: Learn"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Reliability, validity and replication</span></nav>
+<p class="issue">Introductory Psychology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="intropsychology">
+<button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail ips-nav-ref" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ips-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 130 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Psychology as a science</span><span class="tb-toc-count" data-toc-ch="psychology-science">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#research-methods"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Research methods</span><span class="tb-toc-count" data-toc-ch="research-methods">0/10</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/scientific-method-psych.html" data-toc-t="scientific-method-psych"><span class="tb-toc-tick"></span>Theories, hypotheses and operational definitions</a><a class="tb-toc-topic" href="../lessons/descriptive-research.html" data-toc-t="descriptive-research"><span class="tb-toc-tick"></span>Case studies, surveys and observation</a><a class="tb-toc-topic" href="../lessons/sampling-people.html" data-toc-t="sampling-people"><span class="tb-toc-tick"></span>Samples and populations</a><a class="tb-toc-topic" href="../lessons/correlational-research.html" data-toc-t="correlational-research"><span class="tb-toc-tick"></span>Correlation</a><a class="tb-toc-topic" href="../lessons/experimental-design.html" data-toc-t="experimental-design"><span class="tb-toc-tick"></span>Experiments</a><a class="tb-toc-topic" href="../lessons/confounds-bias.html" data-toc-t="confounds-bias"><span class="tb-toc-tick"></span>Confounds, placebos and bias</a><a class="tb-toc-topic" href="../lessons/describing-data-psych.html" data-toc-t="describing-data-psych"><span class="tb-toc-tick"></span>Describing data</a><a class="tb-toc-topic" href="../lessons/statistical-inference-psych.html" data-toc-t="statistical-inference-psych"><span class="tb-toc-tick"></span>Significance and effect size</a><a class="tb-toc-topic on" href="../lessons/replication-open-science.html" data-toc-t="replication-open-science" aria-current="page"><span class="tb-toc-tick"></span>Reliability, validity and replication</a><a class="tb-toc-topic" href="../lessons/research-ethics.html" data-toc-t="research-ethics"><span class="tb-toc-tick"></span>Research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#brain-behavior"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Brain and behavior</span><span class="tb-toc-count" data-toc-ch="brain-behavior">0/12</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensation-perception"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Sensation and perception</span><span class="tb-toc-count" data-toc-ch="sensation-perception">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#consciousness"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Consciousness</span><span class="tb-toc-count" data-toc-ch="consciousness">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#learning"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Learning</span><span class="tb-toc-count" data-toc-ch="learning">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#memory"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Memory</span><span class="tb-toc-count" data-toc-ch="memory">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thinking-language"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Thinking, language and intelligence</span><span class="tb-toc-count" data-toc-ch="thinking-language">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#development"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Development across life</span><span class="tb-toc-count" data-toc-ch="development">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motivation-emotion"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Motivation and emotion</span><span class="tb-toc-count" data-toc-ch="motivation-emotion">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stress-health"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Stress, health and work</span><span class="tb-toc-count" data-toc-ch="stress-health">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#personality"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Personality</span><span class="tb-toc-count" data-toc-ch="personality">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-psychology"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Social psychology</span><span class="tb-toc-count" data-toc-ch="social-psychology">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychological-disorders"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Psychological disorders</span><span class="tb-toc-count" data-toc-ch="psychological-disorders">0/11</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#treatment"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Treatment</span><span class="tb-toc-count" data-toc-ch="treatment">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="ips-ls cx-ls ips-stepped" data-course="intropsychology" data-next-title="Research ethics" data-next-unit="research-methods" data-next-free="1">
+  <main id="main" class="ips-ls-main ips-lesson ls-main">
+  <header class="ips-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.9</div>
+    <h1>Reliability, validity and replication</h1>
+    <p class="lede">A good measure is reliable (consistent) and valid (it captures what it should).</p>
+    <p class="ips-tags ips-nav-ref"><span class="ips-tag">Explain a concept</span><span class="ips-tag">Evaluate a study</span><span class="ips-tag">Interpret data</span><span class="ips-tag">Tell a claim from the evidence</span></p>
+  </header>
+  <aside class="ips-ls-rail ips-nav-ref" aria-label="Lesson parts">
+    <p class="ips-ls-k cx-ls-k">Chapter 2 · Research methods</p>
+    <p class="ips-ls-links"><a href="../chapters/research-methods.html">&larr; Back to the chapter</a><a href="../notes/replication-open-science.html">Read the notes</a></p>
+    <div class="ips-ls-prog cx-ls-prog"><div class="ips-ls-track"><div class="ips-ls-fill"></div></div><span class="ips-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="ips-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="ips-ls-card">
+  <section class="ips-part ips-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="ips-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="ips-step-body ips-hook">In 2015, 270 researchers published something unusual. They had taken 100 studies from good journals and simply done them again. Of the 97 that had been significant, 35 were significant the second time. <a class="gl" href="../notes/what-psychology-is.html" data-c="psychology">Psychology</a> has been changing ever since.</div>
+  </section>
+  <section class="ips-part ips-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="ips-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Earlier topics"><ul class="ips-links"><li><a href="../notes/scientific-method-psych.html">Theories, hypotheses and operational definitions</a></li><li><a href="../notes/sampling-people.html">Samples and populations</a></li><li><a href="../notes/confounds-bias.html">Confounds, placebos and bias</a></li><li><a href="../notes/statistical-inference-psych.html">Significance and effect size</a></li></ul></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="ips-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="ips-step-body"><div class="ips-qs" data-set="prereq"><div class="ips-q" data-qid="replication-open-science-pre-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> What is a false positive?</p><ol class="ips-opts"><li>Finding an effect that is not there</li><li>Missing an effect that is there</li><li>A result that people like</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A single study can always be a false alarm. Repeating it is the best test.</p><ul><li><b>Correct:</b> Finding an effect that is not there: </li><li>Missing an effect that is there: </li><li>A result that people like: </li></ul></details></div><div class="ips-q" data-qid="replication-open-science-pre-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> Two things differ between the groups in an experiment: the treatment and the time of day. What is the time of day?</p><ol class="ips-opts"><li>A confounding variable</li><li>A placebo</li><li>A dependent variable</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Confounds are the main threat to internal validity.</p><ul><li><b>Correct:</b> A confounding variable: </li><li>A placebo: </li><li>A dependent variable: </li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="figure" aria-labelledby="h-figure">
+    <p class="ips-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="ips-step-body"><figure class="ips-figure ips-lesson-fig"><div class="ips-figimg" data-fig="replication-trackers"><img src="../figures/replication-trackers.svg" alt="Four rows of five dots on a scale of minutes, with a dashed line at the true value of 420. Tracker P: dots close together on the line, reliable and valid. Q: dots close together near 453, reliable but not valid. R: dots spread widely around the line, not reliable. S: dots spread widely below the line, neither." width="640" height="602" loading="lazy" decoding="async"></div><figcaption>Consistent and correct are two different things. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="ips-part ips-step" id="chain" aria-labelledby="h-chain">
+    <p class="ips-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="ips-step-body"><ol class="ips-chain"><li><span class="ips-cause">A measure gives the same result again and again</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">it is reliable, and it may also be <span class="gl" tabindex="0" data-c="validity">valid</span></span></li><li><span class="ips-cause">Many analyses are tried and one works</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">a <a class="gl" href="../notes/statistical-inference-psych.html" data-c="false-positive">false positive</a> can look like a discovery</span></li><li><span class="ips-cause">Journals prefer significant results</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the published effects look too large</span></li><li><span class="ips-cause">Plans are made public, and studies are repeated</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">false alarms are found, and solid findings stand out</span></li></ol></div>
+  </section>
+  <section class="ips-part ips-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="ips-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="ips-step-body"><ul class="ips-ideas"><li><b>Reliable</b>: consistent. <b>Valid</b>: measures what it should. Reliable does not guarantee valid.</li><li><b><span class="gl" tabindex="0" data-c="internal-validity">Internal validity</span></b>: did X cause Y here? <b><span class="gl" tabindex="0" data-c="external-validity">External validity</span></b>: does it hold elsewhere?</li><li><b><span class="gl" tabindex="0" data-c="publication-bias">Publication bias</span></b> and <b><span class="gl" tabindex="0" data-c="p-hacking">p-hacking</span></b> make effects look larger than they are.</li><li><b><span class="gl" tabindex="0" data-c="replication">Replication</span></b>, <b><span class="gl" tabindex="0" data-c="preregistration">preregistration</span></b> and <b><span class="gl" tabindex="0" data-c="meta-analysis">meta-analysis</span></b> repair this.</li></ul></div>
+  </section>
+  <section class="ips-part ips-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="ips-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="ips-step-body ips-misconception"><p class="ips-wrong"><b>The wrong idea:</b> A finding that fails to replicate was a fraud.</p><p class="ips-right"><b>What actually happens:</b> Fraud is rare. Small samples, luck and flexible analysis are enough to produce a false alarm, and a repeat can miss a real effect too.</p></div>
+  </section>
+  <section class="ips-part ips-step" id="check" aria-labelledby="h-check">
+    <p class="ips-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="ips-step-body"><p class="ips-hint">Anything you miss goes into your review queue.</p><div class="ips-qs" data-set="check"><div class="ips-set"><section class="ips-stim" data-stim="replication-open-science-s1" aria-labelledby="stim-replication-open-science-s1"><p class="ips-stim-k">Data</p><h3 id="stim-replication-open-science-s1">Four sleep trackers</h3><div class="ips-stim-text">One night, a man sleeps in a laboratory. Precise equipment shows that he slept 420 minutes. He wore five copies of each of four trackers.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Readings for one night (invented data for practice)"><table class="ips-data"><caption>Readings for one night (invented data for practice)</caption><thead><tr><th scope="col">Tracker</th><th scope="col">Readings of the five copies (minutes)</th></tr></thead><tbody><tr><th scope="row">P</th><td>418, 421, 420, 422, 419</td></tr><tr><th scope="row">Q</th><td>452, 455, 450, 453, 455</td></tr><tr><th scope="row">R</th><td>380, 455, 402, 448, 415</td></tr><tr><th scope="row">S</th><td>330, 391, 352, 405, 347</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-replication-open-science-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> By how many minutes is tracker Q too high, on average?</p><p class="ips-small">Type a number, then its unit (min).</p><details class="ips-q-key"><summary>Show the answer</summary><p>Q’s mean is 453 minutes, and 453 − 420 = 33 minutes too high.</p><ul><li>Answer: 33 min</li></ul></details></div><div class="ips-q" data-qid="ips-replication-open-science-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> How would you describe tracker Q?</p><ol class="ips-opts"><li>Valid but not reliable</li><li>Reliable but not valid</li><li>Both reliable and valid</li><li>Neither reliable nor valid</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Consistent is not the same as correct.</p><ul><li>Valid but not reliable: Its readings agree closely, so it is reliable. They miss the true value, so it is not valid.</li><li><b>Correct:</b> Reliable but not valid: Right: it says nearly the same thing each time, and it is wrong each time.</li><li>Both reliable and valid: It would need readings close to 420.</li><li>Neither reliable nor valid: Its five readings lie within 5 minutes of each other.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="replication-open-science-s2" aria-labelledby="stim-replication-open-science-s2"><p class="ips-stim-k">Data</p><h3 id="stim-replication-open-science-s2">A hundred studies, done again</h3><div class="ips-stim-text">From 2011 to 2014, 270 researchers repeated 100 studies that three psychology journals had published in 2008. Of the originals, 97 had reported significant results.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Results of the project"><table class="ips-data"><caption>Results of the project</caption><thead><tr><th scope="col">Result</th><th scope="col">Original studies</th><th scope="col">Repeated studies</th></tr></thead><tbody><tr><th scope="row">Significant</th><td>97 of 100</td><td>35 of those 97</td></tr><tr><th scope="row">Average effect size (<i>r</i>)</th><td>about 0.40</td><td>about 0.20</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data: Open Science Collaboration (2015), Science 349, aac4716</p></section><div class="ips-q" data-qid="ips-replication-open-science-4"><p class="ips-q-stem"><span class="ips-q-n">3.</span> What percent of the 97 significant findings were significant again?</p><p class="ips-small">Type a number, then its unit (%).</p><details class="ips-q-key"><summary>Show the answer</summary><p>35 ÷ 97 = 0.361, or about 36%.</p><ul><li>Answer: 36.08%</li></ul></details></div><div class="ips-q" data-qid="ips-replication-open-science-5"><p class="ips-q-stem"><span class="ips-q-n">4.</span> Which conclusion do the data support best?</p><ol class="ips-opts"><li>About 64% of the original findings are false</li><li>Psychology is not a science, since its results change when studies are done again</li><li>Many first reports made effects look stronger than they are</li><li>The people who repeated the studies made mistakes</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Some findings held up, some did not, and the average shrank.</p><ul><li>About 64% of the original findings are false: A second study can also miss a real effect. One failed repeat does not show that the first was false.</li><li>Psychology is not a science, since its results change when studies are done again: Checking its own work on this scale is what a science does.</li><li><b>Correct:</b> Many first reports made effects look stronger than they are: Right: the average effect was about half as large the second time.</li><li>The people who repeated the studies made mistakes: The numbers do not show that, and many teams worked with the original authors.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="replication-open-science-s3" aria-labelledby="stim-replication-open-science-s3"><p class="ips-stim-k">Data</p><h3 id="stim-replication-open-science-s3">Famous effects, tested again</h3><div class="ips-stim-text">Teams of laboratories repeated two well-known studies with one shared plan. In the first, holding a pen between the teeth (which makes a smile) was reported to make cartoons funnier, by 0.82 points on a 10 point scale. In the second, using self-control on one task was said to leave less of it for the next ("ego depletion").</div><div class="table-wrap" tabindex="0" role="region" aria-label="Two large repeats, both published in 2016"><table class="ips-data"><caption>Two large repeats, both published in 2016</caption><thead><tr><th scope="col">Study repeated</th><th scope="col">Laboratories</th><th scope="col">People</th><th scope="col">Effect in the repeat</th><th scope="col">95% confidence interval</th></tr></thead><tbody><tr><th scope="row">Pen in the teeth</th><td>17</td><td>1,894</td><td>0.03 points</td><td>−0.11 to 0.16</td></tr><tr><th scope="row">Ego depletion</th><td>23</td><td>2,141</td><td><i>d</i> = 0.04</td><td>−0.07 to 0.15</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data: Wagenmakers and others (2016); Hagger and others (2016), Perspectives on Psychological Science 11</p></section><div class="ips-q" data-qid="ips-replication-open-science-8"><p class="ips-q-stem"><span class="ips-q-n">5.</span> What do the two confidence intervals have in common?</p><ol class="ips-opts"><li>Both lie entirely above zero</li><li>Both include zero</li><li>Both include the original large effects</li><li>Both are too wide to be useful</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A narrow interval around zero says that any effect of this kind is probably very small.</p><ul><li>Both lie entirely above zero: Each one starts below zero.</li><li><b>Correct:</b> Both include zero: Right: no effect at all fits both sets of data.</li><li>Both include the original large effects: 0.82 lies far above 0.16.</li><li>Both are too wide to be useful: They are narrow, thanks to about 2,000 people each.</li></ul></details></div></div><div class="ips-q" data-qid="ips-replication-open-science-10"><p class="ips-q-stem"><span class="ips-q-n">6.</span> What is reliability?</p><ol class="ips-opts"><li>Whether a study is honest</li><li>Whether a measure captures the thing that it should</li><li>Whether a measure gives consistent results</li><li>Whether a result is large enough to matter</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Reliable = repeatable.</p><ul><li>Whether a study is honest: Honesty matters, but this word means something else in research.</li><li>Whether a measure captures the thing that it should: That is validity.</li><li><b>Correct:</b> Whether a measure gives consistent results: Right: the same thing measured again should give much the same number.</li><li>Whether a result is large enough to matter: That is about effect size.</li></ul></details></div><div class="ips-q" data-qid="ips-replication-open-science-11"><p class="ips-q-stem"><span class="ips-q-n">7.</span> A company rates applicants by the size of their handwriting. Two raters measure it and agree almost perfectly. It has no relationship with later work. How good is the measure?</p><ol class="ips-opts"><li>Reliable, but not valid for choosing workers</li><li>Valid, but not reliable</li><li>Reliable and valid, since the raters agree</li><li>Neither, since handwriting varies a little</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A measure is valid for a purpose. This one measures handwriting well and job skill not at all.</p><ul><li><b>Correct:</b> Reliable, but not valid for choosing workers: Right: the raters agree, and the number says nothing about the job.</li><li>Valid, but not reliable: The raters agree, which is reliability.</li><li>Reliable and valid, since the raters agree: Agreement cannot make a useless number useful.</li><li>Neither, since handwriting varies a little: They agree almost perfectly, so it is measured reliably.</li></ul></details></div><div class="ips-q" data-qid="ips-replication-open-science-12"><p class="ips-q-stem"><span class="ips-q-n">8.</span> A tightly controlled laboratory study uses 40 students, a dark room and flashing letters. A critic says, "This tells us little about reading at home." What is the critic questioning?</p><ol class="ips-opts"><li>Its reliability</li><li>Its internal validity</li><li>Its statistical significance</li><li>Its external validity</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Internal: did X cause Y <i>here</i>? External: would it hold <i>elsewhere</i>?</p><ul><li>Its reliability: Nothing is said about whether results repeat.</li><li>Its internal validity: Tight control makes that strong.</li><li>Its statistical significance: No <i>p</i> value is mentioned.</li><li><b>Correct:</b> Its external validity: Right: the question is whether the result holds outside the laboratory.</li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="summary" aria-labelledby="h-summary">
+    <p class="ips-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="ips-step-body">A good measure is reliable (consistent) and valid (it captures what it should). A good study has internal validity, and its result has external validity if it holds elsewhere. Because luck, p-hacking and publication bias can fill journals with false alarms, psychologists now replicate more, preregister their plans and pool studies in meta-analyses.</div>
+  </section>
+  <section class="ips-part ips-step" id="next" aria-labelledby="h-next">
+    <p class="ips-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="research-ethics.html">Research ethics &rarr;</a></p></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="connections" aria-labelledby="h-connections">
+    <p class="ips-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="ips-step-body"><ul class="ips-links ips-nav-ref"><li><a href="../notes/confounds-bias.html">Back: Confounds, placebos and bias (2.6)</a></li><li><a href="../notes/statistical-inference-psych.html">Back: Significance and effect size (2.8)</a></li><li><a href="research-ethics.html">Next: Research ethics (2.10)</a></li></ul></div>
+  </section>
+    <div class="ips-ls-actions ips-nav-ref"><button type="button" class="ips-ls-back">&larr; Previous</button><button type="button" class="ips-ls-go">Continue &rarr;</button><a class="ips-ls-go" hidden href="research-ethics.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.ips-ls'),p=s&&s.querySelectorAll('.ips-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.ips-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('intropsychology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="lesson:replication-open-science">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="ips-page-data">{"topic":"replication-open-science","unit":"research-methods","free":true,"prereq":[{"id":"replication-open-science-pre-1","type":"single","unit":"research-methods","topic":"replication-open-science","q":"What is a false positive?","options":["Finding an effect that is not there","Missing an effect that is there","A result that people like"],"correct":0,"why":{"correct":"A single study can always be a false alarm. Repeating it is the best test.","options":["","",""]},"reviewHref":"../notes/statistical-inference-psych.html","reviewTitle":"Significance and effect size"},{"id":"replication-open-science-pre-2","type":"single","unit":"research-methods","topic":"replication-open-science","q":"Two things differ between the groups in an experiment: the treatment and the time of day. What is the time of day?","options":["A confounding variable","A placebo","A dependent variable"],"correct":0,"why":{"correct":"Confounds are the main threat to internal validity.","options":["","",""]},"reviewHref":"../notes/confounds-bias.html","reviewTitle":"Confounds, placebos and bias"}],"check":[{"id":"ips-replication-open-science-1","type":"numeric","unit":"research-methods","topic":"replication-open-science","practice":"4","level":"apply","diff":1,"stimulus":"replication-open-science-s1","q":"By how many minutes is tracker Q too high, on average?","numeric":{"from":{"fn":"sub","args":[{"fn":"average","args":[[452,455,450,453,455]]},420]},"prob":false,"unit":"min","askUnit":false,"tol":0.2,"mistakes":[{"value":453,"why":"That is the average reading. Subtract the true value, 420."}],"answer":33},"why":{"correct":"Q’s mean is 453 minutes, and 453 − 420 = 33 minutes too high."}},{"id":"ips-replication-open-science-2","type":"single","unit":"research-methods","topic":"replication-open-science","practice":"3","level":"apply","diff":2,"stimulus":"replication-open-science-s1","q":"How would you describe tracker Q?","options":["Valid but not reliable","Reliable but not valid","Both reliable and valid","Neither reliable nor valid"],"correct":1,"why":{"correct":"Consistent is not the same as correct.","options":["Its readings agree closely, so it is reliable. They miss the true value, so it is not valid.","Right: it says nearly the same thing each time, and it is wrong each time.","It would need readings close to 420.","Its five readings lie within 5 minutes of each other."]}},{"id":"ips-replication-open-science-4","type":"numeric","unit":"research-methods","topic":"replication-open-science","practice":"4","level":"apply","diff":1,"stimulus":"replication-open-science-s2","q":"What percent of the 97 significant findings were significant again?","numeric":{"from":{"fn":"pct","args":[35,97]},"prob":false,"unit":"%","tol":0.6,"mistakes":[{"from":{"fn":"pct","args":[62,97]},"why":"That is the percent that were \u003ci>not\u003c/i> significant again.","value":63.9175257732}],"answer":36.0824742268},"why":{"correct":"35 ÷ 97 = 0.361, or about 36%."}},{"id":"ips-replication-open-science-5","type":"single","unit":"research-methods","topic":"replication-open-science","practice":"6","level":"analyze","diff":3,"stimulus":"replication-open-science-s2","q":"Which conclusion do the data support best?","options":["About 64% of the original findings are false","Psychology is not a science, since its results change when studies are done again","Many first reports made effects look stronger than they are","The people who repeated the studies made mistakes"],"correct":2,"why":{"correct":"Some findings held up, some did not, and the average shrank.","options":["A second study can also miss a real effect. One failed repeat does not show that the first was false.","Checking its own work on this scale is what a science does.","Right: the average effect was about half as large the second time.","The numbers do not show that, and many teams worked with the original authors."]}},{"id":"ips-replication-open-science-8","type":"single","unit":"research-methods","topic":"replication-open-science","practice":"4","level":"apply","diff":2,"stimulus":"replication-open-science-s3","q":"What do the two confidence intervals have in common?","options":["Both lie entirely above zero","Both include zero","Both include the original large effects","Both are too wide to be useful"],"correct":1,"why":{"correct":"A narrow interval around zero says that any effect of this kind is probably very small.","options":["Each one starts below zero.","Right: no effect at all fits both sets of data.","0.82 lies far above 0.16.","They are narrow, thanks to about 2,000 people each."]}},{"id":"ips-replication-open-science-10","type":"single","unit":"research-methods","topic":"replication-open-science","practice":"1","level":"recall","diff":1,"q":"What is reliability?","options":["Whether a study is honest","Whether a measure captures the thing that it should","Whether a measure gives consistent results","Whether a result is large enough to matter"],"correct":2,"why":{"correct":"Reliable = repeatable.","options":["Honesty matters, but this word means something else in research.","That is validity.","Right: the same thing measured again should give much the same number.","That is about effect size."]}},{"id":"ips-replication-open-science-11","type":"single","unit":"research-methods","topic":"replication-open-science","practice":"3","level":"apply","diff":2,"q":"A company rates applicants by the size of their handwriting. Two raters measure it and agree almost perfectly. It has no relationship with later work. How good is the measure?","options":["Reliable, but not valid for choosing workers","Valid, but not reliable","Reliable and valid, since the raters agree","Neither, since handwriting varies a little"],"correct":0,"why":{"correct":"A measure is valid for a purpose. This one measures handwriting well and job skill not at all.","options":["Right: the raters agree, and the number says nothing about the job.","The raters agree, which is reliability.","Agreement cannot make a useless number useful.","They agree almost perfectly, so it is measured reliably."]}},{"id":"ips-replication-open-science-12","type":"single","unit":"research-methods","topic":"replication-open-science","practice":"3","level":"apply","diff":2,"q":"A tightly controlled laboratory study uses 40 students, a dark room and flashing letters. A critic says, \"This tells us little about reading at home.\" What is the critic questioning?","options":["Its reliability","Its internal validity","Its statistical significance","Its external validity"],"correct":3,"why":{"correct":"Internal: did X cause Y \u003ci>here\u003c/i>? External: would it hold \u003ci>elsewhere\u003c/i>?","options":["Nothing is said about whether results repeat.","Tight control makes that strong.","No \u003ci>p\u003c/i> value is mentioned.","Right: the question is whether the result holds outside the laboratory."]}}],"stimuli":{"replication-open-science-s1":{"kind":"quantitative","title":"Four sleep trackers","html":"\u003cdiv class=\"ips-stim-text\">One night, a man sleeps in a laboratory. Precise equipment shows that he slept 420 minutes. He wore five copies of each of four trackers.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Readings for one night (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Readings for one night (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Tracker\u003c/th>\u003cth scope=\"col\">Readings of the five copies (minutes)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">P\u003c/th>\u003ctd>418, 421, 420, 422, 419\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Q\u003c/th>\u003ctd>452, 455, 450, 453, 455\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">R\u003c/th>\u003ctd>380, 455, 402, 448, 415\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S\u003c/th>\u003ctd>330, 391, 352, 405, 347\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"replication-open-science-s2":{"kind":"quantitative","title":"A hundred studies, done again","html":"\u003cdiv class=\"ips-stim-text\">From 2011 to 2014, 270 researchers repeated 100 studies that three psychology journals had published in 2008. Of the originals, 97 had reported significant results.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Results of the project\">\u003ctable class=\"ips-data\">\u003ccaption>Results of the project\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Result\u003c/th>\u003cth scope=\"col\">Original studies\u003c/th>\u003cth scope=\"col\">Repeated studies\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Significant\u003c/th>\u003ctd>97 of 100\u003c/td>\u003ctd>35 of those 97\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Average effect size (\u003ci>r\u003c/i>)\u003c/th>\u003ctd>about 0.40\u003c/td>\u003ctd>about 0.20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data: Open Science Collaboration (2015), Science 349, aac4716\u003c/p>"},"replication-open-science-s3":{"kind":"quantitative","title":"Famous effects, tested again","html":"\u003cdiv class=\"ips-stim-text\">Teams of laboratories repeated two well-known studies with one shared plan. In the first, holding a pen between the teeth (which makes a smile) was reported to make cartoons funnier, by 0.82 points on a 10 point scale. In the second, using self-control on one task was said to leave less of it for the next (\"ego depletion\").\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Two large repeats, both published in 2016\">\u003ctable class=\"ips-data\">\u003ccaption>Two large repeats, both published in 2016\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Study repeated\u003c/th>\u003cth scope=\"col\">Laboratories\u003c/th>\u003cth scope=\"col\">People\u003c/th>\u003cth scope=\"col\">Effect in the repeat\u003c/th>\u003cth scope=\"col\">95% confidence interval\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Pen in the teeth\u003c/th>\u003ctd>17\u003c/td>\u003ctd>1,894\u003c/td>\u003ctd>0.03 points\u003c/td>\u003ctd>−0.11 to 0.16\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Ego depletion\u003c/th>\u003ctd>23\u003c/td>\u003ctd>2,141\u003c/td>\u003ctd>\u003ci>d\u003c/i> = 0.04\u003c/td>\u003ctd>−0.07 to 0.15\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data: Wagenmakers and others (2016); Hagger and others (2016), Perspectives on Psychological Science 11\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-expr.js" defer></script>
+<script src="../assets/ips-math.js" defer></script>
+<script src="../assets/ips-calc.js" defer></script>
+<script src="../assets/ips-grade.js" defer></script>
+<script src="../assets/ips-questions.js" defer></script>
+<script src="../assets/ips-lesson.js" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<p>So far our charges have mostly been at rest. Connect a battery to a lamp and they start to move, and they keep moving. The study of that steady flow takes up this chapter.</p>
+
+<h2>Charge each second</h2>
+<p><b>Electric current</b> is the charge that passes a point, divided by the time it takes:</p>
+<p>$$I = \frac{\Delta Q}{\Delta t}$$</p>
+<p>The unit is the <b>ampere</b>, or amp: 1 A = 1 C/s. A phone charger delivers a few amps. A hearing aid runs on milliamps (mA, 10<sup>−3</sup> A). One open channel in a cell membrane passes picoamps (pA, 10<sup>−12</sup> A).</p>
+<p>Two things are needed for a steady current: a closed path of conductors, and something that keeps up a potential difference, such as a battery.</p>
+<div class="worked">
+<p><b>Worked problem: charging a tablet.</b> A charger delivers 1.8 A for 2.5 h. How much charge passes, and how many electrons is that?</p>
+<p><b>1. Time in seconds.</b> $2.5\ \text{h} \times 3600\ \text{s/h} = 9000\ \text{s}$.</p>
+<p><b>2. Charge.</b> $\Delta Q = I\Delta t = (1.8\ \text{C/s})(9000\ \text{s}) = 1.6 \times 10^4\ \text{C}$.</p>
+<p><b>3. Electrons.</b> $\frac{1.62 \times 10^4\ \text{C}}{1.60 \times 10^{-19}\ \text{C}} = 1.0 \times 10^{23}$.</p>
+<p><b>4. The battery label.</b> It would say 4500 mA·h, because $1.8\ \text{A} \times 2.5\ \text{h} = 4.5\ \text{A·h}$. An ampere hour is a unit of charge: 3600 C.</p>
+</div>
+
+<h2>Which way does it point?</h2>
+<p>The charges that move are called <b>charge carriers</b>. In a metal they are electrons. In blood, sweat and nerve cells they are ions of both signs.</p>
+<p>By agreement, current points the way <i>positive</i> charge would go. This is <b>conventional current</b>. It runs along the electric field, from high potential to low. Electrons in a wire go the other way.</p>
+<p>In salt water, positive ions go one way and negative ions the other. Both add to the current in the same direction, because reversing the charge and the motion together changes nothing.</p>
+
+<h2>Drift: fast electrons, slow progress</h2>
+<figure id="fig-electron" data-fig="current-drift-electron"><figcaption>The zigzag is fast and leads nowhere. The slow shift to the left is the current. The path is a sketch, with the drift made much larger than it is.</figcaption></figure>
+<p>Free electrons in copper dash about at more than a million meters per second, in all directions. That motion adds up to nothing. The field in the wire adds a tiny average velocity along the wire, the <b>drift speed</b> <i>v</i>.</p>
+<p>In a time Δ<i>t</i>, all the carriers in a length <i>v</i>Δ<i>t</i> of wire pass a given point. With <i>n</i> carriers in each cubic meter, a wire of cross section <i>A</i>, and a charge <i>q</i> on each carrier:</p>
+<p>$$I = nqAv$$</p>
+<div class="worked">
+<p><b>Worked problem: how slow is it?</b> A copper wire of radius 0.80 mm carries 3.0 A. Copper has 8.5 × 10<sup>28</sup> free electrons in each m³. Find the drift speed.</p>
+<p><b>1. Area.</b> $A = \pi r^2 = \pi(0.80 \times 10^{-3}\ \text{m})^2 = 2.01 \times 10^{-6}\ \text{m}^2$.</p>
+<p><b>2. Solve.</b> $v = \frac{I}{neA} = \frac{3.0\ \text{A}}{(8.5 \times 10^{28}\ \text{m}^{-3})(1.60 \times 10^{-19}\ \text{C})(2.01 \times 10^{-6}\ \text{m}^2)}$.</p>
+<p><b>3. Number.</b> $v = 1.1 \times 10^{-4}\ \text{m/s}$, about 0.1 mm each second, or 40 cm in an hour.</p>
+</div>
+<p>Then why does the lamp light at once? The electrons do not have to travel from the switch. The wires and the lamp are full of them already. What travels is the <i>field</i>, at close to the speed of light, and it sets all of them drifting almost together.</p>
+
+<h2>Current is the same all along a path</h2>
+<figure id="fig-narrow" data-fig="current-drift-narrow"><figcaption>Fewer electrons fit across the narrow part, so they drift faster.</figcaption></figure>
+<p>Charge does not pile up in a wire. So in a circuit with no branches the current has one value everywhere: before the lamp, in it and after it.</p>
+<table class="compare">
+<thead><tr><th></th><th>Water in a pipe</th><th>Charge in a wire</th></tr></thead>
+<tbody>
+<tr><th>What flows</th><td>Volume</td><td>Charge</td></tr>
+<tr><th>Rate</th><td>m³/s</td><td>C/s = A</td></tr>
+<tr><th>Driven by</th><td>A pressure difference</td><td>A potential difference</td></tr>
+<tr><th>In a narrow part</th><td>Faster, same flow rate</td><td>Faster drift, same current</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving time in minutes or hours.</b> An amp is a coulomb each <i>second</i>.</li>
+<li><b>Saying that current is used up.</b> Energy is transferred. Charge comes back.</li>
+<li><b>Subtracting the two kinds of ions.</b> When they move in opposite directions, their currents add.</li>
+<li><b>Confusing current with charge.</b> Lightning has an enormous current and moves only a few coulombs.</li>
+<li><b>Using the diameter as the radius</b> in the area of a wire.</li>
+</ul>

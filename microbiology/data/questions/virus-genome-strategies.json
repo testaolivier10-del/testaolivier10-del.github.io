@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "virus-genome-strategies-s1": {
+   "kind": "quantitative",
+   "title": "Does the genome alone start an infection?",
+   "text": "Genomes are purified from four viruses and put straight into cells, with no particle around them. The laboratory records whether new virus appears.",
+   "invented": true,
+   "table": {
+    "caption": "Purified genomes put into cells (invented data for practice)",
+    "cols": [
+     "Virus",
+     "Genome",
+     "New virus from the purified genome?"
+    ],
+    "rows": [
+     [
+      "E",
+      "single-stranded RNA, reads like a messenger RNA",
+      "yes"
+     ],
+     [
+      "F",
+      "single-stranded RNA, complement of a messenger RNA",
+      "no"
+     ],
+     [
+      "G",
+      "double-stranded DNA",
+      "yes"
+     ],
+     [
+      "H",
+      "single-stranded RNA copied into DNA in the cell",
+      "no"
+     ]
+    ]
+   }
+  },
+  "virus-genome-strategies-s2": {
+   "kind": "quantitative",
+   "title": "Two segmented viruses in one cell",
+   "text": "A virus has a genome in 8 separate segments, all packed into one particle. Two different strains of this virus, strain 1 and strain 2, infect the same cell at the same time. New particles pick up one copy of each of the 8 segments, at random, from whatever is in the cell.",
+   "invented": true,
+   "table": {
+    "caption": "The setup (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Segments per genome",
+      "8"
+     ],
+     [
+      "Strains in the cell",
+      "2"
+     ],
+     [
+      "Choices for each segment",
+      "2"
+     ],
+     [
+      "Particles examined",
+      "4,000"
+     ]
+    ]
+   }
+  },
+  "virus-genome-strategies-s3": {
+   "kind": "quantitative",
+   "title": "A retrovirus under treatment",
+   "text": "A patient is given a compound that blocks reverse transcriptase. The laboratory measures viral RNA in the blood and, separately, viral DNA inserted in the chromosomes of blood cells.",
+   "invented": true,
+   "table": {
+    "caption": "Measurements before, during and after treatment (invented data for practice)",
+    "cols": [
+     "Week",
+     "Viral RNA in blood (copies/mL)",
+     "Cells with viral DNA inserted (per million)"
+    ],
+    "rows": [
+     [
+      "0",
+      "120,000",
+      "900"
+     ],
+     [
+      "4",
+      "3,000",
+      "880"
+     ],
+     [
+      "12",
+      "200",
+      "870"
+     ],
+     [
+      "52, treatment stopped at 48",
+      "90,000",
+      "860"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-virus-genome-strategies-1",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the genome of virus E work on its own?",
+   "stimulus": "virus-genome-strategies-s1",
+   "options": [
+    "Because RNA is more stable inside a cell than DNA is",
+    "Because ribosomes can read it at once",
+    "Because the host copies it into a second strand before anything is read",
+    "Because it enters the nucleus, where the host machinery is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A positive sense genome is a message and a genome at the same time.",
+    "options": [
+     "RNA is in fact the less stable of the two in a cell.",
+     "Right: a positive sense RNA genome is already a readable message.",
+     "Nothing has to copy it before the first protein is made.",
+     "Protein making happens outside the nucleus, at the ribosomes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-2",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Virus F has a negative sense genome and its purified genome does nothing. What is missing?",
+   "stimulus": "virus-genome-strategies-s1",
+   "options": [
+    "The enzyme that copies it into a readable strand",
+    "A membrane around the genome to protect it in the cell",
+    "A host receptor for the genome to bind on its way into the cell",
+    "Enough copies of the genome to start an infection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Negative sense viruses carry their own copying enzyme inside the particle, because nothing in the cell can do that job.",
+    "options": [
+     "Right: the cell has nothing that copies RNA into RNA, so the virus has to bring the enzyme along.",
+     "Other genomes in the table worked without any membrane.",
+     "Receptors matter for a particle arriving from outside, not for a genome already inside.",
+     "The same amount of the other genomes was enough."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-3",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Virus H is a retrovirus. Why does its purified genome fail?",
+   "stimulus": "virus-genome-strategies-s1",
+   "options": [
+    "Its RNA is broken down by the cell before anything there can read it",
+    "Its genome is too large for the cell to handle",
+    "Reverse transcriptase travels in the particle, not with the genome",
+    "It needs two particles to infect one cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both of the failures in this table are missing an enzyme that no animal cell supplies.",
+    "options": [
+     "Virus E uses RNA too, and that worked.",
+     "Retrovirus genomes are small, around ten thousand nucleotides.",
+     "Right: an animal cell has no enzyme that copies RNA into DNA for it.",
+     "One particle is enough when the whole particle is used."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-4",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result for virus G, a double-stranded DNA virus, tell you? Select all that apply.",
+   "stimulus": "virus-genome-strategies-s1",
+   "options": [
+    "The host already has the machinery to read DNA into messenger RNA",
+    "A DNA genome needs a viral enzyme before it can be copied",
+    "Nothing in the particle was needed once the genome was inside the cell",
+    "Any double-stranded genome is infectious on its own"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "What a genome needs brought along depends on what the host cell cannot do for it.",
+    "options": [
+     "Right: that is the route the cell uses for its own genes every day.",
+     "The result shows the opposite for this virus.",
+     "Right: for this virus the particle only has to deliver.",
+     "Double-stranded RNA is not, because a cell does not read RNA into RNA."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-5",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many different segment combinations could a new particle have?",
+   "stimulus": "virus-genome-strategies-s2",
+   "why": {
+    "correct": "Each of the 8 segments can come from either strain: $2^8 = 256$ combinations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        8
+       ]
+      },
+      "why": "That adds a choice for each segment. Independent choices multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-6",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fraction of the combinations, as a percentage, have all 8 segments from strain 1?",
+   "stimulus": "virus-genome-strategies-s2",
+   "why": {
+    "correct": "One combination out of 256 is all strain 1, so $\\frac{1}{256} \\times 100 = 0.39\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That treats the 8 segments as the 8 possible outcomes. There are 256 combinations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-7",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of the 4,000 particles examined, write the setup for how many are expected to carry segment 4 from strain 2 and segment 7 from strain 2, with the rest from either strain. Then give the number.",
+   "stimulus": "virus-genome-strategies-s2",
+   "why": {
+    "correct": "Each of those two segments has a 1 in 2 chance of coming from strain 2, so $4000 \\times \\frac{1}{2} \\times \\frac{1}{2} = 1000$ particles."
+   },
+   "setup": {
+    "answer": "4000 * 0.5 * 0.5",
+    "mistakes": [
+     {
+      "expr": "4000 * 1 / 2",
+      "why": "That allows for one segment. Two segments are named, so halve the number twice."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       4000,
+       0.5,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-8",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a segmented genome make a sudden large change in a virus more likely than a genome in one piece?",
+   "stimulus": "virus-genome-strategies-s2",
+   "options": [
+    "Segments are copied more often than one long genome, so more errors appear in them",
+    "A segmented genome is larger, so it holds more genes to change",
+    "Segments are easier for the host to cut apart and rejoin",
+    "Whole genes can swap between two viruses in one step"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small changes come from copying errors. Large jumps come from swapping whole pieces.",
+    "options": [
+     "Nothing here makes a segment more error-prone than one long genome.",
+     "The total length is not what changes here.",
+     "The host does not rearrange viral segments.",
+     "Right: a particle can come out carrying a complete segment from each parent."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-9",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the viral RNA in blood fall between week 0 and week 12?",
+   "stimulus": "virus-genome-strategies-s3",
+   "why": {
+    "correct": "$\\frac{120{,}000 - 200}{120{,}000} \\times 100 = 99.83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120000,
+        200
+       ]
+      },
+      120000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        120000
+       ]
+      },
+      "why": "That is the share still present. The question asks for the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-10",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The RNA in the blood falls more than a hundredfold while the number of cells carrying inserted viral DNA hardly changes. Why?",
+   "stimulus": "virus-genome-strategies-s3",
+   "options": [
+    "The compound is being destroyed before it reaches those cells",
+    "The inserted DNA is being copied faster than the compound can block the copying",
+    "The compound stops new insertions; inserted DNA stays",
+    "The test for inserted DNA stopped working during treatment"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the clearest reason the infection comes back when treatment stops.",
+    "options": [
+     "Then the RNA in the blood would not have fallen either.",
+     "The compound acts before insertion, not on DNA already in place.",
+     "Right: a provirus sits in the host chromosome and is copied with it.",
+     "The same test gave consistent readings at every time point."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-11",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the week 52 reading show?",
+   "stimulus": "virus-genome-strategies-s3",
+   "options": [
+    "Particles are being made again from the proviruses",
+    "The patient was infected again by someone else after week 48",
+    "The inserted viral DNA was copied into new cells during treatment",
+    "The test for viral RNA became more sensitive after treatment stopped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Treatment that blocks a step of the cycle controls the infection while it is taken, and the provirus outlasts it.",
+    "options": [
+     "Right: the DNA never left, so production restarts when the block is removed.",
+     "Nothing suggests a new exposure, and the inserted DNA already present explains it.",
+     "The number of cells carrying it stayed flat.",
+     "The same test read 200 copies/mL at week 12, so it was already sensitive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-12",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a compound that blocks reverse transcriptase harm the virus much more than the patient?",
+   "stimulus": "virus-genome-strategies-s3",
+   "options": [
+    "It is kept outside human cells by the cell membrane",
+    "Human cells have no enzyme that copies RNA into DNA",
+    "It enters cells that are already infected and leaves the rest alone",
+    "Human cells repair any damage it does within minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A step the host does not perform is the best target a drug can have.",
+    "options": [
+     "It has to get inside cells to work at all.",
+     "Right: the target belongs to the virus, so blocking it leaves the cell's own work alone.",
+     "It enters cells generally, and does nothing where there is no viral enzyme.",
+     "The compound is not damaging the cell in the first place."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-13",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the Baltimore groups sort viruses by?",
+   "options": [
+    "The shape of the capsid and whether there is an envelope around it",
+    "The species each virus infects",
+    "The size of the virus particle in nanometers",
+    "What the genome is made of, and its route to a message"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every virus has the same problem: host ribosomes read only messenger RNA, so each genome type needs a route to one.",
+    "options": [
+     "Those are structural features, and viruses with the same shape sit in different groups.",
+     "Host range cuts across the groups.",
+     "Size plays no part in the sorting.",
+     "Right: the groups follow the route to messenger RNA."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-14",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why must every virus, whatever its genome, end up making a messenger RNA?",
+   "options": [
+    "Because host ribosomes read nothing else",
+    "Because messenger RNA is the molecule that leaves the nucleus for the ribosomes",
+    "Because the host destroys any other kind of RNA at once",
+    "Because messenger RNA is more stable than a genome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That single requirement is what the whole classification is built around.",
+    "options": [
+     "Right: no virus carries ribosomes, so it has to supply a message the host can read.",
+     "The reason is about ribosomes, not about leaving the nucleus.",
+     "Plenty of other RNA is present in a cell at all times.",
+     "Messenger RNA is usually short-lived."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-15",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new virus is found with a single-stranded RNA genome, and an enzyme that copies RNA into RNA is found inside the particle. What does that suggest?",
+   "options": [
+    "It is a retrovirus, and the enzyme makes DNA",
+    "Its genome turns out to be double-stranded DNA",
+    "Its genome is negative sense and must be copied first",
+    "It infects bacteria rather than animal cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a particle carries tells you what the cell cannot do for it.",
+    "options": [
+     "An enzyme that copies RNA into RNA is not making DNA.",
+     "A DNA genome would not need an RNA copying enzyme in the particle.",
+     "Right: carrying that enzyme is the signature of a negative sense genome.",
+     "Nothing about the enzyme limits it to bacteria."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-16",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An RNA virus makes about 1 copying error in every 10,000 nucleotides, and its genome is 30,000 nucleotides long. How many errors are expected in one copied genome?",
+   "why": {
+    "correct": "$30{,}000 \\times \\frac{1}{10{,}000} = 3$ errors per genome copied."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30000,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "unit": "errors",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30000,
+        3
+       ]
+      },
+      "why": "That is not what the rate asks for. Multiply the length by the error rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-17",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from a copying error rate that high?",
+   "options": [
+    "The virus dies out, since most particles carry errors",
+    "A population of this virus is a mixture of slightly different genomes",
+    "The particles in a population are identical to one another",
+    "The errors are corrected by proofreading before the genome is packed into a particle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mixed population is why some RNA viruses change so quickly from season to season.",
+    "options": [
+     "Many particles do carry changes, and enough of them still work.",
+     "Right: every round of copying spreads differences through the population.",
+     "High error rates make the opposite true.",
+     "These viruses have little or no proofreading of their copies."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-18",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus is described in a report. Complete the account.",
+   "why": {
+    "correct": "Sense first, then what the particle has to bring, then what insertion leaves behind."
+   },
+   "specific": {
+    "frame": "Its genome is single-stranded RNA that reads like a message, so it is ___. A virus with the complementary strand instead would have to carry ___. A virus whose RNA is copied into DNA and inserted into a chromosome leaves a ___ behind.",
+    "slots": {
+     "a": {
+      "label": "Sense",
+      "options": [
+       "positive sense",
+       "negative sense",
+       "double-stranded"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A negative sense genome is the complement and cannot be read directly.",
+       "2": "The report says single-stranded."
+      }
+     },
+     "b": {
+      "label": "What it carries",
+      "options": [
+       "an enzyme that copies RNA into RNA",
+       "extra ribosomes",
+       "a second copy of its genome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No virus carries ribosomes.",
+       "2": "A second copy of an unreadable strand does not help."
+      }
+     },
+     "c": {
+      "label": "What is left behind",
+      "options": [
+       "provirus",
+       "capsid",
+       "segment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A capsid is a protein shell.",
+       "2": "A segment is a piece of a split genome."
+      }
+     }
+    },
+    "model": "The genome is positive sense; a negative sense virus has to carry an enzyme that copies RNA into RNA; and a retrovirus leaves a provirus in the chromosome."
+   }
+  },
+  {
+   "id": "mbi-virus-genome-strategies-19",
+   "unit": "viruses",
+   "topic": "virus-genome-strategies",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which consequences follow from a retrovirus inserting a provirus into a host chromosome? Select all that apply.",
+   "options": [
+    "The viral genes are copied whenever the cell divides, and daughter cells carry them",
+    "A treatment that blocks new infections leaves the inserted copies in place",
+    "The cell cuts the provirus out as soon as it detects the insertion",
+    "The host chromosome is broken up once the provirus has been inserted"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Insertion turns an infection of a cell into an infection of every cell descended from it.",
+    "options": [
+     "Right: the provirus is part of the chromosome from then on.",
+     "Right: that is why the virus returns when treatment stops.",
+     "Cells have no general mechanism for finding and removing a provirus.",
+     "The chromosome goes on working, which is how the provirus is copied with it."
+    ]
+   }
+  }
+ ]
+}

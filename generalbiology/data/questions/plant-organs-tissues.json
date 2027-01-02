@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "plant-organs-tissues-s1": {
+   "kind": "quantitative",
+   "title": "Which part is it?",
+   "text": "A cook brings five foods to a biologist, who looks at each with a lens.",
+   "invented": true,
+   "table": {
+    "caption": "Five foods (invented data for practice)",
+    "cols": [
+     "Food",
+     "Where it grows",
+     "What the lens shows"
+    ],
+    "rows": [
+     [
+      "Potato",
+      "Under the ground",
+      "“Eyes” in a spiral, each a bud above a tiny scale"
+     ],
+     [
+      "Sweet potato",
+      "Under the ground",
+      "Thin side roots in rows, no buds above scales"
+     ],
+     [
+      "Ginger",
+      "Under the ground",
+      "Rings, each with a scale and a bud"
+     ],
+     [
+      "Onion",
+      "At the ground",
+      "Thick white layers around a short, flat disc"
+     ],
+     [
+      "Broccoli",
+      "Above the ground",
+      "A branched stalk with hundreds of green flower buds"
+     ]
+    ]
+   }
+  },
+  "plant-organs-tissues-s2": {
+   "kind": "quantitative",
+   "title": "Roots and a dry spell",
+   "text": "Two grasses and a dandelion grow in deep pots. After 20 days without rain a scientist measures how much root lies at each depth, and whether the plants are wilted.",
+   "invented": true,
+   "table": {
+    "caption": "Roots after 20 dry days (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Root mass, top 20 cm (g)",
+     "Root mass, below 20 cm (g)",
+     "Wilted?"
+    ],
+    "rows": [
+     [
+      "Grass 1",
+      "9.0",
+      "1.0",
+      "Yes"
+     ],
+     [
+      "Grass 2",
+      "6.0",
+      "4.0",
+      "A little"
+     ],
+     [
+      "Dandelion",
+      "3.0",
+      "5.0",
+      "No"
+     ]
+    ]
+   }
+  },
+  "plant-organs-tissues-s3": {
+   "kind": "quantitative",
+   "title": "Sun leaves and shade leaves",
+   "text": "Leaves are taken from the top and from the inside of the same maple tree.",
+   "invented": true,
+   "table": {
+    "caption": "Two leaves of one maple (invented data for practice)",
+    "cols": [
+     "Leaf",
+     "Thickness (µm)",
+     "Palisade layers",
+     "Area (cm²)",
+     "CO₂ uptake in full light (µmol per m² each second)"
+    ],
+    "rows": [
+     [
+      "Sun",
+      "210",
+      "2",
+      "60",
+      "12"
+     ],
+     [
+      "Shade",
+      "120",
+      "1",
+      "95",
+      "5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-plant-organs-tissues-1",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a node?",
+   "options": [
+    "The growing tip of a root",
+    "A strand of xylem and phloem",
+    "The place where a leaf joins a stem",
+    "The stretch of stem between two leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nodes and buds are the sign of a stem, wherever it grows.",
+    "options": [
+     "That is where a root gets longer. Roots have no nodes.",
+     "That is a vascular bundle.",
+     "Right: and there is a bud just above each leaf.",
+     "That is an internode."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-2",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cells keep a stalk of celery stiff and yet let it bend?",
+   "options": [
+    "Sclerenchyma",
+    "Collenchyma",
+    "Parenchyma",
+    "Epidermis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thin walls to work, thick walls to bend, lignin walls to stand.",
+    "options": [
+     "Its walls contain lignin. They are hard and hardly bend. Nut shells are made of it.",
+     "Right: living cells with extra thick corners in their walls. They are the strings in celery.",
+     "Its walls are thin. It fills and stores.",
+     "It covers the stalk and is one cell thick."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-3",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a potato?",
+   "stimulus": "plant-organs-tissues-s1",
+   "options": [
+    "A root, as it grows under the ground",
+    "A fruit, as it is thick and full of food",
+    "A leaf, as it has scales on it",
+    "A stem, as it has buds above scales"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what is attached to it, and not where it grows or how it tastes.",
+    "options": [
+     "Place does not decide it. Roots have no nodes or buds of this kind.",
+     "A fruit grows from an ovary and holds seeds.",
+     "The scales are tiny leaves. They sit on something else.",
+     "Right: each eye is a node with a bud."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-4",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which other food in the table is a stem that grows under the ground?",
+   "stimulus": "plant-organs-tissues-s1",
+   "options": [
+    "Ginger",
+    "Sweet potato",
+    "Onion",
+    "Broccoli"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "“Root vegetable” is a kitchen word. Botany sorts by nodes.",
+    "options": [
+     "Right: the rings are nodes, each with a scale leaf and a bud.",
+     "It has side roots and no nodes. It is a thick root.",
+     "What you eat is mostly leaves. The stem is the small disc at the base.",
+     "It has a stem, but above the ground."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-5",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the thick white layers of an onion for?",
+   "stimulus": "plant-organs-tissues-s1",
+   "options": [
+    "They take in water, as roots do",
+    "They are leaves that store food",
+    "They photosynthesize in the dark soil",
+    "They carry water up from the disc to the flower"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One organ, many jobs. Leaves can store, climb, trap insects or turn into spines.",
+    "options": [
+     "The roots hang from the bottom of the disc.",
+     "Right: they are ground tissue filled with sugar and water, with an epidermis on both sides.",
+     "They are white: no chlorophyll, and no light.",
+     "Veins do that. Most of each layer is storage tissue."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-6",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the root mass of the dandelion lies below 20 cm?",
+   "stimulus": "plant-organs-tissues-s2",
+   "why": {
+    "correct": "$\\frac{5.0}{3.0 + 5.0} = 62.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5,
+        {
+         "fn": "add",
+         "args": [
+          3,
+          5
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3,
+          5
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide the deep roots by all the roots."
+     },
+     {
+      "value": 37.5,
+      "why": "That is the share in the top 20 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-7",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of root system does the dandelion most likely have?",
+   "stimulus": "plant-organs-tissues-s2",
+   "options": [
+    "A fibrous one, with many thin roots near the surface",
+    "A shallow one, as it drinks through its leaves",
+    "A taproot, with one thick root that goes deep",
+    "A stem under the ground, with buds at each node"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dandelion, carrot, beet and radish are taproots.",
+    "options": [
+     "That fits Grass 1.",
+     "It has 8 g of roots, most of them deep.",
+     "Right: more than half of its root is deep.",
+     "The table lists roots."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-8",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement do the data support?",
+   "stimulus": "plant-organs-tissues-s2",
+   "options": [
+    "The larger the share of deep roots, the less it wilted",
+    "The larger the total mass of roots, the less it wilted",
+    "Fibrous roots serve a plant worse than taproots do, whatever the soil",
+    "Dry soil made the dandelion grow longer roots than before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With three plants this is a pattern, not proof. The plants also differ in their leaves.",
+    "options": [
+     "Right: 10%, 40% and 62.5% of the roots were deep, and wilting fell in the same order.",
+     "The dandelion has the least root, 8 g, and did not wilt.",
+     "One dry spell in pots cannot show that. After light rain, roots near the top may do better.",
+     "Nobody measured the roots before the dry spell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-9",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much CO<sub>2</sub> does the whole sun leaf take up each second in full light, in µmol? (1 m² is 10,000 cm².)",
+   "stimulus": "plant-organs-tissues-s3",
+   "why": {
+    "correct": "$12 \\times \\frac{60}{10000} = 0.072$ µmol each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "div",
+       "args": [
+        60,
+        10000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 720,
+      "why": "The rate is for a square meter. Change 60 cm² into m² first."
+     },
+     {
+      "value": 0.72,
+      "why": "1 m² is 10,000 cm², not 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-10",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second palisade layer do for the sun leaf?",
+   "stimulus": "plant-organs-tissues-s3",
+   "options": [
+    "It lets more light pass through the leaf to the ground",
+    "It opens and closes the stomata on both sides",
+    "It carries sugar out of the leaf",
+    "It adds chloroplasts where the light is bright"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the shade there is no light left for a second layer, so building one would waste sugar.",
+    "options": [
+     "It catches more light.",
+     "Special cells beside each pore do that.",
+     "The veins do that.",
+     "Right: light strong enough to pass one layer is still useful in a second."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-11",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both leaves come from one tree and have the same genes. What made them different?",
+   "stimulus": "plant-organs-tissues-s3",
+   "options": [
+    "The shade leaf lost the genes for a second layer",
+    "The light that reached each leaf as it formed",
+    "The shade leaf is older and has shrunk",
+    "The sun leaf came from a different gamete"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met this idea as the norm of reaction, in the chapter on Mendel’s genetics.",
+    "options": [
+     "Body cells of one tree keep the same genes.",
+     "Right: the same genotype gives different phenotypes in different light.",
+     "It has the larger area, and leaves do not work that way.",
+     "The whole tree grew from one zygote."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-12",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are ground tissue? Select all that apply.",
+   "options": [
+    "The epidermis of a petal",
+    "The palisade cells of a leaf",
+    "The pith in the center of a stem",
+    "The xylem in a leaf vein"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ground tissue is what is left after you take away the covering and the tubes. It does much of the work.",
+    "options": [
+     "That is dermal tissue.",
+     "Right: the green tissue between the two epidermis layers is ground tissue.",
+     "Right: it stores and fills.",
+     "That is vascular tissue."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-13",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A leaf has no layer of wax on its lower side and many stomata there. Which place would suit it best? Select all that apply.",
+   "options": [
+    "A windy desert with strong sun",
+    "A cold mountain where the ground is frozen for months",
+    "A damp forest floor in the shade"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The build of a leaf is a trade between taking in CO<sub>2</sub> and losing water.",
+    "options": [
+     "It would dry out fast.",
+     "Frozen ground gives no water to replace what is lost.",
+     "Right: the air is humid, so little water is lost, and open stomata let in CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-14",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strip of leaf epidermis seen under a microscope shows 18 stomata in a field of view of 0.12 mm². How many stomata are on 1 mm² of this leaf?",
+   "why": {
+    "correct": "$\\frac{18}{0.12} = 150$ stomata on each mm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      0.12
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 2.16,
+      "why": "Divide by the area. The field is much smaller than 1 mm², so the answer has to be more than 18."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-15",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grower bends a long bean stem into an arch. Six leaves are attached along it. Where would new branches grow from?",
+   "options": [
+    "From the middle of the stretches between leaves",
+    "From the tips of the leaves",
+    "From the bud just above each leaf",
+    "From the pith in the center of the stem"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Six leaves mean six nodes, and so six buds that could become branches.",
+    "options": [
+     "An internode has no buds of its own.",
+     "Leaves of a bean make no branches.",
+     "Right: each axillary bud can grow into a branch.",
+     "Pith stores and fills. It does not grow into branches."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-16",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a leaf 200 µm thick, the palisade layer is 80 µm and the spongy layer is 90 µm. Set up the percentage of the thickness that is mesophyll.",
+   "why": {
+    "correct": "Both layers are mesophyll: $\\frac{80 + 90}{200} \\times 100 = 85\\%$. The rest is epidermis and wax."
+   },
+   "setup": {
+    "answer": "(80+90)/200*100",
+    "mistakes": [
+     {
+      "expr": "80/200*100",
+      "why": "The spongy layer is mesophyll as well. Add it."
+     },
+     {
+      "expr": "(80+90)*1/200",
+      "why": "This is the share as a decimal. Multiply by 100 for a percentage."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           80,
+           90
+          ]
+         },
+         200
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-plant-organs-tissues-17",
+   "unit": "plant-form-transport",
+   "topic": "plant-organs-tissues",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the walk through a leaf from top to bottom.",
+   "why": {
+    "correct": "Light comes from above and gas mostly from below. The layers fit that."
+   },
+   "specific": {
+    "frame": "Under the wax and the upper epidermis lies the ___ layer, where most of the light is caught. Below it, the ___ layer has air spaces. CO<sub>2</sub> comes in through the ___.",
+    "slots": {
+     "a": {
+      "label": "First layer",
+      "options": [
+       "palisade",
+       "spongy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That layer is looser and lies lower."
+      }
+     },
+     "b": {
+      "label": "Second layer",
+      "options": [
+       "spongy",
+       "palisade"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That layer is packed tightly near the top."
+      }
+     },
+     "c": {
+      "label": "Way in",
+      "options": [
+       "stomata",
+       "veins"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Veins carry water and sugar."
+      }
+     }
+    },
+    "model": "Under the wax and the upper epidermis lies the palisade layer, where most of the light is caught. Below it, the spongy layer has air spaces. CO₂ comes in through the stomata."
+   }
+  }
+ ]
+}

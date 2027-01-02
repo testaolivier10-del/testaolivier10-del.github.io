@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "series-parallel-s1": {
+   "kind": "visual",
+   "title": "One battery, three resistors",
+   "text": "The battery keeps a steady 12 V between its ends. The wires have no resistance.",
+   "invented": true,
+   "figure": "series-parallel-network"
+  },
+  "series-parallel-s2": {
+   "kind": "quantitative",
+   "title": "A bird bath that does not freeze",
+   "text": "The floor of a bird bath is warmed by six equal heating wires. They form three branches in parallel, and each branch has two wires in series. The supply is a steady 24 V. The owner checks the bath in two winters.",
+   "invented": true,
+   "table": {
+    "caption": "A bird bath that does not freeze (invented data for practice)",
+    "cols": [
+     "Winter",
+     "Total current (A)",
+     "Wires that get warm"
+    ],
+    "rows": [
+     [
+      "First",
+      "3.6",
+      "All six"
+     ],
+     [
+      "Second",
+      "2.4",
+      "Four, as warm as before"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-series-parallel-1",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two different resistors are joined in series. What do they have in common?",
+   "options": [
+    "The current through them",
+    "The voltage across them",
+    "The power they turn into heat",
+    "The time each electron spends in them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One path, one current.",
+    "options": [
+     "Right: there is just one path, so all the charge passes through both.",
+     "The larger resistor takes more of the voltage.",
+     "With the same current, the larger one gives more heat.",
+     "That depends on their shape and material."
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-2",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equivalent resistance of the circuit?",
+   "stimulus": "series-parallel-s1",
+   "why": {
+    "correct": "$R_2$ and $R_3$ are in parallel: $\\frac{1}{6.0} + \\frac{1}{3.0} = \\frac{1}{2.0}$, so 2.0 Ω. Add $R_1$ in series: $2.0 + 2.0 = 4.0$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "parallel",
+       "args": [
+        6,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "R<sub>2</sub> and R<sub>3</sub> are side by side, so their reciprocals add."
+     },
+     {
+      "value": 2.5,
+      "why": "The parallel pair gives 1/<i>R</i> = 0.50. Turn it over before you add R<sub>1</sub>."
+     },
+     {
+      "from": {
+       "fn": "parallel",
+       "args": [
+        2,
+        6,
+        3
+       ]
+      },
+      "why": "R<sub>1</sub> carries all the current, so it is in series with the pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-3",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What current does the battery supply?",
+   "stimulus": "series-parallel-s1",
+   "why": {
+    "correct": "$I = \\frac{V}{R} = \\frac{12\\ \\text{V}}{4.0\\ \\Omega} = 3.0$ A. All of it passes through $R_1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That treats R<sub>1</sub> as if it had the full 12 V across it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-4",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the current through R<sub>3</sub>?",
+   "stimulus": "series-parallel-s1",
+   "why": {
+    "correct": "$R_1$ takes $(3.0\\ \\text{A})(2.0\\ \\Omega) = 6.0$ V, so the pair has $12 - 6.0 = 6.0$ V. $I_3 = \\frac{6.0\\ \\text{V}}{3.0\\ \\Omega} = 2.0$ A. $R_2$ gets the other 1.0 A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The pair does not have the full 12 V. R<sub>1</sub> takes 6.0 V of it."
+     },
+     {
+      "value": 1.5,
+      "why": "The current does not split equally. The lower resistance gets more."
+     },
+     {
+      "value": 1,
+      "why": "That is the current in R<sub>2</sub>. The smaller resistor gets the larger share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-5",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "R<sub>2</sub> burns out and leaves a gap. What happens to the currents in R<sub>1</sub> and R<sub>3</sub>?",
+   "stimulus": "series-parallel-s1",
+   "options": [
+    "R<sub>1</sub> gets more, R<sub>3</sub> gets more",
+    "R<sub>1</sub> stays the same, R<sub>3</sub> gets more",
+    "R<sub>1</sub> gets less, R<sub>3</sub> stays the same",
+    "R<sub>1</sub> gets less, R<sub>3</sub> gets more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Start with the total resistance, find the total current, and work back in.",
+    "options": [
+     "With one path fewer, the total resistance goes up and the total current goes down.",
+     "The battery’s current depends on the whole circuit. It falls to 2.4 A.",
+     "R<sub>1</sub> now takes 4.8 V, which leaves 7.2 V for R<sub>3</sub>.",
+     "Right: the total is now 5.0 Ω, so both carry 2.4 A."
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-6",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of one heating wire?",
+   "stimulus": "series-parallel-s2",
+   "why": {
+    "correct": "The three equal branches share the current: $\\frac{3.6\\ \\text{A}}{3} = 1.2$ A each. Every branch has the full 24 V, so it has $\\frac{24\\ \\text{V}}{1.2\\ \\text{A}} = 20$ Ω. That is two wires in series, so one wire has 10 Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        {
+         "fn": "div",
+         "args": [
+          3.6,
+          3
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is a whole branch. It has two equal wires in series."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        3.6
+       ]
+      },
+      "why": "That is the equivalent resistance of all six wires together."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          3.6
+         ]
+        },
+        6
+       ]
+      },
+      "why": "The six wires are not all in series. Find the current in one branch first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-7",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much power does the bath get in the second winter?",
+   "stimulus": "series-parallel-s2",
+   "why": {
+    "correct": "$P = IV = (2.4\\ \\text{A})(24\\ \\text{V}) = 57.6$ W. Check: two branches of 20 Ω give $2 \\cdot \\frac{(24\\ \\text{V})^2}{20\\ \\Omega} = 57.6$ W, two thirds of the 86.4 W of the first winter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.4,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "units": [
+     "watts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.6,
+        24
+       ]
+      },
+      "why": "That is the first winter. Use the current of the second."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          24,
+          2
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That is one branch. Two are still working."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-8",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the second winter?",
+   "stimulus": "series-parallel-s2",
+   "options": [
+    "The supply has dropped to 16 V",
+    "One wire broke, and its whole branch stopped",
+    "Two wires broke, in two different branches",
+    "Each wire now has 1.5 times the resistance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The current fell by 1.2 A, which is exactly one branch.",
+    "options": [
+     "Then all six wires would still get warm, but less than before.",
+     "Right: a break stops both wires in that branch, and the other two branches still have 24 V each.",
+     "That would stop two branches. The current would be 1.2 A, with two warm wires.",
+     "The current would fit, but all six wires would still be warm, and less than before."
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-9",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a quick repair, someone joins the two ends of the broken wire with thick copper wire. What happens in that branch?",
+   "stimulus": "series-parallel-s2",
+   "options": [
+    "Its one good wire gets twice the old current and 4 times the heat",
+    "Its one good wire works as before, and the branch gives half the heat",
+    "No current flows, because the heating wire is still broken",
+    "The current is the same in all three branches again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The branch still has 24 V, and now it has just 10 Ω: 2.4 A in place of 1.2 A. Heat goes with <i>I</i><sup>2</sup><i>R</i>, so the wire may burn out next.",
+    "options": [
+     "Right: half the resistance at the same voltage doubles the current.",
+     "It would if the current stayed at 1.2 A. The branch has lost half of its resistance.",
+     "The copper closes the gap, so there is a complete path.",
+     "The other branches have 20 Ω and 1.2 A. This one has 10 Ω and 2.4 A."
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-10",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Resistors of 10 Ω, 15 Ω and 30 Ω are joined in parallel. Write the setup for the equivalent resistance in ohms. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1}{R} = \\frac{1}{10} + \\frac{1}{15} + \\frac{1}{30} = 0.20$, so $R = 5.0$ Ω, less than the smallest of the three."
+   },
+   "setup": {
+    "answer": "1 / (1/10 + 1/15 + 1/30)",
+    "mistakes": [
+     {
+      "expr": "1/10 + 1/15 + 1/30",
+      "why": "That is 1/<i>R</i>. Turn it over at the end."
+     },
+     {
+      "expr": "10 + 15 + 30",
+      "why": "That is the rule for a series group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "parallel",
+      "args": [
+       10,
+       15,
+       30
+      ]
+     },
+     "prob": false,
+     "unit": "Ω",
+     "rel": 0.02
+    },
+    "units": [
+     "ohm",
+     "ohms"
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-11",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What resistor must be joined in parallel with a 60 Ω resistor to give 20 Ω?",
+   "why": {
+    "correct": "$\\frac{1}{R} = \\frac{1}{20} - \\frac{1}{60} = \\frac{2}{60}$, so $R = 30$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "Resistances in parallel do not add or subtract. Their reciprocals do."
+     },
+     {
+      "value": 15,
+      "why": "Subtract the reciprocals. You added them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-12",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A temperature sensor is a resistor of 10 kΩ, in series with a fixed 2.0 kΩ resistor. Together they have 5.0 V across them. What is the voltage across the 2.0 kΩ resistor?",
+   "why": {
+    "correct": "In series the voltage divides in proportion to the resistance: $V = (5.0\\ \\text{V})\\frac{2.0}{10 + 2.0} = 0.83$ V. When the sensor warms and its resistance changes, this voltage changes, and a computer can read it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Divide by the total resistance, 12 kΩ, not by 10 kΩ."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "That is the voltage across the sensor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-13",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two wires of a lamp cord rub through and touch each other. The path through the wires to that point has a resistance of 0.30 Ω. What current starts to flow from the 120 V outlet?",
+   "why": {
+    "correct": "$I = \\frac{120\\ \\text{V}}{0.30\\ \\Omega} = 400$ A. This is a short circuit. The breaker opens almost at once, before the wires can start a fire."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "Divide the voltage by the resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-14",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By mistake, a student connects an ammeter in parallel with a lamp. Why can this ruin the meter?",
+   "options": [
+    "It has a very high resistance, so it gets hot",
+    "It takes the lamp’s current away, so the lamp overheats",
+    "It has a very low resistance, so a huge current goes through it",
+    "It measures volts in this position, and its scale is too small"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An ammeter belongs in the path of the current, in series.",
+    "options": [
+     "That describes a voltmeter. A high resistance draws little current.",
+     "The lamp goes dim. The meter is the part at risk.",
+     "Right: it makes a short circuit around the lamp.",
+     "It still reads current, and the current is enormous."
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-15",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "More and more devices are plugged into one circuit of a house. What happens to its total resistance and total current?",
+   "options": [
+    "Resistance falls, current rises",
+    "Resistance rises, current falls",
+    "Resistance rises, current rises",
+    "Both stay the same, since the voltage does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Outlets are wired in parallel. That is why too many heaters open the breaker.",
+    "options": [
+     "Right: each device adds one more path side by side.",
+     "That would happen if the devices were in series.",
+     "At a steady 120 V, more current means less resistance.",
+     "The voltage is steady. Each new path adds its own current."
+    ]
+   }
+  },
+  {
+   "id": "cph-series-parallel-16",
+   "unit": "electric-circuits",
+   "topic": "series-parallel",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two resistors of 8 Ω and 24 Ω are joined in parallel to a battery. Which statements are right? Select all that apply.",
+   "options": [
+    "The 8 Ω resistor carries 3 times the current",
+    "Their equivalent resistance is between 8 Ω and 24 Ω",
+    "The 24 Ω resistor has 3 times the voltage",
+    "Taking out the 24 Ω resistor leaves the current in the other one unchanged"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Parallel: same voltage, and the currents add.",
+    "options": [
+     "Right: same voltage, a third of the resistance.",
+     "It is 6 Ω. A parallel group is always below its smallest member.",
+     "Both are joined to the same two points.",
+     "Right: it still has the same battery voltage across it."
+    ]
+   }
+  }
+ ]
+}

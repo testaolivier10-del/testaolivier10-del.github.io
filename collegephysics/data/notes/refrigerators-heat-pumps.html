@@ -1,0 +1,56 @@
+<p>Leave a cold drink on the table and it warms up. Leave a warm drink there and it cools down. Heat flows from warm to cold, and nobody has ever seen it go the other way by itself. Yet inside your refrigerator, food at 4 °C keeps losing heat to a kitchen at 24 °C. The trick costs work.</p>
+
+<h2>An engine run backward</h2>
+<p>A heat engine lets heat run downhill, from hot to cold, and takes some work out. Turn all the arrows around. Now work goes in, and heat is carried uphill, from cold to hot. This is a <b>refrigerator</b>. On a PV diagram its cycle runs counterclockwise.</p>
+<figure id="fig-flow" data-fig="refrigerator-energy-flow"><figcaption>One hour of a kitchen refrigerator. The two flows from below and from the side add up.</figcaption></figure>
+<p>As in the last topic, $Q_h$, $Q_c$ and $W$ stand for positive sizes here. $W$ is the work the motor puts <i>in</i>. (With the signs of the first law, the work done <i>by</i> the working fluid is negative.) Energy is conserved:</p>
+<p>$$Q_h = Q_c + W$$</p>
+<p>So the warm side always gets <i>more</i> heat than the cold side loses.</p>
+
+<h2>How the heat gets uphill</h2>
+<figure id="fig-cycle" data-fig="heat-pump-cycle"><figcaption>The fluid in the pipe is colder than the outside air on one side and hotter than the room on the other. In each coil, heat flows from warm to cold as it always does.</figcaption></figure>
+<ol>
+<li><b>Boil.</b> A liquid with a very low boiling point runs through the cold coil. It is colder than its surroundings, so heat flows in and it boils. The latent heat does most of the carrying.</li>
+<li><b>Squeeze.</b> A compressor squeezes the gas. Work goes in, and the gas gets hot.</li>
+<li><b>Condense.</b> In the warm coil the gas is hotter than the room. It turns back to liquid and gives off heat.</li>
+<li><b>Expand.</b> A valve lets the liquid through to low pressure. It cools, and starts again.</li>
+</ol>
+
+<h2>How good is it?</h2>
+<p>"Efficiency" is the wrong word, since we are moving heat and not making it. We use the <b>coefficient of performance</b>, the heat you want divided by the work you pay for.</p>
+<table class="compare">
+<thead><tr><th></th><th>What you want</th><th>COP</th><th>Best possible</th></tr></thead>
+<tbody>
+<tr><th>Refrigerator, air conditioner</th><td>heat out of the cold side</td><td><i>Q</i><sub>c</sub>/<i>W</i></td><td><i>T</i><sub>c</sub>/(<i>T</i><sub>h</sub> − <i>T</i><sub>c</sub>)</td></tr>
+<tr><th>Heat pump</th><td>heat into the warm side</td><td><i>Q</i><sub>h</sub>/<i>W</i></td><td><i>T</i><sub>h</sub>/(<i>T</i><sub>h</sub> − <i>T</i><sub>c</sub>)</td></tr>
+</tbody>
+</table>
+<p>For one and the same machine, the heating value is larger than the cooling value by exactly 1, since $Q_h = Q_c + W$. The limits follow from Carnot's rule, $\frac{Q_c}{Q_h} = \frac{T_c}{T_h}$, with kelvins.</p>
+<div class="worked">
+<p><b>Worked problem: a vaccine cooler.</b> A cooler keeps vaccines at −18 °C in a room at 27 °C. Heat leaks in through its walls at 65 W. Its COP is 1.6. Find the power its motor needs and the heat it gives to the room. How does the COP compare with the limit?</p>
+<p><b>1. What must be removed.</b> To hold the temperature steady, the cooler must remove what leaks in: 65 W.</p>
+<p><b>2. Motor.</b> $\frac{65\text{ W}}{1.6} = 41\text{ W}$.</p>
+<p><b>3. Heat to the room.</b> $65 + 41 = 106\text{ W}$.</p>
+<p><b>4. Limit.</b> $\frac{255\text{ K}}{300\text{ K} - 255\text{ K}} = 5.7$. The cooler reaches 28% of it, which is typical.</p>
+</div>
+
+<h2>Heating with a heat pump</h2>
+<p>A plain heater turns one joule into one joule of heat. A <b>heat pump</b> uses that joule to bring in two or three more from outside. Even freezing air has thermal energy to give, as long as the fluid in the outside coil is colder still.</p>
+<div class="worked">
+<p><b>Worked problem: air or ground?</b> A house at 20 °C loses heat at 6.0 kW. A heat pump could take its heat from air at −10 °C, with a COP of 2.4, or from the ground at 9 °C, with a COP of 4.0. Compare the power needed. Why is the ground better?</p>
+<p><b>1. From the air.</b> $\frac{6.0\text{ kW}}{2.4} = 2.5\text{ kW}$.</p>
+<p><b>2. From the ground.</b> $\frac{6.0\text{ kW}}{4.0} = 1.5\text{ kW}$, 40% less.</p>
+<p><b>3. The reason.</b> The limits are $\frac{293}{30} = 9.8$ and $\frac{293}{11} = 27$. Heat from the ground has to be lifted by 11 degrees, not by 30.</p>
+</div>
+<p>Two everyday rules follow. Set the thermostat a little lower in winter, and the heat pump gets by with less heat <i>and</i> a better COP. And keep the coils of a refrigerator free of dust, so that they need not be much hotter than the kitchen to get rid of the heat.</p>
+
+<h2>The second law, second version</h2>
+<p><i>Heat does not flow from a colder to a hotter object by itself.</i> To make it do so, work has to be spent. This is another form of the second law of thermodynamics. It says the same as the version for engines. If heat went uphill for free, you could send the waste heat of an engine back to the hot side, and the engine would turn all of its heat into work.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two COPs.</b> Ask first what you want: cooling or heating.</li>
+<li><b>Forgetting that $W$ ends up in the warm side.</b></li>
+<li><b>Celsius in the limits.</b> The difference may be in °C, but the temperature on top must be in kelvins.</li>
+<li><b>Calling a COP above 1 impossible.</b> It is not an efficiency.</li>
+</ul>

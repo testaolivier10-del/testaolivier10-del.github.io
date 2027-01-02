@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "linkage-disequilibrium-s1": {
+   "kind": "quantitative",
+   "title": "Two sites in a rust fungus",
+   "text": "For 200 chromosomes of a rust fungus, the alleles at two sites were read.",
+   "invented": true,
+   "table": {
+    "caption": "Haplotypes in the sample (invented data for practice)",
+    "cols": [
+     "Haplotype",
+     "Chromosomes"
+    ],
+    "rows": [
+     [
+      "<i>AB</i>",
+      "90"
+     ],
+     [
+      "<i>Ab</i>",
+      "30"
+     ],
+     [
+      "<i>aB</i>",
+      "20"
+     ],
+     [
+      "<i>ab</i>",
+      "60"
+     ]
+    ]
+   }
+  },
+  "linkage-disequilibrium-s2": {
+   "kind": "quantitative",
+   "title": "How fast does it fade?",
+   "text": "With random mating and nothing else acting, association shrinks each generation: $D_t = D_0 (1 - r)^t$. Here $r$ is the recombination rate. Three pairs of sites all start with $D_0 = 0.20$.",
+   "invented": true,
+   "table": {
+    "caption": "Three pairs of sites (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Recombination rate"
+    ],
+    "rows": [
+     [
+      "1, on different chromosomes",
+      "0.5"
+     ],
+     [
+      "2, on one chromosome",
+      "0.1"
+     ],
+     [
+      "3, very close",
+      "0.001"
+     ]
+    ]
+   }
+  },
+  "linkage-disequilibrium-s3": {
+   "kind": "quantitative",
+   "title": "Dogs, breeds and blocks",
+   "text": "Researchers measured how far association reaches along chromosomes in dogs. Breeds were formed from few dogs, by the authors' estimate 30 to 90 generations ago. Domestication lies thousands of generations back.",
+   "source": "Lindblad-Toh and colleagues 2005, Nature",
+   "table": {
+    "caption": "Reach of association along the chromosome",
+    "cols": [
+     "Sample",
+     "How far association reaches"
+    ],
+    "rows": [
+     [
+      "Dogs of one breed",
+      "several million bases"
+     ],
+     [
+      "One dog from each of 24 breeds",
+      "tens of thousands of bases"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-linkage-disequilibrium-1",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two sites are in linkage disequilibrium. What does that mean?",
+   "options": [
+    "Their alleles are not combined at random",
+    "They are on the same chromosome",
+    "Their allele frequencies are changing over time",
+    "Crossing over between them has stopped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The name misleads. It is a statement about association in a population, not about the distance between two genes.",
+    "options": [
+     "Right: some haplotypes are more common than the product of the allele frequencies.",
+     "Close sites often show it, but sites on different chromosomes can too, and close ones need not.",
+     "It is about combinations. The frequencies can be steady.",
+     "Association can persist with crossing over, for a while."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-2",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of allele <i>B</i>?",
+   "stimulus": "linkage-disequilibrium-s1",
+   "why": {
+    "correct": "<i>B</i> is on <i>AB</i> and <i>aB</i>: $\\frac{90 + 20}{200} = 0.55$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.45,
+      "why": "That is the haplotype <i>AB</i>. Add <i>aB</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-3",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $D = p_{AB} - p_A p_B$?",
+   "stimulus": "linkage-disequilibrium-s1",
+   "why": {
+    "correct": "$p_{AB} = 0.45$, $p_A = 0.60$ and $p_B = 0.55$. $D = 0.45 - 0.60 \\times 0.55 = 0.45 - 0.33 = 0.12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldD",
+     "args": [
+      0.45,
+      0.6,
+      0.55
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.33,
+      "why": "That is the frequency expected at random. Subtract it from the observed 0.45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-4",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is $r^2 = \\frac{D^2}{p_A(1 - p_A)\\,p_B(1 - p_B)}$?",
+   "stimulus": "linkage-disequilibrium-s1",
+   "why": {
+    "correct": "$\\frac{0.12^2}{0.60 \\times 0.40 \\times 0.55 \\times 0.45} = \\frac{0.0144}{0.0594} = 0.24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldR2",
+     "args": [
+      0.45,
+      0.6,
+      0.55
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        0.0594
+       ]
+      },
+      "why": "Square $D$ on the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-5",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the alleles were combined at random, how many <i>Ab</i> chromosomes would you expect among 200?",
+   "stimulus": "linkage-disequilibrium-s1",
+   "options": [
+    "30, as in the sample",
+    "50, a quarter of the total",
+    "54",
+    "66"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>AB</i> and <i>ab</i> each have 24 more than expected, and <i>Ab</i> and <i>aB</i> 24 fewer. That is $D \\times 200$.",
+    "options": [
+     "The sample has fewer <i>Ab</i> than random combination gives.",
+     "That holds when all alleles are at 0.5.",
+     "Right: $0.60 \\times 0.45 \\times 200 = 54$.",
+     "That is the number expected for <i>AB</i>."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-6",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $D$ for pair 1 after 3 generations?",
+   "stimulus": "linkage-disequilibrium-s2",
+   "why": {
+    "correct": "$0.20 \\times 0.5^3 = 0.025$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldDecay",
+     "args": [
+      0.2,
+      0.5,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Random mating brings single genes to Hardy-Weinberg in one generation. Two sites take longer, even on different chromosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-7",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $D$ for pair 2 after 10 generations?",
+   "stimulus": "linkage-disequilibrium-s2",
+   "why": {
+    "correct": "$0.20 \\times 0.9^{10} = 0.20 \\times 0.349 = 0.070$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldDecay",
+     "args": [
+      0.2,
+      0.1,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        {
+         "fn": "pow",
+         "args": [
+          0.1,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "Multiply by $1 - r$, the share that stays together, and not by $r$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-8",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many generations does it take for $D$ of pair 3 to fall by half?",
+   "stimulus": "linkage-disequilibrium-s2",
+   "why": {
+    "correct": "$0.999^t = 0.5$, so $t = \\frac{\\ln 0.5}{\\ln 0.999} = 693$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        0.5
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        0.999
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "You divided 0.5 by 0.001. Each generation removes a share of what is left, so use logs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-9",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these three results mean for sites that are found in strong association in a large population today?",
+   "stimulus": "linkage-disequilibrium-s2",
+   "options": [
+    "They are likely to be on different chromosomes from each other",
+    "One of them has probably been under strong selection lately",
+    "They mutate at a much higher rate than the sites around them",
+    "They are probably close together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why association can be used to find genes.",
+    "options": [
+     "Those lose association fastest.",
+     "That is one possible cause. Closeness alone can be enough.",
+     "Mutation is not what the pattern reflects.",
+     "Right: association lasts long where recombination is rare."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-10",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does association reach so far within one breed?",
+   "stimulus": "linkage-disequilibrium-s3",
+   "options": [
+    "Recombination has stopped in dogs that are kept as breeds",
+    "A few founders gave long haplotypes that had little time to break up",
+    "Breeders chose dogs whose chromosomes were shorter than those of other dogs",
+    "Mutations in a breed arise in long blocks of bases"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tens of generations are enough to break up distant sites, and too few for sites a million bases apart.",
+    "options": [
+     "Crossing over goes on in each meiosis.",
+     "Right: a small start and few generations leave long shared stretches.",
+     "The breeds have the same chromosomes.",
+     "Most mutations change a single base."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-11",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Across many breeds, association reaches a short way. Why?",
+   "stimulus": "linkage-disequilibrium-s3",
+   "options": [
+    "Older shared haplotypes have been cut up by many crossovers",
+    "Dogs of different breeds have different sets of genes",
+    "Crossing over happens more often in mixed samples",
+    "One dog per breed is too few to measure anything"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The length of shared blocks is a rough clock. Short blocks are old.",
+    "options": [
+     "Right: what breeds share goes back much further, so just short pieces are left.",
+     "They have the same genes, with different allele frequencies.",
+     "A sample does not change what happened in meiosis.",
+     "Twenty-four dogs carry 48 copies of each chromosome."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-12",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A team looks for the allele behind a coat trait. Which plan uses both patterns well?",
+   "stimulus": "linkage-disequilibrium-s3",
+   "options": [
+    "Search across breeds first, then within a single breed",
+    "Search within one breed, and stop when a region is found",
+    "Find a large region within a breed, then narrow it across breeds",
+    "Search in wolves, since they have more variation than dogs of any one breed do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Long association finds the neighborhood. Short association finds the house.",
+    "options": [
+     "Short blocks first would need far more markers, and the long blocks would then add nothing.",
+     "A block of a million bases may hold many genes.",
+     "Right: long blocks need few markers, and short shared blocks point to a small region.",
+     "Wolves lack the trait, so they cannot show what goes with it."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-13",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two separate populations are each in linkage equilibrium. In the first, <i>A</i> and <i>B</i> are both at 0.9. In the second, both are at 0.1. Equal numbers are mixed. What is $D$ in the mixture, before any mating?",
+   "why": {
+    "correct": "<i>AB</i> is $\\frac{0.9^2 + 0.1^2}{2} = 0.41$. Both alleles are at 0.5, which predicts 0.25. $D = 0.41 - 0.25 = 0.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldD",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.81,
+          0.01
+         ]
+        },
+        2
+       ]
+      },
+      0.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Neither population has any, but the mixture does: <i>A</i> and <i>B</i> now tend to come together from the first population."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-14",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new mutation arises on one chromosome. Why is it in complete association with its neighbors at first?",
+   "options": [
+    "Selection keeps the new allele with helpful neighbors",
+    "The mutation changes the alleles at the nearby sites too",
+    "New alleles have a lower rate of crossing over",
+    "It exists on a single haplotype"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each new allele starts out with a background. Crossovers slowly give it others.",
+    "options": [
+     "No selection is needed.",
+     "It changes one site.",
+     "The rate does not depend on the age of an allele.",
+     "Right: each early copy descends from that chromosome and carries its neighbors along."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-15",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about linkage and linkage disequilibrium are right? Select all that apply.",
+   "options": [
+    "Linked sites are in linkage disequilibrium by definition",
+    "Unlinked sites can be in linkage disequilibrium",
+    "Linkage slows the loss of linkage disequilibrium",
+    "One round of random mating removes it completely"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Linkage is about position. Disequilibrium is about history.",
+    "options": [
+     "Given enough generations, even close sites can reach equilibrium.",
+     "Right: a recent mixture of populations, or selection for a combination, can do it.",
+     "Right: a small $r$ makes $(1 - r)^t$ fall slowly.",
+     "It halves $D$ at most in each generation, when $r = 0.5$."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-16",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A helpful allele rises quickly from one copy to a high frequency. What happens to neutral alleles that sat close to it on the first chromosome?",
+   "options": [
+    "They become common too",
+    "They are removed by selection",
+    "They stay at their old frequencies",
+    "They become helpful as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a long, common haplotype can be a sign that selection acted recently.",
+    "options": [
+     "Right: there was little time for crossovers to separate them, so they were carried along.",
+     "Selection does not act against them.",
+     "That would need fast recombination between them and the helpful allele.",
+     "Being carried along does not change what an allele does."
+    ]
+   }
+  },
+  {
+   "id": "evo-linkage-disequilibrium-17",
+   "unit": "hardy-weinberg",
+   "topic": "linkage-disequilibrium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a sample of moss chromosomes, <i>K</i> has a frequency of 0.30 and <i>L</i> has a frequency of 0.30. Each chromosome with <i>K</i> also has <i>L</i>, and the reverse. What is $D$?",
+   "why": {
+    "correct": "<i>KL</i> has a frequency of 0.30. $D = 0.30 - 0.30 \\times 0.30 = 0.21$. Here $r^2 = \\frac{0.21^2}{0.21 \\times 0.21} = 1$: each allele predicts the other perfectly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldD",
+     "args": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.09,
+      "why": "That is what random combination would give. Subtract it from the observed 0.30."
+     }
+    ]
+   }
+  }
+ ]
+}

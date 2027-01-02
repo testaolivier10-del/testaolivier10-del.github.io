@@ -1,0 +1,59 @@
+<p>Throw a ball forward from a moving truck and the speeds add. Shine a flashlight forward from the same truck and they do not. The light leaves the truck at <i>c</i>, and a person at the roadside also measures <i>c</i>, not <i>c</i> plus the speed of the truck. Many experiments have confirmed this. In 1905 Einstein took it seriously and followed where it leads.</p>
+
+<h2>Two starting points</h2>
+<p>Special relativity rests on two <b>postulates of relativity</b>:</p>
+<ol>
+<li>The laws of physics are the same in every reference frame that moves at constant velocity. No such frame is special.</li>
+<li>Light in empty space has the same speed in all of these frames: $c = 3.00 \times 10^{8}\ \text{m/s}$.</li>
+</ol>
+<p>The first one sounds harmless. The second one changes what we mean by time.</p>
+
+<h2>A clock made of light</h2>
+<p>Picture a clock in which a flash of light bounces between two mirrors. Each round trip is one tick. Now let the clock fly past you.</p>
+<figure id="fig-clock" data-fig="special-relativity-light-clock"><figcaption>One tick of a light clock. The triangle has sides <i>L</i>, <i>vt</i>/2 and <i>ct</i>/2.</figcaption></figure>
+<p>For someone who rides with the clock, the light goes straight up and down. For you it follows a longer, slanted path. You both measure the same speed for the light. So you must measure a longer time for the tick.</p>
+<p>The triangle in the figure tells how much longer. Its sides obey $\left(\frac{ct}{2}\right)^2 = L^2 + \left(\frac{vt}{2}\right)^2$, and at rest $L = \frac{ct_0}{2}$. Solve for <i>t</i>:</p>
+<p>$$\Delta t = \gamma \Delta t_0 \qquad \gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$$</p>
+<p>The number γ is the <b>Lorentz factor</b>. The effect is called <b>time dilation</b>. It is not a trick of this one clock. If your heartbeat kept another pace than the light clock beside you, you could tell that you were moving, and the first postulate says you cannot.</p>
+
+<h2>Whose time is which?</h2>
+<p>Name two events, such as “the ship leaves” and “the ship arrives”. The clock that is present at both measures the <b>proper time</b> Δ<i>t</i><sub>0</sub>. It is the shortest time that anyone moving at constant velocity finds between these events. “Proper” means “its own”, not “correct”.</p>
+<figure id="fig-gamma" data-fig="special-relativity-gamma"><figcaption>The Lorentz factor, computed. At the speed of a jet it differs from 1 by about 4 parts in 10<sup>13</sup>.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a beam that should die out.</b> Charged kaons are unstable particles that live 12.4 ns on average when at rest. A beam moves at 0.98<i>c</i> toward a detector 14 m away. Can a typical kaon get there?</p>
+<p><b>1. Without relativity.</b> $d = (0.98)(3.00 \times 10^{8}\ \text{m/s})(12.4 \times 10^{-9}\ \text{s}) = 3.6\ \text{m}$. It would fall far short.</p>
+<p><b>2. Lorentz factor.</b> $\gamma = \frac{1}{\sqrt{1 - 0.98^2}} = 5.03$.</p>
+<p><b>3. Lifetime in the laboratory.</b> 12.4 ns is the proper time. $\Delta t = 5.03(12.4\ \text{ns}) = 62.3\ \text{ns}$.</p>
+<p><b>4. Distance.</b> $d = (0.98)(3.00 \times 10^{8}\ \text{m/s})(62.3 \times 10^{-9}\ \text{s}) = 18\ \text{m}$. Yes, a typical one arrives.</p>
+</div>
+
+<h2>Moving objects are shorter</h2>
+<p>Now ride along with the kaon. Its own clock shows just 12.4 ns, and the detector rushes toward it at 0.98<i>c</i>. In 12.4 ns the detector covers only 3.6 m. How can they meet? In the frame of the kaon the 14 m are shorter:</p>
+<p>$$L = \frac{L_0}{\gamma}$$</p>
+<p>Here <i>L</i><sub>0</sub> is the <b>proper length</b>, measured by someone at rest beside the object or the path. The 14 m shrink to $\frac{14\ \text{m}}{5.03} = 2.8\ \text{m}$, and the kaon makes it. This is <b>length contraction</b>. It acts along the direction of motion and nowhere else. The two frames tell different stories, and they agree on what happens.</p>
+<div class="worked">
+<p><b>Worked problem: a trip to the nearest star.</b> Proxima Centauri is 4.24 light years away. (A light year is the distance light goes in a year.) A ship travels there at 0.90<i>c</i>. How long is the trip on Earth’s clocks and on the ship’s?</p>
+<p><b>1. Earth.</b> $\Delta t = \frac{4.24\ \text{light years}}{0.90c} = 4.71\ \text{years}$.</p>
+<p><b>2. Lorentz factor.</b> $\gamma = \frac{1}{\sqrt{1 - 0.90^2}} = 2.29$.</p>
+<p><b>3. Ship.</b> The ship’s clock is at both events: $\Delta t_0 = \frac{4.71}{2.29} = 2.05\ \text{years}$.</p>
+<p><b>4. Check from the ship.</b> The distance is $\frac{4.24}{2.29} = 1.85$ light years, and $\frac{1.85}{0.90} = 2.05$ years. The two ways agree.</p>
+</div>
+
+<h2>Does it matter at ordinary speeds?</h2>
+<p>For slow objects γ is very nearly $1 + \frac{v^2}{2c^2}$. For a car that is 1 plus a few parts in 10<sup>15</sup>. Yet navigation satellites need time to a few billionths of a second. Their speed slows their clocks by about 7 μs a day. Their height speeds the clocks up by about 45 μs a day, an effect of gravity from Einstein’s later theory. The system corrects for both. Without that, positions would drift by kilometers each day.</p>
+
+<table class="compare">
+<thead><tr><th>Question</th><th>Proper value</th><th>Value when it moves past you</th></tr></thead>
+<tbody>
+<tr><td>Time between two events</td><td>Clock present at both: Δ<i>t</i><sub>0</sub>, the shortest</td><td>γΔ<i>t</i><sub>0</sub>, longer</td></tr>
+<tr><td>Length of an object</td><td>Ruler at rest beside it: <i>L</i><sub>0</sub>, the longest</td><td><i>L</i><sub>0</sub>/γ, shorter</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying when you should divide.</b> Ask first which value must be larger. γ is at least 1.</li>
+<li><b>Forgetting the square root</b> in γ, or squaring <i>v</i> without <i>c</i>. Work with the fraction <i>v</i>/<i>c</i>.</li>
+<li><b>Mixing frames.</b> The time and the distance in <i>d</i> = <i>vt</i> must come from the same frame.</li>
+<li><b>Shrinking all sides.</b> Lengths across the motion stay the same.</li>
+</ul>

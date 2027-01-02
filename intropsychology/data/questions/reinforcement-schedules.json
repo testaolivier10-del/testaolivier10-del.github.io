@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "reinforcement-schedules-s1": {
+   "kind": "quantitative",
+   "title": "Four people and what they wait for",
+   "text": "For each person, ask what the payoff depends on: the number of actions, or the time that has passed.",
+   "invented": true,
+   "table": {
+    "caption": "Four people and what they wait for (invented data for practice)",
+    "cols": [
+     "Person",
+     "Behavior",
+     "When it pays"
+    ],
+    "rows": [
+     [
+      "Aylin, weaver",
+      "Finishes rugs",
+      "She is paid after each group of five rugs"
+     ],
+     [
+      "Marco, street musician",
+      "Plays songs",
+      "A coin falls into the case after two songs, or nine, or five"
+     ],
+     [
+      "Hedda, hungry student",
+      "Looks into the bakery window",
+      "Fresh bread is put out at each full hour"
+     ],
+     [
+      "Pilar, bird watcher",
+      "Looks up at a nest box",
+      "The owl shows itself after 4 minutes, or 40, or 15"
+     ]
+    ]
+   }
+  },
+  "reinforcement-schedules-s2": {
+   "kind": "quantitative",
+   "title": "When the points stop",
+   "text": "In an experiment with 90 adults, pressing a key earned points. Each person earned 40 points in training. For one group each press paid. For the others, one press in three or one press in six paid on average. Then, without a word, the points stopped, and the computer counted presses until the person gave up.",
+   "invented": true,
+   "table": {
+    "caption": "Average for 30 people in each group (invented data for practice)",
+    "cols": [
+     "Presses that paid in training",
+     "Presses after the points stopped"
+    ],
+    "rows": [
+     [
+      "Each one",
+      "15"
+     ],
+     [
+      "1 in 3 on average",
+      "42"
+     ],
+     [
+      "1 in 6 on average",
+      "75"
+     ]
+    ]
+   }
+  },
+  "reinforcement-schedules-s3": {
+   "kind": "quantitative",
+   "title": "Two pigeons, one disk",
+   "text": "Two pigeons peck a disk for grain. A device adds up the pecks. One bird is paid after each 100 pecks. The other is paid for the first peck after each 10 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Two pigeons, one disk (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Total pecks, bird 1",
+     "Total pecks, bird 2"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "300",
+      "20"
+     ],
+     [
+      "10",
+      "600",
+      "240"
+     ],
+     [
+      "15",
+      "900",
+      "262"
+     ],
+     [
+      "20",
+      "1,200",
+      "480"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-reinforcement-schedules-1",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which schedule is Marco on?",
+   "stimulus": "reinforcement-schedules-s1",
+   "options": [
+    "Fixed-ratio",
+    "Continuous reinforcement",
+    "Variable-ratio",
+    "Variable-interval"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Ratio\" is about counting actions. \"Variable\" means that you cannot tell which one will pay.",
+    "options": [
+     "Then a coin would come after the same number of songs each time.",
+     "Then a coin would follow each song.",
+     "Right: coins depend on how many songs he plays, and the number changes.",
+     "That would mean a coin for the first song after some time, however few he played."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-2",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What pattern would you expect in how often Hedda looks into the window?",
+   "stimulus": "reinforcement-schedules-s1",
+   "options": [
+    "A fast and steady rate through the whole hour",
+    "Seldom just after the hour, often just before it",
+    "A slow, even rate throughout the hour",
+    "Often just after the hour, and less and less as it goes on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the pattern of a fixed-interval schedule. On a graph the line has a wave shape called a scallop.",
+    "options": [
+     "This is typical of variable-ratio schedules, where each action could be the lucky one.",
+     "Right: bread comes by the clock, so early looks are wasted and she learns to save them.",
+     "This would fit bread that appears at unpredictable times.",
+     "The next bread is furthest away right after the hour."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-3",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pilar looks twice as often one afternoon. Does this bring her twice as many owls?",
+   "stimulus": "reinforcement-schedules-s1",
+   "options": [
+    "No, since looking up is a punishment for her",
+    "No, since the owl comes by its own timing",
+    "Yes, since the time between owls depends on her looks",
+    "Yes, since each look has the same chance of paying"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So variable-interval schedules lead to slow, steady checking. This is also how most people check for a letter they are waiting for.",
+    "options": [
+     "She keeps doing it, so it is not being punished.",
+     "Right: on an interval schedule extra responses add little. She may see it a moment sooner.",
+     "The owl does not know that she is looking.",
+     "That would be a ratio schedule. Looking does not bring the owl out."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-4",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many presses did the \"1 in 6\" group make as the group that had been paid for each press?",
+   "stimulus": "reinforcement-schedules-s2",
+   "why": {
+    "correct": "$75/15 = 5$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      75,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "You subtracted. \"How many times as many\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-5",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is this result called?",
+   "stimulus": "reinforcement-schedules-s2",
+   "options": [
+    "The law of effect",
+    "The partial reinforcement effect",
+    "Stimulus generalization",
+    "Spontaneous recovery"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It looks odd at first: less reward gives behavior that lasts longer.",
+    "options": [
+     "That law says that results shape behavior. This finding is about how long behavior lasts without them.",
+     "Right: behavior that paid now and then goes on longest when it stops paying.",
+     "Nothing about the key or the screen was changed.",
+     "There was no rest and no return of a faded behavior."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-6",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation fits the result best?",
+   "stimulus": "reinforcement-schedules-s2",
+   "options": [
+    "People who were paid for each press had learned nothing",
+    "For people used to dry spells, the end of the points is hard to notice",
+    "The people paid for each press were tired from pressing more",
+    "People paid 1 in 6 had enjoyed the points more than others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The \"1 in 6\" group needed about 240 presses for its 40 points. Long gaps had become part of the deal.",
+    "options": [
+     "They pressed well in training and earned the same 40 points.",
+     "Right: ten presses without a point are normal in one group and a clear break in the other.",
+     "They pressed least in training: 40 presses for 40 points.",
+     "Enjoyment was not measured, and it would not explain the order of the groups as simply."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-7",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pecks a minute did bird 1 make on average over the 20 minutes?",
+   "stimulus": "reinforcement-schedules-s3",
+   "why": {
+    "correct": "$1200/20 = 60$ pecks a minute, one each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is the number for each 5 minutes. Divide by 5 once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-8",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which bird is on the fixed-interval schedule, and how can you tell?",
+   "stimulus": "reinforcement-schedules-s3",
+   "options": [
+    "Bird 1, since its pecks are spread evenly over time",
+    "Bird 2, since its pecks bunch up before minutes 10 and 20",
+    "Bird 2, since it pecks less often in total than bird 1",
+    "Bird 1, since it earns more grain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If you drew bird 2’s record, it would be flat, then steep, then flat, then steep.",
+    "options": [
+     "An even, fast rate is what a ratio schedule produces.",
+     "Right: 220 of its first 240 pecks fall in the second half of the interval.",
+     "A low total alone could come from other schedules too. The timing gives it away.",
+     "It does, but the amount of grain is not what defines the schedule."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-9",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bird 1 usually stops for a few seconds right after each grain. The table hides this. Why?",
+   "stimulus": "reinforcement-schedules-s3",
+   "options": [
+    "Birds on ratio schedules make breaks before the grain",
+    "The device stops counting while the bird is eating",
+    "The rate of 60 a minute leaves no time for a break",
+    "The table gives totals for 5 minutes at a time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After a payoff, the next one is as far away as it can be. People take a break after finishing a chapter for the same reason.",
+    "options": [
+     "The typical break of a fixed-ratio schedule comes after the reinforcer.",
+     "A total does not go down or vanish because the bird eats.",
+     "It is an average. The bird can peck faster than that between breaks.",
+     "Right: short breaks disappear in long steps. A record with a point each second would show them."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-10",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A dog gets a treat each time it sits on command. What kind of schedule is this?",
+   "options": [
+    "Partial reinforcement",
+    "Continuous reinforcement",
+    "Fixed-interval",
+    "Variable-ratio"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the fastest way to teach something new. A common plan is to start with this and then thin out the treats.",
+    "options": [
+     "Partial means that some responses go unpaid.",
+     "Right: each correct response pays.",
+     "The treat depends on sitting, not on the clock.",
+     "Then the dog would not know which time pays."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-11",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A toddler screams for candy at the checkout. His father says no nine times out of ten. Once in a while, worn out, he gives in. What is the likely effect?",
+   "options": [
+    "The screaming becomes very hard to extinguish",
+    "The screaming stops, since \"no\" is the usual answer",
+    "Nothing, since candy is a primary reinforcer",
+    "The screaming fades faster than if he gave in each time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To stop a behavior by extinction, the payoff has to stop altogether. Rare exceptions are the worst plan.",
+    "options": [
+     "Right: he has put the screaming on a variable schedule, which makes it last.",
+     "What counts is that it sometimes pays.",
+     "Primary reinforcers follow the same schedules.",
+     "It is the other way round. Steady giving in would fade sooner once he stopped."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-12",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, a slot machine pays out after a certain number of plays, and nobody knows which play will win. Why do people play it so fast and so long?",
+   "options": [
+    "A fixed-interval schedule makes them watch the clock",
+    "Losing is a negative reinforcer for playing",
+    "Each play is followed by a win, so it is continuous",
+    "A variable-ratio schedule rewards playing on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Over many plays, the machine keeps more than it pays. The schedule hides this well.",
+    "options": [
+     "The machine counts plays, not minutes.",
+     "Losing takes money away. If anything, it punishes.",
+     "Then the casino would soon be closed.",
+     "Right: each play could be the one, so a break feels like a lost chance."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-13",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which behaviors are on an interval schedule, so that the payoff depends on time? Select all that apply.",
+   "options": [
+    "Calling a busy phone line until someone picks up",
+    "Selling raffle tickets door to door",
+    "Checking whether the washing machine has finished",
+    "Collecting ten stamps for a free sandwich"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Test: would doing it twice as fast bring twice the payoff? If yes, it is a ratio schedule.",
+    "options": [
+     "Right: the line becomes free after an unpredictable time.",
+     "Each door has its chance, so it depends on the number of doors.",
+     "Right: it takes its set time, however often you look.",
+     "This depends on the number of visits."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-14",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A manager wants steady work through the week and announces a visit \"every Friday at 3 pm\". Effort jumps on Friday afternoon and drops on Monday. What change would help most?",
+   "options": [
+    "A visit each second Friday",
+    "Visits at the same hour on Mondays",
+    "An end to the visits, with the same rules as before",
+    "Visits at times that nobody can predict"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Teachers who give a quiz without warning now and then use the same idea. Many people find it stressful, which is a cost to weigh.",
+    "options": [
+     "A longer fixed interval gives a longer quiet stretch.",
+     "The rush would move to Monday.",
+     "Then the effort would no longer be tied to anything the manager does.",
+     "Right: a variable interval leads to steady work, since the visit could come at any time."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-15",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A telephone seller notes how many calls each sale took: 14, 3, 22, 9 and 12. Schedules are named by their average, as in \"VR 10\". What number belongs after VR here?",
+   "why": {
+    "correct": "$(14 + 3 + 22 + 9 + 12)/5 = 60/5 = 12$, so this is VR 12: a sale comes after 12 calls on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       14,
+       3,
+       22,
+       9,
+       12
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the number of calls in total. Divide it by the 5 sales."
+     },
+     {
+      "value": 19,
+      "why": "That is the range from the smallest to the largest number. Schedules are named by the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-16",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Read the name of a schedule as two words. Complete the sentences.",
+   "why": {
+    "correct": "With these two words you can name all four schedules."
+   },
+   "specific": {
+    "frame": "\"Ratio\" means that the payoff depends on the ___. \"Variable\" means that the requirement ___.",
+    "slots": {
+     "a": {
+      "label": "Ratio",
+      "options": [
+       "number of responses",
+       "time that has passed",
+       "size of the reward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is an interval schedule.",
+       "2": "Schedules say when a reward comes, not how large it is."
+      }
+     },
+     "b": {
+      "label": "Variable",
+      "options": [
+       "changes around an average",
+       "stays the same each time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a fixed schedule."
+      }
+     }
+    },
+    "model": "Ratio means that the payoff depends on the number of responses. Variable means that the requirement changes around an average."
+   }
+  },
+  {
+   "id": "ips-reinforcement-schedules-17",
+   "unit": "learning",
+   "topic": "reinforcement-schedules",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A game gives players a \"mystery box\" after an unpredictable number of rounds. The maker says, \"Players choose freely.\" A critic says, \"The schedule does the choosing.\" Which statement is fair to the evidence?",
+   "options": [
+    "Players would play just as long if each round gave a box",
+    "The schedule has no influence, since players know that boxes are random",
+    "Schedules work in pigeons and have not been shown in people",
+    "The schedule makes long play more likely, but it does not force anyone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "How far such designs should be allowed is a question of values. The psychology tells you what they do.",
+    "options": [
+     "They would probably stop sooner once the boxes ended.",
+     "Knowing the rule does not cancel its effect. Players of slot machines know it too.",
+     "They have been studied in people, too.",
+     "Right: schedules shift how often people act. They do not take away each choice."
+    ]
+   }
+  }
+ ]
+}

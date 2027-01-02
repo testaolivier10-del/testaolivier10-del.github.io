@@ -1,0 +1,72 @@
+{
+ "topic": "fission-fusion-uses",
+ "hook": "A pellet of uranium fuel is as large as the tip of your little finger. It gives as much heat as about a ton of coal. A different nuclide, in an amount far too small to see, can show a doctor where a bone is healing.",
+ "prereq": [
+  {
+   "q": "Where on the curve of binding energy per nucleon is iron?",
+   "options": [
+    "At the top",
+    "At the far left",
+    "At the far right"
+   ],
+   "correct": 0,
+   "why": "So both heavy and light nuclei can release energy by moving toward it.",
+   "review": "binding-energy"
+  },
+  {
+   "q": "How much of a nuclide is left after three half-lives?",
+   "options": [
+    "One eighth",
+    "One third",
+    "None"
+   ],
+   "correct": 0,
+   "why": "Half of a half of a half.",
+   "review": "decay-kinetics-dating"
+  }
+ ],
+ "figure": {
+  "figure": "fission-fusion-uses-reactions",
+  "caption": "In both cases the products hold their nucleons more tightly."
+ },
+ "chain": [
+  {
+   "cause": "A slow neutron enters uranium-235",
+   "effect": "the nucleus wobbles and splits"
+  },
+  {
+   "cause": "Two or three neutrons fly out",
+   "effect": "each can split another nucleus"
+  },
+  {
+   "cause": "Control rods take in the extra neutrons",
+   "effect": "one new fission follows each old one, and the power is steady"
+  },
+  {
+   "cause": "The heat boils water",
+   "effect": "steam turns a generator"
+  }
+ ],
+ "ideas": [
+  "Fission: heavy → two pieces + neutrons. Fusion: light + light → heavier.",
+  "Reactor: fuel, moderator (slows neutrons), control rods (absorb neutrons), coolant (carries heat).",
+  "Pictures: gamma or positron, half-life of minutes to hours.",
+  "Treatment: beta or alpha, which stop close to where they start.",
+  "Tracer: same chemistry, but it can be seen."
+ ],
+ "misconception": {
+  "wrong": "A nuclear power plant can explode like a nuclear bomb.",
+  "right": "Its fuel holds only a few percent of uranium-235, far too little for that. The real dangers are overheating and a leak of radioactive products."
+ },
+ "check": [
+  "gch-fission-fusion-uses-1",
+  "gch-fission-fusion-uses-2",
+  "gch-fission-fusion-uses-4",
+  "gch-fission-fusion-uses-5",
+  "gch-fission-fusion-uses-7",
+  "gch-fission-fusion-uses-8",
+  "gch-fission-fusion-uses-12",
+  "gch-fission-fusion-uses-13"
+ ],
+ "summary": "Splitting heavy nuclei and joining light ones both release energy, because both lead to tighter nuclei. Radioactive nuclides also serve as tracers and as medicine, if half-life and radiation fit the job."
+}

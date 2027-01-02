@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "virus-structure-s1": {
+   "kind": "quantitative",
+   "title": "Four viruses on a bench sheet",
+   "text": "A teaching laboratory lists four virus particles. The diameter is the widest measurement of the whole particle.",
+   "invented": true,
+   "table": {
+    "caption": "Four virions (invented data for practice)",
+    "cols": [
+     "Virus",
+     "Diameter (nm)",
+     "Membrane around the shell",
+     "Shape of the shell"
+    ],
+    "rows": [
+     [
+      "P",
+      "30",
+      "no",
+      "round, many-sided"
+     ],
+     [
+      "Q",
+      "100",
+      "yes",
+      "round, many-sided"
+     ],
+     [
+      "R",
+      "300 long, 18 wide",
+      "no",
+      "rod"
+     ],
+     [
+      "S",
+      "500",
+      "yes",
+      "round, many-sided"
+     ]
+    ]
+   }
+  },
+  "virus-structure-s2": {
+   "kind": "quantitative",
+   "title": "Measuring on an electron micrograph",
+   "text": "A student measures particles on printed electron micrographs with a ruler. Each print states the magnification. 1 mm is 1,000,000 nm.",
+   "invented": true,
+   "table": {
+    "caption": "Measurements from three prints (invented data for practice)",
+    "cols": [
+     "Print",
+     "Magnification",
+     "Width measured on the print (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "× 100,000",
+      "10"
+     ],
+     [
+      "2",
+      "× 50,000",
+      "6"
+     ],
+     [
+      "3",
+      "× 200,000",
+      "6"
+     ]
+    ]
+   }
+  },
+  "virus-structure-s3": {
+   "kind": "quantitative",
+   "title": "How a small genome builds a big shell",
+   "text": "A virus has a genome of 7,500 nucleotides. In this virus, three nucleotides code one amino acid, and an average protein in it is 300 amino acids long. Its capsid is built from 180 copies of one protein.",
+   "invented": true,
+   "table": {
+    "caption": "The parts list (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Genome",
+      "7,500 nucleotides"
+     ],
+     [
+      "Nucleotides per amino acid",
+      "3"
+     ],
+     [
+      "Average protein",
+      "300 amino acids"
+     ],
+     [
+      "Capsid",
+      "180 copies of one protein"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-virus-structure-1",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times wider is virus S than virus P?",
+   "stimulus": "virus-structure-s1",
+   "why": {
+    "correct": "$\\frac{500}{30} = 16.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        500,
+        30
+       ]
+      },
+      "why": "That is the difference in nanometers. How many times asks for a ratio, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-2",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bacterium is about 1,000 nm across and about 2,000 nm long. Taking both the bacterium and virus P as boxes of those sizes, write the setup for how many copies of P would fit into the volume of one bacterium, then give the number.",
+   "stimulus": "virus-structure-s1",
+   "why": {
+    "correct": "The bacterium is $1000 \\times 1000 \\times 2000 = 2.0 \\times 10^9$ cubic nanometers and P is $30^3 = 27{,}000$, so about 74,000 of them would fit."
+   },
+   "setup": {
+    "answer": "1000 * 1000 * 2000 / (30 * 30 * 30)",
+    "mistakes": [
+     {
+      "expr": "1000 * 2000 / (30 * 30)",
+      "why": "That compares an area with an area. A volume needs all three sides of each box."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         1000,
+         2000
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         30,
+         3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-virus-structure-3",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two of these particles would you expect to lose the ability to infect fastest on a dry door handle?",
+   "stimulus": "virus-structure-s1",
+   "options": [
+    "P and R, because a bare protein shell dries out quickly",
+    "Q and S, because a membrane dries out and breaks easily",
+    "P and Q, because they are the smallest particles on the list",
+    "R and S, because their shapes are the least compact"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is also why soap and alcohol hand rubs work so well against some viruses and less well against others.",
+    "options": [
+     "A bare protein shell is the sturdier arrangement of the two.",
+     "Right: the particles with a membrane around the shell are the fragile ones.",
+     "Size is not what decides survival on a surface here.",
+     "Shape is not what decides it either; the membrane is."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-4",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Virus R is a rod 300 nm long and 18 nm wide. What does that shape tell you about how its shell is built?",
+   "stimulus": "virus-structure-s1",
+   "options": [
+    "The shell is a single very large protein folded into a tube",
+    "The shell is a piece of host membrane rolled into a tube around the genome",
+    "Identical protein units are stacked in a helix around the genetic material",
+    "The shell is built fresh for each particle, with a different protein each time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Length can vary with the genome; the width stays fixed because the repeating unit is always the same.",
+    "options": [
+     "A protein that size would need a gene far larger than these genomes carry.",
+     "A membrane is not what gives this particle its fixed width.",
+     "Right: a long rod of constant width is built by repeating one unit, which costs the virus only one gene.",
+     "Then the particles would not all come out the same width."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-5",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the real width of the particle on print 1, in nanometers, then give the number.",
+   "stimulus": "virus-structure-s2",
+   "why": {
+    "correct": "10 mm is $1.0 \\times 10^7$ nm on the print, and dividing by the magnification gives $\\frac{1.0 \\times 10^7}{100{,}000} = 100$ nm."
+   },
+   "setup": {
+    "answer": "10 * 1e6 / 100000",
+    "mistakes": [
+     {
+      "expr": "10 * 1e3 / 100000",
+      "why": "You changed millimeters to micrometers. One millimeter on the print is 1,000,000 nanometers."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "realSize",
+      "args": [
+       10000000.0,
+       100000.0
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-virus-structure-6",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the real width of the particle on print 2, in nanometers?",
+   "stimulus": "virus-structure-s2",
+   "why": {
+    "correct": "6 mm is $6.0 \\times 10^6$ nm, and $\\frac{6.0 \\times 10^6}{50{,}000} = 120$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realSize",
+     "args": [
+      6000000.0,
+      50000.0
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "realSize",
+       "args": [
+        6000000.0,
+        200000.0
+       ]
+      },
+      "why": "That uses the magnification of print 3. Print 2 is at 50,000 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-7",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Prints 2 and 3 show the same measured width on paper. What follows?",
+   "stimulus": "virus-structure-s2",
+   "options": [
+    "The particle on print 3 is the smaller one, because the same paper width came from a larger magnification",
+    "The two particles are the same size, since both measure 6 mm",
+    "The particle on print 3 is larger, because higher magnification means a larger particle",
+    "Nothing can be said without knowing the thickness of the sample"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always divide by the magnification before comparing two prints.",
+    "options": [
+     "Right: at four times the magnification, the same mark on paper means a quarter of the real size.",
+     "The magnifications differ, so equal marks on paper mean different real sizes.",
+     "Magnification describes the print, not the particle.",
+     "Width on the print and the magnification are enough for a width."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-8",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many nucleotides does one average protein of this virus need?",
+   "stimulus": "virus-structure-s3",
+   "why": {
+    "correct": "$300 \\times 3 = 900$ nucleotides."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "nucleotides",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        3
+       ]
+      },
+      "why": "Each amino acid needs three nucleotides, so multiply rather than divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-9",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At most how many average proteins could this genome code for, if the whole genome were used for coding?",
+   "stimulus": "virus-structure-s3",
+   "why": {
+    "correct": "$\\frac{7{,}500}{900} = 8.3$, so at most 8 whole proteins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7500,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7500,
+        300
+       ]
+      },
+      "why": "That divides by the number of amino acids. Each amino acid takes three nucleotides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-10",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Given that answer, why does the virus build its shell from 180 copies of one protein rather than from 180 different proteins?",
+   "stimulus": "virus-structure-s3",
+   "options": [
+    "Identical copies pack more tightly than different proteins would",
+    "The cell is able to make one viral protein at a time and no more",
+    "Identical copies are easier for the cell to break down afterward",
+    "A genome with room for about 8 proteins cannot code 180"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Repeating one unit is the central trick of virus structure, and it is forced by the size of the genome.",
+    "options": [
+     "Packing is not the limit here. The genome is.",
+     "A cell makes many different proteins at once.",
+     "Breaking the shell down is not what the virus is arranging for.",
+     "Right: one gene, used 180 times, is the only arrangement the genome can afford."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-11",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a virion?",
+   "options": [
+    "A host cell that has been taken over by a virus",
+    "One complete virus particle outside a cell",
+    "The genome of a virus, on its own",
+    "A protein made by a cell in response to a virus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A virion does nothing by itself. It is the form in which a virus travels between cells.",
+    "options": [
+     "The cell is the host. The virion is the particle.",
+     "Right: genome, shell, and in some viruses a membrane around it.",
+     "The genome alone is not a complete particle.",
+     "That describes a response of the cell, not the virus."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-12",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a capsid use many copies of a few protein kinds?",
+   "options": [
+    "A small genome can hold only a few genes, so each one is used many times",
+    "Identical proteins bind the genome more tightly than different ones would",
+    "A shell of identical units is invisible to the immune system",
+    "Each capsomere has to be able to enter a cell on its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same logic explains the two common shapes: a many-sided shell and a helical rod.",
+    "options": [
+     "Right: repeating a unit buys a large shell from a short piece of genome.",
+     "The grip on the genome is not what sets the design.",
+     "A repeating surface is in fact an easy pattern to recognize.",
+     "A single capsomere does not enter cells by itself."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-13",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus loses the part of its surface that binds a molecule on the host cell. What changes?",
+   "options": [
+    "The virion falls apart, since the surface holds the shell together",
+    "The genome can no longer be copied once the virus is inside",
+    "The virion can no longer attach, so no infection starts",
+    "The virion infects a wider range of cells than before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Everything a virus does begins with a fit between its surface and a molecule on the cell.",
+    "options": [
+     "Binding and holding the shell together are separate jobs.",
+     "Nothing here changes what happens after entry.",
+     "Right: attachment is the first step, and nothing follows without it.",
+     "Losing the part that binds narrows what it can do rather than widening it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-14",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the host range of a virus depend on, from what this topic covers? Select all that apply.",
+   "options": [
+    "Whether the cells of a species carry a surface molecule the virion can bind",
+    "How large the virion is compared with the cell",
+    "Whether the inside of the cell supplies what the virus needs to copy itself",
+    "Whether the virus has a membrane around its shell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A virus that binds cells of a new species is one step from infecting it, and the second step is whether the inside of that cell suits it.",
+    "options": [
+     "Right: no binding partner, no entry.",
+     "Every virion is far smaller than any cell it infects.",
+     "Right: attaching is necessary, and the machinery inside has to suit the virus as well.",
+     "A membrane changes how long a particle survives outside, not which cells it can enter."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-15",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hand rubs based on alcohol work well against enveloped viruses. Which feature explains that?",
+   "options": [
+    "The capsid of an enveloped virus is thinner than that of other viruses",
+    "Enveloped viruses carry a smaller genome, which alcohol damages first",
+    "Enveloped viruses are larger, so more of the particle is exposed",
+    "The envelope is a membrane, and alcohol disrupts membranes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Where a virus has no membrane, you rely more on time, on washing things away and on stronger chemicals.",
+    "options": [
+     "Capsid thickness is not what the alcohol acts on.",
+     "Genome size is not what the rub attacks.",
+     "Size is not the reason, and some enveloped viruses are small.",
+     "Right: take the membrane apart and the particle can no longer attach or enter."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virus-structure-16",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virion is described in a report. Complete the description.",
+   "why": {
+    "correct": "Work outward: genome, shell, repeating units, then the membrane."
+   },
+   "specific": {
+    "frame": "The genome sits inside a protein shell called the ___, which is built from repeating units called ___. Around that, this virus has a ___ taken from the membrane of the cell it left.",
+    "slots": {
+     "a": {
+      "label": "Shell",
+      "options": [
+       "capsid",
+       "envelope",
+       "spike"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The envelope is a membrane, not the protein shell.",
+       "2": "A spike sticks out of the surface."
+      }
+     },
+     "b": {
+      "label": "Units",
+      "options": [
+       "capsomeres",
+       "virions",
+       "genomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A virion is the whole particle.",
+       "2": "A particle carries one genome, not many."
+      }
+     },
+     "c": {
+      "label": "Outer layer",
+      "options": [
+       "viral envelope",
+       "cell wall",
+       "capsid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No virus builds a cell wall.",
+       "2": "The capsid has already been named in this sentence."
+      }
+     }
+    },
+    "model": "The genome sits inside a capsid built from capsomeres, and around that the virus has a viral envelope taken from the membrane of the cell it left."
+   }
+  },
+  {
+   "id": "mbi-virus-structure-17",
+   "unit": "viruses",
+   "topic": "virus-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about viruses and cells is correct?",
+   "options": [
+    "A virion has no machinery for making proteins or energy of its own",
+    "A virion makes its own proteins before entering a cell",
+    "A virion divides into two virions when it is ready",
+    "A virion takes in nutrients through its surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A virus is not a cell, which is why a course that teaches cells first gives viruses a chapter of their own.",
+    "options": [
+     "Right: that is why a virus can do nothing outside a cell.",
+     "The particle has no ribosomes and no way to do that.",
+     "New particles are assembled inside a host cell, not by splitting.",
+     "A virion takes in nothing. It attaches and delivers its genome."
+    ]
+   }
+  }
+ ]
+}

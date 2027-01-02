@@ -1,0 +1,72 @@
+{
+ "topic": "transamination",
+ "hook": "Your body cannot store extra amino acids the way it stores fat or glucose. Before their carbon can be burned, the nitrogen has to come off. Set free, it would poison the brain. So it is handed from one molecule to the next, like a hot dish that nobody puts down.",
+ "prereq": [
+  {
+   "q": "What does pyridoxal phosphate come from?",
+   "options": [
+    "Vitamin B6",
+    "Vitamin B12",
+    "Niacin"
+   ],
+   "correct": 0,
+   "why": "It is the cofactor for most reactions at the α-carbon of amino acids.",
+   "review": "enzyme-vitamins"
+  },
+  {
+   "q": "Which compound of the citric acid cycle has five carbons and a C=O next to a COO− group?",
+   "options": [
+    "α-Ketoglutarate",
+    "Succinate",
+    "Citrate"
+   ],
+   "correct": 0,
+   "why": "Add an amino group in place of that C=O and you have glutamate.",
+   "review": "citric-acid-cycle-steps"
+  }
+ ],
+ "figure": {
+  "figure": "transamination-swap",
+  "caption": "One amino acid goes in and another comes out. The red group is the only thing that moves."
+ },
+ "chain": [
+  {
+   "cause": "An aminotransferase takes the amino group from an amino acid",
+   "effect": "its carbon skeleton is left as an α-keto acid"
+  },
+  {
+   "cause": "α-Ketoglutarate takes the group",
+   "effect": "glutamate collects nitrogen from many amino acids"
+  },
+  {
+   "cause": "Muscle puts nitrogen on pyruvate and on glutamate",
+   "effect": "alanine and glutamine carry it safely in the blood"
+  },
+  {
+   "cause": "In liver mitochondria the nitrogen is set free as ammonium",
+   "effect": "it goes straight into making urea"
+  }
+ ],
+ "ideas": [
+  "<b>Three pairs to know:</b> alanine and pyruvate, aspartate and oxaloacetate, glutamate and α-ketoglutarate.",
+  "Transamination <b>moves</b> nitrogen. Glutamate dehydrogenase <b>frees</b> it.",
+  "The equilibrium constants are near 1, so the direction follows the concentrations.",
+  "<b>Glutamine</b> carries 2 N, and <b>alanine</b> carries 1 N plus a pyruvate.",
+  "Nitrogen balance = protein eaten/6.25 − (urea nitrogen + 4 g)."
+ ],
+ "misconception": {
+  "wrong": "Transamination gets rid of nitrogen.",
+  "right": "It passes the nitrogen to another carbon skeleton. The amount of amino acid stays the same. Nitrogen is set free later, mostly from glutamate and glutamine."
+ },
+ "check": [
+  "bch-transamination-1",
+  "bch-transamination-2",
+  "bch-transamination-4",
+  "bch-transamination-5",
+  "bch-transamination-8",
+  "bch-transamination-9",
+  "bch-transamination-11",
+  "bch-transamination-12"
+ ],
+ "summary": "Aminotransferases move amino groups from amino acids to α-ketoglutarate, with pyridoxal phosphate as the carrier. This collects nitrogen on glutamate. Muscle sends it to the liver as alanine and glutamine, because free ammonium is toxic. In liver mitochondria, glutamate dehydrogenase and glutaminase set it free for making urea."
+}

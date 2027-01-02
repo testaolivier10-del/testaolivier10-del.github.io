@@ -1,0 +1,176 @@
+{
+ "id": "frq-bone-when-the-kidneys-slow-down",
+ "type": "problem",
+ "points": 9,
+ "title": "When the kidneys slow down",
+ "units": [
+  "bone-nutrients"
+ ],
+ "topics": [
+  "phosphorus",
+  "calcium",
+  "vitamin-d",
+  "magnesium"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A cook with kidney disease",
+  "invented": true,
+  "text": "A cook of 59 has kidneys that work at about 15%. They can send out no more than 550 mg of phosphorus a day. The cook absorbs 60% of the phosphorus in food. Bone neither gains nor loses for this estimate.",
+  "table": {
+   "caption": "A usual day (invented data for practice)",
+   "cols": [
+    "Food",
+    "Phosphorus (mg)",
+    "Ingredient list"
+   ],
+   "rows": [
+    [
+     "Processed cheese, ham, cola",
+     "620",
+     "contains sodium phosphate or phosphoric acid"
+    ],
+    [
+     "Milk, eggs, chicken",
+     "480",
+     "no additives"
+    ],
+    [
+     "Beans, bread, vegetables",
+     "300",
+     "no additives"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much phosphorus does the cook absorb in a day, and how much stays behind? Type the amount that stays behind to check it.",
+   "rubric": [
+    {
+     "point": "Absorbed: $(620 + 480 + 300) \\times 0.60 = 840$ mg.",
+     "accept": [
+      "840 mg"
+     ]
+    },
+    {
+     "point": "Left behind: $840 - 550 = 290$ mg a day.",
+     "accept": [
+      "290 mg"
+     ]
+    }
+   ],
+   "sample": "The day has 1,400 mg. The cook absorbs $1400 \\times 0.60 = 840$ mg and can clear 550, so $840 - 550 = 290$ mg stay behind.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1400,
+         0.6
+        ]
+       },
+       550
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         1400,
+         550
+        ]
+       },
+       "why": "You used all the phosphorus eaten. Take 60% of it first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The foods with additives are replaced by similar foods without them, which have 200 mg. Does the cook now stay within the limit?",
+   "rubric": [
+    {
+     "point": "New total: $200 + 480 + 300 = 980$ mg, absorbed: $980 \\times 0.60 = 588$ mg.",
+     "accept": [
+      "588 mg"
+     ]
+    },
+    {
+     "point": "That is still 38 mg above 550, but far closer than before.",
+     "accept": [
+      "almost, 38 mg too much"
+     ]
+    }
+   ],
+   "sample": "The day now has 980 mg, of which $980 \\times 0.60 = 588$ mg are absorbed. That is 38 mg above what the kidneys can clear, compared with 290 before."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Healthy kidneys make calcitriol. Explain the chain from failing kidneys to thinner bones.",
+   "rubric": [
+    {
+     "point": "Less calcitriol is made, so the gut absorbs less calcium.",
+     "accept": [
+      "low calcitriol, low calcium absorption"
+     ]
+    },
+    {
+     "point": "Blood calcium tends to fall, and parathyroid hormone rises.",
+     "accept": [
+      "PTH goes up"
+     ]
+    },
+    {
+     "point": "The hormone makes osteoclasts take calcium out of bone.",
+     "accept": [
+      "bone is broken down"
+     ]
+    }
+   ],
+   "sample": "Sick kidneys make less calcitriol. The gut then absorbs less calcium, blood calcium tends to fall, and parathyroid hormone rises. The hormone keeps blood calcium up by removing it from bone, so bone gets thinner."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The cook has constipation and thinks of a laxative made from magnesium salts. Why is this risky, though many healthy people use it?",
+   "rubric": [
+    {
+     "point": "The part of the magnesium that is absorbed has to leave through the kidneys.",
+     "accept": [
+      "kidneys clear magnesium"
+     ]
+    },
+    {
+     "point": "With failing kidneys it builds up and can slow breathing and disturb the heart.",
+     "accept": [
+      "magnesium toxicity",
+      "dangerous for the heart"
+     ]
+    }
+   ],
+   "sample": "Some of the magnesium is absorbed and has to be cleared by the kidneys. At 15% function it can build up in the blood, weaken the muscles and breathing, and disturb the heartbeat. The cook should ask the care team first."
+  }
+ ]
+}

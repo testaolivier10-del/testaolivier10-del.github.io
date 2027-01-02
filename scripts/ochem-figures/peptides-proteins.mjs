@@ -796,9 +796,9 @@ FIGURES.push({
     s += lp(pep.pts[0], 90, 25);
     s += curve(lpTip(pep.pts[0], 90, 31), P(ct.x, ct.y + 19), { bow: -10, size: 7 });
     s += fromBond(ct, nt, P(nt.x - 4, nt.y - 18), -14, 7);
-    s += arrow(P(380, 150), P(430, 150));
-    s += lbl(446, 146, 'Ph–NH–C(=S)–NH–CH(R₁)–C(=O)–NH–peptide', 'start');
-    s += tg(446, 172, 'a phenylthiourea (after one proton moves)', 'start');
+    s += arrow(P(364, 150), P(402, 150));
+    s += lbl(412, 146, 'Ph–NH–C(=S)–NH–CH(R₁)–C(=O)–NH–peptide', 'start');
+    s += tg(412, 172, 'a phenylthiourea (after one proton moves)', 'start');
 
     /* Panel 2: cyclization and cleavage */
     s += panel(16, 276, 728, 290);

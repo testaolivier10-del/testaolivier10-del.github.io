@@ -26,7 +26,7 @@ practice, and build that as well as it can be built.
 Lean process (owner 2026-12-16: "make it take less usage"). Same quality bar, less spent per tool:
 - One builder per course group: two to four tools of the same course and adapter in one session, so the course's
   docs, kit and adapter are read once. Plans in docs/tools-v2-plans/ are the starting point; no new research pass
-  unless the plan lacks something the build needs.
+  beyond rule 10's four parts (a to d, owner 2026-12-27), which every brief must have.
 - Read only what the build needs: the plan, the adapter, one finished tool of the same course as the pattern. No
   reading whole specs or banks.
 - The builder runs the full ten width sweep and the checks; the reviewer does not repeat them. The reviewer checks
@@ -77,8 +77,8 @@ architecture doc, the tool's line in `docs/tools-v2-rollout.md`, and two worked 
 review round: `docs/tools-v2-water-pollution-brief.md`, `docs/tools-v2-osmosis-brief.md`. Read
 `docs/tool-visuals-2026-11.md`. Never read question bank or lesson JSON in full.
 
-1. Research (rule 10): actually open or fetch how the best existing tools do this exact job; say in the brief
-   which you saw and which only as text. Check the science against the course's source; contested points go in
+1. Research (rule 10, parts a to d in the brief): open and use the best 2 or 3 existing tools for this exact job; say which
+   you used and which you could not open. Check the science against the course's source; contested points go in
    the course's needs-author doc.
 2. Write `docs/tools-v2-<tool>-brief.md`: the one main idea per screen, the main control, what is on screen
    (counted), Explore vs Test yourself, and "Decisions made for the owner" (also one line each appended to
@@ -179,7 +179,8 @@ frames at 360, 390, 768, 1024 and 1440, light and dark, including frames during 
 reversed drags, real touch drag at the scrolled end of the page, keyboard and reduced motion. Do not trust the
 builder's sweep. Check each of the 15 rules, the lessons list above, the science, Test yourself (right and wrong
 answers), and that nothing the old tool did was silently dropped (compare with the page on `origin/main`).
-Open or fetch the best existing tools for this job and say what they do better, if anything. Write
+Check the brief has rule 10's parts a to d and that the tool really does what (d) claims; open the best existing tool
+and say what it does better, if anything. Write
 `/home/claude/review-<tool>/REVIEW.md`: PASS or BLOCK, must fix, should fix, things to remove (never suggest
 adding panels, text or controls). Each item: what you saw, the shot, the rule, the smallest fix. Stop your
 servers. Report the verdict and the must fix list.

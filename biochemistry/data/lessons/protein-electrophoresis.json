@@ -1,0 +1,72 @@
+{
+ "topic": "protein-electrophoresis",
+ "hook": "How do you check that a tube holds one protein and not twenty? You run it through a slab of gel for an hour, stain it blue, and count the bands.",
+ "prereq": [
+  {
+   "q": "What does a detergent such as SDS have in its structure?",
+   "options": [
+    "A nonpolar tail and a charged head",
+    "Two charged heads",
+    "A ring of six histidines"
+   ],
+   "correct": 0,
+   "why": "It is amphipathic, so its tails can cover nonpolar parts of a protein.",
+   "review": "water-hydrophobic-effect"
+  },
+  {
+   "q": "Which bond can hold two protein chains together covalently?",
+   "options": [
+    "A disulfide bond",
+    "A hydrogen bond",
+    "A salt bridge"
+   ],
+   "correct": 0,
+   "why": "It forms between two cysteines. The other two are noncovalent.",
+   "review": "tertiary-structure"
+  }
+ ],
+ "figure": {
+  "figure": "protein-electrophoresis-gel",
+  "caption": "SDS makes the chains alike in shape and in charge for each unit of length. The gel then sorts them by mass."
+ },
+ "chain": [
+  {
+   "cause": "SDS unfolds the proteins and coats them",
+   "effect": "the chains differ mainly in length"
+  },
+  {
+   "cause": "An electric field pulls them into a gel",
+   "effect": "negative chains move toward the positive electrode"
+  },
+  {
+   "cause": "The gel is a mesh of fine pores",
+   "effect": "short chains slip through faster than long ones"
+  },
+  {
+   "cause": "The gel is stained",
+   "effect": "each band is a chain length, and its darkness hints at the amount"
+  }
+ ],
+ "ideas": [
+  "<b>SDS-PAGE</b> sorts single chains by mass. Small chains move farther.",
+  "SDS breaks noncovalent contacts. Breaking disulfide bonds takes a separate compound.",
+  "<b>Isoelectric focusing</b> sorts by pI: a protein stops where the pH equals its pI.",
+  "<b>A two-dimensional gel</b> does both and can show single added charges.",
+  "log(mass) against position is close to a straight line, so read masses on a log scale."
+ ],
+ "misconception": {
+  "wrong": "An SDS gel shows the mass of the whole native protein.",
+  "right": "It shows the mass of single chains. SDS pulls subunits apart, so use size exclusion or another gentle method for the whole assembly."
+ },
+ "check": [
+  "bch-protein-electrophoresis-1",
+  "bch-protein-electrophoresis-2",
+  "bch-protein-electrophoresis-3",
+  "bch-protein-electrophoresis-5",
+  "bch-protein-electrophoresis-7",
+  "bch-protein-electrophoresis-9",
+  "bch-protein-electrophoresis-11",
+  "bch-protein-electrophoresis-13"
+ ],
+ "summary": "SDS-PAGE sorts chains by length after SDS has removed differences in shape and charge. Isoelectric focusing sorts by pI. Compare gels with and without broken disulfide bonds, and compare both with the native size, to work out how a protein is put together."
+}

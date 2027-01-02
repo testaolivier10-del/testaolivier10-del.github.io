@@ -1,0 +1,59 @@
+<p>Slide a heavy box onto the back shelf of a car and push down on the bumper. The car bobs slowly. Take the box out and it bobs faster. The springs are the same. What changed is the mass they have to move.</p>
+
+<h2>From force to period</h2>
+<p>A spring pulls with $F = -kx$, so an object on a spring moves in simple harmonic motion. How fast does it cycle? Newton's second law gives the acceleration at the turning point, where $x = A$. Its size is $\frac{kA}{m}$. The last topic gave the same acceleration as $A\omega^2$. Set them equal:</p>
+<p>$$A\omega^2 = \frac{kA}{m} \qquad \omega = \sqrt{\frac{k}{m}}$$</p>
+<p>The amplitude cancels. Since $T = \frac{2\pi}{\omega}$,</p>
+<p>$$T = 2\pi\sqrt{\frac{m}{k}}$$</p>
+<p>Check it against common sense. More mass means more inertia and a longer period. A stiffer spring means more force and a shorter one. Because of the square root, you need <i>four</i> times the mass to double the period.</p>
+<p>The formula leaves out the mass of the spring. That is fine when the spring is much lighter than the object.</p>
+<figure id="fig-three" data-fig="spring-three-positions"><figcaption>A block on a smooth table. The force always points toward the middle.</figcaption></figure>
+
+<h2>Energy goes back and forth</h2>
+<p>At a turning point the object is at rest, and all of the energy is in the spring: $E = \frac{1}{2}kA^2$. In the middle the spring is relaxed, and all of the energy is kinetic. In between, the two add up to the same total:</p>
+<p>$$\frac{1}{2}mv^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2$$</p>
+<p>Use this whenever a problem asks for a speed at a <i>place</i>. Use the cosine when it asks about a <i>time</i>. Twice the amplitude means four times the energy.</p>
+<div class="worked">
+<p><b>Worked problem: a gym rope anchor.</b> A 2.50 kg ring on a smooth rail is tied to a spring with $k = 360\text{ N/m}$. It is pulled out by 0.120 m and let go. Find the period, the largest speed, and the speed at 0.080 m from the middle.</p>
+<p><b>1. Period.</b> $\omega = \sqrt{\frac{360\text{ N/m}}{2.50\text{ kg}}} = 12.0\text{ rad/s}$, so $T = \frac{2\pi}{12.0\text{ rad/s}} = 0.524\text{ s}$.</p>
+<p><b>2. Largest speed.</b> $v_{max} = A\omega = (0.120\text{ m})(12.0\text{ rad/s}) = 1.44\text{ m/s}$.</p>
+<p><b>3. Speed at 0.080 m.</b> Solve the energy equation for $v$: $v = \omega\sqrt{A^2 - x^2} = (12.0\text{ rad/s})\sqrt{(0.120\text{ m})^2 - (0.080\text{ m})^2} = 1.07\text{ m/s}$.</p>
+<p><b>4. Make sense of it.</b> Two thirds of the way out, the ring still has 74% of its top speed. It slows down mostly near the end.</p>
+</div>
+
+<h2>A spring that hangs</h2>
+<p>Hang the object, and gravity pulls the spring down by $x_0 = \frac{mg}{k}$ until the forces balance. This is the new equilibrium position. Move the object a further distance $x$ below it, and the extra spring force is $kx$, upward. The net force is $-kx$ again. So the period is the same as on a table. Gravity moves the center of the motion and does nothing else.</p>
+<p>There is a neat consequence. The stretch at rest gives $\frac{m}{k} = \frac{x_0}{g}$, so $T = 2\pi\sqrt{\frac{x_0}{g}}$. You can find the period with a ruler, without knowing $m$ or $k$.</p>
+<div class="worked">
+<p><b>Worked problem: a van with a load.</b> When 240 kg of equipment goes into a van, its body sinks by 3.0 cm. The body and equipment together have a mass of 1800 kg. At what frequency does the loaded body bob after a bump, if the shock absorbers have failed?</p>
+<p><b>1. Spring constant of all springs together.</b> The added weight causes the added squeeze: $k = \frac{(240\text{ kg})(9.80\text{ m/s}^2)}{0.030\text{ m}} = 7.84 \times 10^4\text{ N/m}$.</p>
+<p><b>2. Frequency.</b> The whole body moves, so use 1800 kg: $f = \frac{1}{2\pi}\sqrt{\frac{7.84 \times 10^4\text{ N/m}}{1800\text{ kg}}} = 1.05\text{ Hz}$.</p>
+<p><b>3. Watch the two masses.</b> 240 kg is the mass that made the springs sink. 1800 kg is the mass that oscillates.</p>
+</div>
+
+<h2>More than one spring</h2>
+<p>Springs that hold an object side by side each supply a force, so the forces add. Together they act like one spring with an <b>effective spring constant</b> $k = k_1 + k_2 + \ldots$ Two springs hooked end to end do the opposite. Each one stretches under the full force, so the pair is softer than either spring alone. Two equal springs end to end have half the spring constant of one. This is also why a spring cut in half is twice as stiff as before.</p>
+
+<h2>Finding a mass from a period</h2>
+<p>Square the period equation:</p>
+<p>$$T^2 = \frac{4\pi^2}{k}m$$</p>
+<p>A graph of $T^2$ against $m$ is a straight line with slope $\frac{4\pi^2}{k}$. If you plot just the <i>added</i> mass, the line misses the origin, because the tray moves as well.</p>
+<figure id="fig-squared" data-fig="spring-period-squared"><figcaption>Extended back to zero, the line crosses the mass axis at −0.80 kg. The tray has a mass of 0.80 kg.</figcaption></figure>
+<p>This method measures mass from inertia, so it works in orbit, where a bathroom scale reads zero.</p>
+
+<table class="compare">
+<thead><tr><th>Change</th><th>Period</th><th>Top speed</th><th>Energy</th></tr></thead>
+<tbody>
+<tr><th>Amplitude × 2</th><td>same</td><td>× 2</td><td>× 4</td></tr>
+<tr><th>Mass × 4, same amplitude</th><td>× 2</td><td>× ½</td><td>same</td></tr>
+<tr><th>Spring constant × 4, same amplitude</th><td>× ½</td><td>× 2</td><td>× 4</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the fraction over.</b> $\sqrt{\frac{m}{k}}$ goes with the period, $\sqrt{\frac{k}{m}}$ with ω.</li>
+<li><b>Using mass where weight belongs.</b> The stretch at rest needs $mg$. The period needs $m$.</li>
+<li><b>Subtracting distances in the energy equation.</b> It is $A^2 - x^2$, not $(A - x)^2$.</li>
+<li><b>Thinking that gravity speeds up a hanging spring.</b> It only shifts the center.</li>
+</ul>

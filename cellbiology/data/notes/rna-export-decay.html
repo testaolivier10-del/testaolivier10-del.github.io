@@ -1,0 +1,57 @@
+<p>Block all transcription in a dish of human cells and measure the mRNAs that are left. After four hours some are gone, and others are hardly touched. The gene for an mRNA decides how often it is made. The mRNA itself decides how long it lasts. Both count.</p>
+
+<h2>Getting out of the nucleus</h2>
+<p>An mRNA never travels naked. Proteins sit on the cap, on the tail, and at each place where two exons were joined. That last group, the <b>exon junction complex</b>, stays about 20 to 24 nucleotides before the junction. Together these proteins say "this RNA is finished", and they call in an export receptor that takes the mRNA through a pore in the nuclear membranes.</p>
+<p>RNA that still holds an intron is held back by the splicing machine and is destroyed if it is not finished in time. So export is also a check. An mRNA can only be translated after it has passed.</p>
+
+<h2>Measuring how long an mRNA lasts</h2>
+<p>In a living cell the amount of an mRNA hardly changes, because new copies replace old ones. To see the loss, you have to stop the making. <b>Actinomycin D</b> does that. Then you measure at several times.</p>
+<figure id="fig-curves" data-fig="rna-export-decay-curves"><figcaption>Both curves start at the same level. The dashed line marks one half-life of mRNA J.</figcaption></figure>
+<p>The <b>half-life</b> is the time in which half of the copies disappear. In mammals most are hours long, in yeast many are 10 to 30 minutes, and in bacteria often just a few minutes.</p>
+<div class="worked">
+<p><b>Worked problem: from a decay curve to a half-life.</b> Six hours after actinomycin D, 12.5% of an mRNA is left. What is its half-life, and what is left after 9 hours?</p>
+<p><b>1. Count halvings.</b> 100, 50, 25, 12.5: three halvings.</p>
+<p><b>2. Divide the time.</b> $\frac{6}{3} = 2$ hours.</p>
+<p><b>3. Go on to 9 hours.</b> That is 4.5 half-lives: $0.5^{4.5} = 0.044$, or 4.4%.</p>
+<p><b>4. Watch the drug.</b> Actinomycin D harms cells after some hours, because proteins with short lives run out. Late time points are less reliable than early ones.</p>
+</div>
+
+<h2>Making against losing</h2>
+<p>At a steady level, the number of copies made each hour equals the number lost. That gives a simple rule:</p>
+<p>$$N = \frac{\text{rate of making} \times \text{half-life}}{0.693}$$</p>
+<div class="worked">
+<p><b>Worked problem: same gene activity, different amounts.</b> Two genes each make 20 mRNAs per hour. One mRNA has a half-life of 0.5 hours and the other of 7 hours. How many copies of each are there?</p>
+<p><b>1. Short-lived:</b> $\frac{20 \times 0.5}{0.693} = 14$ copies.</p>
+<p><b>2. Long-lived:</b> $\frac{20 \times 7}{0.693} = 202$ copies.</p>
+<p><b>3. Compare.</b> The ratio is 14, the same as the ratio of the half-lives.</p>
+<p><b>4. What does the short-lived one gain?</b> Speed. If the cell stops making both, the first is down to 6% after 2 hours. The other is still at 82%.</p>
+</div>
+
+<h2>How an mRNA is taken apart</h2>
+<ol>
+<li><b>Deadenylation:</b> enzymes nibble the poly(A) tail down.</li>
+<li><b>Decapping:</b> with the tail nearly gone, the cap is cut off.</li>
+<li><b>Chewing:</b> an enzyme called XRN1 runs from the bare 5′ end. A complex called the exosome can work from the 3′ end.</li>
+</ol>
+<p>Signals in the mRNA change the speed. An <b>AU-rich element</b>, often with several copies of AUUUA, lies near the end of many mRNAs for immune signals and growth. Proteins that bind it call in the enzyme that shortens the tail. In 1986 Gray Shaw and Robert Kamen moved such an element into the long-lived β-globin mRNA. The new mRNA became unstable. The element was enough.</p>
+
+<h2>Catching a message that stops too soon</h2>
+<p>A mutation can create a <b>premature stop codon</b>, a signal that ends translation too early. The short protein could do harm. Cells of humans have a check called <b>nonsense-mediated decay</b>, or NMD.</p>
+<figure id="fig-early" data-fig="rna-export-decay-early-stop"><figcaption>The first ribosome clears the marks as it goes. A mark that is still there after it stops means trouble.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Where translation stops</th><th>Mark ahead?</th><th>What usually happens</th></tr></thead>
+<tbody>
+<tr><th>More than about 50 to 55 nucleotides before the last junction</th><td>Yes</td><td>mRNA destroyed</td></tr>
+<tr><th>Closer than that to the last junction</th><td>No, the ribosome clears it</td><td>mRNA kept, short protein made</td></tr>
+<tr><th>In the last exon</th><td>No</td><td>mRNA kept, short protein made</td></tr>
+</tbody>
+</table>
+<p>This matters for people. An early stop in the middle of the β-globin gene usually leads to loss of the mRNA. A person with one such copy makes less globin and is often well. An early stop in the last exon can escape the check. The faulty protein is made, and one copy of the gene may then be enough to cause disease. The rule has exceptions, so labs test it for each mutation.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking off the same number each hour.</b> Decay removes the same <i>share</i>. After two half-lives a quarter is left, not nothing.</li>
+<li><b>Reading a high mRNA level as a busy gene.</b> It may just be a stable mRNA.</li>
+<li><b>Measuring the 50 to 55 nucleotides from the wrong place.</b> Count to the <i>last</i> junction.</li>
+<li><b>Mixing up the exosome with a vesicle of the same name.</b> Here it is a ring of proteins that chews RNA.</li>
+</ul>

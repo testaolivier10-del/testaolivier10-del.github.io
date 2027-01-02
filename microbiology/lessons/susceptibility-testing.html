@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIC, MBC and disk diffusion — Microbiology Lesson | LevlPrep</title>
+<meta name="description" content="The MIC is the lowest concentration that prevents visible growth, and the MBC is the lowest that kills 99.9% of the cells.">
+<link rel="canonical" href="https://levlprep.com/microbiology/lessons/susceptibility-testing.html">
+<meta property="og:title" content="MIC, MBC and disk diffusion — Microbiology Lesson | LevlPrep">
+<meta property="og:description" content="The MIC is the lowest concentration that prevents visible growth, and the MBC is the lowest that kills 99.9% of the cells.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/microbiology/lessons/susceptibility-testing.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/microbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/mbi.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/microbiology/lessons/susceptibility-testing.html#lesson",
+      "name": "MIC, MBC and disk diffusion",
+      "url": "https://levlprep.com/microbiology/lessons/susceptibility-testing.html",
+      "description": "The MIC is the lowest concentration that prevents visible growth, and the MBC is the lowest that kills 99.9% of the cells.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".mbi-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "minimum inhibitory concentration"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "minimum bactericidal concentration"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "twofold dilution series"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "disk diffusion"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "zone of inhibition"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "breakpoint"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gradient strip"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/microbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Microbiology",
+          "item": "https://levlprep.com/microbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Antimicrobial drugs",
+          "item": "https://levlprep.com/microbiology/chapters/antimicrobial-drugs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MIC, MBC and disk diffusion",
+          "item": "https://levlprep.com/microbiology/lessons/susceptibility-testing.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="mbi" data-topic="susceptibility-testing" data-unit="antimicrobial-drugs">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="microbiology">
+<section class="band short r3-lband" aria-label="Microbiology: Learn"><div class="hwrap"><div>
+<nav class="mbi-crumb mbi-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Microbiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/antimicrobial-drugs.html">Antimicrobial drugs</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">MIC, MBC and disk diffusion</span></nav>
+<p class="issue">Microbiology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/microbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="microbiology">
+<button type="button" class="tb-toc-btn" aria-controls="mbi-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail mbi-nav-ref" id="mbi-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="mbi-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 77 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-world"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">The microbial world</span><span class="tb-toc-count" data-toc-ch="microbial-world">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#prokaryotic-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Bacterial and archaeal cells</span><span class="tb-toc-count" data-toc-ch="prokaryotic-cells">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#eukaryotic-microbes"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Eukaryotic microbes</span><span class="tb-toc-count" data-toc-ch="eukaryotic-microbes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#viruses"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Viruses and prions</span><span class="tb-toc-count" data-toc-ch="viruses">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-metabolism"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Microbial metabolism</span><span class="tb-toc-count" data-toc-ch="microbial-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-growth"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Microbial growth</span><span class="tb-toc-count" data-toc-ch="microbial-growth">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-microbes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling microbes</span><span class="tb-toc-count" data-toc-ch="controlling-microbes">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#antimicrobial-drugs"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Antimicrobial drugs</span><span class="tb-toc-count" data-toc-ch="antimicrobial-drugs">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/selective-toxicity.html" data-toc-t="selective-toxicity"><span class="tb-toc-tick"></span>Selective toxicity and drug targets</a><a class="tb-toc-topic" href="../lessons/cell-wall-antibiotics.html" data-toc-t="cell-wall-antibiotics"><span class="tb-toc-tick"></span>Drugs that target the cell wall</a><a class="tb-toc-topic" href="../lessons/other-antibiotics.html" data-toc-t="other-antibiotics"><span class="tb-toc-tick"></span>Drugs that target ribosomes, DNA and folate</a><a class="tb-toc-topic on" href="../lessons/susceptibility-testing.html" data-toc-t="susceptibility-testing" aria-current="page"><span class="tb-toc-tick"></span>MIC, MBC and disk diffusion</a><a class="tb-toc-topic" href="../lessons/antibiotic-resistance.html" data-toc-t="antibiotic-resistance"><span class="tb-toc-tick"></span>How resistance works and spreads</a><a class="tb-toc-topic" href="../lessons/antifungal-antiviral.html" data-toc-t="antifungal-antiviral"><span class="tb-toc-tick"></span>Antifungal, antiviral and antiparasitic drugs</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-genetics"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Microbial genetics</span><span class="tb-toc-count" data-toc-ch="microbial-genetics">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-ecology"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Microbes and the environment</span><span class="tb-toc-count" data-toc-ch="microbial-ecology">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infection-epidemiology"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Infection and epidemiology</span><span class="tb-toc-count" data-toc-ch="infection-epidemiology">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#innate-immunity"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Innate immunity</span><span class="tb-toc-count" data-toc-ch="innate-immunity">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#adaptive-immunity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Adaptive immunity</span><span class="tb-toc-count" data-toc-ch="adaptive-immunity">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infectious-diseases"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Infectious diseases by body system</span><span class="tb-toc-count" data-toc-ch="infectious-diseases">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="mbi-ls cx-ls mbi-stepped" data-course="microbiology" data-next-title="How resistance works and spreads" data-next-unit="antimicrobial-drugs">
+  <main id="main" class="mbi-ls-main mbi-lesson ls-main">
+  <header class="mbi-ls-hero">
+    <div class="eyebrow">Chapter 8 · Topic 8.4</div>
+    <h1>MIC, MBC and disk diffusion</h1>
+    <p class="lede">The MIC is the lowest concentration that prevents visible growth, and the MBC is the lowest that kills 99.9% of the cells.</p>
+    <p class="mbi-tags mbi-nav-ref"><span class="mbi-tag">Calculate</span><span class="mbi-tag">Interpret data</span></p>
+  </header>
+  <aside class="mbi-ls-rail mbi-nav-ref" aria-label="Lesson parts">
+    <p class="mbi-ls-k cx-ls-k">Chapter 8 · Antimicrobial drugs</p>
+    <p class="mbi-ls-links"><a href="../chapters/antimicrobial-drugs.html">&larr; Back to the chapter</a><a href="../notes/susceptibility-testing.html">Read the notes</a></p>
+    <div class="mbi-ls-prog cx-ls-prog"><div class="mbi-ls-track"><div class="mbi-ls-fill"></div></div><span class="mbi-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="mbi-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="mbi-ls-card">
+  <section class="mbi-part mbi-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="mbi-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="mbi-step-body mbi-hook">A lab report says "zone 23 mm" for one drug and "zone 15 mm" for another. The one with 15 mm may be the better choice. To see why, you need to know what a zone is, and what it is compared with.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="mbi-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="mbi-step-body"><nav class="mbi-nav-ref" aria-label="Earlier topics"><ul class="mbi-links"><li><a href="../notes/selective-toxicity.html">Selective toxicity and drug targets</a></li></ul></nav></div>
+  </section>
+  <section class="mbi-part mbi-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="mbi-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="mbi-step-body"><div class="mbi-qs" data-set="prereq"><div class="mbi-q" data-qid="susceptibility-testing-pre-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> What does a bactericidal drug do that a bacteriostatic one does not?</p><ol class="mbi-opts"><li>It lowers the number of living cells</li><li>It stops growth</li><li>It works on viruses</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Killing shows up as a falling count.</p><ul><li><b>Correct:</b> It lowers the number of living cells: </li><li>It stops growth: </li><li>It works on viruses: </li></ul></details></div><div class="mbi-q" data-qid="susceptibility-testing-pre-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> A count goes from 10<sup>6</sup> to 10<sup>3</sup>. What percentage died?</p><ol class="mbi-opts"><li>99.9%</li><li>99%</li><li>30%</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Three log reductions are three nines.</p><ul><li><b>Correct:</b> 99.9%: </li><li>99%: </li><li>30%: </li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="figure" aria-labelledby="h-figure">
+    <p class="mbi-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="mbi-step-body"><figure class="mbi-figure mbi-lesson-fig"><div class="mbi-figimg" data-fig="mic-mbc-tubes-plates"><img src="../figures/mic-mbc-tubes-plates.svg" alt="Six tubes with 0, 1, 2, 4, 8 and 16 mg per liter of a drug. The first two are cloudy and the others are clear, so the MIC is 2. Samples from the clear tubes go on plates without drug. The plate from 2 is full of colonies, the one from 4 has fewer, the one from 8 has one and the one from 16 has none, so the MBC is 8." width="640" height="483" loading="lazy" decoding="async"></div><figcaption>Follow each clear tube down to its plate. <span class="mbi-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="mbi-part mbi-step" id="chain" aria-labelledby="h-chain">
+    <p class="mbi-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="mbi-step-body"><ol class="mbi-chain"><li><span class="mbi-cause">Drug is diluted twofold in a row of tubes</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">there is one tube where growth just fails: the <span class="gl" tabindex="0" data-c="minimum-inhibitory-concentration">MIC</span></span></li><li><span class="mbi-cause">Clear tubes are plated without the drug</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">survivors form <a class="gl" href="../notes/microbiology-history.html" data-c="colony">colonies</a>, and the <span class="gl" tabindex="0" data-c="minimum-bactericidal-concentration">MBC</span> can be read</span></li><li><span class="mbi-cause">A drug spreads out from a disk</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">it gets weaker with distance, and growth starts where it falls to about the MIC</span></li><li><span class="mbi-cause">A zone or an MIC is compared with a <span class="gl" tabindex="0" data-c="breakpoint">breakpoint</span></span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">the <a class="gl" href="../notes/microbial-taxonomy.html" data-c="strain">strain</a> is reported as susceptible, intermediate or resistant</span></li></ol></div>
+  </section>
+  <section class="mbi-part mbi-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="mbi-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="mbi-step-body"><ul class="mbi-ideas"><li><b>MIC</b>: lowest concentration with no visible growth. <b>MBC</b>: lowest one that kills 99.9%.</li><li>The MBC is equal to the MIC or higher.</li><li>A smaller MIC goes with a larger zone, for the same drug.</li><li>Compare a zone with the <b>breakpoints</b> of its own drug. Never rank drugs by zone size.</li></ul></div>
+  </section>
+  <section class="mbi-part mbi-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="mbi-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="mbi-step-body mbi-misconception"><p class="mbi-wrong"><b>The wrong idea:</b> The drug with the largest zone is the best one.</p><p class="mbi-right"><b>What actually happens:</b> Drugs spread through <a class="gl" href="../notes/microbiology-history.html" data-c="agar">agar</a> at different speeds. A 15 mm zone can mean susceptible for one drug, and a 23 mm zone can fall short for another.</p></div>
+  </section>
+  <section class="mbi-part mbi-step" id="check" aria-labelledby="h-check">
+    <p class="mbi-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="mbi-step-body"><p class="mbi-hint">Anything you miss goes into your review queue.</p><div class="mbi-qs" data-set="check"><div class="mbi-q" data-qid="mbi-susceptibility-testing-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> What is the MIC of a drug for a strain of bacteria?</p><ol class="mbi-opts"><li>The lowest concentration that prevents visible growth</li><li>The lowest concentration that kills 99.9% of the cells</li><li>The highest concentration that a patient can take safely</li><li>The concentration on the paper disk in a plate test</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>A low MIC means that little drug is needed. It belongs to one drug and one strain.</p><ul><li><b>Correct:</b> The lowest concentration that prevents visible growth: Right: the strain stays unseen in the broth, although some cells may still be alive.</li><li>The lowest concentration that kills 99.9% of the cells: That is the MBC.</li><li>The highest concentration that a patient can take safely: The MIC is measured in a lab with bacteria alone. It says nothing about safety.</li><li>The concentration on the paper disk in a plate test: The disk holds a fixed amount of drug, chosen for the test.</li></ul></details></div><div class="mbi-set"><section class="mbi-stim" data-stim="susceptibility-testing-s1" aria-labelledby="stim-susceptibility-testing-s1"><p class="mbi-stim-k">Data</p><h3 id="stim-susceptibility-testing-s1">A row of tubes</h3><div class="mbi-stim-text">Each tube of broth gets 5.0 × 10<sup>5</sup> CFU per mL. After a night at 35 °C the lab looks for cloudiness, and then plates samples from the clear tubes on agar without the drug.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Broth dilution test (invented data for practice)"><table class="mbi-data"><caption>Broth dilution test (invented data for practice)</caption><thead><tr><th scope="col">Drug (mg/L)</th><th scope="col">Broth</th><th scope="col">CFU per mL on drug-free agar</th></tr></thead><tbody><tr><th scope="row">0</th><td>Cloudy</td><td>Not plated</td></tr><tr><th scope="row">0.5</th><td>Cloudy</td><td>Not plated</td></tr><tr><th scope="row">1</th><td>Cloudy</td><td>Not plated</td></tr><tr><th scope="row">2</th><td>Clear</td><td>2.0 × 10<sup>5</sup></td></tr><tr><th scope="row">4</th><td>Clear</td><td>3.0 × 10<sup>4</sup></td></tr><tr><th scope="row">8</th><td>Clear</td><td>4.0 × 10<sup>2</sup></td></tr><tr><th scope="row">16</th><td>Clear</td><td>0</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-susceptibility-testing-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> What is the MIC, in mg/L?</p><p class="mbi-small">Type a number, then its unit (mg/L).</p><details class="mbi-q-key"><summary>Show the answer</summary><p>2 mg/L is the lowest concentration with clear broth.</p><ul><li>Answer: 2 mg/L</li></ul></details></div><div class="mbi-q" data-qid="mbi-susceptibility-testing-3"><p class="mbi-q-stem"><span class="mbi-q-n">3.</span> A 99.9% kill leaves 0.1% of the starting cells. How many CFU per mL is that here?</p><p class="mbi-small">Type a number.</p><details class="mbi-q-key"><summary>Show the answer</summary><p>0.001 × 5.0 × 10<sup>5</sup> = 500 CFU per mL.</p><ul><li>Answer: 500</li></ul></details></div><div class="mbi-q" data-qid="mbi-susceptibility-testing-4"><p class="mbi-q-stem"><span class="mbi-q-n">4.</span> What is the MBC, in mg/L?</p><p class="mbi-small">Type a number, then its unit (mg/L).</p><details class="mbi-q-key"><summary>Show the answer</summary><p>At 8 mg/L there are 400 CFU per mL left, which is below the cutoff of 500. At 4 mg/L there are 30,000.</p><ul><li>Answer: 8 mg/L</li></ul></details></div></div><div class="mbi-set"><section class="mbi-stim" data-stim="susceptibility-testing-s2" aria-labelledby="stim-susceptibility-testing-s2"><p class="mbi-stim-k">Data</p><h3 id="stim-susceptibility-testing-s2">Disks on a plate</h3><div class="mbi-stim-text">A lab spreads one strain over a plate and lays down four paper disks, each 6 mm wide. The next day it measures the clear zones and looks up the breakpoints for each drug.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Zones and breakpoints (invented data for practice)"><table class="mbi-data"><caption>Zones and breakpoints (invented data for practice)</caption><thead><tr><th scope="col">Drug</th><th scope="col">Zone (mm)</th><th scope="col">Susceptible if at least</th><th scope="col">Resistant if at most</th></tr></thead><tbody><tr><th scope="row">E</th><td>20</td><td>18</td><td>14</td></tr><tr><th scope="row">F</th><td>23</td><td>26</td><td>22</td></tr><tr><th scope="row">G</th><td>15</td><td>15</td><td>11</td></tr><tr><th scope="row">H</th><td>6</td><td>17</td><td>13</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-susceptibility-testing-6"><p class="mbi-q-stem"><span class="mbi-q-n">5.</span> For which drugs is the strain susceptible? Select all that apply.</p><ol class="mbi-opts"><li>Drug E</li><li>Drug F</li><li>Drug G</li><li>Drug H</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Each zone is compared with the cutoffs of its own drug.</p><ul><li><b>Correct:</b> Drug E: Right: 20 mm is above its cutoff of 18 mm.</li><li>Drug F: Not right: 23 mm lies between 22 and 26, so the result is intermediate.</li><li><b>Correct:</b> Drug G: Right: 15 mm meets its cutoff of 15 mm.</li><li>Drug H: Not right: there is no zone at all beyond the disk.</li></ul></details></div><div class="mbi-q" data-qid="mbi-susceptibility-testing-7"><p class="mbi-q-stem"><span class="mbi-q-n">6.</span> Drug F has the largest zone and still does not count as susceptible. Why?</p><ol class="mbi-opts"><li>Its zone was measured in the wrong unit</li><li>Each drug spreads through agar in its own way</li><li>Large zones are a sign of resistance</li><li>Drug F killed the bacteria too fast to measure</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>You cannot rank drugs by zone size. That is the most common mistake with this test.</p><ul><li>Its zone was measured in the wrong unit: All zones are in millimeters.</li><li><b>Correct:</b> Each drug spreads through agar in its own way: Right: size, charge and the amount on the disk differ, so a 23 mm zone can mean different things.</li><li>Large zones are a sign of resistance: A larger zone means more effect for the same drug. The comparison between drugs is what fails.</li><li>Drug F killed the bacteria too fast to measure: Speed is not part of this test.</li></ul></details></div><div class="mbi-q" data-qid="mbi-susceptibility-testing-8"><p class="mbi-q-stem"><span class="mbi-q-n">7.</span> How far, in mm, does the clear area reach beyond the edge of the disk with drug E?</p><p class="mbi-small">Type a number, then its unit (mm).</p><details class="mbi-q-key"><summary>Show the answer</summary><p>The zone is measured across, disk included: (20 − 6) / 2 = 7 mm on each side.</p><ul><li>Answer: 7 mm</li></ul></details></div><div class="mbi-q" data-qid="mbi-susceptibility-testing-9"><p class="mbi-q-stem"><span class="mbi-q-n">8.</span> A zone of 6 mm was written down for drug H. What does this mean?</p><ol class="mbi-opts"><li>The drug worked over a distance of 6 mm</li><li>The strain grew everywhere except in a ring 6 mm wide</li><li>The disk fell off the plate</li><li>The strain grew right up to the disk</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>By custom, "no zone" is written as the width of the disk.</p><ul><li>The drug worked over a distance of 6 mm: The disk itself is 6 mm wide.</li><li>The strain grew everywhere except in a ring 6 mm wide: There was no ring at all.</li><li>The disk fell off the plate: Then there would be nothing to measure.</li><li><b>Correct:</b> The strain grew right up to the disk: Right: 6 mm is just the disk, so no clear area was seen.</li></ul></details></div></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="summary" aria-labelledby="h-summary">
+    <p class="mbi-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="mbi-step-body">The MIC is the lowest concentration that prevents visible growth, and the MBC is the lowest that kills 99.9% of the cells. <span class="gl" tabindex="0" data-c="disk-diffusion">Disk diffusion</span> gives a zone, which is compared with breakpoints for that one drug. Results are sorted into susceptible, intermediate and resistant. A lab result helps a doctor choose, together with where the infection is and who the patient is.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="next" aria-labelledby="h-next">
+    <p class="mbi-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="mbi-step-body"><nav class="mbi-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="antibiotic-resistance.html">How resistance works and spreads &rarr;</a></p></nav></div>
+  </section>
+  <section class="mbi-part mbi-step" id="connections" aria-labelledby="h-connections">
+    <p class="mbi-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="mbi-step-body"><ul class="mbi-links mbi-nav-ref"><li><a href="../notes/selective-toxicity.html">Back: Selective toxicity and drug targets (8.1)</a></li><li><a href="antibiotic-resistance.html">Next: How resistance works and spreads (8.5)</a></li></ul></div>
+  </section>
+    <div class="mbi-ls-actions mbi-nav-ref"><button type="button" class="mbi-ls-back">&larr; Previous</button><button type="button" class="mbi-ls-go">Continue &rarr;</button><a class="mbi-ls-go" hidden href="antibiotic-resistance.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.mbi-ls'),p=s&&s.querySelectorAll('.mbi-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.mbi-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('microbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="mbi-foot xshell">
+  <p class="mbi-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="mbi-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="lesson:susceptibility-testing">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="mbi-page-data">{"topic":"susceptibility-testing","unit":"antimicrobial-drugs","free":false,"prereq":[{"id":"susceptibility-testing-pre-1","type":"single","unit":"antimicrobial-drugs","topic":"susceptibility-testing","q":"What does a bactericidal drug do that a bacteriostatic one does not?","options":["It lowers the number of living cells","It stops growth","It works on viruses"],"correct":0,"why":{"correct":"Killing shows up as a falling count.","options":["","",""]},"reviewHref":"../notes/sterilization-disinfection.html","reviewTitle":"Sterilization, disinfection and antisepsis"},{"id":"susceptibility-testing-pre-2","type":"single","unit":"antimicrobial-drugs","topic":"susceptibility-testing","q":"A count goes from 10\u003csup>6\u003c/sup> to 10\u003csup>3\u003c/sup>. What percentage died?","options":["99.9%","99%","30%"],"correct":0,"why":{"correct":"Three log reductions are three nines.","options":["","",""]},"reviewHref":"../notes/heat-killing-kinetics.html","reviewTitle":"Death curves and D values"}],"check":[{"id":"mbi-susceptibility-testing-1","type":"single","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"1","level":"recall","diff":1,"q":"What is the MIC of a drug for a strain of bacteria?","options":["The lowest concentration that prevents visible growth","The lowest concentration that kills 99.9% of the cells","The highest concentration that a patient can take safely","The concentration on the paper disk in a plate test"],"correct":0,"why":{"correct":"A low MIC means that little drug is needed. It belongs to one drug and one strain.","options":["Right: the strain stays unseen in the broth, although some cells may still be alive.","That is the MBC.","The MIC is measured in a lab with bacteria alone. It says nothing about safety.","The disk holds a fixed amount of drug, chosen for the test."]}},{"id":"mbi-susceptibility-testing-2","type":"numeric","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"5","level":"apply","diff":1,"stimulus":"susceptibility-testing-s1","q":"What is the MIC, in mg/L?","numeric":{"from":{"fn":"min","args":[2,4,8,16]},"prob":false,"unit":"mg/L","askUnit":false,"tol":0.01,"mistakes":[{"value":1,"why":"The broth with 1 mg/L is cloudy, so the bacteria grew."},{"value":16,"why":"That is the highest one tested. Look for the lowest clear tube."}],"answer":2},"why":{"correct":"2 mg/L is the lowest concentration with clear broth."}},{"id":"mbi-susceptibility-testing-3","type":"numeric","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"4","level":"apply","diff":2,"stimulus":"susceptibility-testing-s1","q":"A 99.9% kill leaves 0.1% of the starting cells. How many CFU per mL is that here?","numeric":{"from":{"fn":"mul","args":[500000,0.001]},"prob":false,"tol":1,"mistakes":[{"value":5000,"why":"That is 1%, a 99% kill."}],"answer":500},"why":{"correct":"0.001 × 5.0 × 10\u003csup>5\u003c/sup> = 500 CFU per mL."}},{"id":"mbi-susceptibility-testing-4","type":"numeric","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"5","level":"analyze","diff":2,"stimulus":"susceptibility-testing-s1","q":"What is the MBC, in mg/L?","numeric":{"from":{"fn":"min","args":[8,16]},"prob":false,"unit":"mg/L","askUnit":false,"tol":0.01,"mistakes":[{"value":2,"why":"That is the MIC. At 2 mg/L 40% of the cells are still alive."},{"value":16,"why":"That tube has no survivors, but 8 mg/L already kills 99.9%."}],"answer":8},"why":{"correct":"At 8 mg/L there are 400 CFU per mL left, which is below the cutoff of 500. At 4 mg/L there are 30,000."}},{"id":"mbi-susceptibility-testing-6","type":"multi","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"5","level":"apply","diff":2,"stimulus":"susceptibility-testing-s2","q":"For which drugs is the strain susceptible? Select all that apply.","options":["Drug E","Drug F","Drug G","Drug H"],"correct":[0,2],"why":{"correct":"Each zone is compared with the cutoffs of its own drug.","options":["Right: 20 mm is above its cutoff of 18 mm.","Not right: 23 mm lies between 22 and 26, so the result is intermediate.","Right: 15 mm meets its cutoff of 15 mm.","Not right: there is no zone at all beyond the disk."]}},{"id":"mbi-susceptibility-testing-7","type":"single","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"5","level":"analyze","diff":3,"stimulus":"susceptibility-testing-s2","q":"Drug F has the largest zone and still does not count as susceptible. Why?","options":["Its zone was measured in the wrong unit","Each drug spreads through agar in its own way","Large zones are a sign of resistance","Drug F killed the bacteria too fast to measure"],"correct":1,"why":{"correct":"You cannot rank drugs by zone size. That is the most common mistake with this test.","options":["All zones are in millimeters.","Right: size, charge and the amount on the disk differ, so a 23 mm zone can mean different things.","A larger zone means more effect for the same drug. The comparison between drugs is what fails.","Speed is not part of this test."]}},{"id":"mbi-susceptibility-testing-8","type":"numeric","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"5","level":"apply","diff":2,"stimulus":"susceptibility-testing-s2","q":"How far, in mm, does the clear area reach beyond the edge of the disk with drug E?","numeric":{"from":{"fn":"div","args":[{"fn":"sub","args":[20,6]},2]},"prob":false,"unit":"mm","askUnit":false,"tol":0.05,"mistakes":[{"value":14,"why":"That counts both sides. Divide by 2."},{"value":10,"why":"That is from the center of the disk. Take off the 3 mm of disk."}],"answer":7},"why":{"correct":"The zone is measured across, disk included: (20 − 6) / 2 = 7 mm on each side."}},{"id":"mbi-susceptibility-testing-9","type":"single","unit":"antimicrobial-drugs","topic":"susceptibility-testing","practice":"1","level":"apply","diff":1,"stimulus":"susceptibility-testing-s2","q":"A zone of 6 mm was written down for drug H. What does this mean?","options":["The drug worked over a distance of 6 mm","The strain grew everywhere except in a ring 6 mm wide","The disk fell off the plate","The strain grew right up to the disk"],"correct":3,"why":{"correct":"By custom, \"no zone\" is written as the width of the disk.","options":["The disk itself is 6 mm wide.","There was no ring at all.","Then there would be nothing to measure.","Right: 6 mm is just the disk, so no clear area was seen."]}}],"stimuli":{"susceptibility-testing-s1":{"kind":"quantitative","title":"A row of tubes","html":"\u003cdiv class=\"mbi-stim-text\">Each tube of broth gets 5.0 × 10\u003csup>5\u003c/sup> CFU per mL. After a night at 35 °C the lab looks for cloudiness, and then plates samples from the clear tubes on agar without the drug.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Broth dilution test (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Broth dilution test (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Drug (mg/L)\u003c/th>\u003cth scope=\"col\">Broth\u003c/th>\u003cth scope=\"col\">CFU per mL on drug-free agar\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>Cloudy\u003c/td>\u003ctd>Not plated\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">0.5\u003c/th>\u003ctd>Cloudy\u003c/td>\u003ctd>Not plated\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>Cloudy\u003c/td>\u003ctd>Not plated\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>Clear\u003c/td>\u003ctd>2.0 × 10\u003csup>5\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>Clear\u003c/td>\u003ctd>3.0 × 10\u003csup>4\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">8\u003c/th>\u003ctd>Clear\u003c/td>\u003ctd>4.0 × 10\u003csup>2\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">16\u003c/th>\u003ctd>Clear\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"},"susceptibility-testing-s2":{"kind":"quantitative","title":"Disks on a plate","html":"\u003cdiv class=\"mbi-stim-text\">A lab spreads one strain over a plate and lays down four paper disks, each 6 mm wide. The next day it measures the clear zones and looks up the breakpoints for each drug.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Zones and breakpoints (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Zones and breakpoints (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Drug\u003c/th>\u003cth scope=\"col\">Zone (mm)\u003c/th>\u003cth scope=\"col\">Susceptible if at least\u003c/th>\u003cth scope=\"col\">Resistant if at most\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">E\u003c/th>\u003ctd>20\u003c/td>\u003ctd>18\u003c/td>\u003ctd>14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">F\u003c/th>\u003ctd>23\u003c/td>\u003ctd>26\u003c/td>\u003ctd>22\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">G\u003c/th>\u003ctd>15\u003c/td>\u003ctd>15\u003c/td>\u003ctd>11\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">H\u003c/th>\u003ctd>6\u003c/td>\u003ctd>17\u003c/td>\u003ctd>13\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.MbiSection = 'learn'; window.MbiBase = '../';</script>
+<script src="../assets/mbi-curriculum.js" defer></script>
+<script src="../assets/mbi-core.js" defer></script>
+<script src="../assets/mbi-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/mbi-expr.js" defer></script>
+<script src="../assets/mbi-math.js" defer></script>
+<script src="../assets/mbi-calc.js" defer></script>
+<script src="../assets/mbi-grade.js" defer></script>
+<script src="../assets/mbi-questions.js" defer></script>
+<script src="../assets/mbi-lesson.js" defer></script>
+<script src="../assets/mbi-toc.js" defer></script>
+</body>
+</html>

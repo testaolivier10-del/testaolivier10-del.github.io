@@ -1,0 +1,726 @@
+{
+ "stimuli": {
+  "plants-move-to-land-s1": {
+   "kind": "quantitative",
+   "title": "Drying out on a bench",
+   "text": "Three samples are blotted dry and left in still air at 22 °C. A mutant leaf comes from a plant that cannot make wax. The table shows the water left in each, as a percentage of the water at the start.",
+   "invented": true,
+   "table": {
+    "caption": "Water left (%) (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Start",
+     "1 hour",
+     "2 hours"
+    ],
+    "rows": [
+     [
+      "Pond alga",
+      "100",
+      "30",
+      "9"
+     ],
+     [
+      "Leaf, wild type",
+      "100",
+      "97",
+      "94"
+     ],
+     [
+      "Leaf, no wax",
+      "100",
+      "71",
+      "50"
+     ]
+    ]
+   }
+  },
+  "plants-move-to-land-s2": {
+   "kind": "quantitative",
+   "title": "The life of one land plant",
+   "text": "A small land plant has 2<i>n</i> = 28. A student follows it through a full year. Its green leafy body lives for months. A thin stalk grows from it later. Cells at the tip of the stalk go through meiosis.",
+   "invented": true,
+   "table": {
+    "caption": "Stages seen in one year (invented data for practice)",
+    "cols": [
+     "Stage",
+     "What is seen",
+     "Chromosomes in each cell"
+    ],
+    "rows": [
+     [
+      "A",
+      "Green leafy body",
+      "14"
+     ],
+     [
+      "B",
+      "Egg and sperm",
+      "14"
+     ],
+     [
+      "C",
+      "Zygote",
+      "?"
+     ],
+     [
+      "D",
+      "Stalk with a case at its tip",
+      "28"
+     ],
+     [
+      "E",
+      "Loose spores",
+      "?"
+     ]
+    ]
+   }
+  },
+  "plants-move-to-land-s3": {
+   "kind": "quantitative",
+   "title": "Spores in sunlight",
+   "text": "Dry spores are put under a lamp that gives ultraviolet light like strong sunlight. One batch comes from a wild-type plant. The other comes from a mutant whose spores have thin walls with very little sporopollenin.",
+   "invented": true,
+   "table": {
+    "caption": "Spores that still grow afterward (invented data for practice)",
+    "cols": [
+     "Hours of light",
+     "Wild type: spores that still grow (%)",
+     "Mutant: spores that still grow (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "92",
+      "90"
+     ],
+     [
+      "4",
+      "88",
+      "36"
+     ],
+     [
+      "8",
+      "83",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-plants-move-to-land-1",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which group of living organisms is most closely related to land plants?",
+   "options": [
+    "Fungi that live on damp soil",
+    "Brown seaweeds such as kelp",
+    "Green algae called charophytes",
+    "Bacteria that carry out photosynthesis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Looking like a plant is not enough. Shared cell features and DNA show who shares the latest common ancestor.",
+    "options": [
+     "Fungi are closer to animals than to plants. They take in food and do not photosynthesize.",
+     "Kelp is large and photosynthetic, but it sits on another branch of the eukaryotes.",
+     "Right: DNA and shared cell features both point to them.",
+     "They are prokaryotes. Chloroplasts come from them, but the plant cell does not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-2",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a sporophyte make by meiosis?",
+   "options": [
+    "Spores",
+    "Gametes",
+    "Zygotes",
+    "Seeds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The name tells you the job: a sporo-phyte is the plant body that makes spores.",
+    "options": [
+     "Right: haploid spores, which grow into gametophytes.",
+     "The gametophyte makes those, and it uses mitosis.",
+     "A zygote forms when two gametes join.",
+     "Seeds hold an embryo that began with fertilization. Many plants make no seeds at all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-3",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of its water did the wild-type leaf lose in two hours?",
+   "stimulus": "plants-move-to-land-s1",
+   "why": {
+    "correct": "100 − 94 = 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      94
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 94,
+      "why": "That is the water left. Subtract it from 100."
+     },
+     {
+      "value": 3,
+      "why": "That is the loss in the first hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-4",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much water did the leaf without wax lose in two hours as the wild-type leaf?",
+   "stimulus": "plants-move-to-land-s1",
+   "why": {
+    "correct": "Without wax: 100 − 50 = 50%. Wild type: 100 − 94 = 6%. $\\frac{50}{6} \\approx 8.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        50
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        94
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50,
+        94
+       ]
+      },
+      "why": "Compare the water lost, not the water left."
+     },
+     {
+      "value": 44,
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-5",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two leaves show about the cuticle?",
+   "stimulus": "plants-move-to-land-s1",
+   "options": [
+    "It lets a leaf take in water from the air",
+    "It stops a leaf from losing any water",
+    "It makes a leaf hold more water at the start",
+    "It slows the loss of water a great deal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The comparison is fair because the two leaves differ in one thing, the wax.",
+    "options": [
+     "Both leaves lost water. Neither gained any.",
+     "The wild-type leaf still lost 6%.",
+     "The data are percentages of the start, so they do not show how much each leaf held.",
+     "Right: the leaves differ in wax, and the one without it lost about eight times as much."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-6",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The alga dries out even faster than the leaf without wax. What is the most likely reason?",
+   "stimulus": "plants-move-to-land-s1",
+   "options": [
+    "Its cells lack the cell walls that hold water in a plant",
+    "It is thin, so its surface is large for its volume",
+    "It uses up its water faster in photosynthesis",
+    "Its cells are hypotonic to dry air and burst"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Surface area to volume ratio, from the chapter on cells, matters for whole bodies too.",
+    "options": [
+     "Green algae have cellulose walls. A wall does not stop water vapor in any case.",
+     "Right: more surface for each bit of volume means faster loss. In a pond that shape helps the alga take in what it needs.",
+     "Photosynthesis uses a tiny share of the water that a drying body loses.",
+     "Tonicity compares solutions. The cells lose water; they do not swell and burst."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-7",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes does the zygote at stage C have?",
+   "stimulus": "plants-move-to-land-s2",
+   "why": {
+    "correct": "The egg brings 14 and the sperm brings 14: 28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      14,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is one gamete. Fertilization joins two."
+     },
+     {
+      "value": 56,
+      "why": "The gametes have 14 each, not 28."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-8",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which stage is the gametophyte?",
+   "stimulus": "plants-move-to-land-s2",
+   "options": [
+    "The green leafy body",
+    "The egg and sperm",
+    "The stalk with its case",
+    "The loose spores"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for two things together: haploid and many-celled.",
+    "options": [
+     "Right: it is haploid, has many cells, and makes the egg and sperm.",
+     "They are haploid, but single cells. The gametophyte is the body that makes them.",
+     "It has 28 chromosomes in each cell, so it is diploid. It is the sporophyte.",
+     "Each is a single haploid cell. It will grow into a gametophyte."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-9",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The egg and sperm at stage B come from which kind of division, and why?",
+   "stimulus": "plants-move-to-land-s2",
+   "options": [
+    "Meiosis, since a gamete has half the chromosomes of a body cell",
+    "Meiosis, since it makes the gametes differ",
+    "Mitosis, since the leafy body is already haploid",
+    "Binary fission, since the cells are single"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In animals meiosis makes gametes. In plants meiosis makes spores, and the gametes come from mitosis.",
+    "options": [
+     "Half of what? The leafy body is already haploid, so nothing is left to halve.",
+     "Meiosis does mix alleles, but here it happens later, in the case on the stalk.",
+     "Right: 14 in, 14 out.",
+     "Binary fission is how prokaryotes divide."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-10",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The case at stage D holds 400 cells that go through meiosis. How many spores can they make?",
+   "stimulus": "plants-move-to-land-s2",
+   "why": {
+    "correct": "Each cell gives four haploid spores: $400 \\times 4 = 1600$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "Meiosis has two divisions, so each cell gives four cells and not two."
+     },
+     {
+      "value": 400,
+      "why": "Each cell divides twice. It does not turn into one spore."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-11",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the mutant spores that could grow at the start had lost that ability after 8 hours? Give a percentage.",
+   "stimulus": "plants-move-to-land-s3",
+   "why": {
+    "correct": "At the start 90 of 100 could grow. After 8 hours 9 could. $\\frac{90 - 9}{90} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          9
+         ]
+        },
+        90
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 81,
+      "why": "That is the drop out of 100 spores. The question asks about the 90 that could grow at the start."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          9,
+          90
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the share that still grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-12",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do these data support?",
+   "stimulus": "plants-move-to-land-s3",
+   "options": [
+    "Sporopollenin gives a spore food for its first growth",
+    "Ultraviolet light helps wild-type spores to grow",
+    "Mutant spores are already dead before the first hour of the test",
+    "Sporopollenin protects a spore from ultraviolet light"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The row at 0 hours is the control. It shows that the two batches start out alike.",
+    "options": [
+     "At 0 hours both batches grow about equally well, so the thin wall does not starve them.",
+     "Their share fell a little, from 92% to 83%.",
+     "90% of them grow at 0 hours.",
+     "Right: the gap appears just when the light is on, and it widens with time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-13",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would this protection matter more to a land plant than to an alga in a pond?",
+   "stimulus": "plants-move-to-land-s3",
+   "options": [
+    "Pond water carries algal cells to new places, while spores have no way to travel",
+    "Water shields an alga from drying and from much of the ultraviolet light",
+    "Algae have no DNA that ultraviolet light could harm",
+    "Land plants make far fewer cells, so each one counts more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leaving the water gave plants more light and CO<sub>2</sub>, and took away a shield.",
+    "options": [
+     "Spores travel by wind or splashes. That is the reason they meet dry air and sun.",
+     "Right: a spore in the air has neither shield, so its wall has to do the work.",
+     "All cells have DNA. From DNA repair you know that ultraviolet light can damage it.",
+     "A single plant can release many thousands of spores."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-14",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features would help you tell a land plant from a charophyte? Select all that apply.",
+   "options": [
+    "Chloroplasts with chlorophyll <i>a</i> and <i>b</i>",
+    "An embryo that grows inside the parent plant",
+    "A many-celled diploid body",
+    "Cell walls made of cellulose"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Shared features show kinship. New features mark the new group.",
+    "options": [
+     "Both have these. They come from a shared ancestor.",
+     "Right: a charophyte zygote is not fed as a growing embryo.",
+     "Right: in charophytes the zygote is the one diploid cell, and it goes through meiosis.",
+     "Both have cellulose walls."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-15",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A botanist finds a small green body and wants to know if it is a gametophyte. Which finding would settle it? Select all that apply.",
+   "options": [
+    "It carries out photosynthesis",
+    "It is less than a centimeter tall",
+    "Its cells are haploid and it makes eggs by mitosis",
+    "It has a cuticle on its surface"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The number of chromosome sets and the product decide it, not the look.",
+    "options": [
+     "Many sporophytes do that too.",
+     "Size does not decide it. Sporophytes can be small as well.",
+     "Right: haploid, many-celled, and it makes gametes.",
+     "A cuticle is found on many sporophytes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-16",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the life cycle.",
+   "why": {
+    "correct": "Mitosis builds both bodies. Meiosis comes once, and it makes the spores."
+   },
+   "specific": {
+    "frame": "A spore grows by ___ into a gametophyte. Gametes join and form a zygote, which grows into a ___. That body makes spores by ___.",
+    "slots": {
+     "a": {
+      "label": "First process",
+      "options": [
+       "mitosis",
+       "meiosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A haploid spore has one set, so it cannot go through meiosis."
+      }
+     },
+     "b": {
+      "label": "Body",
+      "options": [
+       "sporophyte",
+       "gametophyte"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The zygote is diploid, so the body that grows from it is diploid too."
+      }
+     },
+     "c": {
+      "label": "Last process",
+      "options": [
+       "meiosis",
+       "mitosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mitosis would keep two sets. Spores have one."
+      }
+     }
+    },
+    "model": "A spore grows by mitosis into a gametophyte. Gametes join and form a zygote, which grows into a sporophyte. That body makes spores by meiosis."
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-17",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sporophyte cell has 34 chromosomes. A spore from this plant grows into a gametophyte with 500 cells. Set up the total number of chromosomes in the whole gametophyte.",
+   "why": {
+    "correct": "Each gametophyte cell has $\\frac{34}{2} = 17$ chromosomes, so 500 cells have $500 \\times 17 = 8500$."
+   },
+   "setup": {
+    "answer": "500*34/2",
+    "mistakes": [
+     {
+      "expr": "500*34",
+      "why": "The gametophyte is haploid. Halve the 34 first."
+     },
+     {
+      "expr": "500*34/4",
+      "why": "Meiosis makes four cells, but each one has half the chromosomes, not a quarter."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       500,
+       {
+        "fn": "div",
+        "args": [
+         34,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "id": "gbi-plants-move-to-land-18",
+   "unit": "plant-diversity",
+   "topic": "plants-move-to-land",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did plants gain by growing on land, where they also had to solve so many problems?",
+   "options": [
+    "A steady supply of water around the whole body",
+    "Bright light and plenty of CO<sub>2</sub>, with few plant eaters at first",
+    "Support from the air, which holds a body up better than water",
+    "An easier way for sperm to swim to an egg on another plant of the kind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every trait in this chapter answers a problem on one side of this trade.",
+    "options": [
+     "That is what they gave up.",
+     "Right: water dims light and slows CO<sub>2</sub>, and the early land had little that ate plants.",
+     "Air gives almost no support. Water does.",
+     "Swimming needs water, so this got harder."
+    ]
+   }
+  }
+ ]
+}

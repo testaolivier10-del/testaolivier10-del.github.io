@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "lipid-bilayer-s1": {
+   "kind": "quantitative",
+   "title": "Lipids spread on water",
+   "text": "A student opens red blood cells, extracts the lipids and spreads them on water in a film one molecule deep. The same is done with liver cells. Red blood cells have no membranes inside. The method takes out nearly all the lipid.",
+   "invented": true,
+   "table": {
+    "caption": "Lipid films from two kinds of cell (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Number of cells",
+     "Surface of one cell (µm<sup>2</sup>)",
+     "Area of the film (m<sup>2</sup>)"
+    ],
+    "rows": [
+     [
+      "Red blood cell",
+      "3.0 × 10<sup>9</sup>",
+      "140",
+      "0.84"
+     ],
+     [
+      "Liver cell",
+      "2.0 × 10<sup>8</sup>",
+      "1700",
+      "27"
+     ]
+    ]
+   }
+  },
+  "lipid-bilayer-s2": {
+   "kind": "quantitative",
+   "title": "Which side is each lipid on?",
+   "text": "A small reagent reacts with the heads of phosphatidylethanolamine (PE) and phosphatidylserine (PS). It cannot cross a membrane. Red blood cells are treated for a short time on ice, either whole or after they have been opened.",
+   "invented": true,
+   "table": {
+    "caption": "Lipid that reacted (invented data for practice)",
+    "cols": [
+     "Lipid",
+     "Reacted in whole cells (%)",
+     "Reacted in opened cells (%)"
+    ],
+    "rows": [
+     [
+      "PE",
+      "20",
+      "96"
+     ],
+     [
+      "PS",
+      "2",
+      "97"
+     ]
+    ]
+   }
+  },
+  "lipid-bilayer-s3": {
+   "kind": "quantitative",
+   "title": "Finding a protein that moves lipids",
+   "text": "Liposomes are made with a little glowing lipid spread evenly over both leaflets. A dye killer, which cannot cross the bilayer, is added. After 10 minutes the glow that was lost is measured. Some liposomes also hold protein taken from a membrane.",
+   "invented": true,
+   "table": {
+    "caption": "Glow lost after 10 minutes (invented data for practice)",
+    "cols": [
+     "Protein in the liposomes",
+     "Calcium added",
+     "Glow lost (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "Yes",
+      "51"
+     ],
+     [
+      "Membrane protein",
+      "No",
+      "53"
+     ],
+     [
+      "Membrane protein",
+      "Yes",
+      "94"
+     ],
+     [
+      "Membrane protein, boiled first",
+      "Yes",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-lipid-bilayer-1",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the red blood cells, how many times larger is the film than the total cell surface? (1 m<sup>2</sup> = 10<sup>12</sup> µm<sup>2</sup>.)",
+   "stimulus": "lipid-bilayer-s1",
+   "why": {
+    "correct": "Total surface: $3.0 \\times 10^9 \\times 140 = 4.2 \\times 10^{11}$ µm<sup>2</sup>, which is 0.42 m<sup>2</sup>. $\\frac{0.84}{0.42} = 2.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.84,
+      {
+       "fn": "mul",
+       "args": [
+        3000000000.0,
+        140,
+        1e-12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the cell surface divided by the film. The question asks for the film divided by the surface."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-2",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the ratio for red blood cells suggest?",
+   "stimulus": "lipid-bilayer-s1",
+   "options": [
+    "The membrane is one lipid thick, with proteins filling the rest",
+    "The membrane is two lipids thick",
+    "Half of the lipid lies inside the cell in small droplets",
+    "The lipids swell to twice their size when they touch water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A film one molecule deep unrolls both sheets of the membrane side by side.",
+    "options": [
+     "Then the film and the cell surface would have equal areas.",
+     "Right: each patch of cell surface gives twice its own area of film.",
+     "Red blood cells have no inner membranes, and the plasma membrane alone explains a ratio of 2.",
+     "Then no conclusion about layers could be drawn, but lipid heads already touch water in a cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-3",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second student leaves 25% of the red cell lipid behind in the extraction and does not notice. What ratio of film to cell surface does this student report?",
+   "stimulus": "lipid-bilayer-s1",
+   "why": {
+    "correct": "Only 75% of the lipid reaches the film: $2.0 \\times 0.75 = 1.5$. An incomplete extraction makes the membrane look thinner than two layers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.75
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.67,
+      "why": "That divides by 0.75. Losing lipid makes the film smaller, so the ratio must fall."
+     },
+     {
+      "value": 0.5,
+      "why": "That multiplies by the 25% left behind instead of the 75% extracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-4",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The film from liver cells is about 80 times the area of their outer surface. What is the best explanation?",
+   "stimulus": "lipid-bilayer-s1",
+   "options": [
+    "Liver cells have a plasma membrane 80 lipids thick",
+    "Liver lipids are 40 times wider than red cell lipids",
+    "The liver cells were counted twice by mistake",
+    "Most of the membrane in a liver cell belongs to its organelles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why red blood cells were the right choice for the experiment: their only membrane is the one you can measure from outside.",
+    "options": [
+     "Plasma membranes of all animal cells are one bilayer.",
+     "Both cells use much the same phospholipids, each covering a similar area.",
+     "Counting twice would change the ratio by a factor of 2, not 40.",
+     "Right: the outer surface is a small share of all the membrane in the cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-5",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the test on opened cells show?",
+   "stimulus": "lipid-bilayer-s2",
+   "options": [
+    "That the lipids changed sides while the cells were being opened up on ice",
+    "That whole red blood cells hold less lipid than opened ones",
+    "That the reagent can reach and react with nearly all of each lipid",
+    "That the reagent crosses the membranes of whole cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the positive control. Without it, 2% for PS could simply mean that the reagent reacts badly with PS.",
+    "options": [
+     "The opened cells cannot tell you this. They expose both sides at once.",
+     "The table gives percents of each lipid, so amounts are not compared.",
+     "Right: so a low number in whole cells means the lipid was hidden, not that the reaction is poor.",
+     "If it did, whole cells would give numbers near 96% as well."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-6",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what percent of the PE that the reagent can react with lies in the inner leaflet?",
+   "stimulus": "lipid-bilayer-s2",
+   "why": {
+    "correct": "$\\frac{20}{96} = 21\\%$ is outside, so $100 - 21 = 79\\%$ is inside."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          96
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          96
+         ]
+        }
+       ]
+      },
+      "why": "That is the share in the outer leaflet, the part that whole cells expose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-7",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the whole cells treated for a short time and on ice?",
+   "stimulus": "lipid-bilayer-s2",
+   "options": [
+    "To give lipids and reagent little time to cross to the other side",
+    "To keep the reagent from reacting with the outer leaflet",
+    "To make the red blood cells burst slowly and evenly during the reaction",
+    "To turn PS into PE before the counting starts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sidedness test works only while the reagent stays outside and the lipids stay put.",
+    "options": [
+     "Right: slow leaks would label the inner leaflet and hide the difference.",
+     "The outer leaflet must react, since that is what the test measures.",
+     "Bursting would let the reagent in and spoil the test.",
+     "No such change happens here, and it would mix up the two lipids."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-8",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Red blood cells are given a treatment that opens their scramblase for a long time. What should the test on whole cells then show?",
+   "stimulus": "lipid-bilayer-s2",
+   "options": [
+    "PS stays near 2%, because a scramblase moves lipids inward",
+    "PS rises toward 50%",
+    "PS rises to 97%, and the inner leaflet is left without PS",
+    "PS falls to 0%, because the scramblase destroys it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In life, blood platelets do this when they are activated. PS on their outer face helps clotting proteins gather.",
+    "options": [
+     "A scramblase works both ways and has no preferred direction.",
+     "Right: with free movement both ways, PS spreads over both leaflets.",
+     "That would need a pump that pushes PS outward. A scramblase only evens things out.",
+     "A scramblase moves lipids and does not break them down."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-9",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why do liposomes without protein lose about half of their glow?",
+   "stimulus": "lipid-bilayer-s3",
+   "options": [
+    "Half of the liposomes are broken open",
+    "The dye killer works on just half of the glowing molecules",
+    "The killer reaches only the outer leaflet",
+    "Half of the glowing lipids flip out in 10 minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lipids in a pure bilayer flip so slowly that the inner half stays protected during the test.",
+    "options": [
+     "Broken liposomes would let the killer in and lose more than half their glow.",
+     "In the calcium sample with protein it removes 94%, so it can work on nearly all.",
+     "Right: the glowing lipids in the inner leaflet are protected.",
+     "Then these would also be killed, and the loss would keep rising past half."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-10",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four rows show together?",
+   "stimulus": "lipid-bilayer-s3",
+   "options": [
+    "A protein that needs calcium moves lipids between the leaflets",
+    "Calcium alone makes lipids cross the bilayer, with or without the protein",
+    "Any protein in the bilayer lets lipids cross",
+    "The protein needs ATP to move lipids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each control removes one thing: the protein, the calcium or the folding. Only the full set gives movement.",
+    "options": [
+     "Right: movement needs the protein, needs it folded, and needs calcium.",
+     "Without protein, calcium gives 51%, which is just the outer half.",
+     "Boiled protein and protein without calcium both leave the inner half protected.",
+     "No ATP was added in any row, and the lipids still moved."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-11",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A weaker sample of the protein gives a glow loss of 75%, when no movement gives 51%. What percent of the inner glowing lipids came out during the test?",
+   "stimulus": "lipid-bilayer-s3",
+   "why": {
+    "correct": "The inner leaflet holds the 49% that is protected when nothing moves. $75 - 51 = 24$ of those 49 were lost: $\\frac{24}{49} = 49\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          75,
+          51
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          51
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is 24% of all the glow. Divide by the 49% that began in the inner leaflet."
+     },
+     {
+      "value": 75,
+      "why": "That counts the outer leaflet too, which was lost without any movement."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-12",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A true flippase that moves this lipid from outside to inside is put into the liposomes with ATP, with its lipid-binding side facing out. The killer is added after 30 minutes. What glow loss is expected?",
+   "stimulus": "lipid-bilayer-s3",
+   "options": [
+    "Close to 94%, because more lipid is moving",
+    "Below 51%",
+    "Exactly 51%, because ATP has no effect on lipids",
+    "Close to 100%, because ATP opens the liposomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A flippase works in one direction and builds a difference. A scramblase removes one.",
+    "options": [
+     "Movement inward hides lipid from the killer. It does not expose it.",
+     "Right: more glowing lipid now sits in the protected inner leaflet.",
+     "The ATP acts on the protein, which moves the lipids.",
+     "ATP does not break bilayers."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-13",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do phospholipids in water form a bilayer without any help from an enzyme?",
+   "options": [
+    "Their heads form covalent bonds with the heads next to them in the water",
+    "Their tails carry charges that attract each other",
+    "Water breaks the lipids into sheets of equal size",
+    "Hiding the oily tails from water leaves the water freer to move"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water next to an oily surface is more ordered. Packing the tails together sets that water free.",
+    "options": [
+     "No covalent bonds join the lipids. That is why they can slide past one another.",
+     "The tails have no charge. They are oily.",
+     "Water does not cut them. The sheets grow and close by themselves.",
+     "Right: this is the hydrophobic effect, and it drives the assembly."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-14",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A soap molecule has one tail and a large head. A phospholipid has two tails. Why does soap make small solid balls (micelles) while phospholipids make bilayers?",
+   "options": [
+    "One tail under a large head gives a cone, and cones pack into a ball",
+    "Soap has no part that likes water, so it avoids forming sheets",
+    "The two tails of a phospholipid are bonded to those of its neighbor",
+    "Soap molecules are too heavy to be held in a flat sheet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the width of the head with the width of the tails.",
+    "options": [
+     "Right: a phospholipid is closer to a cylinder, and cylinders pack into a flat sheet.",
+     "The large head of a soap does like water.",
+     "Tails of neighboring lipids touch, but no bond joins them.",
+     "Soaps are smaller than phospholipids. Shape matters here, not weight."
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-15",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A liposome has an outer radius of 50 nm and an inner radius of 46 nm. Each lipid covers 0.65 nm<sup>2</sup> of its leaflet. How many lipids does the liposome hold, in thousands? (Area of a sphere: 4π<i>r</i><sup>2</sup>. Count both leaflets.)",
+   "why": {
+    "correct": "Outer: $4\\pi(50)^2 = 31{,}400$ nm<sup>2</sup>. Inner: $4\\pi(46)^2 = 26{,}600$ nm<sup>2</sup>. Together 58,000 nm<sup>2</sup>, and $\\frac{58{,}000}{0.65} = 89{,}000$ lipids, or 89 thousand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3.14159265,
+        {
+         "fn": "add",
+         "args": [
+          2500,
+          2116
+         ]
+        }
+       ]
+      },
+      650
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          3.14159265,
+          2500
+         ]
+        },
+        650
+       ]
+      },
+      "why": "That is the outer leaflet alone. Add the inner one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-16",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein extract from a cell membrane contains 50 lipids for every protein. The average protein weighs 50,000 and the average lipid 750 (in the same units). Write the setup for the mass of lipid divided by the mass of protein. Then give the number.",
+   "why": {
+    "correct": "$\\frac{50 \\times 750}{50{,}000} = 0.75$. Lipids outnumber proteins by far, and the two still have similar masses."
+   },
+   "setup": {
+    "answer": "50 * 750 / 50000",
+    "mistakes": [
+     {
+      "expr": "50000 / (50 * 750)",
+      "why": "That is protein divided by lipid. Turn it over."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         50,
+         750
+        ]
+       },
+       50000
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-17",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a red blood cell.",
+   "why": {
+    "correct": "Keeping lipids sorted takes energy. Letting them mix does not."
+   },
+   "specific": {
+    "frame": "PS is kept in the ___ leaflet by a ___, which spends ___.",
+    "slots": {
+     "a": {
+      "label": "Leaflet",
+      "options": [
+       "inner",
+       "outer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PS shows up in the outer leaflet when the cell is activated or dying."
+      }
+     },
+     "b": {
+      "label": "Protein",
+      "options": [
+       "flippase",
+       "scramblase",
+       "phospholipase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A scramblase would spread PS over both sides.",
+       "2": "That is an enzyme that cuts phospholipids."
+      }
+     },
+     "c": {
+      "label": "Cost",
+      "options": [
+       "ATP",
+       "nothing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Building a difference between the two sides needs energy."
+      }
+     }
+    },
+    "model": "PS is kept in the inner leaflet by a flippase, which spends ATP."
+   }
+  },
+  {
+   "id": "cel-lipid-bilayer-18",
+   "unit": "membranes",
+   "topic": "lipid-bilayer",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sheet of bilayer floating in water has open edges. Which statements are right? Select all that apply.",
+   "options": [
+    "The edges are the most stable part of the sheet",
+    "The edges are sealed by an enzyme that needs ATP",
+    "The sheet tends to close into a hollow ball",
+    "The sheet stays flat because its two leaflets are bonded together"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The same effect seals small tears in the membrane of a living cell.",
+    "options": [
+     "At an edge, tails meet water, which is the least favorable place to be.",
+     "Pure lipids in a test tube close up with no enzyme and no ATP.",
+     "Right: a ball has no edges, so no tails touch water.",
+     "No bonds join the leaflets, and bilayers bend easily."
+    ]
+   }
+  }
+ ]
+}

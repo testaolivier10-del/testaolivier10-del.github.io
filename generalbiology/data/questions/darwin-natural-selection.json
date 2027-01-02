@@ -1,0 +1,539 @@
+{
+ "stimuli": {
+  "darwin-natural-selection-s1": {
+   "kind": "quantitative",
+   "title": "Seeds from an old airfield",
+   "text": "The grass of an airfield has been mown to 10 centimeters every few weeks since 1965. A small wild plantain grows in it and lives about a year. Seeds were stored in 1965, before the first cut, and collected again in 2020. Plants from both sets of seeds are grown side by side in a greenhouse and are never cut.",
+   "invented": true,
+   "table": {
+    "caption": "Plantains in the greenhouse (invented data for practice)",
+    "cols": [
+     "Seeds from",
+     "Mean height of the flowers (cm)",
+     "Plants that flower below 10 cm"
+    ],
+    "rows": [
+     [
+      "1965",
+      "24",
+      "4%"
+     ],
+     [
+      "2020",
+      "15",
+      "31%"
+     ]
+    ]
+   }
+  },
+  "darwin-natural-selection-s2": {
+   "kind": "quantitative",
+   "title": "Three populations of a beetle",
+   "text": "A beetle feeds on a crop. Each year growers spray one insecticide. The table shows the share of beetles carrying an allele that lets them survive the spray. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "Share of beetles with the resistance allele (invented data for practice)",
+    "cols": [
+     "Year",
+     "Field A (sprayed every year)",
+     "Field B (sprayed every third year)",
+     "Field C (never sprayed)"
+    ],
+    "rows": [
+     [
+      "2016",
+      "2%",
+      "2%",
+      "2%"
+     ],
+     [
+      "2019",
+      "41%",
+      "9%",
+      "3%"
+     ],
+     [
+      "2022",
+      "88%",
+      "24%",
+      "2%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-darwin-natural-selection-1",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a trait need before natural selection can change how common it is?",
+   "options": [
+    "A longer life for its carriers than for other animals",
+    "Control by a single gene",
+    "Variation among individuals that is passed to offspring",
+    "An effect visible on the outside of the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Variation, heredity, and differences in offspring left: those three give selection.",
+    "options": [
+     "Selection works on differences in offspring left, not on length of life by itself.",
+     "Traits set by many genes also respond.",
+     "Right: without heritable variation there is nothing for selection to act on.",
+     "A difference in an enzyme is enough."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-2",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which explanation fits natural selection?",
+   "stimulus": "darwin-natural-selection-s1",
+   "options": [
+    "Plants that were cut learned to stay low and taught their seeds",
+    "Plants that flowered below the blades left more seeds",
+    "The mower changed the genes of the plants that it cut",
+    "Plants chose to stay low once the mowing began"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say which individuals left more offspring, and why.",
+    "options": [
+     "What happens to a plant during its life does not change the genes in its seeds.",
+     "Right: a tall flower was cut off before its seeds were ripe. Low plants were there already in 1965, 4 in 100.",
+     "Cutting removes a part of the plant. It does not rewrite a gene.",
+     "A plant cannot choose the height that it grows to."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-3",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent are the flowers of the 2020 plants lower than those of the 1965 plants?",
+   "stimulus": "darwin-natural-selection-s1",
+   "why": {
+    "correct": "$\\frac{24 - 15}{24} \\times 100 = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        15
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        24
+       ]
+      },
+      "why": "That is what is left, not the drop."
+     },
+     {
+      "value": 9,
+      "why": "That is the difference in centimeters. The question asks for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-4",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were both sets of seeds grown side by side in one greenhouse?",
+   "stimulus": "darwin-natural-selection-s1",
+   "options": [
+    "So that more of the old seeds would sprout",
+    "So that the two groups could pollinate each other",
+    "So that the plants would grow taller than in the field",
+    "So that any difference comes from their genes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Grow both under the same conditions. A difference that remains is one that the plants inherited.",
+    "options": [
+     "The place does not make old seeds sprout better, and that is not the question here.",
+     "Mixing the two groups would blur the comparison.",
+     "Height in the greenhouse matters only as a comparison between the two groups.",
+     "Right: light, water and soil are the same for both, and nobody cuts them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-5",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mowing went on for 55 years, or about 55 generations of this plant. What does the result tell you?",
+   "stimulus": "darwin-natural-selection-s1",
+   "options": [
+    "A population can change within a human lifetime",
+    "The low plants came to the airfield with the mower",
+    "Single plants evolved during their own lives",
+    "Evolution usually takes less than 60 years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Changes this fast are seen where a pressure is strong, as with pesticides and antibiotics.",
+    "options": [
+     "Right: a few dozen generations are enough when the difference in offspring left is large.",
+     "Some low plants were there before the mowing began, 4% of them.",
+     "A population changed, not an individual.",
+     "Most measured changes are slower. This one is fast because the pressure is strong."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-6",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which field shows the strongest selection for the allele?",
+   "stimulus": "darwin-natural-selection-s2",
+   "options": [
+    "Field A",
+    "Field B",
+    "Field C",
+    "The three fields match"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The more often the spray is used, the larger the difference in offspring left.",
+    "options": [
+     "Right: from 2% to 88% in six years.",
+     "It rose to 24%, less than field A.",
+     "It stayed near 2%.",
+     "The three fields end at 88%, 24% and 2%."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-7",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the share in field A grow from 2016 to 2022?",
+   "stimulus": "darwin-natural-selection-s2",
+   "why": {
+    "correct": "$\\frac{88}{2} = 44$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      88,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 86,
+      "why": "That is the difference in percentage points. The question asks by what factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-8",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does field C add to the study?",
+   "stimulus": "darwin-natural-selection-s2",
+   "options": [
+    "It shows that the allele is harmful without spray",
+    "It shows that the beetles there are a different species",
+    "It is the control: with no spray the allele stays rare",
+    "It shows that the allele arose because of the spray"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rise in all three fields would have pointed to something other than the spray.",
+    "options": [
+     "The share held steady, so this is not shown.",
+     "Nothing in the table points to that.",
+     "Right: this is the comparison that makes the other two rises meaningful.",
+     "The allele was present in all three fields in 2016, before the rise."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-9",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Growers in field B stop spraying after 2022. The share of the allele falls over the next ten years. What does that suggest?",
+   "stimulus": "darwin-natural-selection-s2",
+   "options": [
+    "The allele changes into the other allele when there is no spray",
+    "Carrying the allele costs something when there is no spray",
+    "Beetles with the allele leave the field",
+    "Natural selection has stopped acting on the population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts as a better trait depends on the surroundings, and those change.",
+    "options": [
+     "Alleles do not switch like that.",
+     "Right: a trait that is good in one setting can be a burden in another.",
+     "Nothing in the data shows movement.",
+     "Selection is still acting, now in the other direction."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-10",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gardener says that giraffes have long necks because their ancestors stretched to reach high leaves, and the stretching was passed on. What is wrong with this?",
+   "options": [
+    "Neck length is not heritable",
+    "Stretching does not change the alleles in the gametes",
+    "Giraffes do not feed on high leaves",
+    "Neck length stays fixed over many generations"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This was Lamarck’s idea, and it was a serious proposal before heredity was understood.",
+    "options": [
+     "It is: tall parents tend to have tall young.",
+     "Right: only heritable differences pass on, and use does not write them.",
+     "They often do, although they also feed low.",
+     "It can change, by selection on the variation that is there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-11",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A breeder keeps only the hens that lay the most eggs. After many generations the flock lays far more. How does this differ from natural selection?",
+   "options": [
+    "Artificial selection alone changes how common an allele is",
+    "Artificial selection alone needs heritable variation",
+    "Natural selection is the faster of the two",
+    "A person does the choosing, not the surroundings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Darwin began his book with breeders, because every reader had seen them change a trait.",
+    "options": [
+     "Both change that.",
+     "Both need it.",
+     "Breeders often change traits faster.",
+     "Right: the mechanism is the same, and the chooser is different."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-12",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about fitness are right? Select all that apply.",
+   "options": [
+    "Fitness is measured by surviving offspring left",
+    "The fittest individual is the strongest",
+    "Fitness depends on the surroundings",
+    "An individual’s fitness is fixed by its genes alone"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "“Survival of the fittest” is a slogan. The measure is offspring.",
+    "options": [
+     "Right: that is what the word means here.",
+     "Not right: a small, quiet animal can leave more offspring than a large one.",
+     "Right: a dark coat is good on dark rock and bad on light sand.",
+     "Not right: where and when it lives matter as much."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-13",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements describe what Darwin argued in 1859? Select all that apply.",
+   "options": [
+    "Living species descend from earlier species",
+    "Individuals change their own traits to fit their surroundings",
+    "Each species was shaped for a purpose",
+    "Species that share traits may share a common ancestor"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Wallace reached the same idea, and their work was read out together in 1858.",
+    "options": [
+     "Right: he called it descent with modification.",
+     "Not right: that was Lamarck’s idea, and it is not Darwin’s.",
+     "Not right: natural selection has no aim.",
+     "Right: he drew a single branching tree of life."
+    ]
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-14",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about how a population changes.",
+   "why": {
+    "correct": "Overproduction, variation, differences in offspring left."
+   },
+   "specific": {
+    "frame": "More young are born than can ___. They ___ in heritable traits. Those with traits that fit the surroundings leave ___, so those traits become more common.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "survive",
+       "be counted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Darwin’s point was about numbers that cannot all live."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "differ",
+       "agree"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Without differences there is nothing to select."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "more offspring",
+       "longer lives"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A long life matters only if it leads to more offspring."
+      }
+     }
+    },
+    "model": "More young are born than can survive. They differ in heritable traits. Those with traits that fit the surroundings leave more offspring, so those traits become more common."
+   }
+  },
+  {
+   "id": "gbi-darwin-natural-selection-15",
+   "unit": "evolution-populations",
+   "topic": "darwin-natural-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a population of 2,000 moths, 1,600 are pale and 400 are dark. Pale moths leave an average of 1.2 surviving young and dark moths 2.1. What is the relative fitness of the pale moths, taking the best type as 1?",
+   "why": {
+    "correct": "Divide by the largest average: $\\frac{1.2}{2.1} = 0.57$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2,
+      2.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the average number of young, not a relative fitness."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.1,
+        1.2
+       ]
+      },
+      "why": "That is the dark type compared with the pale one. The best type is set to 1."
+     }
+    ]
+   }
+  }
+ ]
+}

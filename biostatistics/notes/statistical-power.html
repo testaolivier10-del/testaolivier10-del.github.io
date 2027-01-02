@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistical power — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Adults in one age group can hold their breath for a mean of 60 seconds, with a standard deviation of 12 seconds (invented numbers).">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/statistical-power.html">
+<meta property="og:title" content="Statistical power — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Adults in one age group can hold their breath for a mean of 60 seconds, with a standard deviation of 12 seconds (invented numbers).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/statistical-power.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/statistical-power.html#reading",
+      "name": "Statistical power",
+      "url": "https://levlprep.com/biostatistics/notes/statistical-power.html",
+      "description": "Adults in one age group can hold their breath for a mean of 60 seconds, with a standard deviation of 12 seconds (invented numbers).",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "statistical power explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hypothesis testing",
+          "item": "https://levlprep.com/biostatistics/chapters/hypothesis-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Statistical power: notes",
+          "item": "https://levlprep.com/biostatistics/notes/statistical-power.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="statistical-power" data-unit="hypothesis-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hypothesis-tests.html">Hypothesis testing</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Statistical power: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.6</p>
+<h1 class="deck bk-title" id="r3Title">Statistical <span>power</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=statistical-power">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/statistical-power.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="statistical-power">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+    <a class="bk-toc-chap" href="../chapters/hypothesis-tests.html"><span class="bk-toc-chap-n">8</span><span><b>Hypothesis testing</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="hypothesis-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="null-alternative"><a href="null-alternative.html"><span class="bk-toc-n">8.1</span>Null and alternative hypotheses, one-sided and two-sided</a></li><li data-toc-t="p-value-meaning"><a href="p-value-meaning.html"><span class="bk-toc-n">8.2</span>What a p-value is</a></li><li data-toc-t="significance-critical-values"><a href="significance-critical-values.html"><span class="bk-toc-n">8.3</span>Significance levels and critical values</a></li><li data-toc-t="one-proportion-tests"><a href="one-proportion-tests.html"><span class="bk-toc-n">8.4</span>The binomial test and the z-test for a proportion</a></li><li data-toc-t="type-i-type-ii"><a href="type-i-type-ii.html"><span class="bk-toc-n">8.5</span>Type I and Type II errors</a></li><li class="current" data-toc-t="statistical-power"><a href="#main" aria-current="page"><span class="bk-toc-n">8.6</span>Statistical power</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-chance-of-finding-what-is">The chance of finding what is there</a><a href="#working-it-out-in-two-steps">Working it out in two steps</a><a href="#what-raises-power">What raises power</a><a href="#why-low-power-hurts">Why low power hurts</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="tests-match-intervals"><a href="tests-match-intervals.html"><span class="bk-toc-n">8.7</span>How tests and confidence intervals agree</a></li><li data-toc-t="p-value-misreadings"><a href="p-value-misreadings.html"><span class="bk-toc-n">8.8</span>What a p-value does not tell you</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Adults in one age group can hold their breath for a mean of 60 seconds, with a <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> of 12 seconds (invented numbers). A coach believes that a week of breathing exercises raises the mean. How many people should take part? With too few, the exercises may work and the coach may never notice.</p>
+<p>From the last topic you know that miss as a <a class="gl" href="../notes/type-i-type-ii.html" data-c="type-ii-error">Type II error</a>, with rate β. This topic turns it around.</p>
+
+<h2 id="the-chance-of-finding-what-is">The chance of finding what is there</h2>
+<p><b><span class="gl" tabindex="0" data-c="statistical-power">Statistical power</span></b> is the chance that a test <a class="gl" href="../notes/significance-critical-values.html" data-c="reject-null">rejects the null hypothesis</a> when an effect of a stated size is real.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>power</mtext><mo>=</mo><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\text{power} = 1 - \beta</annotation></semantics></math></p>
+<p>A power of 0.80 means: if the effect is this large, 80 of 100 such studies would find it, and 20 would miss it. Many plans aim for 0.80 or 0.90. Like α = 0.05, these are customs.</p>
+<p>Power is always for a <i>stated</i> effect. "This study has a power of 0.80" is incomplete. "It has a power of 0.80 for a gain of 5 seconds" is complete.</p>
+
+<h2 id="working-it-out-in-two-steps">Working it out in two steps</h2>
+<p>First stand in the world of the <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a> and find the cutoff. Then move to the world of the true effect and ask how often you pass it.</p>
+<div class="worked">
+<p><b>Worked problem: 36 people.</b> The coach plans a one-sided z-test at α = 0.05 with 36 people. What is the power if the true mean is 65 seconds?</p>
+<p><b>1. <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">Standard error</a>.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>12</mn><msqrt><mn>36</mn></msqrt></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{12}{\sqrt{36}} = 2</annotation></semantics></math> seconds.</p>
+<p><b>2. Cutoff, from the <a class="gl" href="../notes/null-alternative.html" data-c="null-value">null value</a> 60.</b> <math class="bst-m"><semantics><mrow><mn>60</mn><mo>+</mo><mn>1.645</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>63.29</mn></mrow><annotation encoding="application/x-tex">60 + 1.645 \times 2 = 63.29</annotation></semantics></math> seconds. The test rejects if the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> mean is at least this.</p>
+<p><b>3. Area beyond the cutoff, from the true mean 65.</b> <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>63.29</mn><mo>−</mo><mn>65</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{63.29 - 65}{2}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.855</mn></mrow><annotation encoding="application/x-tex">= -0.855</annotation></semantics></math>. The area above it is 0.80.</p>
+<p><b>4. Read it.</b> If the exercises add 5 seconds, a study like this has about an 80% chance to show it, and a 20% chance to miss it.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: only 16 people.</b> What if only 16 people take part?</p>
+<p><b>1. Standard error.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>12</mn><msqrt><mn>16</mn></msqrt></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{12}{\sqrt{16}} = 3</annotation></semantics></math> seconds.</p>
+<p><b>2. Cutoff.</b> <math class="bst-m"><semantics><mrow><mn>60</mn><mo>+</mo><mn>1.645</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>64.93</mn></mrow><annotation encoding="application/x-tex">60 + 1.645 \times 3 = 64.93</annotation></semantics></math> seconds. It moved up, close to the true mean.</p>
+<p><b>3. Area beyond it.</b> <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>64.93</mn><mo>−</mo><mn>65</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{64.93 - 65}{3}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">= -0.02</annotation></semantics></math>, so the power is 0.51.</p>
+<p><b>4. Read it.</b> The study is now no better than a coin toss at finding a gain of 5 seconds.</p>
+</div>
+<figure id="fig-n"  class="bst-figure"><div class="bst-figimg" data-fig="statistical-power-sample-size"><img src="../figures/statistical-power-sample-size.svg" alt="Two pairs of normal curves, one centered at 60 seconds for no effect and one at 65 for the true mean. With 16 people the curves are wide and overlap, and 51% of the right curve lies beyond the cutoff. With 64 people they are narrow, and 95% lies beyond it." width="640" height="567" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The black curve is the world with no effect, the green one the world with a true mean of 65 seconds. The green area is the power, and the red area is α. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For a <a class="gl" href="../notes/null-alternative.html" data-c="two-sided-test">two-sided test</a> the steps are the same, with 1.96 in place of 1.645. The cutoff lies farther out, so the power is lower: 0.71 for the 36 people. (The chance of rejecting in the wrong direction is so tiny that you can ignore it.)</p>
+
+<h2 id="what-raises-power">What raises power</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Change</th><th>Why it helps</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><th>More data</th><td>smaller standard error, narrower curves</td><td>cost, time, more animals or patients</td></tr>
+<tr><th>Less scatter</th><td>smaller standard error</td><td>needs better instruments or a design with matching or blocks</td></tr>
+<tr><th>A larger true effect</th><td>the curves stand farther apart</td><td>nature decides, though a stronger dose can help</td></tr>
+<tr><th>A larger α</th><td>the cutoff moves closer</td><td>more false alarms</td></tr>
+<tr><th>A one-sided test</th><td>the cutoff moves closer</td><td>blind to effects in the other direction</td></tr>
+</tbody>
+</table></div>
+<p>A <b><span class="gl" tabindex="0" data-c="power-curve">power curve</span></b> shows the trade at a glance.</p>
+<figure id="fig-curve"  class="bst-figure"><div class="bst-figimg" data-fig="statistical-power-curves"><img src="../figures/statistical-power-curves.svg" alt="A graph of power against sample size for true rises of 3, 6 and 9 units. All curves climb with sample size. The curve for 9 units climbs fastest and passes 0.8 near 17 people. The curve for 6 units passes 0.8 near 39 people. The curve for 3 units is still below 0.8 at 120 people." width="640" height="472" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A one-sided test at α = 0.05, when the standard deviation is 15 units. The dashed line marks a power of 0.80. Small effects need far more people. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Look at how costly small effects are. To keep the same power for half the effect, you must halve the standard error. That takes <i>four times</i> the data.</p>
+
+<h2 id="why-low-power-hurts">Why low power hurts</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="underpowered-study">underpowered study</span></b> has too little data for the effect it is after. It does harm in two ways.</p>
+<ul>
+<li><b>It misses real effects.</b> And then people read "not significant" as "does not work". With a power of 0.35, a real effect is missed 65% of the time.</li>
+<li><b>It exaggerates the effects that it finds.</b> With 16 people, the coach's sample mean must reach 64.93 to be significant. If the true gain is 2 seconds, the test can succeed only when the sample shows a gain of almost 5.</li>
+</ul>
+<p>It also uses animals, patients and money for an answer that is unlikely to be clear.</p>
+<p>So power belongs in the planning. Choose the smallest effect that would matter, and then find the sample size that gives a good chance of seeing it. The topic Planning a study, in the next chapter, does that calculation for two groups.</p>
+<p>After the study, do not work out the power from the effect that you happened to observe. It adds nothing to the <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>. A <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a> tells you more.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using the true mean for the cutoff.</b> The cutoff comes from the null value.</li>
+<li><b>Reporting β as the power.</b> Check which side of the cutoff you found.</li>
+<li><b>Using σ in place of the standard error.</b></li>
+<li><b>Reading power as the chance that the effect is real.</b> It is worked out by taking the effect as real.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:statistical-power">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="type-i-type-ii.html"><span>&larr; Previous topic</span><b>Type I and Type II errors</b></a><a class="tb-chapter-link next" href="tests-match-intervals.html"><span>Next topic &rarr;</span><b>How tests and confidence intervals agree</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/statistical-power.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:statistical-power">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

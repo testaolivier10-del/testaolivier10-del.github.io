@@ -1,0 +1,739 @@
+{
+ "stimuli": {
+  "hydrocarbons-s1": {
+   "kind": "quantitative",
+   "title": "Three liquids, one formula?",
+   "text": "Three substances have the formula C<sub>5</sub>H<sub>12</sub>.",
+   "source": "Published boiling points",
+   "table": {
+    "caption": "The isomers of C<sub>5</sub>H<sub>12</sub>",
+    "cols": [
+     "Name",
+     "Shape",
+     "Boiling point (°C)"
+    ],
+    "rows": [
+     [
+      "Pentane",
+      "Straight chain",
+      "36.1"
+     ],
+     [
+      "2-Methylbutane",
+      "One branch",
+      "27.8"
+     ],
+     [
+      "2,2-Dimethylpropane",
+      "Two branches, like a ball",
+      "9.5"
+     ]
+    ]
+   }
+  },
+  "hydrocarbons-s2": {
+   "kind": "quantitative",
+   "title": "Four liquids and hydrogen",
+   "text": "Four hydrocarbons are shaken with H<sub>2</sub> and a platinum catalyst. H<sub>2</sub> adds to double and triple bonds. It does not open the rings here.",
+   "invented": true,
+   "table": {
+    "caption": "Hydrogen taken up by four liquids (invented data for practice)",
+    "cols": [
+     "Liquid",
+     "Formula",
+     "H<sub>2</sub> taken up (mol for each mol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "C<sub>6</sub>H<sub>14</sub>",
+      "0"
+     ],
+     [
+      "2",
+      "C<sub>6</sub>H<sub>12</sub>",
+      "1"
+     ],
+     [
+      "3",
+      "C<sub>6</sub>H<sub>12</sub>",
+      "0"
+     ],
+     [
+      "4",
+      "C<sub>6</sub>H<sub>10</sub>",
+      "2"
+     ]
+    ]
+   }
+  },
+  "hydrocarbons-s3": {
+   "kind": "quantitative",
+   "title": "Longer and longer",
+   "text": "Boiling points of alkanes with straight chains.",
+   "source": "Published boiling points, rounded",
+   "table": {
+    "caption": "Straight chain alkanes",
+    "cols": [
+     "Alkane",
+     "C atoms",
+     "Boiling point (°C)"
+    ],
+    "rows": [
+     [
+      "Methane",
+      "1",
+      "−162"
+     ],
+     [
+      "Propane",
+      "3",
+      "−42"
+     ],
+     [
+      "Hexane",
+      "6",
+      "69"
+     ],
+     [
+      "Octane",
+      "8",
+      "126"
+     ],
+     [
+      "Decane",
+      "10",
+      "174"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-hydrocarbons-1",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the ball shaped isomer boil at the lowest temperature?",
+   "stimulus": "hydrocarbons-s1",
+   "options": [
+    "Its molecules have weaker C–C bonds",
+    "Its molecules have a lower molar mass",
+    "Its molecules touch over a smaller area",
+    "Its molecules form fewer hydrogen bonds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Long molecules lie side by side like pencils. Balls touch at a point.",
+    "options": [
+     "Boiling does not break C–C bonds.",
+     "All three have the same formula and the same molar mass, 72.15 g/mol.",
+     "Right: so the dispersion forces between them are weaker.",
+     "None of the three forms hydrogen bonds."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-2",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a warm day at 30 °C, which of the three are gases at 1 atm?",
+   "stimulus": "hydrocarbons-s1",
+   "options": [
+    "Pentane and 2-methylbutane",
+    "2-Methylbutane and 2,2-dimethylpropane",
+    "2,2-Dimethylpropane alone",
+    "Pentane alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Above its boiling point a substance is a gas.",
+    "options": [
+     "Pentane boils at 36.1 °C, so it is still a liquid.",
+     "Right: both boil below 30 °C.",
+     "2-Methylbutane boils at 27.8 °C, which is below 30 °C too.",
+     "It has the highest boiling point of the three."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-3",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many liters of CO<sub>2</sub>, at 25 °C and 1.00 atm, does the burning of 1.00 g of any of the three give?",
+   "stimulus": "hydrocarbons-s1",
+   "why": {
+    "correct": "$\\frac{1.00}{72.15} = 0.01386\\ \\text{mol}$ gives 5 times as much CO<sub>2</sub>: 0.0693 mol. $V = \\frac{nRT}{P} = \\frac{0.0693 \\times 0.08206 \\times 298.15}{1.00} = 1.70\\ \\text{L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasV",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        {
+         "fn": "moles",
+         "args": [
+          1,
+          "C5H12"
+         ]
+        }
+       ]
+      },
+      298.15,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "gasV",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          1,
+          "C5H12"
+         ]
+        },
+        298.15,
+        1
+       ]
+      },
+      "why": "Each molecule holds 5 carbon atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-4",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is liquid 3?",
+   "stimulus": "hydrocarbons-s2",
+   "options": [
+    "A chain with a double bond",
+    "A chain with single bonds",
+    "A ring with one double bond",
+    "A ring with single bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each ring and each extra bond costs two hydrogen atoms.",
+    "options": [
+     "It would take up 1 mol of H<sub>2</sub>, as liquid 2 does.",
+     "Its formula would be C<sub>6</sub>H<sub>14</sub>.",
+     "Its formula would be C<sub>6</sub>H<sub>10</sub>.",
+     "Right: it lacks two H atoms compared with C<sub>6</sub>H<sub>14</sub>, but it has no double bond."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-5",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which structure fits liquid 4?",
+   "stimulus": "hydrocarbons-s2",
+   "options": [
+    "A ring with one double bond",
+    "A chain with a triple bond",
+    "Two rings that share an edge",
+    "A chain with one double bond"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A chain with two double bonds would fit as well.",
+    "options": [
+     "It has the right formula, but it would take up 1 mol of H<sub>2</sub>.",
+     "Right: four H atoms are missing, and it takes up 2 mol of H<sub>2</sub>.",
+     "It has the right formula, but it would take up no H<sub>2</sub>.",
+     "Its formula would be C<sub>6</sub>H<sub>12</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-6",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of H<sub>2</sub>, in grams, do 12.6 g of liquid 2 take up?",
+   "stimulus": "hydrocarbons-s2",
+   "why": {
+    "correct": "$\\frac{12.6}{84.16} = 0.150\\ \\text{mol}$. One H<sub>2</sub> for each molecule: $0.150 \\times 2.016 = 0.302\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        12.6,
+        "C6H12"
+       ]
+      },
+      2.016
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            12.6,
+            "C6H12"
+           ]
+          },
+          2.016
+         ]
+        }
+       ]
+      },
+      "why": "One double bond takes up one H<sub>2</sub>, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-7",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the best estimate for heptane, with 7 C atoms?",
+   "stimulus": "hydrocarbons-s3",
+   "options": [
+    "About 72 °C",
+    "About 126 °C",
+    "About 98 °C",
+    "About 150 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "69 → 98 → 126: steps of 29 and 28 degrees.",
+    "options": [
+     "One more carbon adds about 30 degrees here, not 3.",
+     "That is octane.",
+     "Right: a little above the midpoint of 69 and 126, because the steps get smaller.",
+     "That is close to nonane, with 9 C atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-8",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hydrogen atoms are in one molecule of decane?",
+   "stimulus": "hydrocarbons-s3",
+   "why": {
+    "correct": "An alkane without a ring is C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>: $2 \\times 10 + 2 = 22$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        10
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is for one double bond or one ring. The two ends of a chain each carry one H more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-9",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Camping gas is mostly propane or butane, and candles are made of alkanes with 20 to 40 C atoms. Why is one a gas and the other a solid?",
+   "stimulus": "hydrocarbons-s3",
+   "options": [
+    "Larger molecules are more polar",
+    "Larger molecules attract each other more strongly",
+    "Larger molecules have stronger C–H bonds",
+    "Larger molecules form hydrogen bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The trend in the table goes on.",
+    "options": [
+     "Alkanes of any size are practically nonpolar.",
+     "Right: more electrons and more surface mean stronger dispersion forces.",
+     "The bonds inside a molecule do not decide its state.",
+     "There is no H on N, O or F."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-10",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the name of CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>?",
+   "options": [
+    "3-Methylhexane",
+    "4-Methylhexane",
+    "2-Ethylpentane",
+    "Heptane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Longest chain, then the lowest number for the branch.",
+    "options": [
+     "Right: six carbons in the longest chain, and the branch is on the third from the nearer end.",
+     "Count from the end that is nearer to the branch.",
+     "The longest chain has six carbons, and it runs through that ethyl group.",
+     "It has 7 carbons, but they are not all in one chain."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-11",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many isomers have the formula C<sub>4</sub>H<sub>8</sub>? Count rings and cis and trans forms.",
+   "why": {
+    "correct": "Chains: 1-butene, cis-2-butene, trans-2-butene and 2-methylpropene. Rings: a square, and a triangle with one branch. That makes 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Those are the ones with a double bond. Rings fit the formula too."
+     },
+     {
+      "value": 5,
+      "why": "2-Butene has a cis and a trans form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-12",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can butane twist freely around its middle bond, while 2-butene cannot?",
+   "options": [
+    "A pi bond would have to break",
+    "A double bond is longer and gets in the way",
+    "The hydrogen atoms in 2-butene are larger",
+    "Butane is a gas, and gases move freely"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why 2-butene has cis and trans isomers and butane does not.",
+    "options": [
+     "Right: turning takes the two p orbitals out of line.",
+     "It is shorter than a single bond.",
+     "All hydrogen atoms have the same size.",
+     "2-Butene is a gas as well at room temperature."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-13",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Limonene, C<sub>10</sub>H<sub>16</sub> (136.2 g/mol), gives oranges their smell. A sample of 1.36 g takes up 3.20 g of Br<sub>2</sub> (159.8 g/mol). How many double bonds does a molecule have?",
+   "why": {
+    "correct": "$\\frac{1.36}{136.2} = 0.00999\\ \\text{mol}$ takes up $\\frac{3.20}{159.8} = 0.0200\\ \\text{mol}$ of bromine. One Br<sub>2</sub> for each double bond: 2. The formula lacks 6 H, so there is also one ring."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        3.2,
+        "Br2"
+       ]
+      },
+      {
+       "fn": "moles",
+       "args": [
+        1.36,
+        "C10H16"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Six H are missing, but one of the three pairs is due to a ring. Bromine counts the double bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-14",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Adding H<sub>2</sub> to a six-ring with one double bond releases 120 kJ/mol. Benzene, drawn with three double bonds, releases 208 kJ/mol when it takes up 3 H<sub>2</sub>. How much more stable, in kJ/mol, is benzene than a ring with three ordinary double bonds?",
+   "why": {
+    "correct": "Three ordinary double bonds would release $3 \\times 120 = 360\\ \\text{kJ/mol}$. Benzene releases 208, so it started $360 - 208 = 152\\ \\text{kJ/mol}$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        120
+       ]
+      },
+      208
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "Compare with three double bonds, 3 × 120, and not with one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-15",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about benzene, C<sub>6</sub>H<sub>6</sub>, are right? Select all that apply.",
+   "options": [
+    "It takes up H<sub>2</sub> as easily as an alkene does",
+    "All six C–C bonds have the same length",
+    "It is flat",
+    "It is an alkane in the shape of a ring",
+    "It has three short and three long C–C bonds"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The circle in the drawing stands for the six shared electrons.",
+    "options": [
+     "Not right: the ring is more stable, and it needs much harsher conditions.",
+     "Right: about 139 pm, between a single and a double bond.",
+     "Right: each carbon is sp2.",
+     "Not right: C<sub>6</sub>H<sub>12</sub> would be the ring with single bonds.",
+     "Not right: the electrons are spread evenly over the ring."
+    ]
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-16",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hydrocarbon has the formula C<sub>15</sub>H<sub>24</sub>. Each ring or pi bond takes away 2 H atoms from the alkane formula. Write the setup for the number of rings and pi bonds, then give the number.",
+   "why": {
+    "correct": "The alkane would have $2 \\times 15 + 2 = 32$ H. $\\frac{32 - 24}{2} = 4$."
+   },
+   "setup": {
+    "answer": "(2 * 15 + 2 - 24) / 2",
+    "mistakes": [
+     {
+      "expr": "(2 * 15 - 24) / 2",
+      "why": "An open alkane has 2<i>n</i> + 2 hydrogen atoms."
+     },
+     {
+      "expr": "2 * 15 + 2 - 24",
+      "why": "Each ring or pi bond takes away two H, so divide by 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             15
+            ]
+           },
+           2
+          ]
+         },
+         24
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gch-hydrocarbons-17",
+   "unit": "organic-materials",
+   "topic": "hydrocarbons",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare ethane, ethene and ethyne. Complete the statement.",
+   "why": {
+    "correct": "Single, double, triple: shorter and stronger."
+   },
+   "specific": {
+    "frame": "The C–C bond is shortest in ___. The bond angle in ethene is close to ___. The hybridization of carbon in ethyne is ___.",
+    "slots": {
+     "a": {
+      "label": "Shortest bond",
+      "options": [
+       "ethyne",
+       "ethane",
+       "ethene"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A single bond is the longest of the three.",
+       "2": "A triple bond is shorter still."
+      }
+     },
+     "b": {
+      "label": "Angle in ethene",
+      "options": [
+       "120°",
+       "109.5°",
+       "180°"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the angle in ethane.",
+       "2": "That is the angle in ethyne."
+      }
+     },
+     "c": {
+      "label": "Carbon in ethyne",
+      "options": [
+       "sp",
+       "sp²",
+       "sp³"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for ethene.",
+       "2": "That is for ethane."
+      }
+     }
+    },
+    "model": "The C–C bond is shortest in ethyne. The bond angle in ethene is close to 120°. The hybridization of carbon in ethyne is sp."
+   }
+  }
+ ]
+}

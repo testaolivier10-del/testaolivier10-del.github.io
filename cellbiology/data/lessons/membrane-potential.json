@@ -1,0 +1,72 @@
+{
+ "topic": "membrane-potential",
+ "hook": "The voltage across a cell membrane is only about 70 thousandths of a volt. But the membrane is only 5 nanometers thick. For its size, that is a field stronger than the one that makes lightning jump through air.",
+ "prereq": [
+  {
+   "q": "Which way does the sodium-potassium pump leave the K<sup>+</sup> gradient?",
+   "options": [
+    "High inside, low outside",
+    "Low inside, high outside",
+    "Equal on both sides"
+   ],
+   "correct": 0,
+   "why": "Two K+ come in on every turn.",
+   "review": "pumps-gradients"
+  },
+  {
+   "q": "What decides which ions pass through a channel?",
+   "options": [
+    "Its selectivity filter",
+    "The ATP it splits",
+    "The lipids next to it"
+   ],
+   "correct": 0,
+   "why": "A filter for K+ makes a membrane pass K+ and little else.",
+   "review": "transporters-channels"
+  }
+ ],
+ "figure": {
+  "figure": "membrane-potential-balance",
+  "caption": "A few ions leave, and the voltage they build stops the rest."
+ },
+ "chain": [
+  {
+   "cause": "Pumps keep K<sup>+</sup> high inside",
+   "effect": "K<sup>+</sup> has a push outward"
+  },
+  {
+   "cause": "K<sup>+</sup> channels are open at rest",
+   "effect": "a few K<sup>+</sup> leave and the inside turns negative"
+  },
+  {
+   "cause": "The negative inside pulls K<sup>+</sup> back",
+   "effect": "flow stops near the equilibrium potential of K<sup>+</sup>"
+  },
+  {
+   "cause": "Other channels open",
+   "effect": "the voltage moves toward the value for their ion"
+  }
+ ],
+ "ideas": [
+  "Membrane potential = inside minus outside. Say the temperature too.",
+  "At 37 °C: $E = \\frac{61.5}{z} \\log\\frac{c_{out}}{c_{in}}$ mV.",
+  "<b>Driving force</b> = membrane potential − equilibrium potential. For a positive ion, a positive value means outward flow.",
+  "The ion that crosses most easily has the most say.",
+  "A patch clamp finds the voltage of zero current, which tells you which ions pass."
+ ],
+ "misconception": {
+  "wrong": "The sodium-potassium pump makes most of the resting voltage directly, because it moves 3 charges out and 2 in.",
+  "right": "That adds only a few millivolts. Most of the voltage comes from K<sup>+</sup> leaving through open channels, down the gradient that the pump built."
+ },
+ "check": [
+  "cel-membrane-potential-1",
+  "cel-membrane-potential-2",
+  "cel-membrane-potential-4",
+  "cel-membrane-potential-6",
+  "cel-membrane-potential-7",
+  "cel-membrane-potential-8",
+  "cel-membrane-potential-9",
+  "cel-membrane-potential-14"
+ ],
+ "summary": "A gradient and a selective path make a voltage. Each ion has an equilibrium potential where voltage and gradient balance. A cell at rest sits near the value for K<sup>+</sup>, because K<sup>+</sup> channels are the ones that are open. Open other channels, and the voltage moves toward their ion."
+}

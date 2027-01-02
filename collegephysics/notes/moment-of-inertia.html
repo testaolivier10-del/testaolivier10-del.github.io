@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moment of inertia and… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Swing one leg from the hip, first with the knee locked and then with the knee folded. The folded leg moves more easily.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/moment-of-inertia.html">
+<meta property="og:title" content="Moment of inertia and… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Swing one leg from the hip, first with the knee locked and then with the knee folded. The folded leg moves more easily.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/moment-of-inertia.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/moment-of-inertia.html#reading",
+      "name": "Moment of inertia and angular acceleration",
+      "url": "https://levlprep.com/collegephysics/notes/moment-of-inertia.html",
+      "description": "Swing one leg from the hip, first with the knee locked and then with the knee folded. The folded leg moves more easily.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "moment of inertia and angular acceleration explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rotation",
+          "item": "https://levlprep.com/collegephysics/chapters/rotation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Moment of inertia and angular acceleration: notes",
+          "item": "https://levlprep.com/collegephysics/notes/moment-of-inertia.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="moment-of-inertia" data-unit="rotation">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rotation.html">Rotation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Moment of inertia and angular acceleration: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.3</p>
+<h1 class="deck bk-title" id="r3Title">Moment of inertia <span>and angular acceleration</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=moment-of-inertia">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/moment-of-inertia.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="moment-of-inertia">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/momentum.html"><span class="bk-toc-n">8</span>Momentum and collisions</a>
+    <a class="bk-toc-chap" href="../chapters/rotation.html"><span class="bk-toc-chap-n">9</span><span><b>Rotation</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="rotation"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="rotational-kinematics"><a href="rotational-kinematics.html"><span class="bk-toc-n">9.1</span>Angular motion</a></li><li data-toc-t="torque"><a href="torque.html"><span class="bk-toc-n">9.2</span>Torque</a></li><li class="current" data-toc-t="moment-of-inertia"><a href="#main" aria-current="page"><span class="bk-toc-n">9.3</span>Moment of inertia and angular acceleration</a><div class="bk-toc-onpage"><p>On this page</p><a href="#mass-and-where-it-is">Mass, and where it is</a><a href="#common-shapes">Common shapes</a><a href="#newton-s-second-law-for-rotation">Newton's second law for rotation</a><a href="#a-load-on-a-cord">A load on a cord</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="rotational-energy"><a href="rotational-energy.html"><span class="bk-toc-n">9.4</span>Rotational energy and rolling</a></li><li data-toc-t="angular-momentum"><a href="angular-momentum.html"><span class="bk-toc-n">9.5</span>Angular momentum</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/statics-elasticity.html"><span class="bk-toc-n">10</span>Balance and elasticity</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Swing one leg from the hip, first with the knee locked and then with the knee folded. The folded leg moves more easily. It has the same mass and the same muscles pull on it. But its mass is closer to the hip, and for turning, that is what counts.</p>
+
+<h2 id="mass-and-where-it-is">Mass, and where it is</h2>
+<p>Take a <b><span class="gl" tabindex="0" data-c="point-mass-rotation">point mass</span></b> <math class="cph-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> on a light arm at a distance <math class="cph-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> from an axis. Push it with a <a class="gl" href="../notes/force-inertia.html" data-c="force">force</a> <math class="cph-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math> along its circle. Then <math class="cph-m"><semantics><mrow><mi>F</mi><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><mi>m</mi><mi>r</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">F = ma_t = mr\alpha</annotation></semantics></math>. Multiply both sides by <math class="cph-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> to get the <a class="gl" href="../notes/torque.html" data-c="torque">torque</a>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>r</mi><mi>F</mi><mo>=</mo><mo stretchy="false">(</mo><mi>m</mi><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\tau = rF = (mr^2)\alpha</annotation></semantics></math></p>
+<p>The quantity <math class="cph-m"><semantics><mrow><mi>m</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">mr^2</annotation></semantics></math> stands where the mass stood in <math class="cph-m"><semantics><mrow><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">F = ma</annotation></semantics></math>. For an object made of many parts, add them up. The sum is the <b><span class="gl" tabindex="0" data-c="moment-of-inertia">moment of inertia</span></b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mi mathvariant="normal">Σ</mi><mi>m</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I = \Sigma m r^2</annotation></semantics></math></p>
+<p>Its unit is kg·m². The distance is squared, so mass far from the axis dominates. Two kilograms at 0.10 m count for 0.020 kg·m². Move them to 0.30 m and they count for 0.18 kg·m², nine times as much.</p>
+<figure id="fig-leg"  class="cph-figure"><div class="cph-figimg" data-fig="moment-of-inertia-leg"><img src="../figures/moment-of-inertia-leg.svg" alt="Two drawings of a leg that swings from the hip. In both, the thigh has a mass of 7.0 kilograms centered 0.18 meters from the hip. With the leg straight, the 3.5 kilograms of the lower leg are centered 0.60 meters from the hip. With the knee folded, they are 0.31 meters from it." width="640" height="442" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Folding the knee brings the lower leg closer to the hip. The moment of inertia falls from 1.49 to 0.56 kg·m². <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="common-shapes">Common shapes</h2>
+<p>For solid objects the sum has been worked out. You will be given these formulas or a table of them. What you need to know is how to read them.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Object of mass M</th><th>Axis</th><th>I</th></tr></thead>
+<tbody>
+<tr><th>Thin ring, radius R</th><td>Through the center, like an axle</td><td>MR²</td></tr>
+<tr><th>Solid disk or cylinder</th><td>Along its axle</td><td>½MR²</td></tr>
+<tr><th>Solid ball</th><td>Through the center</td><td>(2/5)MR²</td></tr>
+<tr><th>Thin hollow ball</th><td>Through the center</td><td>(2/3)MR²</td></tr>
+<tr><th>Thin rod, length L</th><td>Across it, at the center</td><td>(1/12)ML²</td></tr>
+<tr><th>Thin rod, length L</th><td>Across it, at one end</td><td>(1/3)ML²</td></tr>
+</tbody>
+</table></div>
+<p>The fraction tells you how far out the mass lies on average. The ring has all of it at the full radius, so its fraction is 1. The solid ball has much of it near the axis. The rod shows that one object has many moments of <a class="gl" href="../notes/force-inertia.html" data-c="inertia">inertia</a>, one for each axis.</p>
+<p>If an object has parts, add their moments of inertia about the same axis.</p>
+<p>Animals that run fast show the same pattern. The heavy muscles of a deer or a horse sit near the hip and the shoulder. Long, thin tendons carry their pull down to a light lower leg. The leg can be long, for a long stride, and still have a small moment of inertia, for a quick swing.</p>
+
+<h2 id="newton-s-second-law-for-rotation">Newton's second law for rotation</h2>
+<p><math class="cph-m" display="block"><semantics><mrow><mi mathvariant="normal">Σ</mi><mi>τ</mi><mo>=</mo><mi>I</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\Sigma\tau = I\alpha</annotation></semantics></math></p>
+<p>The <a class="gl" href="../notes/torque.html" data-c="net-torque">net torque</a> sets the <a class="gl" href="../notes/rotational-kinematics.html" data-c="angular-acceleration">angular acceleration</a>. The object's moment of inertia says how much of it you get. Every term must be taken about the same axis, and α must be in rad/s².</p>
+<div class="worked">
+<p><b>Worked problem: a spinning globe.</b> A hollow globe has a mass of 0.65 kg and a radius of 0.150 m. A child pulls along its equator with 1.2 N. Friction in the stand gives a torque of 0.030 N·m the other way. Find the angular <a class="gl" href="../notes/acceleration.html" data-c="acceleration">acceleration</a>.</p>
+<p><b>1. Moment of inertia.</b> <math class="cph-m"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \frac{2}{3}MR^2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo stretchy="false">(</mo><mn>0.65</mn><mtext> kg</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \frac{2}{3}(0.65\text{ kg})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>0.150</mn><mtext> m</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(0.150\text{ m})^2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.00975</mn><msup><mtext> kg·m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 0.00975\text{ kg·m}^2</annotation></semantics></math>.</p>
+<p><b>2. Net torque.</b> <math class="cph-m"><semantics><mrow><msub><mi>τ</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau_{net}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.150</mn><mtext> m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.150\text{ m})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>1.2</mn><mtext> N</mtext><mo stretchy="false">)</mo><mo>−</mo><mn>0.030</mn><mtext> N·m</mtext></mrow><annotation encoding="application/x-tex">(1.2\text{ N}) - 0.030\text{ N·m}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.150</mn><mtext> N·m</mtext></mrow><annotation encoding="application/x-tex">= 0.150\text{ N·m}</annotation></semantics></math>.</p>
+<p><b>3. Second law.</b> <math class="cph-m"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.150</mn><mtext> N·m</mtext></mrow><mrow><mn>0.00975</mn><msup><mtext> kg·m</mtext><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.150\text{ N·m}}{0.00975\text{ kg·m}^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>15.4</mn><msup><mtext> rad/s</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 15.4\text{ rad/s}^2</annotation></semantics></math>.</p>
+<p><b>4. After the pull ends.</b> Friction alone acts: <math class="cph-m"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.030</mn></mrow><mn>0.00975</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{-0.030}{0.00975}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3.1</mn><msup><mtext> rad/s</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= -3.1\text{ rad/s}^2</annotation></semantics></math>, so the globe slows gently.</p>
+</div>
+
+<h2 id="a-load-on-a-cord">A load on a cord</h2>
+<p>The method for a turning object is the one you know. Choose the object, draw the forces where they act, choose an axis and a positive direction, and write the second law. When something else moves with it, do this twice.</p>
+<p>In an earlier chapter, <a class="gl" href="../notes/tension-connected-objects.html" data-c="pulley">pulleys</a> were light and the <a class="gl" href="../notes/tension-connected-objects.html" data-c="tension">tension</a> was the same on both sides. A heavy drum or pulley needs a net torque to speed up, so the tension has to do extra work on it. Two objects move, so you need two laws and a link between them.</p>
+<figure id="fig-drum"  class="cph-figure"><div class="cph-figimg" data-fig="moment-of-inertia-drum"><img src="../figures/moment-of-inertia-drum.svg" alt="A bucket hangs from a cord that is wound on a drum. The weight of the bucket points down and is longer than the tension, which points up. The bucket accelerates down, and the drum gets an angular acceleration. The two are linked by a equals R alpha." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The weight beats the tension, so the bucket speeds up. The tension turns the drum. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<ol>
+<li><b>The load:</b> <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Σ</mi><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\Sigma F = ma</annotation></semantics></math>, with the direction of motion positive.</li>
+<li><b>The drum:</b> <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Σ</mi><mi>τ</mi><mo>=</mo><mi>I</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\Sigma\tau = I\alpha</annotation></semantics></math>, with the matching direction positive.</li>
+<li><b>The link:</b> <math class="cph-m"><semantics><mrow><mi>a</mi><mo>=</mo><mi>R</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">a = R\alpha</annotation></semantics></math>, because the cord does not slip.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: weighing a pulley by its motion.</b> A 0.400 kg <a class="gl" href="../notes/weight-normal-force.html" data-c="weight">weight</a> hangs from a cord wound on a wheel of radius 0.0500 m. Let go from rest, it falls 1.00 m in 1.60 s. Find the moment of inertia of the wheel. Ignore friction.</p>
+<p><b>1. Acceleration.</b> <math class="cph-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><msup><mi>t</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2\Delta y}{t^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1.00</mn><mtext> m</mtext><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1.60</mn><mtext> s</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2(1.00\text{ m})}{(1.60\text{ s})^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.781</mn><msup><mtext> m/s</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 0.781\text{ m/s}^2</annotation></semantics></math>.</p>
+<p><b>2. The load.</b> <math class="cph-m"><semantics><mrow><msub><mi>F</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">F_T</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>m</mi><mo stretchy="false">(</mo><mi>g</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= m(g - a)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.400</mn><mtext> kg</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.400\text{ kg})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>9.80</mn><mo>−</mo><mn>0.781</mn><mo stretchy="false">)</mo><msup><mtext> m/s</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(9.80 - 0.781)\text{ m/s}^2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>3.61</mn><mtext> N</mtext></mrow><annotation encoding="application/x-tex">= 3.61\text{ N}</annotation></semantics></math>.</p>
+<p><b>3. The wheel.</b> <math class="cph-m"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>a</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{a}{R}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.781</mn><msup><mtext> m/s</mtext><mn>2</mn></msup></mrow><mrow><mn>0.0500</mn><mtext> m</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.781\text{ m/s}^2}{0.0500\text{ m}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>15.6</mn><msup><mtext> rad/s</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 15.6\text{ rad/s}^2</annotation></semantics></math>, and <math class="cph-m"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>R</mi><msub><mi>F</mi><mi>T</mi></msub><mo>=</mo><mn>0.180</mn><mtext> N·m</mtext></mrow><annotation encoding="application/x-tex">\tau = RF_T = 0.180\text{ N·m}</annotation></semantics></math>.</p>
+<p><b>4. Result.</b> <math class="cph-m"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>τ</mi><mi>α</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\tau}{\alpha}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.180</mn><mtext> N·m</mtext></mrow><mrow><mn>15.6</mn><msup><mtext> rad/s</mtext><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.180\text{ N·m}}{15.6\text{ rad/s}^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.0115</mn><msup><mtext> kg·m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 0.0115\text{ kg·m}^2</annotation></semantics></math>.</p>
+</div>
+<p>A method like this works for things that have no formula, such as an artificial leg or a tennis racket.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to square the distance.</b></li>
+<li><b>Measuring r from the wrong place.</b> It runs from the axis to the mass, not from the end of the object.</li>
+<li><b>Setting the tension equal to the weight</b> while the load accelerates.</li>
+<li><b>Using <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Σ</mi><mi>τ</mi><mo>=</mo><mi>I</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\Sigma\tau = I\alpha</annotation></semantics></math> with two different axes</b> for the torque and for I.</li>
+<li><b>Taking the formula of a disk for a ring.</b> Ask where the mass is.</li>
+<li><b>Expecting mass to cancel.</b> With one torque on two disks of the same size, the heavier disk speeds up more slowly.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:moment-of-inertia">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="torque.html"><span>&larr; Previous topic</span><b>Torque</b></a><a class="tb-chapter-link next" href="rotational-energy.html"><span>Next topic &rarr;</span><b>Rotational energy and rolling</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/moment-of-inertia.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:moment-of-inertia">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

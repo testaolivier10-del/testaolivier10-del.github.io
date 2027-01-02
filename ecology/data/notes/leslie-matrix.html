@@ -1,0 +1,55 @@
+<p>For a long time, the main way to help loggerhead turtles was to guard their nests. In 1987 Deborah Crouse, Larry Crowder and Hal Caswell put the known survival and birth rates of loggerheads into a table. The model declined by about 5% a year. When they let every egg and hatchling live through its first year, it still declined. When they raised the yearly survival of large juveniles from 0.68 to 0.77, the decline stopped.</p>
+
+<h2>A table that moves a population one step</h2>
+<p>You know from age structure how to find next year's classes. The young come from the births of all older classes. Every other class comes from the survivors of the class before. A <b>Leslie matrix</b> writes these rates in a square. Columns say where individuals come <i>from</i>. Rows say where they go <i>to</i>.</p>
+<figure id="fig-cycle" data-fig="leslie-matrix-life-cycle"><figcaption>An invented game bird. The arrow from class 1 to class 2 has 0.6, so 0.6 stands in the column "from 1" and the row "to 2".</figcaption></figure>
+<ul>
+<li><b>Top row:</b> daughters that each female adds to class 0 by the next count.</li>
+<li><b>Just below the diagonal:</b> the chance of living to the next class.</li>
+<li><b>Lower right corner:</b> used when the last class is "this age and older", so that its members can stay.</li>
+</ul>
+<p>One detail differs between books. If you count just before breeding, the daughters in the top row must also have lived through their first year. If you count just after, the mothers must have lived until they bred. The rates in this topic have that built in already.</p>
+<div class="worked">
+<p><b>Worked problem: one year ahead.</b> Use the matrix in the figure. There are 60, 20 and 10 females in classes 0, 1 and 2 and older. What will the next count show?</p>
+<p><b>1. Class 0, top row:</b> 0 × 60 + 1 × 20 + 3 × 10 = 50.</p>
+<p><b>2. Class 1, second row:</b> 0.5 × 60 = 30.</p>
+<p><b>3. Class 2 and older, third row:</b> 0.6 × 20 + 0.5 × 10 = 12 + 5 = 17.</p>
+<p><b>4. Total:</b> 50 + 30 + 17 = 97, up from 90. For this year λ = 97/90 = 1.08.</p>
+<p><b>5. Another year:</b> use 50, 30 and 17. Class 0 = 30 + 51 = 81, class 1 = 25, and class 2 and older = 18 + 8.5 = 26.5. The total is 132.5, so λ = 1.37.</p>
+</div>
+
+<h2>Where the present rates lead</h2>
+<p>Using the same matrix again and again is a <b>population projection</b>. At first the yearly λ jumps about, because the starting ages are uneven. Then the shares become stable and λ settles. For this bird it settles at 1.28. Any starting numbers end at the same λ and the same shares. The matrix decides, not the start.</p>
+<figure id="fig-settle" data-fig="leslie-matrix-lines-settle"><figcaption>Twelve steps with the matrix above. On a log scale, parallel straight lines mean equal growth.</figcaption></figure>
+<p>In mathematics the final λ is called the dominant eigenvalue of the matrix, and a computer finds it at once. You can always get close by projecting for many steps and dividing the last total by the one before.</p>
+<p>A projection is a "what if": what if these rates went on? It does not include crowding or bad years.</p>
+
+<h2>Stages in place of ages</h2>
+<p>Age is not always known, and size may matter more. A <b>stage-based matrix</b> uses stages such as seed, seedling and tree. An individual can stay in a stage for years, so there are numbers on the diagonal too. The turtle model had seven stages.</p>
+<div class="worked">
+<p><b>Worked problem: find λ for two stages.</b> A shrub has seedlings and adults. A seedling becomes an adult with a chance of 0.2 or dies. 90% of adults live each year, and each adult adds 0.5 seedlings. Is the shrub growing?</p>
+<p><b>1. Matrix:</b> top row 0 and 0.5. Second row 0.2 and 0.9.</p>
+<p><b>2. Equation:</b> with stable shares, seedlings × λ = 0.5 × adults, and adults × λ = 0.2 × seedlings + 0.9 × adults. Put the first into the second: λ² − 0.9λ − 0.1 = 0.</p>
+<p><b>3. Solve:</b> $\lambda = \frac{0.9 + \sqrt{0.81 + 0.40}}{2} = \frac{0.9 + 1.1}{2} = 1.00$.</p>
+<p><b>4. Read it:</b> the shrub just holds. Any loss of adults would start a decline.</p>
+</div>
+
+<h2>Which rate matters most?</h2>
+<p>Raise one rate by a small percent, find λ again, and compare. The percent change in λ for a 1% change in a rate is its <b>elasticity</b>. (Sensitivity is a relative: the change in λ for a small change of the rate itself, not a percent.)</p>
+<table class="compare">
+<thead><tr><th>Life</th><th>λ usually responds most to</th></tr></thead>
+<tbody>
+<tr><th>Long, late breeding, few young a year (turtles, whales, albatrosses)</th><td>Survival of adults and older juveniles</td></tr>
+<tr><th>Short, early breeding, many young (voles, annual weeds)</th><td>Births and survival of the young</td></tr>
+</tbody>
+</table>
+<p>The reason is <b>reproductive value</b>: what an individual of a given age can still add to the future, compared with a newborn. It is low at birth, because most newborns never breed. It peaks near the age of first breeding, and it falls in old age. Losing a turtle that is about to breed costs far more than losing an egg.</p>
+<p>The turtle result had consequences. Many large juveniles and adults were drowning in shrimp nets. The United States went on to require turtle excluder devices, openings that let turtles out of the net.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing rows and columns.</b> Column = from. Row = to.</li>
+<li><b>Reading one early step as the λ of the matrix.</b> Wait until it is steady.</li>
+<li><b>Calling a projection a forecast.</b> Rates change.</li>
+<li><b>Guarding the stage with the most deaths by reflex.</b> Look at what moves λ.</li>
+</ul>

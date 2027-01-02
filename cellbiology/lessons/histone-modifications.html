@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>…modifications — Cell and Molecular Biology | LevlPrep</title>
+<meta name="description" content="Enzymes write and erase small marks on histone tails. Acetyl groups remove charge, loosen the hold on DNA and bring in proteins with bromodomains.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/lessons/histone-modifications.html">
+<meta property="og:title" content="…modifications — Cell and Molecular Biology | LevlPrep">
+<meta property="og:description" content="Enzymes write and erase small marks on histone tails. Acetyl groups remove charge, loosen the hold on DNA and bring in proteins with bromodomains.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/lessons/histone-modifications.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/lessons/histone-modifications.html#lesson",
+      "name": "Histone modifications",
+      "url": "https://levlprep.com/cellbiology/lessons/histone-modifications.html",
+      "description": "Enzymes write and erase small marks on histone tails. Acetyl groups remove charge, loosen the hold on DNA and bring in proteins with bromodomains.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".cel-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "histone tail"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "histone acetylation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "histone acetyltransferase"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "histone deacetylase"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "histone methylation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "bromodomain"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "HP1"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chromosomes and chromatin",
+          "item": "https://levlprep.com/cellbiology/chapters/chromosomes-chromatin.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Histone modifications",
+          "item": "https://levlprep.com/cellbiology/lessons/histone-modifications.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="histone-modifications" data-unit="chromosomes-chromatin">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="cellbiology">
+<section class="band short r3-lband" aria-label="Cell and Molecular Biology: Learn"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/chromosomes-chromatin.html">Chromosomes and chromatin</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Histone modifications</span></nav>
+<p class="issue">Cell and Molecular Biology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="cellbiology">
+<button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail cel-nav-ref" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="cel-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 88 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-and-methods"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Cells and how we study them</span><span class="tb-toc-count" data-toc-ch="cells-and-methods">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecules-of-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">The molecules cells are made of</span><span class="tb-toc-count" data-toc-ch="molecules-of-cells">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#chromosomes-chromatin"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Chromosomes and chromatin</span><span class="tb-toc-count" data-toc-ch="chromosomes-chromatin">0/4</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/nucleosomes.html" data-toc-t="nucleosomes"><span class="tb-toc-tick"></span>Nucleosomes and packing</a><a class="tb-toc-topic" href="../lessons/chromatin-states.html" data-toc-t="chromatin-states"><span class="tb-toc-tick"></span>Euchromatin and heterochromatin</a><a class="tb-toc-topic on" href="../lessons/histone-modifications.html" data-toc-t="histone-modifications" aria-current="page"><span class="tb-toc-tick"></span>Histone modifications</a><a class="tb-toc-topic" href="../lessons/genome-organization.html" data-toc-t="genome-organization"><span class="tb-toc-tick"></span>What is in a genome</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-replication-repair"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">DNA replication and repair</span><span class="tb-toc-count" data-toc-ch="dna-replication-repair">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transcription-rna"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Transcription and RNA processing</span><span class="tb-toc-count" data-toc-ch="transcription-rna">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#translation-proteins"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Translation and the life of a protein</span><span class="tb-toc-count" data-toc-ch="translation-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-genes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling gene expression</span><span class="tb-toc-count" data-toc-ch="controlling-genes">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-techniques"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Molecular biology techniques</span><span class="tb-toc-count" data-toc-ch="molecular-techniques">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Membranes and transport</span><span class="tb-toc-count" data-toc-ch="membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-sorting"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Compartments and protein sorting</span><span class="tb-toc-count" data-toc-ch="protein-sorting">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vesicle-traffic"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Vesicle traffic</span><span class="tb-toc-count" data-toc-ch="vesicle-traffic">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#energy-organelles"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Mitochondria and chloroplasts</span><span class="tb-toc-count" data-toc-ch="energy-organelles">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytoskeleton"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">The cytoskeleton and movement</span><span class="tb-toc-count" data-toc-ch="cytoskeleton">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-signaling"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Cell signaling</span><span class="tb-toc-count" data-toc-ch="cell-signaling">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-division-death"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">The cell cycle, division and death</span><span class="tb-toc-count" data-toc-ch="cell-division-death">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-in-tissues"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Cells in tissues and cancer</span><span class="tb-toc-count" data-toc-ch="cells-in-tissues">0/5</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="cel-ls cx-ls cel-stepped" data-course="cellbiology" data-next-title="What is in a genome" data-next-unit="chromosomes-chromatin">
+  <main id="main" class="cel-ls-main cel-lesson ls-main">
+  <header class="cel-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.3</div>
+    <h1>Histone modifications</h1>
+    <p class="lede">Enzymes write and erase small marks on histone tails.</p>
+    <p class="cel-tags cel-nav-ref"><span class="cel-tag">Explain a concept</span><span class="cel-tag">Interpret an experiment</span></p>
+  </header>
+  <aside class="cel-ls-rail cel-nav-ref" aria-label="Lesson parts">
+    <p class="cel-ls-k cx-ls-k">Chapter 3 · Chromosomes and chromatin</p>
+    <p class="cel-ls-links"><a href="../chapters/chromosomes-chromatin.html">&larr; Back to the chapter</a><a href="../notes/histone-modifications.html">Read the notes</a></p>
+    <div class="cel-ls-prog cx-ls-prog"><div class="cel-ls-track"><div class="cel-ls-fill"></div></div><span class="cel-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="cel-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="cel-ls-card">
+  <section class="cel-part cel-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="cel-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="cel-step-body cel-hook">A <a class="gl" href="../notes/nucleosomes.html" data-c="histone">histone</a> carries notes. Small chemical groups on its tail tell the cell whether the DNA around it should be open or packed. In 1996 one of the first enzymes found to write such a note turned out to be a protein already known for turning genes on.</div>
+  </section>
+  <section class="cel-part cel-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="cel-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Earlier topics"><ul class="cel-links"><li><a href="../notes/nucleosomes.html">Nucleosomes and packing</a></li><li><a href="../notes/chromatin-states.html">Euchromatin and heterochromatin</a></li></ul></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="cel-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="cel-step-body"><div class="cel-qs" data-set="prereq"><div class="cel-q" data-qid="histone-modifications-pre-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> What pulls DNA and histones together?</p><ol class="cel-opts"><li>Positive side chains and negative phosphates</li><li>Hydrogen bonds between bases and histones</li><li>Covalent bonds to the sugars</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>So a change in the charge of a histone changes its grip.</p><ul><li><b>Correct:</b> Positive side chains and negative phosphates: </li><li>Hydrogen bonds between bases and histones: </li><li>Covalent bonds to the sugars: </li></ul></details></div><div class="cel-q" data-qid="histone-modifications-pre-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> What does a kinase do to a protein?</p><ol class="cel-opts"><li>It adds a phosphate group</li><li>It cuts it</li><li>It folds it</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Histones are marked in the same spirit: an enzyme adds a small group, and another removes it.</p><ul><li><b>Correct:</b> It adds a phosphate group: </li><li>It cuts it: </li><li>It folds it: </li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="figure" aria-labelledby="h-figure">
+    <p class="cel-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="cel-step-body"><figure class="cel-figure cel-lesson-fig"><div class="cel-figimg" data-fig="histone-modifications-tail"><img src="../figures/histone-modifications-tail.svg" alt="A nucleosome with one flexible histone tail reaching out past the DNA. Two of its three lysines carry an acetyl group. Three labels: the enzyme HAT adds acetyl and is the writer, HDAC removes it and is the eraser, and a bromodomain binds it and is the reader. A bare lysine has a positive charge, and an acetylated one has none." width="640" height="403" loading="lazy" decoding="async"></div><figcaption>Writers add a mark, erasers remove it, and readers bind it. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="cel-part cel-step" id="chain" aria-labelledby="h-chain">
+    <p class="cel-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="cel-step-body"><ol class="cel-chain"><li><span class="cel-cause">A <span class="gl" tabindex="0" data-c="histone-acetyltransferase">HAT</span> adds acetyl groups to a <span class="gl" tabindex="0" data-c="histone-tail">histone tail</span></span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">the lysines lose their positive charge</span></li><li><span class="cel-cause">The tail holds DNA less tightly</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect"><a class="gl" href="../notes/nucleosomes.html" data-c="chromatin">chromatin</a> opens</span></li><li><span class="cel-cause">Proteins with bromodomains bind the acetyl groups</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">more helpers arrive and the gene is read</span></li><li><span class="cel-cause">An <span class="gl" tabindex="0" data-c="histone-deacetylase">HDAC</span> removes the acetyl groups</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">the region can close again</span></li></ol></div>
+  </section>
+  <section class="cel-part cel-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="cel-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="cel-step-body"><ul class="cel-ideas"><li><b>Writers</b> add marks, <b>erasers</b> remove them, <b>readers</b> bind them.</li><li><b>Acetylation</b> makes a lysine neutral and goes with active genes.</li><li><b>Methylation</b> keeps the charge. Three methyl groups on K9 of H3 go with silence. Three on K4 go with the start of active genes.</li><li><b><span class="gl" tabindex="0" data-c="hp1">HP1</span></b> reads K9 methylation and brings its writer along, so the mark can spread.</li><li>H3K9me3 is short for: histone H3, lysine (K) 9, three methyl groups.</li></ul></div>
+  </section>
+  <section class="cel-part cel-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="cel-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="cel-step-body cel-misconception"><p class="cel-wrong"><b>The wrong idea:</b> Methyl groups on histones silence genes.</p><p class="cel-right"><b>What actually happens:</b> It depends on which lysine carries them. The position decides which reader protein binds.</p></div>
+  </section>
+  <section class="cel-part cel-step" id="check" aria-labelledby="h-check">
+    <p class="cel-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="cel-step-body"><p class="cel-hint">Anything you miss goes into your review queue.</p><div class="cel-qs" data-set="check"><div class="cel-set"><section class="cel-stim" data-stim="histone-modifications-s1" aria-labelledby="stim-histone-modifications-s1"><p class="cel-stim-k">Data</p><h3 id="stim-histone-modifications-s1">Fishing with histone tails</h3><div class="cel-stim-text">Short copies of the H3 tail were fixed to beads. The beads were mixed with all the proteins from a nucleus, washed, and tested for two of them: HP1 and protein B, which has a bromodomain. K9 is the ninth amino acid, a lysine. In the scrambled tail the same amino acids come in a different order.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Proteins held by each tail (invented data for practice)"><table class="cel-data"><caption>Proteins held by each tail (invented data for practice)</caption><thead><tr><th scope="col">Tail on the beads</th><th scope="col">HP1 held (% of input)</th><th scope="col">Protein B held (% of input)</th></tr></thead><tbody><tr><th scope="row">H3, no marks</th><td>2</td><td>3</td></tr><tr><th scope="row">H3, K9 with three methyl groups</th><td>58</td><td>3</td></tr><tr><th scope="row">H3, K9 with an acetyl group</th><td>2</td><td>46</td></tr><tr><th scope="row">Scrambled H3, one lysine with three methyl groups</th><td>4</td><td>3</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-histone-modifications-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> Which protein reads an acetyl group on the H3 tail?</p><ol class="cel-opts"><li>HP1</li><li>Protein B</li><li>Both</li><li>Neither</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>A bromodomain fits acetylated lysine.</p><ul><li>HP1: It holds the tail with three methyl groups.</li><li><b>Correct:</b> Protein B: Right: it is held well by the acetylated tail and hardly by the others.</li><li>Both: HP1 is held no better by the acetylated tail than by a bare one.</li><li>Neither: 46% of protein B stays on the acetylated tail, against 3% on a bare one.</li></ul></details></div><div class="cel-q" data-qid="cel-histone-modifications-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> What does the scrambled tail show?</p><ol class="cel-opts"><li>That HP1 needs an acetyl group as well as three methyl groups</li><li>That the beads hold back HP1 whatever is fixed to them</li><li>That HP1 needs the right amino acids around the mark</li><li>That HP1 binds the bead directly when the tail is out of order</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Readers recognize a mark in its place. That is how the same group can mean different things at different lysines.</p><ul><li>That HP1 needs an acetyl group as well as three methyl groups: No tail here carried both, so the test does not address it.</li><li>That the beads hold back HP1 whatever is fixed to them: Then all four samples would hold it.</li><li><b>Correct:</b> That HP1 needs the right amino acids around the mark: Right: three methyl groups in the wrong surroundings hold only 4%.</li><li>That HP1 binds the bead directly when the tail is out of order: It binds at 4%, about the same as background.</li></ul></details></div><div class="cel-q" data-qid="cel-histone-modifications-3"><p class="cel-q-stem"><span class="cel-q-n">3.</span> How many times better is HP1 held by the tail with three methyl groups on K9 than by the tail with no marks?</p><p class="cel-small">Type a number, then its unit (times).</p><details class="cel-q-key"><summary>Show the answer</summary><p><math class="cel-m"><semantics><mrow><mfrac><mn>58</mn><mn>2</mn></mfrac><mo>=</mo><mn>29</mn></mrow><annotation encoding="application/x-tex">\frac{58}{2} = 29</annotation></semantics></math> times.</p><ul><li>Answer: 29 times</li></ul></details></div></div><div class="cel-set"><section class="cel-stim" data-stim="histone-modifications-s2" aria-labelledby="stim-histone-modifications-s2"><p class="cel-stim-k">Data</p><h3 id="stim-histone-modifications-s2">Is the enzyme or its activity needed?</h3><div class="cel-stim-text">A yeast gene is turned on by adding copper. Researchers replaced a histone acetyltransferase (HAT) with altered forms, then measured three things after copper was added.</div><div class="table-wrap" tabindex="0" role="region" aria-label="A gene turned on by copper (invented data for practice)"><table class="cel-data"><caption>A gene turned on by copper (invented data for practice)</caption><thead><tr><th scope="col">HAT in the cell</th><th scope="col">HAT protein (%)</th><th scope="col">Acetyl on H3 at the gene (%)</th><th scope="col">RNA from the gene (%)</th></tr></thead><tbody><tr><th scope="row">Usual form</th><td>100</td><td>100</td><td>100</td></tr><tr><th scope="row">None</th><td>0</td><td>7</td><td>9</td></tr><tr><th scope="row">One amino acid changed in the active site</th><td>104</td><td>6</td><td>11</td></tr><tr><th scope="row">One amino acid changed far from the active site</th><td>97</td><td>95</td><td>98</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-histone-modifications-5"><p class="cel-q-stem"><span class="cel-q-n">4.</span> Which row shows that the HAT must do its reaction, and not just be there?</p><ol class="cel-opts"><li>The row with no HAT</li><li>The row with a changed active site</li><li>The row with a change far from the active site</li><li>The row with the usual form</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>An enzyme can also act as a building block that others hold on to. A form that is present but inactive tells the two roles apart.</p><ul><li>The row with no HAT: It shows that the protein is needed, but not whether its reaction is.</li><li><b>Correct:</b> The row with a changed active site: Right: the protein is there in full, but the mark and the RNA are both low.</li><li>The row with a change far from the active site: This one shows that a change to the protein does not always break it.</li><li>The row with the usual form: It is the reference that the others are compared with.</li></ul></details></div><div class="cel-q" data-qid="cel-histone-modifications-6"><p class="cel-q-stem"><span class="cel-q-n">5.</span> What is the job of the row with the change far from the active site?</p><ol class="cel-opts"><li>To show that not every change in the protein causes the loss</li><li>To show how much RNA the gene makes before copper is added</li><li>To show that acetyl groups can be added without an enzyme</li><li>To show that the gene needs more than one HAT before it is turned on</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>It is a control for the act of changing the protein.</p><ul><li><b>Correct:</b> To show that not every change in the protein causes the loss: Right: this change is harmless, so the loss is tied to the active site.</li><li>To show how much RNA the gene makes before copper is added: No row was measured without copper.</li><li>To show that acetyl groups can be added without an enzyme: This form of the enzyme still works.</li><li>To show that the gene needs more than one HAT before it is turned on: One HAT was changed at a time, so the rows do not test that.</li></ul></details></div><div class="cel-q" data-qid="cel-histone-modifications-7"><p class="cel-q-stem"><span class="cel-q-n">6.</span> A classmate says: "Acetyl groups cause the RNA to be made." What would strengthen that claim most?</p><ol class="cel-opts"><li>Measuring the RNA again in the strain with no HAT</li><li>Showing that acetyl and RNA are both high at many other genes</li><li>Changing the lysines of H3 so they cannot be acetylated, with the HAT intact</li><li>Adding twice as much copper to the usual strain</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>The enzyme might work through some other protein. Changing the place where the mark goes is a more direct test.</p><ul><li>Measuring the RNA again in the strain with no HAT: That repeats a result you have.</li><li>Showing that acetyl and RNA are both high at many other genes: That is again a link, and it could run in either direction.</li><li><b>Correct:</b> Changing the lysines of H3 so they cannot be acetylated, with the HAT intact: Right: HATs act on other proteins too. This tests the histone mark itself.</li><li>Adding twice as much copper to the usual strain: That tests the signal, not the mark.</li></ul></details></div></div><div class="cel-q" data-qid="cel-histone-modifications-11"><p class="cel-q-stem"><span class="cel-q-n">7.</span> What does adding an acetyl group do to a lysine in a histone tail?</p><ol class="cel-opts"><li>It removes its positive charge</li><li>It adds a second positive charge</li><li>It gives it a negative charge</li><li>It cuts the tail at that lysine</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Acetylated lysine is neutral.</p><ul><li><b>Correct:</b> It removes its positive charge: Right: so the tail holds the negative DNA less tightly.</li><li>It adds a second positive charge: The nitrogen loses its charge.</li><li>It gives it a negative charge: That is what a phosphate group does.</li><li>It cuts the tail at that lysine: The chain stays whole. Marks sit on side chains.</li></ul></details></div><div class="cel-q" data-qid="cel-histone-modifications-15"><p class="cel-q-stem"><span class="cel-q-n">8.</span> A drug blocks histone deacetylases. HATs go on working. What happens over the next hours?</p><ol class="cel-opts"><li>Acetyl groups disappear from the histones</li><li>Nothing changes, because the HATs are not affected</li><li>Methyl groups build up in place of the acetyl groups</li><li>Acetyl groups build up, and some silent genes become active</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Marks turn over. Blocking the eraser raises the mark, much as plugging a drain raises the water.</p><ul><li>Acetyl groups disappear from the histones: That would happen if the HATs were blocked.</li><li>Nothing changes, because the HATs are not affected: The level of a mark depends on adding and removing. One of the two has stopped.</li><li>Methyl groups build up in place of the acetyl groups: A lysine that keeps its acetyl group has no room for methyl groups.</li><li><b>Correct:</b> Acetyl groups build up, and some silent genes become active: Right: the mark is still added and no longer removed.</li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="summary" aria-labelledby="h-summary">
+    <p class="cel-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="cel-step-body">Enzymes write and erase small marks on histone tails. Acetyl groups remove charge, loosen the hold on DNA and bring in proteins with bromodomains. Methyl groups keep the charge and work through their readers, such as HP1 at K9 of H3.</div>
+  </section>
+  <section class="cel-part cel-step" id="next" aria-labelledby="h-next">
+    <p class="cel-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="genome-organization.html">What is in a genome &rarr;</a></p></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="connections" aria-labelledby="h-connections">
+    <p class="cel-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="cel-step-body"><ul class="cel-links cel-nav-ref"><li><a href="../notes/nucleosomes.html">Back: Nucleosomes and packing (3.1)</a></li><li><a href="../notes/chromatin-states.html">Back: Euchromatin and heterochromatin (3.2)</a></li><li><a href="genome-organization.html">Next: What is in a genome (3.4)</a></li></ul></div>
+  </section>
+    <div class="cel-ls-actions cel-nav-ref"><button type="button" class="cel-ls-back">&larr; Previous</button><button type="button" class="cel-ls-go">Continue &rarr;</button><a class="cel-ls-go" hidden href="genome-organization.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.cel-ls'),p=s&&s.querySelectorAll('.cel-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.cel-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('cellbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="lesson:histone-modifications">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="cel-page-data">{"topic":"histone-modifications","unit":"chromosomes-chromatin","free":false,"prereq":[{"id":"histone-modifications-pre-1","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","q":"What pulls DNA and histones together?","options":["Positive side chains and negative phosphates","Hydrogen bonds between bases and histones","Covalent bonds to the sugars"],"correct":0,"why":{"correct":"So a change in the charge of a histone changes its grip.","options":["","",""]},"reviewHref":"../notes/nucleosomes.html","reviewTitle":"Nucleosomes and packing"},{"id":"histone-modifications-pre-2","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","q":"What does a kinase do to a protein?","options":["It adds a phosphate group","It cuts it","It folds it"],"correct":0,"why":{"correct":"Histones are marked in the same spirit: an enzyme adds a small group, and another removes it.","options":["","",""]},"reviewHref":"../notes/protein-regulation.html","reviewTitle":"Switches: phosphorylation, GTP and allostery"}],"check":[{"id":"cel-histone-modifications-1","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"5","level":"apply","diff":1,"stimulus":"histone-modifications-s1","q":"Which protein reads an acetyl group on the H3 tail?","options":["HP1","Protein B","Both","Neither"],"correct":1,"why":{"correct":"A bromodomain fits acetylated lysine.","options":["It holds the tail with three methyl groups.","Right: it is held well by the acetylated tail and hardly by the others.","HP1 is held no better by the acetylated tail than by a bare one.","46% of protein B stays on the acetylated tail, against 3% on a bare one."]}},{"id":"cel-histone-modifications-2","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"5","level":"analyze","diff":2,"stimulus":"histone-modifications-s1","q":"What does the scrambled tail show?","options":["That HP1 needs an acetyl group as well as three methyl groups","That the beads hold back HP1 whatever is fixed to them","That HP1 needs the right amino acids around the mark","That HP1 binds the bead directly when the tail is out of order"],"correct":2,"why":{"correct":"Readers recognize a mark in its place. That is how the same group can mean different things at different lysines.","options":["No tail here carried both, so the test does not address it.","Then all four samples would hold it.","Right: three methyl groups in the wrong surroundings hold only 4%.","It binds at 4%, about the same as background."]}},{"id":"cel-histone-modifications-3","type":"numeric","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"5","level":"apply","diff":2,"stimulus":"histone-modifications-s1","q":"How many times better is HP1 held by the tail with three methyl groups on K9 than by the tail with no marks?","numeric":{"from":{"fn":"fold","args":[58,2]},"prob":false,"unit":"times","askUnit":false,"tol":0.4,"mistakes":[{"value":56,"why":"That is the difference. A ratio tells you how many times better."}],"answer":29},"why":{"correct":"\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>58\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>29\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{58}{2} = 29\u003c/annotation>\u003c/semantics>\u003c/math> times."}},{"id":"cel-histone-modifications-5","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"5","level":"analyze","diff":2,"stimulus":"histone-modifications-s2","q":"Which row shows that the HAT must do its reaction, and not just be there?","options":["The row with no HAT","The row with a changed active site","The row with a change far from the active site","The row with the usual form"],"correct":1,"why":{"correct":"An enzyme can also act as a building block that others hold on to. A form that is present but inactive tells the two roles apart.","options":["It shows that the protein is needed, but not whether its reaction is.","Right: the protein is there in full, but the mark and the RNA are both low.","This one shows that a change to the protein does not always break it.","It is the reference that the others are compared with."]}},{"id":"cel-histone-modifications-6","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"5","level":"apply","diff":2,"stimulus":"histone-modifications-s2","q":"What is the job of the row with the change far from the active site?","options":["To show that not every change in the protein causes the loss","To show how much RNA the gene makes before copper is added","To show that acetyl groups can be added without an enzyme","To show that the gene needs more than one HAT before it is turned on"],"correct":0,"why":{"correct":"It is a control for the act of changing the protein.","options":["Right: this change is harmless, so the loss is tied to the active site.","No row was measured without copper.","This form of the enzyme still works.","One HAT was changed at a time, so the rows do not test that."]}},{"id":"cel-histone-modifications-7","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"5","level":"analyze","diff":3,"stimulus":"histone-modifications-s2","q":"A classmate says: \"Acetyl groups cause the RNA to be made.\" What would strengthen that claim most?","options":["Measuring the RNA again in the strain with no HAT","Showing that acetyl and RNA are both high at many other genes","Changing the lysines of H3 so they cannot be acetylated, with the HAT intact","Adding twice as much copper to the usual strain"],"correct":2,"why":{"correct":"The enzyme might work through some other protein. Changing the place where the mark goes is a more direct test.","options":["That repeats a result you have.","That is again a link, and it could run in either direction.","Right: HATs act on other proteins too. This tests the histone mark itself.","That tests the signal, not the mark."]}},{"id":"cel-histone-modifications-11","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"2","level":"recall","diff":1,"q":"What does adding an acetyl group do to a lysine in a histone tail?","options":["It removes its positive charge","It adds a second positive charge","It gives it a negative charge","It cuts the tail at that lysine"],"correct":0,"why":{"correct":"Acetylated lysine is neutral.","options":["Right: so the tail holds the negative DNA less tightly.","The nitrogen loses its charge.","That is what a phosphate group does.","The chain stays whole. Marks sit on side chains."]}},{"id":"cel-histone-modifications-15","type":"single","unit":"chromosomes-chromatin","topic":"histone-modifications","practice":"6","level":"apply","diff":2,"q":"A drug blocks histone deacetylases. HATs go on working. What happens over the next hours?","options":["Acetyl groups disappear from the histones","Nothing changes, because the HATs are not affected","Methyl groups build up in place of the acetyl groups","Acetyl groups build up, and some silent genes become active"],"correct":3,"why":{"correct":"Marks turn over. Blocking the eraser raises the mark, much as plugging a drain raises the water.","options":["That would happen if the HATs were blocked.","The level of a mark depends on adding and removing. One of the two has stopped.","A lysine that keeps its acetyl group has no room for methyl groups.","Right: the mark is still added and no longer removed."]}}],"stimuli":{"histone-modifications-s1":{"kind":"quantitative","title":"Fishing with histone tails","html":"\u003cdiv class=\"cel-stim-text\">Short copies of the H3 tail were fixed to beads. The beads were mixed with all the proteins from a nucleus, washed, and tested for two of them: HP1 and protein B, which has a bromodomain. K9 is the ninth amino acid, a lysine. In the scrambled tail the same amino acids come in a different order.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Proteins held by each tail (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Proteins held by each tail (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Tail on the beads\u003c/th>\u003cth scope=\"col\">HP1 held (% of input)\u003c/th>\u003cth scope=\"col\">Protein B held (% of input)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">H3, no marks\u003c/th>\u003ctd>2\u003c/td>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">H3, K9 with three methyl groups\u003c/th>\u003ctd>58\u003c/td>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">H3, K9 with an acetyl group\u003c/th>\u003ctd>2\u003c/td>\u003ctd>46\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Scrambled H3, one lysine with three methyl groups\u003c/th>\u003ctd>4\u003c/td>\u003ctd>3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"},"histone-modifications-s2":{"kind":"quantitative","title":"Is the enzyme or its activity needed?","html":"\u003cdiv class=\"cel-stim-text\">A yeast gene is turned on by adding copper. Researchers replaced a histone acetyltransferase (HAT) with altered forms, then measured three things after copper was added.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"A gene turned on by copper (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>A gene turned on by copper (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">HAT in the cell\u003c/th>\u003cth scope=\"col\">HAT protein (%)\u003c/th>\u003cth scope=\"col\">Acetyl on H3 at the gene (%)\u003c/th>\u003cth scope=\"col\">RNA from the gene (%)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Usual form\u003c/th>\u003ctd>100\u003c/td>\u003ctd>100\u003c/td>\u003ctd>100\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">None\u003c/th>\u003ctd>0\u003c/td>\u003ctd>7\u003c/td>\u003ctd>9\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">One amino acid changed in the active site\u003c/th>\u003ctd>104\u003c/td>\u003ctd>6\u003c/td>\u003ctd>11\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">One amino acid changed far from the active site\u003c/th>\u003ctd>97\u003c/td>\u003ctd>95\u003c/td>\u003ctd>98\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-expr.js" defer></script>
+<script src="../assets/cel-math.js" defer></script>
+<script src="../assets/cel-calc.js" defer></script>
+<script src="../assets/cel-grade.js" defer></script>
+<script src="../assets/cel-questions.js" defer></script>
+<script src="../assets/cel-lesson.js" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+</body>
+</html>

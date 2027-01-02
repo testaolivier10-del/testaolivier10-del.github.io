@@ -1,0 +1,71 @@
+{
+ "topic": "em-spectrum",
+ "hook": "Look around the room. Waves from a dozen radio stations pass through it, and through you. So do the signals of every phone nearby. Your own skin glows, in a color nobody can see. Of all this your eyes pick out a tiny slice and call it light.",
+ "prereq": [
+  {
+   "q": "Two waves travel at the same speed. Wave 1 has twice the frequency of wave 2. How do their wavelengths compare?",
+   "options": [
+    "Wave 1 has half the wavelength",
+    "Wave 1 has twice the wavelength",
+    "They are the same"
+   ],
+   "correct": 0,
+   "why": "<i>c</i> = <i>f</i>λ: the product is fixed.",
+   "review": "em-wave-nature"
+  },
+  {
+   "q": "How many nanometers are in one micrometer?",
+   "options": [
+    "1000",
+    "100",
+    "1,000,000"
+   ],
+   "correct": 0,
+   "why": "10<sup>−6</sup> m is 1000 times 10<sup>−9</sup> m.",
+   "review": "physics-units-estimates"
+  }
+ ],
+ "figure": {
+  "figure": "em-spectrum-bands",
+  "caption": "Each step on the scale is a factor of 1000. The visible part is a sliver."
+ },
+ "chain": [
+  {
+   "cause": "The wavelength gets shorter",
+   "effect": "the frequency gets higher, since all waves share one speed"
+  },
+  {
+   "cause": "The wave meets matter",
+   "effect": "its wavelength decides if it passes, is absorbed or bounces back"
+  },
+  {
+   "cause": "Radio, microwave and infrared waves are absorbed",
+   "effect": "they move charges and molecules and leave heat"
+  },
+  {
+   "cause": "The shortest ultraviolet, X-rays and gamma rays are absorbed",
+   "effect": "they can knock electrons out of atoms and damage DNA"
+  }
+ ],
+ "ideas": [
+  "From long to short: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+  "Visible light runs from about 700 nm (red) to 400 nm (violet).",
+  "All of them are the same kind of wave with the same speed <i>c</i> in a vacuum. The borders between bands are agreed on by people.",
+  "Ionizing: the shortest ultraviolet, X-rays and gamma rays."
+ ],
+ "misconception": {
+  "wrong": "\"Radiation\" is always dangerous.",
+  "right": "Light and radio are radiation too. The danger depends on the wavelength and on the amount."
+ },
+ "check": [
+  "cph-em-spectrum-2",
+  "cph-em-spectrum-3",
+  "cph-em-spectrum-4",
+  "cph-em-spectrum-5",
+  "cph-em-spectrum-6",
+  "cph-em-spectrum-1",
+  "cph-em-spectrum-13",
+  "cph-em-spectrum-15"
+ ],
+ "summary": "The electromagnetic spectrum holds waves of every length, from kilometers to less than the size of an atom. They are one kind of wave, and all move at the speed of light in a vacuum. What differs is the wavelength, and it decides how they act on matter. Short waves of high frequency, from the far ultraviolet on, can ionize atoms."
+}

@@ -514,6 +514,32 @@
    "why": {
     "correct": "A power series is the Taylor series of its sum, so the coefficient of $x^3$, $\\frac{4}{27}$, equals $\\frac{f'''(0)}{3!}$. Then $f'''(0) = 6 \\cdot \\frac{4}{27} = \\frac{8}{9}$."
    }
+  },
+  {
+   "id": "cbc-taylor-series-17",
+   "type": "numeric",
+   "unit": "unit-10",
+   "topic": "taylor-series",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Maclaurin series of $f$ is $\\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n}}{3^n}$. Find $f^{(4)}(0)$.",
+   "numeric": {
+    "answer": "8/3",
+    "mistakes": [
+     {
+      "value": "1/9",
+      "why": "That is the coefficient. Multiply by $4! = 24$ to get the derivative."
+     },
+     {
+      "value": "8/27",
+      "why": "The $x^4$ term comes from $n = 2$, not $n = 4$, so the coefficient is $\\frac{1}{3^2}$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The $x^4$ term is $n = 2$, with coefficient $\\frac{1}{9}$. Since that coefficient is $\\frac{f^{(4)}(0)}{4!}$, $f^{(4)}(0) = \\frac{24}{9} = \\frac{8}{3}$."
+   }
   }
  ]
 }

@@ -1,0 +1,55 @@
+<p>Line up 200 chromosomes from a rust fungus. At one site, 60% carry <i>A</i>. At a second site, 55% carry <i>B</i>. If the two had nothing to do with each other, 33% would carry both. In fact 45% do. Something ties <i>A</i> to <i>B</i>. This topic measures the tie, and reads history from it.</p>
+
+<h2>Two sites at once</h2>
+<p>Hardy-Weinberg is about how alleles pair up at one site. Now look along the chromosome, at the haplotype. If alleles at two sites are combined at random, the frequency of a haplotype is the product of its allele frequencies. That is <b>linkage equilibrium</b>:</p>
+<p>$$p_{AB} = p_A \times p_B$$</p>
+<p>Any departure is <b>linkage disequilibrium</b>. Its size is the <b>coefficient</b> $D$:</p>
+<p>$$D = p_{AB} - p_A p_B$$</p>
+<p>The size of $D$ depends on the allele frequencies, so two pairs of sites are hard to compare. A second measure puts them on one scale, from 0 to 1:</p>
+<p>$$r^2 = \frac{D^2}{p_A(1-p_A)\,p_B(1-p_B)}$$</p>
+<p>If $r^2 = 1$, the allele at one site tells you the allele at the other. If it is 0, it tells you nothing. (This $r$ is a correlation. It is not the recombination rate, which has the same letter.)</p>
+<div class="worked">
+<p><b>Worked problem: D and r² from counts.</b> In 100 chromosomes of a tick there are 50 <i>GT</i>, 10 <i>Gt</i>, 10 <i>gT</i> and 30 <i>gt</i>.</p>
+<p><b>1. Allele frequencies:</b> $p_G = 0.50 + 0.10 = 0.60$. $p_T = 0.50 + 0.10 = 0.60$.</p>
+<p><b>2.</b> $D = 0.50 - 0.60 \times 0.60 = 0.50 - 0.36 = 0.14$.</p>
+<p><b>3.</b> $r^2 = \frac{0.14^2}{0.60 \times 0.40 \times 0.60 \times 0.40} = \frac{0.0196}{0.0576} = 0.34$.</p>
+<p><b>4. Check with another haplotype.</b> <i>gt</i>: $0.30 - 0.40 \times 0.40 = 0.14$. The same size, as it must be.</p>
+</div>
+
+<h2>Recombination wears it down</h2>
+<p>Each generation, a share $r$ of gametes is recombinant for the two sites, and in those the alleles are paired afresh. So a share $1 - r$ of the association is left:</p>
+<p>$$D_t = D_0 (1 - r)^t$$</p>
+<figure id="fig-decay" data-fig="linkage-disequilibrium-decay"><figcaption>Computed from the formula, starting at D = 0.25. Even for sites on different chromosomes, equilibrium takes several generations.</figcaption></figure>
+<p>Compare this with a single gene, which reaches Hardy-Weinberg proportions in one generation. For two sites, the best possible case is halving $D$ each time.</p>
+<div class="worked">
+<p><b>Worked problem: how long does an association last?</b> Two sites have a recombination rate of 0.01. How many generations until $D$ falls to one tenth?</p>
+<p><b>1. Set up:</b> $0.99^t = 0.10$.</p>
+<p><b>2. Take logs:</b> $t = \frac{\ln 0.10}{\ln 0.99} = \frac{-2.303}{-0.01005} = 229$ generations.</p>
+<p><b>3. Put it in years.</b> For a mouse with two generations a year, about 115 years. For people, at 28 years per generation, over 6,000 years.</p>
+</div>
+
+<h2>Where it comes from</h2>
+<table class="compare">
+<thead><tr><th>Source</th><th>Why alleles end up together</th></tr></thead>
+<tbody>
+<tr><th>A new mutation</th><td>It arises on one chromosome, so at first it is found with that chromosome's alleles and no others</td></tr>
+<tr><th>Small numbers</th><td>A few founders carry a few haplotypes, and chance favors some</td></tr>
+<tr><th>Mixing of populations</th><td>Alleles common in one source arrive together, even on different chromosomes</td></tr>
+<tr><th>Selection</th><td>A favored combination, or an allele that rises fast and pulls its neighbors along</td></tr>
+</tbody>
+</table>
+<p>Only recombination takes it away. So what you see today is a balance between how it was made and how much shuffling there has been since.</p>
+
+<h2>Reading history: dogs</h2>
+<p>The 2005 dog genome study found two patterns at once. Within a breed, association reaches over several million bases. Across breeds it fades within tens of thousands. The authors tied this to two narrow passages in dog history. Domestication, thousands of generations ago, left short shared blocks. The making of modern breeds from a few dogs, 30 to 90 generations ago, left very long ones.</p>
+<p>The pattern is also a tool. Within a breed, a fairly small number of markers is enough to find the rough place of a gene for a trait. Then researchers compare several breeds that share the trait. The short stretch they have in common points to the gene itself.</p>
+<p>The same logic underlies studies that scan human genomes for variants associated with a disease. The variant that shows a signal is often not the one that matters. It is a neighbor in strong association with it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Treating linkage and disequilibrium as one thing.</b> Linked sites can be in equilibrium. Unlinked sites can be out of it.</li>
+<li><b>Using individuals where chromosomes are needed.</b> Haplotype frequencies are shares of chromosomes.</li>
+<li><b>Expecting equilibrium after one generation.</b> That is for one gene.</li>
+<li><b>Mixing up the two</b> $r$<b>'s.</b> In $(1 - r)^t$ it is the recombination rate. In $r^2$ it is a correlation.</li>
+<li><b>Calling an associated variant the cause.</b> It may just be a close neighbor of the cause.</li>
+</ul>

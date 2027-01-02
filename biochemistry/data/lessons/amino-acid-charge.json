@@ -1,0 +1,71 @@
+{
+ "topic": "amino-acid-charge",
+ "hook": "Put a mixture of amino acids in an electric field and they pull apart: some go left, some go right and some stay put. You can predict which is which with nothing more than a short list of p<i>K</i><sub>a</sub> values.",
+ "prereq": [
+  {
+   "q": "What is the p<i>K</i><sub>a</sub> of a lysine side chain in this course?",
+   "options": [
+    "10.5",
+    "6.0",
+    "3.7"
+   ],
+   "correct": 0,
+   "why": "Lysine holds its proton, and its positive charge, until very high pH.",
+   "review": "amino-acid-side-chains"
+  },
+  {
+   "q": "A group has p<i>K</i><sub>a</sub> 6.0 and the pH is 7.0. What share still holds its proton?",
+   "options": [
+    "About 9%",
+    "About 50%",
+    "About 91%"
+   ],
+   "correct": 0,
+   "why": "One unit above the pKa: 1 with the proton for every 10 without.",
+   "review": "acids-ph-pka"
+  }
+ ],
+ "figure": {
+  "figure": "amino-acid-charge-aspartate",
+  "caption": "Start with every proton on, and take them off in order of p<i>K</i><sub>a</sub>."
+ },
+ "chain": [
+  {
+   "cause": "The pH rises",
+   "effect": "protons come off, lowest p<i>K</i><sub>a</sub> first"
+  },
+  {
+   "cause": "Each lost proton takes away one positive charge",
+   "effect": "the total charge steps down by one"
+  },
+  {
+   "cause": "The average charge passes through zero",
+   "effect": "that pH is the pI"
+  },
+  {
+   "cause": "Above the pI the molecule is negative",
+   "effect": "it moves toward the positive electrode"
+  }
+ ],
+ "ideas": [
+  "<b>Average charge:</b> add up the charge of every ionizable group, using fractions when the pH is close to a p<i>K</i><sub>a</sub>.",
+  "<b>pI:</b> list the forms from most to least protonated, find the one with charge zero, and average the p<i>K</i><sub>a</sub> values on either side of it.",
+  "<b>Acidic side chain:</b> average the two lowest values. <b>Basic side chain:</b> average the two highest.",
+  "<b>pH below pI:</b> positive. <b>pH above pI:</b> negative."
+ ],
+ "misconception": {
+  "wrong": "The pI is the average of all the p<i>K</i><sub>a</sub> values.",
+  "right": "It is the average of just two: the ones on either side of the form with zero charge."
+ },
+ "check": [
+  "bch-amino-acid-charge-1",
+  "bch-amino-acid-charge-2",
+  "bch-amino-acid-charge-3",
+  "bch-amino-acid-charge-4",
+  "bch-amino-acid-charge-10",
+  "bch-amino-acid-charge-11",
+  "bch-amino-acid-charge-12",
+  "bch-amino-acid-charge-15"
+ ],
+ "summary": "Each ionizable group is charged or not depending on pH and p<i>K</i><sub>a</sub>. Add the charges for the total. The pI is the pH where the total is zero, and it lies halfway between the two p<i>K</i><sub>a</sub> values on either side of the zero form."
+}

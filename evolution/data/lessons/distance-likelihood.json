@@ -1,0 +1,72 @@
+{
+ "topic": "distance-likelihood",
+ "hook": "Two sequences differ at 45 of every 100 sites. How many changes happened? Not 45. About 69. Some sites changed twice or three times, and the later changes covered up the earlier ones.",
+ "prereq": [
+  {
+   "q": "When can parsimony be fooled?",
+   "options": [
+    "When some lineages change fast",
+    "When there are only four taxa",
+    "When insertions are used"
+   ],
+   "correct": 0,
+   "why": "Chance matches pile up on long branches.",
+   "review": "parsimony"
+  },
+  {
+   "q": "What can a branch length stand for?",
+   "options": [
+    "Time or amount of change",
+    "The size of the animal",
+    "The number of living species"
+   ],
+   "correct": 0,
+   "why": "The scale tells you which.",
+   "review": "reading-trees"
+  }
+ ],
+ "figure": {
+  "figure": "distance-likelihood-saturation",
+  "caption": "The blue curve bends. The gap to the dashed line is change that you cannot see."
+ },
+ "chain": [
+  {
+   "cause": "DNA sites change over time",
+   "effect": "sequences that split grow apart"
+  },
+  {
+   "cause": "Some sites change again",
+   "effect": "the count of differences falls behind the count of changes"
+  },
+  {
+   "cause": "A model describes how change happens",
+   "effect": "hidden changes can be estimated"
+  },
+  {
+   "cause": "Each tree gives the data some probability",
+   "effect": "likelihood and Bayesian methods compare trees by it"
+  }
+ ],
+ "ideas": [
+  "UPGMA assumes equal rates. Neighbor joining does not.",
+  "Correct distances for multiple hits. The correction grows with the distance.",
+  "Likelihood: probability of the <i>data</i> given the tree and the model.",
+  "Posterior: probability of the <i>tree</i> given the data, the model and the prior.",
+  "Log-likelihoods are negative. Closer to zero is better."
+ ],
+ "misconception": {
+  "wrong": "The two most similar sequences always come from the two closest relatives.",
+  "right": "A lineage that changes fast looks distant even from its own sister. Methods with a model allow for different rates."
+ },
+ "check": [
+  "evo-distance-likelihood-1",
+  "evo-distance-likelihood-2",
+  "evo-distance-likelihood-3",
+  "evo-distance-likelihood-5",
+  "evo-distance-likelihood-6",
+  "evo-distance-likelihood-8",
+  "evo-distance-likelihood-9",
+  "evo-distance-likelihood-12"
+ ],
+ "summary": "Distance methods turn sequences into a table and build a tree from it. They are fast and lose detail, and distances must be corrected for hidden changes. Maximum likelihood finds the tree that makes the data most probable under a model. Bayesian inference turns that into a probability for each tree. All of them are as good as their model."
+}

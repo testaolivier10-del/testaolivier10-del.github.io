@@ -1,0 +1,517 @@
+{
+ "id": "frq-induction-ac-mountain-hut",
+ "type": "problem",
+ "points": 9,
+ "title": "A water wheel for a mountain hut",
+ "units": [
+  "induction-ac"
+ ],
+ "topics": [
+  "motional-emf-generators",
+  "transformers",
+  "ac-circuits"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A generator far from the hut",
+  "invented": true,
+  "text": "A hut gets its electricity from a generator at a stream 600 m away. The generator’s coil turns in a uniform field. A two-wire line joins it to the hut. Treat the devices in the hut as resistances and ignore losses other than those in the line.",
+  "table": {
+   "caption": "The plant (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Turns of the coil",
+     "120"
+    ],
+    [
+     "Area of the coil",
+     "0.030 m²"
+    ],
+    [
+     "Magnetic field",
+     "0.22 T"
+    ],
+    [
+     "Turns per second",
+     "25"
+    ],
+    [
+     "Resistance of the line, both wires together",
+     "0.90 Ω"
+    ],
+    [
+     "Power sent into the line",
+     "1.5 kW"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the peak emf of the generator and its rms value.",
+   "rubric": [
+    {
+     "point": "Peak emf 120 V",
+     "accept": [
+      "124 V from NBA times 2 pi f"
+     ]
+    },
+    {
+     "point": "Rms value 88 V",
+     "accept": [
+      "peak divided by the square root of 2"
+     ]
+    }
+   ],
+   "sample": "$NBA\\omega = (120)(0.22\\ \\text{T})(0.030\\ \\text{m}^2)(2\\pi)(25\\ \\text{s}^{-1}) = 124$ V. The rms value is $\\frac{124\\ \\text{V}}{\\sqrt{2}} = 88$ V.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 120,
+                 0.22
+                ]
+               },
+               0.03
+              ]
+             },
+             2
+            ]
+           },
+           3.141592653589793
+          ]
+         },
+         25
+        ]
+       },
+       {
+        "fn": "sqrt",
+        "args": [
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "V",
+     "units": [
+      "volts"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 120,
+                 0.22
+                ]
+               },
+               0.03
+              ]
+             },
+             2
+            ]
+           },
+           3.141592653589793
+          ]
+         },
+         25
+        ]
+       },
+       "why": "That is the peak. Divide by √2 for the rms value."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The 1.5 kW is sent at this rms voltage. Find the current and the power lost in the line.",
+   "rubric": [
+    {
+     "point": "Current 17 A",
+     "accept": [
+      "1500 W divided by 88 V"
+     ]
+    },
+    {
+     "point": "Loss 260 W",
+     "accept": [
+      "I squared times 0.90 ohm"
+     ]
+    }
+   ],
+   "sample": "$I = \\frac{1500\\ \\text{W}}{88\\ \\text{V}} = 17$ A. $I^2R = (17.0\\ \\text{A})^2(0.90\\ \\Omega) = 260$ W, or 17% of the power.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1500,
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       120,
+                       0.22
+                      ]
+                     },
+                     0.03
+                    ]
+                   },
+                   2
+                  ]
+                 },
+                 3.141592653589793
+                ]
+               },
+               25
+              ]
+             },
+             {
+              "fn": "sqrt",
+              "args": [
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         2
+        ]
+       },
+       0.9
+      ]
+     },
+     "prob": false,
+     "rel": 0.04,
+     "unit": "W",
+     "units": [
+      "watts"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       120,
+                       0.22
+                      ]
+                     },
+                     0.03
+                    ]
+                   },
+                   2
+                  ]
+                 },
+                 3.141592653589793
+                ]
+               },
+               25
+              ]
+             },
+             {
+              "fn": "sqrt",
+              "args": [
+               2
+              ]
+             }
+            ]
+           },
+           2
+          ]
+         },
+         0.9
+        ]
+       },
+       "why": "The 88 V is not across the wires. Use <i>I</i><sup>2</sup><i>R</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A transformer at the stream now raises the voltage to 10 times its value, and a second one at the hut lowers it again. What is the loss in the line? Explain the size of the change.",
+   "rubric": [
+    {
+     "point": "2.6 W",
+     "accept": [
+      "a hundredth of the loss in part b"
+     ]
+    },
+    {
+     "point": "The current is a tenth, and the loss goes with the current squared",
+     "accept": [
+      "one hundredth"
+     ]
+    }
+   ],
+   "sample": "At 10 times the voltage the same power needs a tenth of the current, 1.7 A. The loss is $(1.70\\ \\text{A})^2(0.90\\ \\Omega) = 2.6$ W, a hundredth, because it goes with $I^2$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1500,
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       {
+                        "fn": "mul",
+                        "args": [
+                         10,
+                         120
+                        ]
+                       },
+                       0.22
+                      ]
+                     },
+                     0.03
+                    ]
+                   },
+                   2
+                  ]
+                 },
+                 3.141592653589793
+                ]
+               },
+               25
+              ]
+             },
+             {
+              "fn": "sqrt",
+              "args": [
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         2
+        ]
+       },
+       0.9
+      ]
+     },
+     "prob": false,
+     "rel": 0.04,
+     "unit": "W",
+     "units": [
+      "watts"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               1500,
+               {
+                "fn": "div",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       {
+                        "fn": "mul",
+                        "args": [
+                         {
+                          "fn": "mul",
+                          "args": [
+                           120,
+                           0.22
+                          ]
+                         },
+                         0.03
+                        ]
+                       },
+                       2
+                      ]
+                     },
+                     3.141592653589793
+                    ]
+                   },
+                   25
+                  ]
+                 },
+                 {
+                  "fn": "sqrt",
+                  "args": [
+                   2
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             2
+            ]
+           },
+           0.9
+          ]
+         },
+         10
+        ]
+       },
+       "why": "The current falls to a tenth, so its square falls to a hundredth."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Someone in the hut switches on a heater. At the stream the wheel starts to turn more slowly. Explain why, and say where the energy of the heater comes from.",
+   "rubric": [
+    {
+     "point": "More current flows in the coil of the generator",
+     "accept": [
+      "the lower resistance draws more current"
+     ]
+    },
+    {
+     "point": "The field pushes on this current against the motion of the coil",
+     "accept": [
+      "Lenz’s law",
+      "a larger torque against the turning"
+     ]
+    },
+    {
+     "point": "The energy comes from the falling water",
+     "accept": [
+      "the water does the work"
+     ]
+    }
+   ],
+   "sample": "The heater draws more current through the generator’s coil. The field pushes on this current, and by Lenz’s law the push is against the motion. So the coil gets harder to turn. The falling water does the extra work, and the heater turns that energy into heat."
+  }
+ ]
+}

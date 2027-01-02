@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choosing a volume method — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You now have several ways to find a volume. They never contradict each other, since a solid has one volume. But they differ in effort.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/choosing-volume-method.html">
+<meta property="og:title" content="Choosing a volume method — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You now have several ways to find a volume. They never contradict each other, since a solid has one volume. But they differ in effort.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/choosing-volume-method.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/choosing-volume-method.html#reading",
+      "name": "Choosing a volume method",
+      "url": "https://levlprep.com/collegecalculus/notes/choosing-volume-method.html",
+      "description": "You now have several ways to find a volume. They never contradict each other, since a solid has one volume. But they differ in effort.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "choosing a volume method explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Area and volume",
+          "item": "https://levlprep.com/collegecalculus/chapters/area-volume.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Choosing a volume method: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/choosing-volume-method.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="choosing-volume-method" data-unit="area-volume">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/area-volume.html">Area and volume</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Choosing a volume method: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.5</p>
+<h1 class="deck bk-title" id="r3Title">Choosing <span>a volume method</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=choosing-volume-method">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/choosing-volume-method.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="choosing-volume-method">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/definite-integral.html"><span class="bk-toc-n">10</span>The definite integral</a>
+    <a class="bk-toc-chap" href="../chapters/area-volume.html"><span class="bk-toc-chap-n">11</span><span><b>Area and volume</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="area-volume"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="area-between-curves"><a href="area-between-curves.html"><span class="bk-toc-n">11.1</span>Area between curves</a></li><li data-toc-t="volume-slicing"><a href="volume-slicing.html"><span class="bk-toc-n">11.2</span>Volumes by slicing</a></li><li data-toc-t="disk-washer"><a href="disk-washer.html"><span class="bk-toc-n">11.3</span>Disks and washers</a></li><li data-toc-t="cylindrical-shells"><a href="cylindrical-shells.html"><span class="bk-toc-n">11.4</span>Cylindrical shells</a></li><li class="current" data-toc-t="choosing-volume-method"><a href="#main" aria-current="page"><span class="bk-toc-n">11.5</span>Choosing a volume method</a><div class="bk-toc-onpage"><p>On this page</p><a href="#first-the-region-then-the-axis">First the region, then the axis</a><a href="#signs-that-point-to-one-method">Signs that point to one method</a><a href="#one-solid-two-ways">One solid, two ways</a><a href="#a-quick-estimate">A quick estimate</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/physical-applications.html"><span class="bk-toc-n">12</span>Length, work and mass</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You now have several ways to find a volume. They never contradict each other, since a solid has one volume. But they differ in effort. This page is about the minute before the calculation: how to choose.</p>
+
+<h2 id="first-the-region-then-the-axis">First the region, then the axis</h2>
+<p>Many students start with the axis and ask: "Is this a <a class="gl" href="../notes/disk-washer.html" data-c="washer-method">washer</a> problem?" Start with the region instead.</p>
+<ol>
+<li><b>Sketch the region.</b> Would you rather cut it into upright or into flat strips? Good strips have the same two curves as their ends in the whole region, and you know these curves in the right form.</li>
+<li><b>Look at the axis.</b> A strip can stand at right angles to it or run parallel to it. This decides the method.</li>
+<li><b>Write down the pieces.</b> Radius or radii, height, <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a>.</li>
+</ol>
+<figure id="fig-grid"  class="ccl-figure"><div class="ccl-figimg" data-fig="choosing-volume-method-grid"><img src="../figures/choosing-volume-method-grid.svg" alt="Four small pictures of one region with a blue axis. An upright strip and a level axis make a disk or washer. An upright strip and an upright axis make a shell. A flat strip and a level axis make a shell. A flat strip and an upright axis make a disk or washer." width="640" height="522" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> One region, two axes, two kinds of strips. A strip that points at the axis makes a disk or a washer. A strip that runs beside it makes a shell. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Strip at right angles to the axis</th><th>Strip parallel to the axis</th></tr></thead>
+<tbody>
+<tr><th>Makes</th><td>disk or washer</td><td><a class="gl" href="../notes/cylindrical-shells.html" data-c="cylindrical-shell">cylindrical shell</a></td></tr>
+<tr><th>One piece</th><td><math class="ccl-m"><semantics><mrow><mi>π</mi><mo stretchy="false">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\pi(R^2 - r^2)</annotation></semantics></math> · thickness</td><td><math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">2\pi r h</annotation></semantics></math> · thickness</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis or <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y = c</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis or <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x = c</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math></td></tr>
+<tr><th>What the strip gives you</th><td>its two ends are the two radii</td><td>its length is the height</td></tr>
+</tbody>
+</table></div>
+<p>And if nothing turns at all? Then you are back at slices with a known shape: find the length on the base, turn it into an area, integrate. There is no <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math> unless the slices are round.</p>
+
+<h2 id="signs-that-point-to-one-method">Signs that point to one method</h2>
+<ul>
+<li><b>You cannot solve for the other letter.</b> With <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y = x + \sin x</annotation></semantics></math> you have no formula for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. Keep the upright strips. Then the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis means shells, and the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis means <a class="gl" href="../notes/disk-washer.html" data-c="disk-method">disks</a> or washers.</li>
+<li><b>The strip would change its ends.</b> If you need two integrals in one direction, try the other one.</li>
+<li><b>The radius helps you.</b> Shells bring a factor <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> into the integral. For <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup></mrow><annotation encoding="application/x-tex">e^{x^2}</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\cos(x^2)</annotation></semantics></math> this is the factor that makes substitution work. The square of a disk can help as well: <math class="ccl-m"><semantics><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><msqrt><mi>x</mi></msqrt><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\left(\sqrt{x}\right)^2 = x</annotation></semantics></math>.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: which one is easier?</b> The region under <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{x}{1 + x^3}</annotation></semantics></math> from 0 to 1 is turned about the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis.</p>
+<p><b>1. Region:</b> you cannot easily solve for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. So the strips are upright.</p>
+<p><b>2. Axis:</b> upright as well, so the strips are parallel to it. That means shells.</p>
+<p><b>3. Pieces:</b> <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">r = x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">h = \frac{x}{1 + x^3}</annotation></semantics></math>, from 0 to 1.</p>
+<p><b>4. Integrate:</b> <math class="ccl-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">= 2\pi\int_0^1 \frac{x^2}{1 + x^3}\,dx</annotation></semantics></math>. With <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">u = 1 + x^3</annotation></semantics></math> this is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mi>u</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{2\pi}{3}\int_1^2 \frac{du}{u}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2\pi\ln 2}{3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>1.45</mn></mrow><annotation encoding="application/x-tex">\approx 1.45</annotation></semantics></math>.</p>
+<p>About the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis the same strips would make disks with <math class="ccl-m"><semantics><mrow><mi>π</mi><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\pi\frac{x^2}{(1 + x^3)^2}</annotation></semantics></math>. The same substitution works: <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>3</mn></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><msup><mi>u</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{3}\int_1^2 \frac{du}{u^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\pi}{6}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="one-solid-two-ways">One solid, two ways</h2>
+<p>If you have time, do a <b><span class="gl" tabindex="0" data-c="two-method-check">two-method check</span></b>. The two integrals look different, and it is unlikely that both contain the same mistake.</p>
+<div class="worked">
+<p><b>Worked problem: washers against shells.</b> The region between <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">y = x^3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y = 4x</annotation></semantics></math>, for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \ge 0</annotation></semantics></math>, is turned about the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis. Find the volume twice.</p>
+<p><b>1. Shells (upright strips):</b> radius <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, height <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">4x - x^3</annotation></semantics></math>, from 0 to 2. <math class="ccl-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>2</mn></msubsup><mo stretchy="false">(</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>4</mn></msup><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">= 2\pi\int_0^2 (4x^2 - x^4)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>32</mn><mn>3</mn></mfrac><mo>−</mo><mfrac><mn>32</mn><mn>5</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= 2\pi\left(\frac{32}{3} - \frac{32}{5}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>128</mn><mi>π</mi></mrow><mn>15</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{128\pi}{15}</annotation></semantics></math>.</p>
+<p><b>2. Washers (flat strips):</b> the line is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mi>y</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">x = \frac{y}{4}</annotation></semantics></math> and the cubic curve is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mroot><mi>y</mi><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">x = \sqrt[3]{y}</annotation></semantics></math>, from <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">y = 8</annotation></semantics></math>. The cubic curve is farther out: <math class="ccl-m"><semantics><mrow><mi>R</mi><mo>=</mo><mroot><mi>y</mi><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">R = \sqrt[3]{y}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mi>y</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{y}{4}</annotation></semantics></math>.</p>
+<p><math class="ccl-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>8</mn></msubsup><mrow><mo fence="true" stretchy="true">(</mo><mrow><msup><mi>y</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>−</mo><mfrac><msup><mi>y</mi><mn>2</mn></msup><mn>16</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">= \pi\int_0^8 \left(y^{2/3} - \frac{y^2}{16}\right)dy</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>π</mi><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>96</mn><mn>5</mn></mfrac><mo>−</mo><mfrac><mn>32</mn><mn>3</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= \pi\left(\frac{96}{5} - \frac{32}{3}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>128</mn><mi>π</mi></mrow><mn>15</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{128\pi}{15}</annotation></semantics></math>.</p>
+<p>Both give <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>128</mn><mi>π</mi></mrow><mn>15</mn></mfrac><mo>≈</mo><mn>26.8</mn></mrow><annotation encoding="application/x-tex">\frac{128\pi}{15} \approx 26.8</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="a-quick-estimate">A quick estimate</h2>
+<p>You can also check without a second integral. Put the region into a rectangle and turn the rectangle. In the last problem the region fits into <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0 \le x \le 2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">0 \le y \le 8</annotation></semantics></math>. The rectangle makes a cylinder with the volume <math class="ccl-m"><semantics><mrow><mi>π</mi><mo>⋅</mo><mn>4</mn><mo>⋅</mo><mn>8</mn><mo>=</mo><mn>32</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi \cdot 4 \cdot 8 = 32\pi</annotation></semantics></math>. The answer has to be smaller. The region fills one quarter of the rectangle (its area is 4), so one quarter of <math class="ccl-m"><semantics><mrow><mn>32</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">32\pi</annotation></semantics></math>, about 25, is a fair guess. The exact value is a little larger. Expect only the right size.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Fixing the method by the axis alone.</b> Washers and shells both work for each axis.</li>
+<li><b>Mixing the two formulas.</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">2\pi r</annotation></semantics></math> goes with a height. <math class="ccl-m"><semantics><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi r^2</annotation></semantics></math> goes with a thickness, without any height.</li>
+<li><b>Switching letters halfway.</b> Once you choose <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>, each radius, height and limit has to be in <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</li>
+<li><b>Adding a <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math> out of habit.</b> Squares and triangles on a base have none.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:choosing-volume-method">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="cylindrical-shells.html"><span>&larr; Previous topic</span><b>Cylindrical shells</b></a><a class="tb-chapter-link next" href="arc-length.html"><span>Next topic &rarr;</span><b>Arc length</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/choosing-volume-method.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:choosing-volume-method">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

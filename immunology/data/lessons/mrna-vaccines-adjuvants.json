@@ -1,0 +1,72 @@
+{
+ "topic": "mrna-vaccines-adjuvants",
+ "hook": "In January 2020 the sequence of a new virus was posted online. Within days a vaccine had been designed, because nothing had to be grown, purified or killed. The vial holds a message, and the body builds the antigen itself.",
+ "prereq": [
+  {
+   "q": "Which pathway shows peptides made inside a cell?",
+   "options": [
+    "MHC class I, to CD8 T cells",
+    "MHC class II, to CD4 T cells",
+    "Neither: only taken-up proteins are shown"
+   ],
+   "correct": 0,
+   "why": "Proteins made in the cytosol are cut by the proteasome and shown on class I.",
+   "review": "class-i-presentation"
+  },
+  {
+   "q": "Why does a purified protein usually need something added?",
+   "options": [
+    "It gives signal 1 without a danger signal",
+    "It cannot bind a B cell receptor",
+    "It is too large to reach a lymph node"
+   ],
+   "correct": 0,
+   "why": "Dendritic cells mature only when they detect danger.",
+   "review": "vaccine-types"
+  }
+ ],
+ "figure": {
+  "figure": "mrna-vaccines-adjuvants-steps",
+  "caption": "From the vial to two pathways of presentation."
+ },
+ "chain": [
+  {
+   "cause": "A fat droplet carries mRNA into cells near the injection",
+   "effect": "the droplet turns acidic inside, and the message escapes into the cytosol"
+  },
+  {
+   "cause": "Ribosomes read the message for a few days",
+   "effect": "the antigen is made inside the person’s own cells"
+  },
+  {
+   "cause": "Peptides reach MHC class I as well as class II",
+   "effect": "killer T cells respond along with helper T cells and antibody"
+  },
+  {
+   "cause": "The mRNA is broken down",
+   "effect": "the antigen stops being made, and memory cells remain"
+  }
+ ],
+ "ideas": [
+  "An mRNA vaccine delivers the message for one antigen; the person’s cells make the protein for a few days.",
+  "Changing uridine to a modified building block lowers sensing by the cell’s RNA sensors, so more protein is made.",
+  "A vector vaccine delivers the gene inside a harmless virus; antibody against that carrier can weaken a later dose.",
+  "Both routes make the antigen inside cells, so they raise killer T cells as well as antibody.",
+  "An adjuvant supplies the danger signals a purified antigen lacks. Newer ones bind pattern recognition receptors directly."
+ ],
+ "misconception": {
+  "wrong": "An mRNA vaccine changes your DNA.",
+  "right": "The message stays in the cytosol, is read for a few days and is then broken down. Nothing copies it into DNA."
+ },
+ "check": [
+  "imm-mrna-vaccines-adjuvants-1",
+  "imm-mrna-vaccines-adjuvants-3",
+  "imm-mrna-vaccines-adjuvants-5",
+  "imm-mrna-vaccines-adjuvants-7",
+  "imm-mrna-vaccines-adjuvants-12",
+  "imm-mrna-vaccines-adjuvants-14",
+  "imm-mrna-vaccines-adjuvants-15",
+  "imm-mrna-vaccines-adjuvants-16"
+ ],
+ "summary": "Newer vaccines deliver instructions instead of antigen. An mRNA vaccine packs the message for one protein in a lipid nanoparticle, whose ionizable lipid helps the message escape into the cytosol; modified building blocks keep the cell’s RNA sensors quiet so that more protein is made. A vector vaccine carries the gene inside a harmless virus, which works well until antibody against the carrier itself gets in the way. Both make the antigen inside the person’s cells, so killer T cells respond too. Adjuvants do the same job for purified antigens by supplying danger signals, and the stronger ones raise both responses and side effects."
+}

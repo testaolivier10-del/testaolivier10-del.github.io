@@ -1,0 +1,71 @@
+{
+ "topic": "simple-harmonic-motion",
+ "hook": "Your chest rises and falls about 15 times a minute. A guitar string swings hundreds of times a second. Bridges, boats and eardrums do it too. One simple pattern describes most of these motions, and it needs just one kind of force.",
+ "prereq": [
+  {
+   "q": "A spring is stretched by 2 cm and pulls back with 6 N. How hard does it pull at 4 cm?",
+   "options": [
+    "12 N",
+    "6 N",
+    "24 N"
+   ],
+   "correct": 0,
+   "why": "The force of a spring is proportional to the stretch.",
+   "review": "potential-energy"
+  },
+  {
+   "q": "A wheel makes one turn in 0.5 s. What is its period?",
+   "options": [
+    "0.5 s",
+    "2 s",
+    "2 turns per second"
+   ],
+   "correct": 0,
+   "why": "The period is the time for one turn.",
+   "review": "uniform-circular-motion"
+  }
+ ],
+ "figure": {
+  "figure": "shm-circle",
+  "caption": "A dot on a steadily turning wheel, seen edge on, moves in simple harmonic motion."
+ },
+ "chain": [
+  {
+   "cause": "An object is pushed away from equilibrium",
+   "effect": "a restoring force pulls it back"
+  },
+  {
+   "cause": "It reaches equilibrium with speed",
+   "effect": "it coasts through to the other side"
+  },
+  {
+   "cause": "Farther out, the force grows in step with x",
+   "effect": "it slows down, stops and turns around"
+  },
+  {
+   "cause": "Force proportional to displacement",
+   "effect": "a cosine curve, with a period that does not depend on amplitude"
+  }
+ ],
+ "ideas": [
+  "<b>Force rule:</b> $F = -kx$. It points back and grows in step with the displacement.",
+  "<b>Timing:</b> $f = \\frac{1}{T}$ and $\\omega = 2\\pi f$.",
+  "<b>Position:</b> $x = A\\cos(\\omega t)$ when it starts at $x = A$.",
+  "<b>Largest values:</b> $v_{max} = A\\omega$ at the middle, $a_{max} = A\\omega^2$ at the ends."
+ ],
+ "misconception": {
+  "wrong": "At the middle the object has no force on it, so it stops there.",
+  "right": "No net force means no change in velocity. The object moves fastest at the middle and coasts through."
+ },
+ "check": [
+  "cph-simple-harmonic-motion-1",
+  "cph-simple-harmonic-motion-2",
+  "cph-simple-harmonic-motion-3",
+  "cph-simple-harmonic-motion-6",
+  "cph-simple-harmonic-motion-7",
+  "cph-simple-harmonic-motion-8",
+  "cph-simple-harmonic-motion-10",
+  "cph-simple-harmonic-motion-14"
+ ],
+ "summary": "Simple harmonic motion comes from a restoring force that is proportional to displacement. The motion is a cosine curve with amplitude A and period T. Speed is largest at the middle and acceleration is largest at the ends. The period does not depend on the amplitude."
+}

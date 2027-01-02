@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damping and resonance — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Give a playground swing one push and it swings lower and lower until it stops. Give it a small push on every pass and it goes high.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/damping-resonance.html">
+<meta property="og:title" content="Damping and resonance — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Give a playground swing one push and it swings lower and lower until it stops. Give it a small push on every pass and it goes high.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/damping-resonance.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/damping-resonance.html#reading",
+      "name": "Damping and resonance",
+      "url": "https://levlprep.com/collegephysics/notes/damping-resonance.html",
+      "description": "Give a playground swing one push and it swings lower and lower until it stops. Give it a small push on every pass and it goes high.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "damping and resonance explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Oscillations",
+          "item": "https://levlprep.com/collegephysics/chapters/oscillations.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Damping and resonance: notes",
+          "item": "https://levlprep.com/collegephysics/notes/damping-resonance.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="damping-resonance" data-unit="oscillations">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/oscillations.html">Oscillations</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Damping and resonance: notes</span></nav>
+<p class="issue">Chapter 12 <i></i> Topic 12.4</p>
+<h1 class="deck bk-title" id="r3Title">Damping <span>and resonance</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=damping-resonance">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/damping-resonance.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="damping-resonance">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 12 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/fluids.html"><span class="bk-toc-n">11</span>Fluids</a>
+    <a class="bk-toc-chap" href="../chapters/oscillations.html"><span class="bk-toc-chap-n">12</span><span><b>Oscillations</b><small>4 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="oscillations"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="simple-harmonic-motion"><a href="simple-harmonic-motion.html"><span class="bk-toc-n">12.1</span>Simple harmonic motion</a></li><li data-toc-t="mass-spring"><a href="mass-spring.html"><span class="bk-toc-n">12.2</span>Mass on a spring</a></li><li data-toc-t="pendulum"><a href="pendulum.html"><span class="bk-toc-n">12.3</span>The pendulum</a></li><li class="current" data-toc-t="damping-resonance"><a href="#main" aria-current="page"><span class="bk-toc-n">12.4</span>Damping and resonance</a><div class="bk-toc-onpage"><p>On this page</p><a href="#damping-the-energy-leaks-out">Damping: the energy leaks out</a><a href="#how-much-damping-do-you-want">How much damping do you want?</a><a href="#driving-the-energy-comes-back-in">Driving: the energy comes back in</a><a href="#resonance-around-you">Resonance around you</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/waves-sound.html"><span class="bk-toc-n">13</span>Waves and sound</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Give a playground swing one push and it swings lower and lower until it stops. Give it a small push on every pass and it goes high. Two ideas are at work here: energy leaks out, and well timed pushes put it back.</p>
+
+<h2 id="damping-the-energy-leaks-out">Damping: the energy leaks out</h2>
+<p>Real oscillators lose <a class="gl" href="../notes/conservation-of-energy.html" data-c="mechanical-energy">mechanical energy</a> to friction and drag. This loss is called <b><span class="gl" tabindex="0" data-c="damping">damping</span></b>. If the damping is light, the <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="frequency">frequency</a> hardly changes, but each swing is smaller than the one before. Often the <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="amplitude">amplitude</a> shrinks by the <i>same factor</i> in each cycle. Then after <math class="cph-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> cycles</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>r</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">A_n = A_0 r^n</annotation></semantics></math></p>
+<p>where <math class="cph-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> is the factor for one cycle. The energy goes with <math class="cph-m"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A^2</annotation></semantics></math>, so it shrinks by <math class="cph-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math> in each cycle.</p>
+<div class="worked">
+<p><b>Worked problem: a tapped wine glass.</b> A glass rings at 440 Hz. In each cycle the amplitude of the rim falls to 0.995 of its value. What fraction of the amplitude is left after 1.0 s? What fraction of the energy?</p>
+<p><b>1. Count the cycles.</b> <math class="cph-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>440</mn><mtext> Hz</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1.0</mn><mtext> s</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (440\text{ Hz})(1.0\text{ s})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>440</mn></mrow><annotation encoding="application/x-tex">= 440</annotation></semantics></math>.</p>
+<p><b>2. Amplitude.</b> <math class="cph-m"><semantics><mrow><msup><mn>0.995</mn><mn>440</mn></msup><mo>=</mo><mn>0.110</mn></mrow><annotation encoding="application/x-tex">0.995^{440} = 0.110</annotation></semantics></math>, or 11%.</p>
+<p><b>3. Energy.</b> <math class="cph-m"><semantics><mrow><msup><mn>0.110</mn><mn>2</mn></msup><mo>=</mo><mn>0.012</mn></mrow><annotation encoding="application/x-tex">0.110^2 = 0.012</annotation></semantics></math>, or 1.2%.</p>
+<p><b>4. Make sense of it.</b> A loss of 0.5% sounds tiny. There are 440 of them in a second, so the ringing dies out fast.</p>
+</div>
+
+<h2 id="how-much-damping-do-you-want">How much damping do you want?</h2>
+<p>That depends on the job. Pull three objects aside and let them go.</p>
+<figure id="fig-three"  class="cph-figure"><div class="cph-figimg" data-fig="damping-three-cases"><img src="../figures/damping-three-cases.svg" alt="A graph of displacement against time for three oscillators that are let go at the same displacement. The underdamped one crosses zero and swings back and forth with a shrinking amplitude. The critically damped one drops to zero in less than one natural period and stays there. The overdamped one creeps toward zero and has still not arrived after two periods." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The same oscillator with three amounts of damping. The critically damped one is back first and stays there. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Damping</th><th>What it does</th><th>Where you want it</th></tr></thead>
+<tbody>
+<tr><th>Underdamped</th><td>swings back and forth while it dies out</td><td>bells, swings, guitar strings</td></tr>
+<tr><th>Critically damped</th><td>returns fastest, with no overshoot</td><td>door closers, the needle of a scale</td></tr>
+<tr><th>Overdamped</th><td>creeps back slowly</td><td>slow closing lids and drawers</td></tr>
+</tbody>
+</table></div>
+<p>A car's shock absorbers sit a little on the light side of critical. If you push down on the bumper of a sound car, it comes up, passes its level once by a little, and stops. If it bobs three or four times, the shocks are worn out.</p>
+
+<h2 id="driving-the-energy-comes-back-in">Driving: the energy comes back in</h2>
+<p>Every oscillator has a <b><span class="gl" tabindex="0" data-c="natural-frequency">natural frequency</span></b>, the one it picks when left alone. For a <a class="gl" href="../notes/mass-spring.html" data-c="mass-spring-oscillator">mass on a spring</a> it is <math class="cph-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mfrac><mi>k</mi><mi>m</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\frac{1}{2\pi}\sqrt{\frac{k}{m}}</annotation></semantics></math>. Now let an outside <a class="gl" href="../notes/force-inertia.html" data-c="force">force</a> push it over and over at some other frequency. This is a <b><span class="gl" tabindex="0" data-c="driven-oscillation">driven oscillation</span></b>. After a short time, the object moves at the frequency of the <i>drive</i>.</p>
+<p>How far it moves depends on the match between the two frequencies. If they agree, each push acts along the motion, so each push does positive work. Energy piles up and the amplitude grows. This is <b><span class="gl" tabindex="0" data-c="resonance">resonance</span></b>. If they do not agree, some pushes help, others hinder, and little builds up.</p>
+<figure id="fig-floor"  class="cph-figure"><div class="cph-figimg" data-fig="resonance-floor"><img src="../figures/resonance-floor.svg" alt="A graph of the amplitude of a floor in millimeters against the frequency of a repeating push from 0 to 12 hertz. Both curves start at 0.10 millimeters. The curve for the floor as built has a narrow peak of 0.90 millimeters at 6 hertz. The curve with dampers has a low, wide peak of 0.25 millimeters near 6 hertz. Both fall below 0.1 millimeters above 9 hertz." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The same push at different frequencies. The peak marks the natural frequency, 6 Hz. Dampers flatten it. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The amplitude does not grow without limit. A larger swing loses more energy in each cycle. The growth stops when the loss equals the gain. So light damping gives a tall narrow peak, and strong damping a low wide one.</p>
+
+<p>Below resonance, the object just follows the push. Far above it, the push reverses before the object can get going, so it hardly moves. Soft mounts use this. A microscope table on soft springs has a natural frequency near 1 or 2 Hz, and the 6 Hz shaking of a floor barely reaches it.</p>
+
+<h2 id="resonance-around-you">Resonance around you</h2>
+<ul>
+<li><b>Your body.</b> A seated person's trunk has a natural frequency of about 4 to 6 Hz for up and down shaking. Seats for truck drivers are built to pass on little motion in that range.</li>
+<li><b>Bridges and floors.</b> London's Millennium Bridge opened on June 10, 2000. Under the crowd it swayed from side to side about once every one to two seconds. People fell into step with the sway, and that fed it more energy. It closed on June 12 and reopened in February 2002 with 37 added dampers against the sway.</li>
+<li><b>Hearing.</b> Different places along a membrane in the inner ear respond to different frequencies.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: a monitor on a bedside arm.</b> A 3.6 kg monitor on a flexible arm bobs at 4.0 Hz when tapped. An air pump nearby shakes the wall at 4.0 Hz, and the screen becomes unreadable. A technician adds a 2.0 kg plate to the monitor. What is its new natural frequency?</p>
+<p><b>1. <a class="gl" href="../notes/potential-energy.html" data-c="spring-constant">Spring constant</a> of the arm.</b> <math class="cph-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>m</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= m(2\pi f)^2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>3.6</mn><mtext> kg</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (3.6\text{ kg})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>25.1</mn><mtext> rad/s</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(25.1\text{ rad/s})^2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>2270</mn><mtext> N/m</mtext></mrow><annotation encoding="application/x-tex">= 2270\text{ N/m}</annotation></semantics></math>.</p>
+<p><b>2. New frequency.</b> <math class="cph-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msqrt><mfrac><mrow><mn>2270</mn><mtext> N/m</mtext></mrow><mrow><mn>5.6</mn><mtext> kg</mtext></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">= \frac{1}{2\pi}\sqrt{\frac{2270\text{ N/m}}{5.6\text{ kg}}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>3.2</mn><mtext> Hz</mtext></mrow><annotation encoding="application/x-tex">= 3.2\text{ Hz}</annotation></semantics></math>. Scaling gives the same: <math class="cph-m"><semantics><mrow><mo stretchy="false">(</mo><mn>4.0</mn><mtext> Hz</mtext><mo stretchy="false">)</mo><msqrt><mfrac><mn>3.6</mn><mn>5.6</mn></mfrac></msqrt></mrow><annotation encoding="application/x-tex">(4.0\text{ Hz})\sqrt{\frac{3.6}{5.6}}</annotation></semantics></math>.</p>
+<p><b>3. Is it enough?</b> With light damping the peak is narrow, so a shift of 20% helps a lot. If the damping were heavy, the peak would be wide, but then it would also be low.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Subtracting instead of multiplying.</b> Damping takes the same <i>factor</i> per cycle, not the same number of centimeters.</li>
+<li><b>Mixing amplitude and energy.</b> A drop to 0.8 in amplitude is a drop to 0.64 in energy.</li>
+<li><b>Saying that the object is driven "at its natural frequency" in every case.</b> It moves at the frequency of the drive.</li>
+<li><b>Treating resonance as harmful.</b> Musical instruments, clocks and radios depend on it.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:damping-resonance">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="pendulum.html"><span>&larr; Previous topic</span><b>The pendulum</b></a><a class="tb-chapter-link next" href="wave-properties.html"><span>Next topic &rarr;</span><b>Wave speed, frequency and wavelength</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/damping-resonance.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:damping-resonance">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

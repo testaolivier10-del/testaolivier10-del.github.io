@@ -1,0 +1,71 @@
+{
+ "topic": "generation-time",
+ "hook": "One cell that divides every 20 minutes could have more than 16 million descendants after 8 hours. Nothing speeds up along the way. Each cell just becomes two.",
+ "prereq": [
+  {
+   "q": "What does one cell become after dividing twice?",
+   "options": [
+    "4 cells",
+    "2 cells",
+    "3 cells"
+   ],
+   "correct": 0,
+   "why": "Two become four: each division doubles the number.",
+   "review": "microbe-groups"
+  },
+  {
+   "q": "Which number is 2 × 2 × 2 × 2 × 2?",
+   "options": [
+    "32",
+    "10",
+    "16"
+   ],
+   "correct": 0,
+   "why": "Five doublings multiply by 32.",
+   "review": "microbe-groups"
+  }
+ ],
+ "figure": {
+  "figure": "generation-time-two-scales",
+  "caption": "The same culture twice. Only the scale is different."
+ },
+ "chain": [
+  {
+   "cause": "A cell copies its DNA and splits in two",
+   "effect": "one round of binary fission doubles the number"
+  },
+  {
+   "cause": "Every new cell can divide as well",
+   "effect": "the population multiplies instead of adding"
+  },
+  {
+   "cause": "Doubling takes a fixed time in fixed conditions",
+   "effect": "that time is the generation time"
+  },
+  {
+   "cause": "Food runs out or conditions change",
+   "effect": "the generation time gets longer, and growth stops"
+  }
+ ],
+ "ideas": [
+  "After <i>n</i> doublings, <i>N</i> = <i>N</i><sub>0</sub> × 2<sup><i>n</i></sup>.",
+  "<i>n</i> = log(<i>N</i>/<i>N</i><sub>0</sub>) / log 2. If the fold is 2, 4, 8, 16, you can count doublings in your head.",
+  "Generation time = time / number of doublings.",
+  "Species and conditions both set it: temperature, food, oxygen and pH."
+ ],
+ "misconception": {
+  "wrong": "A culture that grows 8 times in an hour has a generation time of 60/8 = 7.5 minutes.",
+  "right": "Growing 8 times is 3 doublings, so the generation time is 60/3 = 20 minutes."
+ },
+ "check": [
+  "mbi-generation-time-1",
+  "mbi-generation-time-2",
+  "mbi-generation-time-3",
+  "mbi-generation-time-4",
+  "mbi-generation-time-6",
+  "mbi-generation-time-10",
+  "mbi-generation-time-13",
+  "mbi-generation-time-15"
+ ],
+ "summary": "Bacteria multiply by binary fission, so a growing population doubles again and again. Find the fold increase, turn it into doublings, and divide the time by the doublings to get the generation time. On a log scale steady growth is a straight line, and small differences in generation time become enormous differences in numbers."
+}

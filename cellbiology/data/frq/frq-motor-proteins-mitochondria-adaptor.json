@@ -1,0 +1,230 @@
+{
+ "id": "frq-motor-proteins-mitochondria-adaptor",
+ "type": "problem",
+ "points": 9,
+ "title": "Which way do the mitochondria go?",
+ "units": [
+  "cytoskeleton"
+ ],
+ "topics": [
+  "motor-proteins",
+  "microtubule-dynamics"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Mitochondria in nerve cells",
+  "invented": true,
+  "text": "In the axons of these nerve cells, microtubule plus ends point away from the cell body. Mitochondria are filmed in normal cells and in cells that lack protein L, a linker found on mitochondria. Vesicles that carry another cargo are filmed in the same cells.",
+  "table": {
+   "caption": "Traffic in the axon (invented data for practice)",
+   "cols": [
+    "Cells",
+    "Mitochondria moving outward (per hour)",
+    "Mitochondria moving inward (per hour)",
+    "Vesicles moving outward (per hour)"
+   ],
+   "rows": [
+    [
+     "Normal",
+     "24",
+     "18",
+     "150"
+    ],
+    [
+     "Without protein L",
+     "2",
+     "17",
+     "146"
+    ],
+    [
+     "Without protein L, with protein L added back",
+     "22",
+     "18",
+     "151"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which motor most likely carries mitochondria outward, and which carries them inward? Explain how you know.",
+   "rubric": [
+    {
+     "point": "Outward: kinesin, because it walks toward the plus end, which points away from the cell body.",
+     "accept": [
+      "kinesin with a reason from the direction of the microtubules"
+     ]
+    },
+    {
+     "point": "Inward: dynein, because it walks toward the minus end.",
+     "accept": [
+      "dynein with a reason"
+     ]
+    }
+   ],
+   "sample": "Plus ends point outward. Kinesin walks toward the plus end, so it carries mitochondria out. Dynein walks toward the minus end, so it carries them in."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What is the job of protein L? Use the data on mitochondria and on vesicles.",
+   "rubric": [
+    {
+     "point": "It links mitochondria to the outward motor, since outward traffic falls from 24 to 2 and inward traffic stays the same.",
+     "accept": [
+      "it connects mitochondria to kinesin"
+     ]
+    },
+    {
+     "point": "It is not needed for the motor itself or for the tracks, since vesicles still move outward at the normal rate.",
+     "accept": [
+      "vesicle traffic shows that kinesin and microtubules work"
+     ]
+    }
+   ],
+   "sample": "Protein L connects mitochondria to kinesin. Without it, outward traffic of mitochondria drops from 24 to 2, and inward traffic does not change. The motor and the tracks are fine, because other vesicles still move outward as before."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "By what percent does the loss of protein L lower the outward traffic of mitochondria?",
+   "rubric": [
+    {
+     "point": "$\\frac{24 - 2}{24} = 92\\%$.",
+     "accept": [
+      "91.7%",
+      "about 92%"
+     ]
+    }
+   ],
+   "sample": "$\\frac{24 - 2}{24} = 0.917$, so the traffic falls by about 92%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         22,
+         24
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "div",
+          "args": [
+           2,
+           24
+          ]
+         }
+        ]
+       },
+       "why": "That is the share that is left. The drop is the rest."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A mitochondrion moves outward at 0.50 µm per second without stopping. How many hours does it need for an axon of 9.0 cm? How many 8 nm steps does its motor take each second?",
+   "rubric": [
+    {
+     "point": "50 hours.",
+     "accept": [
+      "180,000 seconds"
+     ]
+    },
+    {
+     "point": "About 63 steps per second.",
+     "accept": [
+      "62.5"
+     ]
+    }
+   ],
+   "sample": "9.0 cm is 90,000 µm. $\\frac{90000}{0.50} = 180{,}000$ s, and $\\frac{180000}{3600} = 50$ hours. Each second it covers 500 nm, which is $\\frac{500}{8} = 63$ steps.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         90000,
+         0.5
+        ]
+       },
+       3600
+      ]
+     },
+     "prob": false,
+     "unit": "h",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           9000,
+           0.5
+          ]
+         },
+         3600
+        ]
+       },
+       "why": "Check the units: 9.0 cm is 90 mm, or 90,000 µm."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "What does the third row of the table add? What would you expect to see at the far end of the axons in cells without protein L?",
+   "rubric": [
+    {
+     "point": "It is a rescue: with protein L back, traffic returns, so the loss of protein L was the cause.",
+     "accept": [
+      "rules out another change in the cells"
+     ]
+    },
+    {
+     "point": "Few mitochondria and little ATP at the far end.",
+     "accept": [
+      "mitochondria pile up near the cell body"
+     ]
+    }
+   ],
+   "sample": "Adding protein L back restores the traffic, so its loss was the cause and not some other change in these cells. Without protein L, the far end would have few mitochondria, and so too little ATP."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "vectors-components",
+ "hook": "\"The hospital is 8 km away\" will not get an ambulance there. \"8 km, 37° north of east\" will. Some quantities are useless without a direction, and they need their own kind of arithmetic.",
+ "prereq": [
+  {
+   "q": "A rectangle is made 3 times as long and 3 times as wide. How does its diagonal change?",
+   "options": [
+    "It is 3 times as long",
+    "It is 9 times as long",
+    "It is 6 times as long"
+   ],
+   "correct": 0,
+   "why": "A diagonal is a length, so it takes the scale factor once.",
+   "review": "physics-scaling"
+  },
+  {
+   "q": "How many kilometers is 520 m?",
+   "options": [
+    "0.52 km",
+    "5.2 km",
+    "0.052 km"
+   ],
+   "correct": 0,
+   "why": "520 m × (1 km / 1000 m) = 0.52 km.",
+   "review": "physics-units-estimates"
+  }
+ ],
+ "figure": {
+  "figure": "vectors-one-vector-two-components",
+  "caption": "The dashed arrows together do the same job as the solid one."
+ },
+ "chain": [
+  {
+   "cause": "An arrow has a length and a direction",
+   "effect": "it can stand for a quantity such as \"8.0 km, 37° north of east\""
+  },
+  {
+   "cause": "You drop a line from its tip to the axis",
+   "effect": "you get a right triangle with the arrow as its longest side"
+  },
+  {
+   "cause": "Cosine gives the side next to the angle, sine the side opposite",
+   "effect": "you have the two components"
+  },
+  {
+   "cause": "The arrow points left or down",
+   "effect": "that component gets a minus sign"
+  }
+ ],
+ "ideas": [
+  "Side next to the angle: cosine. Side opposite: sine. This works for either axis.",
+  "From components to magnitude: $\\sqrt{x^2 + y^2}$. To the angle: arctan (opposite / adjacent), then check it against a sketch.",
+  "A component can be negative or zero. A magnitude is never negative.",
+  "You choose the axes. Say which way is positive."
+ ],
+ "misconception": {
+  "wrong": "The <i>x</i> component is always the one with the cosine.",
+  "right": "The cosine goes with the axis from which the angle is measured. For \"20° west of north\", the north component takes the cosine."
+ },
+ "check": [
+  "cph-vectors-components-1",
+  "cph-vectors-components-2",
+  "cph-vectors-components-3",
+  "cph-vectors-components-4",
+  "cph-vectors-components-6",
+  "cph-vectors-components-7",
+  "cph-vectors-components-8",
+  "cph-vectors-components-15"
+ ],
+ "summary": "A vector has a magnitude and a direction. Its components say how much of it lies along each axis, with a sign. Use the cosine for the side next to the angle and the sine for the side opposite. To go back, use the Pythagorean theorem and the arctangent, and let a sketch tell you the quadrant."
+}

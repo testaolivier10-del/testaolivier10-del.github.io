@@ -1,0 +1,71 @@
+{
+ "topic": "product-rule",
+ "hook": "A phone game has 2,000 players who each spend 3 dollars a month. The number of players grows, and so does the spending of each one. The new income has two sources: new players who pay the old amount, and old players who pay a bit more. Add them up and you have the product rule.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $x^2 + e^x$ ?",
+   "options": [
+    "$2x + e^x$",
+    "$2x + xe^{x - 1}$",
+    "$2x \\cdot e^x$"
+   ],
+   "correct": 0,
+   "why": "A sum goes term by term, and $e^x$ is its own derivative.",
+   "review": "exponential-derivative"
+  },
+  {
+   "q": "$g$ is differentiable at 4. What does this tell you about $\\lim_{x \\to 4} g(x)$ ?",
+   "options": [
+    "It equals $g(4)$",
+    "It equals 0",
+    "It may not exist"
+   ],
+   "correct": 0,
+   "why": "A differentiable function is continuous.",
+   "review": "differentiability"
+  }
+ ],
+ "figure": {
+  "figure": "product-rule-rectangle",
+  "caption": "Two strips, two terms. The corner is too small to count."
+ },
+ "chain": [
+  {
+   "cause": "Let $x$ move by a small step",
+   "effect": "both factors change"
+  },
+  {
+   "cause": "Hold the second factor and let the first one move",
+   "effect": "you get the term $f'g$"
+  },
+  {
+   "cause": "Hold the first factor and let the second one move",
+   "effect": "you get the term $fg'$"
+  },
+  {
+   "cause": "Add both terms",
+   "effect": "you have $(fg)'$"
+  }
+ ],
+ "ideas": [
+  "$(fg)' = f'g + fg'$, if $f$ and $g$ are differentiable.",
+  "With numbers from a table, write down $f$, $f'$, $g$, $g'$ and put them in.",
+  "Factor the result, for example $e^x$, before you look for zeros.",
+  "Three factors give three terms, with one factor differentiated in each."
+ ],
+ "misconception": {
+  "wrong": "$(fg)' = f'g'$",
+  "right": "Test it on $x \\cdot x$. The product of the derivatives is 1, but $x^2$ has the derivative $2x$. The rule is $f'g + fg'$."
+ },
+ "check": [
+  "ccl-product-rule-9",
+  "ccl-product-rule-1",
+  "ccl-product-rule-2",
+  "ccl-product-rule-3",
+  "ccl-product-rule-5",
+  "ccl-product-rule-6",
+  "ccl-product-rule-11",
+  "ccl-product-rule-12"
+ ],
+ "summary": "When both factors of a product change, the change has two parts: $f'g$ from the first factor and $fg'$ from the second. Add them, never multiply the derivatives. Simplify the product first if algebra allows it, and factor the derivative if you need its zeros."
+}

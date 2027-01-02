@@ -1,0 +1,72 @@
+{
+ "topic": "phase-diagrams",
+ "hook": "On Mars, a puddle of pure water would boil and freeze at almost the same time. In a coffee factory, carbon dioxide flows like a gas and dissolves like a liquid. One kind of map predicts both.",
+ "prereq": [
+  {
+   "q": "What happens when the vapor pressure of a liquid equals the pressure around it?",
+   "options": [
+    "It boils",
+    "It freezes",
+    "It stops evaporating"
+   ],
+   "correct": 0,
+   "why": "Bubbles of vapor can form inside.",
+   "review": "vapor-pressure"
+  },
+  {
+   "q": "What is sublimation?",
+   "options": [
+    "Solid to gas",
+    "Gas to liquid",
+    "Liquid to solid"
+   ],
+   "correct": 0,
+   "why": "Dry ice does it at 1 atm.",
+   "review": "heating-curves"
+  }
+ ],
+ "figure": {
+  "figure": "phase-diagrams-co2",
+  "caption": "Find 1 atm on the axis and move right. You go from solid to gas and never meet the liquid."
+ },
+ "chain": [
+  {
+   "cause": "Pick a temperature and a pressure",
+   "effect": "a point on the map tells you the phase"
+  },
+  {
+   "cause": "Cross a curve",
+   "effect": "the phase changes"
+  },
+  {
+   "cause": "Stay on a curve",
+   "effect": "two phases exist side by side"
+  },
+  {
+   "cause": "Go beyond the critical point",
+   "effect": "the difference between liquid and gas is gone"
+  }
+ ],
+ "ideas": [
+  "Three regions, three curves, one triple point.",
+  "A horizontal line at 1 atm gives the normal melting and boiling points.",
+  "Triple point above 1 atm: the solid sublimes at 1 atm (carbon dioxide).",
+  "Above the critical temperature no pressure makes a liquid.",
+  "Melting line leans right for most substances. For water it leans left, because ice is less dense."
+ ],
+ "misconception": {
+  "wrong": "Any gas becomes a liquid if you press hard enough.",
+  "right": "Only below its critical temperature. Nitrogen at room temperature stays one phase at any pressure you can reach in a tank."
+ },
+ "check": [
+  "gch-phase-diagrams-1",
+  "gch-phase-diagrams-2",
+  "gch-phase-diagrams-3",
+  "gch-phase-diagrams-8",
+  "gch-phase-diagrams-9",
+  "gch-phase-diagrams-10",
+  "gch-phase-diagrams-12",
+  "gch-phase-diagrams-13"
+ ],
+ "summary": "A phase diagram shows the stable phase at each temperature and pressure. Curves mark where two phases exist together, and all three meet at the triple point. The curve between liquid and gas ends at the critical point."
+}

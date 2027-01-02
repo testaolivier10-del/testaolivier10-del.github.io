@@ -718,6 +718,35 @@
      ]
     }
    }
+  },
+  {
+   "id": "gen-lac-mutants-21",
+   "type": "multi",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In which of these partial diploids is β-galactosidase made even without lactose? (Superscripts: $I^-$ no repressor, $O^c$ operator that cannot bind repressor.) Select all that apply.",
+   "options": [
+    "$I^- O^+ Z^+ / I^+ O^+ Z^-$",
+    "$I^+ O^c Z^+ / I^+ O^+ Z^-$",
+    "$I^+ O^c Z^- / I^+ O^+ Z^+$",
+    "$I^- O^+ Z^+ / I^- O^+ Z^+$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The operator acts only on its own DNA molecule (cis). The repressor is a protein that can move, so one good $I$ gene serves both copies (trans).",
+    "options": [
+     "The good copy of $I$ makes repressor that acts on both operators.",
+     "The $O^c$ operator is on the same DNA as the working $Z^+$, so $Z$ is always on.",
+     "The $O^c$ controls a broken $Z$. The working $Z$ has a normal operator.",
+     "Neither copy makes repressor, so both operators stay open."
+    ]
+   }
   }
  ]
 }

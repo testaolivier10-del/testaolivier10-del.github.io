@@ -1,0 +1,72 @@
+{
+ "topic": "circulation-design",
+ "hook": "Your right ventricle and your left ventricle pump the same amount of blood every minute. One does it with a peak pressure near 25 mmHg and the other needs about 120. The plumbing explains why.",
+ "prereq": [
+  {
+   "q": "Which way does a fluid flow through a tube?",
+   "options": [
+    "From higher pressure to lower pressure",
+    "From lower pressure to higher pressure",
+    "Toward the end with less oxygen"
+   ],
+   "correct": 0,
+   "why": "Flow runs down a pressure gradient. Oxygen has no say in it.",
+   "review": "gradients-flow-resistance"
+  },
+  {
+   "q": "The pressure difference across a tube stays the same and its resistance doubles. What happens to the flow?",
+   "options": [
+    "It halves",
+    "It doubles",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Flow is the pressure difference divided by the resistance.",
+   "review": "gradients-flow-resistance"
+  }
+ ],
+ "figure": {
+  "figure": "circulation-design-loops",
+  "caption": "Follow one red blood cell around both loops. Red is oxygen-rich blood and blue is oxygen-poor blood."
+ },
+ "chain": [
+  {
+   "cause": "The two loops are joined end to end",
+   "effect": "both sides of the heart pump the same flow"
+  },
+  {
+   "cause": "The body loop has a much higher resistance",
+   "effect": "the left ventricle must make a much higher pressure"
+  },
+  {
+   "cause": "The organs of the body sit in parallel",
+   "effect": "each gets fresh blood and can change its own flow"
+  },
+  {
+   "cause": "Valves open and close with pressure",
+   "effect": "blood moves one way"
+  }
+ ],
+ "ideas": [
+  "<b>Systemic circulation:</b> left ventricle, aorta, body, right atrium. <b>Pulmonary circulation:</b> right ventricle, lungs, left atrium.",
+  "Artery means away from the heart. It says nothing about oxygen.",
+  "Series: same flow through both. Parallel: same pressure for each, flows add up.",
+  "Resistance of a loop = (pressure at its start − pressure at its end) / flow.",
+  "<b>Portal circulation:</b> two capillary beds in a row, such as gut then liver."
+ ],
+ "misconception": {
+  "wrong": "The left ventricle pumps more blood than the right, because it feeds the whole body.",
+  "right": "The two sides are in series, so their flows match. The left side makes a higher pressure because its loop has a higher resistance."
+ },
+ "check": [
+  "hph-circulation-design-1",
+  "hph-circulation-design-2",
+  "hph-circulation-design-3",
+  "hph-circulation-design-4",
+  "hph-circulation-design-8",
+  "hph-circulation-design-11",
+  "hph-circulation-design-13",
+  "hph-circulation-design-16"
+ ],
+ "summary": "The right heart sends blood to the lungs and the left heart sends the same flow to the body. The body loop has a resistance some 15 times higher, so it needs a far higher pressure and a thicker wall. Organs sit in parallel, which gives each one fresh blood and its own control. Four passive valves keep the flow going one way."
+}

@@ -1,0 +1,15 @@
+{
+ "slug": "replication-fork-lab",
+ "kind": "simulator",
+ "topic": "replication-fork",
+ "intro": "<p>Move a replication fork along DNA and watch both sides being copied, one in a single run and one in pieces. Stop a protein to see what goes wrong. Then follow a chromosome to its end.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>The fork.</b> It opens about 1,000 bp a second, as in <i>E. coli</i>. A new piece starts every 1,200 nucleotides and grows away from the fork at about the same speed. When it reaches the piece before, that piece’s RNA is replaced and the break is sealed.</p><p><b>The end.</b> A human chromosome end, letter by letter. Telomerase adds GGTTAG, the repeat TTAGGG read from another starting letter.</p>",
+ "contexts": [
+  { "id": "fork", "types": ["fork"], "topic": "replication-fork" },
+  { "id": "missing", "types": ["missing"], "topic": "replication-fork" },
+  { "id": "bases", "types": ["bases"], "topic": "replication-fork" },
+  { "id": "count", "types": ["count"], "topic": "replication-origins" },
+  { "id": "ends", "types": ["ends"], "topic": "telomeres-telomerase" }
+ ]
+}

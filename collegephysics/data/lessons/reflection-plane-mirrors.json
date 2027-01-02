@@ -1,0 +1,72 @@
+{
+ "topic": "reflection-plane-mirrors",
+ "hook": "Hold up your right hand in front of a mirror and somebody back there holds up a hand too, at the same distance, at the same moment. There is no one behind the glass and no light either. Yet your eyes tell you exactly how far away that person is, and they are right.",
+ "prereq": [
+  {
+   "q": "A right triangle has an angle of 28°. How large is the other acute angle?",
+   "options": [
+    "62°",
+    "152°",
+    "28°"
+   ],
+   "correct": 0,
+   "why": "The two acute angles of a right triangle add up to 90°.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "Two cars drive toward each other, each at 5 m/s over the ground. How fast does the gap between them close?",
+   "options": [
+    "10 m/s",
+    "5 m/s",
+    "0 m/s"
+   ],
+   "correct": 0,
+   "why": "Seen from one car, the other approaches with both speeds together.",
+   "review": "relative-velocity"
+  }
+ ],
+ "figure": {
+  "figure": "reflection-plane-mirror-image",
+  "caption": "The rays that enter the eye seem to come from a point behind the mirror. That point is the virtual image."
+ },
+ "chain": [
+  {
+   "cause": "Light from an object strikes a mirror",
+   "effect": "each ray leaves at the angle at which it came"
+  },
+  {
+   "cause": "The rays spread out as they travel to your eye",
+   "effect": "your brain follows them straight back"
+  },
+  {
+   "cause": "All of them trace back to one point behind the mirror",
+   "effect": "you see an image there"
+  },
+  {
+   "cause": "No light really comes from that point",
+   "effect": "the image is virtual, and a screen cannot catch it"
+  }
+ ],
+ "ideas": [
+  "<b>Law of reflection:</b> $\\theta_r = \\theta_i$, both measured from the normal.",
+  "<b>Plane mirror:</b> image upright, virtual, same size, as far behind as the object is in front.",
+  "<b>Unfold the path:</b> a ray from object to mirror to eye is as long as the straight line from the image to the eye.",
+  "<b>Turn the mirror by θ</b> and the reflected beam turns by 2θ.",
+  "<b>Rough surfaces</b> obey the same law spot by spot. The rays leave in all directions, and no image forms."
+ ],
+ "misconception": {
+  "wrong": "You need to step back from a short mirror to see your feet.",
+  "right": "Stepping back does not help. The ray from your feet to your eyes strikes the mirror halfway up to your eyes, wherever you stand. What counts is how low the mirror hangs."
+ },
+ "check": [
+  "cph-reflection-plane-mirrors-1",
+  "cph-reflection-plane-mirrors-2",
+  "cph-reflection-plane-mirrors-3",
+  "cph-reflection-plane-mirrors-4",
+  "cph-reflection-plane-mirrors-6",
+  "cph-reflection-plane-mirrors-7",
+  "cph-reflection-plane-mirrors-8",
+  "cph-reflection-plane-mirrors-14"
+ ],
+ "summary": "Light travels in straight rays and leaves a mirror at the angle at which it arrived, measured from the normal. Rays from one point, reflected by a flat mirror, seem to come from one point behind it. That point is a virtual image: upright, of full size, and as far behind as the object is in front."
+}

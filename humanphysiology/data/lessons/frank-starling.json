@@ -1,0 +1,72 @@
+{
+ "topic": "frank-starling",
+ "hook": "Lift the legs of a person lying down and a few hundred milliliters of blood slide toward the heart. Nobody tells the heart what to do. It simply squeezes harder on the very next beat.",
+ "prereq": [
+  {
+   "q": "What is stroke volume?",
+   "options": [
+    "End-diastolic volume minus end-systolic volume",
+    "Heart rate times end-diastolic volume",
+    "End-systolic volume divided by end-diastolic volume"
+   ],
+   "correct": 0,
+   "why": "It is what leaves the ventricle in one beat.",
+   "review": "cardiac-output"
+  },
+  {
+   "q": "In skeletal muscle, why does force fall at very short lengths?",
+   "options": [
+    "The filaments crowd and overlap the wrong way",
+    "The muscle runs out of ATP at once",
+    "The nerve stops firing"
+   ],
+   "correct": 0,
+   "why": "Thin filaments collide and pull on the wrong side, so fewer cross-bridges help.",
+   "review": "length-tension-force-velocity"
+  }
+ ],
+ "figure": {
+  "figure": "frank-starling-curve",
+  "caption": "Move right along the curve: a fuller ventricle ejects more, until the curve flattens."
+ },
+ "chain": [
+  {
+   "cause": "More blood comes back to the heart",
+   "effect": "the end-diastolic volume rises"
+  },
+  {
+   "cause": "The sarcomeres are stretched further",
+   "effect": "the filaments respond more strongly to the same calcium"
+  },
+  {
+   "cause": "The next beat is stronger",
+   "effect": "stroke volume rises and the extra blood is pumped on"
+  },
+  {
+   "cause": "The other ventricle then fills more",
+   "effect": "the two sides stay matched"
+  }
+ ],
+ "ideas": [
+  "<b>Preload</b> is stretch before the squeeze. EDV is the best everyday measure. End-diastolic pressure stands in for it.",
+  "<b>Frank-Starling:</b> fill more, eject more, on the next beat, with no nerves.",
+  "The main cause is higher calcium sensitivity at longer length. Filament overlap adds a little.",
+  "The curve is steep at low filling and flat at high filling.",
+  "A stiff ventricle, or pressure from outside, breaks the link between pressure and stretch."
+ ],
+ "misconception": {
+  "wrong": "A ventricle that fills more pumps harder because the extra pressure pushes the blood out.",
+  "right": "The pressure at the end of filling is only about 10 mmHg, far below that of the aorta. The extra force comes from stretched muscle."
+ },
+ "check": [
+  "hph-frank-starling-1",
+  "hph-frank-starling-2",
+  "hph-frank-starling-4",
+  "hph-frank-starling-5",
+  "hph-frank-starling-6",
+  "hph-frank-starling-9",
+  "hph-frank-starling-10",
+  "hph-frank-starling-13"
+ ],
+ "summary": "Preload is the stretch on the ventricle before it contracts. Within limits, more stretch gives a stronger beat, because stretched filaments respond more to the same calcium. This Frank-Starling relationship lets the heart pump on whatever comes back to it and keeps the right and left outputs equal. It works beat by beat and needs no nerves."
+}

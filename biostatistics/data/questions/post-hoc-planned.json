@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "post-hoc-planned-s1": {
+   "kind": "quantitative",
+   "title": "Tunnels in four soils",
+   "text": "Thirty-six earthworms are assigned at random to boxes with four soils, one worm to a box and 9 to a soil. The response is the length of tunnel dug in one night. The ANOVA gives F = 6.5 and p = 0.001, with a mean square within groups of 36 and 32 degrees of freedom. For 4 groups and 32 degrees of freedom, the Tukey value is <i>q</i> = 3.83.",
+   "invented": true,
+   "table": {
+    "caption": "Tunnel length (invented data for practice)",
+    "cols": [
+     "Soil",
+     "Worms",
+     "Mean tunnel (cm)"
+    ],
+    "rows": [
+     [
+      "Clay",
+      "9",
+      "41"
+     ],
+     [
+      "Peat",
+      "9",
+      "46"
+     ],
+     [
+      "Sand",
+      "9",
+      "44"
+     ],
+     [
+      "Loam",
+      "9",
+      "53"
+     ]
+    ]
+   }
+  },
+  "post-hoc-planned-s2": {
+   "kind": "quantitative",
+   "title": "A repellent at three strengths",
+   "text": "Thirty-three volunteers are assigned at random to a mosquito repellent at one of three strengths. The response is how many hours it works. Software prints Tukey comparisons after a significant ANOVA.",
+   "invented": true,
+   "table": {
+    "caption": "All pairs of strengths (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Difference (h)",
+     "95% Tukey interval (h)",
+     "Adjusted p"
+    ],
+    "rows": [
+     [
+      "Medium − low",
+      "0.8",
+      "−0.25 to 1.85",
+      "0.165"
+     ],
+     [
+      "High − low",
+      "2.1",
+      "1.05 to 3.15",
+      "&lt; 0.001"
+     ],
+     [
+      "High − medium",
+      "1.3",
+      "0.25 to 2.35",
+      "0.013"
+     ]
+    ]
+   }
+  },
+  "post-hoc-planned-s3": {
+   "kind": "quantitative",
+   "title": "Seaweed in hen feed",
+   "text": "A farm asks one question before the study starts: does adding seaweed, of either kind, change the strength of eggshells? Thirty hens are assigned at random, 10 to a feed. The mean square within groups is 20, with 27 degrees of freedom.",
+   "invented": true,
+   "table": {
+    "caption": "Eggshell strength (invented data for practice)",
+    "cols": [
+     "Feed",
+     "Hens",
+     "Mean shell strength (N)"
+    ],
+    "rows": [
+     [
+      "Plain",
+      "10",
+      "30"
+     ],
+     [
+      "Plain + brown seaweed",
+      "10",
+      "34"
+     ],
+     [
+      "Plain + red seaweed",
+      "10",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-post-hoc-planned-1",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the honestly significant difference. Then give its value in cm.",
+   "stimulus": "post-hoc-planned-s1",
+   "why": {
+    "correct": "$HSD = q\\sqrt{\\frac{MS_{within}}{n}} = 3.83 \\sqrt{\\frac{36}{9}} = 3.83 \\times 2 = 7.66$ cm."
+   },
+   "setup": {
+    "answer": "3.83 * sqrt(36 / 9)",
+    "mistakes": [
+     {
+      "expr": "3.83 * sqrt(36 / 36)",
+      "why": "Divide by the number of worms in each group, 9, not by all 36."
+     },
+     {
+      "expr": "3.83 * 36 / 9",
+      "why": "Take the square root of 36/9 before you multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hsd",
+      "args": [
+       3.83,
+       36,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-2",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the six pairs of soils differ significantly?",
+   "stimulus": "post-hoc-planned-s1",
+   "why": {
+    "correct": "The gaps are 5, 3, 12, 2, 7 and 9 cm. Two of them are larger than 7.66: loam and clay (12), and loam and sand (9)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Loam and peat are 7 cm apart, which is just short of 7.66."
+     },
+     {
+      "value": 6,
+      "why": "A significant ANOVA does not mean that all pairs differ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-3",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which letter display fits these results?",
+   "stimulus": "post-hoc-planned-s1",
+   "options": [
+    "Loam a, peat a, sand a, clay b",
+    "Loam a, peat b, sand b, clay b",
+    "Loam a, peat ab, sand b, clay b",
+    "Loam a, peat b, sand c, clay d"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Groups that share a letter do not differ significantly.",
+    "options": [
+     "Loam and sand differ by 9 cm, so they cannot share a letter.",
+     "Loam and peat are not significantly different, so they need a letter in common.",
+     "Right: peat shares a letter with loam and with the other two.",
+     "Four different letters would mean that all six pairs differ."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-4",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Peat does not differ significantly from loam, and it does not differ significantly from clay. Loam and clay do differ. Is this a contradiction?",
+   "stimulus": "post-hoc-planned-s1",
+   "options": [
+    "No: \"not shown to differ\" is not the same as \"equal\"",
+    "No: the Tukey method allows one wrong result in twenty",
+    "Yes: if peat equals both, loam and clay have to be equal",
+    "Yes: one of the three comparisons has to be a slip"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Failing to reject leaves a question open. It does not make two means the same.",
+    "options": [
+     "Right: peat lies in between, and the study cannot place it with either one.",
+     "That limit is about false alarms. It does not explain this pattern.",
+     "The test did not show that peat equals either of them.",
+     "All three follow from the gaps and the cutoff."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-5",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A larger study has 36 worms in each soil and the same mean square within. Its <i>q</i> is 3.68. What is the new honestly significant difference in cm?",
+   "stimulus": "post-hoc-planned-s1",
+   "why": {
+    "correct": "$3.68 \\sqrt{\\frac{36}{36}} = 3.68$ cm. With more worms, smaller gaps can be detected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hsd",
+     "args": [
+      3.68,
+      36,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hsd",
+       "args": [
+        3.68,
+        36,
+        9
+       ]
+      },
+      "why": "There are now 36 worms in each group, not 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-6",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the output show at a family-wise α of 0.05?",
+   "stimulus": "post-hoc-planned-s2",
+   "options": [
+    "Each strength differs from the two others",
+    "High differs from low and from medium",
+    "Low differs from medium, and high from low",
+    "High differs from low, and from nothing else"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "These p-values are already adjusted. Compare them with 0.05 directly.",
+    "options": [
+     "Medium and low do not differ significantly: p = 0.165.",
+     "Right: both adjusted p-values are below 0.05, and both intervals leave out 0.",
+     "The interval for medium minus low includes 0.",
+     "High and medium differ too: p = 0.013."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-7",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the honestly significant difference here, in hours? Work it out from an interval.",
+   "stimulus": "post-hoc-planned-s2",
+   "why": {
+    "correct": "Each interval is the difference ± HSD. Half the width of $1.05$ to $3.15$ is $\\frac{3.15 - 1.05}{2} = 1.05$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.15,
+        1.05
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "That is the full width of the interval. The honestly significant difference is half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-8",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about medium and low strength is best?",
+   "stimulus": "post-hoc-planned-s2",
+   "options": [
+    "They work for the same number of hours",
+    "Medium works longer, since 0.8 is above 0",
+    "Medium works 1.85 hours longer than low",
+    "Medium may work up to 1.85 hours longer, or slightly less long"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An interval says what is still possible: from 0.25 hours shorter to 1.85 hours longer.",
+    "options": [
+     "The test does not show that two means are equal.",
+     "The sample difference may be chance, as the interval includes 0.",
+     "That is the upper end of the interval, not the best guess.",
+     "Right: read off both ends of the interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-9",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone runs a plain two-sample t-test on medium and low and gets p = 0.07. Why is it smaller than 0.165?",
+   "stimulus": "post-hoc-planned-s2",
+   "options": [
+    "The plain test compares other volunteers than the Tukey method does",
+    "The plain test uses medians, and the Tukey method uses means",
+    "The plain test takes no account of the two other comparisons",
+    "The plain test has more power because it leaves out one group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Protection for the whole family has a price, and each single comparison pays it.",
+    "options": [
+     "Both compare the same two groups.",
+     "Both compare means.",
+     "Right: the Tukey method raises p to protect all three at once.",
+     "Leaving out a group loses information about the scatter. The gap comes from the correction."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-10",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The planned contrast is the average of the two seaweed means minus the plain mean. What is its value in newtons?",
+   "stimulus": "post-hoc-planned-s3",
+   "why": {
+    "correct": "$\\frac{34 + 36}{2} - 30 = 5$ N. The weights are −1, ½ and ½, which add up to 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         34,
+         36
+        ]
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        70,
+        30
+       ]
+      },
+      "why": "Average the two seaweed means before you subtract."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36,
+        30
+       ]
+      },
+      "why": "The question is about both kinds of seaweed together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-11",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The standard error of a contrast is $\\sqrt{MS_{within} \\sum \\frac{c_i^2}{n_i}}$, where the $c_i$ are the weights. Write the setup, then give its value in newtons.",
+   "stimulus": "post-hoc-planned-s3",
+   "why": {
+    "correct": "$\\sqrt{20 \\times \\frac{1 + 0.25 + 0.25}{10}} = \\sqrt{3} = 1.73$ N."
+   },
+   "setup": {
+    "answer": "sqrt(20 * (1^2 / 10 + 0.5^2 / 10 + 0.5^2 / 10))",
+    "mistakes": [
+     {
+      "expr": "sqrt(20 * (1 / 10 + 0.5 / 10 + 0.5 / 10))",
+      "why": "Square the weights: 1, 0.25 and 0.25."
+     },
+     {
+      "expr": "sqrt(20 * (1^2 + 0.5^2 + 0.5^2))",
+      "why": "Divide each squared weight by the group size, 10."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20,
+         {
+          "fn": "div",
+          "args": [
+           1.5,
+           10
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-12",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the <i>t</i> statistic for the contrast.",
+   "stimulus": "post-hoc-planned-s3",
+   "why": {
+    "correct": "$t = \\frac{5}{1.73} = 2.89$ with 27 degrees of freedom, so p = 0.008. Shells are stronger with seaweed than without."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      {
+       "fn": "sqrt",
+       "args": [
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        3
+       ]
+      },
+      "why": "Divide by the standard error, 1.73, not by its square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-13",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why may the farm use an ordinary <i>t</i> critical value here, without a correction?",
+   "stimulus": "post-hoc-planned-s3",
+   "options": [
+    "Because the ANOVA has just three groups",
+    "Because it is a single question, fixed in advance",
+    "Because hens were assigned to the feeds at random",
+    "Because the contrast uses the data from the whole flock"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A comparison earns this freedom by being planned, and by being one of very few.",
+    "options": [
+     "Three groups still give three pairs, and testing them all would need a correction.",
+     "Right: one planned test keeps its own 5% risk.",
+     "Random assignment supports a claim about cause. It does not deal with many tests.",
+     "Using all the data gives power. It does not limit the number of questions."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-14",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Five new diets for trout are each compared with the standard diet. Nobody plans to compare the new diets with each other. Which method fits best?",
+   "options": [
+    "Tukey's method",
+    "Five plain t-tests",
+    "Another ANOVA",
+    "Dunnett's test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the method to the comparisons that you want.",
+    "options": [
+     "It protects all 15 pairs, including 10 that nobody asked about, and loses power.",
+     "Five tests with no correction give too many false alarms.",
+     "A second ANOVA would not say which diets differ from the standard.",
+     "Right: it is made for several treatments against one control."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-15",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In that study of six diets, how many comparisons would <i>all pairs</i> need?",
+   "why": {
+    "correct": "$\\frac{6 \\times 5}{2} = 15$. Comparing each new diet with the standard takes just 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the number of comparisons with the standard diet."
+     },
+     {
+      "value": 30,
+      "why": "That counts each pair twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-16",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparisons count as <i>planned</i>? Select all that apply.",
+   "options": [
+    "The protocol names \"low dose against placebo\" before the first patient joins",
+    "The two groups with the largest gap in the graph are compared",
+    "A pair is tested because the ANOVA was significant",
+    "A colleague suggests a new pair while reading the results"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "What matters is when the comparison was chosen, not how sensible it sounds.",
+    "options": [
+     "Right: the question came before the data.",
+     "Picking the largest gap after a look at the data invites a false alarm.",
+     "That is a post hoc comparison.",
+     "The suggestion came from the results, so the test is post hoc."
+    ]
+   }
+  },
+  {
+   "id": "bst-post-hoc-planned-17",
+   "unit": "anova-one-way",
+   "topic": "post-hoc-planned",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An ANOVA gives p = 0.04, but no pair is significant with the Tukey method. What is the best explanation?",
+   "options": [
+    "The two methods ask different questions and can disagree near the cutoff",
+    "One of the calculations is wrong, since a small p needs a different pair",
+    "The ANOVA is a false alarm, since the Tukey method is the stricter one",
+    "The population means are equal, since not one pair can be told apart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Report both results. The means differ somewhere, but this study cannot say where.",
+    "options": [
+     "Right: F can pick up a pattern spread over several means that no single pair shows.",
+     "Both can be right. This happens when the evidence is modest.",
+     "It may be, but the Tukey result does not show it.",
+     "Failing to find a pair does not prove equality."
+    ]
+   }
+  }
+ ]
+}

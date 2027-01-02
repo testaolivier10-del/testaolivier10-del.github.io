@@ -250,6 +250,166 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/nutrition-spec.md).
+    nutrition: [
+      { min: 1, title: 'Label Reader' },
+      { min: 3, title: 'Nutrient Sorter' },
+      { min: 6, title: 'Digestion Tracer' },
+      { min: 10, title: 'Vitamin Finder' },
+      { min: 15, title: 'Claim Checker' },
+      { min: 20, title: 'Life Stage Planner' },
+      { min: 30, title: 'Nutrition Legend' },
+    ],
+    // Provisional (docs/developmentalpsychology-spec.md).
+    developmentalpsychology: [
+      { min: 1, title: 'Milestone Marker' },
+      { min: 3, title: 'Reflex Checker' },
+      { min: 6, title: 'First Word Hearer' },
+      { min: 10, title: 'Stage Comparer' },
+      { min: 15, title: 'Identity Explorer' },
+      { min: 20, title: 'Lifespan Mapper' },
+      { min: 30, title: 'Developmental Psychology Legend' },
+    ],
+    // Provisional (docs/sociology-spec.md).
+    sociology: [
+      { min: 1, title: 'People Watcher' },
+      { min: 3, title: 'Norm Spotter' },
+      { min: 6, title: 'Survey Taker' },
+      { min: 10, title: 'Theory User' },
+      { min: 15, title: 'Structure Seer' },
+      { min: 20, title: 'Data Interpreter' },
+      { min: 30, title: 'Sociology Legend' },
+    ],
+    // Provisional (docs/intropsychology-spec.md).
+    intropsychology: [
+      { min: 1, title: 'Question Asker' },
+      { min: 3, title: 'Study Reader' },
+      { min: 6, title: 'Neuron Tracer' },
+      { min: 10, title: 'Memory Tester' },
+      { min: 15, title: 'Theory Comparer' },
+      { min: 20, title: 'Behavior Analyst' },
+      { min: 30, title: 'Introductory Psychology Legend' },
+    ],
+    // Provisional (docs/collegecalculus-spec.md).
+    collegecalculus: [
+      { min: 1, title: 'Graph Sketcher' },
+      { min: 3, title: 'Limit Finder' },
+      { min: 6, title: 'Slope Taker' },
+      { min: 10, title: 'Area Adder' },
+      { min: 15, title: 'Integral Solver' },
+      { min: 20, title: 'Series Tester' },
+      { min: 30, title: 'Calculus Legend' },
+    ],
+    // Provisional (docs/generalbiology-spec.md).
+    generalbiology: [
+      { min: 1, title: 'Seed Planter' },
+      { min: 3, title: 'Slide Looker' },
+      { min: 6, title: 'Cell Explorer' },
+      { min: 10, title: 'Gene Reader' },
+      { min: 15, title: 'Species Sorter' },
+      { min: 20, title: 'Ecosystem Mapper' },
+      { min: 30, title: 'General Biology Legend' },
+    ],
+    // Provisional (docs/immunology-spec.md).
+    immunology: [
+      { min: 1, title: 'Barrier Guard' },
+      { min: 3, title: 'Antigen Spotter' },
+      { min: 6, title: 'Complement Caller' },
+      { min: 10, title: 'Antibody Builder' },
+      { min: 15, title: 'T Cell Trainer' },
+      { min: 20, title: 'Memory Keeper' },
+      { min: 30, title: 'Immunology Legend' },
+    ],
+    // Provisional (docs/biostatistics-spec.md).
+    biostatistics: [
+      { min: 1, title: 'Data Collector' },
+      { min: 3, title: 'Graph Reader' },
+      { min: 6, title: 'Sample Taker' },
+      { min: 10, title: 'Interval Builder' },
+      { min: 15, title: 'Test Picker' },
+      { min: 20, title: 'Model Fitter' },
+      { min: 30, title: 'Biostatistics Legend' },
+    ],
+    // Provisional (docs/humanphysiology-spec.md).
+    humanphysiology: [
+      { min: 1, title: 'Pulse Taker' },
+      { min: 3, title: 'Gradient Follower' },
+      { min: 6, title: 'Reflex Tester' },
+      { min: 10, title: 'Pressure Reader' },
+      { min: 15, title: 'Loop Tracer' },
+      { min: 20, title: 'System Integrator' },
+      { min: 30, title: 'Human Physiology Legend' },
+    ],
+    // Provisional (docs/ecology-spec.md).
+    ecology: [
+      { min: 1, title: 'Quadrat Counter' },
+      { min: 3, title: 'Track Finder' },
+      { min: 6, title: 'Population Modeler' },
+      { min: 10, title: 'Food Web Mapper' },
+      { min: 15, title: 'Community Reader' },
+      { min: 20, title: 'Landscape Thinker' },
+      { min: 30, title: 'Ecology Legend' },
+    ],
+    // Provisional (docs/evolution-spec.md).
+    evolution: [
+      { min: 1, title: 'Fossil Finder' },
+      { min: 3, title: 'Beak Measurer' },
+      { min: 6, title: 'Tree Reader' },
+      { min: 10, title: 'Allele Counter' },
+      { min: 15, title: 'Drift Watcher' },
+      { min: 20, title: 'Lineage Tracer' },
+      { min: 30, title: 'Evolution Legend' },
+    ],
+    // Provisional (docs/collegephysics-spec.md).
+    collegephysics: [
+      { min: 1, title: 'Unit Checker' },
+      { min: 3, title: 'Arrow Drawer' },
+      { min: 6, title: 'Force Finder' },
+      { min: 10, title: 'Energy Accountant' },
+      { min: 15, title: 'Circuit Tracer' },
+      { min: 20, title: 'Ray Bender' },
+      { min: 30, title: 'College Physics Legend' },
+    ],
+    // Provisional (docs/generalchemistry-spec.md).
+    generalchemistry: [
+      { min: 1, title: 'Flask Washer' },
+      { min: 3, title: 'Unit Converter' },
+      { min: 6, title: 'Mole Counter' },
+      { min: 10, title: 'Equation Balancer' },
+      { min: 15, title: 'Orbital Mapper' },
+      { min: 20, title: 'Equilibrium Keeper' },
+      { min: 30, title: 'General Chemistry Legend' },
+    ],
+    // Provisional (docs/cellbiology-spec.md).
+    cellbiology: [
+      { min: 1, title: 'Cell Spotter' },
+      { min: 3, title: 'Pipette Holder' },
+      { min: 6, title: 'Gel Reader' },
+      { min: 10, title: 'Pathway Tracer' },
+      { min: 15, title: 'Protein Tracker' },
+      { min: 20, title: 'Experiment Designer' },
+      { min: 30, title: 'Cell Biology Legend' },
+    ],
+    // Provisional (docs/microbiology-spec.md).
+    microbiology: [
+      { min: 1, title: 'Slide Smearer' },
+      { min: 3, title: 'Stain Reader' },
+      { min: 6, title: 'Colony Counter' },
+      { min: 10, title: 'Culture Keeper' },
+      { min: 15, title: 'Microbe Hunter' },
+      { min: 20, title: 'Outbreak Tracer' },
+      { min: 30, title: 'Microbiology Legend' },
+    ],
+    // Provisional (docs/biochemistry-spec.md).
+    biochemistry: [
+      { min: 1, title: 'Proton Counter' },
+      { min: 3, title: 'Buffer Maker' },
+      { min: 6, title: 'Protein Folder' },
+      { min: 10, title: 'Enzyme Timer' },
+      { min: 15, title: 'Pathway Tracer' },
+      { min: 20, title: 'Metabolism Mapper' },
+      { min: 30, title: 'Biochemistry Legend' },
+    ],
   };
 
   // Each course names its ranks differently, so a rank shown on its own says
@@ -272,6 +432,22 @@
     { key: 'apmicro', rankLabel: 'Microeconomics rank' },
     { key: 'aphug', rankLabel: 'Human Geography rank' },
     { key: 'genetics', rankLabel: 'Genetics rank' },
+    { key: 'biochemistry', rankLabel: 'Biochemistry rank' },
+    { key: 'microbiology', rankLabel: 'Microbiology rank' },
+    { key: 'cellbiology', rankLabel: 'Cell and Molecular Biology rank' },
+    { key: 'generalchemistry', rankLabel: 'General Chemistry rank' },
+    { key: 'collegephysics', rankLabel: 'College Physics rank' },
+    { key: 'evolution', rankLabel: 'Evolution rank' },
+    { key: 'generalbiology', rankLabel: 'General Biology rank' },
+    { key: 'biostatistics', rankLabel: 'Biostatistics rank' },
+    { key: 'humanphysiology', rankLabel: 'Human Physiology rank' },
+    { key: 'ecology', rankLabel: 'Ecology rank' },
+    { key: 'immunology', rankLabel: 'Immunology rank' },
+    { key: 'collegecalculus', rankLabel: 'Calculus rank' },
+    { key: 'intropsychology', rankLabel: 'Introductory Psychology rank' },
+    { key: 'sociology', rankLabel: 'Sociology rank' },
+    { key: 'developmentalpsychology', rankLabel: 'Developmental Psychology rank' },
+    { key: 'nutrition', rankLabel: 'Nutrition rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

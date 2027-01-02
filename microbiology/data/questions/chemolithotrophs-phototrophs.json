@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "chemolithotrophs-phototrophs-s1": {
+   "kind": "quantitative",
+   "title": "Four inorganic foods",
+   "text": "Lithotrophs pass electrons from these substances to oxygen, which sits at +0.82 V. NAD<sup>+</sup>/NADH sits at −0.32 V.",
+   "source": "Rounded standard potentials at pH 7, as given in general microbiology references",
+   "table": {
+    "caption": "Electron sources",
+    "cols": [
+     "Electron source",
+     "Product",
+     "Electrons given",
+     "Potential (V)"
+    ],
+    "rows": [
+     [
+      "Hydrogen gas",
+      "protons",
+      "2",
+      "−0.41"
+     ],
+     [
+      "Hydrogen sulfide",
+      "sulfate",
+      "8",
+      "−0.22"
+     ],
+     [
+      "Ammonium",
+      "nitrite",
+      "6",
+      "+0.34"
+     ],
+     [
+      "Nitrite",
+      "nitrate",
+      "2",
+      "+0.42"
+     ]
+    ]
+   }
+  },
+  "chemolithotrophs-phototrophs-s2": {
+   "kind": "quantitative",
+   "title": "Ammonium in garden soil",
+   "text": "Soil from a garden is shaken with water, ammonium and plenty of air. All values are in mmol of nitrogen per liter.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrogen in the bottle (invented data for practice)",
+    "cols": [
+     "Day",
+     "Ammonium",
+     "Nitrite",
+     "Nitrate"
+    ],
+    "rows": [
+     [
+      "0",
+      "8.0",
+      "0",
+      "0"
+     ],
+     [
+      "4",
+      "5.0",
+      "2.4",
+      "0.6"
+     ],
+     [
+      "8",
+      "1.0",
+      "2.0",
+      "5.0"
+     ],
+     [
+      "14",
+      "0",
+      "0",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "chemolithotrophs-phototrophs-s3": {
+   "kind": "quantitative",
+   "title": "Layers in a still lake",
+   "text": "A small deep lake is calm all summer. Water is collected at four depths.",
+   "invented": true,
+   "table": {
+    "caption": "One day in August (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Light (% of surface)",
+     "Oxygen (mg/L)",
+     "H<sub>2</sub>S (mg/L)",
+     "Chlorophyll <i>a</i> (µg/L)",
+     "Bacteriochlorophyll (µg/L)"
+    ],
+    "rows": [
+     [
+      "2",
+      "50",
+      "9.0",
+      "0",
+      "12",
+      "0"
+     ],
+     [
+      "8",
+      "6",
+      "3.5",
+      "0",
+      "5",
+      "0"
+     ],
+     [
+      "12",
+      "1",
+      "0",
+      "0.8",
+      "0",
+      "48"
+     ],
+     [
+      "20",
+      "0",
+      "0",
+      "4.0",
+      "0",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-1",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the oxygen released by cyanobacteria come from?",
+   "options": [
+    "From carbon dioxide",
+    "From water",
+    "From nitrate",
+    "From hydrogen sulfide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water is the electron source, and oxygen is the waste. Nearly all the oxygen you breathe began this way.",
+    "options": [
+     "The oxygen atoms of CO<sub>2</sub> end up in sugar and water.",
+     "Right: water gives up its electrons, and oxygen gas is what is left.",
+     "Nitrate can be a source of nitrogen. It is not split for electrons here.",
+     "It holds no oxygen. It is the electron source of some other phototrophs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-2",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many volts do electrons fall from ammonium to oxygen?",
+   "stimulus": "chemolithotrophs-phototrophs-s1",
+   "why": {
+    "correct": "$0.82 - 0.34 = 0.48$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.82,
+      0.34
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.82,
+        0.34
+       ]
+      },
+      "why": "You added. The potential of ammonium is positive, so subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-3",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the standard free energy change, in kJ, when 1 mole of ammonium is turned into nitrite with oxygen. Use F = 96.5 kJ per volt per mole. Then give the number.",
+   "stimulus": "chemolithotrophs-phototrophs-s1",
+   "why": {
+    "correct": "$\\Delta G = -6 \\times 96.5 \\times 0.48 = -278$ kJ for each mole of ammonium."
+   },
+   "setup": {
+    "answer": "-6 * 96.5 * (0.82 - 0.34)",
+    "mistakes": [
+     {
+      "expr": "-2 * 96.5 * (0.82 - 0.34)",
+      "why": "That is for two electrons. Each ammonium gives 6."
+     },
+     {
+      "expr": "-6 * 96.5 * (0.82 + 0.34)",
+      "why": "Subtract the potential of the source. It is positive here, so the drop is 0.48 V."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "redoxDG",
+      "args": [
+       6,
+       0.48
+      ]
+     },
+     "prob": false,
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-4",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Turning nitrite into nitrate gives 77 kJ per mole. How many moles of nitrite give as much energy as 1 mole of ammonium turned into nitrite, which gives 278 kJ?",
+   "stimulus": "chemolithotrophs-phototrophs-s1",
+   "why": {
+    "correct": "$\\frac{278}{77} = 3.6$ moles. Nitrite users must handle a lot of nitrite to make a living."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      278,
+      77
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        77,
+        278
+       ]
+      },
+      "why": "Upside down: nitrite gives less energy, so more of it is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-5",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of the four can pass its electrons to NAD<sup>+</sup> without extra energy under these conditions?",
+   "stimulus": "chemolithotrophs-phototrophs-s1",
+   "options": [
+    "Hydrogen gas",
+    "Hydrogen sulfide",
+    "Ammonium",
+    "Nitrite"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Electrons fall toward the more positive potential. The other three need reverse electron flow to make NADH.",
+    "options": [
+     "Right: −0.41 V is more negative than −0.32 V, so the electrons run downhill to NAD<sup>+</sup>.",
+     "−0.22 V is more positive than −0.32 V. The electrons would have to go uphill.",
+     "+0.34 V is far above −0.32 V, so the climb is long.",
+     "It has the longest climb of the four, from +0.42 V."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-6",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug makes the cell membrane leaky to protons. Besides ATP, what else can an ammonium user no longer make?",
+   "stimulus": "chemolithotrophs-phototrophs-s1",
+   "options": [
+    "Nitrite, because ammonium no longer enters the cell",
+    "Water, because oxygen is shut out",
+    "NADH, because reverse electron flow uses the gradient",
+    "Carbon dioxide, because it has no sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lithotrophs spend their gradient twice: on ATP, and on pushing electrons up to NAD<sup>+</sup>.",
+    "options": [
+     "The first steps can go on. What fails is what depends on the gradient.",
+     "Oxygen still takes electrons at the end of the chain.",
+     "Right: its electrons must be pushed uphill, and the proton gradient pays for it.",
+     "It takes up CO<sub>2</sub>. It does not need to make it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-7",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total nitrogen in the three forms on day 4, in mmol per liter?",
+   "stimulus": "chemolithotrophs-phototrophs-s2",
+   "why": {
+    "correct": "5.0 + 2.4 + 0.6 = 8.0. It has not changed since day 0, so no nitrogen was lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5.0,
+      2.4,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        5.0,
+        2.4
+       ]
+      },
+      "why": "You left out the nitrate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-8",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does nitrite rise first and then disappear?",
+   "stimulus": "chemolithotrophs-phototrophs-s2",
+   "options": [
+    "Nitrite turns back into ammonium at the end",
+    "Nitrite escapes into the air as a gas",
+    "One bacterium makes it early and stores it for later",
+    "One group makes it, and a second group uses it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A substance that rises and falls is usually a step in the middle of a chain.",
+    "options": [
+     "Ammonium falls all the way to 0, and nitrate gains what nitrite loses.",
+     "The total stays at 8.0, so nothing has escaped.",
+     "The nitrite is measured in the water. It is not kept in cells.",
+     "Right: the first group turns ammonium into nitrite, and the second lives on that nitrite."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-9",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each ammonium that becomes nitrite releases 2 protons. How many mmol of protons per liter are released in the 14 days?",
+   "stimulus": "chemolithotrophs-phototrophs-s2",
+   "why": {
+    "correct": "All 8.0 mmol of ammonium became nitrite at some point, so 8.0 × 2 = 16 mmol of protons are released."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the ammonium. Each one releases two protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-10",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemical that blocks the use of ammonium, but not of nitrite, is added on day 4. What would the bottle hold on day 14?",
+   "stimulus": "chemolithotrophs-phototrophs-s2",
+   "options": [
+    "8.0 ammonium and nothing else",
+    "5.0 ammonium and 3.0 nitrate",
+    "5.0 ammonium, 2.4 nitrite and 0.6 nitrate",
+    "No ammonium and 8.0 nitrite"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Farmers use such blockers to keep nitrogen in the soil, because nitrate washes out easily.",
+    "options": [
+     "Some ammonium had already been used by day 4, and it does not come back.",
+     "Right: ammonium stays at 5.0, and the 2.4 of nitrite joins the 0.6 of nitrate.",
+     "The nitrite users are not blocked, so the nitrite would still be used.",
+     "Blocking the use of ammonium keeps it from becoming nitrite."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-11",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which microbes make up the dense layer at 12 m?",
+   "stimulus": "chemolithotrophs-phototrophs-s3",
+   "options": [
+    "Purple or green sulfur bacteria",
+    "Cyanobacteria and small algae",
+    "Nitrite users that need oxygen",
+    "Bacteria that respire with sulfate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pigment names the group, and the H<sub>2</sub>S names their electron source.",
+    "options": [
+     "Right: bacteriochlorophyll, a little light, H<sub>2</sub>S and no oxygen all fit them.",
+     "They carry chlorophyll <i>a</i>, and there is none at 12 m.",
+     "There is no oxygen at 12 m, and they have no such pigment.",
+     "They make the H<sub>2</sub>S deeper down. They do not carry this pigment."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-12",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why are these bacteria at 12 m and not at 2 m or 20 m?",
+   "stimulus": "chemolithotrophs-phototrophs-s3",
+   "options": [
+    "The water at 12 m is the coldest in the whole lake",
+    "Their pigment dissolves in water that has light",
+    "Only near 12 m do they find both light and H<sub>2</sub>S",
+    "They need the oxygen that sinks to 12 m"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two needs come from opposite sides. They overlap in a narrow band.",
+    "options": [
+     "The table has no temperatures, and deeper water would be as cold.",
+     "The pigment is held in membranes. Light does not dissolve it.",
+     "Right: light comes from above and H<sub>2</sub>S from below, and they need both.",
+     "There is no oxygen at 12 m."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-13",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "They carry out photosynthesis, yet the oxygen at 12 m is 0. Why?",
+   "stimulus": "chemolithotrophs-phototrophs-s3",
+   "options": [
+    "Their oxygen rises to the surface at once",
+    "They take electrons from H<sub>2</sub>S and not from water",
+    "They use up the oxygen that they make",
+    "The light is too weak for any photosynthesis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is anoxygenic photosynthesis. The waste depends on the electron source.",
+    "options": [
+     "Dissolved oxygen does not rise that fast. They make none.",
+     "Right: oxygen appears only when water is the electron source. Here sulfur or sulfate is made.",
+     "No oxygen is made, so there is none to use.",
+     "They grow densely there, so the light is enough for them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-14",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the light at 8 m is left at 12 m?",
+   "stimulus": "chemolithotrophs-phototrophs-s3",
+   "why": {
+    "correct": "$\\frac{1}{6} = 0.17$, or 17%. Water and the cells above take the rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You subtracted. The question asks what part of the 6 is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-15",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare a cyanobacterium with a purple sulfur bacterium.",
+   "why": {
+    "correct": "Two photosystems in a row are needed to get electrons out of water."
+   },
+   "specific": {
+    "frame": "The cyanobacterium takes electrons from ___ and releases ___. The purple sulfur bacterium takes them from ___.",
+    "slots": {
+     "a": {
+      "label": "Electron source",
+      "options": [
+       "water",
+       "hydrogen sulfide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the usual source for the purple sulfur bacterium."
+      }
+     },
+     "b": {
+      "label": "Waste",
+      "options": [
+       "oxygen",
+       "carbon dioxide",
+       "sulfur"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CO<sub>2</sub> is taken up to build the cell.",
+       "2": "Sulfur comes from H<sub>2</sub>S, which cyanobacteria seldom use."
+      }
+     },
+     "c": {
+      "label": "Electron source",
+      "options": [
+       "hydrogen sulfide",
+       "water",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has one photosystem, which cannot pull electrons from water.",
+       "2": "Oxygen takes electrons. It does not give them."
+      }
+     }
+    },
+    "model": "The cyanobacterium takes electrons from water and releases oxygen. The purple sulfur bacterium takes them from hydrogen sulfide."
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-16",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of chemolithoautotrophs? Select all that apply.",
+   "options": [
+    "They give off oxygen, as plants do",
+    "They need some sugar before they start to grow",
+    "Many of them pass electrons to oxygen",
+    "They use bacteriochlorophyll to catch light"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "They respire as you do. Their food is a mineral or a gas.",
+    "options": [
+     "Not right: they use no light and do not split water for electrons.",
+     "Not right: they build with CO<sub>2</sub> and get energy from inorganic substances.",
+     "Right: ammonium, nitrite, iron and sulfur users mostly respire with oxygen.",
+     "Not right: that belongs to purple and green bacteria, which are phototrophs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-17",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An iron-using bacterium must take electrons from 45 iron ions to build in one carbon atom from CO<sub>2</sub>. How many grams of iron does it use for 1.0 mmol of carbon? Iron is 55.8 g per mole.",
+   "why": {
+    "correct": "45 mmol of iron × 55.8 mg per mmol = 2511 mg, or 2.5 g. The carbon itself weighs only 12 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        45,
+        55.8
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2511,
+      "why": "That is in milligrams. Divide by 1000 for grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-chemolithotrophs-phototrophs-18",
+   "unit": "microbial-metabolism",
+   "topic": "chemolithotrophs-phototrophs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bacteriochlorophyll in a purple bacterium absorbs best near 870 nm. How does this help cells that live under a layer of algae?",
+   "options": [
+    "Light at 870 nm carries more energy than blue light",
+    "It lets the bacteria take their electrons from water",
+    "It keeps the algae from growing above them",
+    "Algae absorb little there, so that light gets through"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "They use the part of the light that the neighbors above leave behind. In deep water this fails, since water itself absorbs infrared.",
+    "options": [
+     "Longer waves carry less energy per photon, not more.",
+     "Water splitting needs two photosystems. This pigment does not allow it.",
+     "The pigment has no effect on the algae.",
+     "Right: chlorophyll <i>a</i> hardly absorbs past 700 nm."
+    ]
+   }
+  }
+ ]
+}

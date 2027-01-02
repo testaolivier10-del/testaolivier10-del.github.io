@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initial value problems and… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="In a real problem you usually know a little more: how much water was in the tank at noon, or where the car stood when the light turned green.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/initial-value-motion.html">
+<meta property="og:title" content="Initial value problems and… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="In a real problem you usually know a little more: how much water was in the tank at noon, or where the car stood when the light turned green.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/initial-value-motion.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/initial-value-motion.html#reading",
+      "name": "Initial value problems and motion",
+      "url": "https://levlprep.com/collegecalculus/notes/initial-value-motion.html",
+      "description": "In a real problem you usually know a little more: how much water was in the tank at noon, or where the car stood when the light turned green.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "initial value problems and motion explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Optimization, Newton's method and antiderivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/optimization-newton.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Initial value problems and motion: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/initial-value-motion.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="initial-value-motion" data-unit="optimization-newton">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/optimization-newton.html">Optimization, Newton's method and antiderivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Initial value problems and motion: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.5</p>
+<h1 class="deck bk-title" id="r3Title">Initial value problems <span>and motion</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=initial-value-motion">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/initial-value-motion.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="initial-value-motion">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/graph-behavior.html"><span class="bk-toc-n">8</span>What derivatives say about a graph</a>
+    <a class="bk-toc-chap" href="../chapters/optimization-newton.html"><span class="bk-toc-chap-n">9</span><span><b>Optimization, Newton's method and antiderivatives</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="optimization-newton"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="optimization-geometry"><a href="optimization-geometry.html"><span class="bk-toc-n">9.1</span>Optimization problems</a></li><li data-toc-t="optimization-business-science"><a href="optimization-business-science.html"><span class="bk-toc-n">9.2</span>Optimization in business and science</a></li><li data-toc-t="newtons-method"><a href="newtons-method.html"><span class="bk-toc-n">9.3</span>Newton's method</a></li><li data-toc-t="antiderivatives"><a href="antiderivatives.html"><span class="bk-toc-n">9.4</span>Antiderivatives</a></li><li class="current" data-toc-t="initial-value-motion"><a href="#main" aria-current="page"><span class="bk-toc-n">9.5</span>Initial value problems and motion</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-derivative-and-one-value">A derivative and one value</a><a href="#from-acceleration-to-position">From acceleration to position</a><a href="#free-fall">Free fall</a><a href="#when-the-acceleration-changes">When the acceleration changes</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/definite-integral.html"><span class="bk-toc-n">10</span>The definite integral</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>An <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivative</a> comes with an unknown constant. In a real problem you usually know a little more: how much water was in the tank at noon, or where the car stood when the light turned green. That one fact turns the family of answers into a single one.</p>
+
+<h2 id="a-derivative-and-one-value">A derivative and one value</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="initial-value-problem">initial value problem</span></b> consists of a <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> and a known value of the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>. The known value is the <b><span class="gl" tabindex="0" data-c="initial-condition">initial condition</span></b>. The name comes from problems where it belongs to the start, but any input will do.</p>
+<div class="worked">
+<p><b>Worked problem: find the function.</b> Solve <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = 4x - \sin x</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">y(0) = 7</annotation></semantics></math>.</p>
+<p><b>1. Family:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">y = 2x^2 + \cos x + C</annotation></semantics></math>.</p>
+<p><b>2. Condition:</b> at 0 this is <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mi>C</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">0 + 1 + C = 7</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>C</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">C = 6</annotation></semantics></math>.</p>
+<p><b>3. Answer:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">y = 2x^2 + \cos x + 6</annotation></semantics></math>.</p>
+<p><b>4. Check both parts:</b> the derivative is <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>x</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">4x - \sin x</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">y(0) = 1 + 6 = 7</annotation></semantics></math>.</p>
+</div>
+<p>Notice that <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> is 6 and not 7. The cosine already contributes 1 at the start.</p>
+<p>In a picture, the derivative gives you a whole stack of parallel curves. The condition is a point, and just one curve of the stack passes through it.</p>
+
+<h2 id="from-acceleration-to-position">From acceleration to position</h2>
+<p>For motion along a line you have <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mi>s</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">v = s'</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">a = v'</annotation></semantics></math>. Going backward takes two steps, and each step brings its own constant. So you need two known values, usually the velocity and the position at the start.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Step</th><th>You find</th><th>You need to know</th></tr></thead>
+<tbody>
+<tr><th>from <math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(t)</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t)</annotation></semantics></math> with a constant <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></td><td>the velocity at one time</td></tr>
+<tr><th>from <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t)</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math> with a constant <math class="ccl-m"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></td><td>the position at one time</td></tr>
+</tbody>
+</table></div>
+<p>Find the first constant before you start the second step. If you carry it along unsolved, it turns into the term <math class="ccl-m"><semantics><mrow><mi>C</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">Ct</annotation></semantics></math>, and that is easy to lose.</p>
+<p>The simplest case is <b><span class="gl" tabindex="0" data-c="constant-acceleration">motion with constant acceleration</span></b>. With start velocity <math class="ccl-m"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v_0</annotation></semantics></math> and start position <math class="ccl-m"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">s_0</annotation></semantics></math> the two steps give</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi><mspace width="2em"></mspace><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v(t) = v_0 + at \qquad s(t) = s_0 + v_0t + \frac{1}{2}at^2</annotation></semantics></math></p>
+<p>You may have met these formulas in a physics class. Now you see where the <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math> comes from. They hold for a constant <a class="gl" href="../notes/higher-derivatives.html" data-c="acceleration">acceleration</a> and for no other kind.</p>
+
+<h2 id="free-fall">Free fall</h2>
+<p>Near the ground gravity gives each falling body the same acceleration, about 9.8 meters per second squared, or 32 feet per second squared, if you ignore the air. This is called <b><span class="gl" tabindex="0" data-c="free-fall">free fall</span></b>. We take up as positive, so <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">a = -9.8</annotation></semantics></math>. The rule also holds on the way up. A stone that you throw into the air is in free fall from the moment it leaves your hand.</p>
+<div class="worked">
+<p><b>Worked problem: a stone from a bridge.</b> You throw a stone straight up from a bridge, 14.7 m above the river, at 9.8 m/s. How high does it go, and when does it hit the water?</p>
+<p><b>1. Known:</b> <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">a = -9.8</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">v(0) = 9.8</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>14.7</mn></mrow><annotation encoding="application/x-tex">s(0) = 14.7</annotation></semantics></math>.</p>
+<p><b>2. Velocity:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9.8</mn><mi>t</mi><mo>+</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">v(t) = -9.8t + 9.8</annotation></semantics></math>.</p>
+<p><b>3. Height:</b> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4.9</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>9.8</mn><mi>t</mi><mo>+</mo><mn>14.7</mn></mrow><annotation encoding="application/x-tex">= -4.9t^2 + 9.8t + 14.7</annotation></semantics></math>.</p>
+<p><b>4. Highest point:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v(t) = 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4.9</mn><mo>+</mo><mn>9.8</mn><mo>+</mo><mn>14.7</mn></mrow><annotation encoding="application/x-tex">= -4.9 + 9.8 + 14.7</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>19.6</mn></mrow><annotation encoding="application/x-tex">= 19.6</annotation></semantics></math> m above the river.</p>
+<p><b>5. Water:</b> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s(t) = 0</annotation></semantics></math>. Divide by −4.9: <math class="ccl-m"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t^2 - 2t - 3</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (t - 3)(t + 1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>. The stone hits the water after 3 seconds. The solution −1 lies before the throw.</p>
+</div>
+<figure id="fig-stone"  class="ccl-figure"><div class="ccl-figimg" data-fig="initial-value-motion-stone"><img src="../figures/initial-value-motion-stone.svg" alt="Three graphs over the same three seconds. The acceleration is a level line at −9.8. The velocity is a falling line that starts at 9.8 and crosses 0 at 1 second. The height starts at 14.7 meters, is greatest at 1 second and reaches 0 at 3 seconds." width="640" height="662" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> At 1 second the velocity is 0 and the height is greatest. The acceleration does not care. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>How good is it to ignore the air? For a stone that falls a few seconds, quite good. For a feather or a parachute, not at all. Then the acceleration depends on the velocity, and you need the methods of a later chapter.</p>
+
+<h2 id="when-the-acceleration-changes">When the acceleration changes</h2>
+<p>The two steps work for any acceleration that you can integrate. Just do not use the formulas for the constant case. For <math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">a(t) = 12t</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">v(0) = 5</annotation></semantics></math>, the velocity is <math class="ccl-m"><semantics><mrow><mn>6</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">6t^2 + 5</annotation></semantics></math>, and the position is <math class="ccl-m"><semantics><mrow><mn>2</mn><msup><mi>t</mi><mn>3</mn></msup><mo>+</mo><mn>5</mn><mi>t</mi><mo>+</mo><msub><mi>s</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2t^3 + 5t + s_0</annotation></semantics></math>.</p>
+<p>The same thinking works outside of motion. A rate of flow and a starting amount give the amount at any time. A <a class="gl" href="../notes/rates-of-change.html" data-c="marginal-cost">marginal cost</a> and a fixed cost give the total cost.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the constant until the end.</b> Write <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math> in the same line as the antiderivative.</li>
+<li><b>Setting <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> equal to the given value.</b> Put the input into the whole formula first.</li>
+<li><b>Mixing directions.</b> If up is positive, a downward velocity is negative, and so is gravity.</li>
+<li><b>Reading "dropped" as "at rest"</b> when the thing that lets go is moving.</li>
+<li><b>Using <math class="ccl-m"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s = \frac{1}{2}at^2</annotation></semantics></math></b> with a start velocity that is not 0, or with an acceleration that changes.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:initial-value-motion">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="antiderivatives.html"><span>&larr; Previous topic</span><b>Antiderivatives</b></a><a class="tb-chapter-link next" href="sigma-notation.html"><span>Next topic &rarr;</span><b>Sigma notation</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/initial-value-motion.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:initial-value-motion">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

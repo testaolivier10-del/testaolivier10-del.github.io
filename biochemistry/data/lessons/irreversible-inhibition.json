@@ -1,0 +1,72 @@
+{
+ "topic": "irreversible-inhibition",
+ "hook": "A low dose of aspirin leaves the blood within hours, but its effect on platelets lasts for days. The drug is long gone. What stays is a small group of atoms that it left behind on an enzyme.",
+ "prereq": [
+  {
+   "q": "Which kind of inhibitor washes away in dialysis?",
+   "options": [
+    "One held by weak interactions",
+    "One held by a covalent bond",
+    "Both kinds, given time"
+   ],
+   "correct": 0,
+   "why": "Reversible inhibitors come and go. Their binding is described by an inhibition constant.",
+   "review": "reversible-inhibition"
+  },
+  {
+   "q": "Why does a serine or cysteine in an active site react more readily than others?",
+   "options": [
+    "Its neighbors make it a strong nucleophile",
+    "It is larger than the others",
+    "It sits at the start of the chain"
+   ],
+   "correct": 0,
+   "why": "A nearby His can take its proton, as in a serine protease.",
+   "review": "serine-proteases"
+  }
+ ],
+ "figure": {
+  "figure": "irreversible-inhibition-suicide",
+  "caption": "The enzyme does the first step of its normal reaction, and that is what traps it."
+ },
+ "chain": [
+  {
+   "cause": "The inhibitor reaches the active site",
+   "effect": "it is held loosely for a moment"
+  },
+  {
+   "cause": "A covalent bond forms",
+   "effect": "that enzyme molecule is finished"
+  },
+  {
+   "cause": "More time passes",
+   "effect": "more molecules are lost, and the activity keeps falling"
+  },
+  {
+   "cause": "The free drug is gone",
+   "effect": "activity returns only as the cell makes new enzyme"
+  }
+ ],
+ "ideas": [
+  "<b>Test:</b> wash the inhibitor away. If the activity stays low, it is irreversible.",
+  "Activity falls <b>with time</b>, by the same share in each interval.",
+  "<i>V</i><sub>max</sub> falls and <i>K</i><sub>m</sub> stays, because some molecules are dead and the rest are fine.",
+  "<b>Group-specific reagents</b> hit one kind of side chain. <b>Affinity labels</b> look like the substrate. <b>Mechanism-based inhibitors</b> are switched on by the enzyme.",
+  "Recovery needs <b>new enzyme</b>."
+ ],
+ "misconception": {
+  "wrong": "An irreversible inhibitor is a very strong noncompetitive inhibitor.",
+  "right": "Both lower <i>V</i><sub>max</sub> and leave <i>K</i><sub>m</sub> alone. But an irreversible one keeps working with time and does not wash out."
+ },
+ "check": [
+  "bch-irreversible-inhibition-1",
+  "bch-irreversible-inhibition-2",
+  "bch-irreversible-inhibition-3",
+  "bch-irreversible-inhibition-6",
+  "bch-irreversible-inhibition-7",
+  "bch-irreversible-inhibition-13",
+  "bch-irreversible-inhibition-14",
+  "bch-irreversible-inhibition-15"
+ ],
+ "summary": "Some inhibitors form a covalent bond and end the life of an enzyme molecule. Activity falls with time and does not come back after washing. The most selective ones are harmless until the enzyme itself makes them reactive. Because the enzyme is lost, the effect lasts until the cell makes more."
+}

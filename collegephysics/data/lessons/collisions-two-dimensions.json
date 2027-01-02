@@ -1,0 +1,72 @@
+{
+ "topic": "collisions-two-dimensions",
+ "hook": "Two cars meet at a crossing and slide off together. Nobody saw how fast they were going. The marks on the road show one length and one angle, and from those an investigator can work out both speeds. It takes one idea you already have, used twice.",
+ "prereq": [
+  {
+   "q": "A 20 kg·m/s momentum points 30° above +x. What is its y component?",
+   "options": [
+    "10 kg·m/s",
+    "17 kg·m/s",
+    "20 kg·m/s"
+   ],
+   "correct": 0,
+   "why": "20 sin 30° = 10.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "Two objects collide and stick. What is conserved?",
+   "options": [
+    "Momentum, but not kinetic energy",
+    "Kinetic energy, but not momentum",
+    "Both of them"
+   ],
+   "correct": 0,
+   "why": "The collision is perfectly inelastic.",
+   "review": "inelastic-elastic-collisions"
+  }
+ ],
+ "figure": {
+  "figure": "collisions-two-dimensions-crash",
+  "caption": "The east part of the red arrow is the car. The north part is the van."
+ },
+ "chain": [
+  {
+   "cause": "No outside force acts in the plane",
+   "effect": "the total momentum vector stays the same"
+  },
+  {
+   "cause": "The vector stays the same",
+   "effect": "its x part and its y part each stay the same"
+  },
+  {
+   "cause": "Two separate equations",
+   "effect": "two unknowns can be found"
+  },
+  {
+   "cause": "Only inside forces act",
+   "effect": "the center of mass keeps its velocity"
+  }
+ ],
+ "ideas": [
+  "<b>Components:</b> $\\Sigma m v_x$ before = after, and $\\Sigma m v_y$ before = after.",
+  "Choose x along the first object's motion. Then the total y momentum is zero.",
+  "<b>Center of mass:</b> $x_{cm} = \\frac{m_1x_1 + m_2x_2 + \\ldots}{m_1 + m_2 + \\ldots}$, and the same for y.",
+  "The center of mass moves as if all the outside forces acted on the total mass there.",
+  "Kinetic energy has no components. Use whole speeds in it."
+ ],
+ "misconception": {
+  "wrong": "After a glancing hit, the speeds before and after add up to the same total.",
+  "right": "Speeds do not add. The x components of momentum match, and so do the y components. The y parts of two disks can cancel although both are moving."
+ },
+ "check": [
+  "cph-collisions-two-dimensions-1",
+  "cph-collisions-two-dimensions-2",
+  "cph-collisions-two-dimensions-3",
+  "cph-collisions-two-dimensions-4",
+  "cph-collisions-two-dimensions-6",
+  "cph-collisions-two-dimensions-7",
+  "cph-collisions-two-dimensions-9",
+  "cph-collisions-two-dimensions-15"
+ ],
+ "summary": "In two dimensions, momentum is conserved separately along x and along y. Split each momentum, write two equations and solve. The center of mass is the mass-weighted average position. Forces inside a system never change how it moves."
+}

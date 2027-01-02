@@ -28,6 +28,22 @@ export const COURSES = {
   apmicro: { label: 'AP&reg; Microeconomics', name: 'AP&reg; Microeconomics' },
   aphug: { label: 'AP&reg; Human Geography', name: 'AP&reg; Human Geography' },
   genetics: { label: 'Genetics', name: 'Genetics' },
+  nutrition: { label: 'Nutrition', name: 'Nutrition' },
+  developmentalpsychology: { label: 'Developmental Psychology', name: 'Developmental Psychology' },
+  sociology: { label: 'Sociology', name: 'Sociology' },
+  intropsychology: { label: 'Introductory Psychology', name: 'Introductory Psychology' },
+  collegecalculus: { label: 'Calculus', name: 'Calculus' },
+  generalbiology: { label: 'General Biology', name: 'General Biology' },
+  immunology: { label: 'Immunology', name: 'Immunology' },
+  biostatistics: { label: 'Biostatistics', name: 'Biostatistics' },
+  humanphysiology: { label: 'Human Physiology', name: 'Human Physiology' },
+  ecology: { label: 'Ecology', name: 'Ecology' },
+  evolution: { label: 'Evolution', name: 'Evolution' },
+  collegephysics: { label: 'College Physics', name: 'College Physics' },
+  generalchemistry: { label: 'General Chemistry', name: 'General Chemistry' },
+  cellbiology: { label: 'Cell and Molecular Biology', name: 'Cell and Molecular Biology' },
+  microbiology: { label: 'Microbiology', name: 'Microbiology' },
+  biochemistry: { label: 'Biochemistry', name: 'Biochemistry' },
 };
 const AP = new Set(['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug']);
 

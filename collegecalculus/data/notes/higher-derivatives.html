@@ -1,0 +1,62 @@
+<p>The derivative of a function is a function again, so nothing stops you from differentiating it once more. The second derivative tells you how the slope changes. In motion it has a name everybody knows, acceleration, and you can feel it in your back when a train starts.</p>
+
+<h2>Once more, and once more</h2>
+<p>The derivative of $f'$ is the <b>second derivative</b>, written $f''$. Differentiate again and you have the third derivative $f'''$. From the fourth on, the primes give way to a number in brackets: $f^{(4)}$, $f^{(5)}$ and so on. All of them are called <b>higher derivatives</b>, and $f^{(n)}$ is the nth derivative.</p>
+<table class="compare">
+<thead><tr><th></th><th>First</th><th>Second</th><th>Third</th><th>nth</th></tr></thead>
+<tbody>
+<tr><th>Prime notation</th><td>$f'(x)$</td><td>$f''(x)$</td><td>$f'''(x)$</td><td>$f^{(n)}(x)$</td></tr>
+<tr><th>Leibniz notation</th><td>$\frac{dy}{dx}$</td><td>$\frac{d^2y}{dx^2}$</td><td>$\frac{d^3y}{dx^3}$</td><td>$\frac{d^ny}{dx^n}$</td></tr>
+</tbody>
+</table>
+<p>The brackets matter: $f^{(4)}$ is a derivative, while $f^4$ is a fourth power. And $\frac{d^2y}{dx^2}$ is not the square of $\frac{dy}{dx}$.</p>
+<div class="worked">
+<p><b>Worked problem: down to zero.</b> Find all derivatives of $f(x) = x^4 - 5x^2 + 3$.</p>
+<p><b>1.</b> $f'(x) = 4x^3 - 10x$</p>
+<p><b>2.</b> $f''(x) = 12x^2 - 10$</p>
+<p><b>3.</b> $f'''(x) = 24x$</p>
+<p><b>4.</b> $f^{(4)}(x) = 24$, and each one after that is 0.</p>
+<p>Every polynomial ends this way, because each step lowers the degree by 1.</p>
+</div>
+<p>Other functions never run out, but many show a pattern. $e^x$ stays the same. The sine goes through $\cos x$, $-\sin x$, $-\cos x$ and comes back to $\sin x$ after four steps. $e^{kx}$ gains a factor $k$ each time. For $\frac{1}{x}$ you get $-\frac{1}{x^2}$, $\frac{2}{x^3}$, $-\frac{6}{x^4}$, $\frac{24}{x^5}$: the signs alternate, and the numbers on top are 1, 2, $3 \cdot 2$, $4 \cdot 3 \cdot 2$. To find a pattern, write out three or four derivatives without multiplying the numbers together.</p>
+<p>Simplify before you differentiate again. A tidy first derivative can save half of the work in the second one.</p>
+
+<h2>Position, velocity, acceleration</h2>
+<p>Let $s(t)$ be the position of something that moves along a line. Then $v(t) = s'(t)$ is its velocity, and the derivative of the velocity is its <b>acceleration</b>:</p>
+<p>$$a(t) = v'(t) = s''(t)$$</p>
+<p>If the velocity is in meters per second, the acceleration is in meters per second, per second. That is written m/s². An acceleration of 2 m/s² means that the velocity grows by 2 m/s in each second.</p>
+<figure id="fig-train" data-fig="higher-derivatives-train"><figcaption>Each graph shows the slopes of the one above it. At 30 seconds the train is fastest, and its acceleration is 0.</figcaption></figure>
+<p>Read the picture from top to bottom. The position climbs all the time, steeply in the middle. The velocity is largest there. In the second half the train still moves forward, but the acceleration is negative, since it brakes.</p>
+<p>The derivative of the acceleration is called the <b>jerk</b>. A driver who presses the brake smoothly keeps it small. A sudden jolt means a large jerk, and that is what makes standing passengers stumble.</p>
+
+<h2>Faster or slower?</h2>
+<p>A negative acceleration does not always mean slowing down. It means that the velocity moves in the negative direction. What that does to the speed depends on which way the object is going.</p>
+<table class="compare">
+<thead><tr><th></th><th>$a \gt 0$</th><th>$a \lt 0$</th></tr></thead>
+<tbody>
+<tr><th>$v \gt 0$ (forward)</th><td>gets faster</td><td>gets slower</td></tr>
+<tr><th>$v \lt 0$ (backward)</th><td>gets slower</td><td>gets faster</td></tr>
+</tbody>
+</table>
+<p>Same signs: the speed grows. Opposite signs: the speed drops.</p>
+<div class="worked">
+<p><b>Worked problem: up and down a ramp.</b> A skateboard rolls up a ramp and back. Its distance from the foot of the ramp is $s(t) = 12t - 3t^2$ meters for $0 \le t \le 4$ seconds. Describe the ride.</p>
+<p><b>1. Derivatives:</b> $v(t) = 12 - 6t$ and $a(t) = -6$ m/s².</p>
+<p><b>2. Turning point:</b> $v = 0$ at $t = 2$, and $s(2) = 12$ m.</p>
+<p><b>3. First two seconds:</b> $v \gt 0$ and $a \lt 0$. The board rolls up and slows down.</p>
+<p><b>4. Last two seconds:</b> $v \lt 0$ and $a \lt 0$. It rolls down and gets faster, with the same acceleration as before.</p>
+<p><b>5. At the top:</b> the velocity is 0 for an instant, but the acceleration is still −6 m/s². If it were 0 too, the board would stay up there.</p>
+</div>
+
+<h2>Beyond motion</h2>
+<p>The second derivative answers one question everywhere: is the change itself growing or shrinking? If a town's population has $P' \gt 0$ and $P'' \lt 0$, it grows, but by less each year. Newspapers talk about second derivatives a lot, without the word. "The rise in rents is slowing" does not say that rents are falling.</p>
+<p>Many laws of nature link a function with its own second derivative. For a weight on a spring with $s(t) = \cos 3t$, you get $s''(t) = -9\cos 3t = -9s(t)$. The farther the weight is from the middle, the harder it is pulled back. That is the signature of simple harmonic motion.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping too early.</b> Write $f'$ and $f''$ on separate lines with their names.</li>
+<li><b>Forgetting the product rule in the second step.</b> The first derivative of $e^{x^2}$ is $2xe^{x^2}$. That is a product now.</li>
+<li><b>Reading "negative acceleration" as "slower".</b> Compare the signs of $v$ and $a$.</li>
+<li><b>Thinking that $v = 0$ forces $a = 0$.</b> At a turning point the velocity is changing from one sign to the other.</li>
+<li><b>Mixing up the graphs.</b> Check first if the vertical axis shows $s$, $v$ or $a$.</li>
+</ul>

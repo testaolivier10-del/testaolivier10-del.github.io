@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "coevolution-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Nuts and drills",
+   "text": "A beetle uses its long snout to drill through the shell of a nut and lays an egg inside. In four valleys, researchers measure shells and snouts and see how many drilling attempts succeed.",
+   "invented": true,
+   "table": {
+    "caption": "Shells and snouts in four valleys (invented data for practice)",
+    "cols": [
+     "Valley",
+     "Shell (mm)",
+     "Snout (mm)",
+     "Attempts that succeed"
+    ],
+    "rows": [
+     [
+      "P",
+      "7",
+      "11",
+      "82%"
+     ],
+     [
+      "Q",
+      "12",
+      "14",
+      "60%"
+     ],
+     [
+      "R",
+      "18",
+      "17",
+      "24%"
+     ],
+     [
+      "S",
+      "6",
+      "no beetles",
+      "none made"
+     ]
+    ]
+   }
+  },
+  "coevolution-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Rabbits and a virus, ten years later",
+   "text": "A new virus reaches the wild rabbits of a region. The first strain is kept frozen. Ten years later researchers collect the virus again. They test both strains in two kinds of rabbits: farm rabbits whose ancestors never met the virus, and rabbits born to wild parents from the region.",
+   "invented": true,
+   "table": {
+    "caption": "Rabbits that die of the infection (invented data for practice)",
+    "cols": [
+     "Strain of virus",
+     "Farm rabbits",
+     "Rabbits from the region"
+    ],
+    "rows": [
+     [
+      "First strain, frozen",
+      "96%",
+      "60%"
+     ],
+     [
+      "Strain of year ten",
+      "80%",
+      "45%"
+     ]
+    ]
+   }
+  },
+  "coevolution-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Deep flowers",
+   "text": "A moth hovers in front of a flower and drinks from the end of a long tube. Pollen sticks to the head of the moth only if the head touches the flower. The moths of the area have tongues about 16 cm long.",
+   "invented": true,
+   "table": {
+    "caption": "Tube length and pollination (invented data for practice)",
+    "cols": [
+     "Length of the flower tube (cm)",
+     "Visits in which pollen sticks",
+     "Seeds per flower"
+    ],
+    "rows": [
+     [
+      "10",
+      "15%",
+      "40"
+     ],
+     [
+      "15",
+      "48%",
+      "130"
+     ],
+     [
+      "20",
+      "90%",
+      "245"
+     ]
+    ]
+   }
+  },
+  "coevolution-ecology-s4": {
+   "kind": "quantitative",
+   "title": "Doves and their lice",
+   "text": "Feather lice live on doves all their lives and mostly pass from parent to chick. From DNA, researchers date four splits in the family tree of the doves and the matching splits in the tree of the lice.",
+   "invented": true,
+   "table": {
+    "caption": "Splits in two family trees (invented data for practice)",
+    "cols": [
+     "Split",
+     "Doves (million years ago)",
+     "Lice (million years ago)"
+    ],
+    "rows": [
+     [
+      "1",
+      "14",
+      "13.5"
+     ],
+     [
+      "2",
+      "9",
+      "9.4"
+     ],
+     [
+      "3",
+      "5",
+      "4.8"
+     ],
+     [
+      "4",
+      "11",
+      "1.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-coevolution-ecology-1",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What has to be shown before two species can be said to have coevolved?",
+   "options": [
+    "That they have lived in the same place for a long time",
+    "That each has evolved in response to the other",
+    "That one of them has adapted to the other",
+    "That they fit each other well today"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for two arrows, one from each species to the other.",
+    "options": [
+     "Neighbors do not have to affect each other's evolution.",
+     "Right: selection has to run in both directions.",
+     "That is one direction only.",
+     "A good fit can have other origins."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-2",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern in the table is expected if the two species coevolve?",
+   "stimulus": "coevolution-ecology-s1",
+   "options": [
+    "Snouts are longer than shells are thick in each valley",
+    "Beetles succeed most often where shells are thickest",
+    "Thicker shells go with longer snouts",
+    "Shells are thickest where there are no beetles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The match across places is a hint. Tests of selection in both species have to follow.",
+    "options": [
+     "In valley R they are shorter.",
+     "They succeed least often there.",
+     "Right: 7, 12 and 18 mm go with 11, 14 and 17 mm.",
+     "They are thinnest there, 6 mm."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-3",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many millimeters does the shell in valley R go beyond that in valley S, where the beetle is missing?",
+   "stimulus": "coevolution-ecology-s1",
+   "why": {
+    "correct": "$18 - 6 = 12$ mm. Valley S shows about what the shell is like without the beetle, if the valleys are otherwise alike."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is shell minus snout within valley R."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-4",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In valley R, a tree with thick shells makes 85 nuts and loses 24% of them. A tree with thin shells makes 100 nuts and loses 70%. How many more good nuts does the first tree have?",
+   "stimulus": "coevolution-ecology-s1",
+   "why": {
+    "correct": "Thick: $85 \\times 0.76 = 64.6$. Thin: $100 \\times 0.30 = 30$. The difference is 34.6 nuts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        85,
+        0.76
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nuts",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": -15,
+      "why": "That compares the nuts made. Take off the ones that are lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-5",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers predict for thick shells in valley S?",
+   "stimulus": "coevolution-ecology-s1",
+   "options": [
+    "They are at a disadvantage",
+    "They are at an advantage, as in valley R",
+    "They make no difference to the number of nuts",
+    "They bring the beetle to the valley"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Defense has a price. Where the enemy is missing, selection runs the other way.",
+    "options": [
+     "Right: without beetles, 85 nuts against 100.",
+     "The advantage comes from the beetle, which is missing.",
+     "They cost 15 nuts out of 100.",
+     "Shells do not attract beetles in this story."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-6",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "With the frozen strain, by what percent is the share that dies lower in rabbits from the region than in farm rabbits?",
+   "stimulus": "coevolution-ecology-s2",
+   "why": {
+    "correct": "$\\frac{96 - 60}{96} = 0.375$, or 37.5%. The strain is the same, so the rabbits must differ: those of the region have evolved resistance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      96
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the difference in percentage points. Divide it by 96."
+     },
+     {
+      "value": 62.5,
+      "why": "That is what is left, 60 out of 96."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-7",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows that the <i>virus</i> has changed?",
+   "stimulus": "coevolution-ecology-s2",
+   "options": [
+    "The frozen strain in the two kinds of rabbits",
+    "The strain of year ten in the two kinds of rabbits",
+    "The frozen strain in farm rabbits and the new one in rabbits from the region",
+    "The two strains in farm rabbits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To see a change in one partner, hold the other one constant.",
+    "options": [
+     "That holds the virus constant and shows a change in the rabbits.",
+     "Here too the virus is the same, and the rabbits differ.",
+     "Both partners differ, so you cannot tell which of them caused the drop from 96% to 45%.",
+     "Right: the rabbits are the same, and deaths fall from 96% to 80%."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-8",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Deaths went from 96% (frozen strain, farm rabbits) to 45% (new strain, rabbits from the region). How many percentage points of this drop come from the change in the virus, as measured in farm rabbits?",
+   "stimulus": "coevolution-ecology-s2",
+   "why": {
+    "correct": "In farm rabbits the change of strain lowers deaths by $96 - 80 = 16$ points. The whole drop is 51 points, so the larger part comes from the rabbits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      96,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the change in the rabbits, measured with the frozen strain."
+     },
+     {
+      "value": 51,
+      "why": "That is the whole drop. Take the part that shows in farm rabbits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-9",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mosquitoes carry the virus and bite only living rabbits. Why could a strain that kills less often and more slowly have spread at the cost of the first one?",
+   "stimulus": "coevolution-ecology-s2",
+   "options": [
+    "It spares the rabbits, so that their species can survive",
+    "Its hosts live longer, so more mosquitoes pick it up",
+    "It multiplies faster in each rabbit than the first strain",
+    "It makes rabbits immune to mosquito bites"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The strain that gets into the most new hosts becomes common. Something like this happened with the myxoma virus in Australia after 1950.",
+    "options": [
+     "Selection does not look ahead. A strain gains from its own spread.",
+     "Right: a rabbit that lives longer feeds more mosquitoes while it carries the virus.",
+     "Faster growth usually does more harm, not less.",
+     "Then it could not spread at all."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-10",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do flowers with short tubes make fewer seeds here?",
+   "stimulus": "coevolution-ecology-s3",
+   "options": [
+    "The moth drinks without touching the flower",
+    "The moth is unable to get at the nectar inside them",
+    "Short tubes hold no nectar",
+    "Moths avoid flowers with short tubes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For the plant, a tube just longer than the tongue is best.",
+    "options": [
+     "Right: a tongue of 16 cm reaches the nectar in a 10 cm tube from a distance.",
+     "It reaches short tubes easily.",
+     "The moth drinks from them.",
+     "The table gives shares of visits, so there were visits."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-11",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "And what does a 20 cm tube mean for selection on the moth?",
+   "stimulus": "coevolution-ecology-s3",
+   "options": [
+    "Moths with short tongues get the most nectar",
+    "Tongue length does not matter to the moth",
+    "Moths with longer tongues get more nectar",
+    "Moths evolve longer tongues in order to help the flower"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Longer tongues favor longer tubes, and longer tubes favor longer tongues. That is an arms race inside a mutualism.",
+    "options": [
+     "They get the least from deep flowers.",
+     "It decides how much nectar can be reached.",
+     "Right: they reach deeper into the tube.",
+     "A longer tongue even makes pollination less likely."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-12",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seeds do 40 flowers with 20 cm tubes make, compared with 40 flowers with 15 cm tubes? Give the difference.",
+   "stimulus": "coevolution-ecology-s3",
+   "why": {
+    "correct": "$245 - 130 = 115$ seeds per flower, and $40 \\times 115 = 4{,}600$ seeds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "sub",
+       "args": [
+        245,
+        130
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "seeds",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 115,
+      "why": "That is for one flower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-13",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do splits 1 to 3 suggest?",
+   "stimulus": "coevolution-ecology-s4",
+   "options": [
+    "The lice are older than the doves",
+    "The doves split because of their lice",
+    "The lice moved from one kind of dove to another each year",
+    "The lice split when their hosts did"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When a host species splits, its lice are separated as well.",
+    "options": [
+     "The dates are about the same.",
+     "The same dates do not show such a cause.",
+     "Then the two trees would not match.",
+     "Right: this is cospeciation."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-14",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "For splits 1 to 3, by how many million years do the two dates differ on average? Ignore which one is larger.",
+   "stimulus": "coevolution-ecology-s4",
+   "why": {
+    "correct": "The differences are 0.5, 0.4 and 0.2: $\\frac{0.5 + 0.4 + 0.2}{3} = 0.37$ million years. For split 4 the gap is 9.8 million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       0.5,
+       0.4,
+       0.2
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "You let a minus cancel a plus. Ignore the signs here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-15",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best explanation for split 4?",
+   "stimulus": "coevolution-ecology-s4",
+   "options": [
+    "An error, since lice and doves split at the same time",
+    "Lice moved to a new kind of dove",
+    "The doves of split 4 had no feathers for a while",
+    "The lice of split 4 evolve more slowly than others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a host switch. Matching trees do not prove coevolution, and mismatches do not rule it out.",
+    "options": [
+     "They do not have to. A mismatch carries information.",
+     "Right: about 1.2 million years ago, long after the doves had split, lice crossed over and became a separate species there.",
+     "Nothing suggests this.",
+     "A slow clock would shift the date somewhat, not from 11 to 1.2."
+    ]
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-16",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A meadow has 60 kinds of flowers and 45 kinds of bees, and most bees visit many flowers. Complete the statement.",
+   "why": {
+    "correct": "Traits such as open, yellow flowers fit many visitors at once."
+   },
+   "specific": {
+    "frame": "The bees and flowers shape each other as ___. This is called ___. A tight fit of one bee to one flower is ___.",
+    "slots": {
+     "a": {
+      "label": "How",
+      "options": [
+       "whole groups",
+       "single pairs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most bees visit many flowers, so no pair is on its own."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "diffuse coevolution",
+       "cospeciation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about family trees that split together."
+      }
+     },
+     "c": {
+      "label": "One bee, one flower",
+      "options": [
+       "rare",
+       "the rule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In most places both sides have many partners."
+      }
+     }
+    },
+    "model": "The bees and flowers shape each other as whole groups. This is called diffuse coevolution. A tight fit of one bee to one flower is rare."
+   }
+  },
+  {
+   "id": "eco-coevolution-ecology-17",
+   "unit": "parasites-mutualists",
+   "topic": "coevolution-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements describe a geographic mosaic? Select all that apply.",
+   "options": [
+    "Both partners live in each part of the range",
+    "Selection between two species is strong in some valleys and weak in others",
+    "The two species are the same everywhere, since genes flow between places",
+    "A plant population is badly matched to its local enemy because of genes from the next valley"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "So the question \"have they coevolved?\" often has a different answer in each valley.",
+    "options": [
+     "In some parts one of them may be missing.",
+     "Right: the outcome depends on who else lives there and on the climate.",
+     "Gene flow mixes, but it rarely makes all places equal.",
+     "Right: gene flow can bring in traits that fit another place."
+    ]
+   }
+  }
+ ]
+}

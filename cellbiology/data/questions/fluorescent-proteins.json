@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "fluorescent-proteins-s1": {
+   "kind": "quantitative",
+   "title": "Does the tag change the protein?",
+   "text": "Protein M sits on mitochondria, and yeast cells without it hardly grow on a food that needs mitochondria. A lab puts different versions into cells that lack M.",
+   "invented": true,
+   "table": {
+    "caption": "Growth and location (invented data for practice)",
+    "cols": [
+     "Version of M",
+     "Growth on this food (% of ordinary cells)",
+     "Where the green glow is"
+    ],
+    "rows": [
+     [
+      "None",
+      "4",
+      "No glow"
+     ],
+     [
+      "M without a tag",
+      "98",
+      "No glow"
+     ],
+     [
+      "M with GFP on its end",
+      "95",
+      "Mitochondria"
+     ],
+     [
+      "M with GFP on its start",
+      "6",
+      "Cytosol"
+     ],
+     [
+      "GFP alone",
+      "4",
+      "Whole cell"
+     ]
+    ]
+   }
+  },
+  "fluorescent-proteins-s2": {
+   "kind": "quantitative",
+   "title": "A film that fades",
+   "text": "A lab films a GFP-tagged protein in a dish of cells. One dish gets a picture every 10 s and the other every 60 s. Each picture uses the same light.",
+   "invented": true,
+   "table": {
+    "caption": "Brightness over time (% of the start) (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Brightness, every 10 s",
+     "Brightness, every 60 s"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100"
+     ],
+     [
+      "5",
+      "74",
+      "95"
+     ],
+     [
+      "10",
+      "55",
+      "90"
+     ],
+     [
+      "20",
+      "30",
+      "82"
+     ]
+    ]
+   }
+  },
+  "fluorescent-proteins-s3": {
+   "kind": "quantitative",
+   "title": "A sensor made of two colors",
+   "text": "A lab joins a cyan and a yellow fluorescent protein with a hinge. When calcium binds the hinge, it folds and brings the two together. Only cyan is lit by the laser. FRET ratio = yellow light / cyan light.",
+   "invented": true,
+   "table": {
+    "caption": "A cell that receives a hormone at 15 s (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Cyan light",
+     "Yellow light"
+    ],
+    "rows": [
+     [
+      "0",
+      "800",
+      "400"
+     ],
+     [
+      "10",
+      "790",
+      "410"
+     ],
+     [
+      "20",
+      "500",
+      "700"
+     ],
+     [
+      "60",
+      "780",
+      "420"
+     ]
+    ]
+   }
+  },
+  "fluorescent-proteins-s4": {
+   "kind": "quantitative",
+   "title": "Two labels in one picture",
+   "text": "Protein A is tagged green and protein B red. In ordinary fluorescence, with a resolution of about 220 nm, 90% of the green spots are also red. The lab then measures FRET between A and three proteins.",
+   "invented": true,
+   "table": {
+    "caption": "Protein A and three others (invented data for practice)",
+    "cols": [
+     "Protein with the red tag",
+     "Green spots that are also red",
+     "FRET with A"
+    ],
+    "rows": [
+     [
+      "B",
+      "90%",
+      "None"
+     ],
+     [
+      "C",
+      "88%",
+      "Strong"
+     ],
+     [
+      "D",
+      "7%",
+      "None"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-fluorescent-proteins-1",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can a cell make GFP glow when it is given nothing but the gene?",
+   "options": [
+    "The cell stains the protein with a dye from its food",
+    "GFP brings in a metal ion that gives off light",
+    "Three of its own amino acids react to form the fluorophore",
+    "GFP burns ATP to make green light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The protein builds its own fluorophore. That is why one gene is enough.",
+    "options": [
+     "No dye is involved. The glow comes from the protein itself.",
+     "GFP needs no metal and no helper molecule from the cell.",
+     "Right: once GFP folds, and with oxygen present, they form the part that glows.",
+     "GFP takes its energy from blue or violet light, not from ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-2",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which version should the lab use to follow M in living cells?",
+   "stimulus": "fluorescent-proteins-s1",
+   "options": [
+    "M without a tag",
+    "M with GFP on its end",
+    "M with GFP on its start",
+    "GFP alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tag is useful only if the protein still works. Test that in cells that lack the untagged protein.",
+    "options": [
+     "It works, but nothing about it can be seen.",
+     "Right: the cells grow almost as well as ordinary ones, so the tagged protein does its job.",
+     "The cells hardly grow, so this version does not work, and it is in the wrong place.",
+     "It shows where GFP goes by itself, not where M goes."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-3",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best explanation for the version with GFP on its start?",
+   "stimulus": "fluorescent-proteins-s1",
+   "options": [
+    "GFP covers a part of M that takes it to mitochondria",
+    "GFP at the start of a protein folds badly and stays dark",
+    "The cells do not make this version",
+    "GFP is a poison that stops mitochondria from working"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many proteins carry their address at the start. A tag there can hide it.",
+    "options": [
+     "Right: the protein is made and glows, but it stays in the cytosol, and the cells cannot use it.",
+     "The glow is there, in the cytosol.",
+     "A green cytosol shows that it is made.",
+     "GFP on the end of M does no harm to growth."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-4",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with GFP alone add?",
+   "stimulus": "fluorescent-proteins-s1",
+   "options": [
+    "It shows that GFP repairs the growth of the cells",
+    "It shows how bright M is on its own",
+    "It measures the faint glow that cells without any label give off",
+    "It shows that GFP has no preference for mitochondria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If GFP alone went to mitochondria too, the location of the tagged protein would mean nothing.",
+    "options": [
+     "Growth stayed at 4%, so GFP did not help.",
+     "M is not in this sample.",
+     "That takes cells without any GFP.",
+     "Right: alone it fills the cell, so M is what brings the tagged protein to mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-5",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pictures had the first dish received by 10 min?",
+   "stimulus": "fluorescent-proteins-s2",
+   "why": {
+    "correct": "10 min is 600 s, and $\\frac{600}{10} = 60$ pictures. Your count may be 61 if you include the one at time zero."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        60
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        10
+       ]
+      },
+      "why": "That is the number of pictures each minute. Multiply by 10 minutes."
+     },
+     {
+      "value": 10,
+      "why": "That is the number for the dish filmed every 60 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-6",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the difference between the dishes?",
+   "stimulus": "fluorescent-proteins-s2",
+   "options": [
+    "The protein is broken down faster in the first dish",
+    "The protein leaves the cells in the first dish",
+    "More pictures mean more light, which destroys fluorophores",
+    "The camera loses its sensitivity when it is used more often during the day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fading follows the dose of light, not the clock.",
+    "options": [
+     "The cells are the same. What differs is how much light they get.",
+     "Nothing in the setup would make it leave one dish only.",
+     "Right: this is photobleaching. At 10 min the first dish had six times as many exposures.",
+     "Then a fresh dish would also look dim. The loss belongs to the sample."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-7",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare the dishes after the same number of pictures: 5 min in the first, about 30 min in the second. The second had 82% left at 20 min. What do you expect at 30 min if light is the main cause?",
+   "stimulus": "fluorescent-proteins-s2",
+   "options": [
+    "About 30%",
+    "About 74%",
+    "About 55%",
+    "About 95%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put both dishes on the same scale: brightness against the number of pictures.",
+    "options": [
+     "That is the first dish after 120 pictures, not 30.",
+     "Right: 30 pictures took the first dish to 74%, so 30 pictures should do the same here.",
+     "That is what 60 pictures did.",
+     "It is already at 82% after 20 pictures."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-8",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the simplest way to film for longer with less fading?",
+   "stimulus": "fluorescent-proteins-s2",
+   "options": [
+    "Use weaker light and fewer pictures",
+    "Use stronger light for a sharper picture",
+    "Fix the cells before filming",
+    "Keep the cells in the dark between two films a day later"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each fluorophore can give off a limited number of photons. Spend them slowly.",
+    "options": [
+     "Right: both cut the dose of light. It also harms the cells less.",
+     "That destroys the fluorophores faster.",
+     "Fixed cells do not move, so there would be nothing to film.",
+     "Bleached fluorophores do not recover in the dark."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-9",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the FRET ratio at 20 s?",
+   "stimulus": "fluorescent-proteins-s3",
+   "why": {
+    "correct": "$\\frac{700}{500} = 1.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      700,
+      500
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500,
+        700
+       ]
+      },
+      "why": "Upside down: yellow goes on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        800
+       ]
+      },
+      "why": "That is the ratio at 0 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-10",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does cyan light fall when yellow light rises?",
+   "stimulus": "fluorescent-proteins-s3",
+   "options": [
+    "The hormone destroys the cyan protein",
+    "Yellow light from the sensor covers up the cyan light in the camera",
+    "Energy goes from cyan to yellow and is no longer given off as cyan light",
+    "Cyan leaves the cell while yellow stays"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A ratio that changes in both directions is hard to fake by a change in the amount of sensor.",
+    "options": [
+     "Cyan is back at 780 by 60 s, so it was not destroyed.",
+     "Filters send the two colors to separate pictures.",
+     "Right: that is FRET. The energy is shared out differently.",
+     "They are two parts of one protein and move together."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-11",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened in the cell?",
+   "stimulus": "fluorescent-proteins-s3",
+   "options": [
+    "Calcium fell at 20 s and stayed low",
+    "Calcium rose and stayed high for the rest of the film",
+    "The sensor broke after the hormone was added",
+    "Calcium rose for a short time and came back down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Turn each row into a ratio first: 0.50, 0.52, 1.40, 0.54.",
+    "options": [
+     "Folding needs calcium, and folding raises the ratio.",
+     "By 60 s the ratio is 0.54, close to where it began.",
+     "It went back to its first state, which a broken sensor would not do.",
+     "Right: the ratio goes from 0.5 to 1.4 and back to 0.54."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-12",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you say about A and B?",
+   "stimulus": "fluorescent-proteins-s4",
+   "options": [
+    "They bind each other directly in about 90% of the green spots",
+    "They are in the same small region, but probably not touching",
+    "They are kept in different parts of the cell",
+    "They are two ends of one long protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Colocalization has the size of the blur. About 40 proteins of 5 nm fit side by side across 220 nm.",
+    "options": [
+     "Being in the same spot is not binding. A spot is large compared with a protein.",
+     "Right: the spots overlap within 220 nm, and there is no sign that they come within 10 nm.",
+     "90% of the spots overlap.",
+     "They are made from separate genes, and FRET gives no sign of contact."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-13",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein is the best candidate for a direct partner of A?",
+   "stimulus": "fluorescent-proteins-s4",
+   "options": [
+    "C",
+    "B",
+    "D",
+    "B and C equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "FRET is a short ruler. It still needs a second test, because two proteins can sit close without holding on to each other.",
+    "options": [
+     "Right: strong FRET puts the two tags within about 10 nm.",
+     "It is in the same spots, with no FRET.",
+     "It is hardly in the same spots at all.",
+     "Their spots overlap equally, but only one gives FRET."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-14",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Could B still bind A, even though no FRET was seen?",
+   "stimulus": "fluorescent-proteins-s4",
+   "options": [
+    "No, because no FRET proves that they are apart",
+    "No, because proteins that bind have to glow",
+    "Yes, because red and green are poor colors for a picture",
+    "Yes, because the tags could be too far apart or turned the wrong way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A positive FRET result says more than a negative one.",
+    "options": [
+     "No FRET is weak evidence. The tags may sit on far sides of the pair.",
+     "Glowing comes from the tag, not from binding.",
+     "The colors were seen well enough. The question is distance.",
+     "Right: large proteins can touch while their tags stay more than 10 nm apart."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-15",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Choose between a tag and an antibody. Complete the statement.",
+   "why": {
+    "correct": "Each method pays for its strength: one changes the protein, and the other kills the cell."
+   },
+   "specific": {
+    "frame": "To watch a protein move in living cells, use ___. To see the protein as the cell makes it, with no change to its gene, use ___. Before filming, check that ___.",
+    "slots": {
+     "a": {
+      "label": "For living cells",
+      "options": [
+       "a GFP fusion protein",
+       "immunofluorescence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibodies do not cross the membrane, so the cells have to be fixed and opened."
+      }
+     },
+     "b": {
+      "label": "For the unchanged protein",
+      "options": [
+       "immunofluorescence",
+       "a GFP fusion protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A fusion protein is not the unchanged one. It carries GFP."
+      }
+     },
+     "c": {
+      "label": "What to check",
+      "options": [
+       "the tagged protein still works",
+       "the cells are fixed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fixed cells do not move."
+      }
+     }
+    },
+    "model": "To watch a protein move in living cells, use a GFP fusion protein. To see the protein as the cell makes it, with no change to its gene, use immunofluorescence. Before filming, check that the tagged protein still works."
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-16",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "GFP is about 27 kDa. A lab puts it on a protein of 63 kDa. Write the setup for the percent of the mass of the fusion protein that is GFP. Then give the number.",
+   "why": {
+    "correct": "$\\frac{27}{27 + 63} \\times 100 = 30\\%$. GFP is not a small tag, which is one reason why fusion proteins are tested."
+   },
+   "setup": {
+    "answer": "100 * 27 / (27 + 63)",
+    "mistakes": [
+     {
+      "expr": "100 * 27 / 63",
+      "why": "Divide by the whole fusion protein, which includes GFP itself."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       27,
+       {
+        "fn": "add",
+        "args": [
+         27,
+         63
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-17",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to follow only the proteins that are in the nucleus at noon and see where they go. Which plans would work? Select all that apply.",
+   "options": [
+    "Tag them with a photoactivatable protein and light up the nucleus at noon",
+    "Tag them with GFP and look at the whole cell at one o'clock",
+    "Stain fixed cells with antibodies at noon",
+    "Film GFP-tagged proteins with much stronger light"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Switching on a label at one place and time gives those molecules a starting point.",
+    "options": [
+     "Right: only the lit ones begin to glow, so you know where each one started.",
+     "Not right: new and old proteins all glow, so you cannot tell where each began.",
+     "Not right: fixed proteins go nowhere.",
+     "Not right: stronger light bleaches the label and still marks all of them."
+    ]
+   }
+  },
+  {
+   "id": "cel-fluorescent-proteins-18",
+   "unit": "cells-and-methods",
+   "topic": "fluorescent-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens during photobleaching?",
+   "options": [
+    "The fluorophore rests for a moment and then glows again",
+    "The fluorophore is destroyed by light and stays dark",
+    "The protein carrying the label leaves the picture",
+    "The lamp gets weaker during the film"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It limits how long you can film. In Chapter 9 you will see it put to good use.",
+    "options": [
+     "That is blinking. Bleaching is permanent.",
+     "Right: the molecule has changed chemically.",
+     "The protein is still there. Its label is dark.",
+     "A weaker lamp dims all samples, and a new lamp would bring the glow back."
+    ]
+   }
+  }
+ ]
+}

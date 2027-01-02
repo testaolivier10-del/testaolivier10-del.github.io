@@ -1,0 +1,72 @@
+{
+ "topic": "cytokinesis",
+ "hook": "Pushing a glass ball through a sand dollar egg sounds like a prank. It let one biologist show where the signal to divide comes from, decades before anyone knew the molecules.",
+ "prereq": [
+  {
+   "q": "What does myosin II do with actin filaments?",
+   "options": [
+    "Slides them past each other to create tension",
+    "Cuts them into short pieces",
+    "Joins them to microtubules"
+   ],
+   "correct": 0,
+   "why": "In a ring, sliding filaments make the ring smaller.",
+   "review": "motor-proteins"
+  },
+  {
+   "q": "What has just happened when the furrow begins?",
+   "options": [
+    "Sister chromatids have separated",
+    "DNA copying has started",
+    "The nuclear envelope has broken down"
+   ],
+   "correct": 0,
+   "why": "The fall in CDK1 activity after the APC/C acts lets the furrow start.",
+   "review": "mitotic-spindle"
+  }
+ ],
+ "figure": {
+  "figure": "cytokinesis-ring-egg",
+  "caption": "The furrow at the bend has asters on both sides and no chromosomes between them."
+ },
+ "chain": [
+  {
+   "cause": "Sisters separate and CDK1 switches off",
+   "effect": "microtubules bundle into the central spindle"
+  },
+  {
+   "cause": "The spindle signals to the nearest membrane",
+   "effect": "RhoA is switched on in a belt around the middle"
+  },
+  {
+   "cause": "Actin and myosin II gather there",
+   "effect": "the ring tightens and the furrow deepens"
+  },
+  {
+   "cause": "The bridge is cut",
+   "effect": "two cells, each with one nucleus"
+  }
+ ],
+ "ideas": [
+  "Animal: contractile ring of actin and myosin II, outside in.",
+  "Plant: phragmoplast and vesicles, middle out.",
+  "<b>Asters and the central spindle</b> choose the place. RhoA switches on the ring.",
+  "If it fails, you get one cell with two nuclei.",
+  "One round cell into two needs about 26% more membrane."
+ ],
+ "misconception": {
+  "wrong": "Cytokinesis is the last stage of mitosis.",
+  "right": "Mitosis divides the nucleus. Cytokinesis divides the cell. They usually overlap in time, but either can happen without the other."
+ },
+ "check": [
+  "cel-cytokinesis-1",
+  "cel-cytokinesis-2",
+  "cel-cytokinesis-4",
+  "cel-cytokinesis-6",
+  "cel-cytokinesis-7",
+  "cel-cytokinesis-9",
+  "cel-cytokinesis-10",
+  "cel-cytokinesis-12"
+ ],
+ "summary": "Animal cells divide with a ring of actin and myosin II placed by signals from the spindle, and plant cells build a wall from vesicles. Drugs, moved spindles and ring-shaped eggs show which parts are needed and where the signal comes from. When the step fails, the cell keeps both nuclei."
+}

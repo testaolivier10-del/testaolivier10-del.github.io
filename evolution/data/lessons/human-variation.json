@@ -1,0 +1,72 @@
+{
+ "topic": "human-variation",
+ "hook": "Pick two people at random from anywhere on Earth and read their DNA side by side. For every thousand letters, about one will be different. Then pick two from the same village. The count is almost the same.",
+ "prereq": [
+  {
+   "q": "What does FST measure?",
+   "options": [
+    "The share of variation that lies between populations",
+    "The number of mutations in a genome",
+    "The speed of evolution"
+   ],
+   "correct": 0,
+   "why": "Zero means no difference in allele frequencies.",
+   "review": "population-structure-fst"
+  },
+  {
+   "q": "What happens to variation when a few people found a new population?",
+   "options": [
+    "Some of it is lost",
+    "It doubles",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "A small group carries a sample.",
+   "review": "bottlenecks-founders"
+  }
+ ],
+ "figure": {
+  "figure": "human-variation-share",
+  "caption": "Count the blue dots. Those are differences among neighbors."
+ },
+ "chain": [
+  {
+   "cause": "Our species is young and came from Africa",
+   "effect": "people everywhere share most common variants"
+  },
+  {
+   "cause": "Small groups moved on step by step",
+   "effect": "variation falls with distance from East Africa"
+  },
+  {
+   "cause": "Local selection acted on a few traits",
+   "effect": "skin color or altitude traits differ in clear patterns"
+  },
+  {
+   "cause": "People kept moving and mixing",
+   "effect": "differences are gradual and have no sharp borders"
+  }
+ ],
+ "ideas": [
+  "Two people differ at about 1 base in 1,000.",
+  "Most variation lies within populations, a small part between them.",
+  "African populations hold the most variation.",
+  "Traits you can see are a poor guide to the rest of the genome.",
+  "Race is a social category. Ancestry is a matter of degree."
+ ],
+ "misconception": {
+  "wrong": "Humans are divided into a few races that differ in most of their genes.",
+  "right": "Human variation is mostly shared. Differences between populations are small shifts in frequency that change gradually over the map. Racial categories are made by societies, and their lines do not follow from genetics."
+ },
+ "check": [
+  "evo-human-variation-1",
+  "evo-human-variation-2",
+  "evo-human-variation-3",
+  "evo-human-variation-4",
+  "evo-human-variation-5",
+  "evo-human-variation-6",
+  "evo-human-variation-11",
+  "evo-human-variation-12"
+ ],
+ "summary": "Humans vary less than most apes, and most of our variation lies within each population. Diversity falls with distance from East Africa, because groups were founded one after another. Skin color follows ultraviolet light and arose in more than one way. Ancestry is real and mixed. Race is a social category."
+}

@@ -1,0 +1,183 @@
+{
+ "about": "The Human Physiology app pages. scripts/build-humanphysiology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in humanphysiology/assets/<script>, which mounts into #app. premium names the Premium feature (HphCore gates it). tools[] are the trainers of docs/humanphysiology-spec.md section 5: page humanphysiology/tools/<slug>.html, script humanphysiology/assets/tools/<slug>.js, model humanphysiology/assets/tools/math/<slug>.js (HphMath.<camelSlug>), content humanphysiology/data/tools/<slug>.json, validator scripts/lib/humanphysiology-tool-checks/<slug>.mjs, test scripts/test/humanphysiology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; blood-flow-lab carries none and is free. \"body\": true loads the shared drawings, assets/tools/hph-body.js.",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Human Physiology practice problems by chapter, topic or skill: graphs, calculations and cause and effect chains, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with graphs, calculations and cause and effect chains.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Human Physiology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Human Physiology problems in several parts, from membrane potentials to acid-base balance, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition humanphysiology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Human Physiology tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your humanphysiology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every humanphysiology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "blood-flow-lab",
+   "kind": "simulator",
+   "name": "Blood Flow Lab",
+   "title": "Blood Flow Lab",
+   "topic": "blood-flow-resistance",
+   "blurb": "Open or shut one organ’s arterioles and watch all the others.",
+   "lede": "Open or shut one organ’s arterioles and watch all the others.",
+   "desc": "See how one organ changes the whole circulation: open or shut the arterioles of six organs, watch resistance, pressure and output follow, then practice.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  },
+  {
+   "slug": "blood-pressure-lab",
+   "kind": "simulator",
+   "name": "Blood Pressure Lab",
+   "title": "Blood Pressure Lab",
+   "topic": "baroreceptor-reflex",
+   "blurb": "Push the pressure and watch the reflex win most of it back.",
+   "lede": "Push the pressure and watch the reflex win most of it back.",
+   "desc": "Follow the baroreceptor reflex second by second: tilt, bleed or open the arterioles of an invented person, cut any nerve, and watch the pressure.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  },
+  {
+   "slug": "acid-base-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Acid-Base Lab",
+   "title": "Acid-Base Lab",
+   "topic": "acid-base-disorders",
+   "blurb": "Be the other organ, and see how far the pH comes back.",
+   "lede": "Be the other organ, and see how far the pH comes back.",
+   "desc": "Acid-base practice you can see: start from vomiting, diabetes or slow breathing, answer with the lungs or the kidneys, and watch how far the pH comes back.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  },
+  {
+   "slug": "lung-matching-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Lung Matching Lab",
+   "title": "Lung Matching Lab",
+   "topic": "ventilation-perfusion",
+   "blurb": "Shut one airway and see what the two streams carry when they meet.",
+   "lede": "Shut one airway and see what the two streams carry when they meet.",
+   "desc": "See what V/Q mismatch does to blood oxygen: shut an airway, block an artery or give pure oxygen, and watch what the two halves of a lung mix to.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  },
+  {
+   "slug": "heart-loop-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Heart Loop Lab",
+   "title": "Heart Loop Lab",
+   "topic": "pressure-volume-loops",
+   "blurb": "Grab a side of the loop and watch the ventricle obey.",
+   "lede": "Grab a side of the loop and watch the ventricle obey.",
+   "desc": "Pressure-volume loops made visible: change filling, afterload or contractility, and watch a drawn left ventricle and its loop change together.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  },
+  {
+   "slug": "loop-of-henle-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Loop of Henle Lab",
+   "title": "Loop of Henle Lab",
+   "topic": "loop-of-henle-countercurrent",
+   "blurb": "Pump, let it flow, and watch a small step add up.",
+   "lede": "Pump, let it flow, and watch a small step add up.",
+   "desc": "See how the kidney concentrates urine: pump salt, let the fluid flow, and watch countercurrent multiplication build the gradient step by step.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  },
+  {
+   "slug": "filtration-lab",
+   "kind": "simulator",
+   "name": "Filtration Lab",
+   "title": "Filtration Lab",
+   "topic": "gfr-autoregulation",
+   "blurb": "Squeeze a tap before or after the filter and watch the drops.",
+   "lede": "Squeeze a tap before or after the filter and watch the drops.",
+   "desc": "See what sets the GFR: squeeze the afferent or the efferent arteriole, and watch blood flow, glomerular pressure and filtrate change.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  }
+ ]
+}

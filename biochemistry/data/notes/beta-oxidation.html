@@ -1,0 +1,57 @@
+<p>An acyl-CoA has just reached the matrix. The bonds between its carbons are strong and hard to cut. The cell solves this by changing the carbon at position 3, the β carbon, until it is a C=O. The bond beside it is then easy to break. This is <b>beta oxidation</b>.</p>
+
+<h2>One cycle, four reactions</h2>
+<figure id="fig-cycle" data-fig="beta-oxidation-cycle"><figcaption>The β carbon (red) changes at each step until the bond beside it can be cut.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Step</th><th>Enzyme</th><th>What happens</th><th>Gives</th></tr></thead>
+<tbody>
+<tr><th>1. Oxidize</th><td>Acyl-CoA dehydrogenase</td><td>A trans double bond forms between carbons 2 and 3</td><td>FADH<sub>2</sub></td></tr>
+<tr><th>2. Hydrate</th><td>Enoyl-CoA hydratase</td><td>Water adds, and an OH goes on carbon 3</td><td></td></tr>
+<tr><th>3. Oxidize</th><td>β-Hydroxyacyl-CoA dehydrogenase</td><td>The OH becomes a C=O</td><td>NADH</td></tr>
+<tr><th>4. Cut</th><td>Thiolase</td><td>A new CoA cuts between carbons 2 and 3</td><td>Acetyl-CoA</td></tr>
+</tbody>
+</table>
+<p>The first three steps should look familiar. Succinate to fumarate to malate to oxaloacetate uses the same order: FAD, water, NAD<sup>+</sup>.</p>
+<p>The FADH<sub>2</sub> of step 1 stays bound to its enzyme. A small flavoprotein carries the electrons to ubiquinone. They skip complex I, so they are worth 1.5 ATP and not 2.5.</p>
+<p>There are several <b>acyl-CoA dehydrogenases</b>, for very long, medium and short chains. For long chains, steps 2 to 4 are done by one protein complex on the inner membrane.</p>
+
+<h2>Counting for any even chain</h2>
+<p>For a saturated chain with <i>n</i> carbons:</p>
+<ul>
+<li>acetyl-CoA: <i>n</i>/2</li>
+<li>cycles: <i>n</i>/2 − 1, because the last cut makes two acetyl-CoA</li>
+<li>NADH and FADH<sub>2</sub>: one of each for every cycle</li>
+</ul>
+<figure id="fig-palmitate" data-fig="beta-oxidation-palmitate"><figcaption>Most of the ATP comes from the acetyl-CoA, in the citric acid cycle.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: palmitate, 16 carbons.</b> Find the net ATP when it is burned to CO<sub>2</sub> and water.</p>
+<p><b>1. Pieces and cycles.</b> $\frac{16}{2} = 8$ acetyl-CoA, in 7 cycles.</p>
+<p><b>2. Carriers.</b> 7 NADH × 2.5 = 17.5, and 7 FADH<sub>2</sub> × 1.5 = 10.5.</p>
+<p><b>3. Citric acid cycle.</b> Each acetyl-CoA gives 3 NADH, 1 FADH<sub>2</sub> and 1 GTP: 7.5 + 1.5 + 1 = 10. For 8 of them, 80.</p>
+<p><b>4. Add.</b> 80 + 17.5 + 10.5 = 108.</p>
+<p><b>5. Pay for activation.</b> 108 − 2 = <b>106 ATP</b>.</p>
+</div>
+<p>Older books use 3 ATP for each NADH and 2 for each FADH<sub>2</sub>. They get 129 for the same molecule. Check which values your course uses.</p>
+<p>For comparison, glucose gives about 30 to 32 ATP from 6 carbons, or about 5 for each carbon. Palmitate gives 6.6 for each carbon, because its carbons are more reduced. It also needs more O<sub>2</sub>: about 4.6 ATP are made for each O<sub>2</sub>, against about 5.3 for glucose. So fat is the better fuel to carry, and glucose is the better fuel when O<sub>2</sub> is short.</p>
+
+<h2>Tracing a carbon</h2>
+<p>The chain is cut from the CoA end. The first piece has carbons 1 and 2, the next has 3 and 4, and so on. In each piece the lower number was the carbon joined to CoA. So odd carbons become the C=O of acetyl-CoA, and even carbons become the CH<sub>3</sub>.</p>
+<div class="worked">
+<p><b>Worked problem: a label at carbon 7.</b> Laurate (12 carbons) has <sup>14</sup>C at carbon 7. In which cycle does the label leave, and where is it in acetyl-CoA?</p>
+<p><b>1. Pair the carbons.</b> 1–2, 3–4, 5–6, 7–8, 9–10, 11–12.</p>
+<p><b>2. Find the pair.</b> Carbon 7 is in the fourth pair, so it leaves in cycle 4.</p>
+<p><b>3. Find the position.</b> 7 is odd, so it is the C=O carbon.</p>
+<p><b>4. Check the end.</b> There are 5 cycles. The last one frees both 9–10 and 11–12. The label is gone before that.</p>
+</div>
+
+<h2>When a step is missing</h2>
+<p>Some babies are born without the dehydrogenase for medium chains. They are well while they eat often. During an illness or a long night without food, long chains are shortened to about 8 carbons and then stop. Blood glucose falls, because the liver lacks the ATP and acetyl-CoA that drive gluconeogenesis, and other tissues burn more glucose. Many countries test newborns for this, by looking for 8-carbon acylcarnitine in a drop of blood. Care is simple: avoid long fasts, and give glucose during illness.</p>
+<p>Oxygen matters too. Beta oxidation uses no O<sub>2</sub> itself, but it needs NAD<sup>+</sup> and FAD. When the electron transport chain stops, both run out and fat cannot be used.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>One cycle too many.</b> Cycles are one fewer than acetyl-CoA.</li>
+<li><b>Forgetting activation,</b> or taking away 1 in place of 2.</li>
+<li><b>Giving FADH<sub>2</sub> the value of NADH.</b> Its electrons enter at ubiquinone.</li>
+<li><b>Cutting from the wrong end.</b> Carbons 1 and 2 leave first. The CH<sub>3</sub> end leaves last.</li>
+</ul>

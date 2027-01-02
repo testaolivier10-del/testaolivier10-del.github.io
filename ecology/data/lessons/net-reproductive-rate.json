@@ -1,0 +1,71 @@
+{
+ "topic": "net-reproductive-rate",
+ "hook": "Suppose that a friend offers you one of two bean plants. One gives 4 seeds after 2 months. The other gives 12 seeds after 6 months. The second sounds better. But after 6 months the first plant has grandchildren with seeds of their own, 64 in all. It matters how many, and it matters how soon.",
+ "prereq": [
+  {
+   "q": "What does <i>l</i><sub>2</sub> = 0.3 mean?",
+   "options": [
+    "30% of newborns are alive at age 2",
+    "30% die at age 2",
+    "Age 2 lasts 0.3 years"
+   ],
+   "correct": 0,
+   "why": "Survivorship is the share of newborns still alive.",
+   "review": "life-table-basics"
+  },
+  {
+   "q": "A population has <i>r</i> = 0 per year. What is it doing?",
+   "options": [
+    "Staying the same size",
+    "Growing by a steady share",
+    "Dying out"
+   ],
+   "correct": 0,
+   "why": "With <i>r</i> = 0, births and deaths balance.",
+   "review": "exponential-growth"
+  }
+ ],
+ "figure": {
+  "figure": "net-reproductive-rate-balance",
+  "caption": "Multiply survival by births at each age, then add. The balance point of the bars is the generation time."
+ },
+ "chain": [
+  {
+   "cause": "A newborn female may die before she breeds",
+   "effect": "births at each age are weighed by the chance to be alive: <i>l<sub>x</sub>m<sub>x</sub></i>"
+  },
+  {
+   "cause": "Add the products over all ages",
+   "effect": "you get <i>R</i><sub>0</sub>, her lifetime daughters"
+  },
+  {
+   "cause": "Find the mean age at which daughters are born",
+   "effect": "you get the generation time, <i>T</i>"
+  },
+  {
+   "cause": "Spread the growth of one generation over <i>T</i>",
+   "effect": "you get <i>r</i>, close to ln <i>R</i><sub>0</sub>/<i>T</i>"
+  }
+ ],
+ "ideas": [
+  "<i>R</i><sub>0</sub> = Σ<i>l<sub>x</sub>m<sub>x</sub></i>. Above 1 the population grows, at 1 it holds, below 1 it shrinks.",
+  "<i>T</i> = Σ<i>x l<sub>x</sub>m<sub>x</sub></i>/<i>R</i><sub>0</sub>.",
+  "<i>r</i> ≈ ln <i>R</i><sub>0</sub>/<i>T</i>. The exact value comes from the Euler-Lotka equation.",
+  "Count daughters per female, and use the same starting stage for births and survival."
+ ],
+ "misconception": {
+  "wrong": "The type with the most lifetime daughters always grows fastest.",
+  "right": "Growth per year also depends on how soon they are born. A shorter generation can win with fewer daughters."
+ },
+ "check": [
+  "eco-net-reproductive-rate-2",
+  "eco-net-reproductive-rate-3",
+  "eco-net-reproductive-rate-4",
+  "eco-net-reproductive-rate-5",
+  "eco-net-reproductive-rate-9",
+  "eco-net-reproductive-rate-10",
+  "eco-net-reproductive-rate-11",
+  "eco-net-reproductive-rate-12"
+ ],
+ "summary": "Put births beside survival in a life table and it becomes a forecast. The sum of <i>l<sub>x</sub>m<sub>x</sub></i> is the net reproductive rate: the daughters a newborn female can expect. Its sign for growth is whether it is above or below 1 per generation. Divide its log by the generation time, and you have a growth rate <i>r</i> per year that you can compare between species."
+}

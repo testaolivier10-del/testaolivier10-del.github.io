@@ -90,7 +90,7 @@ FIGURES.push({
     s += rule(20, 200, 680, 200);
     s += T(20, 226, 'B · brominate first', 'fg-lbl', 'start');
     s += orderRow([90, 330, 580], 300, 'Br₂, FeBr₃', 'HNO₃, H₂SO₄', ROUTE_B.mid, ROUTE_B.product, ROUTE_B.verdict, 'fg-tag-good', 92);
-    s += rich(580, 424, ['plus some of the ', '*ortho', ' isomer, separated off'], 'fg-tag-mut');
+    s += rich(580, 424, ['plus some ', '*ortho', ' isomer, separated off'], 'fg-tag-mut');
     return s;
   },
   caption: 'Same two reactions in opposite orders. Look at where the second group lands in each product.',

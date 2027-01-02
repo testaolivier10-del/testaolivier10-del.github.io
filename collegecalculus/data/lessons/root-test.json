@@ -1,0 +1,76 @@
+{
+ "topic": "root-test",
+ "hook": "After ten years a car is worth 41% of its price. In some years it lost a lot, in others only a little. What was the average factor per year? The tenth root of 0.41, about 0.915. The same question, asked of the terms of a series, is a test for convergence: what is the average factor per step?",
+ "prereq": [
+  {
+   "q": "What does the ratio test say if the ratios go to 0.9?",
+   "options": [
+    "The series converges absolutely",
+    "The series diverges",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "Below 1: almost geometric with a finite sum.",
+   "review": "ratio-test"
+  },
+  {
+   "q": "What is $\\lim_{x \\to \\infty} x^{1/x}$?",
+   "options": [
+    "1",
+    "0",
+    "infinity"
+   ],
+   "correct": 0,
+   "why": "The logarithm is $\\frac{\\ln x}{x} \\to 0$.",
+   "review": "other-indeterminate-forms"
+  }
+ ],
+ "figure": {
+  "figure": "root-test-uneven",
+  "caption": "The terms go up and down like a person who limps. From step to step there is no order. On average there is."
+ },
+ "chain": [
+  {
+   "cause": "Take the nth root of |aₙ|",
+   "effect": "the average factor per step"
+  },
+  {
+   "cause": "Let n go to infinity",
+   "effect": "the roots settle at L"
+  },
+  {
+   "cause": "L is less than 1",
+   "effect": "under a geometric series: converges absolutely"
+  },
+  {
+   "cause": "L is larger than 1",
+   "effect": "the terms grow: diverges"
+  },
+  {
+   "cause": "L is 1",
+   "effect": "the test is silent"
+  }
+ ],
+ "ideas": [
+  "$L = \\lim \\sqrt[n]{|a_n|}$. Below 1: converges absolutely. Above 1: diverges. Equal to 1: silent.",
+  "Use it if the whole term is a power with $n$ in the exponent.",
+  "$\\sqrt[n]{n} \\to 1$ and $\\sqrt[n]{c} \\to 1$ for each $c \\gt 0$.",
+  "If the ratio test gives 1, do not try this one. It gives 1 too.",
+  "For factorials the ratio test is easier."
+ ],
+ "misconception": {
+  "wrong": "$\\sqrt[n]{\\frac{n^2}{5^n}} = \\frac{n^2}{5}$.",
+  "right": "The root acts on the top too: $\\sqrt[n]{n^2} = n^{2/n}$, and this goes to 1. So the limit is $\\frac{1}{5}$."
+ },
+ "check": [
+  "ccl-root-test-9",
+  "ccl-root-test-1",
+  "ccl-root-test-2",
+  "ccl-root-test-3",
+  "ccl-root-test-4",
+  "ccl-root-test-10",
+  "ccl-root-test-14",
+  "ccl-root-test-15"
+ ],
+ "summary": "The root test asks for the average factor per step: the limit of the nth root of the size of the nth term. Below 1 the series converges absolutely, above 1 it diverges, and at 1 the test is silent. It is made for terms in which everything is raised to the power n. Powers of n do not influence the limit, because the nth root of n goes to 1."
+}

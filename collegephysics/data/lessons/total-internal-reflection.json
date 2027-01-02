@@ -1,0 +1,72 @@
+{
+ "topic": "total-internal-reflection",
+ "hook": "A doctor looks into a stomach through a flexible tube with several bends in it. Light travels in straight lines, yet it gets around every one of them without a single mirror. The trick is a surface that light cannot leave.",
+ "prereq": [
+  {
+   "q": "Light goes from water into air. Which way does it bend?",
+   "options": [
+    "Away from the normal",
+    "Toward the normal",
+    "Not at all"
+   ],
+   "correct": 0,
+   "why": "Air is the faster material, so the angle grows.",
+   "review": "refraction-snell"
+  },
+  {
+   "q": "Glass has n = 1.5 for a certain color. How fast is this light in the glass?",
+   "options": [
+    "2.0 × 10⁸ m/s",
+    "4.5 × 10⁸ m/s",
+    "3.0 × 10⁸ m/s"
+   ],
+   "correct": 0,
+   "why": "v = c/n = 3.0 × 10⁸ / 1.5.",
+   "review": "refraction-snell"
+  }
+ ],
+ "figure": {
+  "figure": "total-internal-reflection-lamp",
+  "caption": "The larger the angle, the more the ray bends, until none of the light gets out."
+ },
+ "chain": [
+  {
+   "cause": "Light goes from water toward air",
+   "effect": "it bends away from the normal"
+  },
+  {
+   "cause": "Its angle in the water grows",
+   "effect": "the angle in air grows faster and reaches 90°"
+  },
+  {
+   "cause": "The angle in the water passes the critical angle",
+   "effect": "no angle in air fits Snell's law"
+  },
+  {
+   "cause": "Light cannot leave",
+   "effect": "all of it is reflected inside"
+  }
+ ],
+ "ideas": [
+  "<b>Critical angle:</b> $\\sin\\theta_c = \\frac{n_2}{n_1}$, with the larger index below.",
+  "<b>Two conditions:</b> from the larger index to the smaller one, and beyond the critical angle.",
+  "<b>Fibers</b> use a core with a slightly larger index than the cladding around it.",
+  "<b>Dispersion:</b> the index depends a little on the wavelength. Violet bends most, red least.",
+  "<b>A rainbow</b> is refraction, one reflection inside the drop, and refraction again."
+ ],
+ "misconception": {
+  "wrong": "Light can be totally reflected at the surface of a lake when it comes from the air.",
+  "right": "From the air some light always gets into the water, at each angle. Total reflection needs light that starts in the slower material, here the water."
+ },
+ "check": [
+  "cph-total-internal-reflection-1",
+  "cph-total-internal-reflection-2",
+  "cph-total-internal-reflection-3",
+  "cph-total-internal-reflection-4",
+  "cph-total-internal-reflection-6",
+  "cph-total-internal-reflection-7",
+  "cph-total-internal-reflection-9",
+  "cph-total-internal-reflection-10"
+ ],
+ "summary": "Light that goes from a slower to a faster material bends away from the normal. At the critical angle, sin θ<sub>c</sub> = n₂/n₁, the refracted ray would run along the surface. Beyond it all the light is reflected. Fibers and cut diamonds depend on this. The index also depends a little on color, so prisms and raindrops spread white light into a band of colors."
+}

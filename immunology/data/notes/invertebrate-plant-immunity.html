@@ -1,0 +1,64 @@
+<p>An oak can stand for 800 years in a wood full of fungi and insects. It has no antibodies, no lymphocytes and no cells that travel to a wound. Insects outnumber us by many orders of magnitude and live in places we would not touch. Both are well defended, and looking at how shows which parts of our own defense are ancient and which are new.</p>
+
+<h2>Invertebrates: barriers, cells and chemistry</h2>
+<p>An insect starts with a hard, dry cuticle. Inside is hemolymph, in which <b>hemocytes</b> float. These cells do three jobs you already know: they swallow microbes, they release signals, and they wall off what is too large to swallow.</p>
+<p>That last one has a name of its own. A parasitic wasp lays an egg inside a fly larva, and the larva answers with <b>encapsulation</b>: layers of hemocytes flatten around the egg. A cascade of enzymes ending in phenoloxidase then lays down melanin, which hardens the capsule and makes reactive molecules inside it. That is <b>melanization</b>, and it is also what darkens any insect wound within minutes.</p>
+<figure id="fig-fly" data-fig="invertebrate-plant-immunity-fly"><figcaption>Barrier, cells, signals, peptides. Only the rearranged receptors are missing.</figcaption></figure>
+<p>The best-worked-out signaling comes from fruit flies. Two routes lead to NF-κB-like factors.</p>
+<table class="compare">
+<thead><tr><th></th><th>Toll route</th><th>Imd route</th></tr></thead>
+<tbody>
+<tr><th>Set off mainly by</th><td>fungi and Gram-positive bacteria</td><td>Gram-negative bacteria</td></tr>
+<tr><th>How the receptor is reached</th><td>sensing proteins start a protease cascade that cuts Spätzle, which binds Toll</td><td>a receptor binds a particular form of peptidoglycan directly</td></tr>
+<tr><th>Peptides switched on</th><td>antifungal ones, such as drosomycin</td><td>antibacterial ones, such as diptericin</td></tr>
+</tbody>
+</table>
+<p>The 1996 result that flies with a broken Toll route die of a fungal infection, while normal flies do not, was the first evidence that Toll is part of animal defense. Toll-like receptors were found in us soon after, which is how Chapter 2 came to exist.</p>
+<p>Two further points are worth holding. Invertebrates have no antibodies and do not cut and join receptor genes. Yet some of them produce large families of receptors by other means, such as alternative splicing of one gene into thousands of forms, and in several species a first infection leaves the animal better protected against the same microbe for a while. How specific that protection is remains a live argument, and the word used for it, priming, says less than it sounds.</p>
+<div class="worked">
+<p><b>Worked problem: which route handles what?</b> Survival after seven days is: sterile prick 96, 94, 93%; mold 88, 9, 85%; Gram-positive bacterium 90, 14, 82%; Gram-negative bacterium 87, 79, 6% (normal, Toll broken, Imd broken). What do you conclude, and what would flies with both routes broken do after a mold?</p>
+<p><b>1. Control row:</b> all three groups survive a sterile prick, so the mutants are not simply fragile.</p>
+<p><b>2. Toll:</b> survival after the mold falls from 88% to 9%, which is a factor of about 10, and after the Gram-positive bacterium from 90% to 14%.</p>
+<p><b>3. Imd:</b> only the Gram-negative row collapses, 87% to 6%.</p>
+<p><b>4. Both broken, with a mold:</b> at or below 9%. Imd adds little here, so there is nothing left to lose.</p>
+</div>
+
+<h2>Plants: every cell for itself</h2>
+<p>A plant has no blood and no immune cells that travel. Each cell has to carry its own defense, and the answer is built in two layers.</p>
+<p>The first is <b>pattern-triggered immunity</b>. A receptor in the cell surface binds a conserved microbial molecule, for example the peptide flg22 from bacterial flagellin. Within minutes there is a burst of reactive oxygen, calcium enters the cell, defense genes come on and the cell wall is thickened where the microbe is touching it.</p>
+<p>Successful pathogens answer by injecting <b>effector</b> proteins that block this layer, by cutting up the receptor or the kinases behind it. So plants evolved a second layer: <b>plant NLR</b> receptors inside the cell, which recognize an effector or the damage it does to a host protein. That is <b>effector-triggered immunity</b>, and it is stronger and faster.</p>
+<figure id="fig-plant" data-fig="invertebrate-plant-immunity-plant"><figcaption>Two layers in one cell, and a pathogen trying to get past the first.</figcaption></figure>
+<p>Its most visible result is the <b>hypersensitive response</b>: the cells at the site die within hours, leaving the brown spot on a leaf that gardeners know. A pathogen that needs living tissue is cut off from it. Some NLRs do this by assembling into a ring in the membrane that lets calcium pour in.</p>
+<p>Plant breeders met this long before the proteins were known. A resistance gene in the crop matched an avirulence gene in the pathogen, and resistance held only while the pathogen kept that gene. We can now read that as an NLR recognizing one effector, and we can see why resistance bred into a crop so often fails within a few seasons: a pathogen that drops or changes one effector is invisible to that NLR again.</p>
+<div class="worked">
+<p><b>Worked problem: read a gene-for-gene table.</b> Bacteria per square centimeter after three days: the wild strain reaches 620,000 on a normal plant and 2,900,000 on a plant without the flagellin receptor; a strain with no effectors reaches 14,000 and 310,000; a strain carrying one extra effector reaches 9,000 on a normal plant and 4,100,000 on a plant lacking one resistance gene. What does each comparison say?</p>
+<p><b>1. Flagellin receptor:</b> $\frac{2{,}900{,}000}{620{,}000} \approx 4.7$ times more growth without it, so the first layer is working.</p>
+<p><b>2. Effectors:</b> $\frac{620{,}000}{14{,}000} \approx 44$ times less growth without them, so effectors are what let the wild strain grow.</p>
+<p><b>3. Extra effector:</b> 9,000 on a normal plant, so that effector is recognized. Without the matching resistance gene it reaches 4,100,000, 455 times more.</p>
+<p><b>4. The lesson:</b> the same protein helps the pathogen on one plant and gives it away on another.</p>
+</div>
+
+<h2>Readiness without memory</h2>
+<p>Days after a local infection, leaves that were never touched are harder to infect. Salicylic acid and a set of defense proteins have built up in them. This is <b>systemic acquired resistance</b>. A plant that cannot make salicylic acid does not show it, and painting the acid on a plant brings it about without any infection at all.</p>
+<p>It is worth being careful here. This is raised readiness across the whole plant, against a wide range of pathogens, lasting weeks. It is not memory of one molecule, no receptor was selected for it, and no clone of cells was made. It sits closer to the trained state of our own innate cells than to a memory B cell.</p>
+
+<h2>What is shared and what is ours</h2>
+<table class="compare">
+<thead><tr><th>Feature</th><th>Plants</th><th>Invertebrates</th><th>Vertebrates</th></tr></thead>
+<tbody>
+<tr><th>Receptors for shared microbial molecules</th><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><th>Antimicrobial peptides</th><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><th>Cells that swallow or wall off</th><td>no</td><td>yes</td><td>yes</td></tr>
+<tr><th>Receptors built by cutting and joining genes</th><td>no</td><td>no</td><td>yes</td></tr>
+<tr><th>Antibody and long memory of one molecule</th><td>no</td><td>no</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>The intracellular NLRs of plants and the NOD-like receptors of our cells have a similar plan: a sensing end, a middle that binds nucleotide, and a signaling end. Most biologists read the resemblance as two lineages arriving at a workable design rather than as one ancient receptor passed down, since the sensing ends and the signaling partners differ. The next topic takes up where our own extra layer came from.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling plants defenseless because they have no immune cells.</b> They have two receptor layers in every cell.</li>
+<li><b>Reading systemic acquired resistance as memory.</b> It is general readiness and it fades.</li>
+<li><b>Giving insects antibodies.</b> They have none and do not rearrange receptor genes.</li>
+<li><b>Mixing the two plant layers.</b> The first reads shared molecules at the surface, the second reads delivered effectors inside.</li>
+</ul>

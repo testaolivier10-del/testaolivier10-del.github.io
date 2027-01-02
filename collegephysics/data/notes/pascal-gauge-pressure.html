@@ -1,0 +1,52 @@
+<p>A nurse pushes a pedal with 36 N, the weight of a large bottle of water. A bed with a patient rises, a load of 1800 N. Between the two is just some oil. How can a push grow fifty times on its way through a pipe?</p>
+
+<h2>Pascal's principle</h2>
+<p>Squeeze an enclosed fluid at one place, and the pressure goes up by the same amount at every place. This is <b>Pascal's principle</b>. It follows from what you know. In a fluid at rest the pressure at depth $h$ is $P_0 + \rho gh$. Raise $P_0$, and every point gets the same rise.</p>
+
+<h2>Turning pressure into force</h2>
+<p>A <b>hydraulic press</b> joins a small piston and a large one with a liquid. At the same height the pressure is the same under both:</p>
+<p>$$\frac{F_1}{A_1} = \frac{F_2}{A_2}$$</p>
+<figure id="fig-press" data-fig="pascal-gauge-pressure-press"><figcaption>One pressure of 90 kPa. Fifty times the area gives fifty times the force.</figcaption></figure>
+<p>Nothing is free. The oil pushed out of the small cylinder has to fit into the large one, so $A_1d_1 = A_2d_2$. The large piston moves fifty times less far. Force times distance, the work, is the same on both sides. It is a lever made of liquid. To lift a load far, a pump adds small strokes, with a valve that keeps the oil from flowing back. Car brakes, dentists' chairs and the arms of diggers all use it.</p>
+<div class="worked">
+<p><b>Worked problem: brakes.</b> A driver's foot pushes on the brake cylinder with 250 N, after the lever of the pedal has done its part. The cylinder has a diameter of 2.0 cm. Each front brake has a piston of 5.6 cm diameter. What force presses each pad on its disk?</p>
+<p><b>1. Areas.</b> They go as the square of the diameter: $\frac{A_2}{A_1} = \left(\frac{5.6}{2.0}\right)^2 = 7.84$.</p>
+<p><b>2. Force.</b> $F_2 = (250\text{ N})(7.84) = 1960\text{ N}$.</p>
+<p><b>3. Note.</b> Every brake gets the full pressure. It is not shared out between them.</p>
+</div>
+
+<h2>Gauge pressure and absolute pressure</h2>
+<p>Most instruments compare a pressure with that of the air around them. What they show is the <b>gauge pressure</b>. The <b>absolute pressure</b> counts from a vacuum:</p>
+<p>$$P_{abs} = P_{atm} + P_g$$</p>
+<p>Tires, blood and the air in your lungs are given as gauge pressures. A gauge pressure can be negative. When you breathe in, the pressure in your lungs is slightly below that of the air. An absolute pressure is never below zero.</p>
+
+<h2>Measuring with a column of liquid</h2>
+<p>A <b>manometer</b> is a tube bent like a U with liquid in it. Connect one side to the unknown pressure and leave the other side open.</p>
+<figure id="fig-utube" data-fig="pascal-gauge-pressure-utube"><figcaption>At the level of the lower surface, the two sides have equal pressure. On the right, 46 cm of water stand above that level.</figcaption></figure>
+<p>Compare the two sides at one height, the level of the lower surface. On one side is the unknown pressure. On the other is the air plus $\rho gh$. So the gauge pressure is $P_g = \rho gh$, with $h$ the difference between the two surfaces.</p>
+<p>A <b>barometer</b> measures the air itself. A closed tube full of mercury is turned over into a dish. The mercury sinks a little and leaves a vacuum at the top. The air pressing on the dish holds up the rest, 760 mm at sea level. That is where the <b>millimeter of mercury</b> comes from.</p>
+<table class="compare">
+<thead><tr><th>Unit</th><th>One atmosphere</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><th>kPa</th><td>101.3</td><td>Science, tires</td></tr>
+<tr><th>mmHg</th><td>760</td><td>Blood pressure</td></tr>
+<tr><th>cm of water</th><td>1033</td><td>Breathing machines, spinal fluid</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: spinal fluid.</b> A doctor puts a needle into the lower back of a patient who lies on one side. Clear fluid (1005 kg/m³) rises 16 cm in an upright tube on the needle. Give the gauge pressure in Pa and in mmHg. What would happen if the patient sat up?</p>
+<p><b>1. Column.</b> $P_g = \rho gh = (1005\text{ kg/m}^3)(9.80\text{ m/s}^2)(0.16\text{ m}) = 1580\text{ Pa}$.</p>
+<p><b>2. Convert.</b> $\frac{1580\text{ Pa}}{133.3\text{ Pa/mmHg}} = 11.8\text{ mmHg}$.</p>
+<p><b>3. Sitting up.</b> Now a tall column of fluid stands above the needle, inside the spine. The reading would rise a lot, though nothing is wrong. This is why the patient lies down.</p>
+</div>
+
+<h2>Why the cuff goes on the upper arm</h2>
+<p>A cuff measures the pressure where it is. Blood pressure is defined at the heart. The upper arm is at the height of the heart, so no correction is needed. Let the arm hang and the reading goes up by $\rho gh$, about 0.8 mmHg for each centimeter. A cuff on the wrist is easy to use, but it gives a true value just when the wrist is held at the height of the heart.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the ratio of the diameters</b> in a press. Areas go as the diameter squared.</li>
+<li><b>Mixing gauge and absolute pressure</b> in one equation.</li>
+<li><b>Measuring h from the bottom of the U.</b> It is the difference of the two surfaces.</li>
+<li><b>Thinking that suction pulls.</b> The air outside pushes.</li>
+</ul>

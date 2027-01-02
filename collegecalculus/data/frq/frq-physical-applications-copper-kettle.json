@@ -1,0 +1,241 @@
+{
+ "id": "frq-physical-applications-copper-kettle",
+ "type": "problem",
+ "points": 10,
+ "title": "A copper kettle",
+ "units": [
+  "physical-applications"
+ ],
+ "topics": [
+  "surface-area-revolution",
+  "work-pumping",
+  "arc-length"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A kettle shaped like a parabola",
+  "invented": true,
+  "text": "An open copper kettle has the shape of $y = \\frac{x^2}{4}$, $0 \\le x \\le 4$, turned about the $y$-axis. All lengths are in decimeters (1 dm = 0.1 m), so the kettle is 4 dm deep. One cubic decimeter is one liter, and one liter of water weighs 9.8 N.",
+  "table": {
+   "caption": "Points on the profile (invented for practice)",
+   "cols": [
+    "$x$ (dm)",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     "$y$ (dm)",
+     "0",
+     "0.25",
+     "1",
+     "2.25",
+     "4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many liters does the kettle hold?",
+   "rubric": [
+    {
+     "point": "Level slices with $x^2 = 4y$, so the area is $4\\pi y$.",
+     "accept": [
+      "disk with radius squared 4y"
+     ]
+    },
+    {
+     "point": "$\\pi\\int_0^4 4y\\,dy = 32\\pi \\approx 100.5$ liters.",
+     "accept": [
+      "32π"
+     ]
+    }
+   ],
+   "sample": "At the height $y$ the slice is a disk with $x^2 = 4y$. $V = \\pi\\int_0^4 4y\\,dy = 32\\pi \\approx 100.5$ dm³, which is about 100 liters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "4*pi*x",
+       0,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 32,
+       "why": "The slices are round, so the factor $\\pi$ is needed."
+      },
+      {
+       "value": 201.1,
+       "why": "That is the cylinder around the kettle."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "How much copper sheet does the kettle have, in square decimeters?",
+   "rubric": [
+    {
+     "point": "$y' = \\frac{x}{2}$ and $ds = \\sqrt{1 + \\frac{x^2}{4}}\\,dx$.",
+     "accept": [
+      "correct length element"
+     ]
+    },
+    {
+     "point": "$S = 2\\pi\\int_0^4 x\\sqrt{1 + \\frac{x^2}{4}}\\,dx$.",
+     "accept": [
+      "distance to the y-axis is x"
+     ]
+    },
+    {
+     "point": "$\\frac{8\\pi}{3}\\left(5\\sqrt{5} - 1\\right) \\approx 85.3$ dm².",
+     "accept": [
+      "about 85 dm²"
+     ]
+    }
+   ],
+   "sample": "$y' = \\frac{x}{2}$, so $S = 2\\pi\\int_0^4 x\\sqrt{1 + \\frac{x^2}{4}}\\,dx$. With $u = 1 + \\frac{x^2}{4}$ you have $x\\,dx = 2\\,du$, and $u$ goes from 1 to 5. $S = 4\\pi\\int_1^5 \\sqrt{u}\\,du = \\frac{8\\pi}{3}\\left(5\\sqrt{5} - 1\\right) \\approx 85.3$ dm².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "2*pi*x*sqrt(1+x^2/4)",
+       0,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 50.27,
+       "why": "That is the flat opening. The copper follows the curve, so use the length element."
+      },
+      {
+       "value": 93.66,
+       "why": "Subtract the value at the lower limit, where $u = 1$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "The kettle is full of water. How much work does it take to pump the water over the rim, in joules?",
+   "rubric": [
+    {
+     "point": "A layer at $y$ weighs $9.8 \\cdot 4\\pi y\\,dy$ newtons.",
+     "accept": [
+      "weight of one layer"
+     ]
+    },
+    {
+     "point": "It rises by $4 - y$ decimeters, which is $\\frac{4 - y}{10}$ meters.",
+     "accept": [
+      "changes the distance to meters"
+     ]
+    },
+    {
+     "point": "$W = \\frac{9.8 \\cdot 4\\pi}{10} \\cdot \\frac{32}{3} \\approx 131$ J.",
+     "accept": [
+      "about 131 joules"
+     ]
+    }
+   ],
+   "sample": "The layer at $y$ weighs $9.8 \\cdot 4\\pi y\\,dy$ newtons and rises by $4 - y$ dm. $\\int_0^4 y(4 - y)\\,dy = 32 - \\frac{64}{3} = \\frac{32}{3}$. So the result is $9.8 \\cdot 4\\pi \\cdot \\frac{32}{3} \\approx 1314$ newtons times decimeters. One decimeter is 0.1 m, so $W \\approx 131$ J.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "9.8*4*pi*x*(4-x)/10",
+       0,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 1313.6,
+       "why": "The distances are in decimeters. Divide by 10 to get joules."
+      },
+      {
+       "value": 262.7,
+       "why": "You lifted each layer by $y$. The way to the rim is $4 - y$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A worker lays a strip of tape along the profile from the lowest point to the rim. Write its length as an integral, estimate it with two midpoints, and check that the estimate is longer than the straight distance.",
+   "rubric": [
+    {
+     "point": "$L = \\int_0^4 \\sqrt{1 + \\frac{x^2}{4}}\\,dx \\approx 2\\left(\\sqrt{1.25} + \\sqrt{3.25}\\right) \\approx 5.84$ dm.",
+     "accept": [
+      "midpoints at 1 and 3"
+     ]
+    },
+    {
+     "point": "The straight distance is $\\sqrt{4^2 + 4^2} \\approx 5.66$ dm, which is shorter.",
+     "accept": [
+      "compares with the chord"
+     ]
+    }
+   ],
+   "sample": "$L = \\int_0^4 \\sqrt{1 + \\frac{x^2}{4}}\\,dx$. The midpoints of two pieces are 1 and 3, so $L \\approx 2\\left(\\sqrt{1.25} + \\sqrt{3.25}\\right) \\approx 5.84$ dm. The straight distance from $(0, 0)$ to $(4, 4)$ is $\\sqrt{32} \\approx 5.66$ dm. The tape is a little longer, as it should be.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "midSum",
+      "args": [
+       "sqrt(1+x^2/4)",
+       0,
+       4,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 5.657,
+       "why": "That is the straight distance."
+      },
+      {
+       "value": 2.92,
+       "why": "Each piece is 2 dm wide."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

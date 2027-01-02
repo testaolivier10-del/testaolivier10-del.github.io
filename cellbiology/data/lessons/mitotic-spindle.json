@@ -1,0 +1,72 @@
+{
+ "topic": "mitotic-spindle",
+ "hook": "A human cell has to give each daughter exactly 46 chromosomes. It has no map and cannot count. It finds each chromosome by trial and error, and a single straggler can hold up the whole cell.",
+ "prereq": [
+  {
+   "q": "What holds two sister chromatids together after S phase?",
+   "options": [
+    "Rings of cohesin",
+    "Hydrogen bonds between their genes",
+    "A shared nucleosome"
+   ],
+   "correct": 0,
+   "why": "Something has to cut those rings before the sisters can part.",
+   "review": "homologous-recombination"
+  },
+  {
+   "q": "What does the spindle assembly checkpoint keep switched off?",
+   "options": [
+    "The APC/C",
+    "CDK1",
+    "Condensin"
+   ],
+   "correct": 0,
+   "why": "With the APC/C off, cyclin B stays and the cell waits.",
+   "review": "cell-cycle-checkpoints"
+  }
+ ],
+ "figure": {
+  "figure": "mitotic-spindle-metaphase",
+  "caption": "Each sister has its own kinetochore, held from its own side."
+ },
+ "chain": [
+  {
+   "cause": "Microtubules grow and shrink from two poles",
+   "effect": "some of them meet a kinetochore and hold on"
+  },
+  {
+   "cause": "Sisters are held from opposite poles",
+   "effect": "cohesin resists, and tension makes the grip last"
+  },
+  {
+   "cause": "The last kinetochore is attached",
+   "effect": "the APC/C switches on and securin is destroyed"
+  },
+  {
+   "cause": "Separase cuts cohesin",
+   "effect": "sisters part as their microtubules shorten"
+  }
+ ],
+ "ideas": [
+  "Prophase, prometaphase, metaphase, anaphase, telophase.",
+  "One kinetochore for each sister: 92 in a human cell in metaphase.",
+  "<b>Unattached kinetochores send \"wait\".</b> One is enough.",
+  "APC/C, then securin destroyed, then separase, then cohesin cut.",
+  "Anaphase A: chromosomes to poles. Anaphase B: poles apart."
+ ],
+ "misconception": {
+  "wrong": "Microtubules reel chromosomes in like a rope on a winch.",
+  "right": "Mostly they shorten at the kinetochore, which holds on as subunits fall away behind it."
+ },
+ "check": [
+  "cel-mitotic-spindle-1",
+  "cel-mitotic-spindle-2",
+  "cel-mitotic-spindle-3",
+  "cel-mitotic-spindle-4",
+  "cel-mitotic-spindle-6",
+  "cel-mitotic-spindle-7",
+  "cel-mitotic-spindle-9",
+  "cel-mitotic-spindle-14"
+ ],
+ "summary": "The spindle attaches to kinetochores from both poles, and cohesin turns the pull into tension. When no unattached kinetochore is left, the APC/C frees separase, separase cuts cohesin, and the sisters move apart as microtubules lose subunits at the kinetochore."
+}

@@ -1,0 +1,46 @@
+<p>A straight line between two points is easy to measure: use the Pythagorean theorem. For a curve there is no such formula, but there is a good idea. Walk along the curve in many small straight steps, and add the steps.</p>
+
+<h2>From chords to an integral</h2>
+<p>Mark some points on the graph of $f$ and join neighbors with straight chords. Together the chords are nearly as long as the curve. Look at one of them. It goes $\Delta x$ to the right and $\Delta y$ up, so its length is $\sqrt{(\Delta x)^2 + (\Delta y)^2}$.</p>
+<p>By the mean value theorem there is a place in the piece where the slope of the curve equals the slope of the chord. So $\Delta y = f'(x^*)\,\Delta x$, and the chord has the length</p>
+<p>$$\sqrt{(\Delta x)^2 + (f'(x^*)\,\Delta x)^2} = \sqrt{1 + f'(x^*)^2}\,\Delta x$$</p>
+<p>That is a term of a Riemann sum. In the limit you get the <b>arc length formula</b>:</p>
+<p>$$L = \int_a^b \sqrt{1 + f'(x)^2}\,dx$$</p>
+<p>The formula holds if $f'$ is continuous on $[a, b]$. Such an $f$ is called a <b>smooth function</b>. If the graph has a corner, split the interval there and add the parts.</p>
+<figure id="fig-chords" data-fig="arc-length-chords"><figcaption>Left: three chords already come close. Right: for a tiny piece, chord and curve are almost the same.</figcaption></figure>
+<p>A short way to remember it uses differentials: $ds^2 = dx^2 + dy^2$. The <b>length element</b> $ds$ is the long side of a tiny right triangle. You will meet $ds$ again on the next page.</p>
+<div class="worked">
+<p><b>Worked problem: a curve with a friendly integral.</b> Find the length of $y = x^{3/2}$ from $x = 0$ to $x = 4$.</p>
+<p><b>1. Derivative:</b> $y' = \frac{3}{2}\sqrt{x}$.</p>
+<p><b>2. Square and add 1:</b> $1 + (y')^2 = 1 + \frac{9x}{4}$.</p>
+<p><b>3. Integrate:</b> let $u = 1 + \frac{9x}{4}$. Then $dx = \frac{4}{9}\,du$, and $u$ runs from 1 to 10. $L = \frac{4}{9}\int_1^{10} \sqrt{u}\,du = \frac{8}{27}\left(10^{3/2} - 1\right) \approx 9.07$.</p>
+<p><b>4. Check:</b> the ends are $(0, 0)$ and $(4, 8)$. The straight distance is $\sqrt{80} \approx 8.94$. The curve is a little longer.</p>
+</div>
+
+<h2>When the root disappears</h2>
+<p>Most curves give an integral that you cannot do with the methods you know so far. Even for $y = x^2$ you would need $\int \sqrt{1 + 4x^2}\,dx$, which has to wait for a later chapter. Textbooks and exams therefore love curves for which $1 + (y')^2$ is a perfect square. You can recognize them: $y'$ is a difference of two terms whose product is a constant.</p>
+<div class="worked">
+<p><b>Worked problem: a perfect square.</b> Find the length of $y = \frac{x^2}{4} - \frac{\ln x}{2}$ from $x = 1$ to $x = e$.</p>
+<p><b>1. Derivative:</b> $y' = \frac{x}{2} - \frac{1}{2x}$.</p>
+<p><b>2. Square:</b> $(y')^2 = \frac{x^2}{4} - \frac{1}{2} + \frac{1}{4x^2}$.</p>
+<p><b>3. Add 1:</b> $\frac{x^2}{4} + \frac{1}{2} + \frac{1}{4x^2} = \left(\frac{x}{2} + \frac{1}{2x}\right)^2$. The minus became a plus.</p>
+<p><b>4. Integrate:</b> $\int_1^e \left(\frac{x}{2} + \frac{1}{2x}\right)dx = \left[\frac{x^2}{4} + \frac{\ln x}{2}\right]_1^e = \frac{e^2 - 1}{4} + \frac{1}{2} \approx 2.10$.</p>
+</div>
+<p>The hyperbolic cosine works for the same reason. For $y = \cosh x$ you get $1 + \sinh^2 x = \cosh^2 x$. So the length from 0 to $b$ is $\sinh b$.</p>
+
+<h2>Curves given as x in terms of y</h2>
+<p>If a curve is given as $x = g(y)$, let $y$ do the work: $L = \int_c^d \sqrt{1 + g'(y)^2}\,dy$. This also helps if the graph has a vertical tangent line. The curve $y = \sqrt[3]{x}$ has no slope at 0, but $x = y^3$ has no problem there.</p>
+
+<h2>The arc length function</h2>
+<p>Let the upper end move. Then $s(x) = \int_a^x \sqrt{1 + f'(t)^2}\,dt$ is the length from the start up to $x$, the <b>arc length function</b>. By the fundamental theorem its derivative is $\frac{ds}{dx} = \sqrt{1 + f'(x)^2}$. You can read this as a stretch factor. Where the graph is level it is 1: a step to the right and a step along the curve are the same. Where the slope is 1 it is $\sqrt{2}$, and where the slope is 3 it is $\sqrt{10} \approx 3.2$.</p>
+
+<h2>If there is no antiderivative</h2>
+<p>For $y = \sin x$ or $y = x^3$ no formula with the usual functions exists. The length is still a number, and a Riemann sum finds it as exactly as you need. For real data, such as slopes along a road, a sum is the only way anyhow.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>The function instead of the derivative.</b> It is $1 + (f')^2$, not $1 + f^2$.</li>
+<li><b>Splitting the root.</b> $\sqrt{1 + m^2}$ is not $1 + m$.</li>
+<li><b>Losing the middle term.</b> $(a - b)^2 = a^2 - 2ab + b^2$. The perfect square depends on this $-2ab$.</li>
+<li><b>A length shorter than the chord.</b> Compare with the straight distance. If your curve is shorter, there is a mistake.</li>
+</ul>

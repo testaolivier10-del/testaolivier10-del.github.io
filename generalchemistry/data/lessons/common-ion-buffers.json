@@ -1,0 +1,75 @@
+{
+ "topic": "common-ion-buffers",
+ "hook": "Put one drop of strong acid in a glass of pure water, and its pH can fall by 3 units. Put the same drop in a glass of lemon-lime soda, and a pH meter hardly notices. Something in the soda is catching the protons.",
+ "prereq": [
+  {
+   "q": "A product is added to a mixture at equilibrium. What happens?",
+   "options": [
+    "The reaction shifts back toward reactants",
+    "The reaction shifts toward products",
+    "The equilibrium constant grows"
+   ],
+   "correct": 0,
+   "why": "The shift uses up part of what was added.",
+   "review": "le-chatelier"
+  },
+  {
+   "q": "What does NO<sub>2</sub><sup>−</sup> do when it meets H<sub>3</sub>O<sup>+</sup>?",
+   "options": [
+    "It takes a proton and becomes HNO<sub>2</sub>",
+    "It gives a proton away",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "It is the conjugate base of a weak acid.",
+   "review": "salt-solutions"
+  }
+ ],
+ "figure": {
+  "figure": "common-ion-buffers-curve",
+  "caption": "The buffer gives way only when its base half is nearly used up."
+ },
+ "chain": [
+  {
+   "cause": "You add the conjugate base to a weak acid",
+   "effect": "the acid ionizes less, and the pH rises"
+  },
+  {
+   "cause": "Both halves are now present in fair amounts",
+   "effect": "the solution can react with acid and with base"
+  },
+  {
+   "cause": "You add strong acid",
+   "effect": "A<sup>−</sup> turns it into HA"
+  },
+  {
+   "cause": "You add strong base",
+   "effect": "HA turns it into water and A<sup>−</sup>"
+  },
+  {
+   "cause": "The ratio of the two halves changes only a little",
+   "effect": "the pH changes only a little"
+  }
+ ],
+ "ideas": [
+  "<b>Common ion effect:</b> adding A<sup>−</sup> pushes HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> to the left.",
+  "<b>Buffer:</b> weak acid + conjugate base, both in fair amounts.",
+  "$[H_3O^+] = K_a \\times \\frac{[HA]}{[A^-]}$. Equal amounts give pH = p<i>K</i><sub>a</sub>.",
+  "Three ways to make one: mix the pair, add some strong base to a weak acid, or add some strong acid to a weak base."
+ ],
+ "misconception": {
+  "wrong": "A buffer keeps the pH at 7.",
+  "right": "A buffer keeps the pH near its own p<i>K</i><sub>a</sub>, which may be 3, 5 or 10. And it does change a little."
+ },
+ "check": [
+  "gch-common-ion-buffers-1",
+  "gch-common-ion-buffers-2",
+  "gch-common-ion-buffers-5",
+  "gch-common-ion-buffers-6",
+  "gch-common-ion-buffers-7",
+  "gch-common-ion-buffers-9",
+  "gch-common-ion-buffers-12",
+  "gch-common-ion-buffers-14"
+ ],
+ "summary": "Add the conjugate base to a weak acid, and the acid ionizes less. The mixture is a buffer. Its acid half uses up added base and its base half uses up added acid, so the ratio, and with it the pH, moves only a little."
+}

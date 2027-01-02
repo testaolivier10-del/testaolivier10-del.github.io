@@ -1,0 +1,66 @@
+<p>A dog stands on two scales, one under the front feet and one under the hind feet. They read 186 N and 124 N. The sum gives its weight, 310 N. But the two numbers hold a second piece of information: where that weight acts. To get it out, use torques.</p>
+
+<h2>Two conditions for staying at rest</h2>
+<p>You know that balanced forces keep an object from speeding off. For an object with some size, that is not enough. It could still start to turn. An object is in <b>static equilibrium</b> when it is at rest and</p>
+<p>$$\Sigma F_x = 0 \qquad \Sigma F_y = 0 \qquad \Sigma\tau = 0$$</p>
+<p>The weight acts at the <b>center of gravity</b>. Near the ground it is the same point as the center of mass. For a uniform beam it is the middle.</p>
+
+<h2>Any axis will do, so choose a good one</h2>
+<p>An object that does not turn does not turn about any point. So you may take torques about any point you like, even one with no hinge. A force whose line passes through that point drops out. Put the axis where an unknown force acts, and you are left with one unknown.</p>
+<figure id="fig-dog" data-fig="static-equilibrium-dog"><figcaption>About the front feet, the 186 N has no lever arm. The weight and the 124 N must balance.</figcaption></figure>
+<p>About the front feet: $(310\text{ N})x = (124\text{ N})(0.62\text{ m})$, so the weight acts 0.248 m behind them. Vets use such readings to find a sore leg, since an animal shifts its weight away from pain.</p>
+
+<h2>The method</h2>
+<ol>
+<li>Choose the object and draw every force at the point where it acts.</li>
+<li>Choose the axis, best at a force you do not know.</li>
+<li>Write $\Sigma\tau = 0$ with a sign for each torque. Solve for one unknown.</li>
+<li>Use $\Sigma F_y = 0$ and $\Sigma F_x = 0$ for the rest.</li>
+<li>Check with torques about another point.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a shelf on two cables.</b> A uniform shelf 1.80 m long weighs 90 N. It hangs level from a vertical cable at each end. A 150 N aquarium sits 0.50 m from the left end. Find the two tensions.</p>
+<p><b>1. Axis at the left end.</b> The left tension drops out.</p>
+<p><b>2. Torques.</b> $T_R(1.80\text{ m}) = (90\text{ N})(0.90\text{ m}) + (150\text{ N})(0.50\text{ m}) = 156\text{ N·m}$.</p>
+<p><b>3. Right cable.</b> $T_R = 86.7\text{ N}$.</p>
+<p><b>4. Left cable.</b> $T_L = 90 + 150 - 86.7 = 153\text{ N}$.</p>
+<p><b>5. Check about the right end.</b> $(153.3)(1.80) = 276$ and $(90)(0.90) + (150)(1.30) = 276\text{ N·m}$. They agree.</p>
+</div>
+
+<h2>A leaning ladder</h2>
+<p>A smooth wall can push just straight out from its surface. Nothing at the bottom but friction can balance that push.</p>
+<figure id="fig-ladder" data-fig="static-equilibrium-ladder"><figcaption>All five forces to scale. Friction at the foot matches the push of the wall.</figcaption></figure>
+<p>Take torques about the foot. The weights turn the ladder one way, with horizontal lever arms. The wall turns it the other way, with a vertical lever arm. As a person climbs, the lever arm of the weight grows. The wall pushes harder, and friction has to grow with it. The upward push of the ground stays the same, so the limit $\mu_s F_N$ does not grow. At some rung the ladder slips.</p>
+
+<h2>Beams held by a cable</h2>
+<div class="worked">
+<p><b>Worked problem: a lamp arm.</b> A level arm 1.20 m long sticks out from a wall on a hinge. It weighs 40 N and is uniform. A 75 N lamp hangs from its end. A cable runs from the end up to the wall at 35° above the arm. Find the tension and the force of the hinge.</p>
+<p><b>1. Axis at the hinge.</b> The hinge force drops out. Just the vertical part of the tension has a torque.</p>
+<p><b>2. Torques.</b> $(T\sin 35°)(1.20\text{ m}) = (40\text{ N})(0.60\text{ m}) + (75\text{ N})(1.20\text{ m}) = 114\text{ N·m}$. $T = 166\text{ N}$.</p>
+<p><b>3. Horizontal.</b> The hinge pushes the arm away from the wall with $T\cos 35° = 136\text{ N}$.</p>
+<p><b>4. Vertical.</b> The cable lifts $T\sin 35° = 95\text{ N}$ of the 115 N. The hinge pushes up with the other 20 N.</p>
+<p><b>5. Make sense of it.</b> The cable pulls with more than the total weight, because it pulls at an angle.</p>
+</div>
+
+<h2>What makes something tip</h2>
+<p>The <b>base of support</b> is the area enclosed by the points that touch the ground. As long as the center of gravity is above it, the ground can push at the right place to balance the weight. Tilt the object until the center of gravity is straight above the edge, and you are at the <b>tipping point</b>:</p>
+<p>$$\tan\theta = \frac{\text{half of the width of the base}}{\text{height of the center of gravity}}$$</p>
+<table class="compare">
+<thead><tr><th>What people do</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr><td>Stand with the feet apart on a moving bus</td><td>Wider base</td></tr>
+<tr><td>Use a cane</td><td>Wider base</td></tr>
+<tr><td>Crouch on a surfboard</td><td>Lower center of gravity</td></tr>
+<tr><td>Lean forward with a heavy backpack</td><td>Brings the center of gravity back over the feet</td></tr>
+</tbody>
+</table>
+
+<p>A body does this all the time without thought. Hold out a heavy bag on one side and your trunk leans to the other. The shift keeps the center of gravity of body and bag above your feet.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the weight of the beam or ladder.</b> It acts at the middle.</li>
+<li><b>Taking torques about two different points in one equation.</b></li>
+<li><b>Assuming that the force of a hinge points along the beam.</b> Find its two parts.</li>
+<li><b>Splitting a load evenly</b> when it is not in the middle.</li>
+</ul>

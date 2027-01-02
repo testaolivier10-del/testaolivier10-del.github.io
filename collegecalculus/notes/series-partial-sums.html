@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series and partial sums — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Paint half of a wall on Monday. On Tuesday paint half of what is still white, on Wednesday half of the new rest. You go on like this forever.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/series-partial-sums.html">
+<meta property="og:title" content="Series and partial sums — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Paint half of a wall on Monday. On Tuesday paint half of what is still white, on Wednesday half of the new rest. You go on like this forever.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/series-partial-sums.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/series-partial-sums.html#reading",
+      "name": "Series and partial sums",
+      "url": "https://levlprep.com/collegecalculus/notes/series-partial-sums.html",
+      "description": "Paint half of a wall on Monday. On Tuesday paint half of what is still white, on Wednesday half of the new rest. You go on like this forever.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "series and partial sums explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sequences and series",
+          "item": "https://levlprep.com/collegecalculus/chapters/sequences-series.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Series and partial sums: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/series-partial-sums.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="series-partial-sums" data-unit="sequences-series">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/sequences-series.html">Sequences and series</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Series and partial sums: notes</span></nav>
+<p class="issue">Chapter 16 <i></i> Topic 16.3</p>
+<h1 class="deck bk-title" id="r3Title">Series <span>and partial sums</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=series-partial-sums">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/series-partial-sums.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="series-partial-sums">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 16 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/differential-equations.html"><span class="bk-toc-n">15</span>First differential equations</a>
+    <a class="bk-toc-chap" href="../chapters/sequences-series.html"><span class="bk-toc-chap-n">16</span><span><b>Sequences and series</b><small>6 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="sequences-series"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sequences"><a href="sequences.html"><span class="bk-toc-n">16.1</span>Sequences</a></li><li data-toc-t="monotone-bounded"><a href="monotone-bounded.html"><span class="bk-toc-n">16.2</span>Monotone and bounded sequences</a></li><li class="current" data-toc-t="series-partial-sums"><a href="#main" aria-current="page"><span class="bk-toc-n">16.3</span>Series and partial sums</a><div class="bk-toc-onpage"><p>On this page</p><a href="#adding-without-an-end">Adding without an end</a><a href="#two-sequences-one-series">Two sequences, one series</a><a href="#three-ways-it-can-go">Three ways it can go</a><a href="#rules-you-can-rely-on">Rules you can rely on</a><a href="#when-all-terms-are-positive">When all terms are positive</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="geometric-series"><a href="geometric-series.html"><span class="bk-toc-n">16.4</span>Geometric series</a></li><li data-toc-t="telescoping-harmonic"><a href="telescoping-harmonic.html"><span class="bk-toc-n">16.5</span>Telescoping and harmonic series</a></li><li data-toc-t="divergence-test"><a href="divergence-test.html"><span class="bk-toc-n">16.6</span>The test for divergence</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/convergence-tests.html"><span class="bk-toc-n">17</span>Convergence tests</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Paint half of a wall on Monday. On Tuesday paint half of what is still white, on Wednesday half of the new rest. You go on like this forever. The painted parts are <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots</annotation></semantics></math>, and none of them is 0. Yet together they never cover more than one wall. It looks as if you could add infinitely many numbers and get 1. This page says exactly what that means.</p>
+
+<h2 id="adding-without-an-end">Adding without an end</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="infinite-series">infinite series</span></b>, or just a series, is a sum of the terms of a <a class="gl" href="../notes/sequences.html" data-c="sequence">sequence</a> that does not stop:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + \dots</annotation></semantics></math></p>
+<p>In daily speech "sequence" and "series" mean nearly the same. In calculus they do not. A sequence is a list, with commas. A series has plus signs.</p>
+<p>Nobody can carry out infinitely many additions. So we do something else. We stop after <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> terms and look at the result:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">S_n = a_1 + a_2 + \dots + a_n</annotation></semantics></math></p>
+<p>This is the <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>th <b><span class="gl" tabindex="0" data-c="partial-sum">partial sum</span></b>. It is an ordinary number. The partial sums <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>,</mo><msub><mi>S</mi><mn>2</mn></msub><mo>,</mo><msub><mi>S</mi><mn>3</mn></msub><mo>,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">S_1, S_2, S_3, \dots</annotation></semantics></math> form a new sequence, and with sequences we know what to do: ask for the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a>.</p>
+<p>If <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>→</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">S_n \to S</annotation></semantics></math>, the series is <b>convergent</b>, and we call <math class="ccl-m"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math> its <b>sum</b>. If the partial sums have no limit, the series is <b>divergent</b>. Then it has no sum at all. So "the <span class="gl" tabindex="0" data-c="sum-of-a-series">sum of a series</span>" is a short way to say "the limit of the partial sums".</p>
+<figure id="fig-square"  class="ccl-figure"><div class="ccl-figimg" data-fig="series-partial-sums-square"><img src="../figures/series-partial-sums-square.svg" alt="A square. The left half is dark green and marked one half. Half of the rest is marked one quarter, then one eighth, one sixteenth, and two smaller pieces. A small white square is left in the lower right corner." width="640" height="582" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> After n days the painted part is 1 − 1/2ⁿ. This is the partial sum, and it goes to 1. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="two-sequences-one-series">Two sequences, one series</h2>
+<p>Each series brings two lists with it: the terms <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n</annotation></semantics></math> and the partial sums <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">S_n</annotation></semantics></math>. Most errors in this chapter come from mixing them up. Think of a bank account. The terms are the deposits, and the partial sums are the balance. The question "does the series converge?" is about the balance.</p>
+<figure id="fig-bars"  class="ccl-figure"><div class="ccl-figimg" data-fig="series-partial-sums-bars"><img src="../figures/series-partial-sums-bars.svg" alt="Fourteen bars. Each bar has the height of the bar before it plus a thinner orange piece, the new term. The tops of the bars approach a dashed line at the height 4." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The whole bar is the balance, the orange piece is the last deposit. Both have a limit here: the bars go to the height of the dashed line, and the pieces go to 0. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>You can go from one list to the other. From terms to partial sums you add. From partial sums to terms you subtract neighbors: <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><msub><mi>S</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">a_n = S_n - S_{n-1}</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n \ge 2</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msub><mi>S</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a_1 = S_1</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: from the partial sums back to the terms.</b> A series has <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mi>n</mi></mrow><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">S_n = \frac{5n}{2n + 3}</annotation></semantics></math>. Find its sum, <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a_1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">a_6</annotation></semantics></math>.</p>
+<p><b>1. Sum:</b> <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mrow><mn>5</mn><mi>n</mi></mrow><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} \frac{5n}{2n + 3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{5}{2}</annotation></semantics></math>.</p>
+<p><b>2. First term:</b> <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msub><mi>S</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>5</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_1 = S_1 = \frac{5}{5} = 1</annotation></semantics></math>.</p>
+<p><b>3. Sixth term:</b> <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">a_6</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>S</mi><mn>6</mn></msub><mo>−</mo><msub><mi>S</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">= S_6 - S_5</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>30</mn><mn>15</mn></mfrac><mo>−</mo><mfrac><mn>25</mn><mn>13</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{30}{15} - \frac{25}{13}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mo>−</mo><mn>1.923</mn></mrow><annotation encoding="application/x-tex">= 2 - 1.923</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0.077</mn></mrow><annotation encoding="application/x-tex">= 0.077</annotation></semantics></math>.</p>
+<p><b>4. Look back:</b> after six terms the sum so far is 2, and the remaining terms together give <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="three-ways-it-can-go">Three ways it can go</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Series</th><th>Partial sums</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots</annotation></semantics></math></th><td>0.5, 0.75, 0.875</td><td>converges to 1</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">1 + 2 + 3 + \dots</annotation></semantics></math></th><td>1, 3, 6, 10</td><td>diverges, grows without bound</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">1 - 1 + 1 - 1 + \dots</annotation></semantics></math></th><td>1, 0, 1, 0</td><td>diverges, never settles</td></tr>
+</tbody>
+</table></div>
+<p>The last series once caused long arguments. If you set brackets one way, you get 0. If you set them another way, you get 1. The definition ends the debate. The partial sums have no limit, so there is no sum. It is also a warning: in an infinite sum you may not move brackets as you like, unless you know that the <span class="gl" tabindex="0" data-c="convergent-series">series converges</span>.</p>
+
+<h2 id="rules-you-can-rely-on">Rules you can rely on</h2>
+<p>Since a sum is a limit, the <a class="gl" href="../notes/limit-laws.html" data-c="limit-laws">limit laws</a> carry over. If <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> both converge, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub><mspace width="2em"></mspace><mo largeop="true" movablelimits="false">∑</mo><mi>c</mi><mspace width="0.1667em"></mspace><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>c</mi><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum (a_n + b_n) = \sum a_n + \sum b_n \qquad \sum c\,a_n = c\sum a_n</annotation></semantics></math></p>
+<p>There is no such rule for products. <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n b_n</annotation></semantics></math> is not the product of the two sums, just as with ordinary finite sums.</p>
+<p>What remains after some first terms is called the <b>tail</b> of the series. Dropping ten terms, or changing them, shifts all later partial sums by one fixed amount. So the tail converges exactly when the whole series does. The value changes, of course.</p>
+<div class="worked">
+<p><b>Worked problem: use the rules.</b> We know that <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=1}^{\infty} \frac{1}{2^n}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= 1</annotation></semantics></math> and that <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{n=1}^{\infty} b_n</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">= 6</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">b_1 = 2.5</annotation></semantics></math>. Find <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>8</mn><msup><mn>2</mn><mi>n</mi></msup></mfrac><mo>−</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{n=2}^{\infty} \left(\frac{8}{2^n} - b_n\right)</annotation></semantics></math>.</p>
+<p><b>1. Both series converge,</b> so splitting is allowed.</p>
+<p><b>2. First part from <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n = 2</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=2}^{\infty} \frac{1}{2^n}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= 1 - \frac{1}{2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{2}</annotation></semantics></math>, times 8 gives 4.</p>
+<p><b>3. Second part from <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n = 2</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>6</mn><mo>−</mo><mn>2.5</mn><mo>=</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">6 - 2.5 = 3.5</annotation></semantics></math>.</p>
+<p><b>4. Together:</b> <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>3.5</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">4 - 3.5 = 0.5</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="when-all-terms-are-positive">When all terms are positive</h2>
+<p>If no term is negative, the partial sums cannot fall. They form an <a class="gl" href="../notes/monotone-bounded.html" data-c="monotone-sequence">increasing sequence</a>. From the last topic you know what this means: either there is a ceiling, and the series converges, or there is none, and the sum grows without bound. Jumping back and forth is impossible. This simple remark will carry most of the tests in the next chapter.</p>
+<p>In most cases we will not find the sum itself. A formula for <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">S_n</annotation></semantics></math> is a piece of luck. But it is worth a lot to know whether there is a sum, because then a computer can give you its value to as many digits as you need.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking the limit of the terms for the sum.</b> For the wall, the terms go to 0 and the sum is 1.</li>
+<li><b>Reading <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">S_5</annotation></semantics></math> as the fifth term.</b> It is the sum of the first five.</li>
+<li><b>Losing count when the index starts at 0 or 2.</b> Write out three terms.</li>
+<li><b>Splitting a series into two divergent ones.</b> The rule for sums needs two convergent series.</li>
+<li><b>Trusting a table.</b> A sum that looks settled after a thousand terms may still creep upward.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:series-partial-sums">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="monotone-bounded.html"><span>&larr; Previous topic</span><b>Monotone and bounded sequences</b></a><a class="tb-chapter-link next" href="geometric-series.html"><span>Next topic &rarr;</span><b>Geometric series</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/series-partial-sums.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:series-partial-sums">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

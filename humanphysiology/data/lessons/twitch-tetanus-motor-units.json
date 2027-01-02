@@ -1,0 +1,71 @@
+{
+ "topic": "twitch-tetanus-motor-units",
+ "hook": "The same muscles of your hand can thread a needle and open a jar. Each fiber in them knows just one trick: contract after an action potential. The skill lies in how many fibers are called, and how often.",
+ "prereq": [
+  {
+   "q": "How long is the refractory period of a muscle fiber compared with its twitch?",
+   "options": [
+    "Much shorter",
+    "About the same",
+    "Much longer"
+   ],
+   "correct": 0,
+   "why": "The action potential is over in milliseconds, and the force lasts far longer.",
+   "review": "excitation-contraction-coupling"
+  },
+  {
+   "q": "One motor neuron fires once. What do its muscle fibers do?",
+   "options": [
+    "Each fires one action potential",
+    "Some of them fire, chosen by chance",
+    "Each fires a small train"
+   ],
+   "correct": 0,
+   "why": "The safety factor makes sure of it.",
+   "review": "neuromuscular-junction"
+  }
+ ],
+ "figure": {
+  "figure": "twitch-tetanus-motor-units-summation",
+  "caption": "Each trace belongs to the same fibers. The rate alone differs."
+ },
+ "chain": [
+  {
+   "cause": "One action potential reaches the fibers of a unit",
+   "effect": "they give one twitch"
+  },
+  {
+   "cause": "The next one comes before they have relaxed",
+   "effect": "the new twitch rides on the old one"
+  },
+  {
+   "cause": "Action potentials come very fast",
+   "effect": "a smooth, fused tetanus, several times stronger"
+  },
+  {
+   "cause": "The spinal cord drives more motor neurons",
+   "effect": "larger units join, and the force grows further"
+  }
+ ],
+ "ideas": [
+  "Two ways to more force: <b>rate</b> and <b>recruitment</b>.",
+  "Size principle: small units first, large units last.",
+  "Few fibers for each neuron: fine control. Many: strength.",
+  "Isometric: constant length. Isotonic: constant load."
+ ],
+ "misconception": {
+  "wrong": "For a stronger contraction the nerve sends stronger action potentials.",
+  "right": "Action potentials are all alike. The nervous system sends them more often and to more motor units."
+ },
+ "check": [
+  "hph-twitch-tetanus-motor-units-1",
+  "hph-twitch-tetanus-motor-units-2",
+  "hph-twitch-tetanus-motor-units-3",
+  "hph-twitch-tetanus-motor-units-5",
+  "hph-twitch-tetanus-motor-units-7",
+  "hph-twitch-tetanus-motor-units-8",
+  "hph-twitch-tetanus-motor-units-10",
+  "hph-twitch-tetanus-motor-units-14"
+ ],
+ "summary": "A single action potential gives a twitch. If the next comes soon enough, twitches add up to a tetanus. A motor neuron and its fibers form a motor unit. The nervous system grades force by firing rate and by recruiting units from small to large. In an isometric contraction the length stays the same, and in an isotonic one the load does."
+}

@@ -759,6 +759,25 @@
       "why": {
         "correct": "Allele frequencies come from counting alleles; genotype expectations follow from p and q; multiplying by the sample size gives expected counts to compare with observed."
       }
+    },
+    {
+      "id": "bio-hardy-weinberg-21",
+      "type": "numeric",
+      "unit": "unit-7",
+      "topic": "hardy-weinberg",
+      "practice": "5.A",
+      "level": "analyze",
+      "diff": 3,
+      "q": "In a population at Hardy-Weinberg equilibrium, 36% of individuals show the recessive phenotype. What fraction of the individuals with the dominant phenotype are heterozygous? Give your answer to two decimal places.",
+      "numeric": {
+        "answer": 0.75,
+        "tol": 0.01,
+        "unit": "",
+        "decimals": 2
+      },
+      "why": {
+        "correct": "q² = 0.36, so q = 0.6 and p = 0.4. Heterozygotes: 2pq = 0.48. Dominant phenotype: 1 − 0.36 = 0.64. 0.48 ÷ 0.64 = 0.75."
+      }
     }
   ]
 }

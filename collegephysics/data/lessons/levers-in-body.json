@@ -1,0 +1,72 @@
+{
+ "topic": "levers-in-body",
+ "hook": "Hold a full jug out in front of you and your biceps pulls with ten times the weight of the water. That seems like bad design. But when that muscle shortens by one centimeter, your hand moves almost eight. The body trades force for speed at nearly every joint.",
+ "prereq": [
+  {
+   "q": "A uniform beam is held level on a hinge. Where does its weight act?",
+   "options": [
+    "At its middle",
+    "At the hinge",
+    "At its free end"
+   ],
+   "correct": 0,
+   "why": "The center of gravity of a uniform beam is its middle.",
+   "review": "static-equilibrium"
+  },
+  {
+   "q": "Forces of 30 N and 10 N pull a rod down, and one force F holds it up at rest. How large is F?",
+   "options": [
+    "40 N",
+    "20 N",
+    "30 N"
+   ],
+   "correct": 0,
+   "why": "The net force is zero.",
+   "review": "equilibrium-of-forces"
+  }
+ ],
+ "figure": {
+  "figure": "levers-in-body-forearm",
+  "caption": "The loads sit far out. The muscle pulls close to the joint, so its force has to be large."
+ },
+ "chain": [
+  {
+   "cause": "The load is far from the joint",
+   "effect": "its torque is large"
+  },
+  {
+   "cause": "The muscle attaches close to the joint",
+   "effect": "it needs a large force for the same torque"
+  },
+  {
+   "cause": "The muscle pulls hard toward the joint",
+   "effect": "the bones press on each other with a large joint force"
+  },
+  {
+   "cause": "The load is brought closer to the body",
+   "effect": "the muscle force and the joint force both fall"
+  }
+ ],
+ "ideas": [
+  "<b>Step 1, torques about the joint:</b> the joint force drops out and gives you the muscle force.",
+  "<b>Step 2, forces:</b> up equals down gives you the joint force.",
+  "<b>Ratio:</b> muscle force over load = lever arm of the load over lever arm of the muscle.",
+  "<b>The trade:</b> what a lever loses in force it gains in distance and speed.",
+  "<b>Tilted limbs:</b> the lever arm of a weight is the horizontal distance."
+ ],
+ "misconception": {
+  "wrong": "The force of a muscle is about as large as the load it holds.",
+  "right": "It is usually several times larger, because the muscle pulls so close to the joint. The joint itself is pressed with nearly the same large force."
+ },
+ "check": [
+  "cph-levers-in-body-1",
+  "cph-levers-in-body-2",
+  "cph-levers-in-body-3",
+  "cph-levers-in-body-4",
+  "cph-levers-in-body-6",
+  "cph-levers-in-body-8",
+  "cph-levers-in-body-9",
+  "cph-levers-in-body-14"
+ ],
+ "summary": "Bones are levers and joints are their fulcrums. Take torques about the joint to find the muscle force, then balance the forces to find the push at the joint. Muscles pull close to the joint, so they need large forces, and small changes in posture change those forces a lot."
+}

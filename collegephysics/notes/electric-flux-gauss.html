@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric… and Gauss's law — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Hold a wire frame in the rain. If it faces the rain, a lot of water passes through. Tilt it and less gets through. Turn it edge on and nothing does.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/electric-flux-gauss.html">
+<meta property="og:title" content="Electric… and Gauss's law — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Hold a wire frame in the rain. If it faces the rain, a lot of water passes through. Tilt it and less gets through. Turn it edge on and nothing does.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/electric-flux-gauss.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/electric-flux-gauss.html#reading",
+      "name": "Electric flux and Gauss's law",
+      "url": "https://levlprep.com/collegephysics/notes/electric-flux-gauss.html",
+      "description": "Hold a wire frame in the rain. If it faces the rain, a lot of water passes through. Tilt it and less gets through. Turn it edge on and nothing does.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "electric flux and gauss's law explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Electric charge and field",
+          "item": "https://levlprep.com/collegephysics/chapters/electric-charge-field.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Electric flux and Gauss's law: notes",
+          "item": "https://levlprep.com/collegephysics/notes/electric-flux-gauss.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="electric-flux-gauss" data-unit="electric-charge-field">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/electric-charge-field.html">Electric charge and field</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Electric flux and Gauss's law: notes</span></nav>
+<p class="issue">Chapter 16 <i></i> Topic 16.6</p>
+<h1 class="deck bk-title" id="r3Title">Electric flux <span>and Gauss's law</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=electric-flux-gauss">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/electric-flux-gauss.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="electric-flux-gauss">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 16 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/thermodynamics.html"><span class="bk-toc-n">15</span>Thermodynamics</a>
+    <a class="bk-toc-chap" href="../chapters/electric-charge-field.html"><span class="bk-toc-chap-n">16</span><span><b>Electric charge and field</b><small>6 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="electric-charge-field"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="charge-conductors"><a href="charge-conductors.html"><span class="bk-toc-n">16.1</span>Charge, conductors and insulators</a></li><li data-toc-t="coulombs-law"><a href="coulombs-law.html"><span class="bk-toc-n">16.2</span>Coulomb's law</a></li><li data-toc-t="electric-field"><a href="electric-field.html"><span class="bk-toc-n">16.3</span>The electric field</a></li><li data-toc-t="field-lines-conductors"><a href="field-lines-conductors.html"><span class="bk-toc-n">16.4</span>Field lines, dipoles and conductors</a></li><li data-toc-t="charge-in-field"><a href="charge-in-field.html"><span class="bk-toc-n">16.5</span>Charges moving in a uniform field</a></li><li class="current" data-toc-t="electric-flux-gauss"><a href="#main" aria-current="page"><span class="bk-toc-n">16.6</span>Electric flux and Gauss's law</a><div class="bk-toc-onpage"><p>On this page</p><a href="#flux-how-much-field-passes-through">Flux: how much field passes through</a><a href="#gauss-s-law">Gauss's law</a><a href="#using-the-law-to-find-a">Using the law to find a field</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/electric-potential.html"><span class="bk-toc-n">17</span>Electric potential and capacitance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Hold a wire frame in the rain. If it faces the rain, a lot of water passes through. Tilt it and less gets through. Turn it edge on and nothing does. Now replace the rain with an <a class="gl" href="../notes/electric-field.html" data-c="electric-field">electric field</a>.</p>
+
+<h2 id="flux-how-much-field-passes-through">Flux: how much field passes through</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="electric-flux">electric flux</span></b> Φ through a flat surface of area <i>A</i> in a uniform field <i>E</i> is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>E</mi><mi>A</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\Phi = EA\cos\theta</annotation></semantics></math></p>
+<p>θ is the angle between the field and the <b>normal</b>, the line at right angles to the surface. The unit is N·m²/C.</p>
+<figure id="fig-tilt"  class="cph-figure"><div class="cph-figimg" data-fig="electric-flux-gauss-tilt"><img src="../figures/electric-flux-gauss-tilt.svg" alt="A flat frame seen from the side in a uniform field of evenly spaced lines. With its normal along the field, at 0 degrees, all the lines pass through. At 60 degrees half as many pass. At 90 degrees the frame lies along the field and none pass." width="640" height="400" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The same frame at three tilts. The angle is measured from the normal, not from the frame. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For a <b>closed</b> surface, such as a box or a ball, the normal points outward. Field that goes out counts as positive flux, and field that goes in counts as negative.</p>
+
+<h2 id="gauss-s-law">Gauss's law</h2>
+<p>Put a positive charge inside a closed surface. All of its lines must cross the surface to get out. Make the surface larger, or dent it, and the same lines still cross. Put the charge outside, and each line that goes in comes out again.</p>
+<figure id="fig-surfaces"  class="cph-figure"><div class="cph-figimg" data-fig="electric-flux-gauss-surfaces"><img src="../figures/electric-flux-gauss-surfaces.svg" alt="Left: a positive charge inside a closed dashed surface of irregular shape; every field line crosses outward. Right: a positive charge outside a round dashed surface; each line that enters the surface also leaves it, so the total flux is zero." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The dashed surfaces are imagined. They are called Gaussian surfaces. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So the total flux counts the <a class="gl" href="../notes/charge-conductors.html" data-c="electric-charge">net charge</a> inside, and nothing else. This is <b><span class="gl" tabindex="0" data-c="gauss-law">Gauss's law</span></b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>Q</mi><mrow><mi>i</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>d</mi><mi>e</mi></mrow></msub><msub><mi>ε</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\Phi_{total} = \frac{Q_{inside}}{\varepsilon_0}</annotation></semantics></math></p>
+<p>Flux and <a class="gl" href="../notes/field-lines-conductors.html" data-c="electric-field-lines">field lines</a> tell the same story. The number of lines on a charge is in proportion to its size, so counting the lines that leave a surface is the same as counting the charge in it. The law turns that picture into a number, and it holds for every shape of surface and every arrangement of charge.</p>
+<p>The constant <math class="cph-m"><semantics><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>=</mo><mn>8.85</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon_0 = 8.85 \times 10^{-12}</annotation></semantics></math> C²/(N·m²) is the <b><span class="gl" tabindex="0" data-c="permittivity-free-space">permittivity of free space</span></b>. It holds the same information as the <a class="gl" href="../notes/coulombs-law.html" data-c="coulomb-constant">Coulomb constant</a>: <math class="cph-m"><semantics><mrow><mi>k</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">k = \frac{1}{4\pi\varepsilon_0}</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: what is in the bag?</b> A closed surface around a plastic bag has a total flux of −1500 N·m²/C. What is the net charge in the bag, and how many extra electrons is that?</p>
+<p><b>1. Law.</b> <math class="cph-m"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>ε</mi><mn>0</mn></msub><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">= \varepsilon_0 \Phi</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>8.85</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (8.85 \times 10^{-12})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1500</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-1500)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.33</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext></mrow><annotation encoding="application/x-tex">= -1.33 \times 10^{-8}\ \text{C}</annotation></semantics></math>, or −13 nC.</p>
+<p><b>2. Electrons.</b> <math class="cph-m"><semantics><mrow><mfrac><mrow><mn>1.33</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext></mrow><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1.33 \times 10^{-8}\ \text{C}}{1.60 \times 10^{-19}\ \text{C}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>8.3</mn><mo>×</mo><msup><mn>10</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">= 8.3 \times 10^{10}</annotation></semantics></math> more electrons than protons.</p>
+<p><b>3. What you do not know.</b> Where the charge is, and whether there is positive charge in there as well.</p>
+</div>
+
+<h2 id="using-the-law-to-find-a">Using the law to find a field</h2>
+<p>Gauss's law is true for every closed surface. It gives you the <i>field</i> only when the charge is so regular that <i>E</i> has one value all over a surface you choose.</p>
+<ol>
+<li>Use symmetry to see which way the field points.</li>
+<li>Choose a <b><span class="gl" tabindex="0" data-c="gaussian-surface">Gaussian surface</span></b> on which <i>E</i> is constant and at right angles, or along which it has no flux.</li>
+<li>Write the flux, set it equal to <i>Q</i>/ε<sub>0</sub>, and solve.</li>
+</ol>
+<p><b>Outside an even sphere of charge.</b> Choose a larger sphere of radius <i>r</i>. The flux is <math class="cph-m"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E(4\pi r^2)</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mi>Q</mi><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">E = \frac{Q}{4\pi\varepsilon_0 r^2} = \frac{kQ}{r^2}</annotation></semantics></math>. That is the field of a <a class="gl" href="../notes/coulombs-law.html" data-c="point-charge">point charge</a>. We used this for metal balls already, and now you see why it works.</p>
+<p><b>Next to a conductor.</b> Let the <b><span class="gl" tabindex="0" data-c="surface-charge-density">surface charge density</span></b> be <math class="cph-m"><semantics><mrow><mi>σ</mi><mo>=</mo><mfrac><mi>Q</mi><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">\sigma = \frac{Q}{A}</annotation></semantics></math>. Choose a small flat can that is half inside the metal. There is no field inside, so all of the flux leaves through the outer lid: <math class="cph-m"><semantics><mrow><mi>E</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mi>A</mi></mrow><msub><mi>ε</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">EA = \frac{\sigma A}{\varepsilon_0}</annotation></semantics></math>, and <math class="cph-m"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><msub><mi>ε</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">E = \frac{\sigma}{\varepsilon_0}</annotation></semantics></math>. The same result holds between two <a class="gl" href="../notes/charge-in-field.html" data-c="parallel-plates">parallel plates</a>.</p>
+<div class="worked">
+<p><b>Worked problem: plates in an air cleaner.</b> Two metal plates of 0.15 m by 0.40 m face each other. The field between them must be 6.0 × 10<sup>5</sup> N/C. What charge does each plate need?</p>
+<p><b>1. Principle.</b> <math class="cph-m"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><msub><mi>ε</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mi>Q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub><mi>A</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}</annotation></semantics></math>.</p>
+<p><b>2. Area.</b> <math class="cph-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.15</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.40</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.15\ \text{m})(0.40\ \text{m})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.060</mn><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 0.060\ \text{m}^2</annotation></semantics></math>.</p>
+<p><b>3. Solve.</b> <math class="cph-m"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>ε</mi><mn>0</mn></msub><mi>A</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">= \varepsilon_0 AE</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>8.85</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (8.85 \times 10^{-12})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>0.060</mn><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.060\ \text{m}^2)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.25em"></mspace><mtext>N/C</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6.0 \times 10^5\ \text{N/C})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext></mrow><annotation encoding="application/x-tex">= 3.2 \times 10^{-7}\ \text{C}</annotation></semantics></math>.</p>
+<p><b>4. Signs.</b> One plate has +0.32 μC and the other −0.32 μC.</p>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Charge</th><th>Field</th><th>With distance</th></tr></thead>
+<tbody>
+<tr><td>Point, or outside an even sphere</td><td><math class="cph-m"><semantics><mrow><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{kQ}{r^2}</annotation></semantics></math></td><td>Falls as 1/<i>r</i><sup>2</sup></td></tr>
+<tr><td>Between parallel plates</td><td><math class="cph-m"><semantics><mrow><mfrac><mi>σ</mi><msub><mi>ε</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sigma}{\varepsilon_0}</annotation></semantics></math></td><td>Constant</td></tr>
+<tr><td>Inside a conductor at rest</td><td>0</td><td>Zero all through</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Measuring θ from the surface.</b> It is measured from the normal. If the problem gives the angle to the surface, subtract it from 90°.</li>
+<li><b>Counting charge that is outside.</b> It changes the field at each point and leaves the total flux alone.</li>
+<li><b>Reading zero flux as zero field.</b></li>
+<li><b>Using the law for a field with no symmetry.</b> The law still holds, but it does not give you <i>E</i>.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:electric-flux-gauss">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="charge-in-field.html"><span>&larr; Previous topic</span><b>Charges moving in a uniform field</b></a><a class="tb-chapter-link next" href="potential-energy-charges.html"><span>Next topic &rarr;</span><b>Electric potential energy</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/electric-flux-gauss.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:electric-flux-gauss">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

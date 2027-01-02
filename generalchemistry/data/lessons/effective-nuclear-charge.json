@@ -1,0 +1,72 @@
+{
+ "topic": "effective-nuclear-charge",
+ "hook": "A sodium nucleus has 11 protons, yet its outer electron acts as if there were only about two. Find out where the other nine went and you can predict most of the periodic table.",
+ "prereq": [
+  {
+   "q": "How many core electrons does a sodium atom have?",
+   "options": [
+    "10",
+    "1",
+    "11"
+   ],
+   "correct": 0,
+   "why": "Sodium is [Ne] 3s<sup>1</sup>. The neon core holds 10.",
+   "review": "electron-configurations"
+  },
+  {
+   "q": "What do the small inner peaks of a 3s orbital mean?",
+   "options": [
+    "The electron is sometimes close to the nucleus",
+    "The orbital holds more than two electrons",
+    "The electron is at rest there"
+   ],
+   "correct": 0,
+   "why": "They are real chances of finding the electron deep inside the atom.",
+   "review": "quantum-numbers-orbitals"
+  }
+ ],
+ "figure": {
+  "figure": "effective-nuclear-charge-trend",
+  "caption": "The climb across a period repeats, with a drop each time a new shell begins."
+ },
+ "chain": [
+  {
+   "cause": "Electrons repel each other",
+   "effect": "inner electrons cancel part of the pull of the nucleus"
+  },
+  {
+   "cause": "Core electrons shield well, and neighbors in the same shell shield poorly",
+   "effect": "each step to the right in a period adds more pull than shielding"
+  },
+  {
+   "cause": "<i>Z</i><sub>eff</sub> rises across a period",
+   "effect": "outer electrons are held more tightly"
+  },
+  {
+   "cause": "A new period starts a new shell",
+   "effect": "the outer electron is farther out and well shielded, so it is held loosely again"
+  }
+ ],
+ "ideas": [
+  "<i>Z</i><sub>eff</sub> = <i>Z</i> − <i>S</i>.",
+  "Quick estimate: <i>S</i> = number of core electrons. For chlorine: 17 − 10 = 7.",
+  "Better estimate, Slater's rules: 0.35 for each neighbor, 0.85 one shell in, 1.00 deeper.",
+  "Across a period <i>Z</i><sub>eff</sub> rises by about 0.65 for each element.",
+  "Down a group <i>Z</i><sub>eff</sub> changes little, and the distance grows. Distance wins."
+ ],
+ "misconception": {
+  "wrong": "Electrons in the same shell shield each other fully.",
+  "right": "They shield each other weakly, about 0.35 each. That is why <i>Z</i><sub>eff</sub> climbs across a period."
+ },
+ "check": [
+  "gch-effective-nuclear-charge-1",
+  "gch-effective-nuclear-charge-2",
+  "gch-effective-nuclear-charge-4",
+  "gch-effective-nuclear-charge-5",
+  "gch-effective-nuclear-charge-7",
+  "gch-effective-nuclear-charge-8",
+  "gch-effective-nuclear-charge-11",
+  "gch-effective-nuclear-charge-13"
+ ],
+ "summary": "An electron feels the nucleus minus the shielding of the other electrons. Core electrons shield well and neighbors shield badly, so the net charge grows across a period. Going down a group, the larger distance matters more."
+}

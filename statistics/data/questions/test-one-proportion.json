@@ -651,6 +651,32 @@
    "why": {
     "correct": "State what you are testing, plan how (procedure and conditions), do the calculation, then conclude in context."
    }
+  },
+  {
+   "id": "stat-test-one-proportion-17",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "test-one-proportion",
+   "practice": "4.G",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A one-proportion test of $H_0: p = 0.5$ against $H_a: p \\ne 0.5$ gives $z = 1.80$ and a $p$-value of 0.072. Before seeing the data, the researcher had planned $H_a: p > 0.5$. What is the $p$-value for that planned test?",
+   "options": [
+    "0.964",
+    "0.072",
+    "0.036",
+    "0.144"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two-sided $p$-value counts both tails equally: $2(0.036)$. With $H_a: p > 0.5$ only the upper tail counts. The direction must be chosen before seeing the data, as it was here.",
+    "options": [
+     "That is the lower tail. The alternative is $p > 0.5$, the upper tail.",
+     "That counts both tails, but the planned alternative uses one.",
+     "Right: the data point in the planned direction, so use one tail.",
+     "That doubles the value. The two-sided one already counts both tails."
+    ]
+   }
   }
  ]
 }

@@ -55,7 +55,7 @@
     var stage = document.createElement('div'); stage.className = 'csv';
     var head = K.head({ purpose: 'Set up a calculation by canceling units until only the one you want is left', how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
-    var sceneBox = document.createElement('div'); sceneBox.className = 'csv-scene';
+    var sceneBox = document.createElement('div'); sceneBox.className = 'csv-scene'; window.LevlFx.live(sceneBox);
     sceneBox.innerHTML = '<svg class="csv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="csv-bg"></g><g class="csv-mid"></g><g class="csv-top"></g></svg>' +
       '<div class="csv-board" role="group" aria-label="The chain of factors"><p class="csv-ask"></p><div class="csv-chain" role="list"></div><p class="csv-deckh" id="csv-deckh">Factor cards: tap one to add it to the chain</p><div class="csv-deck" role="group" aria-labelledby="csv-deckh"></div></div>' +
       '<div class="csv-fade" aria-hidden="true"></div>';
@@ -172,6 +172,10 @@
     }
 
     /* ---------------------------------------------------- the picture */
+    var FX = window.LevlFx.art;
+    /* a cloud of gas, its middle at (x, y) and r its size: puffs that keep swelling inside it */
+    function puffs(x, y, r){ var o = '<g class="csv-gas">'; [[0, 0, 0.62], [-0.5, 0.12, 0.44], [0.5, 0.1, 0.46], [-0.22, -0.4, 0.46], [0.3, -0.38, 0.42], [0, 0.42, 0.4], [0.62, -0.24, 0.26], [-0.64, -0.2, 0.26]].forEach(function(p, i){ o += '<g transform="translate(' + r1(x + p[0] * r) + ' ' + r1(y + p[1] * r) + ')"><circle class="fx-breathe" style="--fx-d:' + (3 + i % 3) + 's;--fx-l:-' + i * 0.7 + 's" r="' + r1(p[2] * r) + '"/></g>'; }); return o + '</g>'; }
+    function rising(x, y, r, dy, dx, cls){ var o = ''; for(var i = 0; i < 5; i++) o += '<circle class="fx-rise ' + cls + '" style="--fx-d:4.5s;--fx-l:-' + (i * 0.9).toFixed(1) + 's;--fx-x:' + r1(-dy) + 'px;--fx-o:.7" cx="' + r1(x + dx * i) + '" cy="' + r1(y) + '" r="' + r1(r * (0.8 + (i % 3) * 0.25)) + '"/>'; return o; }
     function drawScene(R){
       var g = G, f = g.f, W = g.sw, H = g.sh, sc = scn(), out = [], id = sc.scene, gy = H - (g.phone ? 34 : 54);
       out.push('<rect class="csv-sky" x="0" y="0" width="' + W + '" height="' + gy + '"/><rect class="csv-ground" x="0" y="' + gy + '" width="' + W + '" height="' + (H - gy) + '"/>');
@@ -181,7 +185,7 @@
       g.btn.forEach(function(b){ var on = b.id === st.id; out.push('<g class="csv-sb' + (on ? ' is-on' : '') + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/>' + T_(b.x + (b.w - 34) / 2 + 2, b.y + b.h / 2 + 4.5, g.phone ? SCN_S[b.id] : SCN_ICON[b.id], 'csv-sbn' + (on ? ' is-on' : ''), 'middle', f.small) + '</g>'); });
       var a = g.top, mid = (a + gy) / 2, s = clamp(Math.min(W / 440, (gy - a) / 190), 0.8, 2.2);
       g.gy = gy; g.s = s;
-      if(id !== 'bulbs'){ var hb = EA.hills(0, W, gy, (gy - a) * 0.34); out.splice(1, 0, '<g class="csv-land">' + (g.phone ? '' : EA.cloud(W * 0.62, a + 30, 9) + EA.cloud(W * 0.88, a + 64, 7)) + hb + '</g>'); }
+      if(id !== 'bulbs'){ var hb = EA.hills(0, W, gy, (gy - a) * 0.34); out.splice(1, 0, '<g class="csv-land">' + (g.phone ? '' : FX.cloud(W * 0.52, a + 44, 84, { i: 1 }) + FX.cloud(W * 0.8, a + 92, 60, { i: 3 })) + hb + '</g>'); }
       var mlab = { plant: 'Electric meter', car: 'Miles a year', home: 'Water meter' }[id] || '', mw = Math.max(68 * s, tw(mlab, f.small, 800) + 18, tw(startTxt(sc.start.max), f.small, 900) + 18);
       if(id === 'plant'){
         var px = W * 0.7, bw = 120 * s, bh = 70 * s;
@@ -189,6 +193,7 @@
         // the cooling tower, the boiler house and its stack
         out.push('<path class="ea-stone" d="M' + r1(px - bw * 0.98) + ' ' + r1(gy) + 'q' + r1(12 * s) + ' ' + r1(-46 * s) + ' ' + r1(5 * s) + ' ' + r1(-84 * s) + 'h' + r1(38 * s) + 'q' + r1(-7 * s) + ' ' + r1(38 * s) + ' ' + r1(5 * s) + ' ' + r1(84 * s) + 'z"/><ellipse class="ea-colsh" cx="' + r1(px - bw * 0.98 + 24 * s) + '" cy="' + r1(gy - 84 * s) + '" rx="' + r1(19 * s) + '" ry="' + r1(3 * s) + '"/>');
         out.push('<path class="ea-chim" d="M' + r1(stx - 1 * s) + ' ' + r1(gy - bh + 4) + 'L' + r1(stx + 2 * s) + ' ' + r1(stT) + 'h' + r1(12 * s) + 'L' + r1(stx + 17 * s) + ' ' + r1(gy - bh + 4) + 'z"/><rect class="ea-chimb" x="' + r1(stx + 1.4 * s) + '" y="' + r1(stT + 8 * s) + '" width="' + r1(13.4 * s) + '" height="' + r1(6 * s) + '"/><rect class="ea-chimb" x="' + r1(stx + 1 * s) + '" y="' + r1(stT + 21 * s) + '" width="' + r1(14.2 * s) + '" height="' + r1(6 * s) + '"/>');
+        out.push(rising(px - bw * 0.98 + 20 * s, gy - 90 * s, 10 * s, 46 * s, 3 * s, 'csv-steam'), rising(stx + 8 * s, stT - 4 * s, 6 * s, 40 * s, 3 * s, 'csv-smoke'));
         out.push(EA.factory(px - bw / 2, gy, bw, bh + 12 * s, { cols: 5, rows: 2, lit: 10, part: 0.84 }));
         // the meter on the fence (the start)
         g.meter = [W * 0.2, a + (gy - a) * 0.3]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(mw) + '" height="' + r1(36 * s) + '" rx="6"/>');
@@ -197,12 +202,12 @@
       } else if(id === 'car'){
         out.push('<rect class="csv-road" x="0" y="' + r1(gy - 6) + '" width="' + W + '" height="' + r1(H - gy + 6) + '"/><line class="csv-lane" x1="0" x2="' + W + '" y1="' + r1(gy + (H - gy) / 2) + '" y2="' + r1(gy + (H - gy) / 2) + '"/>');
         var cx = W * 0.5, cw = Math.min(150 * s, W * 0.36);
-        out.push('<g class="csv-car">' + EA.house(W * 0.06, gy - 6, 54 * s, 32 * s, { k: 1 }) + EA.tree(W * 0.06 + 74 * s, gy - 6, 58 * s) + EA.car(cx - cw / 2, gy - 8 * s, cw, 1) + '</g>');
+        out.push('<g class="csv-car">' + EA.house(W * 0.06, gy - 6, 54 * s, 32 * s, { k: 1 }) + FX.tree(W * 0.06 + 74 * s, gy - 6, 66 * s, 'oak', 1, 1) + EA.car(cx - cw / 2, gy - 8 * s, cw, 1) + '</g>');
         g.meter = [W - mw / 2 - 10, a + (gy - a) * 0.3]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(mw) + '" height="' + r1(36 * s) + '" rx="6"/>');
         g.pipe = [cx - cw / 2 - 4, gy - 16 * s]; g.cans = [cx + cw / 2 + 10, gy - 8];
       } else if(id === 'home'){
         var hx = W * 0.36, hw = 130 * s, hh = 80 * s;
-        out.push(EA.tree(hx - hw * 0.86, gy, 92 * s, 1) + EA.house(hx - hw / 2, gy, hw, hh, { k: 0, roof: 48 * s }));
+        out.push(FX.tree(hx - hw * 0.86, gy, 100 * s, 'oak', 1, 2) + EA.house(hx - hw / 2, gy, hw, hh, { k: 0, roof: 48 * s }));
         for(var k2 = 0; k2 < 5; k2++) out.push('<path class="csv-plantg" d="M' + r1(hx + hw / 2 + 14 + k2 * 12 * s) + ' ' + gy + ' q-4 ' + r1(-16 * s) + ' 2 ' + r1(-24 * s) + '"/>');
         g.meter = [Math.max(mw / 2 + 6, hx - hw / 2 - 40 * s), gy - 70 * s]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 18 * s) + '" width="' + r1(mw) + '" height="' + r1(30 * s) + '" rx="6"/>');
         g.tank = [W * 0.82, gy];
@@ -241,12 +246,12 @@
         var coal = seen['ton coal'], co2 = seen['ton CO₂'];
         if(coal != null){ var n = Math.min(4, Math.max(1, Math.ceil(coal / 1500))), carW = (g.train[2] - g.train[0]) / 4; for(var c = 0; c < n; c++){ var x = g.train[0] + c * carW, hh = 6 + 22 * s * Math.min(1, coal / 1500 - c); out.push('<rect class="csv-hopper" x="' + r1(x + 4) + '" y="' + r1(g.train[1] - 22 * s) + '" width="' + r1(carW - 8) + '" height="' + r1(18 * s) + '" rx="2"/><path class="csv-coal" d="M' + r1(x + 6) + ' ' + r1(g.train[1] - 22 * s) + ' Q' + r1(x + carW / 2) + ' ' + r1(g.train[1] - 22 * s - hh) + ' ' + r1(x + carW - 6) + ' ' + r1(g.train[1] - 22 * s) + ' Z"/>'); }
           pills.push([g.train[0] + 4, g.gy + (g.sh - g.gy) / 2, say(coal) + ' tons of coal', 'is-coal', 'start']); }
-        if(co2 != null){ var rr = 14 + 48 * s * Math.sqrt(co2 / 11400), ccy = Math.max(g.stackTop[1] - rr * 0.8, g.top + 6 + rr); out.push('<circle class="csv-cloud" cx="' + r1(g.stackTop[0] + rr * 0.6) + '" cy="' + r1(ccy) + '" r="' + r1(rr) + '"/>'); pills.push([g.sw - 8, g.top + f.pill + 6, say(co2) + ' tons CO₂', 'is-co2', 'end']); }
+        if(co2 != null){ var rr = 14 + 48 * s * Math.sqrt(co2 / 11400), ccy = Math.max(g.stackTop[1] - rr * 0.8, g.top + 6 + rr); out.push(puffs(g.stackTop[0] + rr * 0.6, ccy, rr)); pills.push([g.sw - 8, g.top + f.pill + 6, say(co2) + ' tons CO₂', 'is-co2', 'end']); }
       } else if(id === 'car'){
         var gal = seen['gal/yr'], kg = seen['kg CO₂/yr'];
         if(gal != null){ var nc = Math.max(1, Math.round(gal / 100)), cols = 4; for(var j = 0; j < nc; j++){ var cx = g.cans[0] + (j % cols) * 14 * s, cy = g.cans[1] - (Math.floor(j / cols) + 1) * 16 * s; out.push('<rect class="csv-can" x="' + r1(cx) + '" y="' + r1(cy) + '" width="' + r1(11 * s) + '" height="' + r1(14 * s) + '" rx="2"/>'); }
           pills.push([g.cans[0] - 6, g.gy + (g.sh - g.gy) / 2, say(gal) + ' gal/yr (1 can = 100 gal)', 'is-gal', 'middle']); }
-        if(kg != null){ var r2 = 12 + 40 * s * Math.sqrt(kg / 7200); out.push('<circle class="csv-cloud" cx="' + r1(g.pipe[0] - r2 * 0.7) + '" cy="' + r1(g.pipe[1] - r2 * 0.9) + '" r="' + r1(r2) + '"/>'); pills.push([8, g.top + f.pill + 6, say(kg) + ' kg CO₂/yr', 'is-co2', 'start']); }
+        if(kg != null){ var r2 = 12 + 40 * s * Math.sqrt(kg / 7200); out.push(puffs(g.pipe[0] - r2 * 0.7, g.pipe[1] - r2 * 0.9, r2)); pills.push([8, g.top + f.pill + 6, say(kg) + ' kg CO₂/yr', 'is-co2', 'start']); }
       } else if(id === 'home'){
         var lday = seen['L/day'], lyr = seen['L/yr'];
         if(lday != null) pills.push([g.meter[0], g.gy + (g.sh - g.gy) / 2, say(lday) + ' L/day', 'is-water', 'middle']);

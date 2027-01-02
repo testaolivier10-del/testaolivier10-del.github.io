@@ -1,0 +1,50 @@
+<p>A violet on a sand dune can set seed with its own pollen when no bee comes. In a sample of 400 plants, 21% are heterozygous at a gene where random mating predicts 42%. Other genes show the same thing. Half of the heterozygotes are missing, all over the genome. The plants are not dying in some special way. They are mating with themselves.</p>
+
+<h2>One number for the whole genome</h2>
+<p><b>Inbreeding</b> is mating between relatives. Self-fertilization is the extreme case. Relatives share recent ancestors, so both may carry copies of the same ancestral allele. If each passes that copy on, the offspring has two copies that are <b>identical by descent</b>.</p>
+<p>The <b>inbreeding coefficient</b>, $F$, is the chance of this at any one gene. In a share $F$ of cases the two copies come from one, and the individual is homozygous. In the rest, $1 - F$, the copies are two ordinary draws from the pool. Put together:</p>
+<table class="compare">
+<thead><tr><th>Genotype</th><th>Random mating</th><th>With inbreeding</th></tr></thead>
+<tbody>
+<tr><th><i>VV</i></th><td>$p^2$</td><td>$p^2 + pqF$</td></tr>
+<tr><th><i>Vv</i></th><td>$2pq$</td><td>$2pq(1 - F)$</td></tr>
+<tr><th><i>vv</i></th><td>$q^2$</td><td>$q^2 + pqF$</td></tr>
+</tbody>
+</table>
+<p>What the heterozygotes lose, the two homozygotes share equally. So $p$ and $q$ do not change. Inbreeding alone is not evolution at that gene. It changes how alleles are paired.</p>
+<div class="worked">
+<p><b>Worked problem: from heterozygotes to the selfing rate.</b> In a barley relative, two alleles are at 0.6 and 0.4, and 12% of plants are heterozygous. Find $F$ and the share of seeds that come from selfing.</p>
+<p><b>1. Expected heterozygotes:</b> $2 \times 0.6 \times 0.4 = 0.48$.</p>
+<p><b>2.</b> $F = 1 - \frac{0.12}{0.48} = 0.75$.</p>
+<p><b>3. Selfing rate.</b> Each generation, selfing halves the heterozygotes, and outcrossing restores them. If a share $S$ of seeds is selfed for a long time, $F$ settles at $\frac{S}{2 - S}$. Turned around, $S = \frac{2F}{1 + F} = \frac{1.5}{1.75} = 0.86$.</p>
+<p><b>4. Check:</b> $\frac{0.86}{2 - 0.86} = 0.75$. Good.</p>
+<p>This assumes that selfing is the main cause and that the rate has been steady.</p>
+</div>
+
+<h2>Inbreeding depression</h2>
+<p>Most individuals carry harmful recessive alleles in single copies. A working allele covers each one. Inbreeding makes more genes homozygous, so more of these alleles show. The drop in survival and reproduction is <b>inbreeding depression</b>:</p>
+<p>$$\delta = 1 - \frac{\text{fitness of inbred offspring}}{\text{fitness of outbred offspring}}$$</p>
+<p>Measure it over the whole life. Small losses at germination, growth and seed set multiply.</p>
+<figure id="fig-inbreeding" data-fig="inbreeding-genotypes-survival"><figcaption>Left: computed for allele frequencies 0.7 and 0.3. Right: invented survival of fawns in a walled park, with a fitted curve.</figcaption></figure>
+<p>If many genes each add a little harm, their survival chances multiply. So survival tends to fall by equal <i>factors</i> as $F$ rises, which gives a curve and not a straight line. On a log scale it is a line: $\ln(\text{survival}) = -A - BF$. The slope $B$ measures how much hidden harm the population carries.</p>
+<div class="worked">
+<p><b>Worked problem: predicting survival.</b> In a captive antelope, calves with $F = 0$ survive with a chance of 0.80, and $B$ is 3.0. What do you expect for the young of full siblings, with $F = 0.25$?</p>
+<p><b>1. The factor:</b> $e^{-BF} = e^{-3.0 \times 0.25} = e^{-0.75} = 0.47$.</p>
+<p><b>2. Survival:</b> $0.80 \times 0.47 = 0.38$.</p>
+<p><b>3. Inbreeding depression:</b> $1 - 0.47 = 0.53$. More than half of the survival is lost.</p>
+</div>
+<p>This happens in the wild too. Lukas Keller followed song sparrows on Mandarte Island, Canada, with pedigrees going back many years. In a 1998 paper he estimated that birds with $F = 0.25$ survived each year about 17.5% less well on average. The cost differed between years. In harsh conditions it is often larger.</p>
+
+<h2>Purging, and its limits</h2>
+<p>Once harmful recessives show, selection can remove them. This is <b>purging</b>. Species that have selfed for a very long time often have low inbreeding depression. But purging works well for alleles with large effects and poorly for mildly harmful ones, and many individuals are lost along the way. Managers of small populations do not count on it. How well it works in endangered animals is still debated.</p>
+
+<h2>Assortative mating is something else</h2>
+<p>In <b>assortative mating</b>, partners resemble each other in a trait more often than chance would give. Large beetles pair with large ones, or early flowering plants with other early ones. They need not be relatives. Homozygotes become more common at the genes behind that trait, while the rest of the genome stays in Hardy-Weinberg proportions. The opposite pattern, when unlike partners pair, gives extra heterozygotes at those genes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving all missing heterozygotes to one homozygote.</b> Each side gets half.</li>
+<li><b>Saying that inbreeding raises the frequency of recessive alleles.</b> It raises the frequency of recessive homozygotes, and of the others too.</li>
+<li><b>Reading $F$ as a chance of illness.</b> It is a chance about descent. What it costs depends on the hidden alleles.</li>
+<li><b>Adding survival losses across stages.</b> Multiply the stages.</li>
+</ul>

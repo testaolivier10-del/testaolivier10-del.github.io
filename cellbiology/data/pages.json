@@ -1,0 +1,189 @@
+{
+ "about": "The Cell and Molecular Biology app pages (docs/cellbiology-spec.md). Free or Premium is set here and only here. tools[] stays empty until the tools are built.",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Cell and molecular biology practice by chapter, topic or skill: gels, graphs, experiments and data sets, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with experiments to read.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn fresh each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Cell and molecular biology problems in several parts, built on experiments, each with a point by point rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition cell biology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Interactive cell and molecular biology tools, each built around one idea that is hard to picture, with problems to check yourself.",
+   "card": "See the hard ideas move.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your cell biology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every cell biology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "membrane-potential-lab",
+   "kind": "simulator",
+   "name": "Membrane Potential Lab",
+   "title": "Membrane Potential Lab",
+   "topic": "membrane-potential",
+   "blurb": "Open ion channels and watch where the voltage settles.",
+   "lede": "Open ion channels and watch where the voltage settles.",
+   "desc": "Open and close K⁺, Na⁺ and Cl⁻ channels and watch the membrane potential move, change an ion’s gradient, then solve Nernst, Goldman and driving force problems.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "replication-fork-lab",
+   "kind": "simulator",
+   "name": "Replication Fork Lab",
+   "title": "Replication Fork Lab",
+   "topic": "replication-fork",
+   "blurb": "Move the fork and see why one strand is made in pieces.",
+   "lede": "Move the fork and see why one strand is made in pieces.",
+   "desc": "Move a DNA replication fork and watch the leading and lagging strands grow, stop one protein to see what goes wrong, and follow telomerase at a chromosome end.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "gene-to-protein-lab",
+   "kind": "simulator",
+   "name": "Gene to Protein Lab",
+   "title": "Gene to Protein Lab",
+   "topic": "genetic-code-trna",
+   "blurb": "Change a base and follow it from DNA to RNA to protein.",
+   "lede": "Change a base and follow it from DNA to RNA to protein.",
+   "desc": "Change, add or delete any base of a gene, or hit its promoter or a splice site, and see which of DNA, pre-mRNA, mRNA and protein changes, then watch it run.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "protein-sorting-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Protein Sorting Lab",
+   "title": "Protein Sorting Lab",
+   "topic": "sorting-signals",
+   "blurb": "Give a protein signals and see where they send it.",
+   "lede": "Give a protein signals and see where they send it.",
+   "desc": "Build a protein from sorting signals and watch it travel, test which piece is the signal, break SRP or a receptor, and weave a protein through a membrane.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "gel-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Gel Lab",
+   "title": "Gel Lab: restriction maps and gels",
+   "topic": "gels-blots",
+   "blurb": "Cut DNA, run the gel and work back to a map.",
+   "lede": "Cut DNA, run the gel and work back to a map.",
+   "desc": "Place cut sites on DNA, watch the bands run on a gel, read sizes from the ladder, and work back from single and double digests to a restriction map.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "pcr-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "PCR Lab",
+   "title": "PCR Lab: primers, cycles and qPCR",
+   "topic": "pcr-qpcr",
+   "blurb": "Place two primers and watch the piece between them double.",
+   "lede": "Place two primers and watch the piece between them double.",
+   "desc": "Follow every strand through the first cycles of PCR, design forward and reverse primers on a real human gene, pick a temperature, and read qPCR curves.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "signaling-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Signaling Lab",
+   "title": "Signaling Lab: order a pathway",
+   "topic": "pathway-epistasis",
+   "blurb": "Break a step or jam it on, and work out the order of a pathway.",
+   "lede": "Break a step or jam it on, and work out the order of a pathway.",
+   "desc": "Break or jam a step of the Ras and MAPK or PI3K and Akt pathway, see what still gets through, and order unknown pathways from single and double mutants.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "cell-cycle-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Cell Cycle Lab",
+   "title": "Cell Cycle Lab",
+   "topic": "cell-cycle-checkpoints",
+   "blurb": "Break DNA or a part of the switch and see where a cell stops.",
+   "lede": "Break DNA or a part of the switch and see where a cell stops.",
+   "desc": "Follow a cell round its cycle as cyclin B builds up, trips the CDK1 switch and is destroyed. Break DNA, p53, Wee1, Cdc25 or the APC/C and see where it stops.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

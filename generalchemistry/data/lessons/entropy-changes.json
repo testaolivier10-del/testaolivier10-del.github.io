@@ -1,0 +1,72 @@
+{
+ "topic": "entropy-changes",
+ "hook": "Tables of enthalpy have to choose a zero, and chemists chose the elements. Entropy needs no such choice. Nature supplies its own zero, at the bottom of the temperature scale.",
+ "prereq": [
+  {
+   "q": "How do you get Δ<i>H</i>° of a reaction from a table?",
+   "options": [
+    "Sum for the products minus sum for the reactants",
+    "Sum for the reactants minus sum for the products",
+    "Add all the values"
+   ],
+   "correct": 0,
+   "why": "Each value is multiplied by its coefficient first.",
+   "review": "enthalpies-formation"
+  },
+  {
+   "q": "In a spontaneous process, which quantity has to go up?",
+   "options": [
+    "The entropy of the universe",
+    "The entropy of the system",
+    "The temperature"
+   ],
+   "correct": 0,
+   "why": "That is the second law.",
+   "review": "spontaneity-entropy"
+  }
+ ],
+ "figure": {
+  "figure": "entropy-changes-account",
+  "caption": "The system loses entropy, but the universe gains."
+ },
+ "chain": [
+  {
+   "cause": "A perfect crystal at 0 K has one arrangement",
+   "effect": "its entropy is zero, so real values can be measured"
+  },
+  {
+   "cause": "You look up <i>S</i>° for each substance",
+   "effect": "products minus reactants gives Δ<i>S</i><sub>sys</sub>"
+  },
+  {
+   "cause": "The reaction gives off or takes in heat",
+   "effect": "Δ<i>S</i><sub>surr</sub> = −Δ<i>H</i>/<i>T</i>"
+  },
+  {
+   "cause": "You add the two",
+   "effect": "a positive sum means spontaneous"
+  }
+ ],
+ "ideas": [
+  "$\\Delta S^{\\circ} = \\sum n S^{\\circ}_{products} - \\sum n S^{\\circ}_{reactants}$.",
+  "Elements do <b>not</b> have <i>S</i>° = 0.",
+  "<i>S</i>° is larger for gases, for larger molecules and for softer solids.",
+  "$\\Delta S_{surr} = \\frac{-\\Delta H}{T}$, with <i>T</i> in kelvin and Δ<i>H</i> in <b>joules</b>.",
+  "At a phase change temperature, $\\Delta S = \\frac{\\Delta H}{T}$."
+ ],
+ "misconception": {
+  "wrong": "The standard entropy of an element is zero, like its enthalpy of formation.",
+  "right": "Only a perfect crystal at 0 K has zero entropy. O<sub>2</sub> at 25 °C has 205.2 J/(mol K)."
+ },
+ "check": [
+  "gch-entropy-changes-1",
+  "gch-entropy-changes-2",
+  "gch-entropy-changes-3",
+  "gch-entropy-changes-5",
+  "gch-entropy-changes-8",
+  "gch-entropy-changes-10",
+  "gch-entropy-changes-11",
+  "gch-entropy-changes-16"
+ ],
+ "summary": "Standard entropies are real values, measured from zero at 0 K. Products minus reactants gives the system. −Δ<i>H</i>/<i>T</i> gives the surroundings. Their sum tells you whether the change is spontaneous."
+}

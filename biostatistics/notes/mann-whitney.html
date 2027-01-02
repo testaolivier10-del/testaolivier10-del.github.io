@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mann-Whitney U test… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A wildlife clinic treats 11 birds with a broken wing. Chance decides which birds get a soft wrap and which a splint.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/mann-whitney.html">
+<meta property="og:title" content="The Mann-Whitney U test… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A wildlife clinic treats 11 birds with a broken wing. Chance decides which birds get a soft wrap and which a splint.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/mann-whitney.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/mann-whitney.html#reading",
+      "name": "The Mann-Whitney U test (Wilcoxon rank-sum)",
+      "url": "https://levlprep.com/biostatistics/notes/mann-whitney.html",
+      "description": "A wildlife clinic treats 11 birds with a broken wing. Chance decides which birds get a soft wrap and which a splint.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the mann-whitney u test wilcoxon rank-sum explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Assumptions, ranks and resampling",
+          "item": "https://levlprep.com/biostatistics/chapters/assumptions-nonparametric.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The Mann-Whitney U test (Wilcoxon rank-sum): notes",
+          "item": "https://levlprep.com/biostatistics/notes/mann-whitney.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="mann-whitney" data-unit="assumptions-nonparametric">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/assumptions-nonparametric.html">Assumptions, ranks and resampling</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The Mann-Whitney U test (Wilcoxon rank-sum): notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.4</p>
+<h1 class="deck bk-title" id="r3Title">The Mann-Whitney U <span>test (Wilcoxon rank-sum)</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=mann-whitney">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/mann-whitney.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="mann-whitney">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+    <a class="bk-toc-chap" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-chap-n">10</span><span><b>Assumptions, ranks and resampling</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="assumptions-nonparametric"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="checking-assumptions"><a href="checking-assumptions.html"><span class="bk-toc-n">10.1</span>Checking assumptions: normality, spread and independence</a></li><li data-toc-t="data-transformations"><a href="data-transformations.html"><span class="bk-toc-n">10.2</span>Transforming data</a></li><li data-toc-t="sign-signed-rank"><a href="sign-signed-rank.html"><span class="bk-toc-n">10.3</span>The sign test and Wilcoxon signed-rank test</a></li><li class="current" data-toc-t="mann-whitney"><a href="#main" aria-current="page"><span class="bk-toc-n">10.4</span>The Mann-Whitney U test (Wilcoxon rank-sum)</a><div class="bk-toc-onpage"><p>On this page</p><a href="#rank-everything-together">Rank everything together</a><a href="#what-u-means">What U means</a><a href="#larger-groups">Larger groups</a><a href="#is-it-a-test-of-medians">Is it a test of medians?</a><a href="#t-test-or-ranks">t-test or ranks?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="permutation-tests"><a href="permutation-tests.html"><span class="bk-toc-n">10.5</span>Permutation tests</a></li><li data-toc-t="bootstrap-intervals"><a href="bootstrap-intervals.html"><span class="bk-toc-n">10.6</span>The bootstrap</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/categorical-tests.html"><span class="bk-toc-n">11</span>Counts and categories</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A wildlife clinic treats 11 birds with a broken wing. Chance decides which birds get a soft wrap and which a splint. The days until each bird can fly again (invented data):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Bandage</th><th>Days until flying</th><th>Median</th></tr></thead>
+<tbody>
+<tr><th>Soft wrap</th><td>19, 24, 31, 38, 47, 160</td><td>34.5</td></tr>
+<tr><th>Splint</th><td>11, 13, 16, 22, 27</td><td>16</td></tr>
+</tbody>
+</table></div>
+<p>The splint looks faster. But the bird with 160 days inflates the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a>, and the <a class="gl" href="../notes/welch-t.html" data-c="welch-t-test">Welch test</a> gives p = 0.17. There are too few birds for the <a class="gl" href="../notes/central-limit.html" data-c="central-limit-theorem">central limit theorem</a> to help. The birds are not paired, so the <a class="gl" href="../notes/sign-signed-rank.html" data-c="signed-rank-test">signed-rank test</a> does not fit either.</p>
+
+<h2 id="rank-everything-together">Rank everything together</h2>
+<p>If the bandage made no difference, the low and high values would be spread over both groups by luck. So put all 11 values in one line and give them ranks. Then add up the ranks of each group, its <a class="gl" href="../notes/sign-signed-rank.html" data-c="rank-sum">rank sum</a>.</p>
+<figure id="fig-ranks"  class="bst-figure"><div class="bst-figimg" data-fig="mann-whitney-ranks"><img src="../figures/mann-whitney-ranks.svg" alt="Eleven healing times in order from 11 to 160 days. The soft wrap group has ranks 4, 6, 8, 9, 10 and 11, with a sum of 48. The splint group has ranks 1, 2, 3, 5 and 7, with a sum of 18. The outlier of 160 days gets rank 11." width="640" height="355" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The bird with 160 days gets rank 11. It would get the same rank with 48 days. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A group with more birds has a larger rank sum just because of its size. To correct for that, subtract the smallest sum it could have:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">U_1 = R_1 - \frac{n_1(n_1 + 1)}{2}</annotation></semantics></math></p>
+<p>This is the <b><span class="gl" tabindex="0" data-c="u-statistic">U statistic</span></b>, and the test is the <b><span class="gl" tabindex="0" data-c="mann-whitney-test">Mann-Whitney U test</span></b>. Wilcoxon had the same idea with the rank sum itself, so it is also called the Wilcoxon rank-sum test. Both give the same <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>. Do not confuse it with the Wilcoxon <i>signed</i>-rank test, which is for pairs.</p>
+<div class="worked">
+<p><b>Worked problem: wrap or splint.</b> Test at α = 0.05 whether healing times differ.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: healing times have the same <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> with both bandages. <i>H</i><sub>A</sub>: one bandage tends to give longer times.</p>
+<p><b>2. Rank sums.</b> Splint: 1 + 2 + 3 + 5 + 7 = 18. Wrap: 48. Check: 18 + 48 = 66, and <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>11</mn><mo>×</mo><mn>12</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>66</mn></mrow><annotation encoding="application/x-tex">\frac{11 \times 12}{2} = 66</annotation></semantics></math>.</p>
+<p><b>3. U for the splint.</b> <math class="bst-m"><semantics><mrow><mn>18</mn><mo>−</mo><mfrac><mrow><mn>5</mn><mo>×</mo><mn>6</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">18 - \frac{5 \times 6}{2} = 3</annotation></semantics></math>.</p>
+<p><b>4. U for the wrap.</b> <math class="bst-m"><semantics><mrow><mn>48</mn><mo>−</mo><mfrac><mrow><mn>6</mn><mo>×</mo><mn>7</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">48 - \frac{6 \times 7}{2} = 27</annotation></semantics></math>. Check: 3 + 27 = 30 = 5 × 6.</p>
+<p><b>5. Decision.</b> The smaller U is 3. For groups of 5 and 6, a <a class="gl" href="../notes/null-alternative.html" data-c="two-sided-test">two-sided test</a> at 0.05 rejects if it is 3 or less. Reject. Software gives p = 0.030.</p>
+<p><b>6. Conclusion.</b> Birds with a splint tend to fly again sooner. The medians are 16 and 34.5 days.</p>
+</div>
+
+<h2 id="what-u-means">What U means</h2>
+<p>U has a simple meaning. Take each splint bird and compare it with each wrap bird. That makes 5 × 6 = 30 pairs. U counts the pairs in which the splint bird took longer.</p>
+<figure id="fig-pairs"  class="bst-figure"><div class="bst-figimg" data-fig="mann-whitney-pairs"><img src="../figures/mann-whitney-pairs.svg" alt="A grid of 30 cells compares six healing times with a soft wrap with five with a splint. In 27 cells the wrap took longer. In 3 cells, 19 against 22, 19 against 27 and 24 against 27, the splint took longer. So U is 3." width="640" height="461" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The splint "loses" just 3 of 30 pairs. A tie would count as half a pair. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So <math class="bst-m"><semantics><mrow><mfrac><mn>27</mn><mn>30</mn></mfrac><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">\frac{27}{30} = 0.90</annotation></semantics></math> is the chance that a randomly picked wrap bird takes longer than a randomly picked splint bird. This is the <b><span class="gl" tabindex="0" data-c="probability-of-superiority">probability of superiority</span></b>, a natural <a class="gl" href="../notes/effect-size-practical.html" data-c="effect-size">effect size</a> for this test. A value of 0.5 means no tendency either way, and 1 means no overlap at all.</p>
+
+<h2 id="larger-groups">Larger groups</h2>
+<p>With more than about 20 values in a group, use a <a class="gl" href="../notes/central-limit.html" data-c="normal-approximation-binomial">normal approximation</a>. If the <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a> is true, U has</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>mean</mtext><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>S</mi><mi>D</mi><mo>=</mo><msqrt><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub><mo stretchy="false">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>12</mn></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\text{mean} = \frac{n_1 n_2}{2}, \qquad SD = \sqrt{\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: appetite after an operation.</b> Patients rate their appetite from 0 to 10. For 22 patients with ginger tea and 24 with plain tea, U for ginger is 358. Is there a difference?</p>
+<p><b>1. Expected U.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>22</mn><mo>×</mo><mn>24</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>264</mn></mrow><annotation encoding="application/x-tex">\frac{22 \times 24}{2} = 264</annotation></semantics></math>.</p>
+<p><b>2. Standard deviation.</b> <math class="bst-m"><semantics><mrow><msqrt><mfrac><mrow><mn>22</mn><mo>×</mo><mn>24</mn><mo>×</mo><mn>47</mn></mrow><mn>12</mn></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{22 \times 24 \times 47}{12}}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mn>2068</mn></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{2068}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>45.5</mn></mrow><annotation encoding="application/x-tex">= 45.5</annotation></semantics></math>.</p>
+<p><b>3. z.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>358</mn><mo>−</mo><mn>264</mn></mrow><mn>45.5</mn></mfrac><mo>=</mo><mn>2.07</mn></mrow><annotation encoding="application/x-tex">\frac{358 - 264}{45.5} = 2.07</annotation></semantics></math>, and the two-sided p-value is 0.039.</p>
+<p><b>4. Share of pairs.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>358</mn><mn>528</mn></mfrac><mo>=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">\frac{358}{528} = 0.68</annotation></semantics></math>.</p>
+<p><b>5. Conclusion.</b> Appetite ratings tend to be higher with ginger tea. In about 2 of 3 pairs the ginger patient has the higher rating.</p>
+</div>
+<p>With many ties, software makes this standard deviation a little smaller. It may also use a half-step correction, so its p-value can differ slightly from yours.</p>
+
+<h2 id="is-it-a-test-of-medians">Is it a test of medians?</h2>
+<p>Many books say so, and it is right under one condition: both groups have the same shape and spread, so that one is a shifted copy of the other. If the shapes differ, two groups with equal medians can still give a small p-value. The safe wording is "values in one group tend to be larger".</p>
+
+<h2 id="t-test-or-ranks">t-test or ranks?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Two-sample t</th><th>Mann-Whitney U</th></tr></thead>
+<tbody>
+<tr><th>Compares</th><td>Means</td><td>Which group tends to be larger</td></tr>
+<tr><th>Data</th><td>Numbers</td><td>Numbers or ordered categories</td></tr>
+<tr><th>Outliers</th><td>Can ruin it</td><td>Little effect</td></tr>
+<tr><th>Gives an interval in units</th><td>Yes</td><td>Not directly</td></tr>
+<tr><th>Independent units</th><td>Needed</td><td>Needed</td></tr>
+</tbody>
+</table></div>
+<p>With normal data the U test loses about as little power as the signed-rank test does. With heavy tails it can be much stronger than the t-test. In very small groups it has a floor: with 3 against 3, the smallest two-sided p-value is 0.10.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Ranking each group on its own.</b> Rank all values in one line.</li>
+<li><b>Forgetting that a small U is the strong result.</b></li>
+<li><b>Using it for pairs.</b> Before and after data need a signed-rank or <a class="gl" href="../notes/sign-signed-rank.html" data-c="sign-test">sign test</a>.</li>
+<li><b>Reporting means.</b> Give medians, or the share of pairs.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:mann-whitney">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="sign-signed-rank.html"><span>&larr; Previous topic</span><b>The sign test and Wilcoxon signed-rank test</b></a><a class="tb-chapter-link next" href="permutation-tests.html"><span>Next topic &rarr;</span><b>Permutation tests</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/mann-whitney.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:mann-whitney">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

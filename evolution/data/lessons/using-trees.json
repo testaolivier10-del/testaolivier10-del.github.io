@@ -1,0 +1,72 @@
+{
+ "topic": "using-trees",
+ "hook": "In the 2000s six foreign health workers in Libya faced a death sentence, accused of infecting hundreds of children with HIV. The virus kept a record of its own. A tree built from it showed that the outbreak had begun before they arrived.",
+ "prereq": [
+  {
+   "q": "What does bootstrap support tell you?",
+   "options": [
+    "How steadily the data give a clade",
+    "How old a clade is",
+    "Whether a clade is true"
+   ],
+   "correct": 0,
+   "why": "It measures steadiness under new samples of sites.",
+   "review": "tree-support"
+  },
+  {
+   "q": "Which tree does parsimony choose?",
+   "options": [
+    "The one with the fewest changes",
+    "The one with the most species",
+    "The one with the longest branches"
+   ],
+   "correct": 0,
+   "why": "Fewest changes, fewest assumptions.",
+   "review": "parsimony"
+  }
+ ],
+ "figure": {
+  "figure": "using-trees-nests",
+  "caption": "Colors on the branches are inferred. Count the black bars to count the origins."
+ },
+ "chain": [
+  {
+   "cause": "Build a tree from many sites",
+   "effect": "the order of splits is known, within limits"
+  },
+  {
+   "cause": "Place traits, places or dates on it",
+   "effect": "changes can be counted and put in order"
+  },
+  {
+   "cause": "Compare sister lineages",
+   "effect": "each pair is a separate test"
+  },
+  {
+   "cause": "Read predictions off the tree",
+   "effect": "you know where to look next"
+  }
+ ],
+ "ideas": [
+  "Count origins, not species.",
+  "Ancestors get the state that needs the fewest changes. It is an inference.",
+  "The source of an outbreak tends to have samples on both sides of the root.",
+  "Species are not independent data points. Sister pairs are.",
+  "A tree that uses dates can test a story about who came first."
+ ],
+ "misconception": {
+  "wrong": "If two traits go together across 50 species, that is 50 pieces of evidence that one shapes the other.",
+  "right": "Close relatives share both traits because they inherited both. The evidence is the number of times that the traits changed together on the tree."
+ },
+ "check": [
+  "evo-using-trees-1",
+  "evo-using-trees-2",
+  "evo-using-trees-3",
+  "evo-using-trees-4",
+  "evo-using-trees-5",
+  "evo-using-trees-8",
+  "evo-using-trees-9",
+  "evo-using-trees-11"
+ ],
+ "summary": "Trees are tools. Map a trait and you can count its origins and infer its state in ancestors. Map places and dates and you can trace an outbreak. Compare sister lineages and you can test whether traits evolve together without being misled by kinship. In each case the answer is as good as the tree and the sampling."
+}

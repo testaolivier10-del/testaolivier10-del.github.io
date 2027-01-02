@@ -1,0 +1,72 @@
+{
+ "topic": "reaction-mechanisms",
+ "hook": "Four molecules of ammonia and five of oxygen react to give nitric oxide and water. Imagine nine molecules hitting one another at the same instant. It does not happen. The balanced equation is the total on the bill, not the list of what was bought.",
+ "prereq": [
+  {
+   "q": "What decides the height of a rate constant at a fixed temperature?",
+   "options": [
+    "The activation energy and the frequency factor",
+    "The amount of product",
+    "The coefficients in the balanced equation"
+   ],
+   "correct": 0,
+   "why": "See the Arrhenius equation.",
+   "review": "arrhenius-activation"
+  },
+  {
+   "q": "A rate law is rate = <i>k</i>[A]<sup>2</sup>. [A] triples. What does the rate do?",
+   "options": [
+    "It goes up 9 times",
+    "It goes up 3 times",
+    "It goes up 6 times"
+   ],
+   "correct": 0,
+   "why": "3 squared is 9.",
+   "review": "rate-laws-initial-rates"
+  }
+ ],
+ "figure": {
+  "figure": "reaction-mechanisms-profile",
+  "caption": "The high hill is the slow step. The dip in the middle is the intermediate."
+ },
+ "chain": [
+  {
+   "cause": "Molecules meet two at a time",
+   "effect": "a reaction goes by several small steps"
+  },
+  {
+   "cause": "One step is much slower than the rest",
+   "effect": "it sets the pace of the whole reaction"
+  },
+  {
+   "cause": "Only what takes part up to the slow step matters",
+   "effect": "the rate law shows those species"
+  },
+  {
+   "cause": "An intermediate is hard to measure",
+   "effect": "replace it by using the fast step that makes it"
+  }
+ ],
+ "ideas": [
+  "<b>A mechanism must</b> add up to the overall equation and predict the measured rate law.",
+  "<b>Elementary step:</b> its coefficients are its orders. This is true for single steps only.",
+  "<b>First step slow:</b> its rate law is the rate law of the reaction.",
+  "<b>Fast reversible step first:</b> set forward rate = reverse rate and solve for the intermediate.",
+  "<b>Intermediate:</b> made, then used. <b>Catalyst:</b> used, then made again."
+ ],
+ "misconception": {
+  "wrong": "You can write the rate law from the balanced equation.",
+  "right": "You can do that only for an elementary step. For an overall reaction, the rate law comes from the slow step and whatever leads up to it."
+ },
+ "check": [
+  "gch-reaction-mechanisms-1",
+  "gch-reaction-mechanisms-2",
+  "gch-reaction-mechanisms-3",
+  "gch-reaction-mechanisms-4",
+  "gch-reaction-mechanisms-6",
+  "gch-reaction-mechanisms-8",
+  "gch-reaction-mechanisms-12",
+  "gch-reaction-mechanisms-14"
+ ],
+ "summary": "A mechanism is a list of elementary steps that add up to the overall reaction. The slowest step sets the rate. If a fast reversible step comes before it, use that step to remove the intermediate from the rate law. A mechanism that fits is possible, never proved."
+}

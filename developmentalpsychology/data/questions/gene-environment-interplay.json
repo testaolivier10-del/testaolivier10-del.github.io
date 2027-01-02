@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "gene-environment-interplay-s1": {
+   "kind": "quantitative",
+   "title": "Rats in dull and rich cages",
+   "text": "Cooper and Zubek (1958) raised two lines of rats from day 25 to day 65 in plain cages or in cages full of ramps, tunnels and toys. One line had been bred for doing well in mazes, the other for doing badly. The table gives the average number of errors in a set of maze problems. The figures for ordinary cages come from an earlier study.",
+   "source": "Cooper and Zubek, Canadian Journal of Psychology, 1958",
+   "table": {
+    "caption": "Average maze errors (fewer is better)",
+    "cols": [
+     "Line",
+     "Plain cage",
+     "Ordinary cage",
+     "Rich cage"
+    ],
+    "rows": [
+     [
+      "Bred for few errors",
+      "169.7",
+      "117.0",
+      "111.2"
+     ],
+     [
+      "Bred for many errors",
+      "169.5",
+      "164.0",
+      "119.7"
+     ]
+    ]
+   }
+  },
+  "gene-environment-interplay-s2": {
+   "kind": "quantitative",
+   "title": "Three children and their surroundings",
+   "text": "A visitor writes down what she sees in three homes. (1) Ravi, 2, smiles at strangers. People on the bus talk and sing to him. (2) Nora, 15, loves taking engines apart. She has joined a repair shop on Saturdays and spends her free time with people who do the same. (3) Baby Teo is read to every evening by parents who love books and read well.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from three visits (invented data for practice)",
+    "cols": [
+     "Child",
+     "Trait that is probably partly inherited",
+     "What the child's surroundings are like"
+    ],
+    "rows": [
+     [
+      "Ravi",
+      "sociable",
+      "strangers are friendly and talkative"
+     ],
+     [
+      "Nora",
+      "good with machines",
+      "tools and other mechanics"
+     ],
+     [
+      "Teo",
+      "ease with language",
+      "many books"
+     ]
+    ]
+   }
+  },
+  "gene-environment-interplay-s3": {
+   "kind": "quantitative",
+   "title": "Stress and a family history",
+   "text": "A survey follows 800 adults for two years. Half have a parent with a lasting sleep disorder. Some went through a severe stress such as losing a home. The table shows how many developed a sleep disorder of their own.",
+   "invented": true,
+   "table": {
+    "caption": "New cases of a lasting sleep disorder (invented data for practice)",
+    "cols": [
+     "Group",
+     "No severe stress",
+     "Severe stress"
+    ],
+    "rows": [
+     [
+      "No family history",
+      "8 of 200",
+      "16 of 200"
+     ],
+     [
+      "Family history",
+      "14 of 200",
+      "60 of 200"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-gene-environment-interplay-1",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a reaction range?",
+   "options": [
+    "The time a person needs to respond to a signal",
+    "The list of traits that a parent passes on",
+    "The span of outcomes one genotype can lead to",
+    "The difference between the best and worst home"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same genotype, different surroundings, different outcomes, within limits.",
+    "options": [
+     "That is reaction time.",
+     "It concerns one genotype and what it can lead to.",
+     "Right: where a person ends up inside it depends on the environment.",
+     "That describes environments, not outcomes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-2",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes something a gene-environment interaction?",
+   "options": [
+    "An environment affects people differently depending on genotype",
+    "Genes and environments both affect the trait by fixed amounts",
+    "A person picks friends who share the same interests",
+    "An event in the environment changes the letters of the DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Listen for \"it depends on\".",
+    "options": [
+     "Right: how much difference the environment makes is not the same for everyone.",
+     "That is two effects added together. In an interaction one changes the size of the other.",
+     "That is a link between genes and surroundings, a different idea.",
+     "That would be a mutation."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-3",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In ordinary cages, how many more errors did the second line make than the first?",
+   "stimulus": "gene-environment-interplay-s1",
+   "why": {
+    "correct": "$164.0 - 117.0 = 47$ errors."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      164.0,
+      117.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        119.7,
+        111.2
+       ]
+      },
+      "why": "That is the gap in the rich cages."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        169.7,
+        169.5
+       ]
+      },
+      "why": "That is the gap in the plain cages."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-4",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to the gap between the lines in the plain cages?",
+   "stimulus": "gene-environment-interplay-s1",
+   "options": [
+    "It doubled in size",
+    "It turned around, with a large lead for the second line",
+    "It stayed as it was in ordinary cages",
+    "It vanished"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The breeding made a difference in some surroundings and none in others.",
+    "options": [
+     "The averages were 169.7 and 169.5.",
+     "A gap of 0.2 errors is no real lead.",
+     "It was 47 errors there.",
+     "Right: both lines did equally badly when there was little to explore."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-5",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The rich cage helped both lines compared with the ordinary cage. How many more errors did it save the second line than the first?",
+   "stimulus": "gene-environment-interplay-s1",
+   "why": {
+    "correct": "Second line: $164.0 - 119.7 = 44.3$. First line: $117.0 - 111.2 = 5.8$. The difference is $44.3 - 5.8 = 38.5$ errors."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        164.0,
+        119.7
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        117.0,
+        111.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        164.0,
+        119.7
+       ]
+      },
+      "why": "That is the gain of the second line alone. Subtract the gain of the first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-6",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion do these results support best?",
+   "stimulus": "gene-environment-interplay-s1",
+   "options": [
+    "Breeding has no effect on how rats do in mazes",
+    "The effect of the cage depends on the line, and the effect of the line on the cage",
+    "Rich surroundings would remove differences between children too",
+    "The cage matters and the line does not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With 9 to 13 rats in a group, the exact numbers are shaky. The pattern is the point.",
+    "options": [
+     "In ordinary cages it made a difference of 47 errors.",
+     "Right: that is a gene-environment interaction.",
+     "The study is about rats in extreme cages. It cannot tell us that.",
+     "The line made no difference in plain cages and a large one in ordinary cages."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-7",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of gene-environment correlation is Ravi's case?",
+   "stimulus": "gene-environment-interplay-s2",
+   "options": [
+    "Passive",
+    "Active",
+    "Evocative",
+    "No kind, since strangers on a bus are not part of his family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Evocative: the child's traits call forth a reaction.",
+    "options": [
+     "His parents did not arrange the strangers on the bus.",
+     "He did not seek these people out.",
+     "Right: his manner draws the friendly talk from others.",
+     "Anyone who reacts to him can be part of his environment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-8",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind is Nora's?",
+   "stimulus": "gene-environment-interplay-s2",
+   "options": [
+    "Active",
+    "Evocative",
+    "Passive",
+    "No kind, since she is a teenager and not a small child"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Active: people pick their own niche.",
+    "options": [
+     "Right: she looks for places and people that fit her.",
+     "Others may respond to her, but the notes tell what she chose.",
+     "Her parents did not provide the shop.",
+     "This kind becomes more common with age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-9",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study finds that children with many books at home, like Teo, read better. Why is it hard to say that the books caused it?",
+   "stimulus": "gene-environment-interplay-s2",
+   "options": [
+    "Books are part of the shared environment, which has no effects",
+    "The parents gave him the books and also genes linked to reading",
+    "Children who are 2 years old are too young to read a book by themselves",
+    "Reading skill is inherited, so books do little for any child"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One way out is to study adopted children, or to give books to some families by chance and compare.",
+    "options": [
+     "The shared environment can have effects, above all in childhood.",
+     "Right: this is a passive correlation. The home and the genes come from the same two people.",
+     "They can still learn from being read to.",
+     "Being partly heritable does not rule out help from books."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-10",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the balance of the three kinds usually change from infancy to adulthood?",
+   "stimulus": "gene-environment-interplay-s2",
+   "options": [
+    "Active gives way to passive",
+    "Evocative first appears at school age",
+    "The three kinds fade as genes lose their effect",
+    "Passive gives way to active"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Scarr and McCartney described this shift in 1983.",
+    "options": [
+     "Babies choose little. Adults choose a lot.",
+     "Even babies draw reactions from people.",
+     "For many traits heritability rises with age.",
+     "Right: parents arrange a baby's world, and older people arrange more of their own."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-11",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people with a family history and severe stress developed the disorder?",
+   "stimulus": "gene-environment-interplay-s3",
+   "why": {
+    "correct": "$\\frac{60}{200} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      60,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        800
+       ]
+      },
+      "why": "Divide by the 200 people in that group, not by everyone."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        74
+       ]
+      },
+      "why": "That is the share of the cases with a family history that came after stress."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-12",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many percentage points did severe stress raise the rate in people <i>without</i> a family history?",
+   "stimulus": "gene-environment-interplay-s3",
+   "why": {
+    "correct": "From $\\frac{8}{200} = 4\\%$ to $\\frac{16}{200} = 8\\%$: 4 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        16,
+        200
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        8,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          60,
+          200
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          14,
+          200
+         ]
+        }
+       ]
+      },
+      "why": "That is the rise for people with a family history: from 7% to 30%."
+     },
+     {
+      "value": 8,
+      "why": "That is the difference in the number of people. Turn both into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-13",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea do these data illustrate?",
+   "stimulus": "gene-environment-interplay-s3",
+   "options": [
+    "The diathesis-stress model",
+    "Canalization",
+    "An evocative correlation",
+    "A critical period"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most people in the group at highest risk, 70%, did not develop the disorder. Risk is not fate.",
+    "options": [
+     "Right: vulnerability alone adds little, stress alone adds little, and together they add a lot.",
+     "That is about traits that turn out alike in most surroundings. Here surroundings matter.",
+     "Nobody's reaction to the person is described.",
+     "Nothing is said about a window of time."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-14",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are good examples of canalized development? Select all that apply.",
+   "options": [
+    "Baby teeth come through in much the same order in children around the world",
+    "Children differ greatly in how many words they know at age 5",
+    "Nearly all children walk by about 18 months, in very different cultures",
+    "Children in some families read at 4 and in others at 7"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Canalized does not mean that nothing can disturb it. Severe neglect can.",
+    "options": [
+     "A good example: very different diets and homes lead to the same order.",
+     "A trait that varies with surroundings is not strongly canalized.",
+     "A good example: a wide span of normal surroundings leads to the same result.",
+     "Reading depends on teaching."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-15",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2003 a well-known study reported that one variant of one gene made people more likely to have long periods of low mood after stress. Later studies with far more people did not find it. What should we conclude? Select all that apply.",
+   "options": [
+    "Stress has no effect on mood",
+    "Effects of single genes on behavior need very large samples and repeats",
+    "Genes play no part in who has long periods of low mood",
+    "The first researchers invented their data"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The general idea of interaction stands. This example of it did not hold up (Border and colleagues, 2019).",
+    "options": [
+     "The later studies confirmed that stress matters. The claim about this one gene failed.",
+     "Correct: the effect of any one variant is tiny, so small studies often report flukes.",
+     "Twin studies show that they do. Many genes with small effects are involved.",
+     "A chance finding needs no dishonesty."
+    ]
+   }
+  },
+  {
+   "id": "dvp-gene-environment-interplay-16",
+   "unit": "genes-environment",
+   "topic": "gene-environment-interplay",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two plants of one genotype, or two people with one.",
+   "why": {
+    "correct": "A wide range means that surroundings matter much for the trait. Canalized means that they matter little within the normal span."
+   },
+   "specific": {
+    "frame": "One genotype can lead to different ___. The span of possible outcomes is the ___. If the outcome is much the same in nearly all normal surroundings, the trait is ___.",
+    "slots": {
+     "a": {
+      "label": "Outcomes",
+      "options": [
+       "phenotypes",
+       "genotypes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The genotype is the same here. What differs is the outcome."
+      }
+     },
+     "b": {
+      "label": "Span",
+      "options": [
+       "reaction range",
+       "critical period"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a window of time."
+      }
+     },
+     "c": {
+      "label": "Trait",
+      "options": [
+       "canalized",
+       "recessive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word describes an allele that needs no dominant one beside it to show."
+      }
+     }
+    },
+    "model": "One genotype can lead to different phenotypes. The span of possible outcomes is the reaction range. If the outcome is much the same in nearly all normal surroundings, the trait is canalized."
+   }
+  }
+ ]
+}

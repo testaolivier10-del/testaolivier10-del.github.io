@@ -131,6 +131,182 @@ export function panelConfig(key) {
     exam: '50 questions from every chapter, timed at 108 seconds a question',
     frqN: countOf('genetics', 'frq/index.json', d => d),
   };
+  if (key === 'nutrition') return {
+    course: 'nutrition', family: 'ap', glob: 'Ntr', note: 'Chapters 1 and 2 are unlimited.', dir: 'nutrition', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'nutrition_prefs_v1', cards: 'nutrition_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'NtrFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('nutrition', 'frq/index.json', d => d),
+  };
+  if (key === 'developmentalpsychology') return {
+    course: 'developmentalpsychology', family: 'ap', glob: 'Dvp', note: 'Chapters 1 and 2 are unlimited.', dir: 'developmentalpsychology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'developmentalpsychology_prefs_v1', cards: 'developmentalpsychology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'DvpFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('developmentalpsychology', 'frq/index.json', d => d),
+  };
+  if (key === 'sociology') return {
+    course: 'sociology', family: 'ap', glob: 'Sgy', note: 'Chapters 1 and 2 are unlimited.', dir: 'sociology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'sociology_prefs_v1', cards: 'sociology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'SgyFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('sociology', 'frq/index.json', d => d),
+  };
+  if (key === 'intropsychology') return {
+    course: 'intropsychology', family: 'ap', glob: 'Ips', note: 'Chapters 1 and 2 are unlimited.', dir: 'intropsychology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'intropsychology_prefs_v1', cards: 'intropsychology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'IpsFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('intropsychology', 'frq/index.json', d => d),
+  };
+  if (key === 'collegecalculus') return {
+    course: 'collegecalculus', family: 'ap', glob: 'Ccl', note: 'Chapters 1 and 2 are unlimited.', dir: 'collegecalculus', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'collegecalculus_prefs_v1', cards: 'collegecalculus_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'CclFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('collegecalculus', 'frq/index.json', d => d),
+  };
+  if (key === 'generalbiology') return {
+    course: 'generalbiology', family: 'ap', glob: 'Gbi', note: 'Chapters 1 and 2 are unlimited.', dir: 'generalbiology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'generalbiology_prefs_v1', cards: 'generalbiology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'GbiFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('generalbiology', 'frq/index.json', d => d),
+  };
+  if (key === 'immunology') return {
+    course: 'immunology', family: 'ap', glob: 'Imm', note: 'Chapters 1 and 2 are unlimited.', dir: 'immunology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'immunology_prefs_v1', cards: 'immunology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'ImmFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('immunology', 'frq/index.json', d => d),
+  };
+  if (key === 'biostatistics') return {
+    course: 'biostatistics', family: 'ap', glob: 'Bst', note: 'Chapters 1 and 2 are unlimited.', dir: 'biostatistics', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'biostatistics_prefs_v1', cards: 'biostatistics_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'BstFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('biostatistics', 'frq/index.json', d => d),
+  };
+  if (key === 'humanphysiology') return {
+    course: 'humanphysiology', family: 'ap', glob: 'Hph', note: 'Chapters 1 and 2 are unlimited.', dir: 'humanphysiology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'humanphysiology_prefs_v1', cards: 'humanphysiology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'HphFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('humanphysiology', 'frq/index.json', d => d),
+  };
+  if (key === 'ecology') return {
+    course: 'ecology', family: 'ap', glob: 'Eco', note: 'Chapters 1 and 2 are unlimited.', dir: 'ecology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'ecology_prefs_v1', cards: 'ecology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'EcoFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('ecology', 'frq/index.json', d => d),
+  };
+  if (key === 'evolution') return {
+    course: 'evolution', family: 'ap', glob: 'Evo', note: 'Chapters 1 and 2 are unlimited.', dir: 'evolution', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'evolution_prefs_v1', cards: 'evolution_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'EvoFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('evolution', 'frq/index.json', d => d),
+  };
+  if (key === 'collegephysics') return {
+    course: 'collegephysics', family: 'ap', glob: 'Cph', note: 'Chapters 1 and 2 are unlimited.', dir: 'collegephysics', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'collegephysics_prefs_v1', cards: 'collegephysics_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'CphFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('collegephysics', 'frq/index.json', d => d),
+  };
+  if (key === 'generalchemistry') return {
+    course: 'generalchemistry', family: 'ap', glob: 'Gch', note: 'Chapters 1 and 2 are unlimited.', dir: 'generalchemistry', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'generalchemistry_prefs_v1', cards: 'generalchemistry_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'GchFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('generalchemistry', 'frq/index.json', d => d),
+  };
+  if (key === 'cellbiology') return {
+    course: 'cellbiology', family: 'ap', glob: 'Cel', note: 'Chapters 1 and 2 are unlimited.', dir: 'cellbiology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'cellbiology_prefs_v1', cards: 'cellbiology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'CelFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('cellbiology', 'frq/index.json', d => d),
+  };
+  if (key === 'microbiology') return {
+    course: 'microbiology', family: 'ap', glob: 'Mbi', note: 'Chapters 1 and 2 are unlimited.', dir: 'microbiology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'microbiology_prefs_v1', cards: 'microbiology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'MbiFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('microbiology', 'frq/index.json', d => d),
+  };
+  if (key === 'biochemistry') return {
+    course: 'biochemistry', family: 'ap', glob: 'Bch', note: 'Chapters 1 and 2 are unlimited.', dir: 'biochemistry', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'biochemistry_prefs_v1', cards: 'biochemistry_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'BchFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('biochemistry', 'frq/index.json', d => d),
+  };
   /* The flashcard domains are the deck's own (nremt/assets/flashcards.json "domains"). */
   if (key === 'nremt') return {
     course: 'nremt', family: 'nremt', explained: 'every option explained', note: 'The study notes stay open.', dir: 'nremt',

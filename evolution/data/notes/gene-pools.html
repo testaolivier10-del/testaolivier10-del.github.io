@@ -1,0 +1,59 @@
+<p>From 1939, R. A. Fisher and E. B. Ford studied a colony of scarlet tiger moths in a marsh near Oxford. One gene there changes the wing pattern, and a moth with no copies, one copy or two copies of the rarer allele can be told apart by eye. In 1939 they caught 184, 37 and 2 of them. In 1946 it was 905, 78 and 3. Was the allele becoming rarer? You cannot tell from the raw counts, because the samples differ in size. You need a frequency.</p>
+
+<h2>Think of a population as a pool of copies</h2>
+<p>Forget the animals for a moment, and picture only the copies of one gene. A diploid population of 223 moths holds 446 copies. All copies of all genes together are the <b>gene pool</b>.</p>
+<ul>
+<li>An <b>allele frequency</b> is the share of the <i>copies</i> that are one allele.</li>
+<li>A <b>genotype frequency</b> is the share of the <i>individuals</i> that have one genotype.</li>
+</ul>
+<figure id="fig-pool" data-fig="gene-pools-snails"><figcaption>Ten snails and their 20 copies. The orange allele has a frequency of 0.3, yet half of the snails carry it.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the moths.</b> Find the frequency of the rarer allele in 1939 and 1946.</p>
+<p><b>1. 1939, copies in the pool:</b> $2 \times (184 + 37 + 2) = 446$.</p>
+<p><b>2. Copies of the rarer allele:</b> each heterozygote has one and each homozygote two. $37 + 2 \times 2 = 41$.</p>
+<p><b>3. Divide:</b> $\frac{41}{446} = 0.092$.</p>
+<p><b>4. 1946:</b> $\frac{78 + 2 \times 3}{2 \times 986} = \frac{84}{1972} = 0.043$.</p>
+<p>The frequency fell by more than half in seven years, one generation a year. That is evolution, measured.</p>
+</div>
+<p>In symbols, with two alleles and $n$ individuals:</p>
+<p>$$p = \frac{2 n_{AA} + n_{Aa}}{2n} \qquad q = 1 - p$$</p>
+<p>This is counting. It makes no assumption about mating or selection.</p>
+
+<h2>More than two alleles</h2>
+<p>Nothing changes. For each allele, take its homozygotes twice and every heterozygote that contains it once. Divide by $2n$. The frequencies of all the alleles must add to 1, which is a free check on your work.</p>
+
+<h2>Genes on sex chromosomes</h2>
+<p>If females are XX and males XY, a gene on the X has two copies in a female and one in a male. The bottom of the fraction is no longer $2n$. In birds and butterflies it is the other way round: males are ZZ, and females have one Z.</p>
+<div class="worked">
+<p><b>Worked problem: a gene on the X.</b> A sample of a cricket has 30 females (12 <i>VV</i>, 12 <i>Vv</i>, 6 <i>vv</i>) and 50 males (20 <i>V</i>, 30 <i>v</i>). Find the frequency of <i>V</i>.</p>
+<p><b>1. Copies in the pool:</b> $2 \times 30 + 50 = 110$.</p>
+<p><b>2. Copies of</b> <i>V</i>: $2 \times 12 + 12 + 20 = 56$.</p>
+<p><b>3. Divide:</b> $\frac{56}{110} = 0.51$.</p>
+<p><b>4. By sex:</b> females $\frac{36}{60} = 0.60$, males $\frac{20}{50} = 0.40$. The total is a weighted average of the two: $\frac{60 \times 0.60 + 50 \times 0.40}{110} = 0.51$.</p>
+</div>
+<p>The same weighting works for any groups you want to join, such as two ponds. Weight each group by the number of copies it adds.</p>
+
+<h2>Is the change real?</h2>
+<p>You catch a sample, not the population. By chance alone, two samples from an unchanged population will give different numbers. This is <b>sampling error</b>. Its usual size is the standard error:</p>
+<p>$$SE = \sqrt{\frac{p(1-p)}{2n}}$$</p>
+<p>The true value usually lies within about two standard errors of the estimate. For the moths in 1939, $SE = \sqrt{\frac{0.092 \times 0.908}{446}} = 0.014$. In 1946 it is 0.005. The drop, 0.049, is over three times the combined error, so it is very unlikely to be a sampling accident.</p>
+<p>That still does not name the cause. Fisher and Ford argued that selection, varying from year to year, was at work. Sewall Wright answered that chance changes in a small colony could explain much of it. Later analyses found room for both.</p>
+
+<h2>When you cannot count</h2>
+<p>If the heterozygote looks just like one homozygote, you see two groups, not three. The recessive group shows two copies of the recessive allele each. The other group hides an unknown number. Counting fails. You then need either DNA data or an assumption that links alleles to genotypes. The next topic supplies one.</p>
+<table class="compare">
+<thead><tr><th></th><th>Allele frequency</th><th>Genotype frequency</th></tr></thead>
+<tbody>
+<tr><th>Share of</th><td>Gene copies</td><td>Individuals</td></tr>
+<tr><th>Bottom of the fraction</th><td>$2n$ for an ordinary gene</td><td>$n$</td></tr>
+<tr><th>Changes when</th><td>The population evolves at that gene</td><td>Mating patterns change, or the population evolves</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting carriers.</b> The share of animals with an allele is not the allele frequency.</li>
+<li><b>Using $n$ in place of</b> $2n$. If your answer comes out above 1, this is usually why.</li>
+<li><b>Averaging groups without weights.</b> A sample of 10 should not count as much as a sample of 500.</li>
+<li><b>Calling an allele dominant because it is common.</b> Dominance is about how a genotype looks. Frequency is about how many copies there are.</li>
+</ul>

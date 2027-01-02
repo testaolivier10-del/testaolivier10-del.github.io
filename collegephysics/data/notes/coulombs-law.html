@@ -1,0 +1,60 @@
+<p>Put two charged beads on a track and measure the push between them. At 3 cm it is 240 μN. At 6 cm it is 60 μN, a quarter as much. At 9 cm it is 27 μN, a ninth. The French engineer Charles-Augustin de Coulomb found this pattern in 1785 with a fine twisted wire that acted as a balance.</p>
+
+<h2>The law</h2>
+<p>For two charges $q_1$ and $q_2$ a distance <i>r</i> apart, <b>Coulomb's law</b> gives the size of the force on each:</p>
+<p>$$F = \frac{k|q_1 q_2|}{r^2}$$</p>
+<p>The <b>Coulomb constant</b> is $k = 8.99 \times 10^9$ N·m²/C². Charges must be in coulombs and distances in meters. The bars mean "drop the sign", because the equation gives only a size.</p>
+<p>The direction comes from a sketch. The force lies on the line through the two charges. Like charges push apart, and unlike charges pull together.</p>
+<figure id="fig-distance" data-fig="coulombs-law-distance"><figcaption>Arrows drawn to scale. Three times as far means one ninth of the force.</figcaption></figure>
+<p>The law is exact for <b>point charges</b>, objects much smaller than the distance between them. It also works for spheres with charge spread evenly over them, if <i>r</i> is measured between centers.</p>
+<div class="worked">
+<p><b>Worked problem: two ions.</b> A Zn<sup>2+</sup> ion and a Cl<sup>−</sup> ion are 0.23 nm apart. How large is the force on each?</p>
+<p><b>1. Charges.</b> $q_1 = 2e = 3.20 \times 10^{-19}\ \text{C}$ and $|q_2| = e = 1.60 \times 10^{-19}\ \text{C}$.</p>
+<p><b>2. Distance.</b> $r = 0.23 \times 10^{-9}\ \text{m}$, so $r^2 = 5.29 \times 10^{-20}\ \text{m}^2$.</p>
+<p><b>3. Force.</b> $F = \frac{(8.99 \times 10^9\ \text{N·m²/C²})(3.20 \times 10^{-19}\ \text{C})(1.60 \times 10^{-19}\ \text{C})}{5.29 \times 10^{-20}\ \text{m}^2} = 8.7 \times 10^{-9}\ \text{N}$.</p>
+<p><b>4. Direction.</b> Unlike charges attract. Each ion feels 8.7 nN toward the other, although one charge is twice the other.</p>
+</div>
+
+<h2>Compare it with gravity</h2>
+<table class="compare">
+<thead><tr><th></th><th>Gravity</th><th>Electric force</th></tr></thead>
+<tbody>
+<tr><th>Equation</th><td>$\frac{Gm_1 m_2}{r^2}$</td><td>$\frac{k|q_1 q_2|}{r^2}$</td></tr>
+<tr><th>Acts between</th><td>Masses</td><td>Charges</td></tr>
+<tr><th>Direction</th><td>Attracts</td><td>Attracts or repels</td></tr>
+<tr><th>Twice as far</th><td>One quarter</td><td>One quarter</td></tr>
+<tr><th>Between two protons</th><td>Weaker by a factor of about 10<sup>36</sup></td><td>Far stronger</td></tr>
+</tbody>
+</table>
+<p>Then why do you notice gravity and not electric forces? Big objects are almost exactly neutral, so their electric pushes and pulls cancel. Mass has no negative kind, so gravity never cancels.</p>
+
+<p>The constant also shows how large a coulomb is. Two charges of 1 C placed 1 m apart would push on each other with 9 × 10<sup>9</sup> N, about the weight of 900,000 tonnes. You never meet such a pair. Real static charges are microcoulombs or less, so expect forces of newtons at most, and often micronewtons.</p>
+
+<h2>More than two charges</h2>
+<p>Each pair of charges acts as if the others were not there. So take one force at a time, then add them as vectors. This is <b>superposition</b>.</p>
+<ol>
+<li>Draw the charge you care about, with one arrow for each other charge.</li>
+<li>Use Coulomb's law for the size of each arrow.</li>
+<li>Add along a line with signs, or by components in two dimensions.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a charge between two others.</b> On the <i>x</i> axis there is +6.0 nC at 0, −2.0 nC at 4.0 cm and +9.0 nC at 10.0 cm. What is the net force on the −2.0 nC charge? Right is positive.</p>
+<p><b>1. From the +6.0 nC charge</b> (4.0 cm away, to the left). Unlike charges attract, so it pulls left:</p>
+<p>$$F_1 = \frac{(8.99 \times 10^9)(6.0 \times 10^{-9})(2.0 \times 10^{-9})}{(0.040)^2} = 6.7 \times 10^{-5}\ \text{N}$$</p>
+<p><b>2. From the +9.0 nC charge</b> (6.0 cm away, to the right). It pulls right:</p>
+<p>$$F_2 = \frac{(8.99 \times 10^9)(9.0 \times 10^{-9})(2.0 \times 10^{-9})}{(0.060)^2} = 4.5 \times 10^{-5}\ \text{N}$$</p>
+<p><b>3. Add with signs.</b> $-6.7 \times 10^{-5}\ \text{N} + 4.5 \times 10^{-5}\ \text{N} = -2.2 \times 10^{-5}\ \text{N}$.</p>
+<p><b>4. Read it.</b> The net force is 22 μN to the left. The smaller charge wins, because it is closer.</p>
+</div>
+
+<h2>Think in ratios</h2>
+<p>Many questions need no constant at all. Write how many times each quantity changes, then follow the equation. Halve one charge: × 1/2. Halve the distance: × 4. Both together: × 2.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting signs into the equation and also into the sketch.</b> Use sizes in the equation and let the sketch give the direction.</li>
+<li><b>Forgetting to square <i>r</i></b>, or squaring it in centimeters.</li>
+<li><b>Thinking that a charge in the middle blocks the others.</b> Every charge acts, whatever lies between.</li>
+<li><b>Adding sizes at right angles.</b> Use components or the Pythagorean theorem.</li>
+<li><b>Using the wrong distance.</b> Measure it between the two charges in the pair, not from the origin.</li>
+</ul>

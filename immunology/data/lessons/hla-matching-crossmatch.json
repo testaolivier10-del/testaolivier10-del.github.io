@@ -1,0 +1,72 @@
+{
+ "topic": "hla-matching-crossmatch",
+ "hook": "A kidney from a stranger is on ice in a car. It will keep for a day, a little longer if things go well. A computer has already ruled out most of the people who need it. Two questions did most of the work: do the blood groups fit, and does the patient have antibodies against this donor?",
+ "prereq": [
+  {
+   "q": "What can antibodies made before a transplant do?",
+   "options": [
+    "Destroy the graft within hours",
+    "Protect the graft from T cells",
+    "Change the HLA types of the graft"
+   ],
+   "correct": 0,
+   "why": "This is hyperacute rejection.",
+   "review": "graft-rejection"
+  },
+  {
+   "q": "What is an HLA haplotype?",
+   "options": [
+    "The set of HLA alleles on one chromosome",
+    "The number of HLA genes in a cell",
+    "An antibody against HLA"
+   ],
+   "correct": 0,
+   "why": "It is usually passed on as a block.",
+   "review": "hla-genetics"
+  }
+ ],
+ "figure": {
+  "figure": "hla-matching-count",
+  "caption": "Red boxes are what the recipient has not met as self."
+ },
+ "chain": [
+  {
+   "cause": "Blood groups are compared",
+   "effect": "pairs that would lead to hyperacute rejection are ruled out"
+  },
+  {
+   "cause": "Serum of the patient is tested against HLA of the donor",
+   "effect": "a positive crossmatch usually stops the transplant"
+  },
+  {
+   "cause": "HLA types are counted",
+   "effect": "fewer mismatches mean a weaker T cell attack and fewer new antibodies"
+  },
+  {
+   "cause": "Partners who do not fit are exchanged between pairs",
+   "effect": "more patients get a kidney from a living donor"
+  }
+ ],
+ "ideas": [
+  "<b>Mismatch:</b> what the donor has and the recipient lacks.",
+  "<b>Crossmatch:</b> patient serum plus donor cells. Positive means stop.",
+  "<b>Panel reactive antibody:</b> the share of donors who are ruled out.",
+  "A mismatch makes a transplant harder. An antibody can make it impossible.",
+  "<b>Paired donation:</b> swap donors so that each arrow fits."
+ ],
+ "misconception": {
+  "wrong": "A negative crossmatch means that donor and recipient match.",
+  "right": "It means that no antibody against the donor was found now. They may still differ at all HLA genes, and T cells can attack later."
+ },
+ "check": [
+  "imm-hla-matching-crossmatch-1",
+  "imm-hla-matching-crossmatch-2",
+  "imm-hla-matching-crossmatch-3",
+  "imm-hla-matching-crossmatch-6",
+  "imm-hla-matching-crossmatch-8",
+  "imm-hla-matching-crossmatch-10",
+  "imm-hla-matching-crossmatch-13",
+  "imm-hla-matching-crossmatch-16"
+ ],
+ "summary": "Before an organ transplant three things are compared: blood groups, antibodies and HLA types. A crossmatch mixes serum of the recipient with cells of the donor to find antibodies. The panel reactive antibody value tells how many donors are ruled out. HLA mismatches are counted as types that the donor has and the recipient lacks. Paired donation helps people whose partner does not fit."
+}

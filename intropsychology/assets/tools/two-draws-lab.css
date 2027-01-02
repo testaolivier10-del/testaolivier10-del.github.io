@@ -1,0 +1,53 @@
+/* Two Draws Lab (intropsychology/assets/tools/two-draws-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: green the front door, pink the inner door, violet the gap that is found. */
+.td-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .td-stage{flex:1;}
+.td-stage [hidden]{display:none !important;}
+.td-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#DCCCB0;font-family:var(--font-ui);}
+.td-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.td-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the row above the picture, and the switches at the doors: they stand on the picture and keep its colors */
+.td-row{display:flex;flex-wrap:wrap;gap:8px;flex:none;}
+.td-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 17px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;} .td-b:hover{border-color:var(--cink);} .td-b:focus-visible,.td-sb:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .td-b .tk2-i{width:18px;height:18px;}
+.td-seg{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--line);} .td-sb{min-height:40px;min-width:44px;padding:0 16px;margin:0;border:0;border-radius:999px;background:transparent;color:var(--ink);font:900 15px/1.05 var(--font-ui);cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s;} .td-sb[aria-checked="true"]{background:var(--white);color:var(--cink);box-shadow:0 1px 4px rgba(10,20,40,.25);}
+.td-key{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto;font:800 14px var(--font-ui);color:var(--ink);} .td-key i{width:92px;height:12px;border-radius:6px;border:1px solid rgba(20,20,30,.45);}
+.td-door{position:absolute;display:flex;align-items:center;gap:10px;pointer-events:auto;box-sizing:border-box;color:#1B2230;} .td-dq{font:900 16px/1.15 var(--font-ui);} .td-door.is-front{--d:#0B6A5E;} .td-door.is-inner{--d:#A3206B;} .td-dq{color:var(--d);}
+.td-door .td-seg{background:#C9B695;} .td-door .td-sb{color:#2A2216;} .td-door .td-sb[aria-checked="true"]{background:var(--d);color:#fff;} .td-door .td-sb:focus-visible{outline-color:#0B1B33;}
+.td-signs{position:absolute;z-index:2;display:flex;gap:8px;padding:9px;box-sizing:border-box;background:linear-gradient(#EADFCB,#DCCBAE);}
+.td-sign{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 11px;border:2.5px solid #8A6A3C;border-radius:12px;background:#FFFBF0;color:#1B2230;transition:background .35s,border-color .35s;} .td-sign b{font:900 15px/1.2 var(--font-ui);} .td-sign em{font:800 13px/1.2 var(--font-ui);font-style:normal;color:#5A4A2E;}
+.td-sign[data-v="yes"]{background:#E3F4E1;border-color:#2C7A3F;} .td-sign[data-v="yes"] em{color:#1E6330;} .td-sign[data-v="no"]{background:#F6E3DE;border-color:#A8402A;} .td-sign[data-v="no"] em{color:#8A2A17;}
+.td-why{flex:none;min-height:43px;} .td-why .is-found{--cz-ink:#5B2A86;} .td-why .is-who{--cz-ink:#0B6A5E;} .td-why .is-where{--cz-ink:#A3206B;}
+:root[data-theme="dark"] .td-why .is-found{--cz-ink:#DCC3F2;} :root[data-theme="dark"] .td-why .is-who{--cz-ink:#8FDCCB;} :root[data-theme="dark"] .td-why .is-where{--cz-ink:#FFA9D3;}
+/* Test yourself */
+.td-num{display:flex;flex-direction:column;gap:5px;} .td-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.td-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.td-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.td-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .td-num.is-no input{border-color:var(--bad);} .td-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.td-sg{min-height:46px;padding:0 13px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer;} .td-sg:hover{background:var(--ctint);} .td-sg:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .td-sg[hidden]{display:none;}
+.td-q,.td-form,.td-msg,.td-act{display:flex;flex-direction:column;gap:12px;}
+.td-msg:empty,.td-act:empty,.td-sol:empty,.td-q:empty,.td-below:empty{display:none;}
+.td-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.td-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.td-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.td-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.td-op:hover{border-color:var(--cink);} .td-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .td-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.td-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .td-op input{color-scheme:dark;}
+.td-op.is-no{border-color:var(--bad);} .td-op.is-ok{border-color:var(--good);} .td-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.td-below .tk2-ok-t{margin-top:4px;} .td-below .td-msg:has(.tk2-ok-t) ~ .td-form .td-ops{display:none;}
+.td-check{align-self:flex-start;min-width:130px;} .td-check[hidden]{display:none;}
+.td-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .td-msg .tk2-ok-t{margin:0;}
+.td-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.td-act .tk2-btn{align-self:stretch;} .td-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.td-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.td-ref p{margin:0 0 10px;} .td-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .td-scene{min-height:480px;} }
+@media (max-width:999px) and (min-width:641px){ .td-key{flex:1 1 100%;order:3;} .td-size{margin-right:auto;} .td-b{padding:0 12px;font-size:14px;} .td-size .td-sb{padding:0 12px;font-size:14px;} }
+@media (max-width:1279px) and (min-width:620px){ .td-door{gap:7px;} .td-dq{font-size:14px;} .td-door .td-sb{padding:0 11px;font-size:14px;} .td-sign b{font-size:14px;} .td-sign em{font-size:12.5px;} }
+@media (max-width:640px){
+  .td-scene{border-radius:14px;min-height:0;} .td-row{gap:6px;} .td-size{flex:1 1 100%;} .td-size .td-sb{flex:1;} .td-key{flex:1 1 100%;font-size:13.5px;} .td-b{flex:1 1 0;padding:0 8px;font-size:14px;} .td-door{flex-direction:column;align-items:stretch;gap:2px;} .td-dq{font-size:13.5px;} .td-door .td-seg{display:flex;padding:2px;} .td-door .td-sb{flex:1;font-size:14px;min-height:36px;}
+  .td-signs{gap:6px;padding:5px 6px 6px;} .td-sign{padding:3px 8px;gap:2px;border-radius:10px;border-width:2px;} .td-sign b{font-size:13px;} .td-sign em{font-size:12px;}
+}
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+@media (max-width:379px){ .td-sign b{font-size:12px;} .td-sign em{font-size:11.5px;} }

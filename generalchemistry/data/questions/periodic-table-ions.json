@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "periodic-table-ions-s1": {
+   "kind": "visual",
+   "title": "Five places on the table",
+   "text": "The outline shows the periodic table with five elements marked by letters. The letters are not their symbols.",
+   "invented": true,
+   "figure": "periodic-table-ions-places"
+  },
+  "periodic-table-ions-s2": {
+   "kind": "quantitative",
+   "title": "Counting particles",
+   "text": "Five particles are described by what they contain.",
+   "invented": true,
+   "table": {
+    "caption": "Five particles (invented data for practice)",
+    "cols": [
+     "Particle",
+     "Protons",
+     "Neutrons",
+     "Electrons"
+    ],
+    "rows": [
+     [
+      "1",
+      "20",
+      "20",
+      "18"
+     ],
+     [
+      "2",
+      "16",
+      "18",
+      "18"
+     ],
+     [
+      "3",
+      "18",
+      "22",
+      "18"
+     ],
+     [
+      "4",
+      "20",
+      "24",
+      "20"
+     ],
+     [
+      "5",
+      "26",
+      "30",
+      "23"
+     ]
+    ]
+   }
+  },
+  "periodic-table-ions-s3": {
+   "kind": "quantitative",
+   "title": "Balancing the charge in mineral water",
+   "text": "A model of mineral water lists how many of each ion there are in a tiny sample. The water as a whole has no charge.",
+   "invented": true,
+   "table": {
+    "caption": "Ions in the sample (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup>",
+      "50"
+     ],
+     [
+      "Ca<sup>2+</sup>",
+      "20"
+     ],
+     [
+      "Mg<sup>2+</sup>",
+      "10"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "70"
+     ],
+     [
+      "One other anion",
+      "not counted"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-periodic-table-ions-1",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a neutral atom become a cation?",
+   "options": [
+    "It gains one or more protons",
+    "It gains one or more electrons",
+    "It loses one or more neutrons",
+    "It loses one or more electrons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chemistry moves electrons. The nucleus is left alone.",
+    "options": [
+     "Protons stay in the nucleus in chemical reactions. Changing them would change the element.",
+     "That adds negative charge and makes an anion.",
+     "Neutrons have no charge, so the atom would stay neutral.",
+     "Right: with fewer electrons than protons, the charge is positive."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-2",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which marked element is a halogen?",
+   "stimulus": "periodic-table-ions-s1",
+   "options": [
+    "X",
+    "T",
+    "Z",
+    "R"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Halogens are group 17: fluorine, chlorine, bromine, iodine.",
+    "options": [
+     "X is in group 2, with the alkaline earth metals.",
+     "Right: T is in group 17, one column in from the right edge.",
+     "Z is in group 18, a noble gas.",
+     "R is in the middle block, a transition metal."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-3",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ions do Q and X most likely form?",
+   "stimulus": "periodic-table-ions-s1",
+   "options": [
+    "Q<sup>+</sup> and X<sup>2+</sup>",
+    "Q<sup>−</sup> and X<sup>2−</sup>",
+    "Q<sup>2+</sup> and X<sup>+</sup>",
+    "Q<sup>+</sup> and X<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On the left side, charge = group number.",
+    "options": [
+     "Right: group 1 loses one electron, and group 2 loses two.",
+     "Metals at the left of the table lose electrons, so the charges are positive.",
+     "The charge matches the group number: 1 for Q and 2 for X.",
+     "X is one column to the right and has one more electron to lose."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-4",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about Z is best supported by its place?",
+   "stimulus": "periodic-table-ions-s1",
+   "options": [
+    "It forms an ion with a charge of 8−",
+    "It is a shiny solid that conducts electricity",
+    "It is a gas that takes part in very few reactions",
+    "It behaves much like T, its neighbor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look up and down a column for relatives, not left and right.",
+    "options": [
+     "Elements in its column hardly form ions at all.",
+     "That describes a metal, and Z is at the far right.",
+     "Right: group 18 holds the noble gases.",
+     "T is a halogen and very reactive. Similar elements stand in columns, not in rows."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-5",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the charge of particle 5? Type it with its sign, such as -2.",
+   "stimulus": "periodic-table-ions-s2",
+   "why": {
+    "correct": "$26 - 23 = +3$. It is an iron ion, Fe<sup>3+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      26,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "Protons are positive. More protons than electrons gives a positive charge."
+     },
+     {
+      "value": 23,
+      "why": "That is the number of electrons. Compare it with the protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-6",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two particles are isotopes of the same element?",
+   "stimulus": "periodic-table-ions-s2",
+   "options": [
+    "Particles 2 and 3",
+    "Particles 1 and 3",
+    "Particles 1 and 2",
+    "Particles 1 and 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Protons name the element. Isotopes can be compared whether or not they carry a charge.",
+    "options": [
+     "They have the same number of electrons, but 16 and 18 protons.",
+     "They have different numbers of protons, 20 and 18.",
+     "They have different numbers of protons, 20 and 16.",
+     "Right: both have 20 protons, with 20 and 24 neutrons. Only one of them is an ion."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-7",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement is true of particles 1, 2 and 3?",
+   "stimulus": "periodic-table-ions-s2",
+   "options": [
+    "They have the same mass number",
+    "They are three ions of one element",
+    "They have the same number of electrons",
+    "They have the same charge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many main-group ions end up with as many electrons as the nearest noble gas. Here it is argon.",
+    "options": [
+     "The mass numbers are 40, 34 and 40.",
+     "Their protons differ, so they are three elements. Particle 3 is neutral.",
+     "Right: 18 each. Calcium lost two, sulfur gained two, and argon is a neutral atom.",
+     "The charges are 2+, 2− and 0."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-8",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total positive charge in the sample?",
+   "stimulus": "periodic-table-ions-s3",
+   "why": {
+    "correct": "$50(1) + 20(2) + 10(2) = 110$"
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      50,
+      40,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That counts the ions. Each calcium and magnesium ion carries two charges."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-9",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the other anion has a charge of 1−, how many of them must there be?",
+   "stimulus": "periodic-table-ions-s3",
+   "why": {
+    "correct": "The charges must cancel: $110 - 70 = 40$ negative charges are still needed, so 40 ions with a charge of 1−."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      110,
+      70
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "You balanced the number of ions, 80 against 70. Balance the charges."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-10",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the other anion had a charge of 2− instead, how many would there be?",
+   "stimulus": "periodic-table-ions-s3",
+   "why": {
+    "correct": "Each brings two negative charges: $\\frac{40}{2} = 20$ ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "Fewer ions are needed when each carries more charge. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-11",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many electrons does a bromide ion, Br<sup>−</sup>, have? Bromine has atomic number 35.",
+   "why": {
+    "correct": "A neutral bromine atom has 35 electrons. The charge 1− means one extra: 36."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      35,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "A negative charge means that electrons were added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-12",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ion with a charge of 3+ has 28 electrons. What is its atomic number?",
+   "why": {
+    "correct": "It lost 3 electrons, so the neutral atom had $28 + 3 = 31$. That equals the protons: element 31, gallium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      28,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "A 3+ ion has 3 more protons than electrons. Add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-13",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these elements are found in nature as molecules of two atoms? Select all that apply.",
+   "options": [
+    "Nitrogen",
+    "Helium",
+    "Iron",
+    "Bromine",
+    "Argon"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The seven are H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>.",
+    "options": [
+     "Right: N<sub>2</sub>, most of the air.",
+     "Noble gases exist as single atoms.",
+     "A piece of iron is a solid array of atoms, not separate pairs.",
+     "Right: Br<sub>2</sub>, a red-brown liquid.",
+     "Another noble gas, made of single atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-14",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Selenium, Se, is in group 16. Complete the prediction.",
+   "why": {
+    "correct": "Charge for nonmetals: group number minus 18. For group 16 that is 2−."
+   },
+   "specific": {
+    "frame": "A selenium atom will ___ electrons, forming ___. The ion has the same number of electrons as ___.",
+    "slots": {
+     "a": {
+      "label": "Change",
+      "options": [
+       "gain 2",
+       "lose 2",
+       "gain 6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Selenium is a nonmetal, two columns from the noble gases. Gaining 2 is the short way.",
+       "2": "6 is how many it would have to lose to go the long way. It needs only 2 more."
+      }
+     },
+     "b": {
+      "label": "Ion",
+      "options": [
+       "Se<sup>2−</sup>",
+       "Se<sup>2+</sup>",
+       "Se<sup>6−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Electrons are negative, so gaining them makes the charge negative.",
+       "2": "The charge equals the number of electrons gained, which is 2."
+      }
+     },
+     "c": {
+      "label": "Same as",
+      "options": [
+       "krypton",
+       "argon",
+       "sulfur"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Argon has 18 electrons. Selenium already has 34.",
+       "2": "Sulfur is in the same group, but it has only 16 electrons."
+      }
+     }
+    },
+    "model": "A selenium atom will gain 2 electrons, forming Se<sup>2−</sup>. The ion has the same number of electrons as krypton."
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-15",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An element is a dull solid. It conducts electricity a little, better when it is warm, and it shatters when struck. Where on the table would you look?",
+   "options": [
+    "In group 1, among the alkali metals",
+    "Along the border between metals and nonmetals",
+    "In group 18, among the noble gases",
+    "In the middle block, among the transition metals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Metalloids are not simply \"half metal\". Their weak, temperature-dependent conduction is what makes computer chips possible.",
+    "options": [
+     "Those are soft, shiny metals that conduct very well.",
+     "Right: in-between properties point to a metalloid, such as silicon or germanium.",
+     "Those are gases at room temperature.",
+     "Those conduct well, and they bend or dent when struck."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-16",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1871 Mendeleev left a gap below silicon and predicted an element with an atomic mass near 72. Germanium was found in 1886, and its atomic mass is 72.63. What made the prediction possible?",
+   "options": [
+    "Properties repeat in a regular way down the columns",
+    "He already knew the number of protons in each atom",
+    "He had seen a small sample of the element",
+    "He assumed that elements in a row are alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pattern that predicts something new is worth far more than one that only sorts what is known.",
+    "options": [
+     "Right: he could judge the missing element from its neighbors.",
+     "Protons were not known in 1871. He ordered elements mainly by mass.",
+     "It was unknown. That is why the match was so convincing.",
+     "Neighbors in a row can be very different. Columns hold the relatives."
+    ]
+   }
+  },
+  {
+   "id": "gch-periodic-table-ions-17",
+   "unit": "atoms-molecules-ions",
+   "topic": "periodic-table-ions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aluminum ions, Al<sup>3+</sup>, each have 10 electrons. A speck of a salt has 4.0 × 10<sup>18</sup> of them. How many electrons did the aluminum atoms give away in all? You may type it as 1.2e20.",
+   "why": {
+    "correct": "Each atom lost 3 electrons: $3 \\times 4.0 \\times 10^{18} = 1.2 \\times 10^{19}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      4e+18
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        4e+18
+       ]
+      },
+      "why": "10 is the number that each ion still has. The charge 3+ tells you how many left."
+     }
+    ]
+   }
+  }
+ ]
+}

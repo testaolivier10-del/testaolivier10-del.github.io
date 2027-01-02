@@ -1,0 +1,308 @@
+{
+ "id": "frq-simpson-mantel-haenszel-pond-dogs",
+ "type": "problem",
+ "points": 10,
+ "title": "Pond water and a gut parasite",
+ "units": [
+  "categorical-tests"
+ ],
+ "topics": [
+  "simpson-mantel-haenszel",
+  "odds-odds-ratio",
+  "confounding-cause"
+ ],
+ "practices": [
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A gut parasite in 400 dogs",
+  "invented": true,
+  "text": "A vet tests 400 dogs for a gut parasite and asks the owners whether the dog drinks from ponds. The vet looks at town dogs and farm dogs separately. For the Mantel-Haenszel test, software gives chi-square = 7.38 with 1 degree of freedom, p = 0.007.",
+  "table": {
+   "caption": "Parasite tests by home and drinking (invented data for practice)",
+   "cols": [
+    "Home",
+    "Drinks from ponds",
+    "Parasite",
+    "No parasite",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Town",
+     "Yes",
+     "12",
+     "48",
+     "60"
+    ],
+    [
+     "Town",
+     "No",
+     "14",
+     "126",
+     "140"
+    ],
+    [
+     "Farm",
+     "Yes",
+     "63",
+     "77",
+     "140"
+    ],
+    [
+     "Farm",
+     "No",
+     "18",
+     "42",
+     "60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Lump the two homes together. Find the crude odds ratio for the parasite, pond drinkers against the others.",
+   "rubric": [
+    {
+     "point": "The lumped table has 75 and 125 for pond drinkers, 32 and 168 for the others.",
+     "accept": [
+      "the four sums, in any layout"
+     ]
+    },
+    {
+     "point": "The crude odds ratio is about 3.15.",
+     "accept": [
+      "3.1 to 3.2"
+     ]
+    }
+   ],
+   "sample": "Pond drinkers: 12 + 63 = 75 with the parasite and 48 + 77 = 125 without. Others: 14 + 18 = 32 with and 126 + 42 = 168 without. $\\frac{75 \\times 168}{125 \\times 32} = 3.15$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "oddsRatio",
+      "args": [
+       75,
+       125,
+       32,
+       168
+      ]
+     },
+     "prob": false,
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "riskRatio",
+        "args": [
+         75,
+         125,
+         32,
+         168
+        ]
+       },
+       "why": "That is the risk ratio. The question asks for odds."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the odds ratio for town dogs and for farm dogs.",
+   "rubric": [
+    {
+     "point": "Town: 2.25.",
+     "accept": [
+      "2.2 to 2.3"
+     ]
+    },
+    {
+     "point": "Farm: about 1.91.",
+     "accept": [
+      "1.9"
+     ]
+    }
+   ],
+   "sample": "Town: $\\frac{12 \\times 126}{48 \\times 14} = 2.25$. Farm: $\\frac{63 \\times 42}{77 \\times 18} = 1.91$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "oddsRatio",
+      "args": [
+       63,
+       77,
+       18,
+       42
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "riskRatio",
+        "args": [
+         63,
+         77,
+         18,
+         42
+        ]
+       },
+       "why": "That is the risk ratio for farm dogs. Use the cross product."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the Mantel-Haenszel odds ratio.",
+   "rubric": [
+    {
+     "point": "The sums are 20.79 on top and 10.29 below (or the products are divided by 200 in each stratum).",
+     "accept": [
+      "(12 × 126 + 63 × 42)/200 over (48 × 14 + 77 × 18)/200"
+     ]
+    },
+    {
+     "point": "The Mantel-Haenszel odds ratio is about 2.02.",
+     "accept": [
+      "2.0"
+     ]
+    }
+   ],
+   "sample": "Both strata have 200 dogs. Top: $\\frac{12 \\times 126}{200} + \\frac{63 \\times 42}{200} = 7.56 + 13.23 = 20.79$. Below: $\\frac{48 \\times 14}{200} + \\frac{77 \\times 18}{200} = 3.36 + 6.93 = 10.29$. The ratio is 2.02.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             12,
+             126
+            ]
+           },
+           200
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             63,
+             42
+            ]
+           },
+           200
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             48,
+             14
+            ]
+           },
+           200
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             77,
+             18
+            ]
+           },
+           200
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "oddsRatio",
+        "args": [
+         75,
+         125,
+         32,
+         168
+        ]
+       },
+       "why": "That is the crude odds ratio. Keep the homes apart and add up within them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 4,
+   "prompt": "Explain why the crude value is larger than the Mantel-Haenszel value. Then state a conclusion, with one thing that the study does not show.",
+   "rubric": [
+    {
+     "point": "Farm dogs drink from ponds more often: 140 of 200, against 60 of 200 town dogs.",
+     "accept": [
+      "home is linked to pond drinking"
+     ]
+    },
+    {
+     "point": "Farm dogs have the parasite more often: 81 of 200, against 26 of 200.",
+     "accept": [
+      "home is linked to the parasite",
+      "even without ponds, 30% against 10%"
+     ]
+    },
+    {
+     "point": "With home held constant, pond drinking goes with about twice the odds of the parasite, and p = 0.007 speaks against chance.",
+     "accept": [
+      "reject the null hypothesis of an odds ratio of 1 within homes"
+     ]
+    },
+    {
+     "point": "It does not show that ponds are the cause, because nobody assigned dogs to drink from them.",
+     "accept": [
+      "other differences, such as eating raw meat or roaming, may remain",
+      "the owners may remember wrongly"
+     ]
+    }
+   ],
+   "sample": "Home is a confounder. Farm dogs drink from ponds more often (70% against 30%), and they carry the parasite more often anyway (30% against 10% among dogs that do not drink from ponds). The crude odds ratio of 3.15 mixes the effect of the farm with that of the pond. With home held constant, dogs that drink from ponds have about twice the odds of the parasite, and with p = 0.007 chance is a poor explanation. The study does not show that pond water is the cause. Dogs that drink from ponds may also roam more or eat more raw meat."
+  }
+ ]
+}

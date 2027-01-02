@@ -97,13 +97,13 @@ FIGURES.push({
     ];
     rows.forEach(([f, name, note, cls], i) => {
       const y = 56 + i * 66;
-      s += panel(20, y - 17, 104, 34, i === 0 ? {} : { kind: 'hi' });
-      s += text(72, y + 5, f, { cls: 'fg-lbl' });
-      s += text(140, y - 2, name, { cls: 'fg-lbl', anchor: 'start' });
-      s += text(140, y + 15, note, { cls, anchor: 'start' });
+      s += panel(12, y - 17, 104, 34, i === 0 ? {} : { kind: 'hi' });
+      s += text(64, y + 5, f, { cls: 'fg-lbl' });
+      s += text(130, y - 2, name, { cls: 'fg-lbl', anchor: 'start' });
+      s += text(130, y + 15, note, { cls, anchor: 'start' });
       if (i < rows.length - 1) {
-        s += arrow(P(72, y + 19), P(72, y + 47));
-        s += tag(84, y + 37, '+ R–Br', { anchor: 'start' });
+        s += arrow(P(64, y + 19), P(64, y + 47));
+        s += tag(76, y + 37, '+ R–Br', { anchor: 'start' });
       }
     });
     s += text(170, 364, 'all five end up in the same flask', { cls: 'fg-tag-warn' });

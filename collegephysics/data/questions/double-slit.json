@@ -1,0 +1,942 @@
+{
+ "stimuli": {
+  "double-slit-s1": {
+   "kind": "quantitative",
+   "title": "How far apart are the slits?",
+   "text": "A student sends the light of a red laser, 633 nm, through two slits and measures bright fringes on a wall 2.80 m away. The central fringe is at 0.",
+   "invented": true,
+   "table": {
+    "caption": "Positions of three bright fringes (invented data for practice)",
+    "cols": [
+     "Order <i>m</i>",
+     "Distance from the center (mm)"
+    ],
+    "rows": [
+     [
+      "2",
+      "7.1"
+     ],
+     [
+      "5",
+      "17.7"
+     ],
+     [
+      "10",
+      "35.4"
+     ]
+    ]
+   }
+  },
+  "double-slit-s2": {
+   "kind": "quantitative",
+   "title": "Microwaves through two gaps",
+   "text": "A lab demonstration uses microwaves with a wavelength of 3.20 cm and a metal plate with two narrow gaps, 9.00 cm apart from center to center. A receiver moves on a wide arc behind the plate.",
+   "invented": true,
+   "table": {
+    "caption": "The microwave setup (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Wavelength",
+      "3.20 cm"
+     ],
+     [
+      "Distance between the gaps",
+      "9.00 cm"
+     ]
+    ]
+   }
+  },
+  "double-slit-s3": {
+   "kind": "quantitative",
+   "title": "Two colors at the same time",
+   "text": "Light with two wavelengths, 450 nm and 600 nm, passes through slits 0.250 mm apart and falls on a screen 1.80 m away.",
+   "invented": true,
+   "table": {
+    "caption": "The light (invented data for practice)",
+    "cols": [
+     "Color",
+     "Wavelength"
+    ],
+    "rows": [
+     [
+      "Blue",
+      "450 nm"
+     ],
+     [
+      "Orange",
+      "600 nm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-double-slit-1",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a point on the screen dark in a two-slit experiment?",
+   "options": [
+    "The light from one of the slits does not reach it",
+    "The two waves arrive half a wavelength apart and cancel",
+    "The two waves arrive with different wavelengths",
+    "The screen takes in the light at that point, and shows none"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Light added to light can give darkness. That is the mark of a wave.",
+    "options": [
+     "Each slit alone would light up this point.",
+     "Right: crest meets trough, which is destructive interference.",
+     "Both slits get the same light, so the wavelength is the same.",
+     "The screen is the same everywhere. Move the slits and the dark spot moves."
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-2",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the fringe spacing, in mm? Use the best value in the table.",
+   "stimulus": "double-slit-s1",
+   "why": {
+    "correct": "The tenth fringe is 10 spacings from the center: $\\frac{35.4\\ \\text{mm}}{10} = 3.54\\ \\text{mm}$. A long distance makes the error of the ruler matter less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      35.4,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        35.4,
+        1
+       ]
+      },
+      "why": "That is the distance over ten spacings."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35.4,
+        9
+       ]
+      },
+      "why": "The central fringe is order 0. From 0 to 10 there are ten spacings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-3",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the distance between the slits, in mm?",
+   "stimulus": "double-slit-s1",
+   "why": {
+    "correct": "$\\Delta y = \\frac{\\lambda L}{d}$, so $d = \\frac{\\lambda L}{\\Delta y} = \\frac{(633 \\times 10^{-9}\\ \\text{m})(2.80\\ \\text{m})}{3.54 \\times 10^{-3}\\ \\text{m}} = 5.01 \\times 10^{-4}\\ \\text{m} = 0.501\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000.0,
+          6.33e-07
+         ]
+        },
+        2.8
+       ]
+      },
+      0.00354
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000.0,
+            6.33e-07
+           ]
+          },
+          2.8
+         ]
+        },
+        0.0354
+       ]
+      },
+      "why": "That uses the distance to the tenth fringe as the spacing."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6.33e-07,
+          2.8
+         ]
+        },
+        0.00354
+       ]
+      },
+      "why": "That is in meters. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-4",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the path difference of the two waves at the fifth bright fringe, in μm (10<sup>−6</sup> m)?",
+   "stimulus": "double-slit-s1",
+   "why": {
+    "correct": "In order $m$ the path difference is $m\\lambda = 5(0.633\\ \\text{μm}) = 3.17\\ \\text{μm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      0.633
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.5,
+        0.633
+       ]
+      },
+      "why": "That is the path difference at the dark fringe just before it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.633,
+        1
+       ]
+      },
+      "why": "That is the path difference in the first order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-5",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student swaps the red laser for a green one, 532 nm. What happens to the pattern?",
+   "stimulus": "double-slit-s1",
+   "options": [
+    "The fringes move closer together",
+    "The fringes move farther apart",
+    "The fringes stay in place but turn green",
+    "The central fringe moves to the side"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The new spacing is 3.54 mm × 532/633 = 2.98 mm.",
+    "options": [
+     "Right: the spacing λ<i>L</i>/<i>d</i> is proportional to the wavelength.",
+     "A shorter wave needs a smaller angle for a path difference of one wavelength.",
+     "The angle of each fringe depends on the wavelength.",
+     "In the center both paths are equal for each color."
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-6",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what angle from the straight line is the first maximum beside the center, in degrees?",
+   "stimulus": "double-slit-s2",
+   "why": {
+    "correct": "$d\\sin\\theta = m\\lambda$ with $m = 1$: $\\sin\\theta = \\frac{3.20\\ \\text{cm}}{9.00\\ \\text{cm}} = 0.356$, so $\\theta = 20.8°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3.2,
+        9.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.6,
+          9.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the first minimum, with a path difference of half a wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-7",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what angle is the first minimum, in degrees?",
+   "stimulus": "double-slit-s2",
+   "why": {
+    "correct": "The path difference is half a wavelength: $\\sin\\theta = \\frac{1.60\\ \\text{cm}}{9.00\\ \\text{cm}} = 0.178$, so $\\theta = 10.2°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          3.2
+         ]
+        },
+        9.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.0265,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3.2,
+          9.0
+         ]
+        }
+       ]
+      },
+      "why": "That is a maximum, with a path difference of one full wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-8",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many maxima can the receiver find in all, counting the center and both sides?",
+   "stimulus": "double-slit-s2",
+   "why": {
+    "correct": "The path difference cannot exceed $d$: $m \\le \\frac{d}{\\lambda} = \\frac{9.00}{3.20} = 2.8$. So $m = 0$, 1 and 2, with 1 and 2 on both sides: 1 + 2 + 2 = 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        1
+       ]
+      },
+      "why": "That is the highest order on one side. Count both sides and the center."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        1
+       ]
+      },
+      "why": "That counts the center and one side."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        1
+       ]
+      },
+      "why": "The center is a maximum as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-9",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far from the center is the first orange fringe, in mm?",
+   "stimulus": "double-slit-s3",
+   "why": {
+    "correct": "$y = \\frac{m\\lambda L}{d} = \\frac{(1)(600 \\times 10^{-9}\\ \\text{m})(1.80\\ \\text{m})}{0.250 \\times 10^{-3}\\ \\text{m}} = 4.32 \\times 10^{-3}\\ \\text{m} = 4.32\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000.0,
+          6e-07
+         ]
+        },
+        1.8
+       ]
+      },
+      0.00025
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000.0,
+            4.5e-07
+           ]
+          },
+          1.8
+         ]
+        },
+        0.00025
+       ]
+      },
+      "why": "That is the first blue fringe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-10",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what distance from the center do a blue and an orange fringe first fall on the same place again, in mm?",
+   "stimulus": "double-slit-s3",
+   "why": {
+    "correct": "The path differences must be equal: $m_b(450) = m_o(600)$. The smallest whole numbers are $m_b = 4$ and $m_o = 3$. $y = 3(4.32\\ \\text{mm}) = 12.96\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000.0,
+            3
+           ]
+          },
+          6e-07
+         ]
+        },
+        1.8
+       ]
+      },
+      0.00025
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000.0,
+            6e-07
+           ]
+          },
+          1.8
+         ]
+        },
+        0.00025
+       ]
+      },
+      "why": "There blue has gone through 1.33 wavelengths of path difference. That is no maximum."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        4.32
+       ]
+      },
+      "why": "Blue is in order 4 there, but orange is in order 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-11",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What color is the fringe in the exact center of the screen?",
+   "stimulus": "double-slit-s3",
+   "options": [
+    "Blue, because it has the shorter wavelength",
+    "Orange, because it has the longer wavelength",
+    "A mix of the two colors",
+    "Dark, because the colors cancel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With white light the center is white, and the fringes beside it have colored edges.",
+    "options": [
+     "The blue fringes are closer together, but the center belongs to both colors.",
+     "The orange fringes are farther apart, but the center belongs to both colors.",
+     "Right: the path difference is zero there, so each color has its order 0 in the center.",
+     "Waves of different wavelengths do not cancel for long. Here each one adds up."
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-12",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light of 589 nm falls on two slits. The second bright fringe is at 0.350° from the center line. Write the setup for the distance between the slits. Then give it in mm.",
+   "why": {
+    "correct": "$d\\sin\\theta = m\\lambda$, so $d = \\frac{2(589 \\times 10^{-6}\\ \\text{mm})}{\\sin 0.350°} = 0.193\\ \\text{mm}$."
+   },
+   "setup": {
+    "answer": "2 * 589e-6 mm / sin(0.350)",
+    "mistakes": [
+     {
+      "expr": "589e-6 mm / sin(0.350)",
+      "why": "The second bright fringe has a path difference of two wavelengths."
+     },
+     {
+      "expr": "1.5 * 589e-6 mm / sin(0.350)",
+      "why": "That is for the second dark fringe."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.000589
+        ]
+       },
+       {
+        "fn": "sin",
+        "args": [
+         0.35
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-double-slit-13",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With one pair of slits the fringes are 4.80 mm apart. A second pair, with the same light and the same screen, gives 1.60 mm. How many times farther apart are the slits of the second pair?",
+   "why": {
+    "correct": "The spacing is λ<i>L</i>/<i>d</i>. A third of the spacing means three times the distance between the slits: $\\frac{4.80\\ \\text{mm}}{1.60\\ \\text{mm}} = 3.00$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.8,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.6,
+        4.8
+       ]
+      },
+      "why": "Closer fringes come from slits that are farther apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-14",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The whole setup, from slits to screen, is lowered into clear water. What happens to the fringes?",
+   "options": [
+    "They stay where they were",
+    "They disappear",
+    "They move farther apart, by a third",
+    "They move closer together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In water with <i>n</i> = 1.33 the spacing falls to 75% of its value in air.",
+    "options": [
+     "The wavelength in the water is shorter.",
+     "The waves still interfere.",
+     "That would need a longer wavelength.",
+     "Right: the wavelength becomes λ/<i>n</i>, so each angle gets smaller."
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-15",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Light of 500 nm passes through slits 0.300 mm apart and falls on a screen 1.50 m away. How far from the center is the third dark fringe, in mm?",
+   "why": {
+    "correct": "Dark fringes have path differences of 0.5, 1.5 and 2.5 wavelengths. The third is at $y = \\frac{2.5\\lambda L}{d} = \\frac{2.5(500 \\times 10^{-9}\\ \\text{m})(1.50\\ \\text{m})}{0.300 \\times 10^{-3}\\ \\text{m}} = 6.25\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000.0,
+            2.5
+           ]
+          },
+          5e-07
+         ]
+        },
+        1.5
+       ]
+      },
+      0.0003
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000.0,
+              3
+             ]
+            },
+            5e-07
+           ]
+          },
+          1.5
+         ]
+        },
+        0.0003
+       ]
+      },
+      "why": "That is the third bright fringe beside the center."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000.0,
+              3.5
+             ]
+            },
+            5e-07
+           ]
+          },
+          1.5
+         ]
+        },
+        0.0003
+       ]
+      },
+      "why": "That is the fourth dark fringe. The first one has a path difference of half a wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-16",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two small lamps stand side by side. No interference pattern shows on the wall. What are good reasons? Select all that apply.",
+   "options": [
+    "The lamps are not coherent: their waves shift against each other all the time",
+    "Light from two sources does not overlap",
+    "Each lamp sends out many wavelengths at once",
+    "The lamps are too bright"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two slits lit by one source solve the first problem: both waves have the same start.",
+    "options": [
+     "Right: the pattern would jump billions of times a second, and the eye sees the average.",
+     "It overlaps without trouble. The waves just add.",
+     "Right: each wavelength has its own fringe spacing, and the patterns wash out.",
+     "Brightness does not decide whether fringes form."
+    ]
+   }
+  },
+  {
+   "id": "cph-double-slit-17",
+   "unit": "wave-optics",
+   "topic": "double-slit",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You want the fringes of a two-slit pattern farther apart. Complete the plan.",
+   "why": {
+    "correct": "All of this is in $\\Delta y = \\frac{\\lambda L}{d}$."
+   },
+   "specific": {
+    "frame": "Move the screen ___, use slits that are ___, or use light with a ___ wavelength.",
+    "slots": {
+     "a": {
+      "label": "Screen",
+      "options": [
+       "farther away",
+       "closer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The rays then have less room to spread apart."
+      }
+     },
+     "b": {
+      "label": "Slits",
+      "options": [
+       "closer together",
+       "farther apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The distance <i>d</i> is below the fraction bar."
+      }
+     },
+     "c": {
+      "label": "Wavelength",
+      "options": [
+       "longer",
+       "shorter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The spacing is proportional to the wavelength."
+      }
+     }
+    },
+    "model": "Move the screen farther away, use slits that are closer together, or use light with a longer wavelength."
+   }
+  }
+ ]
+}

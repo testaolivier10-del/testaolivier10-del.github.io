@@ -429,6 +429,32 @@
    "why": {
     "correct": "Name $a$, $b$ and $c$, compute $b^2 - 4ac = 64 - 40 = 24$, put the values into $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ (so $-b = 8$ and $2a = 4$), then simplify: $\\frac{8 \\pm 2\\sqrt{6}}{4} = \\frac{4 \\pm \\sqrt{6}}{2}$."
    }
+  },
+  {
+   "id": "pcalc-alg-quadratics-17",
+   "type": "single",
+   "unit": "skills-algebra",
+   "topic": "alg-quadratics",
+   "practice": "2.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which values of $k$ does $x^2 + kx + 9 = 0$ have no real solutions?",
+   "options": [
+    "$k = \\pm 6$",
+    "$-6 < k < 6$",
+    "$k < 6$",
+    "$k < -6$ or $k > 6$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The discriminant is $k^2 - 4(1)(9) = k^2 - 36$. No real solutions means $k^2 < 36$, so $k$ lies between $-6$ and $6$.",
+    "options": [
+     "There the discriminant is 0, which gives exactly one real solution.",
+     "Correct: $k^2 - 36 < 0$ between $-6$ and $6$.",
+     "$k = -10$ is less than 6, yet $100 - 36 > 0$ gives two real solutions.",
+     "There the discriminant is positive, so there are two real solutions."
+    ]
+   }
   }
  ]
 }

@@ -1,0 +1,72 @@
+{
+ "topic": "bohr-line-spectra",
+ "hook": "In 1868 astronomers saw a yellow line in sunlight that matched no known element. They named the new element after the Sun: helium. It was found on Earth years later. The Sun had been sending its barcode all along.",
+ "prereq": [
+  {
+   "q": "A photon has a wavelength of 500 nm. How do you find its energy?",
+   "options": [
+    "Divide <i>hc</i> by the wavelength in meters",
+    "Multiply <i>h</i> by the wavelength",
+    "Divide <i>c</i> by the wavelength"
+   ],
+   "correct": 0,
+   "why": "<i>E</i> = <i>hc</i>/λ.",
+   "review": "light-energy"
+  },
+  {
+   "q": "An electron in a metal absorbs light. How many photons does it take in at a time?",
+   "options": [
+    "One",
+    "As many as it needs",
+    "It depends on the brightness"
+   ],
+   "correct": 0,
+   "why": "Energy changes hands one photon at a time, in metals and in single atoms.",
+   "review": "photoelectric-effect"
+  }
+ ],
+ "figure": {
+  "figure": "bohr-line-spectra-hydrogen",
+  "caption": "Each arrow is one line in the spectrum of hydrogen."
+ },
+ "chain": [
+  {
+   "cause": "An electron in an atom can have only certain energies",
+   "effect": "it changes energy only in jumps"
+  },
+  {
+   "cause": "An electron falls to a lower level",
+   "effect": "the atom gives off one photon with exactly the difference in energy"
+  },
+  {
+   "cause": "Each pair of levels has its own gap",
+   "effect": "each jump gives one sharp line"
+  },
+  {
+   "cause": "Every element has its own set of levels",
+   "effect": "its lines identify it, in a flame or in a star"
+  }
+ ],
+ "ideas": [
+  "Hydrogen: <i>E</i><sub><i>n</i></sub> = −2.180 × 10<sup>−18</sup> J/<i>n</i>². The energy is 0 when the electron is free.",
+  "Photon energy = size of the difference between the two levels. Then λ = <i>hc</i>/<i>E</i>.",
+  "Down: light is given off. Up: light is absorbed.",
+  "Falls to <i>n</i> = 1 are ultraviolet. Falls to <i>n</i> = 2 give the visible lines.",
+  "For one electron and nuclear charge <i>Z</i>, multiply the energies by <i>Z</i>²."
+ ],
+ "misconception": {
+  "wrong": "The color of a line gives the energy of a level.",
+  "right": "A line gives the <b>difference</b> between two levels. You need both levels to predict it."
+ },
+ "check": [
+  "gch-bohr-line-spectra-1",
+  "gch-bohr-line-spectra-2",
+  "gch-bohr-line-spectra-4",
+  "gch-bohr-line-spectra-5",
+  "gch-bohr-line-spectra-7",
+  "gch-bohr-line-spectra-9",
+  "gch-bohr-line-spectra-12",
+  "gch-bohr-line-spectra-14"
+ ],
+ "summary": "Atoms hold their electrons at fixed energy levels. A jump down gives off one photon and a jump up takes one in, and the photon energy equals the gap. The Bohr equation gives the levels of hydrogen, and every element has its own set of lines."
+}

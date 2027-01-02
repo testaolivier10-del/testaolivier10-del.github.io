@@ -1,0 +1,72 @@
+{
+ "topic": "equilibrium-of-forces",
+ "hook": "Pull a clothesline as tight as you like. Hang one wet shirt in the middle and it sags. No amount of pulling makes it level again. The reason is a balance of forces in two directions, and the same balance decides how hard your thigh bone presses on your kneecap.",
+ "prereq": [
+  {
+   "q": "A force of 20 N points 60° above +x. What is its y component?",
+   "options": [
+    "17 N",
+    "10 N",
+    "20 N"
+   ],
+   "correct": 0,
+   "why": "The y part is opposite the angle, so it takes the sine: 20 sin 60° = 17 N.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "What does a light cord do to the objects at its ends?",
+   "options": [
+    "Pulls on each with the same tension",
+    "Pushes on each with the same force",
+    "Pulls harder on the heavier one"
+   ],
+   "correct": 0,
+   "why": "A light cord has the same tension all along it, and it can only pull.",
+   "review": "tension-connected-objects"
+  }
+ ],
+ "figure": {
+  "figure": "equilibrium-of-forces-two-cords",
+  "caption": "Two views of one balance: components that cancel, or a triangle that closes."
+ },
+ "chain": [
+  {
+   "cause": "The velocity does not change",
+   "effect": "the net force is zero"
+  },
+  {
+   "cause": "The net force is zero",
+   "effect": "the x parts cancel, and the y parts cancel"
+  },
+  {
+   "cause": "Two equations",
+   "effect": "two unknowns can be found"
+  },
+  {
+   "cause": "A cord gets closer to level",
+   "effect": "its tension must grow to keep the same upward part"
+  }
+ ],
+ "ideas": [
+  "<b>Two equations:</b> $\\Sigma F_x = 0$ and $\\Sigma F_y = 0$. Each stands alone.",
+  "<b>Choose one object</b>, often the knot or ring where the forces meet.",
+  "<b>Symmetric cords:</b> $T = \\frac{mg}{2\\sin\\theta}$, with θ from the horizontal.",
+  "<b>Three forces</b> drawn head to tail close into a triangle.",
+  "The equilibrant is opposite to the sum of the other forces."
+ ],
+ "misconception": {
+  "wrong": "Two cords that share a load each hold half the weight.",
+  "right": "That is true only for two vertical cords. Cords at an angle also pull against each other, so their tensions add up to more than the weight."
+ },
+ "check": [
+  "cph-equilibrium-of-forces-2",
+  "cph-equilibrium-of-forces-3",
+  "cph-equilibrium-of-forces-4",
+  "cph-equilibrium-of-forces-5",
+  "cph-equilibrium-of-forces-6",
+  "cph-equilibrium-of-forces-7",
+  "cph-equilibrium-of-forces-10",
+  "cph-equilibrium-of-forces-14"
+ ],
+ "summary": "An object is in equilibrium when the forces on it cancel along x and along y. Draw the free-body diagram of the point where the forces meet, split each force, and write one equation for each axis. Cords that are close to level need large tensions, because only their vertical parts hold the load."
+}

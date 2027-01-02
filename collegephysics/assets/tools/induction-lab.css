@@ -1,0 +1,49 @@
+/* Induction Lab (collegephysics/assets/tools/induction-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: purple the outside field, green the loop’s own field, amber the current, red the push. */
+.il-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .il-stage{flex:1;}
+.il-stage [hidden]{display:none !important;}
+.il-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#D3E0E6;font-family:var(--font-ui);}
+:root[data-theme="dark"] .il-scene{background:#17242C;}
+.il-size{transition:none !important;position:absolute;left:0;top:0;pointer-events:none;}
+.il-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.il-bar{position:absolute;top:7px;left:12px;display:flex;gap:8px;z-index:3;}
+/* controls on the picture */
+.il-b,.il-str{box-sizing:border-box;height:44px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.il-b{min-width:88px;margin:0;padding:0 17px;cursor:pointer;touch-action:manipulation;white-space:nowrap;} .il-b:hover{background:#E6EEF3;}
+.il-go{border-color:#125C2C;background:#1B7A3D;color:#fff;} .il-go:hover{background:#125C2C;} .il-go.is-on{background:#22323F;border-color:#0B1B33;}
+.il-str{display:flex;align-items:center;overflow:hidden;} .il-vt{min-width:50px;text-align:center;}
+.il-vb{width:40px;height:44px;margin:0;padding:0;border:0;background:transparent;color:inherit;font:900 23px/1 var(--font-ui);cursor:pointer;touch-action:manipulation;} .il-vb:hover:not(:disabled){background:#E6EEF3;} .il-vb:disabled{color:#8C9AA4;cursor:default;}
+.il-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;} .il-vb:focus-visible{outline:3px solid #0B1B33;outline-offset:-4px;border-radius:999px;}
+.il-grip{position:absolute;margin:0;padding:0;border:0;border-radius:16px;background:transparent;cursor:grab;touch-action:none;transition:none !important;z-index:1;} .il-grip.is-on{cursor:grabbing;} .il-grip[hidden]{display:none;} .il-grip:focus-visible{outline:4px solid #0B1B33;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff;}
+.il-why{flex:none;min-height:43px;} .il-why .tk2-cz{background:var(--cz);}
+.il-why .is-flux{--cz:#F0E6FA;--cz-ink:#5B2A86;} .il-why .is-own{--cz:#DFF3E5;--cz-ink:#125C2C;} .il-why .is-cur{--cz:#FFF0C2;--cz-ink:#6B4300;} .il-why .is-off{--cz:#EDEFEE;--cz-ink:#3D4643;}
+:root[data-theme="dark"] .il-why .is-flux{--cz:rgba(217,187,255,.16);--cz-ink:#DEC5FF;} :root[data-theme="dark"] .il-why .is-own{--cz:rgba(134,224,163,.14);--cz-ink:#A5E8BB;} :root[data-theme="dark"] .il-why .is-cur{--cz:rgba(255,214,90,.15);--cz-ink:#FFDf8A;} :root[data-theme="dark"] .il-why .is-off{--cz:rgba(255,255,255,.09);--cz-ink:#D5DCDA;}
+/* Test yourself */
+.il-num{display:flex;flex-direction:column;gap:5px;} .il-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.il-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.il-in input{width:170px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.il-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .il-num.is-no input{border-color:var(--bad);} .il-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.il-q,.il-form,.il-msg,.il-act{display:flex;flex-direction:column;gap:12px;}
+.il-msg:empty,.il-act:empty,.il-sol:empty,.il-q:empty,.il-below:empty{display:none;}
+.il-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.il-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.il-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.il-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.il-op:hover{border-color:var(--cink);} .il-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .il-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.il-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .il-op input{color-scheme:dark;}
+.il-op.is-no{border-color:var(--bad);} .il-op.is-ok{border-color:var(--good);} .il-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.il-below .tk2-ok-t{margin-top:4px;} .il-below .il-msg:has(.tk2-ok-t) ~ .il-form .il-ops{display:none;}
+.il-check{align-self:flex-start;min-width:130px;} .il-check[hidden]{display:none;}
+.il-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .il-msg .tk2-ok-t{margin:0;}
+.il-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.il-act .tk2-btn{align-self:stretch;} .il-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.il-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.il-ref p{margin:0 0 10px;} .il-ref h3{margin:16px 0 8px;}
+.il-ref ol{margin:0 0 12px;padding-left:20px;}
+@media (min-width:1000px){ .ls-root .il-scene{min-height:430px;} }
+@media (max-width:640px){ .il-scene{border-radius:14px;min-height:0;} .il-bar{left:6px;gap:6px;} .il-b{min-width:74px;padding:0 13px;font-size:14px;} .il-vb{width:34px;} .il-vt{min-width:46px;font-size:14px;} }
+@media (max-width:379px){ .ls-root .il-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .il-why .tk2-cause{gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .il-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

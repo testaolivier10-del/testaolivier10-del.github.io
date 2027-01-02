@@ -1,0 +1,71 @@
+{
+ "topic": "sensitivity-specificity",
+ "hook": "A home test comes back positive. The box says \"95% accurate\". Accurate for whom? A test can be excellent at finding sick people and poor at clearing healthy ones, or the other way round.",
+ "prereq": [
+  {
+   "q": "What does $P(A \\mid B)$ mean?",
+   "options": [
+    "The chance of A among cases where B is true",
+    "The chance of both A and B",
+    "The chance of B among cases where A is true"
+   ],
+   "correct": 0,
+   "why": "The condition after the bar tells you which group to look in.",
+   "review": "conditional-probability-trees"
+  },
+  {
+   "q": "In a two-by-two table, what does the risk in a group divide by?",
+   "options": [
+    "The total of that group",
+    "The total of the whole table",
+    "The other cell in the group"
+   ],
+   "correct": 0,
+   "why": "We do the same with tests: stay inside one true group.",
+   "review": "risk-ratio-difference"
+  }
+ ],
+ "figure": {
+  "figure": "sensitivity-specificity-people",
+  "caption": "Read each box alone. Left: how many of the ill are found? Right: how many of the others are cleared?"
+ },
+ "chain": [
+  {
+   "cause": "You know the truth from a reference standard",
+   "effect": "people split into those with the condition and those without"
+  },
+  {
+   "cause": "Among those with it, some test positive",
+   "effect": "that proportion is the sensitivity"
+  },
+  {
+   "cause": "Among those without it, some test negative",
+   "effect": "that proportion is the specificity"
+  },
+  {
+   "cause": "You move the line for \"positive\"",
+   "effect": "one of the two goes up and the other goes down"
+  }
+ ],
+ "ideas": [
+  "Sensitivity = true positives / everyone with the condition.",
+  "Specificity = true negatives / everyone without the condition.",
+  "False positive rate = 1 − specificity. False negative rate = 1 − sensitivity.",
+  "A lower line finds more cases and raises more false alarms."
+ ],
+ "misconception": {
+  "wrong": "A sensitivity of 90% means that 90% of positive tests are right.",
+  "right": "It means that 90% of the people who have the condition test positive. It says nothing about people without it, who can test positive too."
+ },
+ "check": [
+  "bst-sensitivity-specificity-1",
+  "bst-sensitivity-specificity-2",
+  "bst-sensitivity-specificity-3",
+  "bst-sensitivity-specificity-5",
+  "bst-sensitivity-specificity-6",
+  "bst-sensitivity-specificity-8",
+  "bst-sensitivity-specificity-13",
+  "bst-sensitivity-specificity-14"
+ ],
+ "summary": "Sensitivity is worked out among people who have a condition, and specificity among people who do not. Both need a reference standard to say who is who. They describe the test, not the chance that a given result is right. For a test based on a measurement, moving the cutoff raises one and lowers the other."
+}

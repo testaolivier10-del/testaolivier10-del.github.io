@@ -1,0 +1,54 @@
+<p>Biologists suspect that a skin fungus is spreading among frogs. In a healthy pond, about 20% of frogs carry it. If a pond has more than that, they will treat the water, which is costly and harms insects. For each pond they catch 15 frogs and run a test (invented example).</p>
+<p>They can do everything right and still decide wrongly, because 15 frogs are a sample. There are two ways to be wrong.</p>
+
+<h2>False alarms and misses</h2>
+<table class="compare">
+<thead><tr><th></th><th>Null hypothesis is true (20% carry it)</th><th>Null hypothesis is false (more carry it)</th></tr></thead>
+<tbody>
+<tr><th>Test rejects</th><td><b>Type I error</b>: a false alarm</td><td>Correct: the problem is found</td></tr>
+<tr><th>Test does not reject</th><td>Correct: no alarm</td><td><b>Type II error</b>: a miss</td></tr>
+</tbody>
+</table>
+<p>A <b>Type I error</b> rejects a true null hypothesis. A <b>Type II error</b> fails to reject a false one. If you know false positives and false negatives from Sensitivity and specificity, this is the same idea, with a study in place of a lab test.</p>
+<div class="worked">
+<p><b>Worked problem: errors in context.</b> Describe both errors for the frog ponds, and what each would lead to.</p>
+<p><b>1. Start with the truth.</b> For a Type I error the null hypothesis is true: 20% of this pond's frogs carry the fungus.</p>
+<p><b>2. Then the decision.</b> The test rejects anyway.</p>
+<p><b>3. Then the consequence.</b> A healthy pond is treated. Money is wasted, and insects die for nothing.</p>
+<p><b>4. Now Type II.</b> More than 20% carry the fungus, but the test does not reject. The pond is left alone, and the fungus keeps spreading.</p>
+<p>"The biologists made an error" is not enough. Name the truth, the decision and the result.</p>
+</div>
+
+<h2>How often does each happen?</h2>
+<p>The <b>Type I error rate</b> is the chance of rejecting when the null hypothesis is true. That is what α sets. With α = 0.05, about 5% of tests of true null hypotheses end in a false alarm.</p>
+<p>The <b>Type II error rate</b> is written β (beta). It is the chance of a miss when the null hypothesis is false <i>by a stated amount</i>. A pond with 25% carriers is hard to tell from one with 20%. A pond with 60% is easy. So there is no single β for a test.</p>
+<figure id="fig-dots" data-fig="type-i-type-ii-dots"><figcaption>Expected results for 100 studies of each kind. The left rate is set by α, and the right one is an example.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: both error rates for the ponds.</b> The rule is: catch 15 frogs, and treat the pond if 7 or more carry the fungus. Find the Type I error rate, and find β for a pond in which 50% carry it.</p>
+<p><b>1. Type I.</b> Take 20% as true. From the binomial distribution with $n = 15$ and $p = 0.2$, $P(X \ge 7) = 0.018$.</p>
+<p><b>2. Type II.</b> Take 50% as true. A miss means 6 or fewer carriers: $P(X \le 6) = 0.304$ for $n = 15$ and $p = 0.5$.</p>
+<p><b>3. Read it.</b> About 2% of healthy ponds would be treated for nothing. About 30% of ponds with half their frogs infected would be missed.</p>
+<p><b>4. Could we use 6 or more?</b> Then $P(X \ge 6) = 0.061$ in a healthy pond, just above 0.05. Counts move in steps, so an exact test often has a Type I error rate somewhat below α.</p>
+</div>
+
+<h2>You cannot shrink both for free</h2>
+<p>Picture two curves: one for samples when there is no effect, one for samples when there is a true effect. The cutoff stands between them.</p>
+<figure id="fig-curves" data-fig="type-i-type-ii-curves"><figcaption>Slide the cutoff to the right: the red area shrinks and the blue area grows. Slide it to the left, and the opposite happens.</figcaption></figure>
+<p>For the same data, a smaller α means a larger β. The way out is more information. Larger samples and more precise measurements make both curves narrower, so they overlap less. Then β falls while α stays where you put it.</p>
+<p>How should you choose? Ask which mistake costs more.</p>
+<ul>
+<li>A test for a harmful contaminant in baby food: a miss is worse. Accept more false alarms.</li>
+<li>A claim that would replace a drug that works well: a false alarm is worse. Use a small α.</li>
+</ul>
+<p>Neither type is worse by its nature. It depends on what people do with the answer.</p>
+
+<h2>What α does not say</h2>
+<p>α = 0.05 does <i>not</i> mean that 5% of significant results are false. It is a rate among true null hypotheses. How many significant results are false also depends on how many of the tested ideas were true to begin with. A later topic, What a p-value does not tell you, works that out.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two.</b> Type I needs a rejection. Type II needs a failure to reject.</li>
+<li><b>Starting from the decision.</b> Start from the truth.</li>
+<li><b>Giving β without an effect.</b> Say "β for a true proportion of 0.5".</li>
+<li><b>Calling an error a blunder.</b> Both kinds happen to careful people.</li>
+</ul>

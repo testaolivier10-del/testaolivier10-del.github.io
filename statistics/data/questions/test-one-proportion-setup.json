@@ -485,6 +485,32 @@
      "Hypotheses are about the school's population proportion $p$, not a sample proportion."
     ]
    }
+  },
+  {
+   "id": "stat-test-one-proportion-setup-17",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "test-one-proportion-setup",
+   "practice": "2.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company claims that 90% of its packages arrive on time. A reporter samples 80 deliveries and finds 66 on time. She plans a one-proportion $z$-test of $p < 0.90$. Is the large counts condition met?",
+   "options": [
+    "No, because $66$ is less than $72$",
+    "Yes, because $66$ and $14$ are both at least 10",
+    "Yes, because the sample of 80 is larger than 30",
+    "No, because $80(0.10) = 8$ is less than 10"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Under $H_0$, the counts to check are $80(0.90) = 72$ and $80(0.10) = 8$. The second is below 10, so the normal approximation is not safe.",
+    "options": [
+     "Comparing with the expected 72 is the point of the test, not a condition.",
+     "Those are the counts in the sample. A test uses $np_0$ and $n(1 - p_0)$.",
+     "The size-30 guideline is for means, not for proportions.",
+     "Right: a test uses $p_0 = 0.90$ for the counts it checks."
+    ]
+   }
   }
  ]
 }

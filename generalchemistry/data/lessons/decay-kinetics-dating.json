@@ -1,0 +1,72 @@
+{
+ "topic": "decay-kinetics-dating",
+ "hook": "In 1991 hikers found a body in the ice of the Alps. The police thought of a lost climber. A few milligrams of tissue went to two labs, which counted the carbon-14. The man had died more than 5000 years ago.",
+ "prereq": [
+  {
+   "q": "For a first order reaction, how does the half-life depend on the starting amount?",
+   "options": [
+    "It does not",
+    "It doubles when the amount doubles",
+    "It falls as the amount falls"
+   ],
+   "correct": 0,
+   "why": "That is special to first order.",
+   "review": "half-life-kinetics"
+  },
+  {
+   "q": "What does beta decay turn carbon-14 into?",
+   "options": [
+    "Nitrogen-14",
+    "Carbon-13",
+    "Boron-14"
+   ],
+   "correct": 0,
+   "why": "<i>Z</i> goes up by 1.",
+   "review": "nuclear-equations"
+  }
+ ],
+ "figure": {
+  "figure": "decay-kinetics-dating-atoms",
+  "caption": "You cannot say which dot goes next. You can say how many will be left."
+ },
+ "chain": [
+  {
+   "cause": "Each nucleus has a fixed chance to decay in the next second",
+   "effect": "the rate is proportional to the number of nuclei"
+  },
+  {
+   "cause": "Fewer nuclei are left",
+   "effect": "the activity falls in the same proportion"
+  },
+  {
+   "cause": "The same fraction goes in each equal span of time",
+   "effect": "the half-life is constant"
+  },
+  {
+   "cause": "Measure what is left",
+   "effect": "you can read how much time has passed"
+  }
+ ],
+ "ideas": [
+  "Fraction left = (1/2)<sup>t/half-life</sup>.",
+  "Age = (half-life/0.693) × ln(<i>N</i><sub>0</sub>/<i>N</i>).",
+  "Activity = <i>k</i><i>N</i>, with <i>k</i> = 0.693/half-life. 1 Bq is 1 decay per second.",
+  "Carbon-14 (5730 years): once living things, up to about 50,000 years.",
+  "Rocks: long half-lives, and <i>N</i><sub>0</sub> = parent left + daughter formed."
+ ],
+ "misconception": {
+  "wrong": "After two half-lives everything has decayed.",
+  "right": "After two half-lives a quarter is left, after three an eighth. Each half-life takes half of what remains."
+ },
+ "check": [
+  "gch-decay-kinetics-dating-1",
+  "gch-decay-kinetics-dating-2",
+  "gch-decay-kinetics-dating-4",
+  "gch-decay-kinetics-dating-5",
+  "gch-decay-kinetics-dating-8",
+  "gch-decay-kinetics-dating-11",
+  "gch-decay-kinetics-dating-12",
+  "gch-decay-kinetics-dating-14"
+ ],
+ "summary": "Radioactive decay is first order, so each nuclide has a constant half-life. Measure what fraction is left, and you know how long the clock has been running."
+}

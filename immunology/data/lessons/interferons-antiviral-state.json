@@ -1,0 +1,76 @@
+{
+ "topic": "interferons-antiviral-state",
+ "hook": "A virus gets into one cell of your throat. That cell is probably lost. But before it dies it sends a warning, and the cells around it get ready within hours. The virus arrives next door and finds the kitchen closed.",
+ "prereq": [
+  {
+   "q": "What does a cell do when RIG-I meets viral RNA in its cytoplasm?",
+   "options": [
+    "It makes type I interferon",
+    "It makes antibodies",
+    "It swallows the virus"
+   ],
+   "correct": 0,
+   "why": "RIG-I is a sensor inside the cell, and interferon genes answer it.",
+   "review": "inflammasomes-cytosolic-sensors"
+  },
+  {
+   "q": "Which proteins carry the interferon signal to the genes?",
+   "options": [
+    "STAT proteins",
+    "Toll-like receptors",
+    "SOCS proteins"
+   ],
+   "correct": 0,
+   "why": "The interferon receptor uses JAK1 and TYK2, and then STAT1 with STAT2.",
+   "review": "jak-stat-cytokine-signaling"
+  }
+ ],
+ "figure": {
+  "figure": "interferon-antiviral-state",
+  "caption": "The weapons wait in an idle form until viral RNA or particles appear."
+ },
+ "chain": [
+  {
+   "cause": "A virus enters a cell",
+   "effect": "sensors detect its RNA or DNA"
+  },
+  {
+   "cause": "The infected cell releases type I interferon",
+   "effect": "neighbors bind it on their receptors"
+  },
+  {
+   "cause": "JAKs and STATs carry the signal to the nucleus",
+   "effect": "hundreds of genes are switched on"
+  },
+  {
+   "cause": "The virus enters a warned cell",
+   "effect": "its RNA triggers enzymes that stop protein production and cut RNA"
+  },
+  {
+   "cause": "Few new particles are made",
+   "effect": "time is won until T cells and antibodies arrive"
+  }
+ ],
+ "ideas": [
+  "Type I (alpha, beta): from nearly any infected cell, for nearly all cells.",
+  "Type II (gamma): from natural killer and T cells, mainly for macrophages.",
+  "Type III (lambda): like type I, mostly for airway and gut linings.",
+  "PKR stops protein production, RNase L cuts RNA, Mx cages particles.",
+  "The weapons need two keys: the warning and the virus."
+ ],
+ "misconception": {
+  "wrong": "Interferon kills viruses.",
+  "right": "Interferon warns cells. Proteins made by the warned cells hinder the virus."
+ },
+ "check": [
+  "imm-interferons-antiviral-state-1",
+  "imm-interferons-antiviral-state-2",
+  "imm-interferons-antiviral-state-3",
+  "imm-interferons-antiviral-state-5",
+  "imm-interferons-antiviral-state-6",
+  "imm-interferons-antiviral-state-8",
+  "imm-interferons-antiviral-state-15",
+  "imm-interferons-antiviral-state-16"
+ ],
+ "summary": "Infected cells release type I interferon. It binds to receptors on neighbors, signals through JAK and STAT proteins and switches on hundreds of genes. The cell enters an antiviral state: it stocks enzymes that stop protein production or cut RNA once a virus shows up. Interferon gamma is different. It comes from lymphocytes and activates macrophages. Type III interferon guards the linings."
+}

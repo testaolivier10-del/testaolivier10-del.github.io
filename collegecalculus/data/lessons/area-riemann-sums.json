@@ -1,0 +1,71 @@
+{
+ "topic": "area-riemann-sums",
+ "hook": "The area of a rectangle is easy. The area of a lake is not: its shore bends all the time. But you can cut the lake into narrow strips and treat each strip as a rectangle. The thinner the strips, the smaller the mistake. This is how calculus measures anything that will not hold still.",
+ "prereq": [
+  {
+   "q": "Find $\\sum_{k=1}^{4} 3k$.",
+   "options": [
+    "30",
+    "12",
+    "24"
+   ],
+   "correct": 0,
+   "why": "$3(1 + 2 + 3 + 4) = 30$.",
+   "review": "sigma-notation"
+  },
+  {
+   "q": "What is $\\lim_{n \\to \\infty} \\frac{(n + 1)(2n + 1)}{n^2}$?",
+   "options": [
+    "2",
+    "1",
+    "$\\infty$"
+   ],
+   "correct": 0,
+   "why": "The dominant terms are $2n^2$ and $n^2$.",
+   "review": "limits-at-infinity"
+  }
+ ],
+ "figure": {
+  "figure": "area-riemann-sums-choices",
+  "caption": "Compare the four numbers with 5.33. The left sum is too small and the right sum too large. More pieces help, and so does the middle."
+ },
+ "chain": [
+  {
+   "cause": "Cut the interval into pieces",
+   "effect": "the function hardly changes on each of them"
+  },
+  {
+   "cause": "Use one output per piece",
+   "effect": "each strip becomes a rectangle"
+  },
+  {
+   "cause": "Add the rectangles",
+   "effect": "you get an estimate"
+  },
+  {
+   "cause": "Let the number of pieces grow",
+   "effect": "the estimates close in on the area"
+  }
+ ],
+ "ideas": [
+  "Width times height, added over all pieces: that is a Riemann sum.",
+  "For an increasing function left sums are too small and right sums too large. For a decreasing one it is the reverse.",
+  "The unit of an area under a graph is the unit of the height times the unit of the width.",
+  "The exact area is the limit for infinitely many pieces."
+ ],
+ "misconception": {
+  "wrong": "A right sum is always too large.",
+  "right": "It is too large where the function rises. Where it falls, the right end is the lowest point, and the sum is too small."
+ },
+ "check": [
+  "ccl-area-riemann-sums-9",
+  "ccl-area-riemann-sums-1",
+  "ccl-area-riemann-sums-2",
+  "ccl-area-riemann-sums-3",
+  "ccl-area-riemann-sums-5",
+  "ccl-area-riemann-sums-7",
+  "ccl-area-riemann-sums-10",
+  "ccl-area-riemann-sums-14"
+ ],
+ "summary": "To find the area under a curve, cut the interval into pieces, build a rectangle on each one and add. The result is a Riemann sum. Left ends, right ends and midpoints give different estimates, but for a continuous function they all have the same limit, and this limit is the area."
+}

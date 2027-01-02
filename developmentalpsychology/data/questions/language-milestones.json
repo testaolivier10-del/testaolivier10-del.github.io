@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "language-milestones-s1": {
+   "kind": "quantitative",
+   "title": "What most children do by each age",
+   "text": "In 2022 the CDC and the American Academy of Pediatrics revised the milestone checklists that parents and clinics use. An item is placed at an age by which about 75% or more of children do it.",
+   "source": "CDC, Learn the Signs. Act Early., checklists of 2022, in our words",
+   "table": {
+    "caption": "Selected milestones",
+    "cols": [
+     "Age",
+     "Language items (shortened)"
+    ],
+    "rows": [
+     [
+      "4 months",
+      "Makes \"ooo\" and \"aah\" sounds; makes sounds back when talked to"
+     ],
+     [
+      "9 months",
+      "Makes many different sounds such as \"mamamama\" and \"babababa\""
+     ],
+     [
+      "12 months",
+      "Calls a parent \"mama\", \"dada\" or another special name; understands \"no\""
+     ],
+     [
+      "15 months",
+      "Tries to say one or two words besides \"mama\" or \"dada\""
+     ],
+     [
+      "18 months",
+      "Tries to say three or more words besides \"mama\" or \"dada\"; follows a one-step direction without a gesture"
+     ],
+     [
+      "24 months",
+      "Says at least two words together, such as \"More milk\""
+     ],
+     [
+      "30 months",
+      "Says about 50 words; puts two or more words together with one action word"
+     ]
+    ]
+   }
+  },
+  "language-milestones-s2": {
+   "kind": "quantitative",
+   "title": "Words understood, words said",
+   "text": "Lumi's parents keep two lists from her first birthday on: words that she understands and words that she says.",
+   "invented": true,
+   "table": {
+    "caption": "Lumi's words (invented data for practice)",
+    "cols": [
+     "Age",
+     "Understands",
+     "Says"
+    ],
+    "rows": [
+     [
+      "12 months",
+      "52",
+      "3"
+     ],
+     [
+      "15 months",
+      "110",
+      "12"
+     ],
+     [
+      "18 months",
+      "190",
+      "38"
+     ],
+     [
+      "21 months",
+      "not counted",
+      "140"
+     ],
+     [
+      "24 months",
+      "not counted",
+      "290"
+     ]
+    ]
+   }
+  },
+  "language-milestones-s3": {
+   "kind": "quantitative",
+   "title": "Three toddlers",
+   "text": "Read the notes of a child care teacher. Then answer.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from the toddler room (invented data for practice)",
+    "cols": [
+     "Child",
+     "Age",
+     "What the teacher wrote"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "19 months",
+      "Says 70 words, nearly all names of things: ball, shoe, car. Few phrases."
+     ],
+     [
+      "Bruno",
+      "20 months",
+      "Says 25 words. Hums whole \"sentences\" with a rising voice at the end. Uses \"thank you\", \"stop it\"."
+     ],
+     [
+      "Chika",
+      "20 months",
+      "Says 15 words in English and 20 in Igbo. Has the words for \"water\" in both."
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-language-milestones-1",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which order is typical?",
+   "options": [
+    "Babbling, cooing, two words together, first words",
+    "First words, babbling, cooing, two words together",
+    "Cooing, first words, two words together, and then babbling as a game",
+    "Cooing, babbling, first words, two words"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The order is much more alike from child to child than the ages are.",
+    "options": [
+     "Cooing comes before babbling, and single words come before pairs.",
+     "Babies play with sounds for months before the first word.",
+     "Babbling comes before first words, though children may keep it up as a game.",
+     "Right: vowels, syllables, words, pairs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-2",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By which age do about 75% or more of children put two words together, according to the list?",
+   "stimulus": "language-milestones-s1",
+   "options": [
+    "18 months",
+    "24 months",
+    "30 months, together with about 50 words and an action word",
+    "12 months"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many children do it earlier. A checklist age is a late marker, not an average.",
+    "options": [
+     "At 18 months the list asks for a few single words.",
+     "Right: \"More milk\" is on the list at 24 months.",
+     "At 30 months the list asks for more: an action word in the phrase.",
+     "At 12 months the list has a special name for a parent."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-3",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A parent says, \"The list has 15 months for first words, so the average child starts at 15 months.\" What is the slip?",
+   "stimulus": "language-milestones-s1",
+   "options": [
+    "The listed age is one that most children have already reached",
+    "The list applies to children who go to child care",
+    "The list is about understanding and not about speaking",
+    "Children do not say a word before their second birthday, so the list has a printing error"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lists that show the average would mark half of all children as \"late\". That is one reason for the change of 2022.",
+    "options": [
+     "Right: if 75% do it by then, the average child does it earlier.",
+     "It is meant for children in general.",
+     "This item is about trying to say words.",
+     "Most children say several words well before that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-4",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mateo is 18 months old. He points, follows directions, looks up when called and says \"mama\" and \"ba\" for ball, but no other word. What fits the purpose of the list?",
+   "stimulus": "language-milestones-s1",
+   "options": [
+    "He has a language disorder, since the list asks for three words",
+    "Nothing needs to be done before he is three, since boys talk late",
+    "His family can bring it up with his doctor now",
+    "He is ahead of his age, because he understands so much that speaking can wait"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The motto of the program is to act early. Often the answer is \"all is well\".",
+    "options": [
+     "A checklist cannot give a diagnosis.",
+     "Waiting can cost time if a child needs help.",
+     "Right: a missed item is a reason to ask, and his hearing and language can be checked.",
+     "His understanding is a good sign. The missing words are still worth a question."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-5",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At 18 months, how many times as many words does Lumi understand as she says?",
+   "stimulus": "language-milestones-s2",
+   "why": {
+    "correct": "$\\frac{190}{38} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      190,
+      38
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        190,
+        38
+       ]
+      },
+      "why": "That is the difference. Divide to compare."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        52,
+        3
+       ]
+      },
+      "why": "That is the ratio at 12 months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-6",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many new words a month did Lumi add to those she says between 18 and 21 months?",
+   "stimulus": "language-milestones-s2",
+   "why": {
+    "correct": "$\\frac{140-38}{3} = 34$ words a month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        140,
+        38
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "words",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        140,
+        38
+       ]
+      },
+      "why": "That is for three months. Divide by 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        3
+       ]
+      },
+      "why": "She already had 38 words at 18 months. Subtract them first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-7",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 12 to 15 months she added 3 words a month, and from 18 to 21 months 34 a month. What is this called?",
+   "stimulus": "language-milestones-s2",
+   "options": [
+    "Overextension",
+    "A vocabulary spurt",
+    "Telegraphic speech, because she speaks in short messages that leave words out",
+    "Babbling"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Not each child has a clear spurt. For many the pace rises smoothly.",
+    "options": [
+     "That is using one word for too many things.",
+     "Right: the pace of new words rises sharply, often after about 50 words.",
+     "That describes the form of early sentences, not the pace of new words.",
+     "Babbling carries no meaning."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-8",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns show about language at 12 months?",
+   "stimulus": "language-milestones-s2",
+   "options": [
+    "Lumi speaks as much as she understands",
+    "She will say 52 words within a month, once she decides to use them",
+    "Her parents counted wrong, since the numbers should agree",
+    "Understanding runs ahead of speaking"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a quiet one-year-old may know far more than she says.",
+    "options": [
+     "She understands 52 words and says 3.",
+     "At 15 months she says 12.",
+     "A gap of this kind is found in nearly all children.",
+     "Right: receptive language leads expressive language."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-9",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Kofi, 16 months, calls dogs, cats, sheep and a furry slipper \"wau\". What is this?",
+   "options": [
+    "An overextension",
+    "An underextension",
+    "A holophrase",
+    "A sign that he is unable to see any difference between a dog and a slipper"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With few words, a child stretches the ones he has.",
+    "options": [
+     "Right: he uses one word for many things that share a feature.",
+     "Then \"wau\" would be for one dog and no other.",
+     "That is one word used as a full message. The point here is how widely he uses it.",
+     "Children who overextend often point to the right picture when asked. They lack the other words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-10",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of telegraphic speech?",
+   "options": [
+    "\"Dagadaga,\" said while looking at a book",
+    "\"Up!\", said with raised arms",
+    "\"Mommy sock floor\"",
+    "\"The dog is running to the big tree, and I want to run too\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Like an old telegram, paid for by the word.",
+    "options": [
+     "This is babbling.",
+     "One word that stands for a request is a holophrase.",
+     "Right: the words that matter most stay, and the little ones are missing.",
+     "This is a full sentence with its small words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-11",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Deaf babies of deaf parents see sign language from birth. Which findings fit what you know about babbling? Select all that apply.",
+   "options": [
+    "They babble with their hands, in repeated handshapes",
+    "Their first signs come at about the age of other children's first words, or a little sooner",
+    "They go through no babbling stage in any form",
+    "They begin language about two years late"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Babbling is practice for a language, whether it is spoken or signed.",
+    "options": [
+     "Correct: Laura Petitto and Paula Marentette described this in 1991.",
+     "Correct: a language in signs grows on much the same timetable.",
+     "They do, in signs.",
+     "They are late if nobody signs with them, not because signs are slow to learn."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-12",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is receptive language? Select all that apply.",
+   "options": [
+    "A child says \"ball\"",
+    "A child signs MILK",
+    "A child fetches her shoes when asked",
+    "A child sings \"lalala\""
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Receptive goes in, expressive goes out.",
+    "options": [
+     "Saying a word is expressive.",
+     "Signing is expressive too.",
+     "Correct: she shows that she has understood.",
+     "Playing with sounds shows no understanding of words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-13",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of one-word and two-word speech.",
+   "why": {
+    "correct": "Putting words together lets a child talk about things that the listener has not seen."
+   },
+   "specific": {
+    "frame": "At about 12 to 18 months \"Milk!\" can mean \"I want milk\" or \"The milk fell over\". It is a ___. Listeners need the ___ to understand it. \"Milk gone\" says more, because the two words show a ___.",
+    "slots": {
+     "a": {
+      "label": "Name",
+      "options": [
+       "holophrase",
+       "babble"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A babble has no meaning."
+      }
+     },
+     "b": {
+      "label": "Need",
+      "options": [
+       "situation",
+       "grammar book"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One word has no grammar to look up."
+      }
+     },
+     "c": {
+      "label": "Shows",
+      "options": [
+       "relation",
+       "rhyme"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "What matters is how the two words belong together."
+      }
+     }
+    },
+    "model": "At about 12 to 18 months \"Milk!\" can mean \"I want milk\" or \"The milk fell over\". It is a holophrase. Listeners need the situation to understand it. \"Milk gone\" says more, because the two words show a relation."
+   }
+  },
+  {
+   "id": "dvp-language-milestones-14",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ada and Bruno learn in different ways. What is the best description?",
+   "stimulus": "language-milestones-s3",
+   "options": [
+    "Ada is normal and Bruno is delayed",
+    "Ada collects names, and Bruno picks up phrases",
+    "Bruno does not yet understand that words have any meaning, and he copies sounds",
+    "Ada hears no phrases at home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Children take different roads, and mixtures are the rule.",
+    "options": [
+     "Both styles are common, and 25 words at 20 months is in the wide typical range.",
+     "Right: some children start with things and others with social phrases and melody.",
+     "\"Stop it\" used at the right time has a meaning.",
+     "The notes say nothing about her home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-15",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Chika's word for water exists in both of her languages. How many words does she say in total, counting both languages?",
+   "stimulus": "language-milestones-s3",
+   "why": {
+    "correct": "$15 + 20 = 35$ words."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      15,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "words",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That counts English alone."
+     },
+     {
+      "value": 20,
+      "why": "That counts Igbo alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-language-milestones-16",
+   "unit": "infancy-cognitive",
+   "topic": "language-milestones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A visitor compares Chika's 15 English words with Ada's 70 and says that two languages have slowed her down. What is the best reply?",
+   "stimulus": "language-milestones-s3",
+   "options": [
+    "Count both languages before you compare",
+    "Two languages double the number of words a child knows",
+    "Her parents should stop speaking Igbo until she is three",
+    "It is too early to know any words at 20 months"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With both languages counted, most bilingual toddlers have about as many words as others.",
+    "options": [
+     "Right: she says 35 words, and even that is one child against one other child.",
+     "The total is about the same as with one language, not double.",
+     "This takes away half of what she can say and gains nothing that the notes show.",
+     "She knows at least 35."
+    ]
+   }
+  }
+ ]
+}

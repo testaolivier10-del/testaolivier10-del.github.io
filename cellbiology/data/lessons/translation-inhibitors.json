@@ -1,0 +1,75 @@
+{
+ "topic": "translation-inhibitors",
+ "hook": "A bacterial infection can be cured with a pill that jams ribosomes, although our own cells are full of ribosomes. The trick is in small differences between theirs and ours. The same drugs have taught us how the ribosome works, one step at a time.",
+ "prereq": [
+  {
+   "q": "Where does a loaded tRNA first bind on the ribosome?",
+   "options": [
+    "In the A site",
+    "In the E site",
+    "In the exit tunnel"
+   ],
+   "correct": 0,
+   "why": "Tetracycline blocks exactly this step.",
+   "review": "ribosome-cycle"
+  },
+  {
+   "q": "What is a polysome?",
+   "options": [
+    "One mRNA with several ribosomes",
+    "Several mRNAs in one ribosome",
+    "A ribosome with extra subunits"
+   ],
+   "correct": 0,
+   "why": "Watching polysomes shows which step a drug blocks.",
+   "review": "ribosome-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "translation-inhibitors-profiles",
+  "caption": "Two drugs can stop protein synthesis equally well and leave opposite pictures."
+ },
+ "chain": [
+  {
+   "cause": "A drug fits a pocket in one kind of ribosome",
+   "effect": "that ribosome is hit, and others are spared"
+  },
+  {
+   "cause": "It blocks one step of the cycle",
+   "effect": "protein synthesis stops"
+  },
+  {
+   "cause": "If the start is blocked",
+   "effect": "ribosomes run off, and polysomes disappear"
+  },
+  {
+   "cause": "If elongation is frozen",
+   "effect": "ribosomes stay in place, and polysomes remain"
+  },
+  {
+   "cause": "If chains are released early, as with puromycin",
+   "effect": "ribosomes fall off, and short chains are left"
+  }
+ ],
+ "ideas": [
+  "<b>Bacteria and mitochondria:</b> chloramphenicol. <b>Eukaryotic cytosol:</b> cycloheximide. <b>Both:</b> puromycin.",
+  "Protein low, polysomes gone: start blocked. Protein low, polysomes full: elongation or release blocked.",
+  "Resistance through a change in rRNA shows where a drug binds.",
+  "A cycloheximide block also stops the making of short-lived proteins, so keep such tests brief."
+ ],
+ "misconception": {
+  "wrong": "If a drug stops protein synthesis, the ribosomes must have left the mRNA.",
+  "right": "They may still be sitting on it, frozen. You have to look at the polysomes to know."
+ },
+ "check": [
+  "cel-translation-inhibitors-1",
+  "cel-translation-inhibitors-3",
+  "cel-translation-inhibitors-5",
+  "cel-translation-inhibitors-6",
+  "cel-translation-inhibitors-7",
+  "cel-translation-inhibitors-8",
+  "cel-translation-inhibitors-12",
+  "cel-translation-inhibitors-13"
+ ],
+ "summary": "Many antibiotics block bacterial ribosomes and largely spare ours, because the two differ in small ways. Mitochondrial ribosomes are closer to the bacterial kind, which explains some side effects. In the lab, inhibitors show how translation works: when the start is blocked polysomes run off, and when elongation is frozen they stay."
+}

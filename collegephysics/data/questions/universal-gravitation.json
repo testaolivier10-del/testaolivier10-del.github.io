@@ -1,0 +1,875 @@
+{
+ "stimuli": {
+  "universal-gravitation-s1": {
+   "kind": "quantitative",
+   "title": "Three small worlds",
+   "text": "Masses and mean radii of three worlds. Use G = 6.674 × 10<sup>−11</sup> N·m²/kg².",
+   "source": "NASA planetary fact sheets and JPL Solar System Dynamics, rounded",
+   "table": {
+    "caption": "Three worlds",
+    "cols": [
+     "World",
+     "Mass (kg)",
+     "Radius (m)",
+     "Free fall acceleration at the surface (m/s²)"
+    ],
+    "rows": [
+     [
+      "Mars",
+      "6.42 × 10<sup>23</sup>",
+      "3.390 × 10<sup>6</sup>",
+      "3.73"
+     ],
+     [
+      "Titan, a moon of Saturn",
+      "1.35 × 10<sup>23</sup>",
+      "2.575 × 10<sup>6</sup>",
+      "?"
+     ],
+     [
+      "Ceres, a dwarf planet",
+      "9.38 × 10<sup>20</sup>",
+      "4.70 × 10<sup>5</sup>",
+      "?"
+     ]
+    ]
+   }
+  },
+  "universal-gravitation-s2": {
+   "kind": "visual",
+   "title": "Gravity above the Earth",
+   "text": "The graph shows the free fall acceleration at different distances from the center of the Earth. One Earth radius is 6.371 × 10<sup>6</sup> m.",
+   "invented": true,
+   "figure": "universal-gravitation-inverse-square"
+  },
+  "universal-gravitation-s3": {
+   "kind": "quantitative",
+   "title": "Weighing the pull between two spheres",
+   "text": "In a teaching lab, a lead sphere of 12.0 kg pulls on a small ball of 15.0 g. A fine fiber twists by a tiny amount and shows the force.",
+   "invented": true,
+   "table": {
+    "caption": "Measured forces (invented data for practice)",
+    "cols": [
+     "Distance between centers (cm)",
+     "Force (N)"
+    ],
+    "rows": [
+     [
+      "5.00",
+      "4.81 × 10<sup>−9</sup>"
+     ],
+     [
+      "7.50",
+      "2.14 × 10<sup>−9</sup>"
+     ],
+     [
+      "10.0",
+      "1.20 × 10<sup>−9</sup>"
+     ],
+     [
+      "15.0",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-universal-gravitation-1",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In F = Gm₁m₂/r², what is r for a person standing on the ground?",
+   "options": [
+    "The distance to the center of the Earth",
+    "The distance from the person to the horizon",
+    "The height of the person above the ground",
+    "The height of the air above the person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always measure from center to center. For a satellite, add the radius of the planet to the height.",
+    "options": [
+     "Right: a round body pulls as if all its mass were at its center.",
+     "The horizon plays no part in the force.",
+     "That would be zero, and the force would come out without limit.",
+     "The air has little mass and does not set the distance."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-2",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the free fall acceleration at the surface of Titan, in m/s²?",
+   "stimulus": "universal-gravitation-s1",
+   "why": {
+    "correct": "$g = \\frac{GM}{r^2} = \\frac{(6.674 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2)(1.35 \\times 10^{23}\\text{ kg})}{(2.575 \\times 10^6\\text{ m})^2} = 1.36\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6.6743e-11,
+        1.35e+23
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2575000.0,
+        2575000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6.6743e-11,
+          1.35e+23
+         ]
+        },
+        2575000.0
+       ]
+      },
+      "why": "The radius is squared."
+     },
+     {
+      "value": 9.8,
+      "why": "That is the value on Earth. Titan has far less mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-3",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would an explorer with a mass of 75.0 kg weigh on Ceres, in N?",
+   "stimulus": "universal-gravitation-s1",
+   "why": {
+    "correct": "$F = \\frac{GMm}{r^2} = \\frac{(6.674 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2)(9.38 \\times 10^{20}\\text{ kg})(75.0\\text{ kg})}{(4.70 \\times 10^5\\text{ m})^2} = 21.3\\text{ N}$. On Earth it would be 735 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      75,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6.6743e-11,
+          9.38e+20
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          470000.0,
+          470000.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 735,
+      "why": "That is the weight on Earth. The mass is the same on Ceres, but the pull is not."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6.6743e-11,
+          9.38e+20
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          470000.0,
+          470000.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the free fall acceleration on Ceres. Multiply by the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-4",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mars has about 4.8 times the mass of Titan. Its surface gravity is less than 3 times that of Titan. Why?",
+   "stimulus": "universal-gravitation-s1",
+   "options": [
+    "The surface of Mars is farther from its center",
+    "Mars is closer to the Sun, which cancels part of its pull",
+    "Titan has a thick atmosphere that adds to its gravity",
+    "G is smaller on Mars than it is on Titan"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$4.76 \\times \\left(\\frac{2.575}{3.390}\\right)^2 = 2.74$. Mass raises the surface gravity and radius lowers it.",
+    "options": [
+     "Right: the larger radius, squared, takes back part of what the larger mass gives.",
+     "The pull of the Sun hardly matters for the weight of an object on the surface.",
+     "The mass of the atmosphere is far too small to matter.",
+     "G is the same everywhere."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-5",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A planet is made of the same material as Mars but has twice its radius. What is the free fall acceleration at its surface, in m/s²?",
+   "stimulus": "universal-gravitation-s1",
+   "why": {
+    "correct": "Twice the radius means $2^3 = 8$ times the volume, and so 8 times the mass. The distance squared is 4 times larger. $\\frac{8}{4} = 2$, so $g = 2(3.73\\text{ m/s}^2) = 7.46\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.73,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.73,
+        4
+       ]
+      },
+      "why": "That keeps the mass the same. A larger planet of the same material has more mass."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.73,
+        8
+       ]
+      },
+      "why": "That counts the mass but not the larger distance to the center."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-6",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "A probe moves from 2 Earth radii to 4 Earth radii from the center. How does the pull of the Earth on it change?",
+   "stimulus": "universal-gravitation-s2",
+   "options": [
+    "It falls to one half",
+    "It falls to zero",
+    "It falls to one sixteenth",
+    "It falls to one quarter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Use the ratio of the distances. The starting point does not matter.",
+    "options": [
+     "That would be for a force that goes as 1/r.",
+     "The curve gets low and never reaches zero.",
+     "That compares 4 radii with the surface, not with 2 radii.",
+     "Right: the distance doubles, so the force falls by 2²."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-7",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The International Space Station flies about 400 km above the ground. What is the free fall acceleration there, in m/s²? Use 9.80 m/s² at the surface.",
+   "stimulus": "universal-gravitation-s2",
+   "why": {
+    "correct": "The distance from the center is $6371 + 400 = 6771\\text{ km}$. $g = (9.80\\text{ m/s}^2)\\left(\\frac{6371}{6771}\\right)^2 = 8.68\\text{ m/s}^2$. That is still 89% of the value on the ground."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.8,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6371,
+          6771
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Gravity is almost as strong there as on the ground. Astronauts float for another reason."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "div",
+         "args": [
+          6371,
+          6771
+         ]
+        }
+       ]
+      },
+      "why": "The ratio of the distances is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-8",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what height above the ground is the free fall acceleration half of its surface value, in km?",
+   "stimulus": "universal-gravitation-s2",
+   "why": {
+    "correct": "$\\left(\\frac{R}{r}\\right)^2 = \\frac{1}{2}$, so $r = \\sqrt{2}\\,R = 9010\\text{ km}$ from the center. Subtract the radius: $9010 - 6371 = 2640\\text{ km}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6371,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          2
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6371,
+        {
+         "fn": "sqrt",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the distance from the center. Subtract the radius of the Earth to get the height."
+     },
+     {
+      "value": 6371,
+      "why": "At that height the distance has doubled, and the value is one quarter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-9",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can we treat g as constant when a ball is thrown 20 m into the air?",
+   "stimulus": "universal-gravitation-s2",
+   "options": [
+    "20 m is a tiny part of the distance to the center of the Earth",
+    "Gravity acts at full strength up to the top of the atmosphere",
+    "The law of gravitation holds for planets but not for balls",
+    "The ball has too little mass for the change to matter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rule $g = \\frac{GM}{r^2}$ is always at work. Near the ground, $r$ hardly changes.",
+    "options": [
+     "Right: r changes by 0.0003%, so g changes by 0.0006%.",
+     "It gets weaker at every height. Near the ground the change is too small to notice.",
+     "It holds for any two masses.",
+     "The free fall acceleration does not depend on the mass of the ball."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-10",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What value of G does the first row give, in units of 10<sup>−11</sup> N·m²/kg²?",
+   "stimulus": "universal-gravitation-s3",
+   "why": {
+    "correct": "$G = \\frac{Fr^2}{m_1 m_2} = \\frac{(4.81 \\times 10^{-9}\\text{ N})(0.0500\\text{ m})^2}{(12.0\\text{ kg})(0.0150\\text{ kg})} = 6.68 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2$. Type 6.68."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000000000.0,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.81e-09,
+          0.0025
+         ]
+        },
+        0.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000000000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4.81e-09,
+            0.05
+           ]
+          },
+          0.18
+         ]
+        }
+       ]
+      },
+      "why": "The distance is squared."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000000000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4.81e-09,
+            0.0025
+           ]
+          },
+          180
+         ]
+        }
+       ]
+      },
+      "why": "The ball has a mass of 0.0150 kg, not 15.0 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-11",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison in the table tests whether the force goes as 1 over the distance squared?",
+   "stimulus": "universal-gravitation-s3",
+   "options": [
+    "Rows 1 and 2: the force falls as the distance grows",
+    "Row 1 alone: the force is very small",
+    "Rows 1 and 3: twice the distance, one quarter of the force",
+    "Rows 1 and 3: twice the distance, half of the force"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rule is tested by a ratio. Rows 1 and 2 also fit: $\\left(\\frac{5.00}{7.50}\\right)^2 = 0.444 = \\frac{2.14}{4.81}$.",
+    "options": [
+     "Many rules fall with distance. You need the size of the fall.",
+     "One value cannot show how the force depends on distance.",
+     "Right: 1.20 is one quarter of 4.81.",
+     "Half of 4.81 is 2.41, and the table gives 1.20."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-12",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force do you expect at 15.0 cm, in nN? (1 nN is 10<sup>−9</sup> N.)",
+   "stimulus": "universal-gravitation-s3",
+   "why": {
+    "correct": "Three times the distance of the first row gives $\\frac{1}{9}$ of the force: $\\frac{4.81\\text{ nN}}{9} = 0.534\\text{ nN}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.81,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "nN",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.81,
+        3
+       ]
+      },
+      "why": "The distance is 3 times larger, so the force is 3² times smaller."
+     },
+     {
+      "value": 0,
+      "why": "The force gets small, but it does not reach zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-13",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The Earth pulls on a person of 60 kg with 588 N. How hard does the person pull on the Earth?",
+   "options": [
+    "With 0 N, because a person is too small",
+    "With far less than 588 N",
+    "With far more than 588 N",
+    "With 588 N"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$F = \\frac{Gm_1m_2}{r^2}$ does not say who pulls. Each body feels the same size of force.",
+    "options": [
+     "Both masses appear in the law, and the force is mutual.",
+     "The Earth accelerates far less, because its mass is so large. The force is the same.",
+     "The pair has equal sizes.",
+     "Right: the two forces are a third law pair, equal and opposite."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-14",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Somewhere between the Earth (5.97 × 10<sup>24</sup> kg) and the Moon (7.35 × 10<sup>22</sup> kg), the two pulls on a probe cancel. The centers are 3.84 × 10<sup>8</sup> m apart. How far is this point from the center of the Earth, in m? You may type it like 1.2e8.",
+   "why": {
+    "correct": "Set the pulls equal: $\\frac{M_E}{x^2} = \\frac{M_M}{(d - x)^2}$. Take square roots: $\\frac{d - x}{x} = \\sqrt{\\frac{M_M}{M_E}} = 0.111$. So $x = \\frac{d}{1.111} = 3.46 \\times 10^8\\text{ m}$, 90% of the way to the Moon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      384000000.0,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            7.35e+22,
+            5.97e+24
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.012,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 192000000.0,
+      "why": "Halfway, the pull of the Earth is still 81 times stronger."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        384000000.0,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            7.35e+22,
+            5.97e+24
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The distances are squared, so take the square root of the mass ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-15",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Henry Cavendish's experiment was called \"weighing the Earth\". Use g = 9.80 m/s², a radius of 6.371 × 10<sup>6</sup> m and G = 6.674 × 10<sup>−11</sup> N·m²/kg². Write the setup for the mass of the Earth in kg, with powers of ten typed like 6.371e6. Then give the number.",
+   "why": {
+    "correct": "$g = \\frac{GM}{r^2}$, so $M = \\frac{gr^2}{G} = \\frac{(9.80\\text{ m/s}^2)(6.371 \\times 10^6\\text{ m})^2}{6.674 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2} = 5.96 \\times 10^{24}\\text{ kg}$."
+   },
+   "setup": {
+    "answer": "9.80 * (6.371e6)^2 / 6.674e-11",
+    "mistakes": [
+     {
+      "expr": "9.80 * 6.371e6 / 6.674e-11",
+      "why": "The radius is squared."
+     },
+     {
+      "expr": "9.80 / ((6.371e6)^2 * 6.674e-11)",
+      "why": "Solve g = GM/r² for M: multiply by r², then divide by G."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         9.8,
+         {
+          "fn": "pow",
+          "args": [
+           6371000.0,
+           2
+          ]
+         }
+        ]
+       },
+       6.674e-11
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-16",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements compare G and g correctly? Select all that apply.",
+   "options": [
+    "g is the same everywhere on the surface of the Earth",
+    "g depends on the mass and the radius of the planet",
+    "G has the same value on Earth and on Mars",
+    "G and g have the same units"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Big G belongs to the law. Little g belongs to a place.",
+    "options": [
+     "Not right: it varies by about half a percent with latitude and height.",
+     "Right: g = GM/r².",
+     "Right: it is a constant of nature.",
+     "Not right: G is in N·m²/kg² and g is in m/s², or N/kg."
+    ]
+   }
+  },
+  {
+   "id": "cph-universal-gravitation-17",
+   "unit": "circular-motion-gravity",
+   "topic": "universal-gravitation",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two rocks in space attract each other with a force F. Complete the statement.",
+   "why": {
+    "correct": "$F = \\frac{Gm_1m_2}{r^2}$. Put the factors in and leave G alone."
+   },
+   "specific": {
+    "frame": "If one mass is doubled, the force becomes ___. If instead the distance is tripled, it becomes ___. If both masses and the distance are all doubled, it becomes ___.",
+    "slots": {
+     "a": {
+      "label": "One mass doubled",
+      "options": [
+       "2F",
+       "4F"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only one of the two masses doubled."
+      }
+     },
+     "b": {
+      "label": "Distance tripled",
+      "options": [
+       "F/9",
+       "F/3",
+       "F/6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The distance is squared.",
+       "2": "Three squared is 9."
+      }
+     },
+     "c": {
+      "label": "All doubled",
+      "options": [
+       "F",
+       "4F",
+       "2F"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The masses give a factor of 4, and the distance takes it away again.",
+       "2": "2 × 2 on top and 2² below."
+      }
+     }
+    },
+    "model": "If one mass is doubled, the force becomes 2F. If instead the distance is tripled, it becomes F/9. If both masses and the distance are all doubled, it becomes F."
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "gene-duplication",
+ "hook": "Wolves have two copies of a gene for digesting starch. Many dogs have ten or more. Nobody designed the extra copies. They arose by copying errors, and some of them turned out to be worth keeping beside a human kitchen.",
+ "prereq": [
+  {
+   "q": "Crossing over normally swaps",
+   "options": [
+    "matching stretches of two homologous chromosomes",
+    "two genes on one chromosome",
+    "whole chromosomes"
+   ],
+   "correct": 0,
+   "why": "The two copies pair up site by site and exchange equal pieces.",
+   "review": "recombination-sex-variation"
+  },
+  {
+   "q": "A mutation that breaks a gene no longer matters to survival if",
+   "options": [
+    "another copy does the same job",
+    "the gene is long",
+    "the mutation is synonymous"
+   ],
+   "correct": 0,
+   "why": "Then the work still gets done.",
+   "review": "mutation-types"
+  }
+ ],
+ "figure": {
+  "figure": "gene-duplication-fates",
+  "caption": "Most duplicates are lost. A few gain a new job or share the old one."
+ },
+ "chain": [
+  {
+   "cause": "Chromosomes pair out of step and cross over",
+   "effect": "one chromosome gains a gene copy, another loses one"
+  },
+  {
+   "cause": "Two copies do the job of one",
+   "effect": "changes in one copy do less harm than before"
+  },
+  {
+   "cause": "Mutations build up",
+   "effect": "most often one copy breaks and becomes a pseudogene"
+  },
+  {
+   "cause": "Now and then a change helps, or the jobs are divided",
+   "effect": "both copies are kept by selection"
+  }
+ ],
+ "ideas": [
+  "Paralogs were separated by a duplication, orthologs by a split between species.",
+  "Unequal crossing over keeps the total: what one product gains, the other loses.",
+  "Fates: loss (most common), a new function, or a division of the old functions.",
+  "Repeated duplication builds gene families, such as the globins and the opsins."
+ ],
+ "misconception": {
+  "wrong": "An extra gene copy is kept because it might be useful one day.",
+  "right": "Selection cannot plan. Most copies decay. A copy is kept when it helps now, for example by adding product, a new function or a share of the old one."
+ },
+ "check": [
+  "evo-gene-duplication-1",
+  "evo-gene-duplication-2",
+  "evo-gene-duplication-4",
+  "evo-gene-duplication-6",
+  "evo-gene-duplication-7",
+  "evo-gene-duplication-9",
+  "evo-gene-duplication-10",
+  "evo-gene-duplication-12"
+ ],
+ "summary": "Duplication gives a genome a second copy of a gene, often through unequal crossing over. With two copies, one can change with less harm. Most duplicates become pseudogenes, some gain new functions, and some pairs divide the old jobs. Repeated rounds make gene families. Paralogs trace back to a duplication and orthologs to a split between species."
+}

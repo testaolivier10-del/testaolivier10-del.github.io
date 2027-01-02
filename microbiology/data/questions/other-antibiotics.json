@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "other-antibiotics-s1": {
+   "kind": "quantitative",
+   "title": "What stops first?",
+   "text": "A culture gets one of four drugs. For 10 minutes the lab follows how fast labeled building blocks enter new protein, RNA, DNA and cell wall. The untreated culture counts as 100.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of synthesis (% of the untreated culture) (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Protein",
+     "RNA",
+     "DNA",
+     "Wall"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "98",
+      "95",
+      "96"
+     ],
+     [
+      "2",
+      "35",
+      "5",
+      "93",
+      "94"
+     ],
+     [
+      "3",
+      "88",
+      "90",
+      "6",
+      "92"
+     ],
+     [
+      "4",
+      "95",
+      "97",
+      "96",
+      "3"
+     ]
+    ]
+   }
+  },
+  "other-antibiotics-s2": {
+   "kind": "quantitative",
+   "title": "Three kinds of ribosomes",
+   "text": "A lab measures how much of two drugs it takes to cut protein making in half on purified ribosomes.",
+   "invented": true,
+   "table": {
+    "caption": "Amount that halves protein making (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Bacterial 70S (mg/L)",
+     "Human 80S (mg/L)",
+     "Human mitochondrial (mg/L)"
+    ],
+    "rows": [
+     [
+      "Q",
+      "2",
+      "800",
+      "10"
+     ],
+     [
+      "S",
+      "1",
+      "900",
+      "700"
+     ]
+    ]
+   }
+  },
+  "other-antibiotics-s3": {
+   "kind": "quantitative",
+   "title": "Rescuing cells from a sulfonamide",
+   "text": "<i>Escherichia coli</i> grows overnight in minimal broth with a sulfonamide. Some tubes get an extra ingredient. OD is a measure of how cloudy the tube is.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in five tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "OD"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "0.80"
+     ],
+     [
+      "Drug",
+      "0.04"
+     ],
+     [
+      "Drug with extra PABA",
+      "0.76"
+     ],
+     [
+      "Drug with extra pteridine, the other half of the first folate step",
+      "0.05"
+     ],
+     [
+      "Drug with ready-made bases, thymidine and amino acids that need folate",
+      "0.72"
+     ]
+    ]
+   }
+  },
+  "other-antibiotics-s4": {
+   "kind": "quantitative",
+   "title": "Two blocks in one pathway",
+   "text": "Bacteria at 1.0 × 10<sup>6</sup> CFU per mL are kept for 24 hours with a sulfonamide, with trimethoprim, or with both. The lab also finds the lowest amount that stops growth.",
+   "invented": true,
+   "table": {
+    "caption": "One drug or two (invented data for practice)",
+    "cols": [
+     "Drug",
+     "CFU per mL after 24 h",
+     "Lowest amount that stops growth"
+    ],
+    "rows": [
+     [
+      "None",
+      "2.0 × 10<sup>9</sup>",
+      ""
+     ],
+     [
+      "Sulfonamide alone",
+      "1.5 × 10<sup>6</sup>",
+      "32 mg/L"
+     ],
+     [
+      "Trimethoprim alone",
+      "1.0 × 10<sup>6</sup>",
+      "2 mg/L"
+     ],
+     [
+      "Both together",
+      "1.0 × 10<sup>3</sup>",
+      "4 mg/L sulfonamide with 0.25 mg/L trimethoprim"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-other-antibiotics-1",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which drug group blocks the making of folate?",
+   "options": [
+    "Macrolides",
+    "Fluoroquinolones",
+    "Aminoglycosides",
+    "Sulfonamides"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bacteria need folate to make the bases of DNA and RNA. We get ours from food.",
+    "options": [
+     "They sit in the large subunit of the ribosome.",
+     "They act on the enzymes that untwist DNA.",
+     "They bind the small subunit of the ribosome.",
+     "Right: they take the place of PABA, a building block of folate."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-2",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug is most likely rifampin?",
+   "stimulus": "other-antibiotics-s1",
+   "options": [
+    "Drug 1",
+    "Drug 2",
+    "Drug 3",
+    "Drug 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the column that falls the most. That is where the drug acts.",
+    "options": [
+     "It stops protein making and leaves RNA alone.",
+     "Right: rifampin blocks RNA polymerase, so RNA falls the most.",
+     "It stops the copying of DNA.",
+     "It stops wall building, like a penicillin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-3",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drug 2 lowered protein making as well, to 35%. What is the best explanation?",
+   "stimulus": "other-antibiotics-s1",
+   "options": [
+    "Proteins are made from mRNA, and the old mRNA soon breaks down",
+    "The drug binds to ribosomes as well as to RNA polymerase itself",
+    "Protein is made from RNA building blocks",
+    "The cells burst and lost their proteins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A block early in a pathway shows up later in everything that depends on it.",
+    "options": [
+     "Right: with no new mRNA, protein making fades a little later.",
+     "One target is enough to explain both columns.",
+     "The two are made from different building blocks, amino acids and nucleotides.",
+     "Then DNA and wall making would have collapsed too."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-4",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drug 3 was ciprofloxacin. Which target fits its row?",
+   "stimulus": "other-antibiotics-s1",
+   "options": [
+    "Transpeptidase",
+    "The small ribosomal subunit",
+    "DNA gyrase",
+    "RNA polymerase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gyrase cuts and rejoins DNA. The drug traps it halfway, and the cuts stay open.",
+    "options": [
+     "Then the wall column would fall.",
+     "Then the protein column would fall.",
+     "Right: DNA that cannot be untwisted cannot be copied.",
+     "Then the RNA column would fall the most."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-5",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did drug 1 lower protein making?",
+   "stimulus": "other-antibiotics-s1",
+   "why": {
+    "correct": "From 100 to 4 is a drop of 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is what is left. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-6",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of drug Q does it take to halve protein making on human 80S ribosomes than on bacterial ones?",
+   "stimulus": "other-antibiotics-s2",
+   "why": {
+    "correct": "800 / 2 = 400 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      800,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        10,
+        2
+       ]
+      },
+      "why": "That compares mitochondrial ribosomes with bacterial ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-7",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which side effect should researchers look for with drug Q in particular?",
+   "stimulus": "other-antibiotics-s2",
+   "options": [
+    "Loss of the cell wall in human tissue",
+    "Damage to cells that need a lot of ATP",
+    "Blocked folate making in the liver",
+    "Copying errors in the DNA of the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mitochondria descend from bacteria, and their ribosomes still resemble bacterial ones.",
+    "options": [
+     "Human cells have no wall.",
+     "Right: at 5 times the working level it halves protein making in mitochondria, which make ATP.",
+     "The drug acts on ribosomes, and human cells do not make folate.",
+     "The table is about ribosomes. DNA is copied by other enzymes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-8",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both drugs hardly touch 80S ribosomes. What does that say about the binding site?",
+   "stimulus": "other-antibiotics-s2",
+   "options": [
+    "It is on the mRNA, which bacteria lack",
+    "It is in the nucleus, out of reach of the drugs",
+    "It is the same in the three kinds of ribosomes",
+    "It has a different shape in 80S ribosomes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "All ribosomes do the same job, but they are not built exactly alike.",
+    "options": [
+     "Bacteria have mRNA. Every ribosome reads it.",
+     "The ribosomes were purified, so nothing kept the drugs out.",
+     "Then all three columns would show similar numbers.",
+     "Right: small differences in rRNA and protein are enough to keep a drug from fitting."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-9",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did the drug alone lower the OD?",
+   "stimulus": "other-antibiotics-s3",
+   "why": {
+    "correct": "(0.80 − 0.04) / 0.80 = 0.95, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.8,
+        0.04
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the percentage of the growth that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-10",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the PABA and pteridine tubes show together?",
+   "stimulus": "other-antibiotics-s3",
+   "options": [
+    "The drug destroys the PABA in the broth before the cells get it",
+    "The cells are unable to take up these ingredients",
+    "The drug competes with PABA for the same spot on the enzyme",
+    "The drug turns into folate inside the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A competitor can be beaten by adding more of the real thing.",
+    "options": [
+     "Then a different ingredient would not matter, and the extra PABA would be destroyed as well.",
+     "PABA rescued the cells, so it got in.",
+     "Right: a lot of PABA pushes the drug aside. The other ingredient does not help.",
+     "Then no rescue would be needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-11",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the ready-made bases, thymidine and amino acids rescue the cells?",
+   "stimulus": "other-antibiotics-s3",
+   "options": [
+    "The cells no longer needed folate to make them",
+    "They bind to the drug and carry it out of the cell",
+    "They are turned into PABA",
+    "They make the enzyme work faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pus and dead tissue contain such products. That is one reason why sulfonamides do poorly there.",
+    "options": [
+     "Right: folate is a helper in making these. With the products supplied, the block matters little.",
+     "Nothing suggests that, and they do not look like the drug.",
+     "They are the end products of the pathway, not its start.",
+     "The enzyme is still blocked."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-12",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A species that takes up folate from its surroundings gets the same drug. What should happen?",
+   "stimulus": "other-antibiotics-s3",
+   "options": [
+    "It stops growing even sooner than <i>E. coli</i>",
+    "It keeps growing if folate is around",
+    "It grows if PABA is around, but not with folate",
+    "Its ribosomes stop working"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same logic explains why the drug spares human cells.",
+    "options": [
+     "The drug blocks the making of folate. This species does not depend on it.",
+     "Right: like our own cells, it can do without the blocked enzyme.",
+     "Folate comes after the block, so it is the more useful of the two.",
+     "The drug does not act on ribosomes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-13",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For each drug, divide the amount needed in the pair by the amount needed alone. Write the setup for the sum of the two fractions, then give the number. (A sum of 0.5 or less counts as synergy.)",
+   "stimulus": "other-antibiotics-s4",
+   "why": {
+    "correct": "4/32 + 0.25/2 = 0.125 + 0.125 = 0.25. That is below 0.5, so the pair is synergistic."
+   },
+   "setup": {
+    "answer": "4/32 + 0.25/2",
+    "mistakes": [
+     {
+      "expr": "32/4 + 2/0.25",
+      "why": "Upside down. Put the amount used in the pair on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         4,
+         32
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         0.25,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-14",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changed in the kind of effect when the two were combined?",
+   "stimulus": "other-antibiotics-s4",
+   "options": [
+    "From bactericidal to bacteriostatic",
+    "Nothing, because both stop growth in each case",
+    "From narrow to broad spectrum",
+    "From bacteriostatic to bactericidal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two partial blocks in one pathway can starve the cell of folate completely.",
+    "options": [
+     "Alone, each left the count near the start. That is bacteriostatic.",
+     "Together they brought the count down 1,000 times.",
+     "One species was tested, so spectrum cannot be judged.",
+     "Right: each alone held the count, and together they gave 3 log reductions."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-15",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sulfonamides block the first step of folate making. Trimethoprim blocks the last one, an enzyme that human cells also have. Why is trimethoprim still usable?",
+   "stimulus": "other-antibiotics-s4",
+   "options": [
+    "It fits the bacterial enzyme thousands of times better",
+    "Human cells do not need that enzyme",
+    "It is too large to enter human cells",
+    "It is turned into PABA in the liver"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A target does not have to be missing in us. It has to be different enough.",
+    "options": [
+     "Right: the same job is done by enzymes of different shape.",
+     "We need it to recycle the folate we eat.",
+     "It can. It just does not bind the human enzyme well.",
+     "It has nothing to do with PABA."
+    ]
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-16",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three drugs act on the ribosome in three ways. Complete the statement.",
+   "why": {
+    "correct": "Misreading makes faulty proteins, and some of them damage the membrane. That helps to explain why aminoglycosides kill."
+   },
+   "specific": {
+    "frame": "Tetracycline ___. Gentamicin, an aminoglycoside, ___. Erythromycin, a macrolide, ___.",
+    "slots": {
+     "a": {
+      "label": "Tetracycline",
+      "options": [
+       "keeps new tRNAs from docking",
+       "blocks the exit tunnel",
+       "stops RNA polymerase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a macrolide, on the large subunit.",
+       "2": "That is rifampin."
+      }
+     },
+     "b": {
+      "label": "Gentamicin",
+      "options": [
+       "makes the ribosome misread the mRNA",
+       "takes the place of PABA",
+       "covers D-Ala-D-Ala"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a sulfonamide.",
+       "2": "That is vancomycin."
+      }
+     },
+     "c": {
+      "label": "Erythromycin",
+      "options": [
+       "blocks the tunnel where the protein leaves",
+       "cuts the mRNA",
+       "traps DNA gyrase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No drug in this topic cuts mRNA.",
+       "2": "That is a fluoroquinolone."
+      }
+     }
+    },
+    "model": "Tetracycline keeps new tRNAs out, gentamicin causes misreading, and erythromycin blocks the exit tunnel."
+   }
+  },
+  {
+   "id": "mbi-other-antibiotics-17",
+   "unit": "antimicrobial-drugs",
+   "topic": "other-antibiotics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Polymyxins push into membranes and hold on to LPS. Which statements fit? Select all that apply.",
+   "options": [
+    "They work mainly on gram-negative bacteria",
+    "They need growing cells to work",
+    "They are more likely to harm human cells than wall drugs are",
+    "They stop bacteria by blocking the 70S ribosome"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Polymyxins such as colistin are mostly held back for infections that few other drugs can treat.",
+    "options": [
+     "Right: LPS is found in the outer membrane, which gram-positive cells lack.",
+     "Not right: a membrane can be damaged whether or not the cell is growing.",
+     "Right: our cells have membranes too, and these drugs can damage the kidneys.",
+     "Not right: their target is the membrane."
+    ]
+   }
+  }
+ ]
+}

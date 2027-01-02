@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "evolutionary-psychology-s1": {
+   "kind": "quantitative",
+   "title": "Beetles that freeze",
+   "text": "On an island, some beetles freeze when a shadow passes and others run. The tendency is inherited. Birds hunt by watching for movement. Researchers count 1,000 beetles in spring and see how many are alive in fall.",
+   "invented": true,
+   "table": {
+    "caption": "Beetles alive (invented data for practice)",
+    "cols": [
+     "Type",
+     "Spring",
+     "Alive in fall"
+    ],
+    "rows": [
+     [
+      "Freeze",
+      "400",
+      "240"
+     ],
+     [
+      "Run",
+      "600",
+      "180"
+     ]
+    ]
+   }
+  },
+  "evolutionary-psychology-s2": {
+   "kind": "text",
+   "title": "What people look for in a partner",
+   "text": "",
+   "source": "Our summary of Walter and others, 2020, Psychological Science",
+   "passage": "<p>In 2020 a team led by Kathryn Walter asked 14,399 people in 45 countries what they want in a partner. On average, men gave more weight than women to looks and youth. Women gave more weight than men to good financial prospects and preferred partners somewhat older. In countries with more gender equality, partners were closer in age. Equality did not reliably predict the other differences.</p>"
+  },
+  "evolutionary-psychology-s3": {
+   "kind": "quantitative",
+   "title": "Snakes and outlets",
+   "text": "In a lab, people get a mild shock whenever a certain picture appears. Later the shocks stop. Researchers count how many more showings it takes until the pictures no longer make the palms sweat.",
+   "invented": true,
+   "table": {
+    "caption": "How long the reaction lasts (invented data for practice)",
+    "cols": [
+     "Picture",
+     "Showings until calm"
+    ],
+    "rows": [
+     [
+      "Snake",
+      "19"
+     ],
+     [
+      "Spider",
+      "17"
+     ],
+     [
+      "Flower",
+      "6"
+     ],
+     [
+      "Electrical outlet",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-evolutionary-psychology-1",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does natural selection need in order to change a population?",
+   "options": [
+    "Skills that parents learn and then pass on through their genes",
+    "Inherited differences that affect how many offspring survive",
+    "A wish of the animals to become better suited to their surroundings",
+    "A plan that leads from simple to more advanced animals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differences, inheritance, unequal numbers of offspring. That is the whole recipe.",
+    "options": [
+     "Learned skills are not written into the genes.",
+     "Right: with no differences, or none that are inherited, nothing can be selected.",
+     "Animals do not evolve by wanting to.",
+     "Selection has no goal."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-2",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the beetles that freeze survived to fall?",
+   "stimulus": "evolutionary-psychology-s1",
+   "why": {
+    "correct": "$240/400 = 0.60$, or 60%. For the runners it is $180/600 = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      240,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        240,
+        1000
+       ]
+      },
+      "why": "You divided by all the beetles. Divide by those that freeze, 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-3",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the surviving beetles are of the type that freezes?",
+   "stimulus": "evolutionary-psychology-s1",
+   "why": {
+    "correct": "$240/(240 + 180) = 240/420 = 57\\%$, up from 40% in spring."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      240,
+      {
+       "fn": "add",
+       "args": [
+        240,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the survival rate of this type. The question asks about its share among the survivors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-4",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you expect if this goes on for many generations?",
+   "stimulus": "evolutionary-psychology-s1",
+   "options": [
+    "Each beetle freezes more as it gets older",
+    "Beetles that freeze become more common",
+    "The birds stop hunting on the island",
+    "The runners learn to freeze by watching"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Individuals live or die. Populations evolve.",
+    "options": [
+     "Selection changes the makeup of a population, not the habits of one beetle.",
+     "Right: they leave more young, and the young inherit the tendency.",
+     "They may change their methods, but the data do not suggest that they stop.",
+     "Learning is another process. The tendency here is inherited."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-5",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Then a lizard that hunts by smell arrives, and it finds frozen beetles easily. What does this show about \"well adapted\"?",
+   "stimulus": "evolutionary-psychology-s1",
+   "options": [
+    "It depends on the surroundings",
+    "It is a fixed quality of a species",
+    "It means stronger and more advanced",
+    "It is the same as learning quickly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same idea is used for people: a taste for sugar and fat helped when food was scarce.",
+    "options": [
+     "Right: a tendency that helped against birds can harm when the danger changes.",
+     "The same beetles did well before and do badly now.",
+     "The lizard did not make the runners stronger. It changed what works.",
+     "No beetle learned anything here."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-6",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would an evolutionary psychologist explain why women on average give more weight to resources?",
+   "stimulus": "evolutionary-psychology-s2",
+   "options": [
+    "Women decided long ago that money was more important",
+    "Women need money and men do not",
+    "Pregnancy and nursing made help more valuable",
+    "Advertising teaches girls to want wealthy partners"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "State a theory in its own terms first. Then ask how to test it.",
+    "options": [
+     "Selection does not work by decisions.",
+     "That is neither true nor an evolutionary argument.",
+     "Right: this is the idea of parental investment. The sex that puts more into each child gains more from being choosy.",
+     "That is a social explanation. It may also be true, but it is not the evolutionary one."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-7",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the results fits a social explanation, one based on roles and opportunities?",
+   "stimulus": "evolutionary-psychology-s2",
+   "options": [
+    "Looks matter to men in many places",
+    "Partners are closer in age where equality is greater",
+    "Men and women differ in the same direction in many countries",
+    "The study covered 45 countries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One study can hold support for two views. Sort the findings, not the camps.",
+    "options": [
+     "A pattern found in many places fits the evolutionary account more easily.",
+     "Right: that difference moves with social conditions.",
+     "This is the finding that evolutionary researchers point to.",
+     "That is how it was done, not a result."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-8",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the averages in this study is right?",
+   "stimulus": "evolutionary-psychology-s2",
+   "options": [
+    "The averages hold for couples of the same sex as well",
+    "Many women care about looks more than many men do",
+    "A man you meet will value looks more than resources",
+    "A preference in a survey is the same as a choice in life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Average differences between groups are not descriptions of persons.",
+    "options": [
+     "The passage does not report on them.",
+     "Right: the groups overlap a great deal, so an average tells little about one person.",
+     "The result is about averages, not about a certain man.",
+     "What people say they want and whom they choose can differ."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-9",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A columnist writes, \"Evolution made men prefer youth, so it is right that they leave their wives.\" What is the error?",
+   "stimulus": "evolutionary-psychology-s2",
+   "options": [
+    "It assumes that men and women are the same",
+    "It uses a result from too few countries",
+    "It treats a natural tendency as a moral reason",
+    "It confuses natural selection with learning"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Science can describe how a tendency arose. It cannot tell you that you should follow it.",
+    "options": [
+     "The columnist claims a difference.",
+     "There were 45. The problem is the step from \"is\" to \"ought\".",
+     "Right: this is the naturalistic fallacy. Illness is natural as well, and we treat it.",
+     "The error lies in the conclusion about what is right."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-10",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, the reaction to the two animals lasts how many times as long as the reaction to the flower and the outlet?",
+   "stimulus": "evolutionary-psychology-s3",
+   "why": {
+    "correct": "Animals: mean 18. The others: mean 6.5. Then $18/6.5 = 2.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         19,
+         17
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         6,
+         7
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 11.5,
+      "why": "That is the difference in showings. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-11",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Outlets are more dangerous in modern homes than snakes. How would an evolutionary psychologist explain the result?",
+   "stimulus": "evolutionary-psychology-s3",
+   "options": [
+    "People meet snakes more often than outlets",
+    "Outlets give off a signal that calms people down",
+    "Snakes were a danger for a very long time, and outlets are new",
+    "Snakes look more like a danger to people because they are ugly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Our minds were shaped in conditions that differ from today's.",
+    "options": [
+     "Most people see outlets daily and snakes rarely.",
+     "Nothing suggests this.",
+     "Right: a readiness to fear had many generations to spread for the one and not for the other.",
+     "That names a feeling. It does not explain where it came from."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-12",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other explanation has to be ruled out before we accept this one?",
+   "stimulus": "evolutionary-psychology-s3",
+   "options": [
+    "The shocks were given to one group and not to the other",
+    "The palms sweat more in people who are calm",
+    "People have heard frightening things about snakes since childhood",
+    "People had not seen flowers before the study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In some studies guns and knives gave results like those for snakes. That is a problem for the simple version of the story.",
+    "options": [
+     "Each kind of picture was paired with shocks.",
+     "Sweating rises with arousal.",
+     "Right: stories and films could produce the same result. Tests with infants, or with modern dangers such as guns, help to decide.",
+     "Nearly everyone has seen flowers."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-13",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In some shorebirds the males sit on the eggs and raise the chicks alone. What does the idea of parental investment predict for these birds?",
+   "options": [
+    "Neither sex cares for the chicks",
+    "Both sexes choose at random",
+    "Females compete, and males are choosy",
+    "Males compete, and females are choosy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The idea is about investment, not about being male or female. That is what makes it testable.",
+    "options": [
+     "The males do, as the question says.",
+     "A large difference in investment should lead to a difference in choosiness.",
+     "Right: the sex that puts more into the young should be the choosier one. In several such species the females are larger and fight over males.",
+     "That is the prediction for species in which females invest more."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-14",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps by which a tendency spreads through natural selection in order.",
+   "options": [
+    "Individuals differ in an inherited tendency",
+    "Those with one form of it survive or mate more successfully",
+    "They leave more surviving offspring",
+    "The tendency is more common in the next generation"
+   ],
+   "why": {
+    "correct": "Difference, advantage, more offspring, a changed population. No step requires an individual to change."
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-15",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a peacock.",
+   "why": {
+    "correct": "A trait can pay off in offspring even if it costs years of life."
+   },
+   "specific": {
+    "frame": "His huge tail makes it ___ to escape from predators. It became common because it helps in ___. This is an example of ___.",
+    "slots": {
+     "a": {
+      "label": "Survival",
+      "options": [
+       "harder",
+       "easier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is heavy and easy to see."
+      }
+     },
+     "b": {
+      "label": "Benefit",
+      "options": [
+       "winning mates",
+       "finding food"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tail does not help him to feed."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "sexual selection",
+       "the naturalistic fallacy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is an error in moral reasoning."
+      }
+     }
+    },
+    "model": "His huge tail makes it harder to escape from predators, but it helps in winning mates, so this is an example of sexual selection."
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-16",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which would be a good test of an evolutionary idea about behavior? Select all that apply.",
+   "options": [
+    "Asking people whether their behavior feels natural",
+    "Finding a story in which the behavior was once useful",
+    "Checking whether the behavior appears in very different cultures",
+    "Predicting something new that other explanations do not predict"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Critics call untested accounts \"just-so stories\". Good research goes past them.",
+    "options": [
+     "Feelings about it do not show where it came from.",
+     "A clever story can be told for nearly any behavior, so it tests nothing.",
+     "Right: if it depends on one culture, a shared evolutionary origin is less likely.",
+     "Right: a story made up afterward is easy. A risky prediction is not."
+    ]
+   }
+  },
+  {
+   "id": "ips-evolutionary-psychology-17",
+   "unit": "brain-behavior",
+   "topic": "evolutionary-psychology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would natural selection explain? Select all that apply.",
+   "options": [
+    "A trained dolphin jumps through a hoop",
+    "Newborns turn toward a touch on the cheek and start to suck",
+    "Teenagers in one town start wearing green hats",
+    "A child speaks Korean because her parents do"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask whether the behavior itself is inherited or picked up in a lifetime.",
+    "options": [
+     "This was learned within its lifetime.",
+     "Right: this inherited reflex helps a baby to feed.",
+     "A fashion spreads by imitation, not by genes.",
+     "The ability to learn language is inherited. Which language is learned depends on the home."
+    ]
+   }
+  }
+ ]
+}

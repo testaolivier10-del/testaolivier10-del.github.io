@@ -1,0 +1,72 @@
+{
+ "topic": "bacterial-gene-expression",
+ "hook": "<i>E. coli</i> in milk makes hundreds of times more of the enzyme that splits lactose than <i>E. coli</i> in plain broth. Nothing about its DNA has changed. A switch has.",
+ "prereq": [
+  {
+   "q": "A culture grows 16 times in 2 hours. How many doublings is that?",
+   "options": [
+    "4 doublings",
+    "16 doublings",
+    "8 doublings"
+   ],
+   "correct": 0,
+   "why": "2 × 2 × 2 × 2 = 16, so 4 doublings.",
+   "review": "generation-time"
+  },
+  {
+   "q": "Where is the main DNA of a bacterium?",
+   "options": [
+    "Loose in the cytoplasm",
+    "Inside a nucleus",
+    "In the cell wall"
+   ],
+   "correct": 0,
+   "why": "Bacteria have no nucleus, so ribosomes can reach an mRNA while it is still being made.",
+   "review": "bacterial-cytoplasm"
+  }
+ ],
+ "figure": {
+  "figure": "lac-operon-off-on",
+  "caption": "The same DNA twice. What changes is the protein sitting on it."
+ },
+ "chain": [
+  {
+   "cause": "No lactose is present",
+   "effect": "the repressor sits on the operator and blocks RNA polymerase"
+  },
+  {
+   "cause": "Lactose enters and a little becomes allolactose",
+   "effect": "allolactose binds the repressor, which lets go of the DNA"
+  },
+  {
+   "cause": "RNA polymerase moves along the genes",
+   "effect": "one mRNA is made for three proteins"
+  },
+  {
+   "cause": "The proteins bring in and split lactose",
+   "effect": "the cell has a new food, and the signal fades as lactose is used up"
+  }
+ ],
+ "ideas": [
+  "Bacterial genes for one job often sit together in an operon and share one promoter.",
+  "A repressor blocks the operator. An inducer removes the repressor.",
+  "Operons that break down a food are switched on by it. Operons that build a product are switched off by it.",
+  "With glucose around, the lac operon stays low even when lactose is present.",
+  "A new sigma factor can switch on many operons at once."
+ ],
+ "misconception": {
+  "wrong": "Lactose switches the operon on by binding to the DNA.",
+  "right": "A form of lactose binds the repressor, a protein. The repressor then lets go of the DNA."
+ },
+ "check": [
+  "mbi-bacterial-gene-expression-1",
+  "mbi-bacterial-gene-expression-2",
+  "mbi-bacterial-gene-expression-4",
+  "mbi-bacterial-gene-expression-6",
+  "mbi-bacterial-gene-expression-7",
+  "mbi-bacterial-gene-expression-14",
+  "mbi-bacterial-gene-expression-17",
+  "mbi-bacterial-gene-expression-18"
+ ],
+ "summary": "Bacteria group genes for one job into operons with a single promoter. In the lac operon a repressor sits on the operator until allolactose pulls it off, and glucose keeps the operon low until it runs out. To read a mutant, ask two questions: is the operon on without its signal, and does an extra repressor gene repair it?"
+}

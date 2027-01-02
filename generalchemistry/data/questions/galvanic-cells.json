@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "galvanic-cells-s1": {
+   "kind": "quantitative",
+   "title": "A chromium and lead cell",
+   "text": "A strip of chromium stands in 0.250 L of 0.100 M Cr(NO<sub>3</sub>)<sub>3</sub>. A strip of lead stands in 0.250 L of 0.100 M Pb(NO<sub>3</sub>)<sub>2</sub>. A wire and a salt bridge with NaNO<sub>3</sub> connect them. After a few hours the strips are dried and weighed.",
+   "invented": true,
+   "table": {
+    "caption": "Masses of the strips (invented data for practice)",
+    "cols": [
+     "Strip",
+     "Mass before (g)",
+     "Mass after (g)"
+    ],
+    "rows": [
+     [
+      "Chromium",
+      "18.420",
+      "18.160"
+     ],
+     [
+      "Lead",
+      "25.075",
+      "26.629"
+     ]
+    ]
+   }
+  },
+  "galvanic-cells-s2": {
+   "kind": "quantitative",
+   "title": "Five tries at one cell",
+   "text": "A class builds a cell from zinc in Zn(NO<sub>3</sub>)<sub>2</sub> and silver in AgNO<sub>3</sub>. Each group makes one change.",
+   "invented": true,
+   "table": {
+    "caption": "What the groups saw (invented data for practice)",
+    "cols": [
+     "Group",
+     "Setup",
+     "Meter reads"
+    ],
+    "rows": [
+     [
+      "1",
+      "Salt bridge with KNO<sub>3</sub>",
+      "+1.56 V"
+     ],
+     [
+      "2",
+      "No salt bridge",
+      "0.00 V"
+     ],
+     [
+      "3",
+      "Meter leads swapped",
+      "−1.56 V"
+     ],
+     [
+      "4",
+      "Salt bridge with KCl",
+      "Starts at +1.56 V, then falls; a white solid forms"
+     ],
+     [
+      "5",
+      "Zinc strip put straight into the AgNO<sub>3</sub> beaker",
+      "0.00 V; gray crystals grow on the zinc"
+     ]
+    ]
+   }
+  },
+  "galvanic-cells-s3": {
+   "kind": "quantitative",
+   "title": "Reading cell notation",
+   "text": "Three cells are written in short form.",
+   "invented": true,
+   "table": {
+    "caption": "Three cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Notation"
+    ],
+    "rows": [
+     [
+      "1",
+      "Zn(s) | Zn<sup>2+</sup>(aq) || Cl<sub>2</sub>(g) | Cl<sup>−</sup>(aq) | Pt(s)"
+     ],
+     [
+      "2",
+      "Pt(s) | H<sub>2</sub>(g) | H<sup>+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s)"
+     ],
+     [
+      "3",
+      "Fe(s) | Fe<sup>2+</sup>(aq) || MnO<sub>4</sub><sup>−</sup>(aq), Mn<sup>2+</sup>(aq), H<sup>+</sup>(aq) | Pt(s)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-galvanic-cells-1",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which strip is the anode, and how do the masses show it?",
+   "stimulus": "galvanic-cells-s1",
+   "options": [
+    "Lead, because it gained mass",
+    "Chromium, because it is the lighter strip",
+    "Chromium, because it lost mass",
+    "Lead, because its ions carry the smaller charge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Oxidation at the anode, reduction at the cathode.",
+    "options": [
+     "Metal builds up where ions gain electrons. That is the reduction, at the cathode.",
+     "The size of the strip does not matter. Look at the change.",
+     "Right: Cr atoms lost electrons and went into solution as Cr<sup>3+</sup>.",
+     "The charge does not decide it. The oxidation happens where metal dissolves."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-2",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of electrons went through the wire?",
+   "stimulus": "galvanic-cells-s1",
+   "why": {
+    "correct": "$18.420 - 18.160 = 0.260\\ \\text{g}$ of Cr, which is $\\frac{0.260}{52.00} = 0.00500\\ \\text{mol}$. Each atom gives 3 electrons: 0.0150 mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.26,
+        51.996
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "units": [
+     "mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.26,
+        51.996
+       ]
+      },
+      "why": "That is the moles of chromium. Each atom gives 3 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-3",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What mass of lead, in grams, should those electrons deposit?",
+   "stimulus": "galvanic-cells-s1",
+   "why": {
+    "correct": "Each Pb<sup>2+</sup> takes 2 electrons: $\\frac{0.0150}{2} = 0.00750\\ \\text{mol}$. $0.00750 \\times 207.2 = 1.55\\ \\text{g}$. The strip gained 26.629 − 25.075 = 1.554 g, so it fits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.26,
+            51.996
+           ]
+          },
+          3
+         ]
+        },
+        2
+       ]
+      },
+      207.2
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.26,
+          51.996
+         ]
+        },
+        207.2
+       ]
+      },
+      "why": "That is a 1 to 1 ratio. Two Cr give 6 electrons, enough for three Pb."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.015,
+        207.2
+       ]
+      },
+      "why": "Each Pb<sup>2+</sup> needs 2 electrons, so divide the electrons by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-4",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the concentration of Cr<sup>3+</sup> at the end, in M? Take the volume as 0.250 L.",
+   "stimulus": "galvanic-cells-s1",
+   "why": {
+    "correct": "0.00500 mol of new Cr<sup>3+</sup> in 0.250 L adds $\\frac{0.00500}{0.250} = 0.020\\ \\text{M}$. The total is 0.120 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.26,
+          51.996
+         ]
+        },
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.08,
+      "why": "Chromium dissolves, so its ions become more concentrated, not less."
+     },
+     {
+      "value": 0.02,
+      "why": "That is what was added. The solution started at 0.100 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-5",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which way do the NO<sub>3</sub><sup>−</sup> ions of the salt bridge move, and why?",
+   "stimulus": "galvanic-cells-s1",
+   "options": [
+    "Into the lead beaker, where Pb<sup>2+</sup> ions need negative partners",
+    "Along the wire, together with the electrons",
+    "Into both beakers equally, since they spread by diffusion",
+    "Into the chromium beaker, where new Cr<sup>3+</sup> ions add positive charge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Anions move toward the anode, cations toward the cathode.",
+    "options": [
+     "Pb<sup>2+</sup> ions are leaving that solution, so positive ions move in there.",
+     "Ions do not travel through metal. Electrons do not travel through the solution.",
+     "The charge that builds up in each beaker decides the direction.",
+     "Right: without them that side would become positive and the reaction would stop."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-6",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does group 2 read zero?",
+   "stimulus": "galvanic-cells-s2",
+   "options": [
+    "The bridge is what carries the electrons from beaker to beaker",
+    "Without a path for ions, charge would build up in the beakers",
+    "The bridge supplies the electrons that the meter counts",
+    "Zinc needs potassium ions nearby before it can dissolve"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A circuit has to be closed: electrons in the wire, ions in the solution.",
+    "options": [
+     "Electrons take the wire. The bridge carries ions.",
+     "Right: the first few electrons make one side positive and the other negative, and the flow stops.",
+     "The electrons come from the zinc.",
+     "Zinc dissolves in many solutions. Potassium ions are spectators."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-7",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the reading of group 3 tell you?",
+   "stimulus": "galvanic-cells-s2",
+   "options": [
+    "The reaction now runs backward, from silver to zinc",
+    "The cell has run down and is taking up energy",
+    "Silver is now the anode, because it has the negative lead",
+    "The cell works as in group 1, and the leads are reversed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A minus sign means that the lead marked + is touching the anode.",
+    "options": [
+     "Moving the leads of a meter does not change the chemistry.",
+     "A dead cell reads zero.",
+     "The anode is where oxidation happens, and that is still zinc.",
+     "Right: the sign shows which lead is joined to the cathode."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-8",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the white solid of group 4?",
+   "stimulus": "galvanic-cells-s2",
+   "options": [
+    "ZnCl<sub>2</sub>, from Zn<sup>2+</sup> and the Cl<sup>−</sup> of the bridge",
+    "KNO<sub>3</sub>, from K<sup>+</sup> and the NO<sub>3</sub><sup>−</sup> of the beakers",
+    "Zn metal, from Zn<sup>2+</sup> that gained electrons",
+    "AgCl, from Ag<sup>+</sup> and the Cl<sup>−</sup> of the bridge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choose bridge ions that do not react with anything in the beakers.",
+    "options": [
+     "ZnCl<sub>2</sub> is soluble.",
+     "Potassium salts and nitrates are soluble.",
+     "Zinc is oxidized here. Its ions form, they are not used up.",
+     "Right: it takes away the Ag<sup>+</sup> that the cathode needs."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-9",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Group 5 has the right metals and ions. Why is there no voltage?",
+   "stimulus": "galvanic-cells-s2",
+   "options": [
+    "Zinc and silver ions do not react until a salt bridge is added",
+    "Zinc gives its electrons directly to Ag<sup>+</sup> at its own surface",
+    "The reaction has a positive free energy change in one beaker",
+    "Silver nitrate does not conduct, so the circuit is broken"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The point of two beakers is to keep the reactants apart, so that the electrons have to take the long way.",
+    "options": [
+     "They do react: the gray crystals are silver.",
+     "Right: the reaction runs, but no electrons need the wire.",
+     "The reaction is the same one as in group 1, and it happens.",
+     "AgNO<sub>3</sub> is a strong electrolyte and conducts well."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-10",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the overall reaction in cell 1?",
+   "stimulus": "galvanic-cells-s3",
+   "options": [
+    "Zn<sup>2+</sup>(aq) + 2Cl<sup>−</sup>(aq) → Zn(s) + Cl<sub>2</sub>(g)",
+    "Zn(s) + Cl<sub>2</sub>(g) + Pt(s) → ZnCl<sub>2</sub>(s) + Pt(s)",
+    "Zn(s) + Cl<sub>2</sub>(g) → Zn<sup>2+</sup>(aq) + 2Cl<sup>−</sup>(aq)",
+    "Zn(s) + 2Cl<sup>−</sup>(aq) → Zn<sup>2+</sup>(aq) + Cl<sub>2</sub>(g)"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read from left to right: anode, its ions, bridge, cathode side.",
+    "options": [
+     "That puts the reduction on the left. The anode is written on the left.",
+     "Platinum takes no part, and ZnCl<sub>2</sub> stays dissolved as ions.",
+     "Right: zinc is on the left, so it is oxidized, and chlorine is reduced.",
+     "Here both substances would lose electrons. The charge does not balance either."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-11",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why do cells 1 to 3 contain platinum?",
+   "stimulus": "galvanic-cells-s3",
+   "options": [
+    "Platinum is the reducing agent in each of these cells",
+    "Platinum speeds the ions through the salt bridge",
+    "No solid in that half-reaction can carry electrons",
+    "Platinum stops the two solutions from mixing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gases and dissolved ions need a surface where electrons can be handed over.",
+    "options": [
+     "Pt does not change. It is an inert surface.",
+     "The platinum sits in one half and does not touch the bridge.",
+     "Right: platinum conducts and does not react.",
+     "The salt bridge keeps them apart."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-12",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Balance the reaction in cell 3 with the smallest whole numbers. How many moles of Fe react with 2 mol of MnO<sub>4</sub><sup>−</sup>?",
+   "stimulus": "galvanic-cells-s3",
+   "why": {
+    "correct": "MnO<sub>4</sub><sup>−</sup> + 8H<sup>+</sup> + 5e<sup>−</sup> → Mn<sup>2+</sup> + 4H<sub>2</sub>O takes 5 electrons, and Fe gives 2. For 10 electrons: 2 MnO<sub>4</sub><sup>−</sup> and 5 Fe."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.05,
+    "units": [
+     "mole"
+    ],
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The electrons do not match in a 1 to 1 ratio: Fe gives 2 and MnO<sub>4</sub><sup>−</sup> takes 5."
+     },
+     {
+      "value": 10,
+      "why": "That is the number of electrons. Each Fe gives two of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-13",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which way do electrons move in the wire of a galvanic cell?",
+   "options": [
+    "From the cathode to the anode",
+    "From the salt bridge to both electrodes",
+    "From the anode to the cathode",
+    "Back and forth between the electrodes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Alphabetical order helps: from A to C.",
+    "options": [
+     "That is the direction of the reaction run in reverse.",
+     "The bridge holds ions and no free electrons.",
+     "Right: they are released by oxidation and used by reduction.",
+     "The reaction pushes them one way."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-14",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which happen at the cathode while a galvanic cell runs? Select all that apply.",
+   "options": [
+    "Loss of mass from a dissolving metal strip",
+    "Anions of the salt bridge move toward it",
+    "Reduction",
+    "Electrons are released into the wire"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Reduction at the cathode: both begin with a consonant. Anode and oxidation both begin with a vowel.",
+    "options": [
+     "Not right: metal dissolves at the anode.",
+     "Not right: anions move toward the anode. Cations come here.",
+     "Right: the electrons that arrive are taken up there.",
+     "Not right: they are released at the anode."
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-15",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a cell with a cadmium anode (Cd<sup>2+</sup>, 112.41 g/mol), 0.0240 mol of electrons pass through the wire. Write the setup for the mass of cadmium that dissolves, in grams. Then give the number.",
+   "why": {
+    "correct": "$0.0240\\ \\text{mol e}^- \\times \\frac{1\\ \\text{mol Cd}}{2\\ \\text{mol e}^-} \\times 112.41\\ \\text{g/mol} = 1.35\\ \\text{g}$."
+   },
+   "setup": {
+    "answer": "0.0240 / 2 * 112.41",
+    "mistakes": [
+     {
+      "expr": "0.0240 * 112.41",
+      "why": "Each Cd atom gives 2 electrons, so there are half as many Cd atoms."
+     },
+     {
+      "expr": "0.0240 * 2 * 112.41",
+      "why": "Divide by 2. One Cd atom supplies two electrons."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.024,
+         2
+        ]
+       },
+       112.41
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-16",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell has a cobalt strip of 5.89 g (58.93 g/mol) as the anode and 0.500 L of 0.400 M Cu<sup>2+</sup> at the cathode. How many moles of electrons can it deliver before something runs out?",
+   "why": {
+    "correct": "Cobalt: $\\frac{5.89}{58.93} = 0.100\\ \\text{mol}$, which gives 0.200 mol of electrons. Copper ions: $0.500 \\times 0.400 = 0.200\\ \\text{mol}$, which could take 0.400 mol. Cobalt runs out first, at 0.200 mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        5.89,
+        58.933
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "units": [
+     "mole"
+    ],
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is what the copper ions could take. The cobalt cannot supply so many."
+     },
+     {
+      "value": 0.1,
+      "why": "That is the moles of cobalt. Each atom gives 2 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-galvanic-cells-17",
+   "unit": "electrochemistry",
+   "topic": "galvanic-cells",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell is written Mg(s) | Mg<sup>2+</sup>(aq) || Sn<sup>2+</sup>(aq) | Sn(s). Complete the statement.",
+   "why": {
+    "correct": "Left side: oxidation. Right side: reduction."
+   },
+   "specific": {
+    "frame": "Magnesium is the ___. The tin strip gets ___. Positive ions of the salt bridge move toward the ___.",
+    "slots": {
+     "a": {
+      "label": "Role of Mg",
+      "options": [
+       "anode",
+       "cathode"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The electrode on the left of the notation is where oxidation happens."
+      }
+     },
+     "b": {
+      "label": "Mass of the tin strip",
+      "options": [
+       "heavier",
+       "lighter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sn<sup>2+</sup> ions gain electrons there and become solid tin."
+      }
+     },
+     "c": {
+      "label": "Where the cations go",
+      "options": [
+       "tin beaker",
+       "magnesium beaker"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mg<sup>2+</sup> ions already add positive charge there. Negative ions go that way."
+      }
+     }
+    },
+    "model": "Magnesium is the anode. The tin strip gets heavier. Positive ions of the salt bridge move toward the tin beaker."
+   }
+  }
+ ]
+}

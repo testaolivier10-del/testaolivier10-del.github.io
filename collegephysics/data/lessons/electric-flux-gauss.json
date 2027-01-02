@@ -1,0 +1,71 @@
+{
+ "topic": "electric-flux-gauss",
+ "hook": "You can find the net charge on the whole Earth without leaving your street. Measure the electric field at the ground, multiply by the area of the planet, and one law does the rest.",
+ "prereq": [
+  {
+   "q": "What does it mean when field lines are crowded together?",
+   "options": [
+    "The field is strong there",
+    "The field is weak there",
+    "The charge there is moving"
+   ],
+   "correct": 0,
+   "why": "Spacing shows strength. Flux turns the counting of lines into a number.",
+   "review": "field-lines-conductors"
+  },
+  {
+   "q": "A steady wind blows at a window frame. When does the most air pass through?",
+   "options": [
+    "When the frame faces the wind",
+    "When the frame is edge on",
+    "The tilt makes no difference"
+   ],
+   "correct": 0,
+   "why": "Water in a pipe works in the same way: the flow is speed times the area it passes through. Field through a tilted frame needs the cosine too.",
+   "review": "continuity-flow"
+  }
+ ],
+ "figure": {
+  "figure": "electric-flux-gauss-surfaces",
+  "caption": "Count the lines that cross. Only charge inside gives a total that is not zero."
+ },
+ "chain": [
+  {
+   "cause": "Field passes through a surface",
+   "effect": "there is a flux, <i>EA</i> cos θ"
+  },
+  {
+   "cause": "A closed surface holds a net charge",
+   "effect": "more lines cross in one direction than in the other"
+  },
+  {
+   "cause": "A charge sits outside",
+   "effect": "its lines go in and come out, and add nothing"
+  },
+  {
+   "cause": "The charge has a simple shape",
+   "effect": "a well chosen surface gives the field in one line"
+  }
+ ],
+ "ideas": [
+  "$\\Phi = EA\\cos\\theta$, with θ measured from the normal of the surface.",
+  "<b>Gauss’s law:</b> $\\Phi_{total} = \\frac{Q_{inside}}{\\varepsilon_0}$ for any closed surface.",
+  "An even sphere of charge acts from outside like a point charge at its center.",
+  "At the surface of a conductor, and between two parallel plates: $E = \\frac{\\sigma}{\\varepsilon_0}$."
+ ],
+ "misconception": {
+  "wrong": "If the total flux through a closed surface is zero, the field on it is zero.",
+  "right": "Zero total flux means zero <i>net</i> charge inside. Field can still pass through, going in at one side and out at the other."
+ },
+ "check": [
+  "cph-electric-flux-gauss-1",
+  "cph-electric-flux-gauss-2",
+  "cph-electric-flux-gauss-3",
+  "cph-electric-flux-gauss-6",
+  "cph-electric-flux-gauss-7",
+  "cph-electric-flux-gauss-8",
+  "cph-electric-flux-gauss-13",
+  "cph-electric-flux-gauss-16"
+ ],
+ "summary": "Flux is field times area times the cosine of the angle to the normal. For a closed surface the total flux depends just on the net charge inside, divided by ε<sub>0</sub>. When the charge has a simple shape, that gives the field outside a sphere, between plates and next to a conductor."
+}

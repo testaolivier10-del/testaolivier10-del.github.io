@@ -1,0 +1,62 @@
+/* Random Walk Lab (generalbiology/assets/tools/random-walk-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: indigo the left side and what leaves it, orange the right side, gold the marked molecule, green time. */
+.rw-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .rw-stage{flex:1;}
+.rw-stage [hidden]{display:none !important;}
+.rw-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#C3D6DD;font-family:var(--font-ui);}
+.rw-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.rw-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.rw-bar{display:flex;gap:8px;flex:none;}
+.rw-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.rw-b:hover{background:#EDF3F7;} .rw-b .tk2-i{width:18px;height:18px;} .rw-b.is-main{background:#22323F;border-color:#22323F;color:#fff;} .rw-b.is-main:hover{background:#34495A;} .rw-b:disabled{opacity:.5;cursor:default;} .rw-b[hidden]{display:none;}
+.rw-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+/* the picture keeps its colors in both themes, and so do its knobs */
+.rw-scene .tk2-handle,.rw-scene .tk2-drag{--cink:#7A4A12;--white:#fff;--card:#fff;--ink:#1B2A33;} .rw-scene .is-start{--cink:#1B2A33;} .rw-scene .is-far{--cink:#0B6E63;} :root[data-theme="dark"] .rw-scene .tk2-dot{background:#fff;}
+.rw-scene .tk2-handle .tk2-dot{width:20px;height:20px;border-width:4px;} .rw-scene .tk2-handle .tk2-ar{display:none;} .rw-scene .tk2-handle.is-quiet .tk2-dot{border-color:#fff;background:#7A4A12 !important;box-shadow:0 0 0 2.5px #7A4A12,0 1px 4px rgba(0,0,0,.4);}
+.rw-scene .is-start .tk2-groove{height:8px;margin-top:-4px;border:0;border-radius:9px;background:linear-gradient(90deg,#8E9AE0,#fff 50%,#E9A27C);box-shadow:0 0 0 2px rgba(255,255,255,.55);} .rw-scene .tk2-drag .tk2-tag{font-size:15px;white-space:nowrap;}
+.rw-row{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;} .rw-row .rw-pre{flex:1 1 auto;} .rw-b{box-shadow:none !important;}
+.rw-gold{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B8,#E39A00);box-shadow:0 0 0 2px #7A5200;} .rw-b.is-on{background:#FFF1C2;border-color:#7A5200;}
+.rw-pre{display:flex;flex-wrap:wrap;gap:8px;}
+.rw-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .rw-p:hover{background:var(--ctint);} .rw-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .rw-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .rw-short{display:none;}
+@keyframes rw-fade{from{opacity:.35;} to{opacity:1;}} .rw-scene.is-fade .rw-cv{animation:rw-fade .22s ease-out;}
+.rw-seg{position:absolute;transform:translateX(-50%);display:flex;align-items:center;z-index:3;border:2px solid #4A5B68;border-radius:999px;background:#fff;overflow:hidden;box-shadow:0 3px 8px rgba(11,27,51,.25);} .rw-seg span{padding:0 4px 0 14px;font:900 14px/1 var(--font-ui);color:#4A5B66;}
+.rw-s{min-height:40px;min-width:44px;padding:0 13px;border:0;background:transparent;color:#22323F;font:900 14.5px/1 var(--font-ui);cursor:pointer;} .rw-s.is-on{background:#22323F;color:#fff;} .rw-s:focus-visible{outline:3px solid #0B1B33;outline-offset:-4px;} .rw-s.is-on:focus-visible{outline-color:#fff;}
+.rw-row .tk2-tabs{margin:0;}
+/* why */
+.rw-why{flex:none;min-height:58px;}
+.rw-why .tk2-cause{min-height:0;}
+.rw-why .is-left{--cz-ink:#3A4BB0;} .rw-why .is-right{--cz-ink:#A63F09;} .rw-why .is-tag{--cz-ink:#7A5200;} .rw-why .is-time{--cz-ink:#0B6E63;}
+:root[data-theme="dark"] .rw-why .is-left{--cz-ink:#B4BEFF;} :root[data-theme="dark"] .rw-why .is-right{--cz-ink:#FFB98A;} :root[data-theme="dark"] .rw-why .is-tag{--cz-ink:#FFD97A;} :root[data-theme="dark"] .rw-why .is-time{--cz-ink:#7FE0D0;}
+/* Test yourself */
+.rw-num{display:flex;flex-direction:column;gap:5px;} .rw-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.rw-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.rw-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.rw-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .rw-num.is-no input{border-color:var(--bad);} .rw-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.rw-q,.rw-form,.rw-msg,.rw-act{display:flex;flex-direction:column;gap:12px;}
+.rw-msg:empty,.rw-act:empty,.rw-sol:empty,.rw-q:empty,.rw-below:empty{display:none;}
+.rw-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.rw-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rw-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.rw-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.rw-op:hover{border-color:var(--cink);} .rw-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .rw-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.rw-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .rw-op input{color-scheme:dark;}
+.rw-op.is-no{border-color:var(--bad);} .rw-op.is-ok{border-color:var(--good);} .rw-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.rw-below .tk2-ok-t{margin-top:4px;} .rw-below .rw-msg:has(.tk2-ok-t) ~ .rw-form .rw-ops{display:none;}
+.rw-check{align-self:flex-start;min-width:130px;} .rw-check[hidden]{display:none;}
+.rw-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .rw-msg .tk2-ok-t{margin:0;}
+.rw-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.rw-act .tk2-btn{align-self:stretch;} .rw-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.rw-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.rw-ref p{margin:0 0 10px;} .rw-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .rw-scene{min-height:430px;} .rw-why{min-height:58px;} }
+@media (min-width:641px) and (max-width:900px),(min-width:1000px) and (max-width:1240px){ .rw-long{display:none;} .rw-short{display:inline;} }
+@media (max-width:640px){
+  .rw-why{min-height:88px;} .rw-pre{gap:5px;flex-wrap:nowrap;} .rw-p{flex:1 1 auto;padding:0 4px;font-size:12.5px;min-width:44px;} .rw-long{display:none;} .rw-short{display:inline;}
+  .rw-row .tk2-tabs{flex:1 1 100%;} .rw-bar{flex:1 1 100%;} .rw-b.is-hold span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .rw-b.is-hold{flex:0 0 46px;} .rw-b{flex:1 1 0;padding:0 8px;font-size:14px;} .rw-scene{border-radius:14px;min-height:0;} .rw-scene .tk2-drag .tk2-tag{font-size:13.5px;}
+}
+@media (max-width:379px){ .rw-p{font-size:11.5px;padding:0 2px;} .rw-b{font-size:13px;padding:0 4px;gap:5px;} .rw-bar{gap:5px;} }
+/* under 1000 px the question is never a scroll box of its own */
+@media (max-width:999.98px){ .ls-root.tk2.tk2-qs .ls-dock{max-height:none;overflow:visible;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .rw-stage > .tk2-head{display:none;} .rw-long{display:none;} .rw-short{display:inline;} .rw-p{padding:0 10px;} .rw-row{flex-wrap:nowrap;} .rw-row .rw-pre{gap:5px;flex-wrap:nowrap;} .rw-row .tk2-tabs{flex:none;} .rw-row .tk2-tab-n{display:none;} .rw-bar{gap:5px;} .rw-b{padding:0 10px;font-size:14px;} .rw-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} }

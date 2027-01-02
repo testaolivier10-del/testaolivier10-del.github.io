@@ -1,0 +1,58 @@
+<p>Put a metal spoon and a wooden spoon in hot soup. A minute later one is too hot to hold. Heat had to go somewhere, and different materials responded to it in different ways. Calorimetry uses that response to measure heat.</p>
+
+<h2>Specific heat</h2>
+<p>The <b>specific heat</b>, <i>c</i>, of a substance is the heat that warms 1 g of it by 1 °C. Water needs 4.184 J. Copper needs 0.385 J, less than a tenth as much. So a gram of copper warms more than ten times as much as a gram of water for the same heat.</p>
+<p>$$q = mc\Delta T$$</p>
+<p>Δ<i>T</i> is always final minus starting temperature. If something cools, Δ<i>T</i> and <i>q</i> are both negative. A change of 1 °C is the same size as a change of 1 K, so the two units can be swapped here.</p>
+<p>The <b>heat capacity</b>, <i>C</i>, belongs to a whole object, such as a cup or a machine. Its unit is J/°C and there is no mass to multiply by: <i>q</i> = <i>C</i>Δ<i>T</i>.</p>
+
+<h2>Hot meets cold</h2>
+<p>Drop something hot into something cold inside an insulated container. They end at one shared temperature. The heat that leaves one enters the other:</p>
+<p>$$q_{\text{hot}} = -q_{\text{cold}}$$</p>
+<div class="worked">
+<p><b>Worked problem: naming a metal.</b> A 35.0 g metal cylinder at 99.4 °C goes into 80.0 g of water at 20.0 °C. The final temperature is 23.6 °C. What is the specific heat of the metal?</p>
+<p><b>1. Heat gained by the water.</b> $(80.0\ \text{g})(4.184\ \frac{\text{J}}{\text{g °C}})(3.6\ \text{°C}) = 1205\ \text{J}$.</p>
+<p><b>2. Temperature change of the metal.</b> $23.6 - 99.4 = -75.8\ \text{°C}$.</p>
+<p><b>3. Set heat lost equal to heat gained.</b> $c = \frac{-1205\ \text{J}}{(35.0\ \text{g})(-75.8\ \text{°C})} = 0.45\ \text{J/(g °C)}$.</p>
+<p><b>4. Compare.</b> Iron is 0.449 J/(g °C), so iron is a good candidate.</p>
+</div>
+
+<h2>Two kinds of calorimeter</h2>
+<p>A <b>calorimeter</b> is an insulated container in which you watch a temperature change. There are two common designs, and they do not measure the same thing.</p>
+<figure id="fig-two" data-fig="calorimetry-two-calorimeters"><figcaption>The foam cup is open to the pressure of the air. The steel container is sealed, so its volume cannot change.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Coffee cup calorimeter</th><th>Bomb calorimeter</th></tr></thead>
+<tbody>
+<tr><th>Held constant</th><td>Pressure</td><td>Volume</td></tr>
+<tr><th>The heat equals</th><td>Δ<i>H</i></td><td>Δ<i>U</i></td></tr>
+<tr><th>Used for</th><td>Reactions in solution</td><td>Burning a sample in oxygen</td></tr>
+<tr><th>Heat goes into</th><td>The solution, and a little into the cup</td><td>The water and steel together</td></tr>
+<tr><th>Formula</th><td><i>q</i> = <i>mc</i>Δ<i>T</i>, plus <i>C</i>Δ<i>T</i> for the cup</td><td><i>q</i> = <i>C</i><sub>cal</sub>Δ<i>T</i></td></tr>
+</tbody>
+</table>
+<p>The heat of the reaction has the opposite sign to the heat the calorimeter gains:</p>
+<p>$$q_{\text{rxn}} = -(q_{\text{solution}} + q_{\text{calorimeter}})$$</p>
+<div class="worked">
+<p><b>Worked problem: a neutral drain.</b> 60.0 mL of 0.500 M HCl and 60.0 mL of 0.500 M KOH, both at 22.30 °C, are mixed in a foam cup. The highest temperature is 25.55 °C. Take the density as 1.00 g/mL, the specific heat as 4.18 J/(g °C) and the cup as 15 J/°C. Find Δ<i>H</i> per mole of water formed.</p>
+<p><b>1. Mass and Δ<i>T</i>.</b> The solution is 120.0 g, and $\Delta T = 3.25\ \text{°C}$.</p>
+<p><b>2. Heat gained.</b> Solution: $(120.0)(4.18)(3.25) = 1630\ \text{J}$. Cup: $(15)(3.25) = 49\ \text{J}$. Total: 1679 J.</p>
+<p><b>3. Moles.</b> $0.0600\ \text{L} \times 0.500\ \text{M} = 0.0300\ \text{mol}$ of water.</p>
+<p><b>4. Divide and fix the sign.</b> $\Delta H = \frac{-1.679\ \text{kJ}}{0.0300\ \text{mol}} = -56.0\ \text{kJ/mol}$. The accepted value for a strong acid and a strong base is close to −56 kJ/mol.</p>
+</div>
+
+<h2>Calibrating a bomb calorimeter</h2>
+<p>Nobody adds up the heat capacity of every steel part. Instead, you burn a substance whose heat is already known. Benzoic acid is the usual choice, at 26.43 kJ for each gram. Suppose 1.000 g raises the temperature by 2.500 °C. Then $C = \frac{26.43\ \text{kJ}}{2.500\ \text{°C}} = 10.57\ \text{kJ/°C}$, and every later run in that calorimeter uses this number.</p>
+<p>Because the volume is fixed, a bomb calorimeter gives Δ<i>U</i>. To get Δ<i>H</i>, add Δ<i>n RT</i> for the gases, as in the last topic. The correction is usually well under 1%.</p>
+
+<h2>Reading a real graph</h2>
+<p>No cup is a perfect insulator. While the reaction runs, a little heat already leaks out, so the highest reading is slightly too low. The fix is to keep recording after the peak. Draw a line through the slow fall and carry it back to the moment of mixing.</p>
+<figure id="fig-time" data-fig="calorimetry-temperature-time"><figcaption>The dashed line estimates the temperature the cup would have reached if all the heat had arrived at once.</figcaption></figure>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to flip the sign.</b> The solution gained heat, so the reaction lost it.</li>
+<li><b>Using one Δ<i>T</i> for two objects.</b> The metal and the water share a final temperature. They started at different ones.</li>
+<li><b>Using the mass of only one solution.</b> After mixing, the whole mixture warms.</li>
+<li><b>Mixing J and kJ.</b> <i>mc</i>Δ<i>T</i> comes out in J. Most Δ<i>H</i> values are in kJ.</li>
+<li><b>Stopping before dividing by moles.</b> A heat in kJ is for one run. A value in kJ/mol can be compared with a table.</li>
+</ul>

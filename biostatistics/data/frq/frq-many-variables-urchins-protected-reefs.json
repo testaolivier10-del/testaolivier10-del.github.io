@@ -1,0 +1,225 @@
+{
+ "id": "frq-many-variables-urchins-protected-reefs",
+ "type": "problem",
+ "points": 10,
+ "title": "Sea urchins inside and outside a protected area",
+ "units": [
+  "many-variables"
+ ],
+ "topics": [
+  "multiple-regression",
+  "categories-ancova",
+  "adjusting-confounders",
+  "choosing-a-model"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Urchins on 36 reefs",
+  "invented": true,
+  "text": "Divers count sea urchins (per square meter) on 18 reefs in a protected area and 18 reefs outside it. They also note the depth of each reef. Protected reefs lie deeper on average (10.4 m against 6.1 m). Two regressions predict the density of urchins. Protected is 1 inside the area and 0 outside. AIC = −2 × log-likelihood + 2 × number of coefficients.",
+  "table": {
+   "caption": "Two models for urchins per square meter, n = 36 (invented data for practice)",
+   "cols": [
+    "Term",
+    "Model 1: coefficient (SE)",
+    "Model 2: coefficient (SE)"
+   ],
+   "rows": [
+    [
+     "Intercept",
+     "15.54 (0.98)",
+     "21.51 (1.11)"
+    ],
+    [
+     "Protected",
+     "−8.09 (1.39)",
+     "−3.90 (1.11)"
+    ],
+    [
+     "Depth (m)",
+     "not in the model",
+     "−0.977 (0.146)"
+    ],
+    [
+     "Log-likelihood",
+     "−101.36",
+     "−85.99"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does the coefficient −8.09 in model 1 mean? Use model 1 to give the mean density in both groups of reefs.",
+   "rubric": [
+    {
+     "point": "Protected reefs have on average 8.09 fewer urchins per square meter than the other reefs.",
+     "accept": [
+      "the difference between the two sample means"
+     ]
+    },
+    {
+     "point": "Outside: 15.54. Protected: 15.54 − 8.09 = 7.45 urchins per square meter.",
+     "accept": [
+      "15.5 and 7.5"
+     ]
+    }
+   ],
+   "sample": "Protected reefs have 8.09 fewer urchins per square meter on average. The mean outside is the intercept, 15.54, and the mean inside is 15.54 − 8.09 = 7.45."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By model 2, what density is predicted for a protected reef at a depth of 8 m?",
+   "rubric": [
+    {
+     "point": "Setup: 21.51 − 3.90 × 1 − 0.977 × 8.",
+     "accept": [
+      "uses the indicator value 1 and the depth 8"
+     ]
+    },
+    {
+     "point": "About 9.8 urchins per square meter.",
+     "accept": [
+      "9.79 to 9.8"
+     ]
+    }
+   ],
+   "sample": "21.51 − 3.90 − 0.977 × 8 = 21.51 − 3.90 − 7.82 = 9.79 urchins per square meter.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         21.51,
+         3.9
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.977,
+         8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         21.51,
+         {
+          "fn": "mul",
+          "args": [
+           0.977,
+           8
+          ]
+         }
+        ]
+       },
+       "why": "That is a reef outside the protected area. Add the coefficient of Protected, −3.90."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           21.51,
+           3.9
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.977,
+           8
+          ]
+         }
+        ]
+       },
+       "why": "The coefficient of depth is negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the coefficient of Protected changes so much from model 1 to model 2. Use the numbers for depth.",
+   "rubric": [
+    {
+     "point": "Depth is a confounder: protected reefs are deeper, and deeper reefs have fewer urchins.",
+     "accept": [
+      "depth is linked to both protection and urchins"
+     ]
+    },
+    {
+     "point": "The depth difference of about 4.3 m times −0.977 is about −4.2, which is the part of −8.09 that depth accounts for.",
+     "accept": [
+      "−8.09 + 4.2 is about −3.9"
+     ]
+    }
+   ],
+   "sample": "Protected reefs are 10.4 − 6.1 = 4.3 m deeper, and each meter goes with 0.977 fewer urchins. That alone gives a difference of about −4.2. The rest, about −3.9, is the difference at equal depth."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the AIC of both models. Which one is preferred?",
+   "rubric": [
+    {
+     "point": "Model 1: 202.72 + 4 = 206.7. Model 2: 171.98 + 6 = 178.0.",
+     "accept": [
+      "206.72 and 177.98"
+     ]
+    },
+    {
+     "point": "Model 2, because its AIC is smaller (by about 29).",
+     "accept": [
+      "the one with depth"
+     ]
+    }
+   ],
+   "sample": "Model 1: −2 × (−101.36) + 2 × 2 = 206.72. Model 2: −2 × (−85.99) + 2 × 3 = 177.98. Model 2 has the smaller AIC, so it is preferred."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "With 33 degrees of freedom the t multiplier is 2.035. Give the 95% confidence interval for the adjusted difference. Does the study show that protection reduces urchins? Explain.",
+   "rubric": [
+    {
+     "point": "−3.90 ± 2.035 × 1.11, which is about −6.2 to −1.6 urchins per square meter.",
+     "accept": [
+      "−6.16 to −1.64"
+     ]
+    },
+    {
+     "point": "Not by itself. The reefs were not assigned to protection, so other differences (for example the type of rock or the distance to a harbor) may remain.",
+     "accept": [
+      "observational study; residual confounding"
+     ]
+    }
+   ],
+   "sample": "The interval is −3.90 ± 2.26, or −6.16 to −1.64. For equal depth, protected reefs have fewer urchins. But nobody assigned reefs to protection by lot. Other differences, such as the kind of rock, could explain the gap."
+  }
+ ]
+}

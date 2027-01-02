@@ -1,0 +1,67 @@
+<p>A softball pitcher whips a straight arm around the shoulder. At release the elbow moves at 9.0 m/s, the wrist at 16.8 m/s and the ball at 19.8 m/s. Three points, three speeds. But they all swing through the same angle in the same time. To describe the arm as a whole, use angles.</p>
+
+<h2>Measuring the angle in radians</h2>
+<p>An object that turns has an <b>axis of rotation</b>, the line it turns around. A point at a distance $r$ from the axis moves along an arc of length $s$. The angle in <b>radians</b> is the arc divided by the radius:</p>
+<p>$$\theta = \frac{s}{r}$$</p>
+<figure id="fig-radian" data-fig="rotational-kinematics-radian"><figcaption>When the arc is as long as the radius, the angle is one radian.</figcaption></figure>
+<p>A full circle has an arc of $2\pi r$, so one revolution is $2\pi\text{ rad} = 360°$. A radian is a length over a length. It has no real unit, and "rad" can appear or vanish in a calculation.</p>
+
+<h2>Angular velocity and angular acceleration</h2>
+<p>The change in angle, $\Delta\theta$, is the <b>angular displacement</b>. Counterclockwise is usually taken as positive. Two rates follow, just as on a line:</p>
+<p>$$\omega = \frac{\Delta\theta}{\Delta t} \qquad \alpha = \frac{\Delta\omega}{\Delta t}$$</p>
+<p>The <b>angular velocity</b> $\omega$ (omega) is in rad/s. The <b>angular acceleration</b> $\alpha$ (alpha) is in rad/s². A rigid object has one value of each. Machines are often rated in rpm. To change rpm to rad/s, multiply by $2\pi$ and divide by 60.</p>
+
+<h2>The same equations with new letters</h2>
+<p>If $\alpha$ is constant, nothing new has to be learned:</p>
+<table class="compare">
+<thead><tr><th>On a line, constant a</th><th>Turning, constant α</th></tr></thead>
+<tbody>
+<tr><td>v = v₀ + at</td><td>ω = ω₀ + αt</td></tr>
+<tr><td>Δx = v₀t + ½at²</td><td>Δθ = ω₀t + ½αt²</td></tr>
+<tr><td>v² = v₀² + 2aΔx</td><td>ω² = ω₀² + 2αΔθ</td></tr>
+<tr><td>Δx = ½(v₀ + v)t</td><td>Δθ = ½(ω₀ + ω)t</td></tr>
+</tbody>
+</table>
+<p>Choose an equation the way you did before. List the five quantities, mark the three you know and the one you want, and pick the equation without the fifth. If an angle is given in revolutions or degrees, change it to radians first. Then every answer comes out in rad/s or rad/s² without extra factors.</p>
+<p>Graphs carry over too. On a graph of ω against time, the slope is α and the area is the angle turned.</p>
+<div class="worked">
+<p><b>Worked problem: a rotor coasts down.</b> A lab rotor turns at 2400 rpm when the motor is switched off. It stops in 25.0 s with a constant angular acceleration. Find α and the number of turns it makes while it stops.</p>
+<p><b>1. Change units.</b> $\omega_0 = 2400 \times \frac{2\pi}{60\text{ s}} = 251\text{ rad/s}$.</p>
+<p><b>2. Angular acceleration.</b> $\alpha = \frac{0 - 251\text{ rad/s}}{25.0\text{ s}} = -10.1\text{ rad/s}^2$. The sign is opposite to ω₀, so it slows.</p>
+<p><b>3. Angle.</b> $\Delta\theta = \frac{1}{2}(\omega_0 + \omega)t = \frac{1}{2}(251\text{ rad/s})(25.0\text{ s}) = 3140\text{ rad}$.</p>
+<p><b>4. Turns.</b> $\frac{3140\text{ rad}}{2\pi\text{ rad/rev}} = 500\text{ rev}$.</p>
+<p><b>5. Check.</b> The average rate is 1200 rpm, or 20 turns a second. In 25 s that makes 500 turns.</p>
+</div>
+
+<h2>From the whole object to one point</h2>
+<p>Multiply by the distance from the axis:</p>
+<p>$$s = r\theta \qquad v = r\omega \qquad a_t = r\alpha$$</p>
+<p>The speed $v$ is the <b>tangential speed</b>. These three work only in radians, because they come from $\theta = s/r$.</p>
+<figure id="fig-arm" data-fig="rotational-kinematics-arm"><figcaption>One arm at 30 rad/s. The arrows grow in step with the distance from the shoulder.</figcaption></figure>
+<p>A long limb is a speed machine. Small angles at the hip or the shoulder become high speeds at the foot or the hand. It is why a tennis racket helps, and why pitchers release the ball with the arm stretched out.</p>
+
+<h2>Two parts of the acceleration</h2>
+<p>A point on a turning object can accelerate in two ways at once.</p>
+<ul>
+<li><b>Toward the axis:</b> $a_c = \frac{v^2}{r} = r\omega^2$. It is there whenever the object turns, since the velocity changes direction.</li>
+<li><b>Along the circle:</b> $a_t = r\alpha$, the <b>tangential acceleration</b>. It is there only when the rate of turning changes.</li>
+</ul>
+<p>They are at right angles, so the total is $\sqrt{a_c^2 + a_t^2}$.</p>
+<div class="worked">
+<p><b>Worked problem: a rotor starts up.</b> A tube holder sits 0.110 m from the axis of a rotor that starts from rest with α = 40.0 rad/s². Find both parts of its acceleration after 0.50 s and after 5.0 s.</p>
+<p><b>1. Along the circle.</b> $a_t = r\alpha = (0.110\text{ m})(40.0\text{ rad/s}^2) = 4.40\text{ m/s}^2$ at both times.</p>
+<p><b>2. At 0.50 s.</b> $\omega = \alpha t = 20.0\text{ rad/s}$, so $a_c = (0.110\text{ m})(20.0\text{ rad/s})^2 = 44.0\text{ m/s}^2$.</p>
+<p><b>3. At 5.0 s.</b> $\omega = 200\text{ rad/s}$, so $a_c = (0.110\text{ m})(200\text{ rad/s})^2 = 4400\text{ m/s}^2$.</p>
+<p><b>4. Make sense of it.</b> The centripetal part grows with the square of the time. Soon it is all that counts.</p>
+</div>
+
+<h2>Wheels that are linked</h2>
+<p>Ask what the parts share. Two gears on one axle share ω. Two gears joined by a chain share the speed of the chain, so $r_1\omega_1 = r_2\omega_2$, and the small gear turns faster. A cyclist who shifts to a smaller rear gear makes the wheel turn faster for the same turning of the pedals.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using degrees or revolutions in $s = r\theta$ or $v = r\omega$.</b></li>
+<li><b>Giving the rim a larger ω.</b> It has a larger v.</li>
+<li><b>Setting the acceleration to zero because α is zero.</b> The centripetal part stays.</li>
+<li><b>Reading α = −5 rad/s² as "slowing down".</b> It slows only if ω is positive.</li>
+</ul>

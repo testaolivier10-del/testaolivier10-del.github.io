@@ -1,0 +1,71 @@
+{
+ "topic": "breeders-equation",
+ "hook": "In 1977 it hardly rained on a small island in the Galápagos. Most finches starved. Those with deep, strong bills could crack the hard seeds that were left. Would their chicks have deep bills too, and how deep? One short equation gave the answer to within 0.02 mm.",
+ "prereq": [
+  {
+   "q": "The selection differential $S$ is",
+   "options": [
+    "the mean of the selected parents minus the mean of all before selection",
+    "the mean of the offspring minus the mean of the parents",
+    "the number of survivors divided by the total"
+   ],
+   "correct": 0,
+   "why": "It is measured within one generation.",
+   "review": "measuring-selection"
+  },
+  {
+   "q": "Which heritability tells how far offspring follow their parents?",
+   "options": [
+    "the narrow-sense one, with the additive variance",
+    "the broad-sense one, with all genetic variance",
+    "either of the two"
+   ],
+   "correct": 0,
+   "why": "Parents pass on single alleles.",
+   "review": "heritability"
+  }
+ ],
+ "figure": {
+  "figure": "breeders-equation-finches",
+  "caption": "Compare the two thick bars. How much of the upper one is left in the lower one?"
+ },
+ "chain": [
+  {
+   "cause": "Selection picks parents",
+   "effect": "their mean lies a distance S from the old mean"
+  },
+  {
+   "cause": "Only additive effects are passed on reliably",
+   "effect": "offspring keep a share h² of that distance"
+  },
+  {
+   "cause": "The offspring mean moves by R",
+   "effect": "the next generation starts from there"
+  },
+  {
+   "cause": "After many generations",
+   "effect": "variation runs down, or a limit is met, and the change slows"
+  }
+ ],
+ "ideas": [
+  "$R = h^2 S$. Add $R$ to the old mean of the whole population.",
+  "Realized heritability: $\\frac{R}{S}$, or total $R$ over the sum of $S$.",
+  "Average $S$ over both sexes. If one sex is not selected, halve it.",
+  "Large populations respond longer, because drift removes less variation."
+ ],
+ "misconception": {
+  "wrong": "Selection for a trait means that the trait will change.",
+  "right": "Without additive variance nothing happens, however strong selection is. $R$ is zero if either $h^2$ or $S$ is zero."
+ },
+ "check": [
+  "evo-breeders-equation-1",
+  "evo-breeders-equation-2",
+  "evo-breeders-equation-3",
+  "evo-breeders-equation-5",
+  "evo-breeders-equation-6",
+  "evo-breeders-equation-9",
+  "evo-breeders-equation-12",
+  "evo-breeders-equation-14"
+ ],
+ "summary": "The breeder's equation joins selection and inheritance. Selection moves the parents by S, and the offspring keep the share h² of that. It predicts a few generations well. Over long times the outcome depends on how much variation is left, how large the population is and what else selection is doing."
+}

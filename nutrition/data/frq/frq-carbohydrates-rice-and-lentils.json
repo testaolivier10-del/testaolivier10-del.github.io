@@ -1,0 +1,202 @@
+{
+ "id": "frq-carbohydrates-rice-and-lentils",
+ "type": "problem",
+ "points": 10,
+ "title": "Two lunches and the hours after",
+ "units": [
+  "carbohydrates"
+ ],
+ "topics": [
+  "fiber",
+  "blood-glucose",
+  "glycemic-response",
+  "carbohydrate-functions"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two lunches",
+  "invented": true,
+  "text": "An adult without diabetes eats lunch A on Monday and lunch B on Tuesday. Blood glucose is measured before and after. Both lunches have the same energy.",
+  "table": {
+   "caption": "Two lunches (invented data for practice)",
+   "cols": [
+    "",
+    "Lunch A: white rice, juice",
+    "Lunch B: lentils, barley, vegetables"
+   ],
+   "rows": [
+    [
+     "Available carbohydrate (g)",
+     "80",
+     "52"
+    ],
+    [
+     "Glycemic index",
+     "70",
+     "35"
+    ],
+    [
+     "Fiber (g)",
+     "2",
+     "17"
+    ],
+    [
+     "Glucose before (mg/dL)",
+     "88",
+     "87"
+    ],
+    [
+     "Glucose at 40 minutes (mg/dL)",
+     "148",
+     "113"
+    ],
+    [
+     "Glucose at 5 hours (mg/dL)",
+     "84",
+     "86"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the glycemic load of each lunch. Enter the load of lunch A to check your number.",
+   "rubric": [
+    {
+     "point": "Lunch A: $\\frac{70 \\times 80}{100} = 56$.",
+     "accept": [
+      "56"
+     ]
+    },
+    {
+     "point": "Lunch B: $\\frac{35 \\times 52}{100} = 18.2$.",
+     "accept": [
+      "about 18"
+     ]
+    }
+   ],
+   "sample": "Lunch A: $\\frac{70 \\times 80}{100} = 56$. Lunch B: $\\frac{35 \\times 52}{100} = 18.2$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         70,
+         80
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         70,
+         80
+        ]
+       },
+       "why": "Divide by 100, because the index is a percent."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give two reasons from the table or from what you know about these foods why glucose rose less after lunch B.",
+   "rubric": [
+    {
+     "point": "It brings less available carbohydrate.",
+     "accept": [
+      "52 g instead of 80 g"
+     ]
+    },
+    {
+     "point": "Its fiber, some of which forms a gel, and the intact structure of lentils and barley slow digestion and uptake.",
+     "accept": [
+      "viscous fiber slows uptake",
+      "starch in whole kernels is reached slowly"
+     ]
+    }
+   ],
+   "sample": "Lunch B has less available carbohydrate, 52 g instead of 80 g. It also has much more fiber. The fiber of barley forms a gel that slows the uptake of glucose, and starch inside whole kernels is digested slowly."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Describe how the body brings glucose down after lunch A. Name the hormone, the cells that release it and two of its effects.",
+   "rubric": [
+    {
+     "point": "Beta cells of the pancreas release insulin when glucose rises.",
+     "accept": [
+      "insulin from beta cells"
+     ]
+    },
+    {
+     "point": "Insulin brings glucose carriers to the surface of muscle and fat cells, so they take in glucose.",
+     "accept": [
+      "muscle and fat take up glucose"
+     ]
+    },
+    {
+     "point": "It tells the liver to store glucose as glycogen and to stop releasing it.",
+     "accept": [
+      "the liver builds glycogen"
+     ]
+    }
+   ],
+   "sample": "High glucose makes the beta cells of the pancreas release insulin. Insulin brings glucose carriers to the surface of muscle and fat cells, so they take glucose in. It also tells the liver to store glucose as glycogen and to stop releasing it."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "At 5 hours no glucose is coming from the gut, yet the blood still has about 85 mg/dL. Explain where the glucose comes from.",
+   "rubric": [
+    {
+     "point": "Alpha cells release more glucagon as glucose and insulin fall.",
+     "accept": [
+      "glucagon rises"
+     ]
+    },
+    {
+     "point": "The liver breaks down glycogen and makes new glucose, and releases it into the blood.",
+     "accept": [
+      "liver glycogen feeds the blood"
+     ]
+    }
+   ],
+   "sample": "As glucose and insulin fall, alpha cells release more glucagon. It makes the liver break down glycogen and make some new glucose, which is released into the blood. Muscle glycogen does not help, because muscle keeps its glucose."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A friend says: \"This proves that lunch B prevents diabetes.\" Give one reason why the data cannot show this.",
+   "rubric": [
+    {
+     "point": "One person, one meal of each and a few hours cannot show what happens to disease over years.",
+     "accept": [
+      "single person",
+      "short time; glucose after a meal is not the disease"
+     ]
+    }
+   ],
+   "sample": "The data come from one person who ate each lunch once, and they cover five hours. Diabetes develops over years, so a long study with many people would be needed."
+  }
+ ]
+}

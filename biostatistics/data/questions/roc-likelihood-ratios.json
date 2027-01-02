@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "roc-likelihood-ratios-s1": {
+   "kind": "quantitative",
+   "title": "A urine marker for bladder stones in cats",
+   "text": "A clinic compares a urine marker in cats with bladder stones and cats without them. A level above the cutoff counts as positive.",
+   "invented": true,
+   "table": {
+    "caption": "Four cutoffs (invented data for practice)",
+    "cols": [
+     "Cutoff",
+     "Sensitivity",
+     "Specificity"
+    ],
+    "rows": [
+     [
+      "above 10",
+      "0.95",
+      "0.40"
+     ],
+     [
+      "above 20",
+      "0.85",
+      "0.70"
+     ],
+     [
+      "above 30",
+      "0.60",
+      "0.88"
+     ],
+     [
+      "above 40",
+      "0.30",
+      "0.98"
+     ]
+    ]
+   }
+  },
+  "roc-likelihood-ratios-s2": {
+   "kind": "quantitative",
+   "title": "Three ill horses and four healthy ones",
+   "text": "A blood score is measured in seven horses. Three have a liver disease.",
+   "invented": true,
+   "table": {
+    "caption": "Blood scores (invented data for practice)",
+    "cols": [
+     "Group",
+     "Scores"
+    ],
+    "rows": [
+     [
+      "Liver disease",
+      "6, 8, 9"
+     ],
+     [
+      "Healthy",
+      "3, 5, 6, 7"
+     ]
+    ]
+   }
+  },
+  "roc-likelihood-ratios-s3": {
+   "kind": "quantitative",
+   "title": "A bedside sign",
+   "text": "A doctor checks a simple sign for a joint infection. Its sensitivity is 0.80 and its specificity is 0.90. In patients like these, the chance of an infection before the check is 20%.",
+   "invented": true,
+   "table": {
+    "caption": "What is known (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Sensitivity",
+      "0.80"
+     ],
+     [
+      "Specificity",
+      "0.90"
+     ],
+     [
+      "Pretest probability",
+      "0.20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-roc-likelihood-ratios-1",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does each point on a ROC curve stand for?",
+   "options": [
+    "One person who took the test",
+    "One possible cutoff of the test",
+    "One study in which the test was used",
+    "One level of prevalence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slide the cutoff from high to low, and the point moves from the bottom left to the top right.",
+    "options": [
+     "A person has one score. A point sums up two whole groups.",
+     "Right: each cutoff has its own sensitivity and false positive rate.",
+     "All points come from the same study.",
+     "Prevalence does not appear on a ROC curve at all."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-2",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "The point for \"above 20\" is drawn on a ROC curve. How far across (on the horizontal axis) is it?",
+   "stimulus": "roc-likelihood-ratios-s1",
+   "why": {
+    "correct": "The horizontal axis shows the false positive rate, $1 - 0.70 = 0.30$. The height is the sensitivity, 0.85."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.7
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "That is the specificity. The axis shows 1 minus specificity."
+     },
+     {
+      "value": 0.85,
+      "why": "That is the height of the point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-3",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest Youden index among the four cutoffs?",
+   "stimulus": "roc-likelihood-ratios-s1",
+   "why": {
+    "correct": "The four values are 0.35, 0.55, 0.48 and 0.28. The largest is $0.85 + 0.70 - 1 = 0.55$, for \"above 20\"."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.85,
+        0.7
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.55,
+      "why": "Subtract 1 from the sum."
+     },
+     {
+      "value": 0.48,
+      "why": "That is for \"above 30\". Check the other cutoffs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-4",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the positive likelihood ratio for the cutoff \"above 40\"?",
+   "stimulus": "roc-likelihood-ratios-s1",
+   "why": {
+    "correct": "$\\frac{0.30}{1 - 0.98} = \\frac{0.30}{0.02} = 15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.3,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.98
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.98
+       ]
+      },
+      "why": "Divide by the false positive rate, 1 − 0.98, not by the specificity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-5",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A vet wants a cutoff at which a <i>positive</i> result says the most. Which cutoff is best, and what is the price?",
+   "stimulus": "roc-likelihood-ratios-s1",
+   "options": [
+    "Above 10; it raises many false alarms",
+    "Above 20; it misses 15% of the cats with stones",
+    "Above 30; it is a fair middle way",
+    "Above 40; it misses 70% of the cats with stones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is no best cutoff without a purpose. The Youden index is one choice among several.",
+    "options": [
+     "It finds most cats with stones, but its positive likelihood ratio is just 1.6.",
+     "It has the largest Youden index, but its positive likelihood ratio is just 2.8.",
+     "Its positive likelihood ratio is 5. One cutoff does better.",
+     "Right: its positive likelihood ratio is 15, but the sensitivity is 0.30."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-6",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pair each ill horse with each healthy one. In how many of the 12 pairs is the score of the ill horse higher? Count a tie as half.",
+   "stimulus": "roc-likelihood-ratios-s2",
+   "why": {
+    "correct": "The horse with 6 beats 3 and 5, ties with 6 and loses to 7: 2.5. The horses with 8 and 9 beat all four: 4 each. The sum is 10.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.5,
+      {
+       "fn": "add",
+       "args": [
+        4,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "You counted the tie of 6 and 6 as a win. It counts as half."
+     },
+     {
+      "value": 10,
+      "why": "You left out the tie of 6 and 6. It counts as half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-7",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the area under the ROC curve?",
+   "stimulus": "roc-likelihood-ratios-s2",
+   "why": {
+    "correct": "The area is the share of pairs in the right order: $\\frac{10.5}{12} = 0.875$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10.5,
+      12
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        12
+       ]
+      },
+      "why": "Count the tie as half a pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-8",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this area say?",
+   "stimulus": "roc-likelihood-ratios-s2",
+   "options": [
+    "An ill horse usually has a higher score than a healthy one",
+    "About 7 of 8 horses in the study get the right diagnosis",
+    "A horse with a high score has a 7 in 8 chance of being ill",
+    "The score finds 7 of 8 ill horses"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The area judges the whole test over all cutoffs. With seven horses, it is also very uncertain.",
+    "options": [
+     "Right: in about 7 of 8 random pairs.",
+     "That would need a cutoff. The area uses none.",
+     "That is a predictive value, and it depends on how common the disease is.",
+     "That is a sensitivity, and it needs a cutoff too."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-9",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the positive likelihood ratio of the sign?",
+   "stimulus": "roc-likelihood-ratios-s3",
+   "why": {
+    "correct": "$\\frac{0.80}{1 - 0.90} = 8$. The sign is 8 times as common in infected patients as in the others."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.8,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.8,
+        0.9
+       ]
+      },
+      "why": "Divide by the false positive rate, 0.10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-10",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the negative likelihood ratio?",
+   "stimulus": "roc-likelihood-ratios-s3",
+   "why": {
+    "correct": "$\\frac{1 - 0.80}{0.90} = \\frac{0.20}{0.90} = 0.22$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.2,
+      0.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.8,
+        0.9
+       ]
+      },
+      "why": "The top is the false negative rate, 1 − 0.80."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        0.2
+       ]
+      },
+      "why": "Upside down. People with the infection go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-11",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sign is present. What is the post-test probability of an infection?",
+   "stimulus": "roc-likelihood-ratios-s3",
+   "why": {
+    "correct": "Pretest odds: $\\frac{0.20}{0.80} = 0.25$. Times 8 gives post-test odds of 2. As a probability: $\\frac{2}{3} = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ppv",
+     "args": [
+      0.2,
+      0.8,
+      0.9
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Those are the odds. Turn them into a probability: 2/(1 + 2)."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        8
+       ]
+      },
+      "why": "Multiply the odds, not the probability. The result cannot be above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-12",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another ward the pretest probability is 2%, and the sign is present. What is true?",
+   "stimulus": "roc-likelihood-ratios-s3",
+   "options": [
+    "The likelihood ratio is smaller there",
+    "The post-test probability is again 67%",
+    "An infection is still less likely than not",
+    "The sign tells the doctor nothing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A likelihood ratio says how far a result moves you. Where you end up also depends on where you began.",
+    "options": [
+     "It is built from sensitivity and specificity, so it stays at 8.",
+     "The starting odds are much lower: 0.02/0.98.",
+     "Right: the odds go from 0.0204 to 0.163, a probability of 14%.",
+     "It raises the chance from 2% to 14%."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-13",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two tests for the same disease have areas under the ROC curve of 0.91 and 0.52. What can you say about the second?",
+   "options": [
+    "It is right for half of the patients, which is acceptable",
+    "It is hardly better than tossing a coin",
+    "It is the better test, because its curve is lower",
+    "It has a sensitivity of 0.52 at the best cutoff"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Areas run from 0.5 for a useless test to 1 for a perfect one.",
+    "options": [
+     "The area is not the share of correct results.",
+     "Right: an area of 0.5 is the diagonal, where a test carries no information.",
+     "A good curve climbs high on the left.",
+     "An area is not a sensitivity."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-14",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new marker has an area under the ROC curve of 0.10. What does this suggest?",
+   "options": [
+    "Low values point to the disease",
+    "The marker has no link with the disease",
+    "The disease is found in 10% of the patients",
+    "The marker misses 90% of the patients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A curve far below the diagonal is a good test read the wrong way round.",
+    "options": [
+     "Right: call low values positive, and the area becomes 0.90.",
+     "That would give an area near 0.5.",
+     "Prevalence does not affect the area.",
+     "That describes a sensitivity at one cutoff."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-15",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A test result has a likelihood ratio of 1. What follows? Select all that apply.",
+   "options": [
+    "The result is equally common in people with and without the condition",
+    "The post-test probability is 100%",
+    "The person surely does not have the condition",
+    "The test has perfect specificity"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Multiplying by 1 changes nothing, so the result carries no information.",
+    "options": [
+     "Right: that is what a ratio of 1 means.",
+     "Multiplying the odds by 1 leaves them as they were.",
+     "A result with a ratio of 1 changes nothing in either direction.",
+     "With no false positives, the ratio for a positive test would have a zero on the bottom."
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-16",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scan result called \"unclear\" is seen in 6% of patients with a tumor and in 30% of patients without one. What is the likelihood ratio of an unclear result?",
+   "why": {
+    "correct": "$\\frac{0.06}{0.30} = 0.2$. An unclear scan makes a tumor less likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.06,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.06
+       ]
+      },
+      "why": "Patients with the tumor go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-roc-likelihood-ratios-17",
+   "unit": "rates-risk-screening",
+   "topic": "roc-likelihood-ratios",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a test, the chance of a disease is 50%. The result has a likelihood ratio of 3. Complete the statement.",
+   "why": {
+    "correct": "Probability to odds, multiply, back to probability."
+   },
+   "specific": {
+    "frame": "The pretest odds are ___. The post-test odds are ___, so the post-test probability is ___.",
+    "slots": {
+     "a": {
+      "label": "Pretest odds",
+      "options": [
+       "1",
+       "0.5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the probability. Odds are 0.5/0.5."
+      }
+     },
+     "b": {
+      "label": "Post-test odds",
+      "options": [
+       "3",
+       "1.5",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That multiplies the probability by 3. Multiply the odds.",
+       "2": "Multiply the odds by 3. Do not add."
+      }
+     },
+     "c": {
+      "label": "Post-test probability",
+      "options": [
+       "75%",
+       "33%",
+       "100%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1 out of 3. Odds of 3 mean 3 out of 4.",
+       "2": "No finite likelihood ratio can make a disease certain."
+      }
+     }
+    },
+    "model": "The pretest odds are 1. The post-test odds are 3, so the post-test probability is 75%."
+   }
+  }
+ ]
+}

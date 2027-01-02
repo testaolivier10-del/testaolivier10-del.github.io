@@ -1,0 +1,72 @@
+{
+ "topic": "henderson-hasselbalch",
+ "hook": "A recipe says \"adjust to pH 10\". You could add base drop by drop and hope. Or you could spend one minute with a log and weigh out exactly what you need.",
+ "prereq": [
+  {
+   "q": "A solution has equal amounts of HA and A<sup>−</sup>. What is its pH?",
+   "options": [
+    "The p<i>K</i><sub>a</sub> of HA",
+    "7",
+    "0"
+   ],
+   "correct": 0,
+   "why": "The two cancel in <i>K</i><sub>a</sub> and leave [H<sub>3</sub>O<sup>+</sup>] = <i>K</i><sub>a</sub>.",
+   "review": "common-ion-buffers"
+  },
+  {
+   "q": "Some strong acid is added to a buffer. Which half uses it up?",
+   "options": [
+    "A<sup>−</sup>",
+    "HA",
+    "Neither"
+   ],
+   "correct": 0,
+   "why": "The base of the pair takes the protons and becomes HA.",
+   "review": "common-ion-buffers"
+  }
+ ],
+ "figure": {
+  "figure": "henderson-hasselbalch-ratio",
+  "caption": "One step in pH is a tenfold change in the ratio."
+ },
+ "chain": [
+  {
+   "cause": "You take the negative log of the <i>K</i><sub>a</sub> expression",
+   "effect": "the pH appears as p<i>K</i><sub>a</sub> plus a log of the ratio"
+  },
+  {
+   "cause": "Base and acid are equal",
+   "effect": "the log is 0 and pH = p<i>K</i><sub>a</sub>"
+  },
+  {
+   "cause": "You add strong acid or base",
+   "effect": "moles move from one half to the other"
+  },
+  {
+   "cause": "The ratio changes a little",
+   "effect": "its log changes even less, so the pH holds"
+  }
+ ],
+ "ideas": [
+  "$pH = pK_a + \\log\\frac{[A^-]}{[HA]}$. Base on top.",
+  "Use moles in the ratio. The volume cancels.",
+  "To get a ratio: $\\frac{[A^-]}{[HA]} = 10^{pH - pK_a}$.",
+  "<b>Two steps after an addition:</b> do the reaction in moles, then use the equation.",
+  "Choose a pair with a p<i>K</i><sub>a</sub> within about 1 of the pH you want."
+ ],
+ "misconception": {
+  "wrong": "You can add the moles of HCl straight into the Henderson-Hasselbalch equation.",
+  "right": "HCl is not HA. It first reacts with A<sup>−</sup>. Only the new amounts of HA and A<sup>−</sup> go into the equation."
+ },
+ "check": [
+  "gch-henderson-hasselbalch-1",
+  "gch-henderson-hasselbalch-2",
+  "gch-henderson-hasselbalch-5",
+  "gch-henderson-hasselbalch-6",
+  "gch-henderson-hasselbalch-9",
+  "gch-henderson-hasselbalch-10",
+  "gch-henderson-hasselbalch-12",
+  "gch-henderson-hasselbalch-17"
+ ],
+ "summary": "Henderson-Hasselbalch is <i>K</i><sub>a</sub> in log form. It turns a ratio into a pH and a pH into a ratio. When strong acid or base is added, do the reaction with moles first."
+}

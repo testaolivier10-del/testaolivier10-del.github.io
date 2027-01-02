@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "sleep-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Four nights in a sleep laboratory",
+   "text": "Four adults are very sleepy by day. Each spends a night in the laboratory.",
+   "invented": true,
+   "table": {
+    "caption": "Sleep study results (invented data for practice)",
+    "cols": [
+     "Person",
+     "Hours asleep",
+     "Pauses in breathing",
+     "Minutes from falling asleep to REM sleep",
+     "Muscles in REM sleep"
+    ],
+    "rows": [
+     [
+      "Vera",
+      "6.5",
+      "260",
+      "95",
+      "Limp"
+     ],
+     [
+      "Jonas",
+      "7.0",
+      "14",
+      "6",
+      "Limp"
+     ],
+     [
+      "Amir",
+      "7.5",
+      "15",
+      "88",
+      "Kicks and punches"
+     ],
+     [
+      "Lotte",
+      "4.0",
+      "8",
+      "92",
+      "Limp"
+     ]
+    ]
+   }
+  },
+  "sleep-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Pill or program?",
+   "text": "Adults with insomnia are assigned at random to a sleeping pill for 8 weeks or to CBT-I, a program of six meetings. Then both treatments end.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes needed to fall asleep (invented data for practice)",
+    "cols": [
+     "Group",
+     "Before",
+     "At 8 weeks",
+     "6 months later"
+    ],
+    "rows": [
+     [
+      "Pill",
+      "62",
+      "31",
+      "56"
+     ],
+     [
+      "CBT-I",
+      "60",
+      "33",
+      "28"
+     ]
+    ]
+   }
+  },
+  "sleep-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Two bad nights",
+   "text": "Two parents describe what happened to their children.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from two families (invented data for practice)",
+    "cols": [
+     "",
+     "Kofi, 5",
+     "Mila, 6"
+    ],
+    "rows": [
+     [
+      "Time",
+      "10:15 pm, an hour after falling asleep",
+      "5:20 am"
+     ],
+     [
+      "What the parent saw",
+      "Sat up and screamed, heart racing, did not seem to know his mother",
+      "Cried and called for her father"
+     ],
+     [
+      "What the child said",
+      "Nothing; lay down and slept on",
+      "A wolf had chased her through the school"
+     ],
+     [
+      "Next morning",
+      "Remembered nothing",
+      "Told the story again"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-sleep-disorders-1",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in obstructive sleep apnea?",
+   "options": [
+    "The heart stops for a moment each time the sleeper turns over",
+    "The throat closes again and again, and breathing stops",
+    "The sleeper lies awake and worries about sleep",
+    "The sleeper stops dreaming"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Apnea\" comes from Greek and means \"without breath\".",
+    "options": [
+     "The heart goes on beating. It is the airflow that stops.",
+     "Right: each pause ends with a short awakening that the sleeper seldom remembers.",
+     "That is closer to insomnia.",
+     "Dreaming is not the problem, though REM sleep may be broken up."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-2",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pauses in breathing does Vera have per hour of sleep?",
+   "stimulus": "sleep-disorders-s1",
+   "why": {
+    "correct": "$260 / 6.5 = 40$ pauses an hour, or one every minute and a half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      260,
+      6.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        260,
+        6.5
+       ]
+      },
+      "why": "You multiplied. For a rate per hour, divide the pauses by the hours."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        7
+       ]
+      },
+      "why": "That is Jonas's rate. Read the row for Vera."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-3",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Doctors call more than 30 pauses an hour severe. Vera sleeps 6.5 hours but wakes up exhausted. Why?",
+   "stimulus": "sleep-disorders-s1",
+   "options": [
+    "Each pause ends in a short awakening that breaks up her sleep",
+    "She has too little REM sleep because REM starts after 95 minutes",
+    "6.5 hours are more sleep than an adult needs",
+    "Her muscles are too limp in REM sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People with apnea often do not know it. A partner hears the snoring, the silence and the gasp.",
+    "options": [
+     "Right: with 40 an hour she hardly reaches deep sleep.",
+     "95 minutes is a usual time.",
+     "It is a little less than experts recommend, but length is not her main problem.",
+     "Limp muscles in REM sleep are normal."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-4",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which disorder do Jonas's results point to?",
+   "stimulus": "sleep-disorders-s1",
+   "options": [
+    "REM sleep behavior disorder",
+    "Sleep apnea",
+    "Insomnia",
+    "Narcolepsy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In narcolepsy the border between waking and REM sleep leaks.",
+    "options": [
+     "His muscles were limp in REM sleep, as they should be.",
+     "He has 2 pauses an hour, which is within the usual range.",
+     "He slept 7 hours.",
+     "Right: REM sleep after 6 minutes is far too early."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-5",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Amir's wife says that he shouts and hits the lamp at 5 am, and that he can tell her what he was fighting. Which disorder fits?",
+   "stimulus": "sleep-disorders-s1",
+   "options": [
+    "Sleepwalking, since he moves while he is asleep",
+    "REM sleep behavior disorder",
+    "Cataplexy",
+    "A sleep terror"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Amir should see a doctor. In older adults this disorder can be an early sign of illnesses such as Parkinson's disease.",
+    "options": [
+     "That comes out of N3, mostly early in the night, and the person rarely has a dream to tell.",
+     "Right: REM atonia fails, he acts out a dream, and he remembers it. Late at night there is most REM sleep.",
+     "That is weakness while awake.",
+     "It comes from N3 in the first hours, and the person remembers little or nothing."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-6",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the pill group's time to fall asleep drop in the first 8 weeks?",
+   "stimulus": "sleep-disorders-s2",
+   "why": {
+    "correct": "It fell by $62 - 31 = 31$ minutes, and $31/62 = 0.50$, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        62,
+        31
+       ]
+      },
+      62
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the drop in minutes. Divide it by the starting time, 62."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-7",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main difference between the two treatments in this table?",
+   "stimulus": "sleep-disorders-s2",
+   "options": [
+    "The pill has no effect at any time",
+    "The gain from the program lasts after it ends",
+    "The pill keeps working for half a year after people stop taking it",
+    "The program works faster than the pill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doctors' guidelines recommend CBT-I as the first treatment for lasting insomnia. A pill treats tonight. Habits treat next year.",
+    "options": [
+     "It halved the time while people took it.",
+     "Right: 28 minutes half a year later, against 56 in the pill group.",
+     "By then the pill group is nearly back where it began.",
+     "At 8 weeks they are about equal."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-8",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you still want to know before you trust the difference at 6 months?",
+   "stimulus": "sleep-disorders-s2",
+   "options": [
+    "Whether the pill group fell asleep faster at 8 weeks",
+    "Whether the groups were formed at random",
+    "How many people in each group dropped out before then",
+    "Whether insomnia exists in other countries as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is attrition from the chapter on research methods. It bites hardest in long studies.",
+    "options": [
+     "The table shows it.",
+     "The text says that they were.",
+     "Right: if those who did badly with the program had left, the average would look too good.",
+     "It does, and that does not bear on this comparison."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-9",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did Kofi have, and from which stage?",
+   "stimulus": "sleep-disorders-s3",
+   "options": [
+    "Insomnia, from N1",
+    "A sleep terror, from N3",
+    "A nightmare, from REM sleep",
+    "Narcolepsy, from REM sleep"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It looks awful and is usually harmless. Most children grow out of it.",
+    "options": [
+     "He was asleep before and slept on afterwards.",
+     "Right: early in the night, great fear, no story and no memory.",
+     "A nightmare is a dream that a child can tell, and it usually comes late in the night.",
+     "Nothing here points to sudden sleep attacks by day."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-10",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two clues show that Mila had a nightmare?",
+   "stimulus": "sleep-disorders-s3",
+   "options": [
+    "The wolf and the school",
+    "Her age and her crying",
+    "The hour and the story",
+    "Her crying and the time she needed to calm down in the morning"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mila woke up fully. Kofi was never quite awake.",
+    "options": [
+     "What the dream was about does not matter. That there was a dream to tell does.",
+     "Children of the same age have sleep terrors as well, and both can come with crying.",
+     "Right: 5:20 am is rich in REM sleep, and she could describe the dream.",
+     "The table does not give a time for calming down."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-11",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kofi's older sister sometimes walks to the kitchen at 11 pm, fast asleep. Why does this belong with sleep terrors and not with dreams?",
+   "stimulus": "sleep-disorders-s3",
+   "options": [
+    "Both are partial awakenings from deep NREM sleep",
+    "Both are caused by watching frightening films before bed",
+    "Both are signs of too much sleep",
+    "Both happen when the muscles go limp"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is safe to guide a sleepwalker gently back to bed. The old saying that you must not wake them is a myth, though they may be confused.",
+    "options": [
+     "Right: part of the brain wakes up and the rest sleeps on.",
+     "Films can feed nightmares, but these events start in N3, not in a story.",
+     "Lack of sleep makes them more likely.",
+     "With limp muscles nobody could walk."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-12",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the case.",
+   "why": {
+    "correct": "It is an illness and not a lack of willpower. Medicines and planned naps help."
+   },
+   "specific": {
+    "frame": "Dario laughs at a joke, and his knees give way although he stays fully awake. This is called ___. He also falls asleep in the middle of meals. His disorder is linked to the loss of neurons in the ___ that make a messenger called orexin, which keeps people ___.",
+    "slots": {
+     "a": {
+      "label": "The weakness",
+      "options": [
+       "cataplexy",
+       "a microsleep"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a microsleep he would lose awareness. Dario is awake."
+      }
+     },
+     "b": {
+      "label": "Where",
+      "options": [
+       "hypothalamus",
+       "cerebellum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Damage there causes clumsy movement, not sleep attacks."
+      }
+     },
+     "c": {
+      "label": "Its job",
+      "options": [
+       "awake",
+       "warm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Orexin is known above all for keeping the waking state steady."
+      }
+     }
+    },
+    "model": "Dario has cataplexy. His narcolepsy is linked to the loss of neurons in the hypothalamus that make orexin, which keeps people awake."
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-13",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which person most likely has an insomnia disorder?",
+   "options": [
+    "Hugo, who lies awake for an hour on most nights since spring and struggles by day",
+    "Ida, who is kept awake by a new baby",
+    "Nell, who sleeps six hours by choice and feels fine",
+    "Sam, who slept badly on the two nights before an exam"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doctors usually speak of lasting insomnia at three or more nights a week for at least three months.",
+    "options": [
+     "Right: often, for months, with trouble during the day.",
+     "She has no chance to sleep. In insomnia the chance is there.",
+     "Short sleep without a complaint is not insomnia.",
+     "Nearly everyone has nights like that."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-14",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vera now sleeps with a mask that blows air gently into her nose. How does this help?",
+   "options": [
+    "The air pressure holds her throat open",
+    "It wakes her up before each pause in breathing begins",
+    "The air carries a sleeping medicine",
+    "It gives her extra adenosine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It treats the cause for as long as she wears it. That is why getting used to the mask matters.",
+    "options": [
+     "Right: with an open airway there is no pause and no alarm, so she can sleep on.",
+     "The aim is that she does not have to wake at all.",
+     "It is plain air.",
+     "Adenosine builds up in the brain while she is awake."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-15",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are parts of a CBT-I program? Select all that apply.",
+   "options": [
+    "Changing thoughts such as \"one bad night will ruin my week\"",
+    "Taking a stronger pill each month",
+    "Sleeping late after a bad night",
+    "Using the bed for sleep and not for work or worry"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The later chapter on therapy explains why changing habits and thoughts together works.",
+    "options": [
+     "Right: worry about sleep is a common reason for lying awake.",
+     "The program works without pills.",
+     "Regular times for getting up are part of the program.",
+     "Right: the bed should become a signal for sleep again."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-16",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Rosa cannot sleep and goes to bed at 8 pm \"to have more time to drop off\". She now lies awake for three hours instead of one. What is going wrong?",
+   "options": [
+    "She has stopped producing adenosine",
+    "Her bed is becoming a place where she lies awake",
+    "She is getting too much N3",
+    "Her throat closes when she lies down early"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cure that feels natural can feed the problem. That is one reason why a program helps.",
+    "options": [
+     "Being awake makes it build up.",
+     "Right: more time awake in bed weakens the link between bed and sleep, and at 8 pm her clock still pushes her to be awake.",
+     "She is awake during these hours.",
+     "Nothing points to pauses in breathing."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-disorders-17",
+   "unit": "consciousness",
+   "topic": "sleep-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lotte slept 4 hours in the laboratory, although she had 8 hours in bed. A friend concludes, \"So she has insomnia.\" Why is one night in a laboratory weak evidence?",
+   "options": [
+    "Many people sleep badly in a strange bed with wires on",
+    "Insomnia is found in people who sleep more than usual",
+    "A laboratory is unable to record sleep for more than a few hours",
+    "Lotte had a few pauses in breathing, which rules out insomnia"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the observer effect again: being studied changes what is studied.",
+    "options": [
+     "Right: the setting itself disturbs sleep. Doctors ask about months at home, often with a sleep diary.",
+     "People with insomnia do not get the sleep they want.",
+     "It recorded the whole night.",
+     "Two an hour is ordinary and rules out nothing."
+    ]
+   }
+  }
+ ]
+}

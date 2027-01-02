@@ -1,0 +1,784 @@
+{
+ "stimuli": {
+  "gibbs-free-energy-s1": {
+   "kind": "quantitative",
+   "title": "Making tungsten powder",
+   "text": "Drill tips and furnace parts begin as tungsten powder, made from the oxide WO<sub>3</sub>. Three things could take the oxygen away. The values are for 1 mol of WO<sub>3</sub> at 298 K.",
+   "source": "Calculated from published standard thermodynamic data at 25 °C",
+   "table": {
+    "caption": "Three ways to make tungsten",
+    "cols": [
+     "Reaction",
+     "Δ<i>H</i>° (kJ)",
+     "Δ<i>S</i>° (J/K)"
+    ],
+    "rows": [
+     [
+      "WO<sub>3</sub>(s) + 3C(s) → W(s) + 3CO(g)",
+      "+511.4",
+      "+532.6"
+     ],
+     [
+      "WO<sub>3</sub>(s) + 3H<sub>2</sub>(g) → W(s) + 3H<sub>2</sub>O(g)",
+      "+117.5",
+      "+131.0"
+     ],
+     [
+      "WO<sub>3</sub>(s) + 3CO(g) → W(s) + 3CO<sub>2</sub>(g)",
+      "−6.1",
+      "+5.0"
+     ]
+    ]
+   }
+  },
+  "gibbs-free-energy-s2": {
+   "kind": "quantitative",
+   "title": "Fuels that make electricity",
+   "text": "Some devices react a fuel with oxygen and turn the energy straight into electricity. One small kind runs on formic acid, HCOOH, the acid that some ants spray. The table gives standard free energies of formation at 25 °C.",
+   "source": "Published standard thermodynamic data at 25 °C",
+   "table": {
+    "caption": "Free energies of formation",
+    "cols": [
+     "Substance",
+     "Δ<i>G</i>°<sub>f</sub> (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "HCOOH(l)",
+      "−361.4"
+     ],
+     [
+      "CO<sub>2</sub>(g)",
+      "−394.4"
+     ],
+     [
+      "H<sub>2</sub>O(l)",
+      "−237.1"
+     ],
+     [
+      "O<sub>2</sub>(g)",
+      "0"
+     ]
+    ]
+   }
+  },
+  "gibbs-free-energy-s3": {
+   "kind": "quantitative",
+   "title": "Copper with a little help",
+   "text": "Copper(I) oxide does not fall apart into its elements by itself at 25 °C. Carbon can help.",
+   "source": "Calculated from published standard thermodynamic data at 25 °C",
+   "table": {
+    "caption": "Two reactions",
+    "cols": [
+     "Reaction",
+     "Δ<i>G</i>° (kJ)"
+    ],
+    "rows": [
+     [
+      "2Cu<sub>2</sub>O(s) → 4Cu(s) + O<sub>2</sub>(g)",
+      "+292.0"
+     ],
+     [
+      "C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+      "−394.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-gibbs-free-energy-1",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>G</i>°, in kJ, for the reaction with carbon at 298 K?",
+   "stimulus": "gibbs-free-energy-s1",
+   "why": {
+    "correct": "$T\\Delta S = 298\\ \\text{K} \\times 0.5326\\ \\text{kJ/K} = 158.7\\ \\text{kJ}$. $\\Delta G^{\\circ} = 511.4 - 158.7 = +352.7\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gibbs",
+     "args": [
+      511.4,
+      0.5326,
+      298.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 1,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        511.4,
+        {
+         "fn": "mul",
+         "args": [
+          298.15,
+          532.6
+         ]
+        }
+       ]
+      },
+      "why": "Change 532.6 J/K to 0.5326 kJ/K before you multiply."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        511.4,
+        158.7
+       ]
+      },
+      "why": "The formula has a minus sign: Δ<i>H</i> − <i>T</i>Δ<i>S</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-2",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ, for the reaction with hydrogen at 298 K?",
+   "stimulus": "gibbs-free-energy-s1",
+   "why": {
+    "correct": "$117.5 - 298 \\times 0.1310 = 117.5 - 39.0 = +78.5\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gibbs",
+     "args": [
+      117.5,
+      0.131,
+      298.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.6,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "gibbs",
+       "args": [
+        117.5,
+        0.131,
+        25
+       ]
+      },
+      "why": "<i>T</i> has to be in kelvin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-3",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the three reactions is spontaneous at 298 K under standard conditions?",
+   "stimulus": "gibbs-free-energy-s1",
+   "options": [
+    "The one with CO",
+    "The one with carbon",
+    "The one with hydrogen",
+    "Each of them, since oxygen likes to leave a metal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out Δ<i>G</i>° for each. A large Δ<i>S</i>° alone is not enough.",
+    "options": [
+     "Right: Δ<i>G</i>° = −6.1 − 1.5 = −7.6 kJ, just below zero.",
+     "It has the largest Δ<i>S</i>°, but its Δ<i>H</i>° is far larger still.",
+     "Its Δ<i>G</i>° is +78.5 kJ at this temperature.",
+     "Tungsten holds its oxygen firmly. Look at the sign of each Δ<i>G</i>°."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-4",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Factories use hydrogen, in furnaces near 1000 K. Why does the reaction with hydrogen run there and not at 298 K?",
+   "stimulus": "gibbs-free-energy-s1",
+   "options": [
+    "The heat makes Δ<i>H</i>° of the reaction strongly negative",
+    "The heat lowers the activation energy of the reaction",
+    "The heat turns the WO<sub>3</sub> into tungsten and oxygen gas",
+    "The <i>T</i>Δ<i>S</i>° term has grown larger than Δ<i>H</i>°"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "CO would do it at 298 K on paper, but the reaction is far too slow, and carbon spoils the metal.",
+    "options": [
+     "The reaction stays endothermic. The furnace supplies the heat.",
+     "More particles get over the barrier, but its height is the same.",
+     "WO<sub>3</sub> is far too stable for that. Hydrogen takes the oxygen.",
+     "Right: at 1000 K it is 131 kJ, against a Δ<i>H</i>° of 117.5 kJ."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-5",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ, for HCOOH(l) + 1/2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + H<sub>2</sub>O(l)?",
+   "stimulus": "gibbs-free-energy-s2",
+   "why": {
+    "correct": "$[-394.4 + (-237.1)] - (-361.4) = -631.5 + 361.4 = -270.1\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -394.4,
+        -237.1
+       ]
+      },
+      -361.4
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 1,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -394.4,
+        -361.4
+       ]
+      },
+      "why": "Water is a product too. Add its −237.1."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -394.4,
+        -237.1,
+        -361.4
+       ]
+      },
+      "why": "Subtract the value for formic acid. Minus a negative number adds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-6",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the size of this Δ<i>G</i>°, 270 kJ, tell an engineer?",
+   "stimulus": "gibbs-free-energy-s2",
+   "options": [
+    "The heat that 1 mol of liquid formic acid gives off when it burns",
+    "The upper limit of the useful work from 1 mol of formic acid",
+    "The energy needed to start the reaction",
+    "The useful work that a well built device gets out of 1 mol"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Free energy is the part of the energy that is free to do useful work.",
+    "options": [
+     "That is −Δ<i>H</i>°, 255 kJ.",
+     "Right: a real device gives less, because some is always lost as heat.",
+     "That is the activation energy. Δ<i>G</i> says nothing about it.",
+     "270 kJ is the limit. A real device stays below it."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-7",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Δ<i>H</i>° for the reaction is −254.6 kJ. What is Δ<i>S</i>°, in J/K, at 298 K?",
+   "stimulus": "gibbs-free-energy-s2",
+   "why": {
+    "correct": "$\\Delta S° = \\frac{\\Delta H° - \\Delta G°}{T} = \\frac{-254.6 + 270.1}{298} = 0.052\\ \\text{kJ/K} = +52\\ \\text{J/K}$. Half a mole of gas turns into one mole, so the entropy rises. That is why the work can be a little larger than the heat of burning: the device takes in some heat from the room."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          -254.6,
+          -270.1
+         ]
+        },
+        298
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            -270.1,
+            -254.6
+           ]
+          },
+          298
+         ]
+        }
+       ]
+      },
+      "why": "Δ<i>G</i>° = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>°, so take Δ<i>G</i>° away from Δ<i>H</i>°."
+     },
+     {
+      "value": 0.052,
+      "why": "That is in kJ/K. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-8",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For H<sub>2</sub>(g) + 1/2O<sub>2</sub>(g) → H<sub>2</sub>O(l), Δ<i>G</i>° = −237.1 kJ. How many times as much work can 1 g of hydrogen (2.016 g/mol) deliver as 1 g of formic acid (46.03 g/mol)?",
+   "stimulus": "gibbs-free-energy-s2",
+   "why": {
+    "correct": "Hydrogen: $\\frac{237.1}{2.016} = 117.6\\ \\text{kJ/g}$. Formic acid: $\\frac{270.1}{46.03} = 5.87\\ \\text{kJ/g}$. The ratio is 20. Formic acid is a liquid, though, and far easier to store."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        237.1,
+        2.016
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        270.1,
+        46.03
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        237.1,
+        270.1
+       ]
+      },
+      "why": "That compares moles. Divide each value by the molar mass first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-9",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ, for 2Cu<sub>2</sub>O(s) + C(s) → 4Cu(s) + CO<sub>2</sub>(g)?",
+   "stimulus": "gibbs-free-energy-s3",
+   "why": {
+    "correct": "The O<sub>2</sub> made in the first reaction is used in the second, so the two add up: $292.0 + (-394.4) = -102.4\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      292,
+      -394.4
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.5,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -394.4,
+        292
+       ]
+      },
+      "why": "Both reactions run as written, so add the values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-10",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the second reaction make the first one possible?",
+   "stimulus": "gibbs-free-energy-s3",
+   "options": [
+    "It gives off heat, and heat is what splits the oxide",
+    "It lowers the Δ<i>G</i>° of the first reaction to zero",
+    "It works as a catalyst for the first reaction",
+    "It uses up the O<sub>2</sub> and brings enough negative Δ<i>G</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Coupled reactions have to share a substance. Here it is O<sub>2</sub>.",
+    "options": [
+     "What counts is the sign of the total Δ<i>G</i>, not heat alone.",
+     "The first reaction keeps its value. The two are added.",
+     "Carbon is used up. A catalyst is not, and it cannot change Δ<i>G</i>.",
+     "Right: the sum is below zero, so the overall change is spontaneous."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-11",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For 2/3Al<sub>2</sub>O<sub>3</sub>(s) → 4/3Al(s) + O<sub>2</sub>(g), Δ<i>G</i>° = +1055 kJ. Can carbon drive this reaction at 25 °C?",
+   "stimulus": "gibbs-free-energy-s3",
+   "options": [
+    "Yes, because carbon takes up oxygen well",
+    "No, because −394.4 kJ is far too little",
+    "Yes, because coupling works for any oxide",
+    "No, because Al<sub>2</sub>O<sub>3</sub> contains no O<sub>2</sub> molecules"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why aluminum is made with electricity and not in a charcoal fire.",
+    "options": [
+     "It does so with −394.4 kJ for each mole of O<sub>2</sub>, but +1055 kJ is needed.",
+     "Right: the sum would be about +660 kJ.",
+     "It works only when the sum is negative.",
+     "Neither does Cu<sub>2</sub>O. The reactions share the O<sub>2</sub> that forms."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-12",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a negative Δ<i>G</i> at constant temperature and pressure tell you?",
+   "options": [
+    "The change is fast enough to see",
+    "The change gives off heat",
+    "The system gains entropy",
+    "The change is spontaneous"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Δ<i>G</i> = −<i>T</i>Δ<i>S</i><sub>univ</sub>. One sign for the system tells you about the whole universe.",
+    "options": [
+     "Speed depends on the activation energy.",
+     "That is a negative Δ<i>H</i>. The two often go together, but not always.",
+     "Δ<i>G</i> can be negative with a negative Δ<i>S</i>, if Δ<i>H</i> is negative enough.",
+     "Right: the entropy of the universe goes up."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-13",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For C(diamond) → C(graphite), Δ<i>G</i>° = −2.9 kJ/mol at 25 °C. Which statement is right?",
+   "options": [
+    "Diamond is more stable, because diamonds last for many ages",
+    "Graphite is more stable, but the change is too slow to see",
+    "Diamonds turn into graphite within a few years at 25 °C",
+    "Making diamond from graphite is spontaneous at 1 atm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thermodynamics asks \"can it?\" Kinetics asks \"how fast?\"",
+    "options": [
+     "They last because the change is slow.",
+     "Right: Δ<i>G</i> gives the direction, not the rate.",
+     "The barrier is so high that no change can be measured.",
+     "The reverse has Δ<i>G</i>° = +2.9 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-14",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For CO(g) + 2H<sub>2</sub>(g) → CH<sub>3</sub>OH(l), Δ<i>H</i>° = −128.7 kJ and Δ<i>S</i>° = −332.3 J/K. Write the setup for Δ<i>G</i>° at 298 K in kJ. Then give the value.",
+   "why": {
+    "correct": "$-128.7 - 298(-0.3323) = -128.7 + 99.0 = -29.7\\ \\text{kJ}$. The entropy term takes away most of the push that the heat gives."
+   },
+   "setup": {
+    "answer": "-128.7 - 298*(-0.3323)",
+    "mistakes": [
+     {
+      "expr": "-128.7 - 298*0.3323",
+      "why": "Δ<i>S</i>° is negative. Two minus signs make the second term positive."
+     },
+     {
+      "expr": "-128.7 - 298*(-332.3)",
+      "why": "Change J/K to kJ/K: −332.3 J/K is −0.3323 kJ/K."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "gibbs",
+      "args": [
+       -128.7,
+       -0.3323,
+       298
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "tol": 0.4,
+     "units": [
+      "kilojoules"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-15",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2SO<sub>3</sub>(g), Δ<i>H</i>° = −197.8 kJ and Δ<i>G</i>° = −142.0 kJ at 298 K. What is Δ<i>S</i>°, in J/K?",
+   "why": {
+    "correct": "$\\Delta S^{\\circ} = \\frac{\\Delta H^{\\circ} - \\Delta G^{\\circ}}{T} = \\frac{-197.8 + 142.0}{298} = -0.187\\ \\text{kJ/K} = -187\\ \\text{J/K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          -197.8,
+          -142.0
+         ]
+        },
+        298.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            -142.0,
+            -197.8
+           ]
+          },
+          298.15
+         ]
+        }
+       ]
+      },
+      "why": "Solve Δ<i>G</i> = Δ<i>H</i> − <i>T</i>Δ<i>S</i> with care: <i>T</i>Δ<i>S</i> = Δ<i>H</i> − Δ<i>G</i>. Three moles of gas become two, so the sign must be negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-16",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which quantities are zero for O<sub>2</sub>(g) at 25 °C and 1 bar? Select all that apply.",
+   "options": [
+    "Δ<i>H</i>°<sub>f</sub>",
+    "Δ<i>G</i>°<sub>f</sub>",
+    "Its density",
+    "<i>S</i>°",
+    "The average kinetic energy of its molecules"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Two of the three columns in a thermodynamic table are zero for elements. The entropy column is not.",
+    "options": [
+     "Right: it is an element in its standard state.",
+     "Right: the same definition holds: nothing changes when an element forms from itself.",
+     "Not right: a mole of it has a mass of 32 g and a volume of about 25 L.",
+     "Not right: it is 205.2 J/(mol K). Entropy has a true zero only at 0 K.",
+     "Not right: it is zero only at 0 K."
+    ]
+   }
+  },
+  {
+   "id": "gch-gibbs-free-energy-17",
+   "unit": "free-energy",
+   "topic": "gibbs-free-energy",
+   "type": "specific",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For a reaction at 298 K, Δ<i>H</i> = −40 kJ and Δ<i>S</i> = −200 J/K. Complete the statement.",
+   "why": {
+    "correct": "A negative Δ<i>H</i> is not enough when the entropy falls a lot."
+   },
+   "specific": {
+    "frame": "The term −<i>T</i>Δ<i>S</i> is ___. So Δ<i>G</i> is ___, and the reaction is ___.",
+    "slots": {
+     "a": {
+      "label": "−<i>T</i>Δ<i>S</i>",
+      "options": [
+       "+60 kJ",
+       "−60 kJ",
+       "+59,600 kJ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Δ<i>S</i> is negative, and minus times minus gives plus.",
+       "2": "−200 J/K is −0.200 kJ/K."
+      }
+     },
+     "b": {
+      "label": "Δ<i>G</i>",
+      "options": [
+       "+20 kJ",
+       "−100 kJ",
+       "−40 kJ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Add +60 to −40.",
+       "2": "The entropy term has to be added."
+      }
+     },
+     "c": {
+      "label": "The reaction",
+      "options": [
+       "not spontaneous",
+       "spontaneous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Δ<i>G</i> is above zero."
+      }
+     }
+    },
+    "model": "The term −<i>T</i>Δ<i>S</i> is +60 kJ. So Δ<i>G</i> is +20 kJ, and the reaction is not spontaneous."
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROC curves and likelihood… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A questionnaire for sleep apnea gives a score from 0 to 8. The higher the score, the more likely the condition. Where should &quot;positive&quot; begin?">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/roc-likelihood-ratios.html">
+<meta property="og:title" content="ROC curves and likelihood… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A questionnaire for sleep apnea gives a score from 0 to 8. The higher the score, the more likely the condition. Where should &quot;positive&quot; begin?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/roc-likelihood-ratios.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/roc-likelihood-ratios.html#reading",
+      "name": "ROC curves and likelihood ratios for tests",
+      "url": "https://levlprep.com/biostatistics/notes/roc-likelihood-ratios.html",
+      "description": "A questionnaire for sleep apnea gives a score from 0 to 8. The higher the score, the more likely the condition. Where should \"positive\" begin?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "roc curves and likelihood ratios for tests explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ROC curves and likelihood ratios for tests: notes",
+          "item": "https://levlprep.com/biostatistics/notes/roc-likelihood-ratios.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="roc-likelihood-ratios" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">ROC curves and likelihood ratios for tests: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.7</p>
+<h1 class="deck bk-title" id="r3Title">ROC curves and likelihood <span>ratios for tests</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=roc-likelihood-ratios">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/roc-likelihood-ratios.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="roc-likelihood-ratios">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/probability-rules.html"><span class="bk-toc-n">4</span>Probability</a>
+    <a class="bk-toc-chap" href="../chapters/rates-risk-screening.html"><span class="bk-toc-chap-n">5</span><span><b>Rates, risk and screening tests</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="rates-risk-screening"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="prevalence-incidence"><a href="prevalence-incidence.html"><span class="bk-toc-n">5.1</span>Prevalence and incidence</a></li><li data-toc-t="vital-statistics-adjusted-rates"><a href="vital-statistics-adjusted-rates.html"><span class="bk-toc-n">5.2</span>Vital statistics and adjusted rates</a></li><li data-toc-t="risk-ratio-difference"><a href="risk-ratio-difference.html"><span class="bk-toc-n">5.3</span>Risk ratio, risk difference and number needed to treat</a></li><li data-toc-t="odds-odds-ratio"><a href="odds-odds-ratio.html"><span class="bk-toc-n">5.4</span>Odds and the odds ratio</a></li><li data-toc-t="sensitivity-specificity"><a href="sensitivity-specificity.html"><span class="bk-toc-n">5.5</span>Sensitivity and specificity</a></li><li data-toc-t="predictive-values"><a href="predictive-values.html"><span class="bk-toc-n">5.6</span>Predictive values and prevalence</a></li><li class="current" data-toc-t="roc-likelihood-ratios"><a href="#main" aria-current="page"><span class="bk-toc-n">5.7</span>ROC curves and likelihood ratios for tests</a><div class="bk-toc-onpage"><p>On this page</p><a href="#all-cutoffs-in-one-picture">All cutoffs in one picture</a><a href="#the-area-under-the-curve">The area under the curve</a><a href="#picking-a-cutoff">Picking a cutoff</a><a href="#likelihood-ratios-how-much-a-result">Likelihood ratios: how much a result should move you</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/distributions.html"><span class="bk-toc-n">6</span>Probability distributions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A questionnaire for sleep apnea gives a score from 0 to 8. The higher the score, the more likely the condition. Where should "positive" begin? At 3, few cases are missed, but many healthy people are sent for a night in the sleep lab. At 6 it is the reverse. A single pair of <a class="gl" href="../notes/sensitivity-specificity.html" data-c="sensitivity">sensitivity</a> and <a class="gl" href="../notes/sensitivity-specificity.html" data-c="specificity">specificity</a> describes just one of these choices. To judge the score itself, look at all of them.</p>
+<figure id="fig-groups"  class="bst-figure"><div class="bst-figimg" data-fig="roc-two-groups-cutoff"><img src="../figures/roc-two-groups-cutoff.svg" alt="Two bell-shaped curves over a score. The healthy group lies to the left and the ill group to the right, and they overlap. A dashed line is the cutoff. The part of the ill curve left of the line is missed cases. The part of the healthy curve right of the line is false alarms." width="640" height="442" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The groups overlap, so any line makes mistakes. Slide it to the left, and the orange area shrinks while the blue one grows. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="all-cutoffs-in-one-picture">All cutoffs in one picture</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Positive if the score is</th><th>Sensitivity</th><th>Specificity</th><th>False positive rate</th></tr></thead>
+<tbody>
+<tr><td>2 or more</td><td>0.98</td><td>0.30</td><td>0.70</td></tr>
+<tr><td>3 or more</td><td>0.92</td><td>0.52</td><td>0.48</td></tr>
+<tr><td>4 or more</td><td>0.80</td><td>0.74</td><td>0.26</td></tr>
+<tr><td>5 or more</td><td>0.60</td><td>0.90</td><td>0.10</td></tr>
+<tr><td>6 or more</td><td>0.35</td><td>0.97</td><td>0.03</td></tr>
+</tbody>
+</table></div>
+<p>Plot the sensitivity (up) against the <a class="gl" href="../notes/sensitivity-specificity.html" data-c="false-positive-rate">false positive rate</a> (across), one point for each row (invented data). Join the points, and you have a <b><span class="gl" tabindex="0" data-c="roc-curve">ROC curve</span></b>. The letters stand for "receiver operating characteristic", a name from the early days of radar.</p>
+<figure id="fig-roc"  class="bst-figure"><div class="bst-figimg" data-fig="roc-curve-five-cutoffs"><img src="../figures/roc-curve-five-cutoffs.svg" alt="A graph of sensitivity against the false positive rate. Five points for cutoffs from 6 down to 2 rise steeply from the bottom left and then level off toward the top right. The point for a cutoff of 4, at a false positive rate of 0.26 and a sensitivity of 0.80, is marked. A dashed diagonal shows a useless test. The area under the curve is 0.85." width="640" height="544" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The curve starts at the bottom left, where nobody is called positive, and ends at the top right, where everybody is. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The top left corner is a perfect test: it finds everyone and raises no false alarm. The dashed diagonal is a useless test, in which ill and healthy people are called positive equally often. A good curve bends toward the corner.</p>
+
+<h2 id="the-area-under-the-curve">The area under the curve</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="area-under-roc">area under the ROC curve</span></b> (AUC) sums up the bend. It has a plain meaning. Pick one ill and one healthy person at random. The area is the chance that the ill one has the higher score, with ties counted as half. Here it is about 0.85. An area of 0.5 is the diagonal, and 1 is perfect.</p>
+<p>The area helps to compare two tests. It does not tell you which cutoff to use, and it can hide what matters. Two curves with the same area can cross, and then one test is better where false alarms are costly and the other where missed cases are.</p>
+
+<h2 id="picking-a-cutoff">Picking a cutoff</h2>
+<p>If both mistakes matter equally, people often use the <b><span class="gl" tabindex="0" data-c="youden-index">Youden index</span></b>, which is sensitivity + specificity − 1. For the five rows it is 0.28, 0.44, 0.54, 0.50 and 0.32, so 4 or more wins. On the graph it is the height of a point above the diagonal. If a missed case is much worse than a false alarm, take a lower cutoff, whatever the index says.</p>
+
+<h2 id="likelihood-ratios-how-much-a-result">Likelihood ratios: how much a result should move you</h2>
+<p>Once the cutoff is fixed, ask how much more often a result turns up in ill people than in healthy people.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>LR</mtext><mo>+</mo><mo>=</mo><mfrac><mtext>sensitivity</mtext><mrow><mn>1</mn><mo>−</mo><mtext>specificity</mtext></mrow></mfrac><mspace width="2em"></mspace><mtext>LR</mtext><mo>−</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mtext>sensitivity</mtext></mrow><mtext>specificity</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{LR}+ = \frac{\text{sensitivity}}{1 - \text{specificity}} \qquad \text{LR}- = \frac{1 - \text{sensitivity}}{\text{specificity}}</annotation></semantics></math></p>
+<p>With a cutoff of 5, the <b><span class="gl" tabindex="0" data-c="positive-likelihood-ratio">positive likelihood ratio</span></b> is 0.60/0.10 = 6: a score this high is six times as common in people with sleep apnea. The <b><span class="gl" tabindex="0" data-c="negative-likelihood-ratio">negative likelihood ratio</span></b> is 0.40/0.90 = 0.44. A ratio of 1 tells you nothing. Many books call a ratio above 10 or below 0.1 strong evidence.</p>
+<p>The chance of the condition before the test is the <b><span class="gl" tabindex="0" data-c="pretest-probability">pretest probability</span></b>. Afterward it is the <b><span class="gl" tabindex="0" data-c="post-test-probability">post-test probability</span></b>. The likelihood ratio links them, but it works on <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">odds</a> (from Odds and the <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">odds ratio</a>):</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>post-test odds</mtext><mo>=</mo><mtext>pretest odds</mtext><mo>×</mo><mtext>likelihood ratio</mtext></mrow><annotation encoding="application/x-tex">\text{post-test odds} = \text{pretest odds} \times \text{likelihood ratio}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: a positive result.</b> Among people who come to a clinic because of loud snoring, 40% have sleep apnea. One of them scores 6, with a cutoff of 5. What is the chance of sleep apnea now?</p>
+<p><b>1. <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">Probability</a> to odds:</b> 0.40/0.60 = 0.667.</p>
+<p><b>2. Multiply by LR+:</b> 0.667 × 6 = 4.</p>
+<p><b>3. Back to a probability:</b> 4/(1 + 4) = 0.80.</p>
+<p><b>4. Read it.</b> The result moved the chance from 40% to 80%.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: a negative result.</b> Another person from the same clinic scores 3. What is the chance now?</p>
+<p><b>1. Odds:</b> 0.667 again.</p>
+<p><b>2. Multiply by LR−:</b> 0.667 × 0.444 = 0.296.</p>
+<p><b>3. Back:</b> 0.296/1.296 = 0.23.</p>
+<p><b>4. Read it.</b> The chance fell from 40% to 23%. That is not low enough to send the person home without a second thought.</p>
+<p><b>5. Check with counts.</b> Of 1,000 such people, 400 have the condition and 160 of them score below 5. Of the 600 others, 540 do. And 160/700 = 0.23.</p>
+</div>
+<p>This gives the same answer as the predictive values of the last topic. The gain is speed: one number for each result, usable with any pretest probability. It also works for tests with more than two results. Each range of scores can have its own likelihood ratio.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Multiplying the probability.</b> 0.40 × 6 is 2.4, which is impossible. Go through the odds.</li>
+<li><b>Plotting specificity across.</b> The horizontal axis is 1 − specificity. (Some programs print specificity from 1 down to 0, which gives the same picture.)</li>
+<li><b>Reading the area as "percent correct".</b> It is about pairs of people.</li>
+<li><b>Choosing the cutoff on the same data that you report.</b> The result looks better than it will be on new people.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:roc-likelihood-ratios">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="predictive-values.html"><span>&larr; Previous topic</span><b>Predictive values and prevalence</b></a><a class="tb-chapter-link next" href="random-variable-mean-variance.html"><span>Next topic &rarr;</span><b>Random variables and expected value</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/roc-likelihood-ratios.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:roc-likelihood-ratios">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

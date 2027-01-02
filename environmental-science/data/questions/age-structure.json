@@ -531,6 +531,51 @@
      "If young adults had left, the 20 to 24 bars would be short. They are long."
     ]
    }
+  },
+  {
+   "id": "env-age-structure-17",
+   "type": "numeric",
+   "unit": "unit-3",
+   "topic": "age-structure",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country of 40 million has 45% of its people under age 15, and half of those are girls. If every girl alive now later has 3 children, how many children will this group have?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40000000,
+          0.45
+         ]
+        },
+        0.5
+       ]
+      },
+      3
+     ]
+    },
+    "unit": "children",
+    "mistakes": [
+     {
+      "value": 54000000,
+      "why": "That counts the boys too. Only the girls, half of the 18 million, are multiplied by 3."
+     },
+     {
+      "value": 9000000,
+      "why": "9 million is the number of girls. Multiply by the 3 children each of them has."
+     }
+    ]
+   },
+   "why": {
+    "correct": "40 million × 0.45 = 18 million under 15. Half are girls: 9 million. 9 million × 3 = 27 million children, or 27,000,000. A wide base builds in future growth."
+   }
   }
  ]
 }

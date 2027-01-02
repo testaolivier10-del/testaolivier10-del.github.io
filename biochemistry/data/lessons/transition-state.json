@@ -1,0 +1,72 @@
+{
+ "topic": "transition-state",
+ "hook": "One reaction that your cells need to make DNA would take about 78 million years to get halfway without its enzyme. With it, one enzyme molecule does it 39 times each second. The enzyme does this without changing where the reaction ends up.",
+ "prereq": [
+  {
+   "q": "What holds a substrate in an active site?",
+   "options": [
+    "Many weak interactions that match it",
+    "A peptide bond to the enzyme",
+    "The flow of water around it"
+   ],
+   "correct": 0,
+   "why": "The substrate is held by hydrogen bonds, ionic interactions and other weak contacts.",
+   "review": "enzyme-basics"
+  },
+  {
+   "q": "Which value means tighter binding?",
+   "options": [
+    "A dissociation constant of 2 nM",
+    "A dissociation constant of 2 μM",
+    "A dissociation constant of 2 mM"
+   ],
+   "correct": 0,
+   "why": "The smaller the dissociation constant, the less free ligand you need to fill the site.",
+   "review": "binding-equilibria"
+  }
+ ],
+ "figure": {
+  "figure": "transition-state-paths",
+  "caption": "The ends stay put. The enzyme lowers the peaks between them."
+ },
+ "chain": [
+  {
+   "cause": "Molecules must pass a high-energy arrangement",
+   "effect": "few have enough energy, so the reaction is slow"
+  },
+  {
+   "cause": "The active site fits that arrangement best",
+   "effect": "weak contacts form there and release binding energy"
+  },
+  {
+   "cause": "Binding energy pays part of the climb",
+   "effect": "the activation energy falls"
+  },
+  {
+   "cause": "Each 5.7 kJ/mol less at 25 °C",
+   "effect": "makes the reaction 10 times faster"
+  }
+ ],
+ "ideas": [
+  "The <b>transition state</b> is the peak of the path. An <b>intermediate</b> sits in a dip between peaks.",
+  "Speed depends on the <b>activation energy</b>, the climb to the highest peak.",
+  "Enzymes lower the climb in both directions. They do not move the equilibrium.",
+  "Rate enhancement = e<sup>(energy saved)/RT</sup>. At 25 °C, 5.7 kJ/mol is a factor of 10.",
+  "Enzymes bind the transition state more tightly than the substrate, so <b>transition state analogs</b> are strong inhibitors."
+ ],
+ "misconception": {
+  "wrong": "An enzyme works best if it binds its substrate as tightly as possible.",
+  "right": "A substrate held too tightly sits in a hole and has further to climb. The enzyme should hold the transition state most tightly."
+ },
+ "check": [
+  "bch-transition-state-1",
+  "bch-transition-state-2",
+  "bch-transition-state-4",
+  "bch-transition-state-6",
+  "bch-transition-state-8",
+  "bch-transition-state-10",
+  "bch-transition-state-15",
+  "bch-transition-state-16"
+ ],
+ "summary": "A reaction has to climb over a transition state, and the height of the climb sets the speed. Enzymes offer a path with lower peaks by holding the transition state more tightly than the substrate. Small savings in energy give huge gains in speed. The equilibrium stays where it was."
+}

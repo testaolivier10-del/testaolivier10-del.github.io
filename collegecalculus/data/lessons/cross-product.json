@@ -1,0 +1,72 @@
+{
+ "topic": "cross-product",
+ "hook": "You want to loosen a tight bolt. You hold the wrench at its far end and pull at a right angle. Nobody had to teach you that. The rule behind it is a product of two vectors, the wrench and your force, and the result points along the bolt.",
+ "prereq": [
+  {
+   "q": "Which vector is orthogonal to $\\left\\langle 3, 4, 0 \\right\\rangle $?",
+   "options": [
+    "$\\left\\langle 4, -3, 7 \\right\\rangle $",
+    "$\\left\\langle 4, 3, 0 \\right\\rangle $",
+    "$\\left\\langle 3, 4, 1 \\right\\rangle $"
+   ],
+   "correct": 0,
+   "why": "$12 - 12 + 0 = 0$.",
+   "review": "dot-product"
+  },
+  {
+   "q": "In a right-handed system the fingers curl from $x$ to $y$. Where does the thumb point?",
+   "options": [
+    "Along $z$",
+    "Along $-z$",
+    "Along $x$"
+   ],
+   "correct": 0,
+   "why": "That is the usual way to place the axes.",
+   "review": "space-vectors"
+  }
+ ],
+ "figure": {
+  "figure": "cross-product-parallelogram",
+  "caption": "The red arrow is perpendicular to the plane of a and b. The larger the parallelogram, the longer the arrow."
+ },
+ "chain": [
+  {
+   "cause": "Take two vectors that are not parallel",
+   "effect": "they span a parallelogram"
+  },
+  {
+   "cause": "Build a × b",
+   "effect": "you get a vector perpendicular to both"
+  },
+  {
+   "cause": "Measure its length",
+   "effect": "it is the area of the parallelogram"
+  },
+  {
+   "cause": "Take the dot product with a third vector",
+   "effect": "you get the volume of a slanted box"
+  }
+ ],
+ "ideas": [
+  "$\\mathbf{a} \\times \\mathbf{b} = \\left\\langle a_2b_3 - a_3b_2,\\ a_3b_1 - a_1b_3,\\ a_1b_2 - a_2b_1 \\right\\rangle $.",
+  "$|\\mathbf{a} \\times \\mathbf{b}| = |\\mathbf{a}||\\mathbf{b}|\\sin\\theta$, the area of the parallelogram. A triangle is half of it.",
+  "Direction: right hand, fingers from $\\mathbf{a}$ to $\\mathbf{b}$, thumb along $\\mathbf{a} \\times \\mathbf{b}$. So $\\mathbf{b} \\times \\mathbf{a} = -\\mathbf{a} \\times \\mathbf{b}$.",
+  "Check your result: its dot product with both vectors has to be 0.",
+  "Volume of a slanted box: $|\\mathbf{a} \\cdot (\\mathbf{b} \\times \\mathbf{c})|$."
+ ],
+ "misconception": {
+  "wrong": "$\\mathbf{a} \\times \\mathbf{b}$ and $\\mathbf{b} \\times \\mathbf{a}$ are the same, as with numbers.",
+  "right": "They have the same length but opposite directions. Curl your fingers the other way, and your thumb turns around."
+ },
+ "check": [
+  "ccl-cross-product-14",
+  "ccl-cross-product-5",
+  "ccl-cross-product-6",
+  "ccl-cross-product-7",
+  "ccl-cross-product-1",
+  "ccl-cross-product-9",
+  "ccl-cross-product-10",
+  "ccl-cross-product-16"
+ ],
+ "summary": "The cross product of two vectors in space is a vector. It is perpendicular to both, follows the right-hand rule and has the magnitude |a| |b| sin θ, the area of their parallelogram. Use it to find a normal direction, areas, volumes and torques. The order matters: b × a is the opposite of a × b."
+}

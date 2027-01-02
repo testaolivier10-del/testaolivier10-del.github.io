@@ -1,0 +1,52 @@
+<p>A phone wants 5 volts. A stove wants 240. A power line runs best at several hundred thousand. One simple device lets each have what it needs.</p>
+
+<h2>Two coils, one core</h2>
+<p>A <b>transformer</b> is an iron core with two coils. The <b>primary coil</b> is connected to the source. The <b>secondary coil</b> feeds the device. The wires of the two coils do not touch.</p>
+<figure id="fig-core" data-fig="transformers-core"><figcaption>Nine turns on the left, three on the right. This one lowers the voltage to a third.</figcaption></figure>
+<p>An alternating current in the primary makes a flux that keeps changing. The iron guides nearly all of it through the secondary. Each turn, on either coil, has the same flux through it, changing at the same rate. By Faraday's law, each turn has the same emf. So the voltages go with the number of turns:</p>
+<p>$$\frac{V_s}{V_p} = \frac{N_s}{N_p}$$</p>
+<p>The fraction on the right is the <b>turns ratio</b>. If the secondary has more turns, it is a <b>step-up transformer</b>. If it has fewer, it is a step-down transformer.</p>
+<p>With a battery nothing happens, except for a moment when you connect it. The current is steady, the flux is steady, and there is no emf. This is a main reason why homes got alternating current.</p>
+
+<h2>Nothing is free</h2>
+<p>A transformer cannot make energy. Good ones pass on more than 95% of the power. Treat them as ideal, and the power is the same on both sides:</p>
+<p>$$I_pV_p = I_sV_s$$</p>
+<p>If the voltage goes up by a factor, the current goes down by the same factor.</p>
+<div class="worked">
+<p><b>Worked problem: a doorbell.</b> A transformer lowers 120 V to 16 V for a doorbell that draws 0.90 A. The primary has 1200 turns. Find the turns of the secondary and the current in the primary.</p>
+<p><b>1. Turns.</b> $N_s = N_p\frac{V_s}{V_p} = 1200\left(\frac{16\ \text{V}}{120\ \text{V}}\right) = 160$.</p>
+<p><b>2. Power.</b> $P = (16\ \text{V})(0.90\ \text{A}) = 14.4\ \text{W}$.</p>
+<p><b>3. Primary current.</b> $I_p = \frac{14.4\ \text{W}}{120\ \text{V}} = 0.12\ \text{A}$.</p>
+<p><b>4. Check.</b> The voltage went down by 7.5, and the current went up by 7.5.</p>
+</div>
+
+<h2>Why power lines use high voltage</h2>
+<p>Wires have resistance, and they turn power into heat. This <b>line loss</b> is $I^2R$. To send a given power, you can use a large current at a low voltage or a small current at a high voltage. The small current wins, and it wins by the square.</p>
+<figure id="fig-line" data-fig="transformers-line"><figcaption>Typical voltages. In reality the voltage is lowered in several steps on the way to a home.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: ten times the voltage.</b> A hydroelectric plant sends 20 MW over a line with a resistance of 5.0 Ω. Compare the losses at 25 kV and at 250 kV.</p>
+<p><b>1. Current at 25 kV.</b> $I = \frac{P}{V} = \frac{20 \times 10^6\ \text{W}}{25 \times 10^3\ \text{V}} = 800\ \text{A}$.</p>
+<p><b>2. Loss.</b> $I^2R = (800\ \text{A})^2(5.0\ \Omega) = 3.2 \times 10^6\ \text{W}$. That is 16% of the power.</p>
+<p><b>3. At 250 kV.</b> $I = 80\ \text{A}$, and the loss is $(80\ \text{A})^2(5.0\ \Omega) = 3.2 \times 10^4\ \text{W}$, or 0.16%.</p>
+</div>
+<p>Do not use $\frac{V^2}{R}$ with the line voltage here. The 25 kV is the voltage between the wires, and the town uses it. The voltage lost <i>along</i> the wires is just $IR = 4.0\ \text{kV}$.</p>
+<p>In the United States about 5% of the electricity is lost on the way from the plants to the users (average for 2018 to 2022).</p>
+
+<h2>Inside a real one</h2>
+<table class="compare">
+<thead><tr><th>Where energy is lost</th><th>How it is kept small</th></tr></thead>
+<tbody>
+<tr><td>Eddy currents in the core</td><td>Thin sheets of iron with insulation between them</td></tr>
+<tr><td>Heat in the coils</td><td>Thick copper wire, above all on the low voltage side</td></tr>
+<tr><td>Turning the domains back and forth</td><td>Soft iron alloys that magnetize easily</td></tr>
+</tbody>
+</table>
+<p>The hum comes from the core, which stretches and shrinks a tiny bit with each change of the field. In operating rooms, some transformers have a second job. The secondary has no connection to the ground. A person who touches one of its wires then does not complete a circuit through the ground.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> The larger voltage is on the side with more turns.</li>
+<li><b>Giving the larger current to the larger voltage.</b> It is the other way around.</li>
+<li><b>Using a transformer with DC.</b></li>
+<li><b>Forgetting to square the current</b> when you find the heat.</li>
+</ul>

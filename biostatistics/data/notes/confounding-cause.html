@@ -1,0 +1,59 @@
+<p>A bird club hangs 120 nest boxes and fits 50 of them with cameras. In the boxes with a camera, 68% of the broods succeed. In the others it is 50%. Before the club buys more cameras, someone asks where they hang. Most are at the edge of the wood, near the power line. And at the edge, all boxes do better.</p>
+
+<h2>A third variable in the comparison</h2>
+<p>A <b>confounding variable</b>, or confounder, has two links. It is linked to the explanatory variable, and it affects the response. So its effect gets mixed up with the effect you want to study. "Confound" comes from a word for pouring together.</p>
+<figure id="fig-triangle" data-fig="confounder-triangle-nest-boxes"><figcaption>Check both solid arrows. With just one of them, place could not mislead anyone.</figcaption></figure>
+<p>Both links are needed. Suppose the cameras had been spread evenly over the edge and the deep wood. Place would still affect success, but it would affect both groups alike. Or suppose place made no difference to chicks. Then it would not matter where the cameras hang.</p>
+<p>Some books say "lurking variable" for a confounder that nobody measured. Others use the two words for the same thing.</p>
+
+<h2>Compare like with like</h2>
+<div class="worked">
+<p><b>Worked problem: take the confounder out.</b> At the edge, 30 of 40 boxes with a camera and 15 of 20 without one succeed. Deep in the wood it is 4 of 10 and 20 of 50. Does a camera help?</p>
+<p><b>1. All together:</b> $\frac{30 + 4}{40 + 10} = 0.68$ with a camera and $\frac{15 + 20}{20 + 50} = 0.50$ without.</p>
+<p><b>2. At the edge:</b> $\frac{30}{40} = 0.75$ and $\frac{15}{20} = 0.75$.</p>
+<p><b>3. Deep in the wood:</b> $\frac{4}{10} = 0.40$ and $\frac{20}{50} = 0.40$.</p>
+<p><b>4. Conclusion:</b> within each place the camera makes no difference. The gap in step 1 comes from the mix: 40 of 50 camera boxes hang at the good place, but 20 of 70 of the others.</p>
+</div>
+<figure id="fig-bars" data-fig="nest-boxes-within-place"><figcaption>The difference on the left does not exist on the right.</figcaption></figure>
+<p>This works for a confounder that you thought of and wrote down. It does nothing about the ones that you did not. That is the lasting weakness of observational studies, and the reason to let lots decide whenever you can.</p>
+
+<h2>Four reasons for an association</h2>
+<table class="compare">
+<thead><tr><th>Explanation</th><th>Example</th><th>How to check</th></tr></thead>
+<tbody>
+<tr><th>Cause</th><td>smoking and lung cancer</td><td>experiments, or many observational studies that agree</td></tr>
+<tr><th>Reverse causation</th><td>more hand gel in months with more infections</td><td>ask what came first</td></tr>
+<tr><th>Confounding</th><td>shoe size and reading skill in children (age)</td><td>compare people of the same age</td></tr>
+<tr><th>Chance</th><td>a link in 12 patients that is gone in the next 200</td><td>repeat the study; later chapters measure this</td></tr>
+</tbody>
+</table>
+<p>In <b>reverse causation</b> the arrow points the other way. People with a sick stomach drink less coffee, so coffee drinkers look healthier. Watch for it when both things are measured at the same moment.</p>
+<p>One kind of variable looks like a confounder and is not. Shift work shortens sleep, and short sleep may raise blood pressure. Sleep is a <i>step on the path</i> from shift work to blood pressure, called a mediator. Comparing people with equal sleep would hide part of the effect.</p>
+
+<h2>When the experiment disagreed</h2>
+<div class="worked">
+<p><b>Worked problem: hormones and the heart.</b> In observational studies of the 1990s, women who took hormones after menopause had 30 to 50% less heart disease. In an experiment published in 2002, lots decided who got estrogen plus progestin. Of 8,506 women with the hormones 164 had heart disease, and of 8,102 without them 122 did. (Source: Women's Health Initiative, JAMA 2002.) What happened?</p>
+<p><b>1. Percents:</b> $\frac{164}{8506} = 1.93\%$ and $\frac{122}{8102} = 1.51\%$. The hormone group had more heart disease, not less.</p>
+<p><b>2. What differed between the studies?</b> In the first kind, women and their doctors chose. In the second, lots did.</p>
+<p><b>3. A likely confounder:</b> women who took hormones tended to be healthier, wealthier and more careful from the start. Those things protect the heart.</p>
+<p><b>4. Limits:</b> the experiment tested one combination in women from 50 to 79. Many researchers think that the age at which women start also matters.</p>
+</div>
+
+<h2>Can observation ever show a cause?</h2>
+<p>Yes, with enough of it. No experiment ever made people smoke, and nobody doubts that smoking causes lung cancer. In 1965 Austin Bradford Hill listed what to look at. The <b>Bradford Hill considerations</b> include:</p>
+<ul>
+<li><b>Strength:</b> a huge difference is hard to blame on a confounder.</li>
+<li><b>Consistency:</b> different teams, places and methods find the same.</li>
+<li><b>Timing:</b> the cause comes before the effect. This one is required.</li>
+<li><b>Dose-response pattern:</b> more of the one goes with more of the other, step by step.</li>
+<li><b>Plausibility and experiment:</b> there is a way for it to work, and tests in animals or a natural experiment agree.</li>
+</ul>
+<p>These are questions to ask, not boxes to tick. Hill himself said that none of them proves a cause.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Naming a confounder with one link.</b> Say how it is linked to the groups <i>and</i> how it affects the response.</li>
+<li><b>Averaging the averages.</b> Groups of different sizes need their counts added, not their proportions.</li>
+<li><b>"They corrected for age, so it is a cause."</b> Age was one confounder. There may be more.</li>
+<li><b>Reading "association is not causation" as "there is no cause".</b> An association is a reason to look closer.</li>
+</ul>

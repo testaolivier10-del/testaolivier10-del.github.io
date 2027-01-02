@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "oral-tolerance-s1": {
+   "kind": "quantitative",
+   "title": "Eaten first, injected later",
+   "text": "Mice drink either water or water with protein N for a week. Two weeks later all are injected with protein N and a helper substance. Antibody and T cell answers to N are measured after another two weeks. Protein W is injected at the same time as a check.",
+   "invented": true,
+   "table": {
+    "caption": "Response to protein N after drinking it or not (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Drank before",
+     "Antibody to N (units)",
+     "T cells answering N (per 100,000)",
+     "Antibody to W (units)"
+    ],
+    "rows": [
+     [
+      "ordinary",
+      "water",
+      "780",
+      "240",
+      "690"
+     ],
+     [
+      "ordinary",
+      "protein N",
+      "60",
+      "18",
+      "705"
+     ],
+     [
+      "ordinary, regulatory T cells removed",
+      "protein N",
+      "610",
+      "190",
+      "700"
+     ],
+     [
+      "without mesenteric lymph nodes",
+      "protein N",
+      "690",
+      "205",
+      "680"
+     ]
+    ]
+   }
+  },
+  "oral-tolerance-s2": {
+   "kind": "quantitative",
+   "title": "Who gets celiac disease?",
+   "text": "A screening study tests 6,000 adults. Everyone gives blood for the antibody to transglutaminase 2 and is typed for HLA. People with a positive antibody test get a biopsy of the small intestine.",
+   "invented": true,
+   "table": {
+    "caption": "Screening of 6,000 adults (invented numbers for practice, in the range of published screening studies)",
+    "cols": [
+     "Group",
+     "People",
+     "Antibody positive",
+     "Flattened villi in the biopsy"
+    ],
+    "rows": [
+     [
+      "HLA-DQ2 or DQ8",
+      "2,100",
+      "66",
+      "54"
+     ],
+     [
+      "neither",
+      "3,900",
+      "6",
+      "1"
+     ]
+    ]
+   }
+  },
+  "oral-tolerance-s3": {
+   "kind": "quantitative",
+   "title": "What makes the peptide dangerous?",
+   "text": "A lab measures how strongly three forms of one gluten peptide bind a risky HLA molecule, and how many T cells from a patient answer each form. A low Kd means strong binding.",
+   "invented": true,
+   "table": {
+    "caption": "Three forms of one gluten peptide (invented data for practice)",
+    "cols": [
+     "Form of the peptide",
+     "Kd (nM)",
+     "T cells answering (per 100,000)"
+    ],
+    "rows": [
+     [
+      "as it comes from wheat",
+      "1,200",
+      "3"
+     ],
+     [
+      "after transglutaminase 2 has acted",
+      "15",
+      "310"
+     ],
+     [
+      "after the enzyme, in a person without the risky HLA",
+      "15",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-oral-tolerance-1",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does drinking protein N first lower the antibody response to it?",
+   "stimulus": "oral-tolerance-s1",
+   "why": {
+    "correct": "$\\frac{780}{60} = 13$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      780,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 720,
+      "why": "That is the difference in units."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        780,
+        610
+       ]
+      },
+      "why": "That is the comparison with mice whose regulatory T cells were removed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-2",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is protein W in the table?",
+   "stimulus": "oral-tolerance-s1",
+   "options": [
+    "To show that protein N is harmless",
+    "To show that only the drunk protein is answered quietly",
+    "To show that the helper substance is doing the work here",
+    "To show that the mice can still drink after the treatment"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mouse made tolerant to one food still fights an infection.",
+    "options": [
+     "Harm is not measured here.",
+     "Right: the answer to W is about the same in every row.",
+     "It is given with both proteins, and the first row answers N strongly.",
+     "Drinking was not measured, and it is not the point."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-3",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the last two rows show together?",
+   "stimulus": "oral-tolerance-s1",
+   "options": [
+    "Tolerance is made in the gut wall alone",
+    "Regulatory T cells block the gut from taking up protein",
+    "Tolerance needs regulatory T cells and these lymph nodes",
+    "Tolerance needs regulatory T cells and not the lymph nodes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Antigen goes from the gut to the node, and the node sends regulatory T cells back.",
+    "options": [
+     "The nodes are outside the gut wall, and they are needed.",
+     "Uptake is not measured, and blocking it would stop tolerance from being learned.",
+     "Right: without either one the response is nearly as strong as in mice that drank water.",
+     "Without the nodes the answer is 690 instead of 60."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-4",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers want to treat an allergy to a food protein by feeding small amounts of it under medical care. Which row supports the idea?",
+   "stimulus": "oral-tolerance-s1",
+   "options": [
+    "The third row",
+    "The first row",
+    "The fourth row",
+    "The second row"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such treatments exist for some foods. They are done in a clinic, because a strong reaction is possible.",
+    "options": [
+     "Here tolerance fails, because the regulatory T cells are gone.",
+     "These mice never drank the protein.",
+     "Here tolerance fails for want of the lymph nodes.",
+     "Right: drinking it first made the later response much weaker."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-5",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the people with these HLA types had flattened villi?",
+   "stimulus": "oral-tolerance-s2",
+   "why": {
+    "correct": "$\\frac{54}{2{,}100} = 0.0257$, so about 2.6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      54,
+      2100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        54,
+        66
+       ]
+      },
+      "why": "That is the share of antibody-positive people whose biopsy was positive."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        54,
+        6000
+       ]
+      },
+      "why": "You divided by all people in the study."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-6",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows say about the value of HLA typing?",
+   "stimulus": "oral-tolerance-s2",
+   "options": [
+    "A negative result nearly rules it out, a positive one settles little",
+    "A negative result rules the illness out with certainty",
+    "HLA typing says nothing about the illness",
+    "A positive result shows that a person has the illness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A test can be good at ruling out and poor at ruling in.",
+    "options": [
+     "Right: 1 case among 3,900 without these types, and 97% of those with them are healthy.",
+     "One person without these types had flattened villi.",
+     "The cases are nearly all in one of the two groups.",
+     "Of 2,100 people with these types, 54 were affected."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-7",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nearly everyone eats wheat, and 30% or so carry these HLA types. Why is the illness far rarer than that?",
+   "stimulus": "oral-tolerance-s2",
+   "options": [
+    "The illness begins in childhood, before most people are tested",
+    "The HLA molecules of most people do not bind the peptides",
+    "The HLA type is needed and is not enough by itself",
+    "Most people with these types eat no gluten"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Twin studies point the same way: identical twins do not always both have it.",
+    "options": [
+     "It can begin at any age, in later life too.",
+     "The type is defined by the binding groove, so they do bind them.",
+     "Right: other genes and still unclear further factors decide the rest.",
+     "Wheat, rye and barley are common foods."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-8",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man has had no gluten for a year and now wants to be tested. What is the problem?",
+   "stimulus": "oral-tolerance-s2",
+   "options": [
+    "Without gluten the biopsy would look healthy, whatever the truth is",
+    "Without gluten the HLA type changes",
+    "Without gluten the antibody and the damage can fade",
+    "Without gluten transglutaminase 2 disappears from the gut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why doctors advise testing before a change of diet.",
+    "options": [
+     "The biopsy can be taken. What it shows may be normal.",
+     "HLA genes are inherited and do not change.",
+     "Right: tests are done while a person is eating gluten.",
+     "The enzyme has its own jobs in the body and stays."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-9",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the enzyme improve the binding to the HLA molecule?",
+   "stimulus": "oral-tolerance-s3",
+   "why": {
+    "correct": "$\\frac{1{,}200}{15} = 80$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1200,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1185,
+      "why": "That is the difference in nM."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        310,
+        3
+       ]
+      },
+      "why": "That is the change in the number of T cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-10",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The enzyme turns glutamine into glutamate, which carries a negative charge. Why does that matter so much here?",
+   "stimulus": "oral-tolerance-s3",
+   "options": [
+    "The charge protects the peptide from stomach acid",
+    "The charge lets the peptide cross the lining",
+    "These HLA pockets prefer a negative charge",
+    "The charge makes the peptide a better food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One chemical group decides whether a peptide is shown or not.",
+    "options": [
+     "These peptides survive digestion because they are rich in proline.",
+     "The change takes place in the gut wall, after it has crossed.",
+     "Right: the changed peptide fits, and the unchanged one hardly does.",
+     "T cells react to it, and that is not about nutrition."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-11",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row add?",
+   "stimulus": "oral-tolerance-s3",
+   "options": [
+    "T cells of people without the risky HLA are weak in general",
+    "The enzyme is at work in people with the risky HLA alone",
+    "The changed peptide needs the risky HLA to be shown",
+    "The changed peptide is harmless in everyone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two things have to meet: the right peptide and the right molecule to carry it.",
+    "options": [
+     "Just this one peptide was tested in them.",
+     "The peptide was changed in the same way for both.",
+     "Right: the same peptide wakes 2 cells per 100,000 in a person without it.",
+     "It wakes 310 cells per 100,000 in the patient."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-12",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The antibodies of patients are against transglutaminase 2, one of the body's own proteins. How can B cells against it get T cell help, when the T cells know gluten?",
+   "stimulus": "oral-tolerance-s3",
+   "options": [
+    "T cells for the enzyme escaped the thymus in these people",
+    "The enzyme turns B cells into plasma cells by itself",
+    "The antibodies arise without any B cells",
+    "The enzyme holds on to gluten, so a B cell takes in both"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is linked recognition with a twist: the carrier is one of our own proteins.",
+    "options": [
+     "The T cells that have been found answer gluten peptides.",
+     "A B cell still needs help for a switched, lasting response.",
+     "All antibody comes from cells of the B lineage.",
+     "Right: the B cell binds the enzyme and shows gluten peptides to T cells that know them."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-13",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is tolerance to food worth the trouble? Select all that apply.",
+   "options": [
+    "Food proteins look like the body's own proteins",
+    "Food is eaten together with gut bacteria",
+    "The gut lining is thin and has to take up food",
+    "Proteins from food are removed in the stomach",
+    "Food proteins are foreign and arrive every day"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Tolerance is work, and the work pays.",
+    "options": [
+     "Many of them do not, and tolerance covers them anyway.",
+     "Food and bacteria arrive at the same lining, and tolerance to food is learned for food proteins themselves.",
+     "Inflammation there would stop that.",
+     "Enough protein and peptide reaches the small intestine.",
+     "A response to each meal would damage the gut."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-14",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps from a meal to a calm response in order.",
+   "options": [
+    "Protein from food crosses the lining",
+    "A dendritic cell of the gut takes it up",
+    "The cell carries it to a mesenteric lymph node",
+    "With retinoic acid and TGF-β it makes regulatory T cells",
+    "These cells return to the gut and hold responses down"
+   ],
+   "why": {
+    "correct": "Antigen out to the node, regulatory cells back to the gut."
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-15",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a clinic, 160 children with an allergy are given tiny, growing amounts of a food protein under supervision. After a year, 68% can eat a set portion without a reaction, against 10% of 160 children who got no such treatment. How many more children can eat the portion?",
+   "why": {
+    "correct": "Treated: $160 \\times 0.68 = 108.8$. Not treated: $160 \\times 0.10 = 16$. The difference is about 93."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        160,
+        0.68
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        160,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        160,
+        0.68
+       ]
+      },
+      "why": "That is the treated group alone."
+     },
+     {
+      "value": 58,
+      "why": "That is the difference in percentage points, not in children."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-16",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts fit the idea that celiac disease is driven by T cells that recognize a peptide on an HLA molecule? Select all that apply.",
+   "options": [
+    "Nearly all patients carry HLA-DQ2 or DQ8",
+    "The damage is strongest in the colon",
+    "T cells of patients answer the changed gluten peptide and others do not",
+    "Patients make IgE against wheat",
+    "The lining heals when gluten is left out"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "A good explanation ties the genes, the trigger and the course of the illness together.",
+    "options": [
+     "The peptide needs one of these molecules to be shown.",
+     "It is the small intestine that is damaged.",
+     "That is the recognition step itself.",
+     "That would be an allergy. This illness runs through T cells and IgG or IgA antibodies.",
+     "Without the peptide there is nothing for these T cells to see."
+    ]
+   }
+  },
+  {
+   "id": "imm-oral-tolerance-17",
+   "unit": "mucosal-immunity",
+   "topic": "oral-tolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child with untreated celiac disease is small for her age and has too little iron. How does the damage to the lining explain this?",
+   "options": [
+    "The colon loses its lining as well",
+    "Gluten binds iron in the stomach",
+    "Flattened villi take up far less of the food",
+    "Antibodies in the blood use up the iron"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Treatment is a lifelong diet without gluten. The lining usually heals.",
+    "options": [
+     "The damage is in the small intestine.",
+     "The trouble is the damaged lining, not the binding of iron by gluten.",
+     "Right: much of the surface for uptake is lost, and iron is taken up in this part of the gut.",
+     "Antibodies do not consume iron."
+    ]
+   }
+  }
+ ]
+}

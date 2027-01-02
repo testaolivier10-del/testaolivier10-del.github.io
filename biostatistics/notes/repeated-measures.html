@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repeated measures and the… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Does music change your heart rate? Six volunteers rest three times: in silence, with slow music and with fast music.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/repeated-measures.html">
+<meta property="og:title" content="Repeated measures and the… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Does music change your heart rate? Six volunteers rest three times: in silence, with slow music and with fast music.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/repeated-measures.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/repeated-measures.html#reading",
+      "name": "Repeated measures and the Friedman test",
+      "url": "https://levlprep.com/biostatistics/notes/repeated-measures.html",
+      "description": "Does music change your heart rate? Six volunteers rest three times: in silence, with slow music and with fast music.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "repeated measures and the friedman test explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Repeated measures and the Friedman test: notes",
+          "item": "https://levlprep.com/biostatistics/notes/repeated-measures.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="repeated-measures" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Repeated measures and the Friedman test: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.4</p>
+<h1 class="deck bk-title" id="r3Title">Repeated measures <span>and the Friedman test</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=repeated-measures">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/repeated-measures.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="repeated-measures">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+    <a class="bk-toc-chap" href="../chapters/anova-several-factors.html"><span class="bk-toc-chap-n">13</span><span><b>Blocks and two factors</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="anova-several-factors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="randomized-block-anova"><a href="randomized-block-anova.html"><span class="bk-toc-n">13.1</span>Randomized block ANOVA</a></li><li data-toc-t="two-way-anova"><a href="two-way-anova.html"><span class="bk-toc-n">13.2</span>Two-way ANOVA</a></li><li data-toc-t="interaction-effects"><a href="interaction-effects.html"><span class="bk-toc-n">13.3</span>Interaction and interaction plots</a></li><li class="current" data-toc-t="repeated-measures"><a href="#main" aria-current="page"><span class="bk-toc-n">13.4</span>Repeated measures and the Friedman test</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-same-people-again-and-again">The same people, again and again</a><a href="#one-more-condition-sphericity">One more condition: sphericity</a><a href="#the-rank-version-friedman">The rank version: Friedman</a><a href="#what-you-gain-and-what-you">What you gain and what you risk</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="nested-random-effects"><a href="nested-random-effects.html"><span class="bk-toc-n">13.5</span>Random effects and nested designs</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/correlation.html"><span class="bk-toc-n">14</span>Correlation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Does music change your heart rate? Six volunteers rest three times: in silence, with slow music and with fast music. The order is random for each person, with breaks between (invented data, beats per minute):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Person</th><th>Silence</th><th>Slow</th><th>Fast</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>61</td><td>64</td><td>70</td><td>65.0</td></tr>
+<tr><th>2</th><td>72</td><td>74</td><td>79</td><td>75.0</td></tr>
+<tr><th>3</th><td>58</td><td>63</td><td>66</td><td>62.3</td></tr>
+<tr><th>4</th><td>66</td><td>65</td><td>73</td><td>68.0</td></tr>
+<tr><th>5</th><td>80</td><td>86</td><td>88</td><td>84.7</td></tr>
+<tr><th>6</th><td>69</td><td>70</td><td>74</td><td>71.0</td></tr>
+<tr><th>Mean</th><td>67.7</td><td>70.3</td><td>75.0</td><td>71.0</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="the-same-people-again-and-again">The same people, again and again</h2>
+<p>These are not three groups of 6. They are 6 people, each measured three times. With two conditions you would use a <a class="gl" href="../notes/paired-t.html" data-c="paired-t-test">paired t-test</a>. With three or more, use a <b><span class="gl" tabindex="0" data-c="repeated-measures-anova">repeated measures ANOVA</span></b>. Music is a <b><span class="gl" tabindex="0" data-c="within-subject-factor">within-subjects factor</span></b>, since each person meets all its levels. A factor such as smoker or nonsmoker is a between-subjects factor: a person has one level. Some studies have one of each kind, and are called mixed designs.</p>
+<figure id="fig-lines"  class="bst-figure"><div class="bst-figimg" data-fig="repeated-measures-lines"><img src="../figures/repeated-measures-lines.svg" alt="Six thin lines, one per person, join heart rates in silence, with slow music and with fast music. People differ widely, from about 60 to more than 80 beats per minute, but every line is highest with fast music. A thick line shows the means 67.7, 70.3 and 75.0." width="640" height="429" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> One thin line per person. The thick line joins the means. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The good news is that you know the calculation. Each person is a block, so split the variation as in a <a class="gl" href="../notes/randomized-block-anova.html" data-c="block-anova">randomized block ANOVA</a>: conditions, people and error.</p>
+<div class="worked">
+<p><b>Worked problem: music.</b> Test at α = 0.05 whether mean heart rate depends on the sound.</p>
+<p><b>1. Hypotheses.</b> <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math>: the mean heart rate is the same under all three conditions. <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">H_A</annotation></semantics></math>: at least one mean differs.</p>
+<p><b>2. Sound.</b> The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="sum-of-squares">sum of squares</a> is <math class="bst-m"><semantics><mrow><mn>6</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>67.67</mn><mo>−</mo><mn>71</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>70.33</mn><mo>−</mo><mn>71</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>75</mn><mo>−</mo><mn>71</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">6[(67.67 - 71)^2 + (70.33 - 71)^2 + (75 - 71)^2]</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>165.3</mn></mrow><annotation encoding="application/x-tex">= 165.3</annotation></semantics></math>, 2 df, <a class="gl" href="../notes/anova-table-f.html" data-c="mean-square">mean square</a> 82.7.</p>
+<p><b>3. People.</b> <math class="bst-m"><semantics><mrow><mn>3</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>65</mn><mo>−</mo><mn>71</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>75</mn><mo>−</mo><mn>71</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo></mrow><annotation encoding="application/x-tex">3[(65 - 71)^2 + (75 - 71)^2 +</annotation></semantics></math> <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>62.33</mn><mo>−</mo><mn>71</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo>.</mo><mo>.</mo><mo>.</mo><mo stretchy="false">]</mo><mo>=</mo><mn>968.7</mn></mrow><annotation encoding="application/x-tex">(62.33 - 71)^2 + ...] = 968.7</annotation></semantics></math>, 5 df.</p>
+<p><b>4. Error.</b> The total is 1156. So the error is <math class="bst-m"><semantics><mrow><mn>1156</mn><mo>−</mo><mn>165.3</mn><mo>−</mo><mn>968.7</mn></mrow><annotation encoding="application/x-tex">1156 - 165.3 - 968.7</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>22.0</mn></mrow><annotation encoding="application/x-tex">= 22.0</annotation></semantics></math>, with <math class="bst-m"><semantics><mrow><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">2 \times 5 = 10</annotation></semantics></math> df. Mean square 2.2.</p>
+<p><b>5. F.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>82.7</mn><mn>2.2</mn></mfrac><mo>=</mo><mn>37.6</mn></mrow><annotation encoding="application/x-tex">\frac{82.7}{2.2} = 37.6</annotation></semantics></math>, p = 0.00002. Reject.</p>
+<p><b>6. Conclude.</b> Mean heart rate depends on the sound, and it was highest with fast music. The order was random, so the sound is a fair explanation.</p>
+</div>
+<p>A <a class="gl" href="../notes/anova-idea.html" data-c="analysis-of-variance">one-way ANOVA</a> of the same numbers gives F = 1.25 and p = 0.31. It would count the differences between people as scatter, and it would treat 18 linked values as independent.</p>
+
+<h2 id="one-more-condition-sphericity">One more condition: sphericity</h2>
+<p>With three conditions there are three sets of differences: slow − silence, fast − silence and fast − slow. Repeated measures ANOVA assumes that these differences all vary by about the same amount. This is called <b><span class="gl" tabindex="0" data-c="sphericity">sphericity</span></b>. It often fails when the conditions are points in time, since measurements close in time are more alike than those far apart.</p>
+<p>If it fails, the plain <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> is too small. The usual repair is the <b><span class="gl" tabindex="0" data-c="greenhouse-geisser">Greenhouse-Geisser correction</span></b>. It multiplies both <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a> by a number called epsilon, which is 1 when sphericity holds and smaller when it does not. F stays the same, and p goes up. For the music study epsilon is 0.71, and the corrected p is still far below 0.05. Many programs also print Mauchly's test for sphericity and a milder correction by Huynh and Feldt. In small samples Mauchly's test misses a lot, so many researchers report the corrected line every time.</p>
+<p>With just two conditions there is one set of differences, and the question does not come up.</p>
+
+<h2 id="the-rank-version-friedman">The rank version: Friedman</h2>
+<p>For <a class="gl" href="../notes/variable-types.html" data-c="ordinal-variable">ordinal</a> data, or a small <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> with strong <a class="gl" href="../notes/histograms-shape.html" data-c="skewed-distribution">skew</a>, use the <b><span class="gl" tabindex="0" data-c="friedman-test">Friedman test</span></b>. Rank the conditions <i>within each subject</i>, and add up the ranks for each condition. With <i>b</i> subjects and <i>k</i> conditions,</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msubsup><mi>χ</mi><mi>F</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>12</mn><mrow><mi>b</mi><mi>k</mi><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac><mo largeop="true" movablelimits="false">∑</mo><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>−</mo><mn>3</mn><mi>b</mi><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\chi^2_F = \frac{12}{bk(k + 1)} \sum R_j^2 - 3b(k + 1)</annotation></semantics></math></p>
+<p>which is compared with chi-square, <math class="bst-m"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k - 1</annotation></semantics></math> degrees of freedom.</p>
+<figure id="fig-friedman"  class="bst-figure"><div class="bst-figimg" data-fig="repeated-measures-friedman"><img src="../figures/repeated-measures-friedman.svg" alt="Left: ratings of three knee braces, hard, soft and gel, by four of the eight people. Right: the same ratings as ranks 1 to 3 inside each row. The columns of ranks are then added. For all eight people the sums are 9, 17 and 22." width="640" height="400" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Four of the eight people from the problem below. A person who rates everything low gets the same kind of ranks as one who rates everything high. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: knee braces.</b> Eight people wear a hard, a soft and a gel brace in random order and rate the comfort from 1 to 5. The ranks within each person add up to 9 for hard, 17 for soft and 22 for gel. Do ratings differ?</p>
+<p><b>1. Check.</b> Each person hands out <math class="bst-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1 + 2 + 3 = 6</annotation></semantics></math>, so the sums must add up to <math class="bst-m"><semantics><mrow><mn>8</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">8 \times 6 = 48</annotation></semantics></math>. They do.</p>
+<p><b>2. Statistic.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>12</mn><mrow><mn>8</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>4</mn></mrow></mfrac><mo stretchy="false">(</mo><mn>81</mn><mo>+</mo><mn>289</mn><mo>+</mo><mn>484</mn><mo stretchy="false">)</mo><mo>−</mo><mn>3</mn><mo>×</mo><mn>8</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{12}{8 \times 3 \times 4}(81 + 289 + 484) - 3 \times 8 \times 4</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>106.75</mn><mo>−</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">= 106.75 - 96</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>10.75</mn></mrow><annotation encoding="application/x-tex">= 10.75</annotation></semantics></math>.</p>
+<p><b>3. Decide.</b> With 2 df the <a class="gl" href="../notes/significance-critical-values.html" data-c="critical-value">critical value</a> is 5.99, and p = 0.005. Reject.</p>
+<p><b>4. Conclude.</b> Comfort ratings tend to be higher for some braces than for others. For the pairs, use signed-rank tests with a correction.</p>
+</div>
+
+<h2 id="what-you-gain-and-what-you">What you gain and what you risk</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Separate groups</th><th>Repeated measures</th></tr></thead>
+<tbody>
+<tr><th>People needed</th><td>many</td><td>fewer</td></tr>
+<tr><th>Differences between people</th><td>part of the scatter</td><td>taken out</td></tr>
+<tr><th>Order, practice, tiredness</th><td>no problem</td><td>a risk, so randomize the order</td></tr>
+<tr><th>Lasting effects (surgery, learning)</th><td>no problem</td><td>design does not work</td></tr>
+<tr><th>Someone drops out</th><td>lose one value</td><td>the classic ANOVA drops the whole person</td></tr>
+<tr><th>Numerical data</th><td>one-way ANOVA</td><td>repeated measures ANOVA</td></tr>
+<tr><th>Ranks</th><td><a class="gl" href="../notes/kruskal-wallis.html" data-c="kruskal-wallis-test">Kruskal-Wallis</a></td><td>Friedman</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using a one-way ANOVA or a Kruskal-Wallis test on repeated measurements.</b> Those need <a class="gl" href="../notes/two-sample-t-pooled.html" data-c="independent-samples">independent groups</a>.</li>
+<li><b>Ranking all values together for the Friedman test.</b> Rank inside each subject.</li>
+<li><b>The same order for everyone.</b> Then the condition and its place in the order are <a class="gl" href="../notes/confounding-cause.html" data-c="confounding-variable">confounded</a>.</li>
+<li><b>Ignoring sphericity with three or more conditions.</b> Look at the corrected line.</li>
+<li><b>Counting measurements as subjects.</b> Six people measured three times are six people.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:repeated-measures">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="interaction-effects.html"><span>&larr; Previous topic</span><b>Interaction and interaction plots</b></a><a class="tb-chapter-link next" href="nested-random-effects.html"><span>Next topic &rarr;</span><b>Random effects and nested designs</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/repeated-measures.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:repeated-measures">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

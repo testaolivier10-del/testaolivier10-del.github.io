@@ -1,0 +1,72 @@
+{
+ "topic": "gluconeogenesis",
+ "hook": "Your brain uses about 120 g of glucose a day, and the liver's store runs low after a night without food. You do not pass out, because the liver builds new glucose from scraps: lactate, glycerol and pieces of protein.",
+ "prereq": [
+  {
+   "q": "Which steps of glycolysis run far from equilibrium in cells?",
+   "options": [
+    "Hexokinase, PFK-1 and pyruvate kinase",
+    "Aldolase, GAPDH and enolase",
+    "All ten of them"
+   ],
+   "correct": 0,
+   "why": "Those are the three that cannot simply be run backward.",
+   "review": "glycolysis-payoff"
+  },
+  {
+   "q": "Which vitamin-based group do carboxylases use to carry CO<sub>2</sub>?",
+   "options": [
+    "Biotin",
+    "Thiamine pyrophosphate",
+    "NAD<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": "Biotin holds CO<sub>2</sub> and passes it to the substrate.",
+   "review": "enzyme-vitamins"
+  }
+ ],
+ "figure": {
+  "figure": "gluconeogenesis-bypasses",
+  "caption": "Blue goes down, orange goes up. The gray steps are shared."
+ },
+ "chain": [
+  {
+   "cause": "Pyruvate gains a CO<sub>2</sub>, using ATP",
+   "effect": "oxaloacetate forms in the mitochondrion"
+  },
+  {
+   "cause": "PEPCK takes the CO<sub>2</sub> off, using GTP",
+   "effect": "PEP forms, and pyruvate kinase has been bypassed"
+  },
+  {
+   "cause": "Six shared steps run backward",
+   "effect": "two PEP become fructose 1,6-bisphosphate"
+  },
+  {
+   "cause": "Two phosphatases use water in place of ADP",
+   "effect": "PFK-1 and hexokinase are bypassed, and free glucose leaves the cell"
+  }
+ ],
+ "ideas": [
+  "<b>Bypass 1:</b> pyruvate carboxylase and PEPCK replace pyruvate kinase.",
+  "<b>Bypass 2:</b> fructose 1,6-bisphosphatase replaces PFK-1. <b>Bypass 3:</b> glucose 6-phosphatase replaces hexokinase.",
+  "<b>Cost for each glucose from pyruvate:</b> 4 ATP, 2 GTP and 2 NADH.",
+  "<b>Where:</b> liver, and the cortex of the kidney. Muscle lacks glucose 6-phosphatase.",
+  "<b>Carbon trace:</b> the CO<sub>2</sub> added at the start leaves in the next step, so it never shows up in glucose."
+ ],
+ "misconception": {
+  "wrong": "Gluconeogenesis is glycolysis run backward.",
+  "right": "Seven steps are shared. The other three are replaced by four different enzymes, and the path costs six high-energy phosphates while glycolysis earns two."
+ },
+ "check": [
+  "bch-gluconeogenesis-1",
+  "bch-gluconeogenesis-2",
+  "bch-gluconeogenesis-3",
+  "bch-gluconeogenesis-5",
+  "bch-gluconeogenesis-8",
+  "bch-gluconeogenesis-9",
+  "bch-gluconeogenesis-11",
+  "bch-gluconeogenesis-14"
+ ],
+ "summary": "The liver makes glucose from lactate, glycerol and most amino acids. It shares seven steps with glycolysis and goes around the three one way steps with four enzymes. Each glucose made from two pyruvate costs four ATP, two GTP and two NADH."
+}

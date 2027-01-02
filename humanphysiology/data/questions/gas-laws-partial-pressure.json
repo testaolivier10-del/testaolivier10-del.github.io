@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "gas-laws-partial-pressure-s1": {
+   "kind": "quantitative",
+   "title": "A chamber for growing cells",
+   "text": "Cells from the wall of an artery grow in a chamber at 37 °C in a lab where the barometric pressure is 745 mmHg. The gas from the tank is dry and holds 12% O<sub>2</sub>, 5% CO<sub>2</sub> and 83% nitrogen. In the chamber it becomes full of water vapor (47 mmHg).",
+   "invented": true,
+   "table": {
+    "caption": "The gas in the tank (invented data for practice)",
+    "cols": [
+     "Gas",
+     "Share of the dry gas (%)"
+    ],
+    "rows": [
+     [
+      "Oxygen",
+      "12"
+     ],
+     [
+      "Carbon dioxide",
+      "5"
+     ],
+     [
+      "Nitrogen",
+      "83"
+     ]
+    ]
+   }
+  },
+  "gas-laws-partial-pressure-s2": {
+   "kind": "quantitative",
+   "title": "Three heights, one kind of air",
+   "text": "Dry air is 21% O<sub>2</sub> at each of these heights. Air is warmed to 37 °C and filled with water vapor (47 mmHg) in the nose and the trachea.",
+   "source": "Rounded values of the standard atmosphere",
+   "table": {
+    "caption": "Barometric pressure at three heights",
+    "cols": [
+     "Place",
+     "Barometric pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "Harbor at sea level",
+      "760"
+     ],
+     [
+      "Mountain town, about 3,000 m",
+      "526"
+     ],
+     [
+      "High pass, about 5,500 m",
+      "380"
+     ]
+    ]
+   }
+  },
+  "gas-laws-partial-pressure-s3": {
+   "kind": "visual",
+   "title": "Gas above water",
+   "text": "Two closed flasks at 37 °C hold water under a gas. Each has come to equilibrium. One has O<sub>2</sub> at 100 mmHg, the other CO<sub>2</sub> at 100 mmHg.",
+   "invented": true,
+   "figure": "gas-laws-partial-pressure-flasks"
+  }
+ },
+ "items": [
+  {
+   "id": "hph-gas-laws-partial-pressure-1",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What decides which way a gas diffuses between air and blood?",
+   "options": [
+    "The amount of the gas in each liter on the two sides",
+    "The total pressure of the gases on the two sides",
+    "The partial pressure of the gas on the two sides",
+    "The weight of the gas molecules on the two sides"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For gases, partial pressure plays the part that concentration plays for solutes.",
+    "options": [
+     "Blood can hold much more of a gas than air and still take up more.",
+     "Each gas follows its own difference, whatever the others do.",
+     "Right: from high to low partial pressure, for each gas by itself.",
+     "Weight has a small effect on speed, not on direction."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-2",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the P<sub>O2</sub> of the dry gas at 745 mmHg, in mmHg?",
+   "stimulus": "gas-laws-partial-pressure-s1",
+   "why": {
+    "correct": "Dalton's law: 0.12 × 745 = 89 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partial",
+     "args": [
+      0.12,
+      745
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "partial",
+       "args": [
+        0.12,
+        760
+       ]
+      },
+      "why": "That uses the pressure at sea level. The lab is at 745 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-3",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the P<sub>O2</sub> in the moist chamber. Then give the number, in mmHg.",
+   "stimulus": "gas-laws-partial-pressure-s1",
+   "why": {
+    "correct": "Water vapor takes 47 of the 745 mmHg. The other gases share what is left: 0.12 × 698 = 84 mmHg."
+   },
+   "setup": {
+    "answer": "0.12 * (745 - 47)",
+    "mistakes": [
+     {
+      "expr": "0.12 * 745 - 47",
+      "why": "Brackets are needed. Take the water vapor off the total first, then multiply."
+     },
+     {
+      "expr": "0.12 * (745 + 47)",
+      "why": "Water vapor takes up part of the total. It does not add to it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "partial",
+      "args": [
+       0.12,
+       745,
+       47
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 0.6
+    },
+    "units": [
+     "mmHg"
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-4",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What share of CO<sub>2</sub> in the dry gas gives a P<sub>CO2</sub> of 40 mmHg in the moist chamber? Answer in percent.",
+   "stimulus": "gas-laws-partial-pressure-s1",
+   "why": {
+    "correct": "40/698 = 0.057 = 5.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      {
+       "fn": "sub",
+       "args": [
+        745,
+        47
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        745
+       ]
+      },
+      "why": "That leaves out the water vapor. The dry gases share 698 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-5",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the P<sub>O2</sub> of the moist air in the trachea in the mountain town, in mmHg?",
+   "stimulus": "gas-laws-partial-pressure-s2",
+   "why": {
+    "correct": "0.21 × (526 − 47) = 0.21 × 479 = 101 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partial",
+     "args": [
+      0.21,
+      526,
+      47
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "partial",
+       "args": [
+        0.21,
+        526
+       ]
+      },
+      "why": "That is dry outside air. Take off the 47 mmHg of water vapor first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-6",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The high pass has half the barometric pressure of the harbor. How does the P<sub>O2</sub> in the trachea compare?",
+   "stimulus": "gas-laws-partial-pressure-s2",
+   "options": [
+    "It is exactly half, because the share of O<sub>2</sub> is the same",
+    "It is more than half, because water vapor adds O<sub>2</sub>",
+    "It is about the same, because the body warms the air",
+    "It is less than half, because of the water vapor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "47 mmHg is a small bite out of 760 and a large one out of 380.",
+    "options": [
+     "That holds for dry air. In the trachea, water vapor takes a fixed 47 mmHg.",
+     "Water vapor is H<sub>2</sub>O gas. It holds no free O<sub>2</sub>.",
+     "Warming fills the air with water vapor. It does not restore the O<sub>2</sub>.",
+     "Right: 0.21 × 333 = 70 mmHg against 0.21 × 713 = 150, or 47%."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-7",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of O<sub>2</sub> must a person in the mountain town breathe to have the same P<sub>O2</sub> in the trachea as at the harbor?",
+   "stimulus": "gas-laws-partial-pressure-s2",
+   "why": {
+    "correct": "At the harbor: 0.21 × 713 = 150 mmHg. In the town: 150/479 = 0.31 = 31%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "partial",
+       "args": [
+        0.21,
+        760,
+        47
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        526,
+        47
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.45,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.21,
+          760
+         ]
+        },
+        526
+       ]
+      },
+      "why": "That uses dry air. Take off 47 mmHg of water vapor at both places."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-8",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"There is less O<sub>2</sub> up here because the air is only 15% oxygen.\" What is wrong with this?",
+   "stimulus": "gas-laws-partial-pressure-s2",
+   "options": [
+    "The share stays at 21%, and the total pressure is lower",
+    "The share does fall, but it falls to 18% and not to 15%",
+    "The total pressure is the same, but the air is much colder",
+    "There is as much O<sub>2</sub> as below, but it is harder to breathe"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Partial pressure = share × total pressure. The second number is the one that changes.",
+    "options": [
+     "Right: fewer molecules of each gas fit in a liter at low pressure.",
+     "The mix of dry air is the same up to far above the highest peaks.",
+     "The total pressure falls with height.",
+     "A liter of thin air does hold fewer O<sub>2</sub> molecules."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-9",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the P<sub>O2</sub> in the water of the left flask?",
+   "stimulus": "gas-laws-partial-pressure-s3",
+   "options": [
+    "0.3 mmHg, because little of the gas dissolves",
+    "100 mmHg, the same as in the gas above it",
+    "50 mmHg, because the gas is shared by the two parts",
+    "0 mmHg, because dissolved molecules have no pressure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal partial pressure does not mean an equal amount.",
+    "options": [
+     "0.3 mL per dL is the amount dissolved. It is not a pressure.",
+     "Right: at equilibrium the partial pressures are equal, however little has dissolved.",
+     "The pressures level out at one value. They do not split.",
+     "They can leave the water, and that tendency is what the partial pressure in a liquid means."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-10",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many times is CO<sub>2</sub> more soluble than O<sub>2</sub> in these flasks?",
+   "stimulus": "gas-laws-partial-pressure-s3",
+   "why": {
+    "correct": "Same partial pressure, 6.7 against 0.3 mL per dL: 6.7/0.3 = 22 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.7,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.7,
+        0.3
+       ]
+      },
+      "why": "That is a difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-11",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gas over the left flask is changed so that its P<sub>O2</sub> is 600 mmHg. How much O<sub>2</sub> is dissolved at the new equilibrium, in mL per dL?",
+   "stimulus": "gas-laws-partial-pressure-s3",
+   "why": {
+    "correct": "Henry's law: the amount goes up in step with the pressure. 0.3 × 600/100 = 1.8 mL per dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.003,
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL per dL",
+     "mL"
+    ],
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That is the amount at 100 mmHg. Six times the pressure dissolves six times as much."
+     },
+     {
+      "value": 180,
+      "why": "Use 0.003 mL per dL for each mmHg, not 0.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-12",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Blood from a vein has a P<sub>O2</sub> of 40 mmHg and holds 15 mL of O<sub>2</sub> per dL. A thin membrane separates it from the water of the left flask. Which way does O<sub>2</sub> go?",
+   "stimulus": "gas-laws-partial-pressure-s3",
+   "options": [
+    "From the blood to the water, because blood holds 50 times more",
+    "Neither way, because the blood is already nearly full of O<sub>2</sub>",
+    "From the blood to the water, until each holds 7.7 mL per dL",
+    "From the water to the blood, because 100 is more than 40"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only dissolved molecules make a partial pressure. This is the point that trips most students, so check pressure first.",
+    "options": [
+     "Most of it is bound to hemoglobin and does not count toward the partial pressure.",
+     "Its P<sub>O2</sub> is 40, and hemoglobin can take up more.",
+     "Gases level out their partial pressures, not their amounts.",
+     "Right: diffusion follows the partial pressure, even toward the larger amount."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-13",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab report gives an arterial P<sub>O2</sub> of 12.0 kPa. One kPa is 7.5 mmHg. What is it in mmHg?",
+   "why": {
+    "correct": "12.0 × 7.5 = 90 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      7.5
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "That divides. A kPa is larger than a mmHg, so the number must go up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-14",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "You breathe in 480 mL of dry air at 17 °C (290 K). It warms to 37 °C (310 K) at the same pressure. What is its volume before any water vapor is added, in mL?",
+   "why": {
+    "correct": "At constant pressure the volume follows the temperature in kelvin: 480 × 310/290 = 513 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        480,
+        310
+       ]
+      },
+      290
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          480,
+          37
+         ]
+        },
+        17
+       ]
+      },
+      "why": "Use kelvin. A ratio of Celsius values has no meaning."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          480,
+          290
+         ]
+        },
+        310
+       ]
+      },
+      "why": "Upside down. Warm air takes up more space."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-15",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Air is moistened at 37 °C on its way down the trachea. Which statements are right? Select all that apply.",
+   "options": [
+    "The partial pressure of O<sub>2</sub> falls",
+    "The total pressure rises by 47 mmHg",
+    "The water vapor pressure is lower on a high mountain",
+    "The partial pressure of nitrogen falls"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The total is fixed by the open airway. Water pushes in and the other gases make room.",
+    "options": [
+     "Right: water vapor takes 47 mmHg of the total, so less is left for the others.",
+     "Not right: the airway is open, so the total stays equal to the barometric pressure.",
+     "Not right: it depends on temperature. It is 47 mmHg at 37 °C anywhere.",
+     "Right: all the dry gases give up some room."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-16",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The air in the alveoli has about 570 mmHg of nitrogen, far more than of O<sub>2</sub>. Why does no nitrogen move into the blood of a person at sea level?",
+   "options": [
+    "The wall of the alveoli does not let nitrogen through",
+    "The blood already has the same nitrogen pressure",
+    "The blood plasma does not hold nitrogen in solution",
+    "The nitrogen is held back by the O<sub>2</sub> and the CO<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high partial pressure is not enough. Net diffusion needs a difference.",
+    "options": [
+     "It passes through, as other small gases do.",
+     "Right: the body does not use nitrogen, so blood and tissues came to equilibrium long ago.",
+     "It does dissolve, about half as well as O<sub>2</sub>.",
+     "Each gas diffuses down its own difference, whatever the others do."
+    ]
+   }
+  },
+  {
+   "id": "hph-gas-laws-partial-pressure-17",
+   "unit": "gas-exchange-transport",
+   "topic": "gas-laws-partial-pressure",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison for blood plasma at 37 °C.",
+   "why": {
+    "correct": "Solubility turns a pressure into an amount."
+   },
+   "specific": {
+    "frame": "At the same partial pressure, plasma holds ___ dissolved CO<sub>2</sub> than O<sub>2</sub>. So to move the same amount of gas by diffusion, CO<sub>2</sub> needs a ___ difference in partial pressure. Dissolved O<sub>2</sub> alone, at 100 mmHg, comes to about ___ in each deciliter.",
+    "slots": {
+     "a": {
+      "label": "Amount",
+      "options": [
+       "far more",
+       "far less",
+       "just as much"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CO₂ is more than 20 times as soluble as O₂.",
+       "2": "Solubility differs from gas to gas."
+      }
+     },
+     "b": {
+      "label": "Difference",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A soluble gas diffuses more for the same difference, so it needs less of one."
+      }
+     },
+     "c": {
+      "label": "Dissolved oxygen",
+      "options": [
+       "0.3 mL",
+       "20 mL",
+       "3 mL"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the total with hemoglobin. Very little is dissolved.",
+       "2": "That is the amount in a liter. A deciliter is a tenth of that."
+      }
+     }
+    },
+    "model": "Plasma holds far more dissolved carbon dioxide than oxygen at the same partial pressure. Carbon dioxide needs a smaller difference. Dissolved oxygen comes to about 0.3 mL per dL."
+   }
+  }
+ ]
+}

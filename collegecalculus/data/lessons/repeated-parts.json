@@ -1,0 +1,71 @@
+{
+ "topic": "repeated-parts",
+ "hook": "Peeling an onion takes one layer after another, and each layer looks like the last. Some integrals are like that. Parts takes off one power of x, and what is left is the same problem, only smaller. So organize the peeling once and let it run.",
+ "prereq": [
+  {
+   "q": "What is $\\int x\\sin x\\,dx$?",
+   "options": [
+    "$-x\\cos x + \\sin x + C$",
+    "$-x\\cos x - \\sin x + C$",
+    "$-\\frac{x^2}{2}\\cos x + C$"
+   ],
+   "correct": 0,
+   "why": "$u = x$, $v = -\\cos x$, and $-\\int v\\,du = \\int \\cos x\\,dx$.",
+   "review": "integration-by-parts"
+  },
+  {
+   "q": "What is the fourth derivative of $x^3$?",
+   "options": [
+    "0",
+    "6",
+    "$6x$"
+   ],
+   "correct": 0,
+   "why": "$3x^2$, $6x$, $6$, $0$. Each derivative lowers the degree by one.",
+   "review": "higher-derivatives"
+  }
+ ],
+ "figure": {
+  "figure": "repeated-parts-table",
+  "caption": "Go down the left column with derivatives and down the right column with antiderivatives. Then multiply along the arrows, with alternating signs."
+ },
+ "chain": [
+  {
+   "cause": "One round of parts lowers the power by one",
+   "effect": "a similar integral is left"
+  },
+  {
+   "cause": "Repeat with the same roles",
+   "effect": "the power reaches 0"
+  },
+  {
+   "cause": "Or the first integral comes back",
+   "effect": "solve the equation for it"
+  },
+  {
+   "cause": "Do it once for a general power $n$",
+   "effect": "you have a reduction formula"
+  }
+ ],
+ "ideas": [
+  "A polynomial of degree $n$ times $e^{kx}$, $\\sin kx$ or $\\cos kx$ takes $n$ rounds.",
+  "The tabular method does all rounds at once. The signs alternate and begin with plus.",
+  "For $e^{ax}\\cos bx$ and $e^{ax}\\sin bx$, do two rounds and solve for the integral.",
+  "A reduction formula lowers a power. Use it until your table takes over."
+ ],
+ "misconception": {
+  "wrong": "After two rounds on $\\int e^x\\sin x\\,dx$ I got the same integral again, so I am going in circles.",
+  "right": "If it returns with a coefficient other than 1, you have won. Bring it to the left side and divide. You are stuck only if the equation reads $I = I$."
+ },
+ "check": [
+  "ccl-repeated-parts-9",
+  "ccl-repeated-parts-1",
+  "ccl-repeated-parts-2",
+  "ccl-repeated-parts-5",
+  "ccl-repeated-parts-6",
+  "ccl-repeated-parts-10",
+  "ccl-repeated-parts-11",
+  "ccl-repeated-parts-14"
+ ],
+ "summary": "If one round of parts leaves a similar integral with a lower power, go on. For polynomials times an exponential, a sine or a cosine, the tabular method writes all rounds at once with alternating signs. If the first integral returns, solve for it. Done for a general power, parts gives a reduction formula that you can use step by step."
+}

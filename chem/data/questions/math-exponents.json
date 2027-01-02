@@ -439,6 +439,35 @@
    "why": {
     "correct": "Power of a power multiplies the exponents: (10²)³ = 10⁶. Dividing subtracts: 10⁶ ÷ 10⁴ = 10² = 100."
    }
+  },
+  {
+   "id": "chem-math-exponents-17",
+   "type": "numeric",
+   "unit": "skills-math",
+   "topic": "math-exponents",
+   "practice": "5.F",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A quantity follows y = kxⁿ. Doubling x makes y 2.83 times as large. What is n? (2.83 is √8.)",
+   "numeric": {
+    "answer": 1.5,
+    "tol": 0.02,
+    "unit": "",
+    "decimals": 1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "2³ is 8. y rose by a factor of √8, so halve the exponent."
+     },
+     {
+      "value": 1.41,
+      "why": "That is 2.83 ÷ 2. Look for the exponent that turns 2 into 2.83."
+     }
+    ]
+   },
+   "why": {
+    "correct": "2ⁿ = √8 = (2³)^(1/2) = 2^1.5, so n = 1.5."
+   }
   }
  ]
 }

@@ -1,0 +1,61 @@
+<p>Charge a capacitor from a small battery for ten seconds, then touch its ends with a wire. You get a snap and a flash. The energy that took ten seconds to go in came out in a few thousandths of a second. How much was there?</p>
+
+<h2>The energy in a capacitor</h2>
+<p>Imagine carrying the charge from one plate to the other bit by bit. The first bit is free, because there is no voltage yet. The last bit has to climb almost the full voltage <i>V</i>. On average each bit climbs $\frac{V}{2}$, so the total energy is</p>
+<p>$$U = \frac{1}{2}QV$$</p>
+<figure id="fig-graph" data-fig="capacitor-energy-graph"><figcaption>For a 12 μF capacitor at 9 V. The energy is the area of the triangle.</figcaption></figure>
+<p>With $Q = CV$ you can write it in two more ways:</p>
+<p>$$U = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$$</p>
+<p>All three are the same energy. Use ½<i>CV</i><sup>2</sup> when a battery fixes the voltage. Use $\frac{Q^2}{2C}$ when the capacitor is disconnected and the charge is trapped. The energy sits in the electric field between the plates.</p>
+<div class="worked">
+<p><b>Worked problem: a flash.</b> A 220 μF capacitor in a flash unit is charged to 330 V. It gives 90% of its energy to the lamp in 1.5 ms. What is the average power of the lamp?</p>
+<p><b>1. Energy stored.</b> $U = \frac{1}{2}(220 \times 10^{-6}\ \text{F})(330\ \text{V})^2 = 12.0\ \text{J}$.</p>
+<p><b>2. Energy to the lamp.</b> $0.90(12.0\ \text{J}) = 10.8\ \text{J}$.</p>
+<p><b>3. Power.</b> $P = \frac{10.8\ \text{J}}{1.5 \times 10^{-3}\ \text{s}} = 7200\ \text{W}$.</p>
+<p><b>4. A warning.</b> A capacitor can stay charged after the device is switched off. That is why you should not open one.</p>
+</div>
+
+<h2>Parallel and series</h2>
+<p>Two capacitors can be joined to a battery in two basic ways. The <b>equivalent capacitance</b> is the single capacitor that could take their place.</p>
+<figure id="fig-rules" data-fig="capacitor-energy-rules"><figcaption>Look for what the two have in common: the voltage or the charge.</figcaption></figure>
+<p><b>Parallel.</b> Both are connected to the same two points, so they have the same voltage. The charges add: $Q = C_1V + C_2V$. So</p>
+<p>$$C = C_1 + C_2 + \ldots$$</p>
+<p><b>Series.</b> They follow one another. The two plates in the middle are joined only to each other, so what leaves one lands on the other. Both capacitors get the same charge, and the voltages add: $V = \frac{Q}{C_1} + \frac{Q}{C_2}$. So</p>
+<p>$$\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2} + \ldots$$</p>
+<table class="compare">
+<thead><tr><th></th><th>Parallel</th><th>Series</th></tr></thead>
+<tbody>
+<tr><th>Same for each</th><td>Voltage</td><td>Charge</td></tr>
+<tr><th>Adds up</th><td>Charge</td><td>Voltage</td></tr>
+<tr><th>Equivalent</th><td>Larger than the largest</td><td>Smaller than the smallest</td></tr>
+<tr><th>Like</th><td>Making the plates wider</td><td>Making the gap wider</td></tr>
+</tbody>
+</table>
+
+<h2>Networks</h2>
+<ol>
+<li>Find a group that is purely parallel or purely series. Replace it with its equivalent.</li>
+<li>Repeat until one capacitor is left. Find its charge.</li>
+<li>Work back out. In a series group the charge passes on. In a parallel group the voltage does.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: three capacitors.</b> A 3.0 μF and a 6.0 μF capacitor are in series. A 4.0 μF capacitor is in parallel with that pair. The battery has 24 V. Find the total charge and the voltage across the 3.0 μF capacitor.</p>
+<p><b>1. The series pair.</b> $\frac{1}{C} = \frac{1}{3.0} + \frac{1}{6.0} = \frac{1}{2.0}$, so $C = 2.0\ \mu\text{F}$.</p>
+<p><b>2. Add the parallel one.</b> $2.0 + 4.0 = 6.0\ \mu\text{F}$.</p>
+<p><b>3. Total charge.</b> $Q = (6.0\ \mu\text{F})(24\ \text{V}) = 144\ \mu\text{C}$.</p>
+<p><b>4. Work back.</b> The series pair has 24 V, so its charge is $(2.0\ \mu\text{F})(24\ \text{V}) = 48\ \mu\text{C}$, the same on both.</p>
+<p><b>5. Voltage.</b> $V = \frac{48\ \mu\text{C}}{3.0\ \mu\text{F}} = 16\ \text{V}$. The 6.0 μF capacitor has the other 8.0 V.</p>
+</div>
+
+<p>Why would anyone join capacitors in series and end up with less capacitance? For the voltage. Each capacitor can take only so many volts before its insulator breaks down. In series they share the load. In parallel you gain capacitance, and each one has to take the full voltage.</p>
+
+<h2>Check your answer</h2>
+<p>Two quick tests catch most errors. In a series group, the voltages must add up to the total, and the smallest capacitor must have the largest share. In a parallel group, the charges must add up to the total, and the largest capacitor must have the largest share. In the problem above, 16 V + 8.0 V = 24 V, and 48 μC + 96 μC = 144 μC.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to turn 1/<i>C</i> over</b> at the end of a series problem.</li>
+<li><b>Leaving out the ½</b>, or the square on the voltage.</li>
+<li><b>Giving each capacitor in a series group the full battery voltage.</b></li>
+<li><b>Expecting stored energy to be conserved when capacitors share charge.</b> The charge is conserved. Some energy turns into heat.</li>
+</ul>

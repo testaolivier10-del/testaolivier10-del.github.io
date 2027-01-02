@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confounds, placebos… — Introductory Psychology | LevlPrep</title>
+<meta name="description" content="Even an experiment can mislead. A confound gives the result a second explanation.">
+<link rel="canonical" href="https://levlprep.com/intropsychology/lessons/confounds-bias.html">
+<meta property="og:title" content="Confounds, placebos… — Introductory Psychology | LevlPrep">
+<meta property="og:description" content="Even an experiment can mislead. A confound gives the result a second explanation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/lessons/confounds-bias.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/lessons/confounds-bias.html#lesson",
+      "name": "Confounds, placebos and bias",
+      "url": "https://levlprep.com/intropsychology/lessons/confounds-bias.html",
+      "description": "Even an experiment can mislead. A confound gives the result a second explanation.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "confounding variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "placebo effect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "demand characteristics"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "experimenter bias"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "single-blind"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "double-blind"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "attrition"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "regression toward the mean"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Confounds, placebos and bias",
+          "item": "https://levlprep.com/intropsychology/lessons/confounds-bias.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="confounds-bias" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="intropsychology">
+<section class="band short r3-lband" aria-label="Introductory Psychology: Learn"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Confounds, placebos and bias</span></nav>
+<p class="issue">Introductory Psychology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="intropsychology">
+<button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail ips-nav-ref" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ips-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 130 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Psychology as a science</span><span class="tb-toc-count" data-toc-ch="psychology-science">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#research-methods"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Research methods</span><span class="tb-toc-count" data-toc-ch="research-methods">0/10</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/scientific-method-psych.html" data-toc-t="scientific-method-psych"><span class="tb-toc-tick"></span>Theories, hypotheses and operational definitions</a><a class="tb-toc-topic" href="../lessons/descriptive-research.html" data-toc-t="descriptive-research"><span class="tb-toc-tick"></span>Case studies, surveys and observation</a><a class="tb-toc-topic" href="../lessons/sampling-people.html" data-toc-t="sampling-people"><span class="tb-toc-tick"></span>Samples and populations</a><a class="tb-toc-topic" href="../lessons/correlational-research.html" data-toc-t="correlational-research"><span class="tb-toc-tick"></span>Correlation</a><a class="tb-toc-topic" href="../lessons/experimental-design.html" data-toc-t="experimental-design"><span class="tb-toc-tick"></span>Experiments</a><a class="tb-toc-topic on" href="../lessons/confounds-bias.html" data-toc-t="confounds-bias" aria-current="page"><span class="tb-toc-tick"></span>Confounds, placebos and bias</a><a class="tb-toc-topic" href="../lessons/describing-data-psych.html" data-toc-t="describing-data-psych"><span class="tb-toc-tick"></span>Describing data</a><a class="tb-toc-topic" href="../lessons/statistical-inference-psych.html" data-toc-t="statistical-inference-psych"><span class="tb-toc-tick"></span>Significance and effect size</a><a class="tb-toc-topic" href="../lessons/replication-open-science.html" data-toc-t="replication-open-science"><span class="tb-toc-tick"></span>Reliability, validity and replication</a><a class="tb-toc-topic" href="../lessons/research-ethics.html" data-toc-t="research-ethics"><span class="tb-toc-tick"></span>Research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#brain-behavior"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Brain and behavior</span><span class="tb-toc-count" data-toc-ch="brain-behavior">0/12</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensation-perception"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Sensation and perception</span><span class="tb-toc-count" data-toc-ch="sensation-perception">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#consciousness"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Consciousness</span><span class="tb-toc-count" data-toc-ch="consciousness">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#learning"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Learning</span><span class="tb-toc-count" data-toc-ch="learning">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#memory"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Memory</span><span class="tb-toc-count" data-toc-ch="memory">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thinking-language"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Thinking, language and intelligence</span><span class="tb-toc-count" data-toc-ch="thinking-language">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#development"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Development across life</span><span class="tb-toc-count" data-toc-ch="development">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motivation-emotion"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Motivation and emotion</span><span class="tb-toc-count" data-toc-ch="motivation-emotion">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stress-health"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Stress, health and work</span><span class="tb-toc-count" data-toc-ch="stress-health">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#personality"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Personality</span><span class="tb-toc-count" data-toc-ch="personality">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-psychology"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Social psychology</span><span class="tb-toc-count" data-toc-ch="social-psychology">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychological-disorders"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Psychological disorders</span><span class="tb-toc-count" data-toc-ch="psychological-disorders">0/11</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#treatment"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Treatment</span><span class="tb-toc-count" data-toc-ch="treatment">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="ips-ls cx-ls ips-stepped" data-course="intropsychology" data-next-title="Describing data" data-next-unit="research-methods" data-next-free="1">
+  <main id="main" class="ips-ls-main ips-lesson ls-main">
+  <header class="ips-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.6</div>
+    <h1>Confounds, placebos and bias</h1>
+    <p class="lede">Even an experiment can mislead.</p>
+    <p class="ips-tags ips-nav-ref"><span class="ips-tag">Explain a concept</span><span class="ips-tag">Apply a concept to a situation</span><span class="ips-tag">Evaluate a study</span><span class="ips-tag">Interpret data</span><span class="ips-tag">Tell a claim from the evidence</span></p>
+  </header>
+  <aside class="ips-ls-rail ips-nav-ref" aria-label="Lesson parts">
+    <p class="ips-ls-k cx-ls-k">Chapter 2 · Research methods</p>
+    <p class="ips-ls-links"><a href="../chapters/research-methods.html">&larr; Back to the chapter</a><a href="../notes/confounds-bias.html">Read the notes</a></p>
+    <div class="ips-ls-prog cx-ls-prog"><div class="ips-ls-track"><div class="ips-ls-fill"></div></div><span class="ips-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="ips-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="ips-ls-card">
+  <section class="ips-part ips-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="ips-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="ips-step-body ips-hook">In a famous study, students were told that their rats were clever. The rats learned faster. Other students were told that theirs were slow, and those rats did worse. All the rats were the same. What else can an expectation do?</div>
+  </section>
+  <section class="ips-part ips-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="ips-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Earlier topics"><ul class="ips-links"><li><a href="../notes/thinking-critically.html">Thinking critically about claims</a></li><li><a href="../notes/correlational-research.html">Correlation</a></li><li><a href="../notes/experimental-design.html">Experiments</a></li></ul></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="ips-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="ips-step-body"><div class="ips-qs" data-set="prereq"><div class="ips-q" data-qid="confounds-bias-pre-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> What is the point of a control group?</p><ol class="ips-opts"><li>To show what happens without the treatment</li><li>To add more people to the study</li><li>To give the experimenter a rest</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>In this topic you will see that it has to be treated the same in every other way, even in what people expect.</p><ul><li><b>Correct:</b> To show what happens without the treatment: </li><li>To add more people to the study: </li><li>To give the experimenter a rest: </li></ul></details></div><div class="ips-q" data-qid="confounds-bias-pre-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> Two groups are formed by chance. What does that do?</p><ol class="ips-opts"><li>It makes them alike, on average, at the start</li><li>It makes the sample represent the population</li><li>It makes the treatment work better</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Bias can still creep in after that moment, and that is what this topic is about.</p><ul><li><b>Correct:</b> It makes them alike, on average, at the start: </li><li>It makes the sample represent the population: </li><li>It makes the treatment work better: </li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="figure" aria-labelledby="h-figure">
+    <p class="ips-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="ips-step-body"><figure class="ips-figure ips-lesson-fig"><div class="ips-figimg" data-fig="confounds-placebo-parts"><img src="../figures/confounds-placebo-parts.svg" alt="Three bars show the percent of people much better after four weeks. No cream: 12%, from time alone. Placebo cream: 30%, made of 12 points from time and 18 from expectation. Active cream: 44%, made of the same 30 points plus 14 from the active ingredient." width="640" height="624" loading="lazy" decoding="async"></div><figcaption>Only the top part belongs to the ingredient. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="ips-part ips-step" id="chain" aria-labelledby="h-chain">
+    <p class="ips-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="ips-step-body"><ol class="ips-chain"><li><span class="ips-cause">A second thing changes along with the treatment</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the result can be explained in two ways</span></li><li><span class="ips-cause">Participants expect to improve</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">they may feel and act better, whatever they were given</span></li><li><span class="ips-cause">Researchers expect a result</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">they may treat people, or read their <a class="gl" href="../notes/what-psychology-is.html" data-c="behavior">behavior</a>, a little differently</span></li><li><span class="ips-cause">Nobody knows who got what until the end</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">expectations are equal in all groups and cannot explain a difference</span></li></ol></div>
+  </section>
+  <section class="ips-part ips-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="ips-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="ips-step-body"><ul class="ips-ideas"><li>A <b><span class="gl" tabindex="0" data-c="confounding-variable">confound</span></b> is a second difference between the groups.</li><li>The <b><span class="gl" tabindex="0" data-c="placebo-effect">placebo effect</span></b> comes from expectation. Compare a drug with a placebo, not with nothing.</li><li><b><span class="gl" tabindex="0" data-c="single-blind">Single-blind</span></b>: participants do not know. <b><span class="gl" tabindex="0" data-c="double-blind">Double-blind</span></b>: those who deal with them do not know either.</li><li>Extreme scores tend to move toward the average by themselves: <b><span class="gl" tabindex="0" data-c="regression-to-the-mean">regression toward the mean</span></b>.</li></ul></div>
+  </section>
+  <section class="ips-part ips-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="ips-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="ips-step-body ips-misconception"><p class="ips-wrong"><b>The wrong idea:</b> A placebo effect means that the person was never really ill, or was pretending.</p><p class="ips-right"><b>What actually happens:</b> The illness is real, and the change in how people feel is real too. It comes from expectation and care, not from an active ingredient.</p></div>
+  </section>
+  <section class="ips-part ips-step" id="check" aria-labelledby="h-check">
+    <p class="ips-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="ips-step-body"><p class="ips-hint">Anything you miss goes into your review queue.</p><div class="ips-qs" data-set="check"><div class="ips-set"><section class="ips-stim" data-stim="confounds-bias-s1" aria-labelledby="stim-confounds-bias-s1"><p class="ips-stim-k">Data</p><h3 id="stim-confounds-bias-s1">Bright rats, dull rats</h3><div class="ips-stim-text">Robert Rosenthal and Kermit Fode gave 12 student experimenters five ordinary rats each. By chance, half of the students were told that their rats had been bred to be bright in mazes, and half that theirs had been bred to be dull. The table gives the average correct choices per rat.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Correct maze choices per rat"><table class="ips-data"><caption>Correct maze choices per rat</caption><thead><tr><th scope="col">Day</th><th scope="col">Rats labeled bright</th><th scope="col">Rats labeled dull</th></tr></thead><tbody><tr><th scope="row">1</th><td>1.33</td><td>0.73</td></tr><tr><th scope="row">3</th><td>2.60</td><td>2.23</td></tr><tr><th scope="row">5</th><td>3.26</td><td>1.83</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data: Rosenthal and Fode (1963), Behavioral Science</p></section><div class="ips-q" data-qid="ips-confounds-bias-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> On day 5, how many more correct choices did the rats labeled bright make, on average?</p><p class="ips-small">Type a number.</p><details class="ips-q-key"><summary>Show the answer</summary><p>3.26 − 1.83 = 1.43 more correct choices.</p><ul><li>Answer: 1.43</li></ul></details></div><div class="ips-q" data-qid="ips-confounds-bias-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> The rats were all ordinary and had been labeled by chance. What made the difference?</p><ol class="ips-opts"><li>The bright rats came from cleverer parents</li><li>The expectations of the students</li><li>The dull rats had been given a harder maze</li><li>The rats knew which label they had</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>This is experimenter bias. The students did not mean to cheat, and most had no idea that it was happening.</p><ul><li>The bright rats came from cleverer parents: No such breeding had taken place. The labels were made up.</li><li><b>Correct:</b> The expectations of the students: Right: students who expected bright rats handled them, or recorded them, differently.</li><li>The dull rats had been given a harder maze: All rats ran the same kind of maze.</li><li>The rats knew which label they had: A rat cannot read a label or know what students believe.</li></ul></details></div><div class="ips-q" data-qid="ips-confounds-bias-3"><p class="ips-q-stem"><span class="ips-q-n">3.</span> Which change would remove this problem?</p><ol class="ips-opts"><li>Using many more rats for each student</li><li>Asking the students to be as honest as they can</li><li>Telling each student that the rats are bright</li><li>Not telling the students which group a rat is in</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>People who do not know the condition cannot lean toward it.</p><ul><li>Using many more rats for each student: More rats would be handled by students with the same expectations.</li><li>Asking the students to be as honest as they can: They were trying to be honest. The bias is not on purpose.</li><li>Telling each student that the rats are bright: Then all would share one wrong expectation, and the counts would still be shaded.</li><li><b>Correct:</b> Not telling the students which group a rat is in: Right: without a label there is nothing to expect.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="confounds-bias-s2" aria-labelledby="stim-confounds-bias-s2"><p class="ips-stim-k">Data</p><h3 id="stim-confounds-bias-s2">A cream for sore knees</h3><div class="ips-stim-text">A team assigns 300 adults with sore knees at random to three groups for four weeks. The placebo cream looks and smells the same but has no active ingredient.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Sore knees after four weeks (invented data for practice)"><table class="ips-data"><caption>Sore knees after four weeks (invented data for practice)</caption><thead><tr><th scope="col">Group</th><th scope="col">People</th><th scope="col">Much better after 4 weeks</th></tr></thead><tbody><tr><th scope="row">No cream</th><td>100</td><td>12</td></tr><tr><th scope="row">Placebo cream</th><td>100</td><td>30</td></tr><tr><th scope="row">Active cream</th><td>100</td><td>44</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-confounds-bias-4"><p class="ips-q-stem"><span class="ips-q-n">4.</span> How many percentage points better did the active cream do than the placebo cream?</p><p class="ips-small">Type a number, then its unit (%).</p><details class="ips-q-key"><summary>Show the answer</summary><p>44% − 30% = 14 percentage points. This is the part that belongs to the active ingredient.</p><ul><li>Answer: 14%</li></ul></details></div><div class="ips-q" data-qid="ips-confounds-bias-5"><p class="ips-q-stem"><span class="ips-q-n">5.</span> By how many percentage points did the placebo cream beat no cream?</p><p class="ips-small">Type a number, then its unit (%).</p><details class="ips-q-key"><summary>Show the answer</summary><p>30% − 12% = 18 points. This is the placebo effect in this study.</p><ul><li>Answer: 18%</li></ul></details></div></div><div class="ips-q" data-qid="ips-confounds-bias-12"><p class="ips-q-stem"><span class="ips-q-n">6.</span> People test a new chair on Monday morning and an old chair on Friday afternoon. They rate the new chair as more comfortable. What is the confound?</p><ol class="ips-opts"><li>The day and time of the test</li><li>The rating of comfort</li><li>The type of chair</li><li>The number of people</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Look for what changed along with the chair.</p><ul><li><b>Correct:</b> The day and time of the test: Right: new chair always went with Monday morning, when people are less tired.</li><li>The rating of comfort: That is the dependent variable.</li><li>The type of chair: That is the independent variable.</li><li>The number of people: It does not differ between the two conditions.</li></ul></details></div><div class="ips-q" data-qid="ips-confounds-bias-13"><p class="ips-q-stem"><span class="ips-q-n">7.</span> In a study of "helpful colors", each person sees a poster that says HELPING IS GOOD and is then asked for help. What is the main worry?</p><ol class="ips-opts"><li>Attrition, since people leave early</li><li>Regression toward the mean</li><li>Demand characteristics, since the goal is easy to guess</li><li>A placebo effect, since a poster is not a drug</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Researchers often hide the true purpose until the end, or measure something that people do not notice.</p><ul><li>Attrition, since people leave early: Nothing says that anyone left.</li><li>Regression toward the mean: Nobody was picked for an extreme score.</li><li><b>Correct:</b> Demand characteristics, since the goal is easy to guess: Right: people may help because the study seems to ask for it.</li><li>A placebo effect, since a poster is not a drug: The worry is that people play along, not that they feel better.</li></ul></details></div><div class="ips-q" data-qid="ips-confounds-bias-14"><p class="ips-q-stem"><span class="ips-q-n">8.</span> In a trial of a sleep pill, patients do not know whether their pill is real, but the nurse who rates their sleep does. What should be changed?</p><ol class="ips-opts"><li>Tell the patients, so that the groups are equally informed</li><li>Keep the nurse from knowing too</li><li>Let the nurse choose who gets the real pill</li><li>Drop the group with the fake pill</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Double-blind: neither side knows. A code kept by a third person is opened at the end.</p><ul><li>Tell the patients, so that the groups are equally informed: Then expectations would differ between the groups.</li><li><b>Correct:</b> Keep the nurse from knowing too: Right: the study is single-blind and should be double-blind.</li><li>Let the nurse choose who gets the real pill: That would end random assignment and add a new bias.</li><li>Drop the group with the fake pill: Then expectation could not be separated from the drug.</li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="summary" aria-labelledby="h-summary">
+    <p class="ips-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="ips-step-body">Even an experiment can mislead. A confound gives the result a second explanation. Expectations of participants and researchers can create effects, so good studies use placebos and keep both sides blind. Watch as well for people who drop out, and for extreme scores that would have drifted toward the average anyway.</div>
+  </section>
+  <section class="ips-part ips-step" id="next" aria-labelledby="h-next">
+    <p class="ips-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="describing-data-psych.html">Describing data &rarr;</a></p></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="connections" aria-labelledby="h-connections">
+    <p class="ips-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="ips-step-body"><ul class="ips-links ips-nav-ref"><li><a href="../notes/correlational-research.html">Back: Correlation (2.4)</a></li><li><a href="../notes/experimental-design.html">Back: Experiments (2.5)</a></li><li><a href="describing-data-psych.html">Next: Describing data (2.7)</a></li></ul></div>
+  </section>
+    <div class="ips-ls-actions ips-nav-ref"><button type="button" class="ips-ls-back">&larr; Previous</button><button type="button" class="ips-ls-go">Continue &rarr;</button><a class="ips-ls-go" hidden href="describing-data-psych.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.ips-ls'),p=s&&s.querySelectorAll('.ips-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.ips-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('intropsychology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="lesson:confounds-bias">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="ips-page-data">{"topic":"confounds-bias","unit":"research-methods","free":true,"prereq":[{"id":"confounds-bias-pre-1","type":"single","unit":"research-methods","topic":"confounds-bias","q":"What is the point of a control group?","options":["To show what happens without the treatment","To add more people to the study","To give the experimenter a rest"],"correct":0,"why":{"correct":"In this topic you will see that it has to be treated the same in every other way, even in what people expect.","options":["","",""]},"reviewHref":"../notes/experimental-design.html","reviewTitle":"Experiments"},{"id":"confounds-bias-pre-2","type":"single","unit":"research-methods","topic":"confounds-bias","q":"Two groups are formed by chance. What does that do?","options":["It makes them alike, on average, at the start","It makes the sample represent the population","It makes the treatment work better"],"correct":0,"why":{"correct":"Bias can still creep in after that moment, and that is what this topic is about.","options":["","",""]},"reviewHref":"../notes/experimental-design.html","reviewTitle":"Experiments"}],"check":[{"id":"ips-confounds-bias-1","type":"numeric","unit":"research-methods","topic":"confounds-bias","practice":"4","level":"apply","diff":1,"stimulus":"confounds-bias-s1","q":"On day 5, how many more correct choices did the rats labeled bright make, on average?","numeric":{"from":{"fn":"sub","args":[3.26,1.83]},"prob":false,"tol":0.01,"mistakes":[{"from":{"fn":"sub","args":[1.33,0.73]},"why":"That is the gap on day 1. Read the last row.","value":0.6}],"answer":1.43},"why":{"correct":"3.26 − 1.83 = 1.43 more correct choices."}},{"id":"ips-confounds-bias-2","type":"single","unit":"research-methods","topic":"confounds-bias","practice":"3","level":"apply","diff":2,"stimulus":"confounds-bias-s1","q":"The rats were all ordinary and had been labeled by chance. What made the difference?","options":["The bright rats came from cleverer parents","The expectations of the students","The dull rats had been given a harder maze","The rats knew which label they had"],"correct":1,"why":{"correct":"This is experimenter bias. The students did not mean to cheat, and most had no idea that it was happening.","options":["No such breeding had taken place. The labels were made up.","Right: students who expected bright rats handled them, or recorded them, differently.","All rats ran the same kind of maze.","A rat cannot read a label or know what students believe."]}},{"id":"ips-confounds-bias-3","type":"single","unit":"research-methods","topic":"confounds-bias","practice":"3","level":"analyze","diff":2,"stimulus":"confounds-bias-s1","q":"Which change would remove this problem?","options":["Using many more rats for each student","Asking the students to be as honest as they can","Telling each student that the rats are bright","Not telling the students which group a rat is in"],"correct":3,"why":{"correct":"People who do not know the condition cannot lean toward it.","options":["More rats would be handled by students with the same expectations.","They were trying to be honest. The bias is not on purpose.","Then all would share one wrong expectation, and the counts would still be shaded.","Right: without a label there is nothing to expect."]}},{"id":"ips-confounds-bias-4","type":"numeric","unit":"research-methods","topic":"confounds-bias","practice":"4","level":"apply","diff":1,"stimulus":"confounds-bias-s2","q":"How many percentage points better did the active cream do than the placebo cream?","numeric":{"from":{"fn":"sub","args":[44,30]},"prob":false,"unit":"%","tol":0.5,"mistakes":[{"from":{"fn":"sub","args":[44,12]},"why":"That compares it with no cream at all, so it still includes what people expected.","value":32}],"answer":14},"why":{"correct":"44% − 30% = 14 percentage points. This is the part that belongs to the active ingredient."}},{"id":"ips-confounds-bias-5","type":"numeric","unit":"research-methods","topic":"confounds-bias","practice":"4","level":"apply","diff":2,"stimulus":"confounds-bias-s2","q":"By how many percentage points did the placebo cream beat no cream?","numeric":{"from":{"fn":"sub","args":[30,12]},"prob":false,"unit":"%","tol":0.5,"mistakes":[{"value":30,"why":"Some of those people would have improved without any cream. Subtract the 12%."}],"answer":18},"why":{"correct":"30% − 12% = 18 points. This is the placebo effect in this study."}},{"id":"ips-confounds-bias-12","type":"single","unit":"research-methods","topic":"confounds-bias","practice":"3","level":"apply","diff":2,"q":"People test a new chair on Monday morning and an old chair on Friday afternoon. They rate the new chair as more comfortable. What is the confound?","options":["The day and time of the test","The rating of comfort","The type of chair","The number of people"],"correct":0,"why":{"correct":"Look for what changed along with the chair.","options":["Right: new chair always went with Monday morning, when people are less tired.","That is the dependent variable.","That is the independent variable.","It does not differ between the two conditions."]}},{"id":"ips-confounds-bias-13","type":"single","unit":"research-methods","topic":"confounds-bias","practice":"2","level":"apply","diff":2,"q":"In a study of \"helpful colors\", each person sees a poster that says HELPING IS GOOD and is then asked for help. What is the main worry?","options":["Attrition, since people leave early","Regression toward the mean","Demand characteristics, since the goal is easy to guess","A placebo effect, since a poster is not a drug"],"correct":2,"why":{"correct":"Researchers often hide the true purpose until the end, or measure something that people do not notice.","options":["Nothing says that anyone left.","Nobody was picked for an extreme score.","Right: people may help because the study seems to ask for it.","The worry is that people play along, not that they feel better."]}},{"id":"ips-confounds-bias-14","type":"single","unit":"research-methods","topic":"confounds-bias","practice":"3","level":"apply","diff":2,"q":"In a trial of a sleep pill, patients do not know whether their pill is real, but the nurse who rates their sleep does. What should be changed?","options":["Tell the patients, so that the groups are equally informed","Keep the nurse from knowing too","Let the nurse choose who gets the real pill","Drop the group with the fake pill"],"correct":1,"why":{"correct":"Double-blind: neither side knows. A code kept by a third person is opened at the end.","options":["Then expectations would differ between the groups.","Right: the study is single-blind and should be double-blind.","That would end random assignment and add a new bias.","Then expectation could not be separated from the drug."]}}],"stimuli":{"confounds-bias-s1":{"kind":"quantitative","title":"Bright rats, dull rats","html":"\u003cdiv class=\"ips-stim-text\">Robert Rosenthal and Kermit Fode gave 12 student experimenters five ordinary rats each. By chance, half of the students were told that their rats had been bred to be bright in mazes, and half that theirs had been bred to be dull. The table gives the average correct choices per rat.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Correct maze choices per rat\">\u003ctable class=\"ips-data\">\u003ccaption>Correct maze choices per rat\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Day\u003c/th>\u003cth scope=\"col\">Rats labeled bright\u003c/th>\u003cth scope=\"col\">Rats labeled dull\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>1.33\u003c/td>\u003ctd>0.73\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>2.60\u003c/td>\u003ctd>2.23\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>3.26\u003c/td>\u003ctd>1.83\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data: Rosenthal and Fode (1963), Behavioral Science\u003c/p>"},"confounds-bias-s2":{"kind":"quantitative","title":"A cream for sore knees","html":"\u003cdiv class=\"ips-stim-text\">A team assigns 300 adults with sore knees at random to three groups for four weeks. The placebo cream looks and smells the same but has no active ingredient.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Sore knees after four weeks (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Sore knees after four weeks (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Group\u003c/th>\u003cth scope=\"col\">People\u003c/th>\u003cth scope=\"col\">Much better after 4 weeks\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">No cream\u003c/th>\u003ctd>100\u003c/td>\u003ctd>12\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Placebo cream\u003c/th>\u003ctd>100\u003c/td>\u003ctd>30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Active cream\u003c/th>\u003ctd>100\u003c/td>\u003ctd>44\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-expr.js" defer></script>
+<script src="../assets/ips-math.js" defer></script>
+<script src="../assets/ips-calc.js" defer></script>
+<script src="../assets/ips-grade.js" defer></script>
+<script src="../assets/ips-questions.js" defer></script>
+<script src="../assets/ips-lesson.js" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+</body>
+</html>

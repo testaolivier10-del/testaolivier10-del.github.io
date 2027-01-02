@@ -1,0 +1,72 @@
+{
+ "topic": "autophagy",
+ "hook": "A starving yeast cell can live for days by eating itself in small, careful bites. The same process runs in your liver between meals. When it fails, broken mitochondria and clumps of protein build up, above all in cells such as neurons that can hardly be replaced.",
+ "prereq": [
+  {
+   "q": "Bafilomycin is added to cells. What changes in their lysosomes?",
+   "options": [
+    "The pH rises, and digestion stops",
+    "The pH falls, and digestion speeds up",
+    "They fuse with the nucleus"
+   ],
+   "correct": 0,
+   "why": "It blocks the proton pump, and the enzymes need acid.",
+   "review": "endocytosis-lysosomes"
+  },
+  {
+   "q": "What marks a protein for the proteasome?",
+   "options": [
+    "A chain of ubiquitin",
+    "A KDEL signal",
+    "Mannose 6-phosphate"
+   ],
+   "correct": 0,
+   "why": "The same mark, ubiquitin, is also read in some kinds of autophagy.",
+   "review": "proteasome"
+  }
+ ],
+ "figure": {
+  "figure": "autophagy-steps",
+  "caption": "A cup of membrane closes around cargo and delivers it to the lysosome."
+ },
+ "chain": [
+  {
+   "cause": "Food runs low or an organelle is damaged",
+   "effect": "kinases such as ULK1 start the process"
+  },
+  {
+   "cause": "A cup of double membrane grows",
+   "effect": "LC3 is joined to a lipid in it and helps hold cargo"
+  },
+  {
+   "cause": "The cup closes",
+   "effect": "an autophagosome with two membranes forms"
+  },
+  {
+   "cause": "It fuses with a lysosome",
+   "effect": "the cargo and the inner membrane are broken down and reused"
+  }
+ ],
+ "ideas": [
+  "<b>Path:</b> phagophore, autophagosome, lysosome.",
+  "LC3-II sits in the membrane, so it counts autophagosomes. It is also digested with the cargo.",
+  "<b>Flux</b> = LC3-II with a lysosome blocker minus LC3-II without it.",
+  "More LC3-II alone can mean more autophagy or a block at the end.",
+  "Receptors such as p62 hold ubiquitin on the cargo and LC3 on the membrane."
+ ],
+ "misconception": {
+  "wrong": "More autophagosomes means more autophagy.",
+  "right": "They also pile up when the last step is blocked, like cars before a closed gate. Measure the flow by blocking the lysosome on purpose and comparing."
+ },
+ "check": [
+  "cel-autophagy-1",
+  "cel-autophagy-2",
+  "cel-autophagy-3",
+  "cel-autophagy-5",
+  "cel-autophagy-6",
+  "cel-autophagy-9",
+  "cel-autophagy-10",
+  "cel-autophagy-14"
+ ],
+ "summary": "In autophagy a double membrane wraps cytosol or organelles and carries them to the lysosome. It feeds starving cells and clears what is too large for the proteasome. To measure it, compare LC3-II with and without a blocker of the lysosome, because one level by itself cannot tell a faster flow from a jam."
+}

@@ -1,0 +1,49 @@
+<p>An influenza particle is about 100 nanometers across. Ten thousand of them, side by side, would make a line one millimeter long. Nothing in that particle eats, breathes, grows or divides. It is a piece of genetic material in a protein box, with a few proteins on the outside shaped to fit a molecule on the surface of one of your cells. That fit is the whole plan, and everything else about virus structure follows from one constraint: the genome is tiny.</p>
+
+<h2>What is in a virion</h2>
+<p>A <b>virion</b> is one complete virus particle outside a cell. It has a genome, which may be DNA or RNA depending on the virus, and a protein shell around it called the <b>capsid</b>. Some viruses add a <b>viral envelope</b> around the capsid: a piece of membrane taken from the cell the virus left, with virus proteins pushed through it.</p>
+<p>The capsid is not one large protein. It is built from many copies of a few kinds of protein building block, each called a <b>capsomere</b>. Two shapes come up again and again. Many-sided round shells are built by fitting capsomeres into a closed, almost spherical cage. Rods are built by stacking the same unit in a helix around the genome, which is why a rod-shaped virion has a fixed width and a length that depends on how much genome is inside.</p>
+<figure id="fig-virion" data-fig="virion-structure"><figcaption>One capsid, drawn bare and inside an envelope with spikes.</figcaption></figure>
+
+<h2>Why repeating units are forced on the virus</h2>
+<p>This is worth doing with numbers, because the design is not a stylistic choice.</p>
+<div class="worked">
+<p><b>Worked problem: how many proteins can a small genome afford?</b> A virus has a genome of 7,500 nucleotides. Three nucleotides code one amino acid, and an average protein in this virus is 300 amino acids long. How many proteins could the genome code for, and what does that mean for a capsid of 180 subunits?</p>
+<p><b>1. Nucleotides per protein:</b> $300 \times 3 = 900$.</p>
+<p><b>2. Proteins the genome can hold:</b> $\frac{7{,}500}{900} = 8.3$, so at most 8 whole proteins, and that is before any other gene the virus needs.</p>
+<p><b>3. The conclusion:</b> 180 different capsid proteins is impossible. One gene, used 180 times, is the only way to build a shell that size.</p>
+</div>
+<p>The same arithmetic explains why viruses carry no ribosomes, no enzymes for making energy, and usually no more than a handful of their own proteins. Everything they can borrow from the cell, they borrow.</p>
+
+<h2>The outside of the particle decides what it can infect</h2>
+<p>A virion attaches when a protein on its surface, often a <b>spike</b> on an envelope, fits a molecule on the outside of a host cell. No fit, no entry. That is most of what sets the <b>host range</b> of a virus: which species, and which cell types within a species, it can infect. The rest is whether the inside of the cell happens to supply what the virus needs once the genome is delivered.</p>
+<p>The envelope matters for a second reason. It is a membrane, so soap, alcohol and drying take it apart, and a virion whose envelope has gone can no longer attach. Bare capsids are sturdier and last longer on surfaces, which changes what you do about them.</p>
+<table class="compare">
+<thead><tr><th>Feature</th><th>Capsid only</th><th>Capsid plus envelope</th></tr></thead>
+<tbody>
+<tr><th>Outer layer</th><td>Protein</td><td>Host membrane with viral spikes</td></tr>
+<tr><th>On a dry surface</th><td>Lasts longer</td><td>Loses the ability to infect sooner</td></tr>
+<tr><th>Soap and alcohol</th><td>Less affected</td><td>Taken apart quickly</td></tr>
+<tr><th>Leaving the cell</th><td>Usually when the cell breaks open</td><td>Often by wrapping itself in the membrane on the way out</td></tr>
+</tbody>
+</table>
+
+<h2>Measuring something you cannot see with light</h2>
+<p>Most virions are 20 to 300 nm across. Visible light cannot resolve anything that small, so viruses stayed invisible until electron microscopes arrived. You measure them on a micrograph, and the only arithmetic you need is the magnification.</p>
+<figure id="fig-sizes" data-fig="virus-sizes"><figcaption>A bacterium and three virions at one scale, with a 200 nm bar.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: reading a micrograph.</b> On a print marked × 100,000, a particle measures 10 mm across. On a print marked × 50,000, another measures 6 mm. Which particle is larger?</p>
+<p><b>1. Change the print measurement to nanometers:</b> 10 mm is $1.0 \times 10^7$ nm; 6 mm is $6.0 \times 10^6$ nm.</p>
+<p><b>2. Divide by the magnification:</b> $\frac{1.0 \times 10^7}{100{,}000} = 100$ nm and $\frac{6.0 \times 10^6}{50{,}000} = 120$ nm.</p>
+<p><b>3. Answer:</b> the second particle is larger, although it looked smaller on paper.</p>
+<p><b>4. Check:</b> both answers land in the usual range for virions, which is a quick sign that the units were handled right.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling a virus a very small cell.</b> It makes no proteins, no energy, and it does not divide.</li>
+<li><b>Comparing particles by how big they look on two prints.</b> Divide by the magnification first.</li>
+<li><b>Leaving millimeters in the micrograph calculation.</b> 1 mm on the print is 1,000,000 nm.</li>
+<li><b>Thinking the envelope protects the particle.</b> It is the fragile part.</li>
+<li><b>Treating a capsid as one big protein.</b> It is many copies of a few small ones, and the genome size is why.</li>
+</ul>

@@ -409,7 +409,7 @@ FIGURES.push({
         s += dashLine(P(306, y + 44), P(306, y + 150));
         s += tag(372, y + 58, 'mirror plane', { anchor: 'start' });
         s += text(306, y + 172, 'meso (2R,3S): achiral, one compound', { cls: 'fg-tag-good', size: 11 });
-        s += text(306, y + 190, 'both faces of attack give this same molecule', { cls: 'fg-sm' });
+        s += text(306, y + 190, 'both faces give this same molecule', { cls: 'fg-sm' });
       } else {
         s += frameDiol(P(206, y + 100), false, 'w', 'w');
         s += frameDiol(P(352, y + 100), false, 'h', 'h');
@@ -425,7 +425,7 @@ FIGURES.push({
       } else {
         s += frameDiol(P(586, y + 100), false, 'w', 'h');
         s += text(608, y + 172, 'meso (2R,3S): achiral, one compound', { cls: 'fg-tag-good', size: 11 });
-        s += text(608, y + 190, 'both faces of attack give this same molecule', { cls: 'fg-sm' });
+        s += text(608, y + 190, 'both faces give this same molecule', { cls: 'fg-sm' });
       }
     }
     return s;

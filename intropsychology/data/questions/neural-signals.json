@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "neural-signals-s1": {
+   "kind": "quantitative",
+   "title": "Adding up the inputs",
+   "text": "A lab records three neurons. Each rests at −70 mV and fires if its charge reaches −55 mV. The table gives the changes caused by three inputs that arrive together.",
+   "invented": true,
+   "table": {
+    "caption": "Changes in charge (invented data for practice)",
+    "cols": [
+     "Neuron",
+     "Input 1 (mV)",
+     "Input 2 (mV)",
+     "Input 3 (mV)"
+    ],
+    "rows": [
+     [
+      "Red",
+      "+6",
+      "+5",
+      "−3"
+     ],
+     [
+      "Green",
+      "+9",
+      "+8",
+      "+1"
+     ],
+     [
+      "Blue",
+      "+12",
+      "+7",
+      "−6"
+     ]
+    ]
+   }
+  },
+  "neural-signals-s2": {
+   "kind": "quantitative",
+   "title": "Pressing on a fingertip",
+   "text": "A probe presses on a fingertip while one sensory neuron is recorded for 2 seconds at each pressure.",
+   "invented": true,
+   "table": {
+    "caption": "One sensory neuron (invented data for practice)",
+    "cols": [
+     "Pressure",
+     "Action potentials in 2 seconds",
+     "Height of each (mV)"
+    ],
+    "rows": [
+     [
+      "Light",
+      "18",
+      "100"
+     ],
+     [
+      "Medium",
+      "64",
+      "100"
+     ],
+     [
+      "Firm",
+      "150",
+      "100"
+     ]
+    ]
+   }
+  },
+  "neural-signals-s3": {
+   "kind": "quantitative",
+   "title": "Two routes to a muscle",
+   "text": "Two routes run from the skin to a muscle. Travel along the axons and the crossings between cells both take time. Each crossing takes 1 millisecond.",
+   "invented": true,
+   "table": {
+    "caption": "Two routes (invented data for practice)",
+    "cols": [
+     "Route",
+     "Time along axons (ms)",
+     "Crossings"
+    ],
+    "rows": [
+     [
+      "Through the spinal cord",
+      "22",
+      "2"
+     ],
+     [
+      "Through the brain",
+      "70",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-neural-signals-1",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the resting potential of a neuron?",
+   "options": [
+    "The pause a neuron needs after it has fired",
+    "The charge that starts an action potential",
+    "The energy that a neuron stores up while a person is asleep",
+    "The charge across its membrane while it is not firing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Resting\" means ready, like a drawn bow. Keeping the charge in place takes energy.",
+    "options": [
+     "That is the refractory period.",
+     "That is the threshold, about −55 millivolts.",
+     "Neurons at rest and neurons that fire are found day and night.",
+     "Right: the inside is about 70 millivolts more negative than the outside."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-2",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What charge does the red neuron reach, in millivolts? Type the minus sign.",
+   "stimulus": "neural-signals-s1",
+   "why": {
+    "correct": "The changes add up to $6 + 5 - 3 = +8$. Then $-70 + 8 = -62$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -70,
+      6,
+      5,
+      -3
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": -56,
+      "why": "You added the 3. That input is inhibitory, so subtract it."
+     },
+     {
+      "value": 8,
+      "why": "That is the total change. Add it to the resting charge of −70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-3",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the neurons fire?",
+   "stimulus": "neural-signals-s1",
+   "options": [
+    "Red, green and blue",
+    "Green and blue",
+    "Green",
+    "Blue"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Add the inputs first. Then compare with the threshold.",
+    "options": [
+     "Red reaches −62 mV and blue −57 mV. Neither gets to −55.",
+     "Blue gains 13 and reaches −57 mV, just short.",
+     "Right: it reaches −52 mV, past −55.",
+     "Blue has the largest single input, but its total is what counts, and that is +13."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-4",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many millivolts would the inhibitory input to the blue neuron have to weaken for that neuron to just reach threshold?",
+   "stimulus": "neural-signals-s1",
+   "why": {
+    "correct": "Blue reaches $-70 + 13 = -57$ mV. It needs 2 more to get to −55, so the input of −6 would have to become −4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -55,
+      {
+       "fn": "add",
+       "args": [
+        -70,
+        12,
+        7,
+        -6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        12,
+        7,
+        -6
+       ]
+      },
+      "why": "That is the total change. Compare the charge it reaches with −55."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-5",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An extra excitatory input of +10 mV reaches the green neuron at the same moment. How does its action potential change?",
+   "stimulus": "neural-signals-s1",
+   "options": [
+    "It becomes 10 mV taller",
+    "It stays the same size",
+    "It lasts 10 ms longer",
+    "It travels along the axon twice as fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All or none: past the threshold, a push and a shove give the same signal.",
+    "options": [
+     "Inputs add up before threshold. After it, the size is set by the axon.",
+     "Right: once threshold is passed, extra input does not add to the height.",
+     "Its length does not follow the size of the input.",
+     "Speed depends on the axon's width and myelin."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-6",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many action potentials per second does the neuron fire under firm pressure?",
+   "stimulus": "neural-signals-s2",
+   "why": {
+    "correct": "$150 / 2 = 75$ per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      150,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That is the count over 2 seconds. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-7",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this neuron report that a press is firmer?",
+   "stimulus": "neural-signals-s2",
+   "options": [
+    "It stops firing and rests",
+    "It fires more often",
+    "It fires bigger action potentials",
+    "It fires one long action potential"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strength is coded in how often a neuron fires, not in how large each signal is.",
+    "options": [
+     "The count rises with pressure.",
+     "Right: the rate climbs from 9 to 75 per second.",
+     "The height is 100 mV in every row.",
+     "The table counts many separate ones."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-8",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Besides a faster rate, what else could tell the brain that the press is firm?",
+   "stimulus": "neural-signals-s2",
+   "options": [
+    "The signals skip the spinal cord",
+    "Each axon in the finger grows thicker",
+    "The resting potential becomes positive",
+    "More neurons in the fingertip fire together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two codes work side by side: how often, and how many.",
+    "options": [
+     "The route stays the same.",
+     "Axons do not change width from one press to the next.",
+     "Rest stays near −70 mV. A firm press brings more neurons past threshold.",
+     "Right: a firm press reaches neurons that a light press leaves below threshold."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-9",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After each action potential, a certain neuron needs at least 2.5 milliseconds before the next can start. What is the highest number it could fire in one second?",
+   "why": {
+    "correct": "One second is 1,000 milliseconds, and $1000 / 2.5 = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 2500,
+      "why": "You multiplied. Ask how many 2.5 millisecond slots fit into 1,000 milliseconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-10",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events in order, starting with a neuron at rest.",
+   "options": [
+    "The inside of the neuron is about 70 mV more negative than the outside",
+    "Inputs bring the charge to about −55 mV",
+    "Positive sodium ions rush in, and the inside becomes positive",
+    "Positive potassium ions flow out, and the inside becomes negative again",
+    "The neuron is ready to fire again"
+   ],
+   "why": {
+    "correct": "Rest, threshold, sodium in, potassium out, ready again. The whole cycle takes a few milliseconds."
+   }
+  },
+  {
+   "id": "ips-neural-signals-11",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does the route through the spinal cord take, in milliseconds?",
+   "stimulus": "neural-signals-s3",
+   "why": {
+    "correct": "22 milliseconds along axons and 2 crossings of 1 millisecond: $22 + 2 = 24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      22,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "You multiplied. Each crossing adds 1 millisecond."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-12",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the time on the route through the brain is spent on crossings?",
+   "stimulus": "neural-signals-s3",
+   "why": {
+    "correct": "The total is $70 + 40 = 110$ ms, and $40 / 110 = 0.364$, about 36%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      {
+       "fn": "add",
+       "args": [
+        70,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        70
+       ]
+      },
+      "why": "You divided by the time along the axons. Divide by the whole trip, 110 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-13",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason best explains why a decision takes longer than pulling a hand from something hot?",
+   "stimulus": "neural-signals-s3",
+   "options": [
+    "Neurons in the brain lack a threshold",
+    "More cells have to pass it on",
+    "Axons in the brain carry signals both ways",
+    "Action potentials are smaller in the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thinking takes time that can be measured. Researchers have used that fact since the 1800s.",
+    "options": [
+     "They have one, like other neurons.",
+     "Right: more crossings and longer axons add up, and the cells involved also have to weigh their inputs.",
+     "A signal normally runs from the cell body to the terminals.",
+     "All or none holds there too."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-14",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about an action potential are true? Select all that apply.",
+   "options": [
+    "It jumps from cell to cell as an electric spark",
+    "It needs the neuron to reach threshold",
+    "It fades as it travels down the axon",
+    "A stronger input makes it larger"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Full size, one direction, renewed on the way.",
+    "options": [
+     "At most synapses a chemical carries the message across the gap.",
+     "Right: below about −55 mV nothing starts.",
+     "It is renewed along the way, so it arrives at full size.",
+     "A stronger input makes it more frequent, not larger."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-15",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A neuron gets two messages at once. One brings its charge from −70 to −60 mV and the other pulls it back to −68. Complete the statement.",
+   "why": {
+    "correct": "Closer to threshold means excitatory. Farther from it means inhibitory."
+   },
+   "specific": {
+    "frame": "The first message is ___, the second is ___, and the neuron ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "excitatory",
+       "inhibitory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An inhibitory message moves the charge away from threshold. This one moved it closer."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "inhibitory",
+       "excitatory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It moved the charge away from −55, so the neuron is less likely to fire."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "does not fire",
+       "fires a small action potential"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are no small ones. At −68 mV the threshold is not reached."
+      }
+     }
+    },
+    "model": "The first message is excitatory, the second is inhibitory, and the neuron does not fire."
+   }
+  },
+  {
+   "id": "ips-neural-signals-16",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dentist's numbing injection blocks the channels that let sodium into axons. Why does the tooth stop hurting?",
+   "options": [
+    "The neurons fire faster and wear out",
+    "The axons cannot carry action potentials past that spot",
+    "The brain has been put to sleep",
+    "The damaged tooth has been repaired"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Block the message anywhere along the line and it does not get through.",
+    "options": [
+     "Blocking sodium stops firing.",
+     "Right: without sodium flowing in, the signal is not renewed, so it does not reach the brain.",
+     "You stay awake. The drug works locally.",
+     "The injection changes the message, not the tooth."
+    ]
+   }
+  },
+  {
+   "id": "ips-neural-signals-17",
+   "unit": "brain-behavior",
+   "topic": "neural-signals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A friend says, \"Inhibitory signals are bad. A healthy brain would be all go.\" What is the best reply?",
+   "options": [
+    "Without inhibition, activity would spread out of control",
+    "Inhibition happens in illness, and a healthy brain has little of it",
+    "Inhibitory signals make neurons fire harder",
+    "Inhibition matters for muscles but not for thought"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Your arm bends because the muscle that would straighten it is told to let go.",
+    "options": [
+     "Right: a seizure shows what too much firing at once can do. Stopping is as useful as starting.",
+     "Inhibitory signals arrive at most neurons all the time.",
+     "They make firing less likely.",
+     "It shapes attention, movement and thought alike."
+    ]
+   }
+  }
+ ]
+}

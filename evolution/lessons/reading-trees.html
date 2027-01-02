@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading a tree — Evolution Lesson | LevlPrep</title>
+<meta name="description" content="A phylogenetic tree shows the order in which lineages split. To compare kinship, trace lines back to where they meet.">
+<link rel="canonical" href="https://levlprep.com/evolution/lessons/reading-trees.html">
+<meta property="og:title" content="Reading a tree — Evolution Lesson | LevlPrep">
+<meta property="og:description" content="A phylogenetic tree shows the order in which lineages split. To compare kinship, trace lines back to where they meet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/evolution/lessons/reading-trees.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/evolution/lessons/reading-trees.html#lesson",
+      "name": "Reading a tree",
+      "url": "https://levlprep.com/evolution/lessons/reading-trees.html",
+      "description": "A phylogenetic tree shows the order in which lineages split. To compare kinship, trace lines back to where they meet.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".evo-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "phylogenetic tree"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "taxon"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "branch point"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "most recent common ancestor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sister groups"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "polytomy"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "branch length"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phylogenetic trees",
+          "item": "https://levlprep.com/evolution/chapters/phylogenetic-trees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reading a tree",
+          "item": "https://levlprep.com/evolution/lessons/reading-trees.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="evo" data-topic="reading-trees" data-unit="phylogenetic-trees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="evolution">
+<section class="band short r3-lband" aria-label="Evolution: Learn"><div class="hwrap"><div>
+<nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/phylogenetic-trees.html">Phylogenetic trees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Reading a tree</span></nav>
+<p class="issue">Evolution <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/evolution.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="evolution">
+<button type="button" class="tb-toc-btn" aria-controls="evo-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail evo-nav-ref" id="evo-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="evo-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 83 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-evolution"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Evolution and its evidence</span><span class="tb-toc-count" data-toc-ch="evidence-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#natural-selection"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Natural selection</span><span class="tb-toc-count" data-toc-ch="natural-selection">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#phylogenetic-trees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Phylogenetic trees</span><span class="tb-toc-count" data-toc-ch="phylogenetic-trees">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/reading-trees.html" data-toc-t="reading-trees" aria-current="page"><span class="tb-toc-tick"></span>Reading a tree</a><a class="tb-toc-topic" href="../lessons/clades-groups.html" data-toc-t="clades-groups"><span class="tb-toc-tick"></span>Clades and natural groups</a><a class="tb-toc-topic" href="../lessons/homology-homoplasy.html" data-toc-t="homology-homoplasy"><span class="tb-toc-tick"></span>Homology, convergence and reversal</a><a class="tb-toc-topic" href="../lessons/parsimony.html" data-toc-t="parsimony"><span class="tb-toc-tick"></span>Building trees by parsimony</a><a class="tb-toc-topic" href="../lessons/distance-likelihood.html" data-toc-t="distance-likelihood"><span class="tb-toc-tick"></span>Distance, likelihood and Bayesian trees</a><a class="tb-toc-topic" href="../lessons/tree-support.html" data-toc-t="tree-support"><span class="tb-toc-tick"></span>How sure is a tree?</a><a class="tb-toc-topic" href="../lessons/using-trees.html" data-toc-t="using-trees"><span class="tb-toc-tick"></span>Using trees to answer questions</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genetic-variation"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Where variation comes from</span><span class="tb-toc-count" data-toc-ch="genetic-variation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hardy-weinberg"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Allele frequencies and Hardy-Weinberg</span><span class="tb-toc-count" data-toc-ch="hardy-weinberg">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#selection-models"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Selection on one gene</span><span class="tb-toc-count" data-toc-ch="selection-models">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#drift-gene-flow"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Drift, gene flow and population structure</span><span class="tb-toc-count" data-toc-ch="drift-gene-flow">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#quantitative-traits"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Evolution of quantitative traits</span><span class="tb-toc-count" data-toc-ch="quantitative-traits">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-evolution"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Molecular evolution</span><span class="tb-toc-count" data-toc-ch="molecular-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-sexual-selection"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Sex and sexual selection</span><span class="tb-toc-count" data-toc-ch="sex-sexual-selection">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-life-history"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Social behavior and life histories</span><span class="tb-toc-count" data-toc-ch="social-life-history">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#speciation"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Species and speciation</span><span class="tb-toc-count" data-toc-ch="speciation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coevolution"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Coevolution</span><span class="tb-toc-count" data-toc-ch="coevolution">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#macroevolution"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">The history of life</span><span class="tb-toc-count" data-toc-ch="macroevolution">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#human-evolution"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Human evolution</span><span class="tb-toc-count" data-toc-ch="human-evolution">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="evo-ls cx-ls evo-stepped" data-course="evolution" data-next-title="Clades and natural groups" data-next-unit="phylogenetic-trees">
+  <main id="main" class="evo-ls-main evo-lesson ls-main">
+  <header class="evo-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.1</div>
+    <h1>Reading a tree</h1>
+    <p class="lede">A phylogenetic tree shows the order in which lineages split.</p>
+    <p class="evo-tags evo-nav-ref"><span class="evo-tag">Read and build a tree</span></p>
+  </header>
+  <aside class="evo-ls-rail evo-nav-ref" aria-label="Lesson parts">
+    <p class="evo-ls-k cx-ls-k">Chapter 3 · Phylogenetic trees</p>
+    <p class="evo-ls-links"><a href="../chapters/phylogenetic-trees.html">&larr; Back to the chapter</a><a href="../notes/reading-trees.html">Read the notes</a></p>
+    <div class="evo-ls-prog cx-ls-prog"><div class="evo-ls-track"><div class="evo-ls-fill"></div></div><span class="evo-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="evo-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="evo-ls-card">
+  <section class="evo-part evo-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="evo-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="evo-step-body evo-hook">A fly and a moth do not look much alike. A fly and a wasp do. Yet the fly is closer kin to the moth. You cannot see that by looking at insects. You can see it in three seconds by looking at a tree, if you know where to look.</div>
+  </section>
+  <section class="evo-part evo-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="evo-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Earlier topics"><ul class="evo-links"><li><a href="../notes/what-evolution-is.html">What evolution is and is not</a></li></ul></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="evo-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="evo-step-body"><div class="evo-qs" data-set="prereq"><div class="evo-q" data-qid="reading-trees-pre-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> Living chimpanzees are to us as</p><ol class="evo-opts"><li>cousins</li><li>ancestors</li><li>descendants</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>We share an ancestor that lived about 6 million years ago.</p><ul><li><b>Correct:</b> cousins: </li><li>ancestors: </li><li>descendants: </li></ul></details></div><div class="evo-q" data-qid="reading-trees-pre-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> Three mammals share the same two breaks in a gene. What does that suggest?</p><ol class="evo-opts"><li>The breaks happened once, in a shared ancestor</li><li>The breaks happened three times</li><li>The three eat the same food</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Shared scars point to a shared ancestor.</p><ul><li><b>Correct:</b> The breaks happened once, in a shared ancestor: </li><li>The breaks happened three times: </li><li>The three eat the same food: </li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="figure" aria-labelledby="h-figure">
+    <p class="evo-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="evo-step-body"><figure class="evo-figure evo-lesson-fig"><div class="evo-figimg" data-fig="reading-trees-insects"><img src="../figures/reading-trees-insects.svg" alt="A tree with its root at the left. Branch point A splits into the dragonfly and everything else. B splits off the grasshopper, C the wasp and D the beetle. At E the fly and the moth split. From top to bottom the tips are fly, moth, beetle, wasp, grasshopper and dragonfly. Time runs from left to right." width="640" height="502" loading="lazy" decoding="async"></div><figcaption>Trace any two tips back until their lines meet. That point is their <span class="gl" tabindex="0" data-c="mrca">most recent common ancestor</span>. <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="evo-part evo-step" id="chain" aria-labelledby="h-chain">
+    <p class="evo-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="evo-step-body"><ol class="evo-chain"><li><span class="evo-cause">A <a class="gl" href="../notes/what-evolution-is.html" data-c="population-evo">population</a> splits in two</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">a <span class="gl" tabindex="0" data-c="branch-point">branch point</span> appears on the tree</span></li><li><span class="evo-cause">Each half changes by itself</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">two lines lead away from the branch point</span></li><li><span class="evo-cause">Splits follow splits</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">groups sit inside larger groups</span></li><li><span class="evo-cause">We sample what is alive today</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">those are the tips, and all are equally far from the root in time</span></li></ol></div>
+  </section>
+  <section class="evo-part evo-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="evo-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="evo-step-body"><ul class="evo-ideas"><li>Closer kin means a more recent <a class="gl" href="../notes/what-evolution-is.html" data-c="common-ancestor">common ancestor</a>. Nothing else counts.</li><li>Any branch point can be flipped. The order of the tips means nothing.</li><li>Tips are cousins. No tip is the ancestor of another tip.</li><li>Check the scale: time, change or none.</li><li>((X,Y),Z) says the same as (Z,(Y,X)).</li></ul></div>
+  </section>
+  <section class="evo-part evo-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="evo-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="evo-step-body evo-misconception"><p class="evo-wrong"><b>The wrong idea:</b> Species that are next to each other on a tree are close relatives, and the one at the end is the most evolved.</p><p class="evo-right"><b>What actually happens:</b> Position on the page depends on how the tree was drawn. Kinship is read from the branch points, and all living tips are equally far from the root in time.</p></div>
+  </section>
+  <section class="evo-part evo-step" id="check" aria-labelledby="h-check">
+    <p class="evo-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="evo-step-body"><p class="evo-hint">Anything you miss goes into your review queue.</p><div class="evo-qs" data-set="check"><div class="evo-set"><section class="evo-stim" data-stim="reading-trees-s1" aria-labelledby="stim-reading-trees-s1"><p class="evo-stim-k">Figure</p><h3 id="stim-reading-trees-s1">Six insects</h3><div class="evo-stim-text">The tree shows how six insects are related. Letters mark the branch points. Branch lengths carry no meaning here.</div><figure class="evo-figure"><div class="evo-figimg" data-fig="reading-trees-insects"><img src="../figures/reading-trees-insects.svg" alt="A tree with its root at the left. Branch point A splits into the dragonfly and everything else. B splits off the grasshopper, C the wasp and D the beetle. At E the fly and the moth split. From top to bottom the tips are fly, moth, beetle, wasp, grasshopper and dragonfly. Time runs from left to right." width="640" height="502" loading="lazy" decoding="async"></div><figcaption><span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure><p class="evo-small evo-stim-src">Data: Branching order: Peters and others, BMC Evolutionary Biology, 2014 (wasp, beetle, moth, fly) and Misof and others, Science, 2014, simplified</p></section><div class="evo-q" data-qid="evo-reading-trees-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> Which letter marks the most recent common ancestor of the wasp and the fly?</p><ol class="evo-opts"><li>A</li><li>D</li><li>B</li><li>C</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Trace both lines back toward the root and stop at the first meeting point.</p><ul><li>A: A is the ancestor of all six. It is shared, but it is not the most recent.</li><li>D: D is the ancestor of the beetle, the fly and the moth. The wasp line joins earlier.</li><li>B: B includes the grasshopper too. The lines of wasp and fly meet after it.</li><li><b>Correct:</b> C: Right: go back from each until the lines meet. That first happens at C.</li></ul></details></div><div class="evo-q" data-qid="evo-reading-trees-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> Is the beetle more closely related to the wasp or to the moth?</p><ol class="evo-opts"><li>To the wasp, since they are next to each other</li><li>To the moth, since they meet at D</li><li>To both to the same degree</li><li>To the wasp, since both have hard bodies</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Closer relatives share a more recent common ancestor. That is the only rule.</p><ul><li>To the wasp, since they are next to each other: Distance on the page says nothing. The wasp line joins at C, further back.</li><li><b>Correct:</b> To the moth, since they meet at D: Right: D is a more recent ancestor than C, where the wasp line joins.</li><li>To both to the same degree: The two pairs meet at different branch points.</li><li>To the wasp, since both have hard bodies: Read the tree, not the animals.</li></ul></details></div><div class="evo-q" data-qid="evo-reading-trees-3"><p class="evo-q-stem"><span class="evo-q-n">3.</span> What is the sister group of the beetle on this tree?</p><ol class="evo-opts"><li>The fly and the moth together</li><li>The moth by itself</li><li>The wasp by itself</li><li>The other five insects together</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>A sister can be a group. Look at what leaves the same branch point on the other side.</p><ul><li><b>Correct:</b> The fly and the moth together: Right: D splits into the beetle line and the line to both of them.</li><li>The moth by itself: The beetle is equally related to the moth and to the fly.</li><li>The wasp by itself: The wasp line splits off at C, before D.</li><li>The other five insects together: The beetle is not the first line to split off.</li></ul></details></div></div><div class="evo-set"><section class="evo-stim" data-stim="reading-trees-s2" aria-labelledby="stim-reading-trees-s2"><p class="evo-stim-k">Figure</p><h3 id="stim-reading-trees-s2">One tree or two?</h3><div class="evo-stim-text">Four trees of the same four beetles, W, X, Y and Z, from four papers.</div><figure class="evo-figure"><div class="evo-figimg" data-fig="reading-trees-same"><img src="../figures/reading-trees-same.svg" alt="Four small trees. Tree 1 has tips in the order W, X, Y, Z, with W and X as sisters, then Y, then Z. Tree 2 has the order Z, Y, X, W, with X and W as sisters, then Y, then Z. Tree 3 has the order Y, W, X, Z, with W and X as sisters, then Y, then Z. Tree 4 has the order Y, X, W, Z, with Y and X as sisters, then W, then Z." width="640" height="509" loading="lazy" decoding="async"></div><figcaption><span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure><p class="evo-small evo-stim-src">Data made up for practice.</p></section><div class="evo-q" data-qid="evo-reading-trees-5"><p class="evo-q-stem"><span class="evo-q-n">4.</span> Which of the trees 2, 3 and 4 shows different relationships from tree 1?</p><ol class="evo-opts"><li>Tree 2</li><li>Tree 3</li><li>Tree 4</li><li>Trees 2 and 3</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>List the groups in each tree. If the lists match, the trees say the same.</p><ul><li>Tree 2: Turn it around its branch points and it is tree 1.</li><li>Tree 3: The order of the tips is different, and the groups are the same.</li><li><b>Correct:</b> Tree 4: Right: there X is sister to Y. In the other three, X is sister to W.</li><li>Trees 2 and 3: Both group W with X, then Y, then Z.</li></ul></details></div><div class="evo-q" data-qid="evo-reading-trees-6"><p class="evo-q-stem"><span class="evo-q-n">5.</span> In parentheses, tree 1 is written (((W,X),Y),Z). Which one says the same?</p><ol class="evo-opts"><li>((W,X),(Y,Z))</li><li>(Z,(Y,(X,W)))</li><li>(((W,Y),X),Z)</li><li>(W,(X,(Y,Z)))</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Each pair of parentheses is one branch point. Order inside a pair does not matter.</p><ul><li>((W,X),(Y,Z)): This makes Y and Z sisters.</li><li><b>Correct:</b> (Z,(Y,(X,W))): Right: X and W share a pair of parentheses, then Y joins, then Z.</li><li>(((W,Y),X),Z): This makes W and Y sisters.</li><li>(W,(X,(Y,Z))): This makes Y and Z sisters and W the first to split off.</li></ul></details></div></div><div class="evo-set"><section class="evo-stim" data-stim="reading-trees-s3" aria-labelledby="stim-reading-trees-s3"><p class="evo-stim-k">Figure</p><h3 id="stim-reading-trees-s3">Time or change?</h3><div class="evo-stim-text">Two drawings of the same three viruses. In the left one, branch lengths show time. In the right one, they show the number of changes per 1,000 bases.</div><figure class="evo-figure"><div class="evo-figimg" data-fig="reading-trees-scales"><img src="../figures/reading-trees-scales.svg" alt="Left: a tree of viruses J, K and L with a time axis. J and K split 20 years ago and L split from them 35 years ago. All tips reach today. Right: the same tree with branch lengths in changes per 1,000 bases: 12 to J, 4 to K, 6 on the branch shared by J and K, and 9 to L. The tips do not line up." width="640" height="397" loading="lazy" decoding="async"></div><figcaption><span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure><p class="evo-small evo-stim-src">Data made up for practice.</p></section><div class="evo-q" data-qid="evo-reading-trees-8"><p class="evo-q-stem"><span class="evo-q-n">6.</span> By the right-hand tree, how many changes per 1,000 bases lie between J and K along the branches?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>Go from J back to the shared branch point and out to K: <math class="evo-m"><semantics><mrow><mn>12</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">12 + 4 = 16</annotation></semantics></math>.</p><ul><li>Answer: 16</li></ul></details></div><div class="evo-q" data-qid="evo-reading-trees-9"><p class="evo-q-stem"><span class="evo-q-n">7.</span> What do the two drawings together tell you about J and K?</p><ol class="evo-opts"><li>J is an older virus than K by a factor of three</li><li>J split off from the root before K did</li><li>J is less closely related to L than K is</li><li>J changed three times as fast as K since they split</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Long branch: more change, or more time. The scale decides.</p><ul><li>J is an older virus than K by a factor of three: Both were sampled today and split at the same time.</li><li>J split off from the root before K did: J and K share a branch point.</li><li>J is less closely related to L than K is: J and K share the same ancestor with L, so they are equally related to it.</li><li><b>Correct:</b> J changed three times as fast as K since they split: Right: they have had the same time, 20 years, and J has 12 changes to 4 in K.</li></ul></details></div></div><div class="evo-q" data-qid="evo-reading-trees-13"><p class="evo-q-stem"><span class="evo-q-n">8.</span> Which facts can you read from a tree whose branch lengths have no meaning? Select all that apply.</p><ol class="evo-opts"><li>Which of two taxa is the closer relative of a third</li><li>How many years ago two taxa split</li><li>Which taxon has changed the most since the root</li><li>Which taxa share a given ancestor</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Order of branching is always there. Time and change must be drawn to a scale.</p><ul><li><b>Correct:</b> Which of two taxa is the closer relative of a third: Right: the order of the splits is enough.</li><li>How many years ago two taxa split: Not from this tree: you would need a time scale.</li><li>Which taxon has changed the most since the root: Not from this tree: you would need branch lengths in units of change.</li><li><b>Correct:</b> Which taxa share a given ancestor: Right: everything beyond a branch point descends from it.</li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="summary" aria-labelledby="h-summary">
+    <p class="evo-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="evo-step-body">A <span class="gl" tabindex="0" data-c="phylogenetic-tree">phylogenetic tree</span> shows the order in which lineages split. To compare kinship, trace lines back to where they meet. Flipping a branch point changes the picture and not the tree. <span class="gl" tabindex="0" data-c="branch-length">Branch lengths</span> can show time, change or nothing, and similarity is not the same as kinship.</div>
+  </section>
+  <section class="evo-part evo-step" id="next" aria-labelledby="h-next">
+    <p class="evo-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="clades-groups.html">Clades and natural groups &rarr;</a></p></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="connections" aria-labelledby="h-connections">
+    <p class="evo-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="evo-step-body"><ul class="evo-links evo-nav-ref"><li><a href="../notes/what-evolution-is.html">Back: What evolution is and is not (1.1)</a></li><li><a href="clades-groups.html">Next: Clades and natural groups (3.2)</a></li></ul></div>
+  </section>
+    <div class="evo-ls-actions evo-nav-ref"><button type="button" class="evo-ls-back">&larr; Previous</button><button type="button" class="evo-ls-go">Continue &rarr;</button><a class="evo-ls-go" hidden href="clades-groups.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.evo-ls'),p=s&&s.querySelectorAll('.evo-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.evo-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('evolution_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="lesson:reading-trees">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="evo-page-data">{"topic":"reading-trees","unit":"phylogenetic-trees","free":false,"prereq":[{"id":"reading-trees-pre-1","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","q":"Living chimpanzees are to us as","options":["cousins","ancestors","descendants"],"correct":0,"why":{"correct":"We share an ancestor that lived about 6 million years ago.","options":["","",""]},"reviewHref":"../notes/what-evolution-is.html","reviewTitle":"What evolution is and is not"},{"id":"reading-trees-pre-2","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","q":"Three mammals share the same two breaks in a gene. What does that suggest?","options":["The breaks happened once, in a shared ancestor","The breaks happened three times","The three eat the same food"],"correct":0,"why":{"correct":"Shared scars point to a shared ancestor.","options":["","",""]},"reviewHref":"../notes/homology.html","reviewTitle":"Homology and shared history"}],"check":[{"id":"evo-reading-trees-1","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","practice":"2","level":"apply","diff":1,"stimulus":"reading-trees-s1","q":"Which letter marks the most recent common ancestor of the wasp and the fly?","options":["A","D","B","C"],"correct":3,"why":{"correct":"Trace both lines back toward the root and stop at the first meeting point.","options":["A is the ancestor of all six. It is shared, but it is not the most recent.","D is the ancestor of the beetle, the fly and the moth. The wasp line joins earlier.","B includes the grasshopper too. The lines of wasp and fly meet after it.","Right: go back from each until the lines meet. That first happens at C."]}},{"id":"evo-reading-trees-2","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","practice":"2","level":"apply","diff":2,"stimulus":"reading-trees-s1","q":"Is the beetle more closely related to the wasp or to the moth?","options":["To the wasp, since they are next to each other","To the moth, since they meet at D","To both to the same degree","To the wasp, since both have hard bodies"],"correct":1,"why":{"correct":"Closer relatives share a more recent common ancestor. That is the only rule.","options":["Distance on the page says nothing. The wasp line joins at C, further back.","Right: D is a more recent ancestor than C, where the wasp line joins.","The two pairs meet at different branch points.","Read the tree, not the animals."]}},{"id":"evo-reading-trees-3","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","practice":"2","level":"apply","diff":2,"stimulus":"reading-trees-s1","q":"What is the sister group of the beetle on this tree?","options":["The fly and the moth together","The moth by itself","The wasp by itself","The other five insects together"],"correct":0,"why":{"correct":"A sister can be a group. Look at what leaves the same branch point on the other side.","options":["Right: D splits into the beetle line and the line to both of them.","The beetle is equally related to the moth and to the fly.","The wasp line splits off at C, before D.","The beetle is not the first line to split off."]}},{"id":"evo-reading-trees-5","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","practice":"2","level":"apply","diff":2,"stimulus":"reading-trees-s2","q":"Which of the trees 2, 3 and 4 shows different relationships from tree 1?","options":["Tree 2","Tree 3","Tree 4","Trees 2 and 3"],"correct":2,"why":{"correct":"List the groups in each tree. If the lists match, the trees say the same.","options":["Turn it around its branch points and it is tree 1.","The order of the tips is different, and the groups are the same.","Right: there X is sister to Y. In the other three, X is sister to W.","Both group W with X, then Y, then Z."]}},{"id":"evo-reading-trees-6","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","practice":"2","level":"apply","diff":2,"stimulus":"reading-trees-s2","q":"In parentheses, tree 1 is written (((W,X),Y),Z). Which one says the same?","options":["((W,X),(Y,Z))","(Z,(Y,(X,W)))","(((W,Y),X),Z)","(W,(X,(Y,Z)))"],"correct":1,"why":{"correct":"Each pair of parentheses is one branch point. Order inside a pair does not matter.","options":["This makes Y and Z sisters.","Right: X and W share a pair of parentheses, then Y joins, then Z.","This makes W and Y sisters.","This makes Y and Z sisters and W the first to split off."]}},{"id":"evo-reading-trees-8","type":"numeric","unit":"phylogenetic-trees","topic":"reading-trees","practice":"4","level":"apply","diff":2,"stimulus":"reading-trees-s3","q":"By the right-hand tree, how many changes per 1,000 bases lie between J and K along the branches?","numeric":{"from":{"fn":"add","args":[12,4]},"prob":false,"tol":0.3,"mistakes":[{"value":8,"why":"You subtracted. Changes on both lines add up."},{"from":{"fn":"add","args":[12,4,6]},"why":"Do not go past the branch point that J and K share.","value":22}],"answer":16},"why":{"correct":"Go from J back to the shared branch point and out to K: \u003cmath class=\"evo-m\">\u003csemantics>\u003cmrow>\u003cmn>12\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>16\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">12 + 4 = 16\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"evo-reading-trees-9","type":"single","unit":"phylogenetic-trees","topic":"reading-trees","practice":"5","level":"analyze","diff":2,"stimulus":"reading-trees-s3","q":"What do the two drawings together tell you about J and K?","options":["J is an older virus than K by a factor of three","J split off from the root before K did","J is less closely related to L than K is","J changed three times as fast as K since they split"],"correct":3,"why":{"correct":"Long branch: more change, or more time. The scale decides.","options":["Both were sampled today and split at the same time.","J and K share a branch point.","J and K share the same ancestor with L, so they are equally related to it.","Right: they have had the same time, 20 years, and J has 12 changes to 4 in K."]}},{"id":"evo-reading-trees-13","type":"multi","unit":"phylogenetic-trees","topic":"reading-trees","practice":"2","level":"analyze","diff":2,"q":"Which facts can you read from a tree whose branch lengths have no meaning? Select all that apply.","options":["Which of two taxa is the closer relative of a third","How many years ago two taxa split","Which taxon has changed the most since the root","Which taxa share a given ancestor"],"correct":[0,3],"why":{"correct":"Order of branching is always there. Time and change must be drawn to a scale.","options":["Right: the order of the splits is enough.","Not from this tree: you would need a time scale.","Not from this tree: you would need branch lengths in units of change.","Right: everything beyond a branch point descends from it."]}}],"stimuli":{"reading-trees-s1":{"kind":"visual","title":"Six insects","html":"\u003cdiv class=\"evo-stim-text\">The tree shows how six insects are related. Letters mark the branch points. Branch lengths carry no meaning here.\u003c/div>\u003cfigure class=\"evo-figure\">\u003cdiv class=\"evo-figimg\" data-fig=\"reading-trees-insects\">\u003cimg src=\"figures/reading-trees-insects.svg\" alt=\"A tree with its root at the left. Branch point A splits into the dragonfly and everything else. B splits off the grasshopper, C the wasp and D the beetle. At E the fly and the moth split. From top to bottom the tips are fly, moth, beetle, wasp, grasshopper and dragonfly. Time runs from left to right.\" width=\"640\" height=\"502\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"evo-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"evo-small evo-stim-src\">Data: Branching order: Peters and others, BMC Evolutionary Biology, 2014 (wasp, beetle, moth, fly) and Misof and others, Science, 2014, simplified\u003c/p>"},"reading-trees-s2":{"kind":"visual","title":"One tree or two?","html":"\u003cdiv class=\"evo-stim-text\">Four trees of the same four beetles, W, X, Y and Z, from four papers.\u003c/div>\u003cfigure class=\"evo-figure\">\u003cdiv class=\"evo-figimg\" data-fig=\"reading-trees-same\">\u003cimg src=\"figures/reading-trees-same.svg\" alt=\"Four small trees. Tree 1 has tips in the order W, X, Y, Z, with W and X as sisters, then Y, then Z. Tree 2 has the order Z, Y, X, W, with X and W as sisters, then Y, then Z. Tree 3 has the order Y, W, X, Z, with W and X as sisters, then Y, then Z. Tree 4 has the order Y, X, W, Z, with Y and X as sisters, then W, then Z.\" width=\"640\" height=\"509\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"evo-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"evo-small evo-stim-src\">Data made up for practice.\u003c/p>"},"reading-trees-s3":{"kind":"visual","title":"Time or change?","html":"\u003cdiv class=\"evo-stim-text\">Two drawings of the same three viruses. In the left one, branch lengths show time. In the right one, they show the number of changes per 1,000 bases.\u003c/div>\u003cfigure class=\"evo-figure\">\u003cdiv class=\"evo-figimg\" data-fig=\"reading-trees-scales\">\u003cimg src=\"figures/reading-trees-scales.svg\" alt=\"Left: a tree of viruses J, K and L with a time axis. J and K split 20 years ago and L split from them 35 years ago. All tips reach today. Right: the same tree with branch lengths in changes per 1,000 bases: 12 to J, 4 to K, 6 on the branch shared by J and K, and 9 to L. The tips do not line up.\" width=\"640\" height=\"397\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"evo-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"evo-small evo-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EvoSection = 'learn'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-expr.js" defer></script>
+<script src="../assets/evo-math.js" defer></script>
+<script src="../assets/evo-calc.js" defer></script>
+<script src="../assets/evo-grade.js" defer></script>
+<script src="../assets/evo-questions.js" defer></script>
+<script src="../assets/evo-lesson.js" defer></script>
+<script src="../assets/evo-toc.js" defer></script>
+</body>
+</html>

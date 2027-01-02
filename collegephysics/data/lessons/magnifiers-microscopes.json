@@ -1,0 +1,72 @@
+{
+ "topic": "magnifiers-microscopes",
+ "hook": "In 1674 a cloth merchant in Delft held a glass lens smaller than a peppercorn to his eye and saw animals swimming in a drop of lake water. It was one lens, with nothing else. His name was Antoni van Leeuwenhoek, and what the lens gave him was a larger angle.",
+ "prereq": [
+  {
+   "q": "An object stands inside the focal length of a converging lens. What is the image like?",
+   "options": [
+    "Virtual, upright, larger",
+    "Real, inverted, larger",
+    "Virtual, upright, smaller"
+   ],
+   "correct": 0,
+   "why": "The rays spread after the lens and trace back to a larger upright image.",
+   "review": "thin-lenses"
+  },
+  {
+   "q": "What is the reference value for the near point of the eye?",
+   "options": [
+    "25 cm",
+    "1.7 cm",
+    "1 m"
+   ],
+   "correct": 0,
+   "why": "Closer than the near point, the eye cannot focus.",
+   "review": "eye-vision-correction"
+  }
+ ],
+ "figure": {
+  "figure": "magnifiers-microscopes-angles",
+  "caption": "The object has the same size in both drawings. The lens lets it come closer, and the angle grows."
+ },
+ "chain": [
+  {
+   "cause": "A thing is close to the eye",
+   "effect": "it fills a large angle, but the eye cannot focus on it"
+  },
+  {
+   "cause": "A converging lens stands in front of the eye",
+   "effect": "rays from the focal point leave parallel, and a relaxed eye can focus them"
+  },
+  {
+   "cause": "An objective makes a large real image first",
+   "effect": "there is more for the lens at the eye to magnify"
+  },
+  {
+   "cause": "The two magnifications multiply",
+   "effect": "40 times and 10 times make 400 times"
+  }
+ ],
+ "ideas": [
+  "<b>Angular size:</b> $\\theta = \\frac{h}{d}$ in radians, for small angles.",
+  "<b>Magnifier:</b> $M = \\frac{25\\ \\text{cm}}{f}$ for a relaxed eye. Add 1 if the image is at the near point.",
+  "<b>Objective:</b> $m_o = -\\frac{d_i}{d_o}$, a real, inverted image.",
+  "<b>Microscope:</b> $M = m_o \\times \\frac{25\\ \\text{cm}}{f_e}$.",
+  "<b>Shorter focal lengths</b> give more magnification in both lenses."
+ ],
+ "misconception": {
+  "wrong": "A magnifying glass works because it makes the object larger.",
+  "right": "With a relaxed eye the image is infinitely far away and infinitely large, which says little. What counts is the angle. The lens lets you look from a few centimeters away."
+ },
+ "check": [
+  "cph-magnifiers-microscopes-1",
+  "cph-magnifiers-microscopes-2",
+  "cph-magnifiers-microscopes-3",
+  "cph-magnifiers-microscopes-4",
+  "cph-magnifiers-microscopes-6",
+  "cph-magnifiers-microscopes-7",
+  "cph-magnifiers-microscopes-8",
+  "cph-magnifiers-microscopes-13"
+ ],
+ "summary": "The size of the picture on your retina depends on the angle that an object fills. A magnifier lets you bring the object closer than your near point, which enlarges the angle by 25 cm/f. A compound microscope first makes an enlarged real image with the objective, and then looks at it with an eyepiece that acts as a magnifier. The two magnifications multiply."
+}

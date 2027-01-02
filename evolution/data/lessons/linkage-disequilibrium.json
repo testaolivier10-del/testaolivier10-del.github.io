@@ -1,0 +1,71 @@
+{
+ "topic": "linkage-disequilibrium",
+ "hook": "Purebred dogs of one breed share stretches of chromosome millions of bases long. Two dogs of different breeds share only short scraps. The length of those shared pieces records how long ago the dogs had common ancestors, and it has helped to find genes.",
+ "prereq": [
+  {
+   "q": "A double heterozygote has the haplotypes <i>AB</i> and <i>ab</i>, with a recombination rate of 0.2. What fraction of its gametes is <i>Ab</i>?",
+   "options": [
+    "0.10",
+    "0.20",
+    "0.40"
+   ],
+   "correct": 0,
+   "why": "Recombinants total 0.2, half of each kind.",
+   "review": "recombination-sex-variation"
+  },
+  {
+   "q": "How many generations of random mating bring one gene to Hardy-Weinberg proportions, if the sexes are alike?",
+   "options": [
+    "One",
+    "Two",
+    "Many"
+   ],
+   "correct": 0,
+   "why": "Each offspring is two draws from the pool.",
+   "review": "hardy-weinberg-principle"
+  }
+ ],
+ "figure": {
+  "figure": "linkage-disequilibrium-decay",
+  "caption": "All four pairs start with the same association. Recombination sets how long it lasts."
+ },
+ "chain": [
+  {
+   "cause": "A mutation arises, or populations mix, or few founders start a group",
+   "effect": "some allele combinations are more common than chance"
+  },
+  {
+   "cause": "Meiosis shuffles the two sites at rate r",
+   "effect": "each generation keeps a share 1 − r of the association"
+  },
+  {
+   "cause": "Many generations pass",
+   "effect": "distant sites reach equilibrium, close ones still show the old pattern"
+  },
+  {
+   "cause": "Today we find a long shared block",
+   "effect": "it is young, or recombination there is rare"
+  }
+ ],
+ "ideas": [
+  "$D = p_{AB} - p_A p_B$. It is 0 at linkage equilibrium.",
+  "$r^2$ puts association on a scale from 0 to 1.",
+  "$D_t = D_0(1 - r)^t$: even unlinked sites take several generations.",
+  "Causes: new mutations, chance in small groups, mixing, and selection."
+ ],
+ "misconception": {
+  "wrong": "Linkage disequilibrium means that two genes are linked.",
+  "right": "Linkage is about position on a chromosome. Disequilibrium is about which alleles are found together, and unlinked genes can show it."
+ },
+ "check": [
+  "evo-linkage-disequilibrium-1",
+  "evo-linkage-disequilibrium-2",
+  "evo-linkage-disequilibrium-3",
+  "evo-linkage-disequilibrium-4",
+  "evo-linkage-disequilibrium-6",
+  "evo-linkage-disequilibrium-7",
+  "evo-linkage-disequilibrium-9",
+  "evo-linkage-disequilibrium-15"
+ ],
+ "summary": "Alleles at two sites are in linkage disequilibrium when some haplotypes are more common than their allele frequencies predict. D measures the gap and r² scales it. Recombination removes a share r of it each generation, so association between close sites can last a very long time. It records mutation, mixing, small numbers and selection in the past."
+}

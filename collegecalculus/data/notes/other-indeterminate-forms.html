@@ -1,0 +1,61 @@
+<p>L'Hôpital's rule needs a quotient. But two forces can also pull against each other in a product, in a difference or in a power. The plan is the same each time: rewrite until there is a quotient of the form $\frac{0}{0}$ or $\frac{\infty}{\infty}$.</p>
+
+<table class="compare">
+<thead><tr><th>Form</th><th>Name</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>$0 \cdot \infty$</th><td>product</td><td>put one factor on the bottom as its reciprocal</td></tr>
+<tr><th>$\infty - \infty$</th><td>difference</td><td>combine into one fraction, factor, or use a logarithm law</td></tr>
+<tr><th>$1^\infty$, $0^0$, $\infty^0$</th><td>power</td><td>take the logarithm first</td></tr>
+</tbody>
+</table>
+
+<h2>Products</h2>
+<p>In an <b>indeterminate product</b> one factor goes to 0 and the other grows without end. Use $f \cdot g = \frac{f}{1/g}$ or $\frac{g}{1/f}$. Pick the version that is easy to differentiate. With a logarithm in the product, that means leaving the logarithm on top.</p>
+<div class="worked">
+<p><b>Worked problem: a product, and a sketch that needs it.</b> Find $\lim_{x \to 0^+} x\ln x$ and sketch $f(x) = x\ln x$.</p>
+<p><b>1. Form:</b> $0 \cdot (-\infty)$. Write it as $\frac{\ln x}{1/x}$, which has the form $\frac{-\infty}{\infty}$.</p>
+<p><b>2. Rule:</b> $\frac{1/x}{-1/x^2} = -x$, which goes to 0. So the limit is 0.</p>
+<p><b>3. Sketch:</b> the domain is $x \gt 0$. The graph starts at a hole at the origin. $f'(x) = \ln x + 1$ is 0 at $\frac{1}{e}$, with a change from negative to positive. The lowest point is $\left(\frac{1}{e}, -\frac{1}{e}\right)$. $f''(x) = \frac{1}{x} \gt 0$, so the graph is a cup.</p>
+<p><b>4. Detail:</b> near 0 the slope $\ln x + 1$ goes to $-\infty$, so the graph leaves the origin straight down.</p>
+</div>
+<figure id="fig-xlnx" data-fig="other-indeterminate-forms-x-ln-x"><figcaption>Without the limit in step 2 you would not know where the left end is.</figcaption></figure>
+
+<h2>Differences</h2>
+<p>In an <b>indeterminate difference</b> two terms grow without end and are subtracted. Whether something is left depends on the details, so make one term out of two.</p>
+<div class="worked">
+<p><b>Worked problem: two fractions.</b> Find $\lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{\ln(1 + x)}\right)$.</p>
+<p><b>1. Form:</b> both fractions go to $\infty$. Combine them: $\frac{\ln(1 + x) - x}{x\ln(1 + x)}$, form $\frac{0}{0}$.</p>
+<p><b>2. First step:</b> the top becomes $\frac{1}{1 + x} - 1 = \frac{-x}{1 + x}$. The bottom becomes $\ln(1 + x) + \frac{x}{1 + x}$.</p>
+<p><b>3. Simplify:</b> multiply both by $1 + x$. The quotient is $\frac{-x}{(1 + x)\ln(1 + x) + x}$, again $\frac{0}{0}$.</p>
+<p><b>4. Second step:</b> $\frac{-1}{\ln(1 + x) + 1 + 1}$, which goes to $-\frac{1}{2}$.</p>
+</div>
+
+<h2>Powers</h2>
+<p>An <b>indeterminate power</b> has a variable base and a variable exponent. You met such functions in logarithmic differentiation, and the same trick works here. To find the limit of $y = f(x)^{g(x)}$ with $f(x) \gt 0$:</p>
+<ol>
+<li>Take the logarithm: $\ln y = g(x)\ln f(x)$. That is a product.</li>
+<li>Find its limit $L$.</li>
+<li>Go back: $y$ goes to $e^L$.</li>
+</ol>
+<p>The third step is allowed because $e^x$ is continuous. It is also the step that people forget.</p>
+<div class="worked">
+<p><b>Worked problem: two powers.</b> Find $\lim_{x \to 0^+} x^x$ and $\lim_{x \to 0^+} (1 + 5x)^{1/x}$.</p>
+<p><b>1. First power:</b> the form is $0^0$. The logarithm is $x\ln x$, which goes to 0 as we just saw. So $x^x$ goes to $e^0 = 1$.</p>
+<p><b>2. Second power:</b> the form is $1^\infty$. The logarithm is $\frac{\ln(1 + 5x)}{x}$, form $\frac{0}{0}$. The rule gives $\frac{5}{1 + 5x}$, which goes to 5. So the limit is $e^5$.</p>
+</div>
+
+<h2>The number e as a limit</h2>
+<p>Take the last calculation with $a$ in place of 5 and $x = \frac{1}{n}$. You get</p>
+<p>$$\lim_{n \to \infty} \left(1 + \frac{a}{n}\right)^n = e^a$$</p>
+<p>With $a = 1$ this is <b>e as a limit</b>. Think of a yearly interest rate $a$ that is split into $n$ payments. As the payments get more frequent, the yearly factor does not explode. It approaches $e^a$. The same limit shows up in chance: a rare event that has $n$ tries with a chance of $\frac{1}{n}$ each stays away with a chance near $e^{-1}$, about 37%.</p>
+
+<h2>Forms that only look dangerous</h2>
+<p>$\infty + \infty$, $\infty \cdot \infty$ and $0^\infty$ are not indeterminate. Their two parts pull the same way. $0^\infty$ gives 0: a tiny number, multiplied by itself again and again, gets tinier. If you are not sure about a power, take its logarithm and look.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the rule on a product.</b> There is no such rule. Make a quotient first.</li>
+<li><b>Stopping at the logarithm.</b> If $\ln y$ goes to 3, then $y$ goes to $e^3$.</li>
+<li><b>Saying that $\infty - \infty$ is 0.</b> $\sqrt{x^2 + 6x} - x$ goes to 3, as you saw with conjugates.</li>
+<li><b>Letting one part arrive early.</b> Base and exponent move together.</li>
+</ul>

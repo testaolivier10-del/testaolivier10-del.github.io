@@ -1,0 +1,877 @@
+{
+ "stimuli": {
+  "newtons-second-law-s1": {
+   "kind": "quantitative",
+   "title": "A curling stone",
+   "text": "A 19.0 kg curling stone is pushed along level ice from rest. The player pushes it forward with 34.0 N, and friction acts on it with 3.8 N. After 2.20 s the player lets go. Forward is positive.",
+   "invented": true,
+   "table": {
+    "caption": "The stone (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass",
+      "19.0 kg"
+     ],
+     [
+      "Push",
+      "34.0 N"
+     ],
+     [
+      "Friction",
+      "3.8 N"
+     ],
+     [
+      "Time of the push",
+      "2.20 s"
+     ]
+    ]
+   }
+  },
+  "newtons-second-law-s2": {
+   "kind": "quantitative",
+   "title": "Pulling carts on an air track",
+   "text": "Students pull carts along a track with almost no friction and measure the acceleration.",
+   "invented": true,
+   "table": {
+    "caption": "Air track results (invented data for practice)",
+    "cols": [
+     "Net force (N)",
+     "Mass (kg)",
+     "Acceleration (m/s²)"
+    ],
+    "rows": [
+     [
+      "0.40",
+      "0.50",
+      "0.80"
+     ],
+     [
+      "0.80",
+      "0.50",
+      "1.60"
+     ],
+     [
+      "0.80",
+      "1.00",
+      "0.80"
+     ],
+     [
+      "1.20",
+      "unknown",
+      "0.75"
+     ]
+    ]
+   }
+  },
+  "newtons-second-law-s3": {
+   "kind": "quantitative",
+   "title": "A belt and an airbag",
+   "text": "In a crash test a 75.0 kg dummy moves at 14.0 m/s and is brought to rest. The table compares two ways to stop it. Take the forces as constant.",
+   "invented": true,
+   "table": {
+    "caption": "Two stops from 14.0 m/s (invented data for practice)",
+    "cols": [
+     "Stopped by",
+     "Stopping distance"
+    ],
+    "rows": [
+     [
+      "Belt and airbag",
+      "0.70 m"
+     ],
+     [
+      "Steering wheel, no belt",
+      "0.050 m"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-newtons-second-law-1",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which way does the acceleration of an object point?",
+   "options": [
+    "The way the object moves",
+    "The way the largest single force points",
+    "The way the net force points",
+    "Opposite to the net force"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Velocity can point anywhere. Acceleration and net force always share a direction.",
+    "options": [
+     "A braking car moves forward and accelerates backward.",
+     "The other forces count too. It is their sum that matters.",
+     "Right: <i>a</i> = Σ<i>F</i>/<i>m</i>, and dividing by a mass does not turn an arrow.",
+     "The minus sign you may be thinking of belongs to braking, where the net force itself points backward."
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-2",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the acceleration of the stone during the push, in m/s²?",
+   "stimulus": "newtons-second-law-s1",
+   "why": {
+    "correct": "$a = \\frac{\\Sigma F}{m} = \\frac{34.0\\ \\text{N} - 3.8\\ \\text{N}}{19.0\\ \\text{kg}} = 1.59\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        34.0,
+        3.8
+       ]
+      },
+      19.0
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        34.0,
+        19.0
+       ]
+      },
+      "why": "That leaves out friction. The net force sets the acceleration."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          34.0,
+          3.8
+         ]
+        },
+        19.0
+       ]
+      },
+      "why": "Friction points against the push, so it is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-3",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast is the stone when the player lets go, in m/s?",
+   "stimulus": "newtons-second-law-s1",
+   "why": {
+    "correct": "$v = v_0 + at = 0 + (1.59\\ \\text{m/s}^2)(2.20\\ \\text{s}) = 3.50\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          34.0,
+          3.8
+         ]
+        },
+        19.0
+       ]
+      },
+      2.2
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            {
+             "fn": "sub",
+             "args": [
+              34.0,
+              3.8
+             ]
+            }
+           ]
+          },
+          19.0
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          2.2,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the distance covered in meters. The speed is <i>at</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-4",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far does the stone slide after it is let go, in meters? Friction stays at 3.8 N.",
+   "stimulus": "newtons-second-law-s1",
+   "why": {
+    "correct": "Now friction is the net force: $a = \\frac{-3.8\\ \\text{N}}{19.0\\ \\text{kg}} = -0.20\\ \\text{m/s}^2$. Then $\\Delta x = \\frac{0 - (3.50\\ \\text{m/s})^2}{2(-0.20\\ \\text{m/s}^2)} = 31\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              34.0,
+              3.8
+             ]
+            },
+            19.0
+           ]
+          },
+          2.2
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.8
+         ]
+        },
+        19.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          3.5
+         ]
+        },
+        2.2
+       ]
+      },
+      "why": "That is the distance during the push. The sliding part comes after it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-5",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose friction were zero. What would the stone do after it is let go?",
+   "stimulus": "newtons-second-law-s1",
+   "options": [
+    "Stop at once, since nothing pushes it",
+    "Glide on at the same velocity",
+    "Keep speeding up at the same rate",
+    "Slow down gradually as the push wears off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The second law with Σ<i>F</i> = 0 gives back the first law.",
+    "options": [
+     "A change of velocity needs a net force. There would be none.",
+     "Right: zero net force, zero acceleration.",
+     "The push has ended, so the acceleration has too.",
+     "A push does not stay in the stone. It ends when contact ends."
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-6",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two rows show how acceleration depends on mass alone?",
+   "stimulus": "newtons-second-law-s2",
+   "options": [
+    "The first and the second",
+    "The second and the third",
+    "The first and the third",
+    "The third and the fourth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change one thing and keep the rest.",
+    "options": [
+     "There the mass is the same and the force changes.",
+     "Right: same net force, twice the mass, half the acceleration.",
+     "Both force and mass change between them, and the acceleration comes out equal.",
+     "The force changes there as well."
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-7",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the unknown mass, in kg?",
+   "stimulus": "newtons-second-law-s2",
+   "why": {
+    "correct": "$m = \\frac{\\Sigma F}{a} = \\frac{1.20\\ \\text{N}}{0.75\\ \\text{m/s}^2} = 1.6\\ \\text{kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        0.75
+       ]
+      },
+      "why": "You multiplied. Divide the force by the acceleration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-8",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A graph of net force against acceleration is made for the 0.50 kg cart. What is its slope, in kg?",
+   "stimulus": "newtons-second-law-s2",
+   "why": {
+    "correct": "Slope: $\\frac{0.80\\ \\text{N} - 0.40\\ \\text{N}}{1.60\\ \\text{m/s}^2 - 0.80\\ \\text{m/s}^2} = 0.50\\ \\text{kg}$. The slope is the mass, since Σ<i>F</i> = <i>ma</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.8,
+        0.4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1.6,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.6,
+          0.8
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          0.8,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "That is acceleration over force, the slope of the graph with its axes swapped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-9",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the size of the net force on the belted dummy. Then give it in N.",
+   "stimulus": "newtons-second-law-s3",
+   "why": {
+    "correct": "$a = \\frac{v_0^2}{2\\Delta x} = \\frac{(14.0\\ \\text{m/s})^2}{2(0.70\\ \\text{m})} = 140\\ \\text{m/s}^2$, so $F = ma = (75.0\\ \\text{kg})(140\\ \\text{m/s}^2) = 10{,}500\\ \\text{N}$."
+   },
+   "setup": {
+    "answer": "75.0 kg * (14.0 m/s)^2 / (2 * 0.70 m)",
+    "mistakes": [
+     {
+      "expr": "75.0 * 14.0 / (2 * 0.70)",
+      "why": "The velocity is squared in $v^2 = 2a\\,\\Delta x$."
+     },
+     {
+      "expr": "75.0 * 14.0^2 / 0.70",
+      "why": "The equation has 2<i>a</i> in it, so divide by twice the distance."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         75.0,
+         {
+          "fn": "pow",
+          "args": [
+           14.0,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.7
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.0506,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-10",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as large is the force on the dummy without a belt?",
+   "stimulus": "newtons-second-law-s3",
+   "why": {
+    "correct": "Mass and starting speed are the same, so the force goes as 1/Δ<i>x</i>: $\\frac{0.70\\ \\text{m}}{0.050\\ \\text{m}} = 14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.7,
+      0.05
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.7,
+          0.05
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The distance is not squared in $F = mv_0^2/(2\\Delta x)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-11",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the airbag do that makes the stop less harmful?",
+   "stimulus": "newtons-second-law-s3",
+   "options": [
+    "It stretches the stop over a longer distance and time",
+    "It lowers the change of velocity",
+    "It lowers the mass that has to be stopped",
+    "It takes away the net force on the dummy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also spreads the force over a larger area of the body.",
+    "options": [
+     "Right: the same change of velocity then needs a smaller force.",
+     "The dummy goes from 14.0 m/s to rest in both cases.",
+     "The dummy has the same mass.",
+     "Without a net force the dummy would not stop."
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-12",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two rescuers pull a 60.0 kg sled on ice with ropes. One pulls with 90.0 N due north, the other with 120 N due east. Friction is negligible. What is the size of the sled's acceleration, in m/s²?",
+   "why": {
+    "correct": "The net force is $\\sqrt{(90.0\\ \\text{N})^2 + (120\\ \\text{N})^2} = 150\\ \\text{N}$, so $a = \\frac{150\\ \\text{N}}{60.0\\ \\text{kg}} = 2.50\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hyp",
+       "args": [
+        90,
+        120
+       ]
+      },
+      60.0
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        210,
+        60
+       ]
+      },
+      "why": "The forces are at right angles, so their sizes do not simply add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-13",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lift rope pulls a 52.0 kg skier across level snow with 110 N, at 25.0° above the horizontal. The snow and the air hold the skier back with 40.0 N. What is the skier's acceleration, in m/s²?",
+   "why": {
+    "correct": "Along the snow: $\\Sigma F_x = (110\\ \\text{N})\\cos 25.0^\\circ - 40.0\\ \\text{N} = 59.7\\ \\text{N}$, so $a = \\frac{59.7\\ \\text{N}}{52.0\\ \\text{kg}} = 1.15\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          110,
+          {
+           "fn": "cos",
+           "args": [
+            25
+           ]
+          }
+         ]
+        },
+        40.0
+       ]
+      },
+      52.0
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.0448,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          110,
+          40.0
+         ]
+        },
+        52.0
+       ]
+      },
+      "why": "The rope pulls partly upward. Just its horizontal component moves the skier forward."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-14",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The net force on a cart is doubled and its mass is also doubled. Which statements are right? Select all that apply.",
+   "options": [
+    "Its acceleration doubles",
+    "Its acceleration stays the same",
+    "Its velocity stays the same",
+    "Its velocity changes at the same rate as before"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is why heavy trucks need strong engines to keep up with cars.",
+    "options": [
+     "The larger mass cancels the effect of the larger force.",
+     "Right: 2Σ<i>F</i>/(2<i>m</i>) = Σ<i>F</i>/<i>m</i>.",
+     "It still accelerates, so its velocity changes.",
+     "Right: that is what an equal acceleration means."
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-15",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A red blood cell with a mass of 1.0 × 10⁻¹³ kg is pulled by a tiny net force of 2.0 × 10⁻¹² N in a spinning lab device. What is its acceleration, in m/s²?",
+   "why": {
+    "correct": "$a = \\frac{2.0 \\times 10^{-12}\\ \\text{N}}{1.0 \\times 10^{-13}\\ \\text{kg}} = 20\\ \\text{m/s}^2$. A tiny force does a lot to a tiny mass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2e-12,
+      1e-13
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05,
+        1
+       ]
+      },
+      "why": "That is mass divided by force. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-16",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A driver takes the foot off the gas, and the car slows down on a level road. What are the directions of velocity, net force and acceleration?",
+   "options": [
+    "They point forward",
+    "Velocity and net force forward, acceleration backward",
+    "Velocity and acceleration forward, net force backward",
+    "Velocity forward, net force and acceleration backward"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The velocity tells you where the car goes. The net force tells you how that is changing.",
+    "options": [
+     "Then the car would speed up.",
+     "Net force and acceleration point the same way.",
+     "Net force and acceleration point the same way.",
+     "Right: friction and the air push the car backward while it still rolls forward."
+    ]
+   }
+  },
+  {
+   "id": "cph-newtons-second-law-17",
+   "unit": "newtons-laws",
+   "topic": "newtons-second-law",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 1200 kg car speeds up from 10 m/s to 16 m/s in 4.0 s. Complete the statement.",
+   "why": {
+    "correct": "2300 N − 500 N = 1800 N = 1200 kg × 1.5 m/s²."
+   },
+   "specific": {
+    "frame": "Its acceleration is ___, so the net force on it is ___. If the air and the road resist with 500 N, the forward force is ___.",
+    "slots": {
+     "a": {
+      "label": "Acceleration",
+      "options": [
+       "1.5 m/s²",
+       "4.0 m/s²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the final speed over the time. Use the change, 6 m/s."
+      }
+     },
+     "b": {
+      "label": "Net force",
+      "options": [
+       "1800 N",
+       "800 N",
+       "4800 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1200 divided by 1.5. Multiply.",
+       "2": "That goes with 4.0 m/s². The acceleration is 1.5 m/s²."
+      }
+     },
+     "c": {
+      "label": "Forward force",
+      "options": [
+       "2300 N",
+       "1300 N",
+       "1800 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The forward force must beat the resistance, so it is larger than the net force.",
+       "2": "That is the net force, with the resistance already taken off."
+      }
+     }
+    },
+    "model": "Its acceleration is 1.5 m/s², so the net force on it is 1800 N. If the air and the road resist with 500 N, the forward force is 2300 N."
+   }
+  }
+ ]
+}

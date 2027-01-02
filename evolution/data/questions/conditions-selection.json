@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "conditions-selection-s1": {
+   "kind": "quantitative",
+   "title": "Four traits of a shore crab",
+   "text": "A team measured four traits in one population of crabs. For each trait they asked three questions: Do crabs differ? Do the young resemble their parents when all are raised alike? Do crabs with different values leave different numbers of young?",
+   "invented": true,
+   "table": {
+    "caption": "Three questions about four traits (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Do they differ?",
+     "Do young resemble parents?",
+     "Does it change the number of young?"
+    ],
+    "rows": [
+     [
+      "Claw thickness",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Stain from red algae on the shell",
+      "Yes",
+      "No",
+      "Yes"
+     ],
+     [
+      "Number of walking legs",
+      "No, all have 8",
+      "Yes",
+      "Not testable"
+     ],
+     [
+      "Dots on the shell",
+      "Yes",
+      "Yes",
+      "No"
+     ]
+    ]
+   }
+  },
+  "conditions-selection-s2": {
+   "kind": "quantitative",
+   "title": "Hairy and smooth plants",
+   "text": "In a wild tobacco, hairs on the leaves are inherited. Hairs slow down beetles, and they cost material that could go into seeds. Seedlings of both types were planted in a field with beetles and in a field kept free of beetles.",
+   "invented": true,
+   "table": {
+    "caption": "Survival and seeds (invented data for practice)",
+    "cols": [
+     "Field",
+     "Type",
+     "Share that live to flower",
+     "Seeds per plant that flowers"
+    ],
+    "rows": [
+     [
+      "With beetles",
+      "Hairy",
+      "0.60",
+      "400"
+     ],
+     [
+      "With beetles",
+      "Smooth",
+      "0.30",
+      "500"
+     ],
+     [
+      "No beetles",
+      "Hairy",
+      "0.80",
+      "400"
+     ],
+     [
+      "No beetles",
+      "Smooth",
+      "0.80",
+      "500"
+     ]
+    ]
+   }
+  },
+  "conditions-selection-s3": {
+   "kind": "quantitative",
+   "title": "Selection that left no trace",
+   "text": "An oyster bed was hit by a wave of crabs that crush shells. Researchers measured shell thickness before, among the survivors, and in the young that the survivors produced, once the young had reached the same age.",
+   "invented": true,
+   "table": {
+    "caption": "Shell thickness in one oyster bed (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean shell thickness (mm)"
+    ],
+    "rows": [
+     [
+      "Before the crabs",
+      "4.0"
+     ],
+     [
+      "Survivors",
+      "5.2"
+     ],
+     [
+      "Offspring of the survivors, same age",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-conditions-selection-1",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which trait can evolve by natural selection in this population as it is now?",
+   "stimulus": "conditions-selection-s1",
+   "options": [
+    "Red algae stain",
+    "Number of walking legs",
+    "Claw thickness",
+    "Dots on the shell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three conditions: differences, inheritance, and an effect on offspring. All three must hold at once.",
+    "options": [
+     "The young do not inherit it, so any advantage ends with the crab that has it.",
+     "With no differences there is nothing to select.",
+     "Right: it is the one trait with three yes answers.",
+     "Dots do not change how many young a crab leaves."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-2",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can happen over time to the dots on the shell?",
+   "stimulus": "conditions-selection-s1",
+   "options": [
+    "Their frequency can change by selection, because they are inherited",
+    "Their frequency can change by chance, but not by selection for dots",
+    "Their frequency is fixed, because dots have no use",
+    "They will vanish, because useless traits are removed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Evolution needs inherited change. Natural selection is one way to get it.",
+    "options": [
+     "Selection also needs an effect on offspring.",
+     "Right: they are inherited, so their share can wander, and nothing pushes it one way.",
+     "A trait with no use can still become more or less common by chance.",
+     "Selection removes traits that lower the number of offspring. Harmless traits can stay."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-3",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation gives one crab ten walking legs, and this crab outruns predators. Which condition was missing before and is now met?",
+   "stimulus": "conditions-selection-s1",
+   "options": [
+    "Inheritance of the number of legs from the parents",
+    "An environment that rewards a faster crab",
+    "A need for speed that brought the mutation about",
+    "Differences among crabs in the number of legs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Being inherited and being variable are different things.",
+    "options": [
+     "Leg number was already passed on. All crabs simply got the same one.",
+     "Predators were there before.",
+     "The mutation arose by chance.",
+     "Right: before the mutation all crabs had eight."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-4",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Crabs with the red stain leave more young, since gulls overlook them. What would you expect in the next generation if algae grow at the same rate as before?",
+   "stimulus": "conditions-selection-s1",
+   "options": [
+    "A larger share of stained crabs than before",
+    "A smaller share of stained crabs than before",
+    "The same share of stained crabs as before",
+    "Stained crabs alone, since gulls take the others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection happened here, and evolution did not.",
+    "options": [
+     "That would need stained parents to have stained young.",
+     "Nothing lowers the chance of picking up algae.",
+     "Right: the stain comes from the algae, not from the parents.",
+     "The young start clean and pick up algae afresh."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-5",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the fitness of the hairy type with beetles, in seeds per seedling planted?",
+   "stimulus": "conditions-selection-s2",
+   "why": {
+    "correct": "Fitness counts survival and reproduction together: $0.60 \\times 400 = 240$ seeds per seedling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      400
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is for plants that flower. Four in ten never do."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-6",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With beetles, how many times higher is the fitness of the hairy type than that of the smooth type?",
+   "stimulus": "conditions-selection-s2",
+   "why": {
+    "correct": "$\\frac{0.60 \\times 400}{0.30 \\times 500} = \\frac{240}{150} = 1.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        400
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That compares survival alone. Smooth plants that live make more seeds."
+     },
+     {
+      "value": 0.8,
+      "why": "That compares seeds alone. Include survival."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-7",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should happen in the field without beetles?",
+   "stimulus": "conditions-selection-s2",
+   "options": [
+    "The smooth type becomes more common",
+    "The hairy type becomes more common",
+    "The two types stay as they are, since survival is equal",
+    "The hairy type loses its hairs during the season"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No type is best in itself. Fitness belongs to a type in a given place.",
+    "options": [
+     "Right: $0.80 \\times 500 = 400$ beats $0.80 \\times 400 = 320$.",
+     "Hairs bring no gain there and cost seeds.",
+     "Equal survival is not equal fitness. Look at the seeds.",
+     "Plants keep the type they inherited. The shares change."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-8",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the agent of selection that favors hairs?",
+   "stimulus": "conditions-selection-s2",
+   "options": [
+    "The hairs",
+    "The seeds",
+    "The person who planted the field",
+    "The beetles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To find the agent, take it away and see whether the advantage goes too.",
+    "options": [
+     "Hairs are the trait under selection.",
+     "Seeds are how fitness is counted.",
+     "The planter did not choose who would survive.",
+     "Right: hairs raise fitness where beetles feed and lower it where they do not."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-9",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much did the mean thickness of the survivors exceed the mean before the attack, in mm?",
+   "stimulus": "conditions-selection-s3",
+   "why": {
+    "correct": "$5.2 - 4.0 = 1.2$ mm. Crabs crushed the thin shells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5.2,
+      4.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.2,
+        4.0
+       ]
+      },
+      "why": "That is a ratio. The question asks for a difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-10",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the offspring tell you?",
+   "stimulus": "conditions-selection-s3",
+   "options": [
+    "The crabs did not select oysters by shell thickness",
+    "Differences in thickness were not inherited in this bed",
+    "The offspring will thicken once they meet crabs of their own",
+    "The population evolved thinner shells after the attack"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selection works within a generation. Evolution shows in the next one.",
+    "options": [
+     "They did: the survivors were much thicker.",
+     "Right: thick-shelled parents had ordinary young, so the differences probably came from food or place.",
+     "They might or might not. The data do not say.",
+     "The mean came back to 4.0, where it was."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-11",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before you conclude that thickness is not inherited, what else should you check?",
+   "stimulus": "conditions-selection-s3",
+   "options": [
+    "That parents and young grew up with the same food and water",
+    "That the crabs were of the same species in both years",
+    "That the survivors were counted as well as measured",
+    "That the young were older than their parents when measured"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Comparing generations works only if the conditions match.",
+    "options": [
+     "Right: poorer conditions for the young could hide an inherited gain in thickness.",
+     "The crabs explain who survived, not how thick the young are.",
+     "A count would not change the means.",
+     "They were measured at the same age, which is what you want."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-12",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does fitness mean in evolution?",
+   "options": [
+    "The strength and speed of an individual in its prime",
+    "The length of time for which an individual lives",
+    "The number of offspring contributed to the next generation",
+    "The health of an individual as a doctor would judge it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fitness is counted in offspring.",
+    "options": [
+     "A strong animal with no young has a fitness of zero.",
+     "Living longer matters just as far as it leads to more offspring.",
+     "Right: compared with others in the same population.",
+     "Health can help. It is not what is counted."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-13",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Bacteria mutate so that they can resist the drug.\" What is wrong?",
+   "options": [
+    "Bacteria do not mutate once a drug is present",
+    "Mutations arise whether or not they would help",
+    "Resistance is learned and then taught to other cells",
+    "Drugs turn harmful mutations into helpful ones by editing them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mutation is random with respect to need. Selection is not random at all.",
+    "options": [
+     "They do mutate, with or without the drug.",
+     "Right: a few cells may already carry a resistance mutation before the drug is added.",
+     "Cells do not learn or teach. Resistance is in the DNA.",
+     "A drug changes which cells survive, not what a mutation says."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-14",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about chance in evolution is right?",
+   "options": [
+    "Selection is random, and mutation follows the needs of the organism",
+    "Both are random, so complex features come about by luck alone",
+    "Neither is random, because evolution aims at better designs",
+    "Mutation is random with respect to benefit, and selection is not random"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Selection sorts chance variation in a way that is anything but chance.",
+    "options": [
+     "That is backward on both counts.",
+     "Selection keeps what works and builds on it, step by step.",
+     "Evolution has no aim.",
+     "Right: which variant arises is a matter of luck. Which variant spreads depends on its effect."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-15",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cases are natural selection? Select all that apply.",
+   "options": [
+    "Stickleback fish with long spines are swallowed less often and leave more young with long spines",
+    "A landslide buries half of a toad population, whatever their traits",
+    "Skin darkens in people who work in the sun",
+    "Fruit bats in a zoo are paired by a keeper who prefers calm bats"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Run through the three conditions for each case, and ask who does the choosing.",
+    "options": [
+     "Right: differences, inheritance and an effect on offspring are all present.",
+     "Not this one: survival had nothing to do with an inherited trait.",
+     "Not this one: it is a change within one life.",
+     "Not this one: a person chooses the parents, so it is artificial selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-16",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a snail, the yellow type leaves 6.0 young on average and the pink type leaves 4.5. A population starts with 100 yellow and 300 pink snails. Each snail breeds true. What percent of the young are yellow?",
+   "why": {
+    "correct": "Yellow: $100 \\times 6.0 = 600$ young. Pink: $300 \\times 4.5 = 1{,}350$. $\\frac{600}{1950} = 31\\%$, up from 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          6.0
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            100,
+            6.0
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            300,
+            4.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          6.0,
+          10.5
+         ]
+        }
+       ]
+      },
+      "why": "You left out that there are three times as many pink parents."
+     },
+     {
+      "value": 25,
+      "why": "That is the share among the parents. The yellow type leaves more young each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-conditions-selection-17",
+   "unit": "natural-selection",
+   "topic": "conditions-selection",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the logic of natural selection together.",
+   "why": {
+    "correct": "When the three conditions hold, evolution follows. It is a matter of arithmetic."
+   },
+   "specific": {
+    "frame": "If individuals ___, and the differences are ___, and they affect ___, then the population evolves.",
+    "slots": {
+     "a": {
+      "label": "First condition",
+      "options": [
+       "differ in a trait",
+       "try to improve"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Effort does not enter into it."
+      }
+     },
+     "b": {
+      "label": "Second condition",
+      "options": [
+       "heritable",
+       "useful in old age"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A trait helps to spread its alleles through offspring."
+      }
+     },
+     "c": {
+      "label": "Third condition",
+      "options": [
+       "the number of offspring",
+       "the survival of the species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Selection acts through individuals and their offspring, not for the good of the species."
+      }
+     }
+    },
+    "model": "If individuals differ in a trait, and the differences are heritable, and they affect the number of offspring, then the population evolves."
+   }
+  }
+ ]
+}

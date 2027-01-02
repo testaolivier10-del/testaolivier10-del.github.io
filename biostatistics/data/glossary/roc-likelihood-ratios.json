@@ -1,0 +1,23 @@
+{
+ "roc-curve": {
+  "def": "A graph of sensitivity (up) against the false positive rate (across), with one point for each possible cutoff of a test."
+ },
+ "area-under-roc": {
+  "def": "The area below the ROC curve, called AUC. It is the chance that a random person with the condition scores higher than a random person without it. A useless test has 0.5 and a perfect one 1."
+ },
+ "youden-index": {
+  "def": "Sensitivity + specificity − 1 at a cutoff. The cutoff with the largest value gives the point furthest above the diagonal."
+ },
+ "positive-likelihood-ratio": {
+  "def": "How many times as common a positive test is in people with the condition as in people without it: sensitivity/(1 − specificity)."
+ },
+ "negative-likelihood-ratio": {
+  "def": "How many times as common a negative test is in people with the condition as in people without it: (1 − sensitivity)/specificity. A small value is good."
+ },
+ "pretest-probability": {
+  "def": "The chance that a person has the condition before the test result is known. In a screening program it is the prevalence."
+ },
+ "post-test-probability": {
+  "def": "The chance that a person has the condition once the test result is known."
+ }
+}

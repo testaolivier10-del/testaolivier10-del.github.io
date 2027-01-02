@@ -1,0 +1,47 @@
+<p>How steep is a polar curve at one of its points? It is tempting to answer: $\frac{dr}{d\theta}$. A circle around the pole shows at once that this is wrong. On $r = 5$ the distance never changes, so $\frac{dr}{d\theta} = 0$. But the tangent of a circle turns all the time. We need the slope in the plane, and that is still $\frac{dy}{dx}$.</p>
+
+<h2>The angle as the parameter</h2>
+<p>You have already done the work. For $r = f(\theta)$ write</p>
+<p>$$x = f(\theta)\cos\theta, \qquad y = f(\theta)\sin\theta.$$</p>
+<p>These are parametric equations with the parameter $\theta$. So the slope is the quotient of the two derivatives. Both are products, so use the product rule, with $r' = \frac{dr}{d\theta}$:</p>
+<p>$$\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta} = \frac{r'\sin\theta + r\cos\theta}{r'\cos\theta - r\sin\theta}$$</p>
+<p>You can keep this formula in mind, or build it each time in two lines. For a circle, $r' = 0$, and it gives $-\frac{\cos\theta}{\sin\theta}$. That is the negative reciprocal of the slope $\tan\theta$ of the ray, so the tangent is perpendicular to the radius. That is what you know from geometry.</p>
+<div class="worked">
+<p><b>Worked problem: a tangent line.</b> Find the tangent to $r = 3 - \sin\theta$ at $\theta = \pi$.</p>
+<p><b>1. Values:</b> $r = 3$ and $r' = -\cos\pi = 1$.</p>
+<p><b>2. Point:</b> $x = 3\cos\pi = -3$, $y = 0$.</p>
+<p><b>3. Rates:</b> $\frac{dy}{d\theta} = 1 \cdot 0 + 3 \cdot (-1) = -3$ and $\frac{dx}{d\theta} = 1 \cdot (-1) - 3 \cdot 0 = -1$.</p>
+<p><b>4. Slope and line:</b> $\frac{-3}{-1} = 3$, so $y = 3(x + 3)$.</p>
+</div>
+
+<h2>Highest, lowest, farthest right</h2>
+<p>For a horizontal tangent, solve $\frac{dy}{d\theta} = 0$ and check that $\frac{dx}{d\theta} \ne 0$. For a vertical one it is the other way around. It is often quicker to simplify $x$ and $y$ before you differentiate.</p>
+<figure id="fig-oval" data-fig="polar-tangents-oval"><figcaption>Blue: horizontal and vertical tangents. Orange: the tangent at θ = π/2.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the farthest left point of a cardioid.</b> The curve $r = 1 + \cos\theta$ reaches a little to the left of the pole. How far?</p>
+<p><b>1. Write $x$:</b> $x = \cos\theta + \cos^2\theta$.</p>
+<p><b>2. Differentiate:</b> $\frac{dx}{d\theta} = -\sin\theta - 2\cos\theta\sin\theta = -\sin\theta\,(1 + 2\cos\theta)$.</p>
+<p><b>3. Zeros:</b> $\sin\theta = 0$ at $0$ and $\pi$. $\cos\theta = -\frac{1}{2}$ at $\frac{2\pi}{3}$ and $\frac{4\pi}{3}$.</p>
+<p><b>4. Compare:</b> $x = 2$ at $\theta = 0$, $x = 0$ at $\theta = \pi$, and $x = -\frac{1}{2} + \frac{1}{4} = -\frac{1}{4}$ at the other two. So the curve reaches $\frac{1}{4}$ to the left.</p>
+<p><b>5. What about $\theta = \pi$?</b> There $\frac{dy}{d\theta}$ is 0 too. This is the sharp point at the pole. A limit shows that the tangent there is horizontal.</p>
+</div>
+
+<h2>Tangents at the pole</h2>
+<p>At the pole the formula becomes very short. If $r = 0$ and $r' \ne 0$ at $\theta = \alpha$, then</p>
+<p>$$\frac{dy}{dx} = \frac{r'\sin\alpha}{r'\cos\alpha} = \tan\alpha.$$</p>
+<p>That is the slope of the ray $\theta = \alpha$ itself. So the curve enters the pole along this line. (If $\cos\alpha = 0$, the tangent is vertical.) To find all tangents at the pole, solve $f(\theta) = 0$. For a rose these lines separate the petals, and they are a great help when you draw.</p>
+<figure id="fig-pole" data-fig="polar-tangents-pole"><figcaption>Left: the zeros of cos 3θ give three lines, and the petals nestle between them. Right: the angle ψ tells how the curve cuts the ray.</figcaption></figure>
+
+<h2>How does the curve cut the ray?</h2>
+<p>Sometimes the slope is not what you want to know, but the angle $\psi$ between the ray from the pole and the tangent. In a tiny turn $d\theta$ the point moves outward by $dr$ and sideways by the arc $r\,d\theta$. So</p>
+<p>$$\tan\psi = \frac{r\,d\theta}{dr} = \frac{r}{r'}.$$</p>
+<p>If $r' = 0$, then $\psi = \frac{\pi}{2}$: the curve is perpendicular to the ray. That happens where $r$ has a largest or smallest value (other than 0). For $r = e^{a\theta}$ you get $\tan\psi = \frac{1}{a}$, the same angle everywhere. This property gave the curve its name, equiangular spiral.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking $\frac{dr}{d\theta}$ for the slope.</b> It tells you about the distance only.</li>
+<li><b>Forgetting the product rule.</b> $r$ is not a constant. The derivative of $r\cos\theta$ has two parts.</li>
+<li><b>Looking for the highest point at $\frac{\pi}{2}$.</b> That is the point straight above the pole. It is the highest one only by luck or by symmetry.</li>
+<li><b>Counting a line twice.</b> $\theta = \alpha$ and $\theta = \alpha + \pi$ are the same line.</li>
+<li><b>Stopping at zero over zero.</b> If both rates are 0, take a limit.</li>
+</ul>

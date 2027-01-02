@@ -555,6 +555,32 @@
    "why": {
     "correct": "$y' = \\frac{2(x + 2) - (2x - 1)}{(x + 2)^2} = \\frac{5}{(x + 2)^2}$; at $x = 0$, $\\frac{5}{4}$."
    }
+  },
+  {
+   "id": "calc-quotient-rule-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "quotient-rule",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$h(x) = \\frac{f(x)}{g(x)}$ with $f(2) = 6$, $f'(2) = -1$, $g(2) = 3$ and $h'(2) = -3$. Find $g'(2)$.",
+   "numeric": {
+    "answer": 4,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "Check the sign: $-27 + 3 = -6g'(2)$, so $-24 = -6g'(2)$."
+     },
+     {
+      "value": 1,
+      "why": "Square the bottom: $g(2)^2 = 9$, not 3."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$h'(2) = \\frac{f'(2)g(2) - f(2)g'(2)}{g(2)^2}$, so $-3 = \\frac{-3 - 6g'(2)}{9}$. Then $-27 = -3 - 6g'(2)$ and $g'(2) = 4$."
+   }
   }
  ]
 }

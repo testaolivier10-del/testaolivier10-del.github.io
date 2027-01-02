@@ -1,0 +1,181 @@
+{
+ "id": "frq-diabetes-metabolism-two-patients",
+ "type": "problem",
+ "points": 9,
+ "title": "Two patients with high glucose",
+ "units": [
+  "metabolic-integration"
+ ],
+ "topics": [
+  "diabetes-metabolism",
+  "hormonal-control",
+  "fed-fasted-states"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two people in the emergency room",
+  "invented": true,
+  "text": "Two adults arrive on the same day with thirst and high blood glucose. C-peptide is cut from the precursor of insulin and shows how much insulin the pancreas releases.",
+  "table": {
+   "caption": "Blood results (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Patient 1",
+    "Patient 2",
+    "Usual range"
+   ],
+   "rows": [
+    [
+     "Glucose (mM)",
+     "25",
+     "24",
+     "4 to 8"
+    ],
+    [
+     "C-peptide (nM)",
+     "0.03",
+     "1.4",
+     "0.3 to 1.3"
+    ],
+    [
+     "β-hydroxybutyrate (mM)",
+     "8.0",
+     "0.4",
+     "below 0.6"
+    ],
+    [
+     "HCO<sub>3</sub><sup>−</sup> (mM)",
+     "8.0",
+     "24",
+     "22 to 28"
+    ],
+    [
+     "Partial pressure of CO<sub>2</sub> (mmHg)",
+     "24",
+     "40",
+     "35 to 45"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the blood pH of each patient with pH = 6.1 + log([HCO<sub>3</sub><sup>−</sup>]/(0.03 × P<sub>CO2</sub>)).",
+   "rubric": [
+    {
+     "point": "Patient 1: 6.1 + log(8.0/0.72) = 7.15.",
+     "accept": [
+      "7.1 to 7.2"
+     ]
+    },
+    {
+     "point": "Patient 2: 6.1 + log(24/1.2) = 7.40.",
+     "accept": [
+      "7.40"
+     ]
+    }
+   ],
+   "sample": "Patient 1: $6.1 + \\log \\frac{8.0}{0.72} = 6.1 + 1.05 = 7.15$. Patient 2: $6.1 + \\log \\frac{24}{1.2} = 6.1 + 1.30 = 7.40$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "bicarbonatePh",
+      "args": [
+       8,
+       24
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "bicarbonatePh",
+        "args": [
+         8,
+         40
+        ]
+       },
+       "why": "Use the carbon dioxide of patient 1, 24 mmHg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which type of diabetes does each patient most likely have? Use C-peptide.",
+   "rubric": [
+    {
+     "point": "Patient 1: type 1, since almost no insulin is being released.",
+     "accept": [
+      "C-peptide 0.03 nM"
+     ]
+    },
+    {
+     "point": "Patient 2: type 2, since insulin is released, but the tissues respond weakly.",
+     "accept": [
+      "C-peptide is at or above the usual range"
+     ]
+    }
+   ],
+   "sample": "Patient 1 most likely has type 1 diabetes: C-peptide is close to zero, so the beta cells release almost no insulin. Patient 2 most likely has type 2: the pancreas releases insulin, and glucose is still high, so the tissues respond weakly."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Both have the same glucose. Explain, step by step, why only patient 1 has high ketone bodies.",
+   "rubric": [
+    {
+     "point": "Little insulin is enough to hold back lipolysis. Patient 2 has it and patient 1 does not.",
+     "accept": [
+      "lipolysis is not held back in patient 1"
+     ]
+    },
+    {
+     "point": "In patient 1 fatty acids flood the liver.",
+     "accept": [
+      "free fatty acids rise"
+     ]
+    },
+    {
+     "point": "Low malonyl-CoA lets them into the mitochondria, where acetyl-CoA is turned into ketone bodies.",
+     "accept": [
+      "the carnitine shuttle is open"
+     ]
+    }
+   ],
+   "sample": "Holding back lipolysis takes only a little insulin. Patient 2 has enough for that. Patient 1 has almost none, so adipose tissue pours out fatty acids. In the liver, acetyl-CoA carboxylase is off and malonyl-CoA is low, so the carnitine shuttle is open. Beta oxidation makes more acetyl-CoA than the cycle can use, and the liver turns it into ketone bodies."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A sulfonylurea closes the K<sub>ATP</sub> channel of beta cells. Would it help each patient? Explain.",
+   "rubric": [
+    {
+     "point": "Patient 1: no, because there are hardly any beta cells to respond.",
+     "accept": [
+      "no insulin to release"
+     ]
+    },
+    {
+     "point": "Patient 2: it can, because the beta cells still work and release more insulin when the channel closes.",
+     "accept": [
+      "more insulin overcomes part of the resistance"
+     ]
+    }
+   ],
+   "sample": "It would not help patient 1, whose beta cells are nearly gone. Patient 2 still has working beta cells. Closing the channel lets Ca<sup>2+</sup> in and more insulin out, which can overcome part of the resistance."
+  }
+ ]
+}

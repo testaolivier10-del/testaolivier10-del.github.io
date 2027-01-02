@@ -1,0 +1,76 @@
+{
+ "topic": "power-series",
+ "hook": "A polynomial is the friendliest function there is. You can add, multiply and differentiate it in your head. What if we let a polynomial go on forever? Then almost each function of this course can be written like one. The price is a new question: for which x does it have a sum?",
+ "prereq": [
+  {
+   "q": "When does $\\sum r^n$ converge?",
+   "options": [
+    "For $|r| \\lt 1$",
+    "For $r \\lt 1$",
+    "For $|r| \\le 1$"
+   ],
+   "correct": 0,
+   "why": "The powers have to shrink to 0.",
+   "review": "geometric-series"
+  },
+  {
+   "q": "What does \"converges absolutely\" mean?",
+   "options": [
+    "The sizes of the terms have a finite sum",
+    "The sum is positive",
+    "The terms have no signs"
+   ],
+   "correct": 0,
+   "why": "Take each term without its sign and test that series.",
+   "review": "absolute-conditional"
+  }
+ ],
+ "figure": {
+  "figure": "power-series-partial",
+  "caption": "Each partial sum is a polynomial. Between −2 and 2 they settle at the green curve."
+ },
+ "chain": [
+  {
+   "cause": "Choose a number for x",
+   "effect": "the power series becomes a series of numbers"
+  },
+  {
+   "cause": "Put x at the center",
+   "effect": "all terms after the first are 0: it converges"
+  },
+  {
+   "cause": "Move away from the center",
+   "effect": "the powers grow, and convergence gets harder"
+  },
+  {
+   "cause": "It converges at one point",
+   "effect": "it converges absolutely at all closer ones"
+  },
+  {
+   "cause": "It diverges at one point",
+   "effect": "it diverges at all points that are farther away"
+  }
+ ],
+ "ideas": [
+  "A power series: $\\sum_{n=0}^\\infty c_n(x - a)^n = c_0 + c_1(x - a) + c_2(x - a)^2 + \\dots$",
+  "The numbers $c_n$ are fixed. $x$ is the variable.",
+  "At the center $x = a$ the sum is $c_0$.",
+  "Partial sums are polynomials.",
+  "What counts is the distance of $x$ from the center."
+ ],
+ "misconception": {
+  "wrong": "A power series either converges or diverges.",
+  "right": "It depends on $x$. The same series can converge at $x = 1$ and diverge at $x = 3$. So the question is always: for which $x$?"
+ },
+ "check": [
+  "ccl-power-series-13",
+  "ccl-power-series-1",
+  "ccl-power-series-2",
+  "ccl-power-series-4",
+  "ccl-power-series-5",
+  "ccl-power-series-9",
+  "ccl-power-series-12",
+  "ccl-power-series-15"
+ ],
+ "summary": "A power series is a polynomial that goes on forever, with powers of x − a. For each x it is a series of numbers. It always converges at the center a. If it converges at some point, it converges absolutely at each point closer to the center. If it diverges at a point, it diverges at each point farther away."
+}

@@ -1,0 +1,53 @@
+<p>An antiderivative comes with an unknown constant. In a real problem you usually know a little more: how much water was in the tank at noon, or where the car stood when the light turned green. That one fact turns the family of answers into a single one.</p>
+
+<h2>A derivative and one value</h2>
+<p>An <b>initial value problem</b> consists of a derivative and a known value of the function. The known value is the <b>initial condition</b>. The name comes from problems where it belongs to the start, but any input will do.</p>
+<div class="worked">
+<p><b>Worked problem: find the function.</b> Solve $\frac{dy}{dx} = 4x - \sin x$ with $y(0) = 7$.</p>
+<p><b>1. Family:</b> $y = 2x^2 + \cos x + C$.</p>
+<p><b>2. Condition:</b> at 0 this is $0 + 1 + C = 7$, so $C = 6$.</p>
+<p><b>3. Answer:</b> $y = 2x^2 + \cos x + 6$.</p>
+<p><b>4. Check both parts:</b> the derivative is $4x - \sin x$, and $y(0) = 1 + 6 = 7$.</p>
+</div>
+<p>Notice that $C$ is 6 and not 7. The cosine already contributes 1 at the start.</p>
+<p>In a picture, the derivative gives you a whole stack of parallel curves. The condition is a point, and just one curve of the stack passes through it.</p>
+
+<h2>From acceleration to position</h2>
+<p>For motion along a line you have $v = s'$ and $a = v'$. Going backward takes two steps, and each step brings its own constant. So you need two known values, usually the velocity and the position at the start.</p>
+<table class="compare">
+<thead><tr><th>Step</th><th>You find</th><th>You need to know</th></tr></thead>
+<tbody>
+<tr><th>from $a(t)$</th><td>$v(t)$ with a constant $C$</td><td>the velocity at one time</td></tr>
+<tr><th>from $v(t)$</th><td>$s(t)$ with a constant $D$</td><td>the position at one time</td></tr>
+</tbody>
+</table>
+<p>Find the first constant before you start the second step. If you carry it along unsolved, it turns into the term $Ct$, and that is easy to lose.</p>
+<p>The simplest case is <b>motion with constant acceleration</b>. With start velocity $v_0$ and start position $s_0$ the two steps give</p>
+<p>$$v(t) = v_0 + at \qquad s(t) = s_0 + v_0t + \frac{1}{2}at^2$$</p>
+<p>You may have met these formulas in a physics class. Now you see where the $\frac{1}{2}$ comes from. They hold for a constant acceleration and for no other kind.</p>
+
+<h2>Free fall</h2>
+<p>Near the ground gravity gives each falling body the same acceleration, about 9.8 meters per second squared, or 32 feet per second squared, if you ignore the air. This is called <b>free fall</b>. We take up as positive, so $a = -9.8$. The rule also holds on the way up. A stone that you throw into the air is in free fall from the moment it leaves your hand.</p>
+<div class="worked">
+<p><b>Worked problem: a stone from a bridge.</b> You throw a stone straight up from a bridge, 14.7 m above the river, at 9.8 m/s. How high does it go, and when does it hit the water?</p>
+<p><b>1. Known:</b> $a = -9.8$, $v(0) = 9.8$, $s(0) = 14.7$.</p>
+<p><b>2. Velocity:</b> $v(t) = -9.8t + 9.8$.</p>
+<p><b>3. Height:</b> $s(t) = -4.9t^2 + 9.8t + 14.7$.</p>
+<p><b>4. Highest point:</b> $v(t) = 0$ at $t = 1$, and $s(1) = -4.9 + 9.8 + 14.7 = 19.6$ m above the river.</p>
+<p><b>5. Water:</b> $s(t) = 0$. Divide by −4.9: $t^2 - 2t - 3 = (t - 3)(t + 1) = 0$. The stone hits the water after 3 seconds. The solution −1 lies before the throw.</p>
+</div>
+<figure id="fig-stone" data-fig="initial-value-motion-stone"><figcaption>At 1 second the velocity is 0 and the height is greatest. The acceleration does not care.</figcaption></figure>
+<p>How good is it to ignore the air? For a stone that falls a few seconds, quite good. For a feather or a parachute, not at all. Then the acceleration depends on the velocity, and you need the methods of a later chapter.</p>
+
+<h2>When the acceleration changes</h2>
+<p>The two steps work for any acceleration that you can integrate. Just do not use the formulas for the constant case. For $a(t) = 12t$ with $v(0) = 5$, the velocity is $6t^2 + 5$, and the position is $2t^3 + 5t + s_0$.</p>
+<p>The same thinking works outside of motion. A rate of flow and a starting amount give the amount at any time. A marginal cost and a fixed cost give the total cost.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the constant until the end.</b> Write $+ C$ in the same line as the antiderivative.</li>
+<li><b>Setting $C$ equal to the given value.</b> Put the input into the whole formula first.</li>
+<li><b>Mixing directions.</b> If up is positive, a downward velocity is negative, and so is gravity.</li>
+<li><b>Reading "dropped" as "at rest"</b> when the thing that lets go is moving.</li>
+<li><b>Using $s = \frac{1}{2}at^2$</b> with a start velocity that is not 0, or with an acceleration that changes.</li>
+</ul>

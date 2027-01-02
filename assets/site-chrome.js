@@ -143,6 +143,22 @@
     { key: 'apmicro', short: 'Microeconomics', dir: 'microeconomics' },
     { key: 'aphug', short: 'Human Geography', dir: 'human-geography' },
     { key: 'genetics', short: 'Genetics', dir: 'genetics' },
+    { key: 'biochemistry', short: 'Biochem', dir: 'biochemistry' },
+    { key: 'microbiology', short: 'Micro', dir: 'microbiology' },
+    { key: 'cellbiology', short: 'Cell Biology', dir: 'cellbiology' },
+    { key: 'generalchemistry', short: 'Gen Chem', dir: 'generalchemistry' },
+    { key: 'collegephysics', short: 'College Physics', dir: 'collegephysics' },
+    { key: 'evolution', short: 'Evolution', dir: 'evolution' },
+    { key: 'generalbiology', short: 'Gen Bio', dir: 'generalbiology' },
+    { key: 'biostatistics', short: 'Biostats', dir: 'biostatistics' },
+    { key: 'humanphysiology', short: 'Physiology', dir: 'humanphysiology' },
+    { key: 'ecology', short: 'Ecology', dir: 'ecology' },
+    { key: 'immunology', short: 'Immunology', dir: 'immunology' },
+    { key: 'collegecalculus', short: 'Calculus', dir: 'collegecalculus' },
+    { key: 'intropsychology', short: 'Intro Psych', dir: 'intropsychology' },
+    { key: 'sociology', short: 'Sociology', dir: 'sociology' },
+    { key: 'developmentalpsychology', short: 'Dev Psych', dir: 'developmentalpsychology' },
+    { key: 'nutrition', short: 'Nutrition', dir: 'nutrition' },
   ];
   // courses:end
   var COURSE_SHORT = {};
@@ -176,62 +192,16 @@
         var box = document.querySelector('input[type="search"], input[name="q"]');
         if(box){ box.focus(); if(box.select) box.select(); return; }
       }
-      openSearchOverlay(courseKey);
+      /* The search page itself, as the header's Search link does. Never in an
+         iframe: levlprep.com sends frame-ancestors 'none', so a framed copy
+         is refused by the browser (fixed 2026-12-25). */
+      location.href = searchUrl(courseKey);
     });
   }
 
-  /* "/" opens search over the page instead of leaving it, so a student in a
-     lesson keeps their place and the course chrome (audit 2026-10). The
-     overlay is the search page itself in embed mode (search.html?embed=1),
-     so there is one search, not two; a result opens in this window. A modal
-     dialog: the page behind is inert, Esc or the close button returns focus
-     to where it was. */
-  var overlayState = null;
-  function openSearchOverlay(courseKey){
-    if(overlayState) return;
-    var back = document.activeElement;
-    var wrap = document.createElement('div');
-    wrap.className = 'lso';
-    wrap.innerHTML =
-      '<div class="lso-scrim"></div>' +
-      '<div class="lso-panel" role="dialog" aria-modal="true" aria-label="Search">' +
-        '<div class="lso-bar"><b>Search</b>' +
-          '<a href="' + searchUrl(courseKey) + '">Open the search page</a>' +
-          '<button type="button" class="lso-close" aria-label="Close search">Esc</button></div>' +
-        '<iframe title="Search" src="/search.html?embed=1' + (courseKey ? '&course=' + encodeURIComponent(urlCourse(courseKey)) : '') + '"></iframe>' +
-      '</div>';
-    var hidden = [];
-    Array.prototype.forEach.call(document.body.children, function(el){
-      if(el.tagName === 'SCRIPT' || el.hasAttribute('inert')) return;
-      el.setAttribute('inert', ''); hidden.push(el);
-    });
-    document.body.appendChild(wrap);
-    document.documentElement.classList.add('lso-open');
-    var frame = wrap.querySelector('iframe');
-    frame.addEventListener('load', function(){
-      try{ var b = frame.contentDocument.getElementById('ssQ'); if(b) b.focus(); else frame.focus(); }catch(e){ frame.focus(); }
-    });
-    function close(){
-      if(!overlayState) return;
-      hidden.forEach(function(el){ el.removeAttribute('inert'); });
-      wrap.remove();
-      document.documentElement.classList.remove('lso-open');
-      window.removeEventListener('message', onMsg);
-      document.removeEventListener('keydown', onKey, true);
-      overlayState = null;
-      if(back && back.focus) back.focus();
-    }
-    function onMsg(e){ if(e.origin === location.origin && e.data && e.data.levl === 'close-search') close(); }
-    function onKey(e){ if(e.key === 'Escape'){ e.preventDefault(); close(); } }
-    window.addEventListener('message', onMsg);
-    document.addEventListener('keydown', onKey, true);
-    wrap.querySelector('.lso-scrim').addEventListener('click', close);
-    wrap.querySelector('.lso-close').addEventListener('click', close);
-    overlayState = { close: close };
-  }
   /* Not window.LevlSearch: that name is the search engine (assets/site-search.js),
      which A&P search loads only when the name is free (audit 2026-10, fix 6). */
-  window.LevlSearchChrome = { url: searchUrl, wireKey: wireSearchKey, icon: SEARCH_ICON, open: function(k){ openSearchOverlay(k || ''); } };
+  window.LevlSearchChrome = { url: searchUrl, wireKey: wireSearchKey, icon: SEARCH_ICON };
 
   /* Where each course would send a returning student. Each course home works
      this out for its own "Continue" button and leaves it here, under
@@ -1128,7 +1098,7 @@
   /* Teacher classes (docs/teacher-classes.md): on a course page (AP®, NREMT, ochem, A&P), for someone
      signed in, fetch the student's side of classes. It does nothing for a
      student in no class of this course beyond one cached read. */
-  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|genetics|nremt|ochem|anatomy-physiology)\//;
+  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|genetics|nutrition|developmentalpsychology|sociology|intropsychology|collegecalculus|generalbiology|immunology|biostatistics|humanphysiology|ecology|evolution|collegephysics|generalchemistry|cellbiology|microbiology|biochemistry|nremt|ochem|anatomy-physiology)\//;
   function classBoot(){
     if(!CLASS_DIRS.test(location.pathname)) return;
     var signedIn = false;

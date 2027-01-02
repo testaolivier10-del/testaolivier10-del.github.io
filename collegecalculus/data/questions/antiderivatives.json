@@ -1,0 +1,605 @@
+{
+ "stimuli": {
+  "antiderivatives-s1": {
+   "kind": "visual",
+   "title": "Which one is an antiderivative?",
+   "text": "The line at the top is $f(x) = 2 - x$ for $0 \\le x \\le 4$. The small graphs $P$, $Q$, $R$ and $S$ are drawn over the same interval.",
+   "invented": true,
+   "figure": "antiderivatives-match"
+  },
+  "antiderivatives-s2": {
+   "kind": "quantitative",
+   "title": "A table read backward",
+   "text": "Each row gives a function and its derivative. You can check them with the product rule or the chain rule. Now use the rows from right to left.",
+   "source": "Computed with the rules of differentiation",
+   "table": {
+    "caption": "A table read backward",
+    "cols": [
+     "Function",
+     "Its derivative"
+    ],
+    "rows": [
+     [
+      "$x\\ln x - x$",
+      "$\\ln x$"
+     ],
+     [
+      "$(x - 1)e^x$",
+      "$xe^x$"
+     ],
+     [
+      "$(x^2 + 1)^5$",
+      "$10x(x^2 + 1)^4$"
+     ],
+     [
+      "$\\ln(x^2 + 1)$",
+      "$\\frac{2x}{x^2 + 1}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-antiderivatives-1",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which graphs show an antiderivative of $f$? Select all that apply.",
+   "stimulus": "antiderivatives-s1",
+   "options": [
+    "$P$",
+    "$Q$",
+    "$R$",
+    "$S$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The height of $f$ has to be the slope of the graph you choose.",
+    "options": [
+     "Right: it rises until 2, where $f$ is positive, and falls after that.",
+     "It falls first. Its slope is $x - 2$, which is $-f(x)$.",
+     "Right: the same curve as $P$, one unit higher, so it has the same slopes.",
+     "That is a line with one fixed slope, and the values of $f$ change."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-2",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$F$ is the antiderivative of $f$ with $F(0) = 3$. Find $F(x)$.",
+   "stimulus": "antiderivatives-s1",
+   "why": {
+    "correct": "Each antiderivative has the form $2x - \\frac{x^2}{2} + C$. At 0 this is $C$, so $C = 3$."
+   },
+   "expr": {
+    "answer": "2x-x^2/2+3",
+    "lhs": "F(x) =",
+    "mistakes": [
+     {
+      "expr": "2x-x^2/2",
+      "why": "This one has $F(0) = 0$. Add the constant that gives 3."
+     },
+     {
+      "expr": "2x-x^2+3",
+      "why": "The derivative of $x^2$ is $2x$, so you need $\\frac{x^2}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-3",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For each antiderivative $F$ of $f$ the difference $F(2) - F(0)$ is the same. How large is it?",
+   "stimulus": "antiderivatives-s1",
+   "why": {
+    "correct": "$F(2) - F(0) = (4 - 2 + C) - C = 2$. The constant cancels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          2
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Subtract $\\frac{2^2}{2} = 2$ as well."
+     },
+     {
+      "value": 0,
+      "why": "That is $F(4) - F(0)$. The graph is back at its first height at 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-4",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is an antiderivative of $f$ steepest on $[0, 4]$?",
+   "stimulus": "antiderivatives-s1",
+   "options": [
+    "At 2, where $f$ is 0",
+    "At each point equally",
+    "At its highest point",
+    "At the two ends, 0 and 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Slope of $F$ means height of $f$. Look for the points of $f$ farthest from the axis.",
+    "options": [
+     "There the antiderivative is level.",
+     "That would need a constant $f$.",
+     "The slope is 0 at the top.",
+     "Right: there $f$ is 2 and −2, the largest sizes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-5",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int \\ln x\\,dx$. Include $+ C$.",
+   "stimulus": "antiderivatives-s2",
+   "why": {
+    "correct": "The first row says that the derivative of $x\\ln x - x$ is $\\ln x$. So it is an antiderivative, and all others differ by a constant."
+   },
+   "expr": {
+    "answer": "x*ln(x)-x",
+    "lhs": "\\int \\ln x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "1/x",
+      "why": "That is the derivative of $\\ln x$. Go the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-6",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int x(x^2 + 1)^4\\,dx$. Include $+ C$.",
+   "stimulus": "antiderivatives-s2",
+   "why": {
+    "correct": "The third row has the factor 10 too many. Divide by it: $\\frac{(x^2 + 1)^5}{10} + C$."
+   },
+   "expr": {
+    "answer": "(x^2+1)^5/10",
+    "lhs": "\\int x(x^2 + 1)^4\\,dx =",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "(x^2+1)^5",
+      "why": "Its derivative is $10x(x^2 + 1)^4$. Divide by 10."
+     },
+     {
+      "expr": "x^2*(x^2+1)^5/10",
+      "why": "There is no product rule backward. Compare with the third row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-7",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\left(3xe^x - \\frac{x}{x^2 + 1}\\right)dx$. Include $+ C$.",
+   "stimulus": "antiderivatives-s2",
+   "why": {
+    "correct": "Go term by term. $3xe^x$ comes from $3(x - 1)e^x$. The second term is half of the last row: $\\frac{1}{2}\\ln(x^2 + 1)$."
+   },
+   "expr": {
+    "answer": "3(x-1)e^x-ln(x^2+1)/2",
+    "lhs": "F(x) =",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "3(x-1)e^x-ln(x^2+1)",
+      "why": "The derivative of $\\ln(x^2 + 1)$ has $2x$ on top. Take half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-8",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the table tell you about $\\int x\\ln x\\,dx$?",
+   "stimulus": "antiderivatives-s2",
+   "options": [
+    "It is $\\frac{x^2}{2}(x\\ln x - x) + C$",
+    "Nothing directly: no row has this derivative",
+    "It is $x(x\\ln x - x) + C$",
+    "It does not exist"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sums and constant factors can be taken apart. Products cannot.",
+    "options": [
+     "That multiplies two antiderivatives. Differentiate it and you do not get $x\\ln x$.",
+     "Right: a product needs its own search. A method for it comes later in the course.",
+     "You may take a constant out of an integral, but not $x$.",
+     "$x\\ln x$ is continuous for $x \\gt 0$, so it has an antiderivative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-9",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"$F$ is an antiderivative of $f$ on an interval\" mean?",
+   "options": [
+    "$F'(x) = f(x)$ for each $x$ in it",
+    "$f'(x) = F(x)$ for each $x$ in it",
+    "$F(x) \\cdot f(x) = 1$ for each $x$ in it",
+    "$F(f(x)) = x$ for each $x$ in it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It undoes the derivative, not the function.",
+    "options": [
+     "Right: differentiate $F$ and you get $f$.",
+     "That is the wrong way round.",
+     "That is the reciprocal.",
+     "That is the inverse function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-10",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int \\left(6x^2 - 5 + \\frac{4}{x^3}\\right)dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Write $\\frac{4}{x^3} = 4x^{-3}$. Add 1 to each exponent and divide by the new one: $2x^3 - 5x + \\frac{4x^{-2}}{-2}$."
+   },
+   "expr": {
+    "answer": "2x^3-5x-2/x^2",
+    "lhs": "F(x) =",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2x^3-5x+2/x^2",
+      "why": "The new exponent is −2, so you divide by −2."
+     },
+     {
+      "expr": "2x^3-5x-1/x^4",
+      "why": "Adding 1 to −3 gives −2, not −4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-11",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{3x - 2}{\\sqrt{x}}\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Split the fraction: $3x^{1/2} - 2x^{-1/2}$. The antiderivative is $3 \\cdot \\frac{2}{3}x^{3/2} - 2 \\cdot 2x^{1/2} = 2x^{3/2} - 4\\sqrt{x}$."
+   },
+   "expr": {
+    "answer": "2x^(3/2)-4sqrt(x)",
+    "lhs": "F(x) =",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "(3x^2/2-2x)/(2x^(3/2)/3)",
+      "why": "You may not integrate top and bottom separately. Split the fraction first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-12",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{(x - 3)^2}{x}\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Expand and divide: $\\frac{x^2 - 6x + 9}{x} = x - 6 + \\frac{9}{x}$. Then go term by term."
+   },
+   "expr": {
+    "answer": "x^2/2-6x+9ln(x)",
+    "lhs": "F(x) =",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "(x-3)^3/(3x)",
+      "why": "The bottom contains $x$, so it is not a constant factor. Expand first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-13",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\left(\\sin 4x + 2\\sec^2 x\\right)dx$ near $x = 0$. Include $+ C$.",
+   "why": {
+    "correct": "The derivative of $\\cos 4x$ is $-4\\sin 4x$, so $\\sin 4x$ comes from $-\\frac{1}{4}\\cos 4x$. And $\\sec^2 x$ comes from $\\tan x$."
+   },
+   "expr": {
+    "answer": "-cos(4x)/4+2tan(x)",
+    "lhs": "F(x) =",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "-4cos(4x)+2tan(x)",
+      "why": "Differentiate to check: you get $16\\sin 4x$. Divide by 4, do not multiply."
+     },
+     {
+      "expr": "cos(4x)/4+2tan(x)",
+      "why": "The derivative of the cosine has a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-14",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\left(e^{-x/2} + \\frac{5}{1 + x^2}\\right)dx$. Include $+ C$.",
+   "why": {
+    "correct": "The derivative of $e^{-x/2}$ is $-\\frac{1}{2}e^{-x/2}$, so multiply by −2. The second term is 5 times the derivative of $\\arctan x$."
+   },
+   "expr": {
+    "answer": "-2e^(-x/2)+5arctan(x)",
+    "lhs": "F(x) =",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "-e^(-x/2)/2+5arctan(x)",
+      "why": "Divide by the inner derivative $-\\frac{1}{2}$. That is the same as multiplying by −2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-15",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$ have absolute value bars?",
+   "options": [
+    "A logarithm has no negative values",
+    "To make the constant positive",
+    "So that it also covers negative $x$",
+    "Because $\\frac{1}{x}$ is not defined at 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\frac{1}{x}$ has values for negative $x$, so its antiderivative should have them too.",
+    "options": [
+     "It is: $\\ln 0.5 \\lt 0$. The input has to be positive.",
+     "$C$ can be any number.",
+     "Right: for $x \\lt 0$ the derivative of $\\ln(-x)$ is $\\frac{-1}{-x} = \\frac{1}{x}$.",
+     "True, but the bars do not repair that. They are about the left side."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-16",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $\\int 2\\sin x\\cos x\\,dx$ one student finds $\\sin^2 x + C$ and another finds $-\\cos^2 x + C$. Who is right?",
+   "options": [
+    "The first one, since the sine comes first",
+    "Both, since the two functions differ by a constant",
+    "The second one, since the sine turns into minus the cosine",
+    "Neither, since a product has no antiderivative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two correct answers can look different. Subtract them, or differentiate both.",
+    "options": [
+     "Differentiate both. The order of the factors does not matter.",
+     "Right: $\\sin^2 x - (-\\cos^2 x) = 1$.",
+     "The derivative of $\\sin^2 x$ is the integrand as well: $2\\sin x\\cos x$.",
+     "It has one. Both answers pass the test."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-17",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Test by differentiating. Which statements are correct? Select all that apply.",
+   "options": [
+    "$\\int x\\cos x\\,dx = \\frac{x^2}{2}\\sin x + C$",
+    "$\\int x\\cos x\\,dx = x\\sin x + \\cos x + C$",
+    "$\\int e^{x^2}\\,dx = \\frac{e^{x^2}}{2x} + C$",
+    "$\\int (2x + 1)^3\\,dx = \\frac{(2x + 1)^4}{4} + C$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "You can always check an antiderivative, even one that you could not have found yourself.",
+    "options": [
+     "The derivative is $x\\sin x + \\frac{x^2}{2}\\cos x$, which is something else.",
+     "Right: $\\sin x + x\\cos x - \\sin x = x\\cos x$.",
+     "The factor $\\frac{1}{2x}$ is not constant, so the quotient rule adds a second term.",
+     "The chain rule gives an extra factor 2. The right denominator is 8."
+    ]
+   }
+  },
+  {
+   "id": "ccl-antiderivatives-18",
+   "unit": "optimization-newton",
+   "topic": "antiderivatives",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Show that $x^3$ has no other antiderivatives than $\\frac{x^4}{4} + C$.",
+   "why": {
+    "correct": "This is why one antiderivative is enough: the rest are vertical shifts of it."
+   },
+   "specific": {
+    "frame": "Let G be any antiderivative. The function G(x) − x⁴/4 has the derivative ___. By the ___ theorem it is ___ on the number line. So G(x) = x⁴/4 + ___.",
+    "slots": {
+     "a": {
+      "label": "Derivative",
+      "options": [
+       "x³ − x³ = 0",
+       "x³ + x³ = 2x³"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two functions are subtracted, so their derivatives are too."
+      }
+     },
+     "b": {
+      "label": "Theorem",
+      "options": [
+       "zero derivative",
+       "extreme value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You need the one that says what derivative 0 means."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "constant",
+       "increasing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An increasing function has a positive slope somewhere."
+      }
+     },
+     "d": {
+      "label": "Last term",
+      "options": [
+       "C",
+       "Cx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would add C to the derivative."
+      }
+     }
+    },
+    "model": "Let G be any antiderivative. The function G(x) − x⁴/4 has the derivative x³ − x³ = 0. By the zero derivative theorem it is constant on the number line. So G(x) = x⁴/4 + C."
+   }
+  }
+ ]
+}

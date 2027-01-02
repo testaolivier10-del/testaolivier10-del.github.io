@@ -1,0 +1,71 @@
+{
+ "topic": "superposition-standing-waves",
+ "hook": "Noise canceling headphones fight sound with more sound. A tiny microphone listens to the hum of the airplane, and the headphone plays the same hum upside down. Where the two meet, your ear hears almost nothing.",
+ "prereq": [
+  {
+   "q": "A wave has λ = 2 m and f = 3 Hz. How fast is it?",
+   "options": [
+    "6 m/s",
+    "1.5 m/s",
+    "0.67 m/s"
+   ],
+   "correct": 0,
+   "why": "v = fλ.",
+   "review": "wave-properties"
+  },
+  {
+   "q": "The amplitude of an oscillator doubles. What happens to its energy?",
+   "options": [
+    "It is 4 times as large",
+    "It is 2 times as large",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Energy goes with A².",
+   "review": "mass-spring"
+  }
+ ],
+ "figure": {
+  "figure": "superposition-phase",
+  "caption": "Add the heights at each place. Shift one wave by half a wavelength and the sum changes from double to nothing."
+ },
+ "chain": [
+  {
+   "cause": "Two waves overlap",
+   "effect": "the displacements add at each point"
+  },
+  {
+   "cause": "Crests arrive together",
+   "effect": "constructive interference, a larger amplitude"
+  },
+  {
+   "cause": "Crest arrives with trough",
+   "effect": "destructive interference, a smaller amplitude"
+  },
+  {
+   "cause": "A wave meets its own reflection",
+   "effect": "a standing wave, with nodes half a wavelength apart"
+  }
+ ],
+ "ideas": [
+  "<b>Superposition:</b> add displacements, with their signs, point by point.",
+  "<b>Sources in phase:</b> a path difference of 0, λ, 2λ and so on gives a large amplitude. ½λ, 1½λ and so on gives a small one.",
+  "<b>Standing wave:</b> neighboring nodes are λ/2 apart.",
+  "Interference moves energy from the quiet places to the loud ones."
+ ],
+ "misconception": {
+  "wrong": "When waves cancel, they are gone.",
+  "right": "They cancel at a place, not for good. Each wave goes on, and it can be found unchanged beyond the overlap."
+ },
+ "check": [
+  "cph-superposition-standing-waves-1",
+  "cph-superposition-standing-waves-2",
+  "cph-superposition-standing-waves-3",
+  "cph-superposition-standing-waves-6",
+  "cph-superposition-standing-waves-7",
+  "cph-superposition-standing-waves-9",
+  "cph-superposition-standing-waves-10",
+  "cph-superposition-standing-waves-13"
+ ],
+ "summary": "Where waves overlap, displacements add. In phase they build up, half a cycle apart they cancel. The path difference, counted in wavelengths, tells you which. A wave and its reflection make a standing wave, whose nodes are half a wavelength apart."
+}

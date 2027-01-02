@@ -86,7 +86,7 @@ function walk(dir, out = []) {
     if (name.startsWith('.') || name === 'node_modules' || name === 'scripts') continue; // .git, .claude (agent worktrees)
     const full = join(dir, name);
     // anatomy-physiology/data holds A&P sources (notes are HTML fragments).
-    if (statSync(full).isDirectory()) { if (!full.endsWith(join('anatomy-physiology', 'data')) && !full.endsWith(join('bio', 'data')) && !full.endsWith(join('chem', 'data')) && !full.endsWith(join('physics', 'data')) && !full.endsWith(join('calculus', 'data')) && !full.endsWith(join('statistics', 'data')) && !full.endsWith(join('environmental-science', 'data')) && !full.endsWith(join('psychology', 'data')) && !full.endsWith(join('precalculus', 'data')) && !full.endsWith(join('macroeconomics', 'data')) && !full.endsWith(join('microeconomics', 'data')) && !full.endsWith(join('human-geography', 'data')) && !full.endsWith(join('genetics', 'data')) && !full.endsWith(join('genetics', 'data')) && !full.endsWith(join('calculus-bc', 'data'))) walk(full, out); }
+    if (statSync(full).isDirectory()) { if (!full.endsWith(join('anatomy-physiology', 'data')) && !full.endsWith(join('bio', 'data')) && !full.endsWith(join('chem', 'data')) && !full.endsWith(join('physics', 'data')) && !full.endsWith(join('calculus', 'data')) && !full.endsWith(join('statistics', 'data')) && !full.endsWith(join('environmental-science', 'data')) && !full.endsWith(join('psychology', 'data')) && !full.endsWith(join('precalculus', 'data')) && !full.endsWith(join('macroeconomics', 'data')) && !full.endsWith(join('microeconomics', 'data')) && !full.endsWith(join('human-geography', 'data')) && !full.endsWith(join('genetics', 'data')) && !full.endsWith(join('nutrition', 'data')) && !full.endsWith(join('developmentalpsychology', 'data')) && !full.endsWith(join('sociology', 'data')) && !full.endsWith(join('intropsychology', 'data')) && !full.endsWith(join('collegecalculus', 'data')) && !full.endsWith(join('generalbiology', 'data')) && !full.endsWith(join('immunology', 'data')) && !full.endsWith(join('biostatistics', 'data')) && !full.endsWith(join('humanphysiology', 'data')) && !full.endsWith(join('ecology', 'data')) && !full.endsWith(join('evolution', 'data')) && !full.endsWith(join('collegephysics', 'data')) && !full.endsWith(join('generalchemistry', 'data')) && !full.endsWith(join('cellbiology', 'data')) && !full.endsWith(join('microbiology', 'data')) && !full.endsWith(join('biochemistry', 'data')) && !full.endsWith(join('genetics', 'data')) && !full.endsWith(join('calculus-bc', 'data'))) walk(full, out); }
     else if (extname(name) === '.html') out.push(full);
   }
   return out;
@@ -682,6 +682,198 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
     await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
     await page.click('#ppGo');
     await page.waitForSelector('.gen-pr-stage .gen-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Biochemistry Practice (live since 2026-12-27): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/biochemistry/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/biochemistry/practice.html?topic=buffers', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.bch-pr-stage .bch-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Microbiology Practice (live since 2026-12-27): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/microbiology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/microbiology/practice.html?topic=generation-time', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.mbi-pr-stage .mbi-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Cell and Molecular Biology Practice (live since 2026-12-27): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/cellbiology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/cellbiology/practice.html?topic=cell-size', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.cel-pr-stage .cel-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* General Chemistry Practice (live since 2026-12-28): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/generalchemistry/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/generalchemistry/practice.html?topic=dimensional-analysis', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.gch-pr-stage .gch-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* College Physics Practice (live since 2026-12-28): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/collegephysics/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/collegephysics/practice.html?topic=inclined-planes', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.cph-pr-stage .cph-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Evolution Practice (live since 2026-12-28): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/evolution/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/evolution/practice.html?topic=hardy-weinberg-principle', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.evo-pr-stage .evo-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* General Biology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/generalbiology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/generalbiology/practice.html?topic=levels-of-organization', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.gbi-pr-stage .gbi-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Biostatistics Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/biostatistics/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/biostatistics/practice.html?topic=variable-types', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.bst-pr-stage .bst-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Human Physiology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/humanphysiology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/humanphysiology/practice.html?topic=homeostasis', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.hph-pr-stage .hph-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Ecology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/ecology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/ecology/practice.html?topic=experiments-ecology', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.eco-pr-stage .eco-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Immunology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/immunology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/immunology/practice.html?topic=history-of-immunology', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.imm-pr-stage .imm-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Calculus Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/collegecalculus/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/collegecalculus/practice.html?topic=function-families', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.ccl-pr-stage .ccl-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Introductory Psychology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/intropsychology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/intropsychology/practice.html?topic=psychology-history', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.ips-pr-stage .ips-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Sociology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/sociology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/sociology/practice.html?topic=sociological-imagination', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.sgy-pr-stage .sgy-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Developmental Psychology Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/developmentalpsychology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/developmentalpsychology/practice.html?topic=periods-domains', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.dvp-pr-stage .dvp-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Nutrition Practice (live since 2027-01-01): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/nutrition/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/nutrition/practice.html?topic=six-nutrients', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.ntr-pr-stage .ntr-q', { timeout: 15000 });
     if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
     if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
   }));

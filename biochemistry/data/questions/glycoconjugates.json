@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "glycoconjugates-s1": {
+   "kind": "quantitative",
+   "title": "How much of it is sugar?",
+   "text": "A secreted protein has a chain mass of 52 kDa from its sequence. A lab runs it on SDS-PAGE after treatment with enzymes that take glycans off, and also makes three mutants. Take the gel masses as correct.",
+   "invented": true,
+   "table": {
+    "caption": "Masses of a secreted protein (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Mass on the gel (kDa)"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "64"
+     ],
+     [
+      "N-linked glycans removed",
+      "58"
+     ],
+     [
+      "O-linked glycans removed",
+      "58"
+     ],
+     [
+      "Both removed",
+      "52"
+     ],
+     [
+      "Asn 45 changed to Gln",
+      "61"
+     ],
+     [
+      "Asn 112 changed to Gln",
+      "61"
+     ],
+     [
+      "Asn 200 changed to Gln",
+      "64"
+     ]
+    ]
+   }
+  },
+  "glycoconjugates-s2": {
+   "kind": "visual",
+   "title": "Three blood group sugars",
+   "text": "The figure shows the ends of the glycans on red blood cells of three types. A person’s plasma has antibodies against whichever of the A and B ends the person lacks.",
+   "invented": true,
+   "figure": "glycoconjugates-abo"
+  },
+  "glycoconjugates-s3": {
+   "kind": "quantitative",
+   "title": "A lectin on an immune cell",
+   "text": "A lectin has one shallow binding site for each protein chain and works as a cluster of three chains. A lab measures the <i>K</i><sub>d</sub> for four targets.",
+   "invented": true,
+   "table": {
+    "caption": "Binding by a lectin with three sites (invented data for practice)",
+    "cols": [
+     "Target",
+     "<i>K</i><sub>d</sub> (µM)"
+    ],
+    "rows": [
+     [
+      "Glycan ending in Gal",
+      "no binding"
+     ],
+     [
+      "Glycan ending in sialic acid",
+      "2000"
+     ],
+     [
+      "Three such glycans on one small carrier, 1 nm apart",
+      "1500"
+     ],
+     [
+      "Three such glycans on one carrier, 5 nm apart",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycoconjugates-1",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the mass of the untreated protein is sugar?",
+   "stimulus": "glycoconjugates-s1",
+   "why": {
+    "correct": "$\\frac{64 - 52}{64} = 19\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        52
+       ]
+      },
+      64
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          64,
+          52
+         ]
+        },
+        52
+       ]
+      },
+      "why": "Divide by the total mass, 64, not by the mass of the protein chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-2",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which asparagines carry a glycan?",
+   "stimulus": "glycoconjugates-s1",
+   "options": [
+    "Asn 45 and Asn 112",
+    "Asn 200 alone",
+    "Asn 45, Asn 112 and Asn 200",
+    "Asn 45 alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A site that carries a glycan loses that mass when the asparagine is gone. Two sites of 3 kDa make up the 6 kDa of N-linked sugar.",
+    "options": [
+     "Right: changing either one takes away 3 kDa.",
+     "Changing it does not change the mass, so it carries nothing.",
+     "Asn 200 can be changed with no loss of mass.",
+     "Asn 112 gives the same loss of 3 kDa."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-3",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Asn 200 lies in the sequence Asn–Gly–Thr. Why might it carry no glycan?",
+   "stimulus": "glycoconjugates-s1",
+   "options": [
+    "Glycine in the middle place blocks the enzyme",
+    "Threonine in the third place is not accepted",
+    "The sequence is needed but is not enough",
+    "Glycans are attached to Thr, not Asn, in this sequence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The short sequence marks a possible site. Whether it is used depends on the folding chain.",
+    "options": [
+     "Any amino acid but proline can be there.",
+     "Serine and threonine both work.",
+     "Right: folding may hide the site before the enzyme can reach it.",
+     "The N-linked glycan goes on the Asn."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-4",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mutant with Gln at 45 and 112 folds poorly and stays inside the cell. What does that suggest?",
+   "stimulus": "glycoconjugates-s1",
+   "options": [
+    "Gln is too large to fit in place of an Asn",
+    "The glycans supply the energy that drives the folding",
+    "The glycans hold the finished protein in a membrane",
+    "The glycans help this protein to fold or be passed on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "N-linked glycans make a folding chain more soluble, and helper proteins in the cell read them.",
+    "options": [
+     "Gln is only one CH<sub>2</sub> longer, and it is polar like Asn.",
+     "They hold no energy the chain could use to fold.",
+     "This protein is secreted, so it is not held in a membrane.",
+     "Right: many proteins need them to fold and be passed on for export."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-5",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the A and B ends have in common?",
+   "stimulus": "glycoconjugates-s2",
+   "options": [
+    "Both end in one kind of sugar",
+    "Both build on the O end",
+    "Both lack the sugar fucose",
+    "Both are proteins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One extra sugar, two choices.",
+    "options": [
+     "A ends in GalNAc and B in Gal.",
+     "Right: each adds one more sugar to the galactose of the O end.",
+     "All three ends carry fucose.",
+     "They are sugars, on proteins and lipids of the cell surface."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-6",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a person of type O lack?",
+   "stimulus": "glycoconjugates-s2",
+   "options": [
+    "Galactose, so the chain stops early",
+    "Fucose, so there is nothing to build on",
+    "A working enzyme that adds the last sugar",
+    "Antibodies against the cells of other types"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One gene decides this. Its A version and its B version code for enzymes that add different sugars, and most O versions code for one that does not work.",
+    "options": [
+     "The O end has galactose.",
+     "The O end has fucose.",
+     "Right: the gene is there but gives an enzyme that does not work.",
+     "A person of type O usually has two kinds, against the A end and the B end."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-7",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An enzyme cuts GalNAc off the ends of type A cells and does nothing else. Which people would then have no antibodies against the treated cells?",
+   "stimulus": "glycoconjugates-s2",
+   "options": [
+    "People of any ABO type",
+    "People of type A, and no one else",
+    "People of type B, and no one else",
+    "People of type O, and no one else"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cutting off the last sugar turns an A end into an O end.",
+    "options": [
+     "Right: the cells now carry the O end, which all types have as a base.",
+     "They could take the cells before treatment as well.",
+     "The A ends that type B plasma attacks are gone, but the treated cells suit other types too.",
+     "People of the other types also make the O end, as part of their own."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-8",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sites are filled at 100 µM of the single glycan ending in sialic acid?",
+   "stimulus": "glycoconjugates-s3",
+   "why": {
+    "correct": "$\\frac{100}{2000 + 100} = 4.8\\%$. One sugar in one shallow site binds weakly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        100,
+        2000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That leaves out the ligand in the bottom of the fraction: 2000 + 100."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          100,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the carrier with three glycans 5 nm apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-9",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times tighter is the binding of the carrier with glycans 5 nm apart than of the single glycan?",
+   "stimulus": "glycoconjugates-s3",
+   "why": {
+    "correct": "$\\frac{2000}{4.0} = 500$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2000,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1500,
+        4
+       ]
+      },
+      "why": "That compares the two carriers. The single glycan has a <i>K</i><sub>d</sub> of 2000 µM."
+     },
+     {
+      "value": 3,
+      "why": "Three contacts help far more than three times when they hold together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-10",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the carrier with glycans 1 nm apart gain so little?",
+   "stimulus": "glycoconjugates-s3",
+   "options": [
+    "Its glycans lost their sialic acid on the way",
+    "Its glycans are too close to reach three sites at once",
+    "Its glycans repel the lectin with too much charge",
+    "Its glycans fill the three sites and block one another"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many weak contacts add up only if the spacing on both partners matches.",
+    "options": [
+     "Then it would not bind at all.",
+     "Right: one glycan binds and the others have no free site within reach.",
+     "The same three glycans bind tightly when they are 5 nm apart.",
+     "If all three sites were filled, binding would be tight."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-11",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many possible sites for N-linked glycans are in this sequence? Met–Asn–Gly–Thr–Lys–Asn–Pro–Ser–Trp–Asn–Val–Ser–Asn–Glu–Lys",
+   "why": {
+    "correct": "Asn–Gly–Thr and Asn–Val–Ser fit. Asn–Pro–Ser has proline in the middle, and Asn–Glu–Lys does not end in Ser or Thr. That leaves 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Proline in the middle place rules a site out."
+     },
+     {
+      "value": 4,
+      "why": "That counts every Asn. The third residue must be Ser or Thr, and the middle one not Pro."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-12",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets a proteoglycan apart from most glycoproteins?",
+   "options": [
+    "Its sugar is inside the folded protein",
+    "Its sugar is held by hydrogen bonds",
+    "Its sugar chains are short and highly branched",
+    "Its sugar chains are long, repeating and charged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long repeating chains with many negative charges: proteoglycan.",
+    "options": [
+     "The chains reach out into the space around the protein.",
+     "The chains are attached by covalent bonds.",
+     "That describes the N-linked glycans of many glycoproteins.",
+     "Right: these are glycosaminoglycans, and they often outweigh the protein."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-13",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cartilage is squeezed, loses water, and swells back when the load is gone. Which feature of its proteoglycans brings the water back?",
+   "options": [
+    "Negative charges and the ions that come with them",
+    "Long chains of nonpolar sugars that push water ahead",
+    "Glycosidic bonds that break and take up water",
+    "Protein cores that fold and unfold as pumps"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The charged chains also repel one another, so they spread and fill space.",
+    "options": [
+     "Right: the ions raise the number of dissolved particles, and water follows them in.",
+     "The sugars are polar and charged.",
+     "The bonds stay whole. Breaking them would damage the tissue.",
+     "Water moves by osmosis here, with no pump."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-14",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A glycosaminoglycan has 250 repeating units. Each unit has one carboxylate and one sulfate, both fully charged at pH 7. What is the net charge of the chain?",
+   "why": {
+    "correct": "Each unit has a charge of −2: $250 \\times (-2) = -500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "The size is right. Carboxylate and sulfate groups are negative."
+     },
+     {
+      "value": -250,
+      "why": "Each unit has two charged groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-15",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same human gene is put into yeast and into human cells. The two proteins have the same amino acid sequence but different masses. What is the most likely reason?",
+   "options": [
+    "Yeast reads the genetic code in a different way",
+    "Yeast uses heavier amino acids to build its proteins",
+    "The two cells have different sets of sugar-adding enzymes",
+    "The human cells fold the chain and yeast leaves it open"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glycans are not written in the gene for the protein. They depend on the enzymes of the cell that makes it.",
+    "options": [
+     "Then the sequences would differ.",
+     "Both use the same 20 amino acids.",
+     "Right: the glycans differ although the chains are the same.",
+     "Folding does not change the mass."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-16",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would you expect to find the sugar chains of a cell’s membrane proteins? Select all that apply.",
+   "options": [
+    "On the side that faces the cytosol",
+    "On the side that faces the outside of the cell",
+    "Evenly on both sides",
+    "Buried in the middle of the membrane"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The inside of the ER matches the outside of the cell.",
+    "options": [
+     "Not there: these chains are added inside the ER and Golgi.",
+     "Right: the inside of the ER and Golgi becomes the outside when a vesicle joins the cell membrane.",
+     "Not so: the two sides of the membrane are different.",
+     "Not there: sugars are polar and stay in water."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycoconjugates-17",
+   "unit": "carbohydrates",
+   "topic": "glycoconjugates",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the links between sugar and protein. Complete the statement.",
+   "why": {
+    "correct": "N for the nitrogen of Asn, O for the oxygen of Ser or Thr."
+   },
+   "specific": {
+    "frame": "N-linked glycans are joined to the nitrogen of ___. O-linked glycans are joined to the oxygen of ___. In the cell, the N-linked kind is started in the ___.",
+    "slots": {
+     "a": {
+      "label": "Residue",
+      "options": [
+       "asparagine",
+       "lysine",
+       "glutamine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its amino group has a nitrogen too, but this link uses the amide of asparagine.",
+       "2": "It has an amide as well, but the enzyme uses asparagine."
+      }
+     },
+     "b": {
+      "label": "Residue",
+      "options": [
+       "serine or threonine",
+       "aspartate or glutamate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are carboxylates. O-linked glycans use an –OH."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "ER",
+       "Golgi"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where most O-linked glycans are started, and where N-linked ones are trimmed and finished."
+      }
+     }
+    },
+    "model": "N-linked glycans are joined to the nitrogen of asparagine. O-linked glycans are joined to the oxygen of serine or threonine. In the cell, the N-linked kind is started in the ER."
+   }
+  }
+ ]
+}

@@ -62,8 +62,9 @@ export const CSP = [
   "base-uri 'self'",
   "object-src 'none'",
   "form-action 'self'",
-  // 'self' for the "/" search overlay, which is search.html?embed=1 in an
-  // iframe (site-chrome.js, audit 2026-10 UX row). youtube-nocookie.com for
+  // 'self' is left from the "/" search overlay (removed 2026-12-25: Cloudflare
+  // sends frame-ancestors 'none', so the site's own pages cannot be framed;
+  // scripts/test/search-key.test.mjs). youtube-nocookie.com for
   // the course videos embedded on topic pages (privacy-enhanced embeds only).
   `frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh ${YOUTUBE_EMBED_ORIGIN}`,
 ].join('; ');

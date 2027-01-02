@@ -1,0 +1,71 @@
+{
+ "topic": "vital-statistics-adjusted-rates",
+ "hook": "In 2023, about 1,013 of every 100,000 people in Florida died. In Utah it was about 622. Is Florida a more dangerous place to live? Before you answer, ask how old the people are.",
+ "prereq": [
+  {
+   "q": "What is an incidence rate?",
+   "options": [
+    "New cases per person-time at risk",
+    "Current cases per person",
+    "New cases per current case"
+   ],
+   "correct": 0,
+   "why": "A death rate is built the same way: new deaths over the people who could die in that year.",
+   "review": "prevalence-incidence"
+  },
+  {
+   "q": "What is a confounder?",
+   "options": [
+    "A third variable tied to both of the others",
+    "A mistake in reading the results",
+    "A group that gets no treatment"
+   ],
+   "correct": 0,
+   "why": "Age is tied to where people live and to how likely they are to die.",
+   "review": "confounding-cause"
+  }
+ ],
+ "figure": {
+  "figure": "adjusted-rates-florida-utah",
+  "caption": "The same two states and the same deaths. After adjusting for age, the order flips."
+ },
+ "chain": [
+  {
+   "cause": "Death rates rise steeply with age",
+   "effect": "a place with many older people has many deaths"
+  },
+  {
+   "cause": "Its crude rate is high",
+   "effect": "the place looks unhealthy, even if each age group does well"
+  },
+  {
+   "cause": "You weight the rates of both places by the same age shares",
+   "effect": "differences in age mix drop out"
+  },
+  {
+   "cause": "What is left is the difference at equal ages",
+   "effect": "the comparison becomes fair"
+  }
+ ],
+ "ideas": [
+  "Crude rate = all events / all people.",
+  "Age-specific rate = events in one age group / people in that group.",
+  "Age-adjusted rate = sum of (standard share × age-specific rate).",
+  "SMR = observed deaths / expected deaths."
+ ],
+ "misconception": {
+  "wrong": "Florida has a higher crude death rate, so living there is more dangerous.",
+  "right": "Florida has more older residents. At equal ages, its death rate in 2023 was lower than that of Utah."
+ },
+ "check": [
+  "bst-vital-statistics-adjusted-rates-2",
+  "bst-vital-statistics-adjusted-rates-3",
+  "bst-vital-statistics-adjusted-rates-6",
+  "bst-vital-statistics-adjusted-rates-7",
+  "bst-vital-statistics-adjusted-rates-8",
+  "bst-vital-statistics-adjusted-rates-9",
+  "bst-vital-statistics-adjusted-rates-11",
+  "bst-vital-statistics-adjusted-rates-17"
+ ],
+ "summary": "Vital statistics turn records of births and deaths into rates, each with its own bottom number. Crude rates mix the effect of age with everything else. To compare places fairly, use age-specific rates, or combine them with the age shares of one standard population. When a group is small, compare observed with expected deaths in a standardized mortality ratio."
+}

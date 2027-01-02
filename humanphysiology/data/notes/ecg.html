@@ -1,0 +1,62 @@
+<p>Every time heart cells fire, small currents flow through the salty fluids of the body and reach the skin. An <b>electrocardiogram</b> (<b>ECG</b>, or EKG) records them as a line. To read it, first follow the signal through the heart.</p>
+
+<h2>The route</h2>
+<figure id="fig-route" data-fig="ecg-route"><figcaption>Fast, slow, fast: the signal crosses the atria, waits at the AV node and then races through the ventricles.</figcaption></figure>
+<ol>
+<li>The <b>SA node</b> fires and the wave spreads over both atria through gap junctions.</li>
+<li>A ring of tissue that does not conduct separates atria from ventricles. The <b>atrioventricular (AV) node</b> is normally the only way through. It conducts at about 0.05 m/s, so the signal waits about 0.1 s. That gives the atria time to finish pushing blood down.</li>
+<li>The <b>bundle of His</b> and its two <b>bundle branches</b> carry the signal down the septum.</li>
+<li><b>Purkinje fibers</b>, at 2 to 4 m/s, spread it over the inner walls. The ventricles fire almost at once, and they squeeze from the tip up toward the exits.</li>
+</ol>
+<p>If the SA node fails, cells near the AV node can take over at about 40 to 60 beats/min. Cells in the ventricles are slower still, about 20 to 40.</p>
+
+<h2>One beat on paper</h2>
+<figure id="fig-beat" data-fig="ecg-one-beat"><figcaption>Standard paper speed is 25 mm/s, so a small square is 0.04 s and a large one 0.20 s.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Part</th><th>What it records</th><th>Usual adult value</th></tr></thead>
+<tbody>
+<tr><th><b>P wave</b></th><td>Atria depolarize</td><td>Under 0.12 s</td></tr>
+<tr><th><b>PR interval</b></th><td>From the start of the atria to the start of the ventricles, mostly the AV delay</td><td>0.12 to 0.20 s</td></tr>
+<tr><th><b>QRS complex</b></th><td>Ventricles depolarize</td><td>Under 0.12 s</td></tr>
+<tr><th>ST segment</th><td>All of the ventricles are in their plateau</td><td>Level with the baseline</td></tr>
+<tr><th><b>T wave</b></th><td>Ventricles repolarize</td><td></td></tr>
+<tr><th>QT interval</th><td>Ventricles fire and recover</td><td>About 0.35 to 0.45 s, corrected for rate</td></tr>
+</tbody>
+</table>
+<p>Some books give a lower limit of 0.10 s for the PR interval and an upper limit of 0.10 s for the QRS complex. The atria repolarize too, during the QRS complex, which hides it.</p>
+<div class="worked">
+<p><b>Worked problem: reading a strip.</b> R spikes are 5 large squares apart. The PR interval is 4 small squares and the QRS complex is 2 small squares. Find each value and judge it.</p>
+<p><b>1. Rate.</b> 5 × 0.20 = 1.0 s per beat, and 60/1.0 = 60 beats/min. Shortcut: 300/5 = 60.</p>
+<p><b>2. PR interval.</b> 4 × 0.04 = 0.16 s, inside 0.12 to 0.20.</p>
+<p><b>3. QRS complex.</b> 2 × 0.04 = 0.08 s, narrow. Both bundle branches work.</p>
+<p><b>4. Conclusion.</b> The timing is usual. Nothing here tells you how much blood is pumped.</p>
+</div>
+
+<h2>Why waves point up or down</h2>
+<p>A <b>lead</b> is a viewpoint: the voltage at one place minus the voltage at another. When a wave of depolarization moves toward the positive electrode, the line goes up. When it moves away, the line goes down. The three limb leads use the right arm (RA), left arm (LA) and left leg (LL): lead I = LA − RA, lead II = LL − RA and lead III = LL − LA. So I + III = II, always. A full ECG has 12 leads, which are 12 views of the same beat.</p>
+<p>One puzzle remains. Repolarization is the reverse of depolarization, so why is the T wave usually upright, like the QRS complex? Because the last cells to fire, on the outer wall, have the shortest action potentials and recover first. The change is reversed and so is its direction, and two reversals cancel.</p>
+
+<h2>When the rhythm goes wrong</h2>
+<p>An <b>arrhythmia</b> is any rhythm other than the normal one. A rate under 60 at rest is called bradycardia, and one over 100 is called tachycardia. Neither is always a problem: trained athletes often rest in the 50s, and everyone goes over 100 in a sprint.</p>
+<ul>
+<li><b>Heart block</b> is trouble at the AV node or below it. First degree: every beat gets through, late (long PR interval). Second degree: some P waves have no QRS complex. Third degree: nothing gets through, and a slow backup pacemaker drives the ventricles.</li>
+<li><b>An extra ventricular beat</b> starts in the muscle. It comes early, has no P wave before it, and is wide because it spreads from cell to cell.</li>
+<li><b>Atrial fibrillation</b> is many small waves at once. There are no P waves, and the ventricles beat at uneven intervals. They still pump.</li>
+<li><b>Ventricular fibrillation</b> is the same chaos in the ventricles. They quiver and pump nothing, so it is an emergency. An electric shock makes most cells fire at once, so that a normal pacemaker can take over.</li>
+</ul>
+<p>Many fast rhythms come from <b>re-entry</b>: a wave runs in a loop, often around a scar, and keeps finding cells that have recovered.</p>
+<div class="worked">
+<p><b>Worked problem: will the loop keep going?</b> A loop is 12 cm long, and the wave travels at 0.60 m/s. The refractory period is 250 ms.</p>
+<p><b>1. Lap time.</b> 0.12 m / 0.60 m/s = 0.20 s = 200 ms.</p>
+<p><b>2. Compare.</b> After 200 ms the first cells are still refractory, so the wave dies.</p>
+<p><b>3. Slow it down.</b> In damaged tissue at 0.30 m/s, a lap takes 400 ms. The cells have recovered, and the wave goes round again.</p>
+<p><b>4. Draw the lesson.</b> Slow conduction and a short refractory period both feed re-entry.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling the P wave "the SA node firing".</b> The node is too small to see. The P wave is the atria.</li>
+<li><b>Reading force from the height of the spike.</b> Height depends on muscle mass, direction and the skin between.</li>
+<li><b>Mixing up a long PR interval and a wide QRS complex.</b> One is a delay before the ventricles, the other a delay inside them.</li>
+<li><b>Using the 300 rule on an irregular rhythm.</b> Count the beats in a longer strip instead.</li>
+</ul>

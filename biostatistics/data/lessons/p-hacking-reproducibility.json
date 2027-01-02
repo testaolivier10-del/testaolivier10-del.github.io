@@ -1,0 +1,71 @@
+{
+ "topic": "p-hacking-reproducibility",
+ "hook": "Roll a die until a six comes up, then tell your friends that you rolled a six. You have not lied. You have just left something out. Research has the same problem, and most of the time nobody means any harm.",
+ "prereq": [
+  {
+   "q": "You run 20 tests at α = 0.05, and each null hypothesis is true. How many false alarms do you expect?",
+   "options": [
+    "1",
+    "0",
+    "5"
+   ],
+   "correct": 0,
+   "why": "20 × 0.05 = 1.",
+   "review": "multiple-testing"
+  },
+  {
+   "q": "What is a statistical analysis plan?",
+   "options": [
+    "A plan made before the data are seen, with the outcome, the test and α",
+    "A list of all tests in a program",
+    "The results section of a paper"
+   ],
+   "correct": 0,
+   "why": "It fixes the choices before the results can influence them.",
+   "review": "choosing-a-test"
+  }
+ ],
+ "figure": {
+  "figure": "phacking-significance-filter",
+  "caption": "Open circles stay in the drawer. The filled ones are published."
+ },
+ "chain": [
+  {
+   "cause": "A study offers many choices: outcomes, groups, outliers, when to stop",
+   "effect": "there are many possible p-values"
+  },
+  {
+   "cause": "Someone tries them and keeps the smallest",
+   "effect": "false alarms become far more common than α"
+  },
+  {
+   "cause": "Journals prefer significant results",
+   "effect": "the misses stay in the drawer"
+  },
+  {
+   "cause": "Readers see just the hits",
+   "effect": "effects look larger and surer than they are"
+  }
+ ],
+ "ideas": [
+  "p-hacking is trying many analyses and reporting the one that worked.",
+  "Peeking at p and stopping when it is low (optional stopping) breaks α too.",
+  "Among small studies, the significant ones overstate the effect.",
+  "Cures: preregister, report everything, share data and code, repeat the study."
+ ],
+ "misconception": {
+  "wrong": "p-hacking is a kind of fraud, so honest researchers do not have to worry about it.",
+  "right": "Most of it happens in good faith: each choice seems sensible at the time. A written plan protects you from yourself."
+ },
+ "check": [
+  "bst-p-hacking-reproducibility-1",
+  "bst-p-hacking-reproducibility-3",
+  "bst-p-hacking-reproducibility-5",
+  "bst-p-hacking-reproducibility-6",
+  "bst-p-hacking-reproducibility-9",
+  "bst-p-hacking-reproducibility-10",
+  "bst-p-hacking-reproducibility-13",
+  "bst-p-hacking-reproducibility-15"
+ ],
+ "summary": "A p-value means what it says when the analysis was fixed in advance. Trying outcomes, dropping data, peeking and changing the story all raise the rate of false alarms, and journals that prefer significant results add to the problem. Preregistration, full reports, shared data and code, and replication studies are the cures."
+}

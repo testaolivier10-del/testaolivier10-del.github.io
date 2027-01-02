@@ -1,0 +1,72 @@
+{
+ "topic": "geologic-time-dating",
+ "hook": "In 1799 a canal builder named William Smith could name the layers of English rock in order, just by their fossils. He could not say if one of them was a thousand years old or a hundred million. The numbers had to wait for radioactivity.",
+ "prereq": [
+  {
+   "q": "Rock layers lie flat and undisturbed. Which is the oldest?",
+   "options": [
+    "The lowest",
+    "The highest",
+    "The thickest"
+   ],
+   "correct": 0,
+   "why": "Lower layers were laid down first. This is superposition.",
+   "review": "fossils-transitions"
+  },
+  {
+   "q": "Why does the fossil record have gaps?",
+   "options": [
+    "Few organisms are buried in a way that preserves them",
+    "Species appear without ancestors",
+    "Fossils decay after a few thousand years"
+   ],
+   "correct": 0,
+   "why": "Preservation is rare and uneven.",
+   "review": "fossils-transitions"
+  }
+ ],
+ "figure": {
+  "figure": "geologic-time-dating-cliff",
+  "caption": "The trilobite was never dated. The ash beds above and below it were."
+ },
+ "chain": [
+  {
+   "cause": "A crystal forms and shuts its atoms in",
+   "effect": "its clock starts at zero"
+  },
+  {
+   "cause": "Parent atoms decay at a steady rate",
+   "effect": "daughter atoms build up"
+  },
+  {
+   "cause": "You count parents and daughters",
+   "effect": "the ratio gives the number of half-lives"
+  },
+  {
+   "cause": "You date ash above and below a fossil",
+   "effect": "the age of the fossil is bracketed"
+  }
+ ],
+ "ideas": [
+  "Order comes from layers and index fossils. Numbers come from decay.",
+  "Each half-life leaves half of what was there.",
+  "Age = half-life × ln(start / left) / ln 2.",
+  "A clock works while the system stays closed.",
+  "Match the clock to the time range and to the material."
+ ],
+ "misconception": {
+  "wrong": "Fossils are dated with carbon-14.",
+  "right": "Carbon-14 is almost gone after about 50,000 years. Older fossils are dated from volcanic layers around them, with uranium or potassium clocks."
+ },
+ "check": [
+  "evo-geologic-time-dating-1",
+  "evo-geologic-time-dating-2",
+  "evo-geologic-time-dating-3",
+  "evo-geologic-time-dating-4",
+  "evo-geologic-time-dating-5",
+  "evo-geologic-time-dating-6",
+  "evo-geologic-time-dating-11",
+  "evo-geologic-time-dating-14"
+ ],
+ "summary": "Layers and fossils give the order of events. Radioactive decay gives ages in years. A half-life is constant, so the ratio of parent to daughter atoms tells the time since a crystal formed, if nothing leaked. Volcanic beds above and below a fossil bracket its age."
+}

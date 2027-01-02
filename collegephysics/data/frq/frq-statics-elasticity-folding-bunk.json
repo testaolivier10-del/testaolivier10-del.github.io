@@ -1,0 +1,456 @@
+{
+ "id": "frq-statics-elasticity-folding-bunk",
+ "type": "problem",
+ "points": 9,
+ "title": "A folding bunk on a cable",
+ "units": [
+  "statics-elasticity"
+ ],
+ "topics": [
+  "static-equilibrium",
+  "stress-strain"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A folding bunk on a cable",
+  "invented": true,
+  "text": "In a mountain hut, a bunk folds down from the wall. It is a uniform board on a hinge at the wall. When it is down, it is level, and a steel cable holds up its outer edge. The cable runs from the outer edge up to the wall and makes 40.0° with the board. A sleeper lies on the board. Take the board, seen from the side, as the object.",
+  "table": {
+   "caption": "A folding bunk on a cable (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Width of the board, from hinge to outer edge",
+     "0.800 m"
+    ],
+    [
+     "Weight of the board",
+     "160 N"
+    ],
+    [
+     "Weight of the sleeper",
+     "720 N, 0.350 m from the hinge"
+    ],
+    [
+     "Length of the cable",
+     "1.04 m"
+    ],
+    [
+     "Young's modulus of the steel",
+     "2.10 × 10¹¹ N/m²"
+    ],
+    [
+     "Ultimate strength of the steel",
+     "6.00 × 10⁸ N/m²"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the tension in the cable.",
+   "rubric": [
+    {
+     "point": "Torque equation about the hinge with the two weights at 0.400 m and 0.350 m.",
+     "accept": [
+      "weight of the board at its middle"
+     ]
+    },
+    {
+     "point": "Uses the lever arm $(0.800\\text{ m})\\sin 40.0°$ for the cable.",
+     "accept": [
+      "uses the vertical part of the tension at 0.800 m"
+     ]
+    },
+    {
+     "point": "$T = 614\\text{ N}$.",
+     "accept": [
+      "any value from 600 to 625 N"
+     ]
+    }
+   ],
+   "sample": "About the hinge: $T(0.800\\text{ m})\\sin 40.0° = (160\\text{ N})(0.400\\text{ m}) + (720\\text{ N})(0.350\\text{ m}) = 316\\text{ N·m}$. $T = \\frac{316\\text{ N·m}}{0.514\\text{ m}} = 614\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           160,
+           0.4
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           720,
+           0.35
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         {
+          "fn": "sin",
+          "args": [
+           40
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             160,
+             0.4
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             720,
+             0.35
+            ]
+           }
+          ]
+         },
+         0.8
+        ]
+       },
+       "why": "That is the vertical part of the tension. The cable pulls at an angle."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the horizontal and the vertical part of the force of the hinge on the board.",
+   "rubric": [
+    {
+     "point": "Horizontal: $T\\cos 40.0° = 471\\text{ N}$, away from the wall.",
+     "accept": [
+      "any value from 460 to 480 N"
+     ]
+    },
+    {
+     "point": "Vertical: $880 - T\\sin 40.0° = 485\\text{ N}$, up.",
+     "accept": [
+      "any value from 475 to 495 N"
+     ]
+    }
+   ],
+   "sample": "Horizontal: the cable pulls the board toward the wall with $614\\cos 40.0° = 471\\text{ N}$, so the hinge pushes it away with 471 N. Vertical: the cable lifts $614\\sin 40.0° = 395\\text{ N}$ of the 880 N. The hinge gives the other 485 N, upward.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       880,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             160,
+             0.4
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             720,
+             0.35
+            ]
+           }
+          ]
+         },
+         0.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         880,
+         1
+        ]
+       },
+       "why": "The cable also carries part of the weight."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The stress in the cable may be at most one tenth of the ultimate strength. What is the smallest diameter of the cable, in mm?",
+   "rubric": [
+    {
+     "point": "$A = \\frac{T}{\\sigma} = \\frac{614\\text{ N}}{6.00 \\times 10^7\\text{ N/m}^2} = 1.02 \\times 10^{-5}\\text{ m}^2$.",
+     "accept": [
+      "10.2 mm²"
+     ]
+    },
+    {
+     "point": "$d = 2\\sqrt{\\frac{A}{\\pi}} = 3.6\\text{ mm}$.",
+     "accept": [
+      "any value from 3.5 to 3.7 mm"
+     ]
+    }
+   ],
+   "sample": "The stress may be $6.00 \\times 10^7\\text{ N/m}^2$. $A = \\frac{614\\text{ N}}{6.00 \\times 10^7\\text{ N/m}^2} = 1.02 \\times 10^{-5}\\text{ m}^2$. $r = \\sqrt{\\frac{A}{\\pi}} = 1.80\\text{ mm}$, so the diameter is 3.6 mm.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2000,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "add",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 160,
+                 0.4
+                ]
+               },
+               {
+                "fn": "mul",
+                "args": [
+                 720,
+                 0.35
+                ]
+               }
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               0.8,
+               {
+                "fn": "sin",
+                "args": [
+                 40
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             60000000,
+             3.141592653589793
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "add",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   160,
+                   0.4
+                  ]
+                 },
+                 {
+                  "fn": "mul",
+                  "args": [
+                   720,
+                   0.35
+                  ]
+                 }
+                ]
+               },
+               {
+                "fn": "mul",
+                "args": [
+                 0.8,
+                 {
+                  "fn": "sin",
+                  "args": [
+                   40
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               60000000,
+               3.141592653589793
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the radius. The question asks for the diameter."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A cable with this smallest cross section is used. How far does it stretch? Is the change elastic? Explain.",
+   "rubric": [
+    {
+     "point": "$\\varepsilon = \\frac{6.00 \\times 10^7}{2.10 \\times 10^{11}} = 2.86 \\times 10^{-4}$, so $\\Delta L = 0.30\\text{ mm}$.",
+     "accept": [
+      "any value from 0.28 to 0.31 mm"
+     ]
+    },
+    {
+     "point": "It is elastic if the stress stays below the elastic limit, which is likely at one tenth of the ultimate strength, so the cable springs back.",
+     "accept": [
+      "the stress is far below the breaking stress"
+     ]
+    }
+   ],
+   "sample": "The stress is $6.00 \\times 10^7\\text{ N/m}^2$. $\\varepsilon = \\frac{\\sigma}{Y} = 2.86 \\times 10^{-4}$. $\\Delta L = (2.86 \\times 10^{-4})(1.04\\text{ m}) = 3.0 \\times 10^{-4}\\text{ m} = 0.30\\text{ mm}$. The stress is just a tenth of the ultimate strength, well below the elastic limit of steel, so the cable returns to its length when the sleeper gets up.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000,
+           1.04
+          ]
+         },
+         60000000
+        ]
+       },
+       210000000000
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1000,
+             1.04
+            ]
+           },
+           600000000
+          ]
+         },
+         210000000000
+        ]
+       },
+       "why": "The stress in use is one tenth of the ultimate strength."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

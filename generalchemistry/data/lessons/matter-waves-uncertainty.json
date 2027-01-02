@@ -1,0 +1,72 @@
+{
+ "topic": "matter-waves-uncertainty",
+ "hook": "A light microscope cannot show you a virus clearly. An electron microscope can, because the electrons in it behave as waves far shorter than any visible light. How can a particle have a wavelength?",
+ "prereq": [
+  {
+   "q": "What happens to the energy of a photon as its wavelength gets shorter?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "<i>E</i> = <i>hc</i>/λ.",
+   "review": "light-energy"
+  },
+  {
+   "q": "In the Bohr model, what energies can the electron of hydrogen have?",
+   "options": [
+    "Only certain fixed values",
+    "Any value below zero",
+    "Any value above zero"
+   ],
+   "correct": 0,
+   "why": "The levels are fixed. Bohr could not say why. The wave idea can.",
+   "review": "bohr-line-spectra"
+  }
+ ],
+ "figure": {
+  "figure": "matter-waves-uncertainty-ring",
+  "caption": "Only waves that close on themselves survive, so only certain states are allowed."
+ },
+ "chain": [
+  {
+   "cause": "A moving particle has a wavelength, <i>h</i>/(<i>mv</i>)",
+   "effect": "light, slow particles have the longest waves"
+  },
+  {
+   "cause": "The wavelength of an electron is about the size of an atom",
+   "effect": "inside an atom an electron acts as a wave"
+  },
+  {
+   "cause": "A wave held in a small space has to fit",
+   "effect": "only certain energies are allowed"
+  },
+  {
+   "cause": "A wave is spread out",
+   "effect": "an electron has no exact position and speed at the same time"
+  }
+ ],
+ "ideas": [
+  "λ = <i>h</i>/(<i>mv</i>), with mass in kg and speed in m/s.",
+  "Everyday objects have wavelengths far too small to detect.",
+  "Stripes from two slits prove that electrons act as waves.",
+  "Δ<i>x</i> · <i>m</i>Δ<i>v</i> ≥ <i>h</i>/4π. Pin down the place and you lose the speed.",
+  "We can predict the <b>probability</b> of finding an electron, not its path."
+ ],
+ "misconception": {
+  "wrong": "An electron is a tiny ball that wobbles along a wavy path.",
+  "right": "The wave is not a path. It tells you how likely you are to find the electron in each place."
+ },
+ "check": [
+  "gch-matter-waves-uncertainty-1",
+  "gch-matter-waves-uncertainty-3",
+  "gch-matter-waves-uncertainty-5",
+  "gch-matter-waves-uncertainty-7",
+  "gch-matter-waves-uncertainty-9",
+  "gch-matter-waves-uncertainty-10",
+  "gch-matter-waves-uncertainty-13",
+  "gch-matter-waves-uncertainty-15"
+ ],
+ "summary": "Moving matter has a wavelength, <i>h</i>/(<i>mv</i>), which is large enough to matter for electrons. Waves in a small space must fit, and that gives fixed energies. The price is certainty: you cannot know the position and momentum of an electron exactly at the same time."
+}

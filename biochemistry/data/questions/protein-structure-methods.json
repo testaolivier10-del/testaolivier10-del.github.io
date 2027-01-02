@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "protein-structure-methods-s1": {
+   "kind": "quantitative",
+   "title": "Four samples, one question each",
+   "text": "A lab has these samples and has to choose a method for each.",
+   "invented": true,
+   "table": {
+    "caption": "Samples waiting for a method (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Mass (kDa)",
+     "What is known"
+    ],
+    "rows": [
+     [
+      "1",
+      "18",
+      "Dissolves well. The question is how fast one loop moves."
+     ],
+     [
+      "2",
+      "900",
+      "A complex of 14 chains. Little material, and no crystals after many tries."
+     ],
+     [
+      "3",
+      "45",
+      "Grows crystals that scatter X-rays to 1.5 Å. The question is how a drug sits in it."
+     ],
+     [
+      "4",
+      "12",
+      "Shows no fixed shape in solution."
+     ]
+    ]
+   }
+  },
+  "protein-structure-methods-s2": {
+   "kind": "quantitative",
+   "title": "Three maps of one enzyme",
+   "text": "The enzyme has 310 amino acids. Three crystals gave maps of different quality. In the best map, amino acids 60 to 68 cannot be seen.",
+   "invented": true,
+   "table": {
+    "caption": "Three maps of the same enzyme (invented data for practice)",
+    "cols": [
+     "Map",
+     "Resolution (Å)",
+     "Amino acids placed in the map"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.8",
+      "298"
+     ],
+     [
+      "2",
+      "3.0",
+      "290"
+     ],
+     [
+      "3",
+      "6.0",
+      "helices only"
+     ]
+    ]
+   }
+  },
+  "protein-structure-methods-s3": {
+   "kind": "quantitative",
+   "title": "Prediction against experiment",
+   "text": "A program predicted the structure of a protein with 290 amino acids and scored its own confidence from 0 to 100. A crystal structure of the same protein was then solved.",
+   "invented": true,
+   "table": {
+    "caption": "Confidence and crystal data (invented data for practice)",
+    "cols": [
+     "Amino acids",
+     "Confidence score",
+     "In the crystal map"
+    ],
+    "rows": [
+     [
+      "1–20",
+      "35",
+      "not seen"
+     ],
+     [
+      "21–150",
+      "95",
+      "clear, matches"
+     ],
+     [
+      "151–170",
+      "62",
+      "not seen"
+     ],
+     [
+      "171–290",
+      "93",
+      "clear, matches"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-protein-structure-methods-1",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which method suits sample 1 best?",
+   "stimulus": "protein-structure-methods-s1",
+   "options": [
+    "X-ray crystallography, because it gives the finest detail",
+    "Cryo-EM, because the protein dissolves well",
+    "NMR, because it follows small proteins in solution",
+    "An SDS gel, because the loop is short"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Match the method to the question. Motion in a small protein points to NMR.",
+    "options": [
+     "A crystal shows an average of positions. A loop that moves would be blurred or missing.",
+     "At 18 kDa a single particle is very hard to see and line up.",
+     "Right: it reads signals from protein that is free to move, and 18 kDa is a comfortable size.",
+     "A gel gives the mass of the chain, not its motion."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-2",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is cryo-EM the natural choice for sample 2?",
+   "stimulus": "protein-structure-methods-s1",
+   "options": [
+    "It needs no crystal, and large particles are easy to see",
+    "It gives the sequence of each of the 14 chains",
+    "It works on protein in living cells at body temperature",
+    "It needs more protein than a crystal does, which is an advantage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Large, scarce and hard to crystallize: this is where cryo-EM is strongest.",
+    "options": [
+     "Right: a small amount of a big complex suits it well.",
+     "It gives a map. The sequences come from genes or mass spectrometry.",
+     "The sample is frozen in a thin film of ice.",
+     "It usually needs less, which helps here."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-3",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For sample 3, what does the lab gain from the crystals?",
+   "stimulus": "protein-structure-methods-s1",
+   "options": [
+    "The drug can be seen moving in and out",
+    "The mass of the drug can be weighed exactly",
+    "The protein no longer needs to be pure",
+    "The contacts between drug and side chains can be mapped"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Crystallography is still the usual way to see many different drugs in one protein at fine detail.",
+    "options": [
+     "A crystal gives a still, averaged picture.",
+     "That is a job for mass spectrometry.",
+     "Crystals usually grow well from very pure protein.",
+     "Right: at 1.5 Å the positions of both are clear, down to well-placed water molecules."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-4",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A computer predicts a structure for sample 4. What do you expect from the prediction?",
+   "stimulus": "protein-structure-methods-s1",
+   "options": [
+    "A confident, compact fold, because the chain is short",
+    "Low confidence along most of the chain",
+    "No output, because the program needs a crystal",
+    "A structure with the wrong sequence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low confidence is often a real message: this part may have no fixed shape by itself.",
+    "options": [
+     "Length is not the point. The experiment shows no fixed shape.",
+     "Right: a chain without a fixed shape has no single structure to predict.",
+     "The program needs a sequence, not a crystal.",
+     "The sequence is what you give it, so it stays the same."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-5",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which map can show single water molecules bound to the protein?",
+   "stimulus": "protein-structure-methods-s2",
+   "options": [
+    "Map 1",
+    "Map 2",
+    "Map 3",
+    "Maps 2 and 3 together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A smaller number means finer detail.",
+    "options": [
+     "Right: at 1.8 Å, waters that sit still show up as separate round blobs.",
+     "At 3.0 Å you can follow the chain and many side chains, but most waters are lost.",
+     "At 6.0 Å a helix looks like a smooth rod. No single small molecule can be seen.",
+     "Putting two blurred maps side by side does not make a sharp one."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-6",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the enzyme was placed in map 1?",
+   "stimulus": "protein-structure-methods-s2",
+   "why": {
+    "correct": "$\\frac{298}{310} = 96\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      298,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        290,
+        310
+       ]
+      },
+      "why": "That is map 2. Map 1 has 298 amino acids placed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-7",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely reason that amino acids 60 to 68 cannot be seen?",
+   "stimulus": "protein-structure-methods-s2",
+   "options": [
+    "They were cut out of the gene",
+    "They are too small to scatter X-rays",
+    "They are at the center of the protein, where rays do not reach",
+    "They take different positions in different molecules"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Missing density often marks a flexible loop. It does not mean that the loop is missing.",
+    "options": [
+     "The chain would then be shorter. The enzyme has 310 amino acids, and these are among them.",
+     "They have the same kinds of atoms as the rest of the chain.",
+     "X-rays pass through the whole crystal.",
+     "Right: the map is an average over the crystal, so a loop that varies is smeared out."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-8",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A coworker uses map 3 to claim that a lysine makes a salt bridge with a glutamate. What is wrong with that?",
+   "stimulus": "protein-structure-methods-s2",
+   "options": [
+    "Salt bridges do not form inside crystals",
+    "At 6.0 Å the side chains cannot be seen",
+    "Lysine and glutamate have the same charge",
+    "A map from X-rays shows protons instead of electrons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before you trust a detail in a structure, check that the resolution allows it.",
+    "options": [
+     "They do form there, much as in solution.",
+     "Right: the map shows helices as rods, so the claim rests on the model and not on the data.",
+     "They have opposite charges, so a salt bridge is possible.",
+     "X-rays scatter from electrons."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-9",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average confidence for each amino acid over the whole chain?",
+   "stimulus": "protein-structure-methods-s3",
+   "why": {
+    "correct": "Weight each score by the number of amino acids: $\\frac{20(35) + 130(95) + 20(62) + 120(93)}{290} = 88$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          35
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          130,
+          95
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          62
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          120,
+          93
+         ]
+        }
+       ]
+      },
+      290
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        35,
+        95,
+        62,
+        93
+       ]
+      },
+      "why": "That gives each region the same weight. The two long regions make up most of the chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-10",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading fits both columns for amino acids 1 to 20?",
+   "stimulus": "protein-structure-methods-s3",
+   "options": [
+    "They form a helix that the crystal damaged",
+    "They fold tightly against the rest of the protein",
+    "They probably have no single fixed shape",
+    "They are missing from the gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two independent signs that agree make a stronger case than either one.",
+    "options": [
+     "A well-defined helix would usually score high.",
+     "Then the crystal map would show them.",
+     "Right: a low score and missing density point the same way.",
+     "The program was given the full sequence, with these amino acids in it."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-11",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can the high scores for 21 to 150 and 171 to 290 not tell you?",
+   "stimulus": "protein-structure-methods-s3",
+   "options": [
+    "How the chain is folded inside each region",
+    "How the protein changes shape when it binds a drug",
+    "Which amino acids are close to each other in each region",
+    "Where the helices and sheets are"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A confident prediction is a strong starting idea, not a measurement of what the protein does.",
+    "options": [
+     "That is just what a high score supports.",
+     "Right: the program gives one likely shape for the chain. Changes with a partner still need an experiment.",
+     "A confident model shows this well.",
+     "These are among the most reliable parts of a prediction."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-12",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which experiment would best test whether 151 to 170 is a flexible link in solution?",
+   "stimulus": "protein-structure-methods-s3",
+   "options": [
+    "NMR on the protein in solution",
+    "A second crystal grown in the same way",
+    "A reducing SDS gel",
+    "Counting its amino acids with Edman degradation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To ask about motion, use a method that sees motion.",
+    "options": [
+     "Right: it reads each part of the chain and shows which parts move quickly.",
+     "It would most likely show the same gap.",
+     "It gives chain mass, and the chain is unfolded.",
+     "That gives sequence, which is already known."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-13",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does X-ray crystallography need a crystal and not a single molecule?",
+   "options": [
+    "A crystal keeps the X-rays from harming the protein",
+    "A crystal turns X-rays into visible light",
+    "Many molecules lined up alike add their signals together",
+    "A crystal forces each protein into its unfolded form"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Order and repetition turn a hopelessly weak signal into bright spots.",
+    "options": [
+     "X-rays do harm crystals, which is one reason they are kept cold.",
+     "A detector records the scattered X-rays themselves.",
+     "Right: one molecule scatters far too weakly to measure this way.",
+     "Proteins in crystals are folded, and many enzymes still work there."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-14",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In averaging, random noise falls with the square root of the number of pictures. By what factor does the noise fall when you average 90,000 pictures of particles?",
+   "why": {
+    "correct": "$\\sqrt{90{,}000} = 300$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      90000,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 90000,
+      "why": "Noise falls with the square root, not with the number itself."
+     },
+     {
+      "value": 45000,
+      "why": "That is half of the number. The square root of 90,000 is 300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-15",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a crystal, a spot at angle θ comes from planes with spacing <i>d</i>, where λ = 2<i>d</i> sin θ. The X-rays have a wavelength of 0.98 Å, and the farthest spot has sin θ = 0.28. Write the setup for the resolution <i>d</i> in Å. Then give the number.",
+   "why": {
+    "correct": "$d = \\frac{\\lambda}{2 \\sin\\theta} = \\frac{0.98}{2 \\times 0.28} = 1.75$ Å."
+   },
+   "setup": {
+    "answer": "0.98 / (2 * 0.28)",
+    "mistakes": [
+     {
+      "expr": "2 * 0.28 / 0.98",
+      "why": "Upside down. Solve λ = 2d sin θ for d."
+     },
+     {
+      "expr": "0.98 * 2 * 0.28",
+      "why": "That multiplies. To free d, divide the wavelength by 2 sin θ."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.98,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.28
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-16",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One kind of NMR spectrum shows one peak for each backbone N–H. The first amino acid and the prolines give none. How many peaks do you expect from a protein of 104 amino acids with 6 prolines, none of them first?",
+   "why": {
+    "correct": "104 − 6 − 1 = 97. Proline has no H on its backbone N inside a chain, and the free amino end is not seen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        104,
+        6
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 104,
+      "why": "Leave out the prolines and the first amino acid."
+     },
+     {
+      "value": 98,
+      "why": "The prolines are out, but the first amino acid is still counted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-17",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about resolution is right? Select all that apply.",
+   "options": [
+    "A structure at 3.5 Å shows more detail than one at 1.5 Å",
+    "Resolution tells you how many molecules are in the crystal",
+    "At 1.5 Å resolution, each atom is placed with an error of 1.5 Å",
+    "At about 3 Å you can follow the chain but may place some side chains wrongly"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Read the number first, then decide which claims about the structure it can carry.",
+    "options": [
+     "Not right: a smaller number means finer detail.",
+     "Not right: it tells you the size of the smallest detail.",
+     "Not right: positions are usually known several times better than the resolution.",
+     "Right: the backbone is clear, but many side chains are vague."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-structure-methods-18",
+   "unit": "studying-proteins",
+   "topic": "protein-structure-methods",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about cryo-EM.",
+   "why": {
+    "correct": "Each picture is noisy and shows one direction. Many together give a clean view from all sides."
+   },
+   "specific": {
+    "frame": "The sample is frozen so fast that the water becomes ___. Pictures of ___ are sorted by direction and ___ into one map.",
+    "slots": {
+     "a": {
+      "label": "Water becomes",
+      "options": [
+       "a glass",
+       "ice crystals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ice crystals would damage the protein and spoil the picture. Fast freezing avoids them."
+      }
+     },
+     "b": {
+      "label": "Pictures of",
+      "options": [
+       "many single particles",
+       "one large crystal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No crystal is needed. The particles lie separately in the thin film."
+      }
+     },
+     "c": {
+      "label": "Then",
+      "options": [
+       "averaged",
+       "cut apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A single picture is very noisy. Averaging brings out the particle."
+      }
+     }
+    },
+    "model": "The sample is frozen so fast that the water becomes a glass. Pictures of many single particles are sorted by direction and averaged into one map."
+   }
+  }
+ ]
+}

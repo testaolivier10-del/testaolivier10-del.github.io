@@ -1,0 +1,655 @@
+{
+ "stimuli": {
+  "ftc-part-one-s1": {
+   "kind": "visual",
+   "title": "An area that starts at 1",
+   "text": "The picture shows the graph of $f$. Let $g(x) = \\int_1^x f(t)\\,dt$ for $0 \\le x \\le 6$.",
+   "invented": true,
+   "figure": "ftc-part-one-graph"
+  },
+  "ftc-part-one-s2": {
+   "kind": "quantitative",
+   "title": "A function without a formula",
+   "text": "Let $E(x) = \\int_0^x e^{-t^2}\\,dt$. No formula with the usual functions gives $E$. A computer added thin strips and found these values, rounded to four decimals.",
+   "source": "Computed from the definition of the integral",
+   "table": {
+    "caption": "A function without a formula",
+    "cols": [
+     "$x$",
+     "0",
+     "0.5",
+     "1",
+     "1.5",
+     "2"
+    ],
+    "rows": [
+     [
+      "$E(x)$",
+      "0",
+      "0.4613",
+      "0.7468",
+      "0.8562",
+      "0.8821"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-ftc-part-one-1",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g(3)$.",
+   "stimulus": "ftc-part-one-s1",
+   "why": {
+    "correct": "From 1 to 2.5 there is a triangle of area $\\frac{1.5 \\cdot 3}{2} = 2.25$ above the axis, and from 2.5 to 3 one of area 0.25 below it. So $g(3) = 2.25 - 0.25 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          3
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You started at 0. The integral begins at 1."
+     },
+     {
+      "value": 2.5,
+      "why": "The small triangle lies below the axis. Subtract it."
+     },
+     {
+      "value": -1,
+      "why": "That is $f(3)$, the height of the graph."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-2",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g(0)$.",
+   "stimulus": "ftc-part-one-s1",
+   "why": {
+    "correct": "$g(0) = \\int_1^0 f(t)\\,dt = -\\int_0^1 f(t)\\,dt$. The region from 0 to 1 has the average height 2 and the width 1, so $g(0) = -2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          3
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You go from 1 back to 0, so the sign changes."
+     },
+     {
+      "value": 0,
+      "why": "$g(1) = 0$. At 0 the integral runs backward over a region that is not empty."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-3",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g'(4)$.",
+   "stimulus": "ftc-part-one-s1",
+   "why": {
+    "correct": "$g'(x) = f(x)$, and the graph has height −1 at 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the slope of $f$ at 4, so it is $g''(4)$."
+     },
+     {
+      "value": 1,
+      "why": "The graph lies below the axis at 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-4",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does $g$ have a local maximum inside the interval $(0, 6)$?",
+   "stimulus": "ftc-part-one-s1",
+   "options": [
+    "At 1, where $f$ is highest",
+    "At 2.5",
+    "At 3",
+    "At 5.5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$g' = f$. Look for a sign change of $f$ from plus to minus.",
+    "options": [
+     "There $g$ grows fastest, but it keeps growing.",
+     "Right: $f$ changes from positive to negative there, so $g$ stops rising and starts to fall.",
+     "The slope of $f$ changes there. For $g$ the sign of $f$ decides.",
+     "There $f$ goes from negative to positive. That is a local minimum of $g$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-5",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On which intervals is $g$ concave up?",
+   "stimulus": "ftc-part-one-s1",
+   "options": [
+    "On $(0, 2.5)$ and $(5.5, 6)$, where $f$ is positive",
+    "On $(1, 3)$",
+    "On $(2.5, 5.5)$, because $f$ is negative",
+    "On $(0, 1)$ and $(5, 6)$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$g'' = f'$. So $g$ is concave up where $f$ increases.",
+    "options": [
+     "There $g$ is increasing. Concavity needs the slope of $f$.",
+     "There $f$ falls, so $g$ is concave down.",
+     "There $g$ is decreasing.",
+     "Right: there $f$ increases, so the slope of $g$ grows."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-6",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $E'(x)$.",
+   "stimulus": "ftc-part-one-s2",
+   "why": {
+    "correct": "By the first part of the fundamental theorem the derivative is the integrand, with $x$ in place of $t$. The integrand is continuous, so the theorem applies."
+   },
+   "expr": {
+    "answer": "e^(-x^2)",
+    "lhs": "E'(x) =",
+    "mistakes": [
+     {
+      "expr": "-2x*e^(-x^2)",
+      "why": "That is the derivative of the integrand, $E''(x)$."
+     },
+     {
+      "expr": "e^(-x^2)-1",
+      "why": "Nothing has to be subtracted for the lower limit. It is a constant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-7",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_{0.5}^{2} e^{-t^2}\\,dt$ from the table. Give four decimals.",
+   "stimulus": "ftc-part-one-s2",
+   "why": {
+    "correct": "Take the area from 0 to 2 and remove the area from 0 to 0.5: $0.8821 - 0.4613 = 0.4208$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.8821,
+      0.4613
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 1.3434,
+      "why": "The two areas overlap. Subtract, do not add."
+     },
+     {
+      "value": 0.8821,
+      "why": "That starts at 0. The integral starts at 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-8",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the derivative of $\\int_0^{x^2} e^{-t^2}\\,dt$.",
+   "stimulus": "ftc-part-one-s2",
+   "why": {
+    "correct": "This is $E(x^2)$. The chain rule gives $E'(x^2) \\cdot 2x = e^{-(x^2)^2} \\cdot 2x = 2xe^{-x^4}$."
+   },
+   "expr": {
+    "answer": "2x*e^(-x^4)",
+    "lhs": "\\frac{d}{dx}E(x^2) =",
+    "mistakes": [
+     {
+      "expr": "e^(-x^4)",
+      "why": "The upper limit is an inner function. Multiply by its derivative."
+     },
+     {
+      "expr": "2x*e^(-x^2)",
+      "why": "Put $x^2$ in place of $t$: $(x^2)^2 = x^4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-9",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The steps in the second row get smaller and smaller. Why?",
+   "stimulus": "ftc-part-one-s2",
+   "options": [
+    "The strips get lower, since $e^{-x^2}$ falls for $x \\gt 0$",
+    "$E$ is decreasing for $x \\gt 1$",
+    "The computer rounds more and more",
+    "The integrand is negative for large $x$ and takes area away"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The slope of $E$ is $E'(x) = e^{-x^2}$.",
+    "options": [
+     "Right: $E$ still increases, but its slope goes to 0.",
+     "The values grow from 0.7468 to 0.8821.",
+     "Rounding to four decimals cannot explain a step that shrinks from 0.46 to 0.03.",
+     "$e^{-x^2}$ is positive for each $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-10",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f$ is continuous on an interval that contains $a$. What does the first part of the fundamental theorem say about $A(x) = \\int_a^x f(t)\\,dt$?",
+   "options": [
+    "$A(x) = f'(x)$",
+    "$A'(x) = f(x) - f(a)$",
+    "$A'(x) = f(x)$",
+    "$A(x) = f(x)(x - a)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The rate at which the area grows is the height at the moving end.",
+    "options": [
+     "This goes in the wrong direction.",
+     "The lower limit does not show up in the derivative.",
+     "Right: $A$ is an antiderivative of $f$.",
+     "That is one large rectangle. It is correct for a constant $f$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-11",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{d}{dx}\\int_3^x \\frac{t}{t^2 + 5}\\,dt$.",
+   "why": {
+    "correct": "The integrand is continuous, so the derivative is the integrand at $x$. The 3 does not matter."
+   },
+   "expr": {
+    "answer": "x/(x^2+5)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "x/(x^2+5)-3/14",
+      "why": "That subtracts $f(3)$. The lower limit adds a constant to the function, and constants vanish when you differentiate."
+     },
+     {
+      "expr": "(5-x^2)/(x^2+5)^2",
+      "why": "You differentiated the integrand. Integral and derivative undo each other, so nothing is left to do."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-12",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{d}{dx}\\int_x^5 \\ln(1 + t^2)\\,dt$.",
+   "why": {
+    "correct": "Reverse the limits first: $-\\int_5^x \\ln(1 + t^2)\\,dt$. Then the derivative is $-\\ln(1 + x^2)$. If the start moves to the right, the region gets smaller."
+   },
+   "expr": {
+    "answer": "-ln(1+x^2)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "ln(1+x^2)",
+      "why": "Here $x$ is the lower limit. Reverse the limits and watch the sign."
+     },
+     {
+      "expr": "ln(26)-ln(1+x^2)",
+      "why": "The upper limit 5 is constant and contributes nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-13",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{d}{dx}\\int_0^{3x} \\frac{1}{1 + t^3}\\,dt$ for $x \\gt 0$.",
+   "why": {
+    "correct": "Put $3x$ in for $t$ and multiply by the inner derivative 3: $\\frac{1}{1 + (3x)^3} \\cdot 3 = \\frac{3}{1 + 27x^3}$."
+   },
+   "expr": {
+    "answer": "3/(1+27x^3)",
+    "lhs": "=",
+    "domain": [
+     0.1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(1+27x^3)",
+      "why": "The upper limit moves three times as fast as $x$."
+     },
+     {
+      "expr": "3/(1+x^3)",
+      "why": "Put $3x$, not $x$, into the integrand."
+     },
+     {
+      "expr": "3/(1+3x^3)",
+      "why": "Cube the whole input, the factor 3 as well: $(3x)^3 = 27x^3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-14",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\frac{d}{dx}\\int_x^{x^2} \\sqrt{1 + t^2}\\,dt$.",
+   "why": {
+    "correct": "Cut at 0: $\\int_0^{x^2} \\sqrt{1 + t^2}\\,dt - \\int_0^x \\sqrt{1 + t^2}\\,dt$. The first part gives $\\sqrt{1 + x^4} \\cdot 2x$, the second $\\sqrt{1 + x^2}$."
+   },
+   "expr": {
+    "answer": "2x*sqrt(1+x^4)-sqrt(1+x^2)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "sqrt(1+x^4)-sqrt(1+x^2)",
+      "why": "The upper limit is $x^2$. Its derivative $2x$ is missing."
+     },
+     {
+      "expr": "2x*sqrt(1+x^4)",
+      "why": "The lower limit moves too. Subtract its share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-15",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\int_a^x f(t)\\,dt = x^3 - 8$ for each $x$. Find $a$.",
+   "why": {
+    "correct": "Put $x = a$. The left side has no width, so it is 0. Then $a^3 = 8$ and $a = 2$. (And $f(x) = 3x^2$.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Solve $a^3 - 8 = 0$."
+     },
+     {
+      "value": 0,
+      "why": "With $a = 0$ the left side would be 0 at $x = 0$, but the right side is −8 there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-16",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{h \\to 0} \\frac{1}{h}\\int_2^{2 + h} e^{t^2}\\,dt$. Give the exact value.",
+   "why": {
+    "correct": "With $A(x) = \\int_0^x e^{t^2}\\,dt$ the expression is $\\frac{A(2 + h) - A(2)}{h}$. That is a difference quotient, so the limit is $A'(2) = e^{2^2} = e^4$."
+   },
+   "expr": {
+    "answer": "e^4",
+    "lhs": "\\lim =",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "The integral goes to 0, but so does $h$. Read it as a difference quotient."
+     },
+     {
+      "expr": "4e^4",
+      "why": "No derivative of $e^{t^2}$ is needed here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-17",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Define $L(x) = \\int_1^x \\frac{1}{t}\\,dt$ for $x \\gt 0$. Why is $L(0.5)$ negative?",
+   "options": [
+    "Because $\\frac{1}{t}$ is negative between 0.5 and 1",
+    "Because 0.5 is not in the domain",
+    "Because the integral runs from 1 back to 0.5",
+    "Because the area between 0.5 and 1 is smaller than 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$L$ is the natural logarithm, and $\\ln 0.5 \\approx -0.69$.",
+    "options": [
+     "It is positive there: between 1 and 2.",
+     "The domain is all positive numbers.",
+     "Right: the region has a positive area, but we walk through it backward.",
+     "A small area is still positive. The direction makes the sign."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ftc-part-one-18",
+   "unit": "definite-integral",
+   "topic": "ftc-part-one",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Prove for $h \\gt 0$ that the area function $A$ has the derivative $f(x)$.",
+   "why": {
+    "correct": "For negative h the same argument works with the signs reversed."
+   },
+   "specific": {
+    "frame": "A(x + h) − A(x) is the integral of f from x to ___. On this short interval let m be the smallest and M the largest output of f. Then the integral lies between ___. Divide by h: the difference quotient lies between ___. As h → 0, both go to f(x), because f is ___. So the squeeze theorem gives the result.",
+    "slots": {
+     "a": {
+      "label": "Upper end",
+      "options": [
+       "x + h",
+       "h"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The area up to x has been removed. What is left starts at x and has the width h."
+      }
+     },
+     "b": {
+      "label": "Integral",
+      "options": [
+       "mh and Mh",
+       "m and M"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A box has a height and a width. The width is h."
+      }
+     },
+     "c": {
+      "label": "Quotient",
+      "options": [
+       "m and M",
+       "m/h and M/h"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dividing mh by h leaves m."
+      }
+     },
+     "d": {
+      "label": "Reason",
+      "options": [
+       "continuous",
+       "increasing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The theorem also holds for functions that fall. What makes m and M close in on f(x)?"
+      }
+     }
+    },
+    "model": "A(x + h) − A(x) is the integral of f from x to x + h. On this short interval let m be the smallest and M the largest output of f. Then the integral lies between mh and Mh. Divide by h: the difference quotient lies between m and M. As h → 0, both go to f(x), because f is continuous. So the squeeze theorem gives the result."
+   }
+  }
+ ]
+}

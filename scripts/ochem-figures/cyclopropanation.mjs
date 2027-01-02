@@ -144,7 +144,8 @@ FIGURES.push({
     s += text(300, 46, 'Cl₃C⁻', { cls: 'fg-tag' });
     s += rule(16, 150, 344, 150);
     // Row 2: alpha-elimination
-    s += text(180, 170, '2. The same carbon loses Cl⁻ (α-elimination)', { cls: 'fg-lbl', size: 13 });
+    s += text(180, 170, '2. The same carbon loses Cl⁻', { cls: 'fg-lbl', size: 13 });
+    s += text(180, 188, 'α-elimination', { cls: 'fg-tag-mut' });
     s += trichloro(70, 225, false);
     s += lonePair(70, 225, -90, { dist: 20 }) + text(86, 211, '−', { cls: 'fg-warn', size: 15 });
     s += curve(P(88, 228), P(104, 222), { bow: 10 });

@@ -1,0 +1,234 @@
+{
+ "id": "frq-thymol-mouthwash",
+ "type": "problem",
+ "points": 10,
+ "title": "Thymol, from the flame to the mouthwash",
+ "units": [
+  "moles-composition"
+ ],
+ "topics": [
+  "combustion-analysis",
+  "empirical-molecular-formulas",
+  "mole-molar-mass",
+  "percent-composition"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Burning thymol",
+  "invented": true,
+  "text": "Thymol, from the herb thyme, kills bacteria and is used in some mouthwashes. It contains only C, H and O. A chemist burns a 0.3004 g sample completely in oxygen and collects the gases. In another experiment the molar mass is found to be 150 ± 2 g/mol. The mouthwash is 0.064% thymol by mass.",
+  "table": {
+   "caption": "Combustion of thymol (invented data for practice)",
+   "cols": [
+    "Substance",
+    "Mass (g)"
+   ],
+   "rows": [
+    [
+     "Thymol burned",
+     "0.3004"
+    ],
+    [
+     "CO<sub>2</sub> collected",
+     "0.8802"
+    ],
+    [
+     "H<sub>2</sub>O collected",
+     "0.2522"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the moles of carbon atoms and of hydrogen atoms in the sample.",
+   "rubric": [
+    {
+     "point": "0.8802/44.009 = 0.02000 mol of CO<sub>2</sub>, so 0.02000 mol of C.",
+     "accept": [
+      "0.0200 mol C"
+     ]
+    },
+    {
+     "point": "0.2522/18.015 = 0.01400 mol of H<sub>2</sub>O, so 0.02800 mol of H.",
+     "accept": [
+      "0.0280 mol H, with the factor of 2"
+     ]
+    }
+   ],
+   "sample": "Carbon: $\\frac{0.8802\\ \\text{g}}{44.009\\ \\text{g/mol}} = 0.02000$ mol. Hydrogen: $2 \\times \\frac{0.2522\\ \\text{g}}{18.015\\ \\text{g/mol}} = 0.02800$ mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "moles",
+        "args": [
+         0.2522,
+         "H2O"
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "askUnit": false,
+     "tol": 0.0005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "moles",
+        "args": [
+         0.2522,
+         "H2O"
+        ]
+       },
+       "why": "That is the moles of water. Each molecule has two hydrogen atoms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the mass and the moles of oxygen in the sample.",
+   "rubric": [
+    {
+     "point": "Subtracts masses: 0.3004 − 0.2402 − 0.0282 = 0.0320 g.",
+     "accept": [
+      "mass of C and mass of H taken from the sample"
+     ]
+    },
+    {
+     "point": "0.0320/15.999 = 0.00200 mol.",
+     "accept": [
+      "0.0020 mol"
+     ]
+    }
+   ],
+   "sample": "Carbon is $0.02000 \\times 12.011 = 0.2402$ g and hydrogen is $0.02800 \\times 1.008 = 0.0282$ g. Oxygen: $0.3004 - 0.2402 - 0.0282 = 0.0320$ g, or $\\frac{0.0320}{15.999} = 0.00200$ mol."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Write the empirical formula. Then use the molar mass to write the molecular formula.",
+   "rubric": [
+    {
+     "point": "10 to 14 to 1: C<sub>10</sub>H<sub>14</sub>O.",
+     "accept": [
+      "correct ratio from (a) and (b)"
+     ]
+    },
+    {
+     "point": "Its mass is 150.22 g/mol, which matches, so the molecular formula is also C<sub>10</sub>H<sub>14</sub>O.",
+     "accept": [
+      "multiple of 1"
+     ]
+    }
+   ],
+   "sample": "Dividing by 0.00200 gives 10.0 C, 14.0 H and 1 O, so C<sub>10</sub>H<sub>14</sub>O. Its mass is 150.22 g/mol. The measured value is 150, so the multiple is 1 and the molecular formula is the same."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A person rinses with 20.0 g of the mouthwash. How many molecules of thymol is that?",
+   "rubric": [
+    {
+     "point": "0.00064 × 20.0 g = 0.0128 g of thymol.",
+     "accept": [
+      "0.013 g"
+     ]
+    },
+    {
+     "point": "0.0128/150.22 = 8.52 × 10<sup>−5</sup> mol, which is 5.1 × 10<sup>19</sup> molecules.",
+     "accept": [
+      "5 × 10<sup>19</sup>"
+     ]
+    }
+   ],
+   "sample": "$20.0\\ \\text{g} \\times 0.00064 = 0.0128$ g. $\\frac{0.0128\\ \\text{g}}{150.22\\ \\text{g/mol}} = 8.52 \\times 10^{-5}$ mol, and $8.52 \\times 10^{-5} \\times 6.022 \\times 10^{23} = 5.1 \\times 10^{19}$ molecules.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           20,
+           0.00064
+          ]
+         },
+         "C10H14O"
+        ]
+       },
+       6.02214076e+23
+      ]
+     },
+     "prob": false,
+     "rel": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             20,
+             0.064
+            ]
+           },
+           "C10H14O"
+          ]
+         },
+         6.02214076e+23
+        ]
+       },
+       "why": "0.064% is 0.00064 as a decimal."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "In a second run, black soot is left in the tube. Explain how this changes the percent of carbon and the mass of oxygen that the chemist calculates.",
+   "rubric": [
+    {
+     "point": "Soot is carbon that did not become CO<sub>2</sub>, so the percent of carbon comes out too low.",
+     "accept": [
+      "less CO<sub>2</sub>, less carbon"
+     ]
+    },
+    {
+     "point": "Oxygen is found by difference, so the missing carbon is counted as oxygen, which comes out too high.",
+     "accept": [
+      "oxygen too high"
+     ]
+    }
+   ],
+   "sample": "Soot is mostly carbon. That carbon never reaches the CO<sub>2</sub> absorber, so the percent of carbon is too low. Oxygen is whatever mass is left after carbon and hydrogen are taken away, so the missing carbon is counted as oxygen and the oxygen is too high."
+  }
+ ]
+}

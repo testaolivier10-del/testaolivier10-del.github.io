@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free NREMT Anki Deck for EMTs (2025 Outline) | LevlPrep</title>
+<meta name="description" content="Download an Anki deck for the NREMT-EMT, free: 571 cards in six topics, matched to the 2025 exam outline, each linked to the note that explains it. No sign up.">
+<link rel="canonical" href="https://levlprep.com/nremt/anki-deck.html">
+<meta property="og:title" content="Free NREMT Anki Deck for EMTs (2025 Outline) | LevlPrep">
+<meta property="og:description" content="Download an Anki deck for the NREMT-EMT, free: 571 cards in six topics, matched to the 2025 exam outline, each linked to the note that explains it. No sign up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/nremt/anki-deck.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/nremt/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/course/base.css">
+<link rel="stylesheet" href="../assets/course/study.css">
+<!-- Shared across every subject on LevlPrep: one login, one level, one
+     streak. Deferred, like every script on the page, so the page paints
+     before they arrive; they still run first, in this order. -->
+<script src="../assets/errors.js" defer></script>
+<script src="../assets/account.js" defer></script>
+<script src="../assets/hub-progress.js" defer></script>
+<script src="../assets/chime.js" defer></script>
+<script src="../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<!-- The card and its controls are shared with the ochem deck. -->
+<style>
+/* Ochem gets .module-card and .empty-panel from ochem.css; NREMT pages do
+   not load it, so the deck's end screen keeps these here. Everything else
+   is in assets/course/study.css (docs/course-shell.md, W-C). */
+.module-card{background:var(--white);border:var(--bw) solid var(--line);border-radius:var(--radius-lg);padding:20px 22px;box-shadow:var(--lift-sm);margin-bottom:16px;}
+.empty-panel{background:var(--white);border:var(--bw) dashed var(--line);border-radius:var(--radius-lg);padding:32px 28px;text-align:center;}
+.empty-panel h2{margin:0 0 8px;font-size:19px;}
+.empty-panel p{margin:0 auto;max-width:48ch;color:var(--muted);font-weight:600;font-size:14.5px;}
+.rec-card{background:var(--white);border-radius:var(--radius-lg);padding:clamp(20px,4vw,26px);box-shadow:var(--shadow-card);margin-bottom:16px;}
+.rec-card .k{font:900 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin-bottom:8px;}
+.rec-card h2{font:900 clamp(18px,3vw,22px) var(--font-ui);margin:0 0 8px;line-height:1.25;padding-top:0;border-top:0;}
+.rec-card h2:focus{outline:none;}
+.rec-card p{margin:0 0 16px;font-size:14.5px;font-weight:600;line-height:1.6;color:var(--ink);}
+.rec-card .actions{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px;}
+.rec-card .fc-xp{color:var(--accent-text);}
+#fcDone .fc-note a{color:var(--accent-text);font-weight:800;}
+</style>
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/nremt/anki-deck.html#resource",
+      "name": "Free NREMT Anki deck",
+      "url": "https://levlprep.com/nremt/anki-deck.html",
+      "description": "Download an Anki deck for the NREMT-EMT, free: 571 cards in six topics, matched to the 2025 exam outline, each linked to the note that explains it. No sign up.",
+      "learningResourceType": "Flashcards",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NREMT-EMT",
+          "item": "https://levlprep.com/nremt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Anki deck",
+          "item": "https://levlprep.com/nremt/anki-deck.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://levlprep.com/nremt/anki-deck.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a free Anki deck for the NREMT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This one has 571 cards for the EMT exam and is free to download with no sign up. The older shared decks on AnkiWeb often follow one textbook, and many were last updated before the exam changed in April 2025."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it up to date with the 2025 exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is written from the LevlPrep notes, which follow the 2025 outline and the 2025 American Heart Association guidelines. Your course and local protocols always come first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Anki enough to pass the NREMT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cards are good for facts, numbers and terms. The exam mostly asks what you would do next with a patient, so use the cards for recall and practice questions for judgment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the deck is updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download it again and open the file. Anki updates the cards you have, adds new ones and keeps your progress."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  .ank h2{font-size:21px;margin:34px 0 10px}
+  .ank p,.ank li{font-size:16px;font-weight:600;color:var(--muted);line-height:1.6;max-width:66ch}
+  .ank strong{color:var(--ink);font-weight:800}
+  .ank ol,.ank ul{padding-left:20px;margin:8px 0 0}.ank li{margin-bottom:7px}
+  .ank-t{width:100%;max-width:760px;border-collapse:collapse;margin:10px 0 0}
+  .ank-t th,.ank-t td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:600;color:var(--muted);line-height:1.45}
+  .ank-t th{font-weight:800;color:var(--ink)}
+  .ank-t .n{white-space:nowrap}
+  .ank-dl{display:inline-block;font-weight:800;color:var(--accent-text);white-space:nowrap;padding:6px 0}
+  .ank-big{display:inline-block;background:var(--ink);color:var(--white);font:800 17px var(--font-ui);padding:14px 24px;border-radius:14px;text-decoration:none;margin:14px 0 4px}
+  .ank .small{font-size:14px}
+  @media (max-width:560px){.ank-t .sp{display:none}}
+</style>
+</head>
+<body>
+  <header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- crumb:start -->
+<div class="xshell" data-crumb><nav class="site-crumb" aria-label="Breadcrumb"><a href="/">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="/nremt/">NREMT-EMT</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Anki deck</span></nav></div>
+<!-- crumb:end -->
+  <noscript><div class="site-nav-fallback" style="max-width:1120px;margin:0 auto;padding:14px clamp(20px,4vw,56px)"><a href="index.html">Home</a> · <a href="study-notes.html">Learn</a> · <a href="practice.html">Practice</a> · <a href="review.html">Review</a> · <a href="practice.html?m=exam">Exams</a> · <a href="glossary.html">Glossary</a> · <a href="tools.html">Tools</a> · <a href="dashboard.html">Dashboard</a></div></noscript>
+<main id="main" class="xshell ank">
+  <header class="page-head">
+    <div class="eyebrow">NREMT-EMT</div>
+    <h1>Free NREMT Anki deck</h1>
+    <p class="lede">571 cards for the EMT exam, matched to the 2025 outline. Every card links to the note that explains it.</p>
+    <a class="ank-big" href="../anki/levlprep-nremt-emt.apkg" download data-deck="nremt">Download the deck</a>
+    <p class="small">368 KB, no sign up. Prefer your browser? <a href="flashcards.html">Use the same cards here</a>.</p>
+  </header>
+  <h2>What is in it</h2>
+  <p>391 questions on facts and care, 150 terms and 30 mnemonics and reference cards, in six parts you can study one at a time.</p>
+  <div class="table-wrap"><table class="ank-t"><tbody><tr><th scope="row">Airway &amp; Respiratory</th><td class="n">79 cards</td></tr><tr><th scope="row">Cardiac &amp; Medical</th><td class="n">153 cards</td></tr><tr><th scope="row">Trauma</th><td class="n">87 cards</td></tr><tr><th scope="row">OB/Peds &amp; Special Populations</th><td class="n">73 cards</td></tr><tr><th scope="row">Assessment</th><td class="n">101 cards</td></tr><tr><th scope="row">EMS Operations</th><td class="n">78 cards</td></tr></tbody></table></div>
+  <h2>Sample cards</h2>
+  <div class="table-wrap"><table class="ank-t"><tbody><tr><th scope="row">Beck triad (cardiac tamponade)?</th><td>Hypotension, jugular vein distention and muffled heart sounds.</td></tr><tr><th scope="row">Where and how tight is a tourniquet applied?</th><td>High and tight on the limb, or 2–3 inches above the wound and not over a joint; tightened until the bleeding stops and the distal pulse is gone. Add a second above the first if one is not enough.</td></tr><tr><th scope="row">Most valuable piece of history in a suspected stroke?</th><td>The time last known well (symptom onset). Clot-busting treatment typically needs to start within 3–4.5 hours.</td></tr><tr><th scope="row">Choking patient who is obviously pregnant or too large to reach around: what replaces abdominal thrusts?</th><td>Chest thrusts.</td></tr><tr><th scope="row">Which treatments are allowed during START triage?</th><td>Only quick life-saving ones: opening the airway and controlling major bleeding (e.g. a tourniquet). Then move on.</td></tr><tr><th scope="row">Care for a nosebleed?</th><td>Sit the patient up leaning forward and pinch the soft part of the nostrils together for 10–15 minutes. Do not tilt the head back (blood is swallowed or aspirated).</td></tr></tbody></table></div>
+  <h2>How to use it</h2>
+  <ol>
+          <li>Get Anki free at <a href="https://apps.ankiweb.net/" rel="noopener">apps.ankiweb.net</a> (Windows, Mac, Linux; AnkiDroid is free on Android, the iPhone app is paid).</li>
+          <li>Download the deck and open the file. Anki adds it for you.</li>
+          <li>Start with about 20 new cards a day and do your reviews first.</li>
+        </ol>
+  <p>Then test yourself with <a href="practice.html">practice questions</a>. Cards help you remember; questions teach you to choose.</p>
+  <h2>Questions</h2>
+  <p><strong>Is there a free Anki deck for the NREMT?</strong><br>Yes. This one has 571 cards for the EMT exam and is free to download with no sign up. The older shared decks on AnkiWeb often follow one textbook, and many were last updated before the exam changed in April 2025.</p><p><strong>Is it up to date with the 2025 exam?</strong><br>It is written from the LevlPrep notes, which follow the 2025 outline and the 2025 American Heart Association guidelines. Your course and local protocols always come first.</p><p><strong>Is Anki enough to pass the NREMT?</strong><br>No. Cards are good for facts, numbers and terms. The exam mostly asks what you would do next with a patient, so use the cards for recall and practice questions for judgment.</p><p><strong>What happens when the deck is updated?</strong><br>Download it again and open the file. Anki updates the cards you have, adds new ones and keeps your progress.</p>
+  <p class="small">LevlPrep is made by <a href="../about.html">Olivier Testa</a>, a nationally certified EMT, with AI helping to draft the content (<a href="../sources.html">how it is made</a>). These are not real exam questions, and the National Registry does not endorse this site. Studying something else? <a href="../anki.html">All free decks</a>.</p>
+</main>
+<div class="xshell">
+  <footer>
+    <p>Widely taught EMT content, current to the 2025 AHA guidelines. Defer to your course and local protocol for anything protocol-specific.</p>
+    <p class="privacy-link"><a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../about.html">About</a> &middot; <a href="../sources.html">Sources</a> &middot; <a href="../changelog.html">What&rsquo;s new</a> &middot; <a href="../premium.html">Premium</a> &middot; <a href="../teach/">Teachers</a> &middot; <a href="../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+  </footer>
+</div>
+<script src="assets/nav.js" defer></script>
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href$=".apkg"]');
+  if(a && window.LevlAnalytics && window.LevlAnalytics.event) window.LevlAnalytics.event('anki-download', { deck: a.getAttribute('data-deck') });
+});
+</script>
+</body>
+</html>

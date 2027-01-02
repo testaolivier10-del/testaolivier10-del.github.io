@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "titration-curves-s1": {
+   "kind": "quantitative",
+   "title": "Titrating an unknown acid",
+   "text": "A student adds 0.100 M NaOH to 20.0 mL of a weak acid with one proton to give.",
+   "invented": true,
+   "table": {
+    "caption": "pH during the titration (invented data for practice)",
+    "cols": [
+     "NaOH added (mL)",
+     "pH"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.60"
+     ],
+     [
+      "5.0",
+      "3.72"
+     ],
+     [
+      "10.0",
+      "4.20"
+     ],
+     [
+      "15.0",
+      "4.68"
+     ],
+     [
+      "20.0",
+      "8.45"
+     ],
+     [
+      "25.0",
+      "12.05"
+     ]
+    ]
+   }
+  },
+  "titration-curves-s2": {
+   "kind": "quantitative",
+   "title": "The three protons of phosphoric acid",
+   "text": "H<sub>3</sub>PO<sub>4</sub> loses its protons one at a time.",
+   "source": "Published values at 25 °C, rounded",
+   "table": {
+    "caption": "Phosphoric acid at 25 °C",
+    "cols": [
+     "Step",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "H<sub>3</sub>PO<sub>4</sub> to H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+      "2.15"
+     ],
+     [
+      "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> to HPO<sub>4</sub><sup>2−</sup>",
+      "6.86"
+     ],
+     [
+      "HPO<sub>4</sub><sup>2−</sup> to PO<sub>4</sub><sup>3−</sup>",
+      "12.4"
+     ]
+    ]
+   }
+  },
+  "titration-curves-s3": {
+   "kind": "quantitative",
+   "title": "An acid with two protons",
+   "text": "A sample of a pure compound is titrated. The base is given in equivalents: 1.0 means one mole of NaOH for each mole of the compound.",
+   "invented": true,
+   "table": {
+    "caption": "Titration of an unknown compound (invented data for practice)",
+    "cols": [
+     "Equivalents of NaOH",
+     "pH"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "3.0"
+     ],
+     [
+      "1.0",
+      "5.6"
+     ],
+     [
+      "1.5",
+      "8.2"
+     ],
+     [
+      "2.0",
+      "10.7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-titration-curves-1",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "On a titration curve, where is the pH equal to the p<i>K</i><sub>a</sub>?",
+   "options": [
+    "At the start, before any base is added",
+    "Halfway to the equivalence point",
+    "At the equivalence point",
+    "Where the curve is steepest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At the halfway point [A<sup>−</sup>] equals [HA], so the log term is zero.",
+    "options": [
+     "There, nearly all of the acid still holds its proton.",
+     "Right: half of the acid has lost its proton, so the two forms are equal.",
+     "There, all of the acid has lost its proton.",
+     "The curve is steepest at the equivalence point. At the p<i>K</i><sub>a</sub> it is flat."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-2",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "The equivalence point is at 20.0 mL. What is the p<i>K</i><sub>a</sub> of the acid?",
+   "stimulus": "titration-curves-s1",
+   "why": {
+    "correct": "Halfway to the equivalence point is 10.0 mL. The pH there is 4.20, and that is the p<i>K</i><sub>a</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      4.2,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 8.45,
+      "why": "That is the pH at the equivalence point. Read the pH at half that volume."
+     },
+     {
+      "value": 2.6,
+      "why": "That is the pH of the acid before any base was added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-3",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the concentration of the acid at the start, in M. Then give the value.",
+   "stimulus": "titration-curves-s1",
+   "why": {
+    "correct": "At the equivalence point the moles of NaOH equal the moles of acid: 0.100 M × 20.0 mL = 2.00 mmol. That was in 20.0 mL, so the acid was 0.100 M."
+   },
+   "setup": {
+    "answer": "0.100 * 20.0 / 20.0",
+    "mistakes": [
+     {
+      "expr": "0.100 * 10.0 / 20.0",
+      "why": "That uses the halfway volume. All the acid has reacted at the equivalence point."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.1,
+         20
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-titration-curves-4",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the pH above 7 at the equivalence point, although acid and base are matched?",
+   "stimulus": "titration-curves-s1",
+   "options": [
+    "Some of the NaOH is still left over at that point",
+    "The acid turned out to be a strong acid",
+    "The conjugate base takes some protons from water",
+    "Water gives up all of its protons there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At the equivalence point the solution holds A<sup>−</sup>, which is a weak base.",
+    "options": [
+     "It is matched exactly. Extra NaOH appears only after 20.0 mL.",
+     "With a strong acid the equivalence point would be at pH 7.",
+     "Right: that leaves a little OH<sup>−</sup>, so the solution is slightly basic.",
+     "Only a tiny share of water molecules is involved."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-5",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 15.0 mL, what is the ratio [A<sup>−</sup>]/[HA]?",
+   "stimulus": "titration-curves-s1",
+   "why": {
+    "correct": "15.0 mL has changed 1.50 mmol of HA into A<sup>−</sup>. That leaves 0.50 mmol of HA: $\\frac{1.50}{0.50} = 3$. The pH agrees: $4.20 + \\log 3 = 4.68$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        20
+       ]
+      },
+      "why": "That is the share of the acid that has reacted. The ratio compares A− with the HA that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-6",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which form is most common at pH 5.0?",
+   "stimulus": "titration-curves-s2",
+   "options": [
+    "H<sub>3</sub>PO<sub>4</sub>",
+    "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+    "HPO<sub>4</sub><sup>2−</sup>",
+    "PO<sub>4</sub><sup>3−</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go through the steps in order. Each proton is mostly off once the pH is above its p<i>K</i><sub>a</sub>.",
+    "options": [
+     "The pH is well above 2.15, so the first proton is gone.",
+     "Right: the first proton is off, and the second is still mostly on.",
+     "The pH is about 1.9 units below 6.86, so only about 1% has lost the second proton.",
+     "The third proton stays on until the pH is near 12."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-7",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the average charge on a phosphate at pH 7.40? Give the sign.",
+   "stimulus": "titration-curves-s2",
+   "why": {
+    "correct": "The first proton is fully off (−1) and the third fully on. The share that has lost the second is $\\frac{10^{0.54}}{1 + 10^{0.54}} = 0.78$. Total: −1.78."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "fractionBase",
+         "args": [
+          7.4,
+          6.86
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": -1.5,
+      "why": "That would be true at pH 6.86, where the second step is half done."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "fractionBase",
+         "args": [
+          7.4,
+          6.86
+         ]
+        }
+       ]
+      },
+      "why": "Do not forget the first proton, which is already gone. It adds another −1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-8",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You start with 10 mmol of H<sub>3</sub>PO<sub>4</sub>. How many mmol of NaOH bring it to pH 6.86?",
+   "stimulus": "titration-curves-s2",
+   "why": {
+    "correct": "The first proton needs 10 mmol. At pH 6.86 the second step is half done, which needs 5 mmol more: 15 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That covers the second step only. The first proton has to come off before it."
+     },
+     {
+      "value": 20,
+      "why": "That finishes the second step. At its pKa it is only half done."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-9",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair does most of the buffering in a phosphate solution at pH 7?",
+   "stimulus": "titration-curves-s2",
+   "options": [
+    "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup>",
+    "H<sub>3</sub>PO<sub>4</sub> and H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+    "HPO<sub>4</sub><sup>2−</sup> and PO<sub>4</sub><sup>3−</sup>",
+    "H<sub>3</sub>PO<sub>4</sub> and PO<sub>4</sub><sup>3−</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pick the step whose p<i>K</i><sub>a</sub> is closest to the pH.",
+    "options": [
+     "Right: their p<i>K</i><sub>a</sub> of 6.86 is next to pH 7, so both forms are plentiful.",
+     "This pair works near pH 2.15.",
+     "This pair works near pH 12.4.",
+     "These differ by three protons. A buffer pair differs by one."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-10",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the two p<i>K</i><sub>a</sub> values?",
+   "stimulus": "titration-curves-s3",
+   "options": [
+    "5.6 and 10.7",
+    "3.0 and 5.6",
+    "5.6 and 8.2",
+    "3.0 and 8.2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each step is half done at 0.5 and 1.5 equivalents.",
+    "options": [
+     "Those are the pH values at the two equivalence points.",
+     "3.0 is right. 5.6 is where the first step has just finished.",
+     "8.2 is right. 5.6 is an equivalence point, not a halfway point.",
+     "Right: these are the pH values at 0.5 and 1.5 equivalents, halfway through each step."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-11",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first equivalence point lies midway between the two p<i>K</i><sub>a</sub> values. Check it: what is the average of the two?",
+   "stimulus": "titration-curves-s3",
+   "why": {
+    "correct": "$\\frac{3.0 + 8.2}{2} = 5.6$, which matches the pH at 1.0 equivalent."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pI",
+     "args": [
+      3.0,
+      8.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 11.2,
+      "why": "That is the sum. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-12",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which pH would this compound be the poorest buffer?",
+   "stimulus": "titration-curves-s3",
+   "options": [
+    "3.0",
+    "5.6",
+    "8.2",
+    "3.5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Buffering is poor far from every p<i>K</i><sub>a</sub>. On the curve, look for the steep part.",
+    "options": [
+     "That is a p<i>K</i><sub>a</sub>, where buffering is strongest.",
+     "Right: it is 2.6 units from both p<i>K</i><sub>a</sub> values, so the curve is steep there.",
+     "That is the other p<i>K</i><sub>a</sub>.",
+     "That is within one unit of the first p<i>K</i><sub>a</sub>, so it still buffers well."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-13",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Read the shape of a titration curve. Complete the statement.",
+   "why": {
+    "correct": "Flat means buffered. Steep means that nothing is left to take up the base."
+   },
+   "specific": {
+    "frame": "Where the curve is flat, added base changes the pH ___. That happens near ___. The curve is steepest near ___.",
+    "slots": {
+     "a": {
+      "label": "Change",
+      "options": [
+       "a little",
+       "a lot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A flat curve means that the pH hardly climbs as base goes in."
+      }
+     },
+     "b": {
+      "label": "Flat part",
+      "options": [
+       "the p<i>K</i><sub>a</sub>",
+       "the equivalence point",
+       "pH 7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There one form has just run out, so the pH jumps.",
+       "2": "Nothing is special about pH 7 unless the p<i>K</i><sub>a</sub> is near it."
+      }
+     },
+     "c": {
+      "label": "Steep part",
+      "options": [
+       "the equivalence point",
+       "the p<i>K</i><sub>a</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At the p<i>K</i><sub>a</sub> both forms are plentiful, so the curve is flat."
+      }
+     }
+    },
+    "model": "Where the curve is flat, added base changes the pH a little. That happens near the p<i>K</i><sub>a</sub>. The curve is steepest near the equivalence point."
+   }
+  },
+  {
+   "id": "bch-titration-curves-14",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two acids of the same concentration and volume are titrated with the same NaOH. One has p<i>K</i><sub>a</sub> 4 and the other p<i>K</i><sub>a</sub> 6. What do the two curves share?",
+   "options": [
+    "The volume at the equivalence point",
+    "The pH at the halfway point",
+    "The pH at the start",
+    "The pH at the equivalence point"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Volume tells you how much acid there is. pH along the way tells you how strong it is.",
+    "options": [
+     "Right: it depends on the moles of acid, which are the same.",
+     "That is the p<i>K</i><sub>a</sub>, and it differs.",
+     "The stronger acid starts at a lower pH.",
+     "The weaker acid has the stronger conjugate base, so its pH is higher there."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-15",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "It takes 12.0 mL of 0.250 M NaOH to reach the equivalence point of a 50.0 mL sample of a weak acid with one proton. What was the concentration of the acid, in mM?",
+   "why": {
+    "correct": "$0.250 \\times 12.0 = 3.00$ mmol of acid in 50.0 mL: $\\frac{3.00}{50.0} = 0.0600$ M, or 60.0 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          12
+         ]
+        },
+        1000
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.06,
+      "why": "That is in M. Multiply by 1000 for mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-16",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does an acid with two protons usually have a higher second p<i>K</i><sub>a</sub> than first?",
+   "options": [
+    "The second proton is bonded to a heavier atom",
+    "The solution holds more water by then",
+    "It is harder to pull H<sup>+</sup> from something more negative",
+    "The first proton goes back on whenever the second one leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After the first proton leaves, the molecule is one charge more negative.",
+    "options": [
+     "In phosphoric acid all three are on oxygen, and the values still climb.",
+     "The amount of water does not set the p<i>K</i><sub>a</sub>.",
+     "Right: opposite charges attract, so the second proton is held more tightly.",
+     "At a pH above the first p<i>K</i><sub>a</sub> it stays mostly off."
+    ]
+   }
+  },
+  {
+   "id": "bch-titration-curves-17",
+   "unit": "water-ph-buffers",
+   "topic": "titration-curves",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts can you read from the titration curve of a pure weak acid with one proton, if you know the volume of the sample and the concentration of the NaOH? Select all that apply.",
+   "options": [
+    "Its p<i>K</i><sub>a</sub>",
+    "Its full chemical structure",
+    "How quickly it reacts with NaOH",
+    "Its concentration"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "One curve gives you how much and how strong.",
+    "options": [
+     "Right: the pH at the halfway volume.",
+     "Not from this alone. Many acids share a similar p<i>K</i><sub>a</sub>.",
+     "Not from this. The curve shows equilibrium, not speed.",
+     "Right: from the volume at the equivalence point."
+    ]
+   }
+  }
+ ]
+}

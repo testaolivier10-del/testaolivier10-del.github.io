@@ -1,0 +1,71 @@
+{
+ "topic": "frequency-dependent",
+ "hook": "In Lake Tanganyika lives a small fish that eats the scales of other fish. Some have a mouth that bends left, others right, and each kind attacks one side of its prey. When one kind becomes common, the prey learn to guard that side. Then it pays to be the other kind.",
+ "prereq": [
+  {
+   "q": "With constant fitnesses, a type that is fitter than the others will",
+   "options": [
+    "become more and more common",
+    "stay rare",
+    "rise and then fall back"
+   ],
+   "correct": 0,
+   "why": "If its advantage does not change, nothing stops it.",
+   "review": "fitness-selection-coefficients"
+  },
+  {
+   "q": "What makes an equilibrium stable?",
+   "options": [
+    "A small push in either direction is undone",
+    "The frequencies are equal",
+    "No selection acts there"
+   ],
+   "correct": 0,
+   "why": "Selection brings the population back from both sides.",
+   "review": "heterozygote-advantage"
+  }
+ ],
+ "figure": {
+  "figure": "frequency-dependent-two-crossings",
+  "caption": "Look at which line is on top just to the left of the crossing. That type rises there."
+ },
+ "chain": [
+  {
+   "cause": "A type becomes common",
+   "effect": "predators, partners or parasites meet it more often"
+  },
+  {
+   "cause": "Being familiar hurts it",
+   "effect": "its fitness falls below that of rare types"
+  },
+  {
+   "cause": "Rare types rise",
+   "effect": "until the fitnesses are equal"
+  },
+  {
+   "cause": "If being familiar helps instead",
+   "effect": "the common type rises to 100%"
+  }
+ ],
+ "ideas": [
+  "Fitness is not a fixed number here. It is a line or a curve against frequency.",
+  "Balance: set the two fitnesses equal and solve for $f$.",
+  "Negative dependence: stable, keeps variation. Positive dependence: unstable, removes it within a place.",
+  "Equal fitness at the balance does not mean equal numbers."
+ ],
+ "misconception": {
+  "wrong": "If two types are equally fit today, selection is not acting on them.",
+  "right": "They may be equal because selection has brought them to the balance. Shift the frequency and the difference appears."
+ },
+ "check": [
+  "evo-frequency-dependent-1",
+  "evo-frequency-dependent-2",
+  "evo-frequency-dependent-4",
+  "evo-frequency-dependent-6",
+  "evo-frequency-dependent-7",
+  "evo-frequency-dependent-8",
+  "evo-frequency-dependent-12",
+  "evo-frequency-dependent-14"
+ ],
+ "summary": "When fitness depends on how common a type is, selection can keep types together or push them apart. If rare types do better, there is a stable balance where fitnesses are equal, as in the orchids. If common types do better, one takes over within each place, as with warning colors. Self-incompatibility alleles in plants show how strongly rare types can gain."
+}

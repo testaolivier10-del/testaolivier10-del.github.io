@@ -1,0 +1,76 @@
+{
+ "topic": "enzyme-basics",
+ "hook": "Take one zinc ion out of some enzymes and a protein of thousands of atoms stops dead. Put the zinc back and it starts again. Almost everything an enzyme does happens in one small pocket, and this lesson is about what is in it.",
+ "prereq": [
+  {
+   "q": "How can residues far apart in a sequence end up touching?",
+   "options": [
+    "The chain folds and brings them together",
+    "Peptide bonds form between them",
+    "The ribosome joins them twice"
+   ],
+   "correct": 0,
+   "why": "Tertiary structure is the full fold of one chain. It puts distant residues side by side.",
+   "review": "tertiary-structure"
+  },
+  {
+   "q": "A site has a dissociation constant of 5 μM. When is half of it filled?",
+   "options": [
+    "At 5 μM of free ligand",
+    "At 10 μM of free ligand",
+    "At any concentration above 1 μM"
+   ],
+   "correct": 0,
+   "why": "The dissociation constant is the free ligand concentration that fills half of the sites.",
+   "review": "binding-equilibria"
+  }
+ ],
+ "figure": {
+  "figure": "enzyme-basics-pocket",
+  "caption": "Three residues from different parts of the chain line one pocket."
+ },
+ "chain": [
+  {
+   "cause": "The chain folds",
+   "effect": "side chains from distant places line one pocket"
+  },
+  {
+   "cause": "The substrate fits the pocket",
+   "effect": "weak interactions hold it, and the enzyme-substrate complex forms"
+  },
+  {
+   "cause": "Binding can change the shape of the enzyme",
+   "effect": "the reacting groups move into place"
+  },
+  {
+   "cause": "Side chains and any cofactor act on the substrate",
+   "effect": "bonds break and form"
+  },
+  {
+   "cause": "The product fits less well and leaves",
+   "effect": "the enzyme is ready for the next one"
+  }
+ ],
+ "ideas": [
+  "The <b>active site</b> is a small pocket where the substrate binds and reacts.",
+  "E + S → ES → E + P. The enzyme comes out unchanged.",
+  "<b>Cofactors</b> are metal ions or coenzymes. Without its cofactor an enzyme is an apoenzyme, usually inactive.",
+  "Enzymes are sorted into seven classes by the <b>reaction</b>, not by shape.",
+  "Fit has to match in shape, charge and handedness."
+ ],
+ "misconception": {
+  "wrong": "The substrate fits the enzyme like a key in a stiff lock.",
+  "right": "Many enzymes change shape when the substrate binds. This is induced fit, and it helps put the reacting groups in place."
+ },
+ "check": [
+  "bch-enzyme-basics-1",
+  "bch-enzyme-basics-3",
+  "bch-enzyme-basics-4",
+  "bch-enzyme-basics-6",
+  "bch-enzyme-basics-11",
+  "bch-enzyme-basics-14",
+  "bch-enzyme-basics-16",
+  "bch-enzyme-basics-18"
+ ],
+ "summary": "An enzyme binds its substrate in a small pocket built by folding, the active site. Weak interactions hold the substrate, and side chains, sometimes with a metal ion or coenzyme, do the chemistry. Remove a needed cofactor and you have an apoenzyme that does not work until the cofactor returns."
+}

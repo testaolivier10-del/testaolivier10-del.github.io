@@ -1,0 +1,820 @@
+{
+ "stimuli": {
+  "curved-relationships-s1": {
+   "kind": "quantitative",
+   "title": "A drug leaves the blood of a calf",
+   "text": "A veterinarian gives a calf one injection and takes five blood samples. For a straight line on the raw values <i>R</i>² is 0.94. For the natural logarithm of the concentration, the line is: ln(conc.) = 3.70 − 0.233 × hours, with <i>R</i>² = 0.999.",
+   "invented": true,
+   "table": {
+    "caption": "Concentration of the drug (invented data for practice)",
+    "cols": [
+     "Hours",
+     "0",
+     "2",
+     "4",
+     "6",
+     "8"
+    ],
+    "rows": [
+     [
+      "Concentration (mg/L)",
+      "40.0",
+      "26.0",
+      "15.5",
+      "10.2",
+      "6.2"
+     ],
+     [
+      "Residual from the straight line",
+      "3.7",
+      "−1.9",
+      "−4.1",
+      "−1.0",
+      "3.3"
+     ],
+     [
+      "ln(concentration)",
+      "3.69",
+      "3.26",
+      "2.74",
+      "2.32",
+      "1.82"
+     ]
+    ]
+   }
+  },
+  "curved-relationships-s2": {
+   "kind": "quantitative",
+   "title": "How many aphids can a ladybird eat?",
+   "text": "A ladybird gets between 5 and 100 aphids and eats for one day. The computer fits a straight line and the curve $y = \\frac{30x}{12 + x}$, where <i>x</i> is the number of aphids offered and <i>y</i> the number eaten.",
+   "invented": true,
+   "table": {
+    "caption": "Two fits to the same 24 ladybirds; both estimate two numbers (invented data for practice)",
+    "cols": [
+     "Fit",
+     "Sum of squared residuals"
+    ],
+    "rows": [
+     [
+      "Straight line",
+      "312"
+     ],
+     [
+      "Curve that levels off",
+      "41"
+     ]
+    ]
+   }
+  },
+  "curved-relationships-s3": {
+   "kind": "quantitative",
+   "title": "Fast at a certain warmth",
+   "text": "Forty beetles run on a track at temperatures from 15 to 42 °C. A quadratic fit gives: speed (cm/s) = −50 + 5.4 × temperature − 0.09 × temperature².",
+   "invented": true,
+   "table": {
+    "caption": "Quadratic regression of running speed (invented data for practice)",
+    "cols": [
+     "Term",
+     "Estimate",
+     "Standard error",
+     "p"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "−50",
+      "9.0",
+      "< 0.001"
+     ],
+     [
+      "Temperature",
+      "5.4",
+      "0.65",
+      "< 0.001"
+     ],
+     [
+      "Temperature²",
+      "−0.09",
+      "0.011",
+      "< 0.001"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-curved-relationships-1",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What speaks most clearly against the straight line on the raw values?",
+   "stimulus": "curved-relationships-s1",
+   "options": [
+    "Its <i>R</i>² of 0.94 is too low",
+    "The residuals are positive, then negative, then positive",
+    "The concentrations have different units from the hours",
+    "There are just five samples from the calf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A U in the residuals is the mark of a missed curve.",
+    "options": [
+     "0.94 is high. The number alone does not show the problem.",
+     "Right: the points bend, and the line cuts through the bend.",
+     "That is true of nearly every regression.",
+     "Few points make any fit uncertain. They do not favor the curve."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-2",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the log line to predict the concentration at 5 hours. Write the setup, then give the value.",
+   "stimulus": "curved-relationships-s1",
+   "why": {
+    "correct": "$\\ln y = 3.70 - 1.165 = 2.535$. Go back with $e^{2.535} = 12.6$ mg/L."
+   },
+   "setup": {
+    "answer": "e^(3.70 - 0.233 * 5)",
+    "mistakes": [
+     {
+      "expr": "3.70 - 0.233 * 5",
+      "why": "That is still a logarithm. Raise <i>e</i> to this power."
+     },
+     {
+      "expr": "e^3.70 - 0.233 * 5",
+      "why": "Do the whole line first, then raise <i>e</i> to the result."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "exp",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         3.7,
+         {
+          "fn": "mul",
+          "args": [
+           0.233,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "bst-curved-relationships-3",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "By what percent does the concentration fall in each hour?",
+   "stimulus": "curved-relationships-s1",
+   "why": {
+    "correct": "Each hour multiplies it by $e^{-0.233} = 0.79$. It falls by about 21% an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -0.233
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 23.3,
+      "why": "0.233 is the change of the logarithm. Work out $1 - e^{-0.233}$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "exp",
+         "args": [
+          -0.233
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the share that is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-4",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hours does it take until half of the drug is gone? Use ln 2 = 0.693.",
+   "stimulus": "curved-relationships-s1",
+   "why": {
+    "correct": "The log has to fall by 0.693: $\\frac{0.693}{0.233} = 2.97$ hours, about 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.693,
+      0.233
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.5,
+        0.233
+       ]
+      },
+      "why": "Half means a drop of ln 2 = 0.693 on the log scale, not 0.5."
+     },
+     {
+      "value": 4,
+      "why": "The first four hours take away more than half: from 40 to 15.5 mg/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-5",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many aphids does the curve predict if 48 are offered?",
+   "stimulus": "curved-relationships-s2",
+   "why": {
+    "correct": "$\\frac{30 \\times 48}{12 + 48} = \\frac{1440}{60} = 24$ aphids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        48
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "30 is the ceiling. The curve gets there just at very large <i>x</i>."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            30,
+            48
+           ]
+          },
+          12
+         ]
+        },
+        48
+       ]
+      },
+      "why": "Add 12 + 48 first, then divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-6",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the number 12 in the curve stand for?",
+   "stimulus": "curved-relationships-s2",
+   "options": [
+    "The offer at which she eats half of the maximum",
+    "The largest number of aphids she can eat in one day",
+    "The number she eats on a day without any offer",
+    "The slope of the curve along its whole length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many curves from biology have parameters with a meaning. That is a reason to use them.",
+    "options": [
+     "Right: $\\frac{30 \\times 12}{24} = 15$, half of 30.",
+     "That is 30, the level the curve approaches.",
+     "With <i>x</i> = 0 the curve gives 0.",
+     "The slope changes along the curve."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-7",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fit is better, and why?",
+   "stimulus": "curved-relationships-s2",
+   "options": [
+    "The line, since a line is simpler",
+    "The line, since it has more squared residuals",
+    "The curve, since a curve fits better than a line in any data set",
+    "The curve: far less scatter, and hunger has a limit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both fits use two parameters, so the sums of squares can be compared directly.",
+    "options": [
+     "Simple is good, but the line misses by a lot more.",
+     "More squared residuals mean a worse fit.",
+     "Some data follow a line. Here the numbers decide.",
+     "Right: the numbers and the biology agree."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-8",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What speed does the curve predict at 25 °C?",
+   "stimulus": "curved-relationships-s3",
+   "why": {
+    "correct": "$-50 + 5.4 \\times 25 - 0.09 \\times 625 = -50 + 135 - 56.25 = 28.75$ cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -50,
+        {
+         "fn": "mul",
+         "args": [
+          5.4,
+          25
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.09,
+        {
+         "fn": "pow",
+         "args": [
+          25,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          -50,
+          135
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.09,
+            25
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Square the temperature first, then multiply by 0.09."
+     },
+     {
+      "value": 85,
+      "why": "The squared term is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-9",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A curve $a + bx + cx^2$ has its top at $x = \\frac{-b}{2c}$. Write the setup for the best temperature, then give its value.",
+   "stimulus": "curved-relationships-s3",
+   "why": {
+    "correct": "$\\frac{-5.4}{2 \\times (-0.09)} = \\frac{-5.4}{-0.18} = 30$ °C."
+   },
+   "setup": {
+    "answer": "-5.4 / (2 * (-0.09))",
+    "mistakes": [
+     {
+      "expr": "-5.4 / (-0.09)",
+      "why": "The bottom is 2 times the coefficient of the squared term."
+     },
+     {
+      "expr": "5.4 / (2 * (-0.09))",
+      "why": "The formula starts with minus <i>b</i>. A temperature of −30 °C makes no sense here."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       5.4,
+       0.18
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "bst-curved-relationships-10",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the small p-value for temperature² tell you?",
+   "stimulus": "curved-relationships-s3",
+   "options": [
+    "The best temperature is 30 °C, without doubt",
+    "Warmth slows the beetles down from 15 °C on",
+    "A straight line would miss a real bend",
+    "A cubic term should be added as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the coefficient of the squared term were 0, the curve would be a line.",
+    "options": [
+     "The top of the curve is an estimate with its own uncertainty.",
+     "The speed rises up to about 30 °C.",
+     "Right: the null hypothesis for this term is “no bend”.",
+     "The table says nothing about more terms."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-11",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In 40 beetle species, log₁₀(wing area in mm²) = 0.80 + 0.67 × log₁₀(mass in mg). Predict the wing area of a species of 1,000 mg.",
+   "why": {
+    "correct": "log₁₀ 1000 = 3. So the log of the area is $0.80 + 2.01 = 2.81$, and $10^{2.81} = 646$ mm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        0.8,
+        {
+         "fn": "mul",
+         "args": [
+          0.67,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm²",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2.81,
+      "why": "That is the logarithm. Go back with 10 to this power."
+     },
+     {
+      "value": 670.8,
+      "why": "Take the logarithm of the mass first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-12",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A log-log line for wing area against mass has a slope of 0.67. One species is 8 times heavier than another. How many times larger is its predicted wing area?",
+   "why": {
+    "correct": "The slope is the power: $8^{0.67} = 4.0$ times. Large beetles have less wing for each milligram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      8,
+      0.67
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        0.67
+       ]
+      },
+      "why": "The slope is an exponent, not a factor."
+     },
+     {
+      "value": 8,
+      "why": "That needs a slope of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-13",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Heat kills yeast cells in dough so that ln(living cells) falls by 0.50 each minute. How many minutes does it take until 1 cell in 100 is still alive? Use ln 100 = 4.605.",
+   "why": {
+    "correct": "The log has to fall by 4.605: $\\frac{4.605}{0.50} = 9.2$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.605,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        99,
+        0.5
+       ]
+      },
+      "why": "The fall of 0.50 is on the log scale. Use ln 100, not the 99% that die."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.605,
+        0.5
+       ]
+      },
+      "why": "Divide the total fall by the fall in one minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-14",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plot turns the pattern “doubles every 3 days” into a straight line?",
+   "options": [
+    "<i>y</i> against <i>x</i>",
+    "log <i>y</i> against <i>x</i>",
+    "<i>y</i> against log <i>x</i>",
+    "log <i>y</i> against log <i>x</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Constant factor per unit of <i>x</i>: take the log of <i>y</i>.",
+    "options": [
+     "This one bends upward.",
+     "Right: equal factors become equal steps.",
+     "This one helps with curves that rise quickly and then slow down.",
+     "This one is for power laws, where doubling <i>x</i> multiplies <i>y</i> by a constant."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-15",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With six points, a student fits a curve with six parameters. It passes through all points. What is true? Select all that apply.",
+   "options": [
+    "<i>R</i>² is 1",
+    "The model is the best one for new data",
+    "No degrees of freedom are left to judge the scatter",
+    "The curve shows the true shape of the relationship"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Use the simplest curve that leaves no pattern in the residuals.",
+    "options": [
+     "Right: no residuals are left.",
+     "It follows the noise of these six points. New points will miss it.",
+     "Right: 6 − 6 = 0.",
+     "A curve through noisy points shows the noise as well."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-16",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is special about nonlinear regression compared with fitting a line? Select all that apply.",
+   "options": [
+    "It needs no data, since the curve is known in advance",
+    "It does not use residuals",
+    "It needs no check for equal spread",
+    "The computer needs starting guesses and works in steps"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "If the search fails, try better starting values, read from the plot.",
+    "options": [
+     "The form is chosen. Its parameters come from the data.",
+     "It makes the squared residuals small, just as for a line.",
+     "The conditions about the residuals are the same.",
+     "Right: there is no direct formula, so it searches."
+    ]
+   }
+  },
+  {
+   "id": "bst-curved-relationships-17",
+   "unit": "linear-regression",
+   "topic": "curved-relationships",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pick a method for each pattern.",
+   "why": {
+    "correct": "Let the shape and the biology choose the form."
+   },
+   "specific": {
+    "frame": "Number of cells multiplies by a constant factor each hour: ___. Yield is best at a medium dose: ___. Enzyme speed levels off: ___.",
+    "slots": {
+     "a": {
+      "label": "Constant factor",
+      "options": [
+       "a line for the log of the count",
+       "a line for the raw count",
+       "a quadratic curve"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It would miss the bend.",
+       "2": "Its top would predict a fall that nothing suggests."
+      }
+     },
+     "b": {
+      "label": "Best in the middle",
+      "options": [
+       "a quadratic curve",
+       "a line for the raw yield",
+       "a line for the log of the yield"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A line cannot turn back.",
+       "2": "A log does not remove a hump."
+      }
+     },
+     "c": {
+      "label": "Levels off",
+      "options": [
+       "nonlinear regression with a maximum",
+       "a quadratic curve",
+       "a line for the raw speed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It would turn down after its top.",
+       "2": "It would rise without limit."
+      }
+     }
+    },
+    "model": "Number of cells: a line for the log of the count. Yield: a quadratic curve. Enzyme speed: nonlinear regression with a maximum."
+   }
+  }
+ ]
+}

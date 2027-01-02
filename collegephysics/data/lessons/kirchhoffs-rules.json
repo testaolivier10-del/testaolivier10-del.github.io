@@ -1,0 +1,82 @@
+{
+ "topic": "kirchhoffs-rules",
+ "hook": "Some circuits cannot be sorted into series and parallel. Two batteries that push against each other, as when one car starts another, are enough. Two short rules handle all of them.",
+ "prereq": [
+  {
+   "q": "What is true of the total charge of an isolated system?",
+   "options": [
+    "It stays the same",
+    "It slowly runs down",
+    "It grows when a battery is added"
+   ],
+   "correct": 0,
+   "why": "Charge does not pile up at a junction and does not vanish there.",
+   "review": "charge-conductors"
+  },
+  {
+   "q": "You carry a charge around a closed path in an electric field and bring it back to the start. What is the total change in its potential energy?",
+   "options": [
+    "Zero",
+    "It depends on the path",
+    "Always positive"
+   ],
+   "correct": 0,
+   "why": "The potential belongs to the place. Back at the start, it is the same.",
+   "review": "equipotentials"
+  },
+  {
+   "q": "A 5 Ω resistor carries 2 A. How large is the drop in potential along the current?",
+   "options": [
+    "10 V",
+    "2.5 V",
+    "7 V"
+   ],
+   "correct": 0,
+   "why": "<i>V</i> = <i>IR</i>, a drop in the direction of the current.",
+   "review": "resistance-ohms-law"
+  }
+ ],
+ "figure": {
+  "figure": "kirchhoffs-rules-loop-graph",
+  "caption": "A loop is a round trip: what goes up must come down."
+ },
+ "chain": [
+  {
+   "cause": "Charge does not pile up",
+   "effect": "current into a junction equals current out"
+  },
+  {
+   "cause": "A coulomb goes once around a loop",
+   "effect": "it ends at the potential where it began"
+  },
+  {
+   "cause": "It passes a battery from − to +",
+   "effect": "its potential rises"
+  },
+  {
+   "cause": "It passes a resistor along the current",
+   "effect": "its potential falls by <i>IR</i>"
+  }
+ ],
+ "ideas": [
+  "<b>Junction rule:</b> total current in = total current out.",
+  "<b>Loop rule:</b> the changes in potential around a closed path add to zero.",
+  "Battery from − to +: +<i>V</i>. Resistor along the current: −<i>IR</i>. Reverse the direction and you reverse the sign.",
+  "You need as many independent equations as there are unknown currents. A negative current just runs the other way."
+ ],
+ "misconception": {
+  "wrong": "You must guess the right direction for each current before you start.",
+  "right": "Any guess works, as long as you stick to it in every equation. If the guess was wrong, the current comes out negative."
+ },
+ "check": [
+  "cph-kirchhoffs-rules-1",
+  "cph-kirchhoffs-rules-2",
+  "cph-kirchhoffs-rules-3",
+  "cph-kirchhoffs-rules-4",
+  "cph-kirchhoffs-rules-5",
+  "cph-kirchhoffs-rules-10",
+  "cph-kirchhoffs-rules-14",
+  "cph-kirchhoffs-rules-15"
+ ],
+ "summary": "The junction rule is conservation of charge, and the loop rule is conservation of energy for each coulomb. Label the currents, write one equation for each junction but one, add loop equations until you have enough, and solve. A minus sign tells you that a current runs against your arrow."
+}

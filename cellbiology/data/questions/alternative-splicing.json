@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "alternative-splicing-s1": {
+   "kind": "quantitative",
+   "title": "One gene in three tissues",
+   "text": "Exon 5 of a gene is a cassette exon of 75 nucleotides. The number of mRNA molecules with and without it is counted in equal samples of three tissues.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA molecules counted (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "mRNAs with exon 5",
+     "mRNAs without exon 5"
+    ],
+    "rows": [
+     [
+      "Brain",
+      "450",
+      "50"
+     ],
+     [
+      "Muscle",
+      "130",
+      "390"
+     ],
+     [
+      "Liver",
+      "24",
+      "456"
+     ]
+    ]
+   }
+  },
+  "alternative-splicing-s2": {
+   "kind": "quantitative",
+   "title": "Taking a splicing signal apart",
+   "text": "A minigene holds exon 6 of a gene between two other exons. Changed versions are put into the same cells, and the PSI of exon 6 is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Splicing of exon 6 from a minigene (invented data for practice)",
+    "cols": [
+     "Version of the minigene",
+     "PSI of exon 6 (%)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "80"
+     ],
+     [
+      "Sequence E in exon 6 removed",
+      "15"
+     ],
+     [
+      "Sequence E replaced by random bases of the same length",
+      "17"
+     ],
+     [
+      "Sequence S in the next intron removed",
+      "97"
+     ],
+     [
+      "Both E and S removed",
+      "52"
+     ]
+    ]
+   }
+  },
+  "alternative-splicing-s3": {
+   "kind": "quantitative",
+   "title": "Covering up a silencer",
+   "text": "People with spinal muscular atrophy lack a working <i>SMN1</i> gene. They still have <i>SMN2</i>, which makes the same protein, but one base in its exon 7 differs, and most of its mRNA lacks that exon. Cells with <i>SMN2</i> are treated with antisense oligonucleotides.",
+   "invented": true,
+   "table": {
+    "caption": "Exon 7 in treated cells (invented data for practice)",
+    "cols": [
+     "Oligonucleotide",
+     "PSI of <i>SMN2</i> exon 7 (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "12"
+     ],
+     [
+      "Pairs with a splicing silencer in intron 7",
+      "66"
+     ],
+     [
+      "Same bases in scrambled order",
+      "13"
+     ],
+     [
+      "Pairs with a splicing enhancer inside exon 7",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-alternative-splicing-1",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the percent spliced in (PSI) of exon 5 in muscle?",
+   "stimulus": "alternative-splicing-s1",
+   "why": {
+    "correct": "$\\frac{130}{130 + 390} = \\frac{130}{520} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      130,
+      {
+       "fn": "add",
+       "args": [
+        130,
+        390
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        130,
+        390
+       ]
+      },
+      "why": "You divided by the mRNAs without the exon. Divide by all of them."
+     },
+     {
+      "value": 75,
+      "why": "That is the share without the exon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-2",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about how this gene is controlled in the three tissues?",
+   "stimulus": "alternative-splicing-s1",
+   "options": [
+    "Transcription differs a lot, and splicing is the same",
+    "Both transcription and splicing differ a great deal",
+    "Splicing differs a lot, and the mRNA total does not",
+    "The gene has lost exon 5 from its DNA in the liver"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the total for transcription and stability, and at the ratio for splicing.",
+    "options": [
+     "The totals are 500, 520 and 480, so about the same amount of mRNA is there.",
+     "The totals hardly differ. The two forms do.",
+     "Right: PSI is 90%, 25% and 5%, while the totals are all close to 500.",
+     "Liver makes some mRNA with exon 5, so the exon is there."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-3",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The protein from the form without exon 5 has 410 amino acids. The exon lies in the middle of the coding part and adds no stop signal. How many amino acids does the form with exon 5 have?",
+   "stimulus": "alternative-splicing-s1",
+   "why": {
+    "correct": "$\\frac{75}{3} = 25$ more amino acids: $410 + 25 = 435$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      410,
+      {
+       "fn": "div",
+       "args": [
+        75,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 485,
+      "why": "You added 75. Three nucleotides stand for one amino acid."
+     },
+     {
+      "value": 385,
+      "why": "You took the 25 away. The form with the exon is the longer one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-4",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Exon 5 has 75 nucleotides. In a related gene the same exon has 76. What is different when that exon is left out?",
+   "stimulus": "alternative-splicing-s1",
+   "options": [
+    "Just one amino acid more is lost from the protein",
+    "The triplets after it are read out of step",
+    "The exon is too long now for the spliceosome",
+    "The mRNA can no longer be given a tail"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide the length of a cassette exon by three. If it fits, the rest of the protein stays the same.",
+    "options": [
+     "That would need 78 nucleotides, not 76.",
+     "Right: 76 is not a multiple of three, so everything after the junction is read in the wrong groups of three.",
+     "Exons of very different lengths are spliced. One nucleotide does not matter.",
+     "The signal for the tail is at the end and is not touched."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-5",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the two sequences?",
+   "stimulus": "alternative-splicing-s2",
+   "options": [
+    "E is a splicing silencer and S is a splicing enhancer",
+    "Both of them are splicing enhancers",
+    "Both of them are splicing silencers",
+    "E is a splicing enhancer and S is a splicing silencer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Name a sequence by what it does when present, which is the opposite of what happens when it is removed.",
+    "options": [
+     "Removing E lowers PSI, so E helps the exon to be kept.",
+     "Removing S raises PSI. A helper would lower it when removed.",
+     "Removing E lowers PSI sharply.",
+     "Right: without E the exon is mostly left out, and without S it is nearly always kept."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-6",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was the version with random bases made?",
+   "stimulus": "alternative-splicing-s2",
+   "options": [
+    "To show that E matters by its sequence, not by its length",
+    "To find out which of the SR proteins in the cell binds to E",
+    "To measure how well a cell copies a changed gene",
+    "To check that the cells took up the minigene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A deletion changes two things, the sequence and the length. A swap changes one.",
+    "options": [
+     "Right: removing E also makes the exon shorter. The random version keeps the length and still fails.",
+     "The test measures splicing. It does not identify any protein.",
+     "Splicing is measured, and PSI does not depend on how much is copied.",
+     "All versions gave mRNA, so all were taken up."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-7",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell line lacks the SR protein that binds sequence E. What PSI do you expect for the usual minigene in it?",
+   "stimulus": "alternative-splicing-s2",
+   "options": [
+    "About 97%, as in the version without S",
+    "About 15%, as in the version without E",
+    "About 52%, as in the version without both",
+    "About 80%, since the RNA has not changed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal and its reader belong together. Losing either gives the same result.",
+    "options": [
+     "Losing the silencer raises PSI. Here a helper is lost.",
+     "Right: with no protein to read it, the sequence might as well be missing.",
+     "The silencer still works in these cells.",
+     "The RNA is the same, but the cell no longer reads its signal."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-8",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the version without both sequences tell you?",
+   "stimulus": "alternative-splicing-s2",
+   "options": [
+    "The exon has no chance without sequence E",
+    "The two sequences work at different genes",
+    "The two signals pull in opposite directions",
+    "The cells have stopped making their SR proteins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Splicing is a balance. A weak exon is kept or left out depending on which side pulls harder.",
+    "options": [
+     "It is kept in 52% of the mRNAs even without E.",
+     "Both act on exon 6 in this minigene.",
+     "Right: removing the silencer makes up for much of the loss of sequence E. The result lies in between.",
+     "Nothing was done to the proteins of the cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-9",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of the mRNA contains exon 7 after treatment with the oligonucleotide that covers the silencer?",
+   "stimulus": "alternative-splicing-s3",
+   "why": {
+    "correct": "$\\frac{66}{12} = 5.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      66,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the difference in percentage points. Divide to get the number of times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        66,
+        13
+       ]
+      },
+      "why": "You divided by the scrambled control. The question compares with no treatment at 12%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-10",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the scrambled oligonucleotide for?",
+   "stimulus": "alternative-splicing-s3",
+   "options": [
+    "It shows how exon 7 is spliced without any treatment",
+    "It shows that pairing with the target is what counts",
+    "It is a second drug that works in another way",
+    "It measures how many cells took up the treatment"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good control has the same size, charge and chemistry, and lacks just the match.",
+    "options": [
+     "The row with no oligonucleotide does that.",
+     "Right: it has the same bases and chemistry but no partner in the RNA, and it does nothing.",
+     "It has no effect on PSI.",
+     "PSI does not tell you how many cells were reached."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-11",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the oligonucleotide on exon 7 make things worse?",
+   "stimulus": "alternative-splicing-s3",
+   "options": [
+    "It cuts the RNA of <i>SMN2</i> into two pieces",
+    "It changes the base in the <i>SMN2</i> gene again",
+    "It helps the spliceosome to find exon 7 too early",
+    "It hides a signal that SR proteins need in order to bind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Covering is all that these strands do here. The result depends on what they cover.",
+    "options": [
+     "Then there would be less mRNA of both kinds. PSI would not have to fall.",
+     "It pairs with RNA. The DNA is not touched.",
+     "Then PSI would go up.",
+     "Right: covering a helper has the opposite effect to covering a silencer."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-12",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose each <i>SMN2</i> copy gives 10% as much full-length protein as one <i>SMN1</i> copy. A person has no working <i>SMN1</i> and 3 copies of <i>SMN2</i>. What percent of the protein do they make compared with 2 working <i>SMN1</i> copies alone?",
+   "stimulus": "alternative-splicing-s3",
+   "why": {
+    "correct": "$\\frac{3 \\times 0.10}{2} = 15\\%$. People with more <i>SMN2</i> copies usually have a milder form."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        0.1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "You compared with one <i>SMN1</i> copy. The comparison is with two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-13",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The fly gene <i>Dscam1</i> has four groups of exons, and one exon from each group goes into an mRNA. The groups hold 12, 48, 33 and 2 choices. How many different mRNAs are possible?",
+   "why": {
+    "correct": "Choices multiply: $12 \\times 48 \\times 33 \\times 2 = 38{,}016$. The whole fly genome has only about 14,000 protein-coding genes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      48,
+      33,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "You added the choices. Each choice in one group can go with each choice in the others, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-14",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about the two kinds of helpers.",
+   "why": {
+    "correct": "Where a protein binds matters too: some of them help from one side of an exon and hinder from the other."
+   },
+   "specific": {
+    "frame": "SR proteins usually bind to ___ and make it more likely that the exon is ___. hnRNP proteins often bind to ___.",
+    "slots": {
+     "a": {
+      "label": "SR proteins bind",
+      "options": [
+       "splicing enhancers",
+       "splicing silencers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those lower the use of an exon. SR proteins usually raise it."
+      }
+     },
+     "b": {
+      "label": "The exon is",
+      "options": [
+       "kept",
+       "left out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "SR proteins help U1 and U2 to settle at the exon."
+      }
+     },
+     "c": {
+      "label": "hnRNP proteins bind",
+      "options": [
+       "splicing silencers",
+       "the branch point A",
+       "the cap"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "U2 pairs around the branch point.",
+       "2": "The cap has its own binding proteins."
+      }
+     }
+    },
+    "model": "SR proteins usually bind to splicing enhancers and make it more likely that the exon is kept. hnRNP proteins often bind to splicing silencers."
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-15",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An exon has a start-of-intron signal that pairs poorly with U1. In which case is it most likely to be kept in the mRNA?",
+   "options": [
+    "When an SR protein is bound inside the exon",
+    "When an hnRNP protein is bound inside the exon",
+    "When the cell makes more of the pre-mRNA",
+    "When the exon next to it has strong signals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Weak splice sites leave room for control. Exons with strong sites are nearly always kept.",
+    "options": [
+     "Right: the bound protein helps U1 to hold on, which makes up for the weak pairing.",
+     "That usually makes a weak exon even less likely to be used.",
+     "More copies are made, but each is spliced under the same conditions.",
+     "Strong neighbors compete with the weak exon and tend to be joined to each other."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-16",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene has a form that stays in the membrane and a form that is released from the cell. Both come from one gene by alternative splicing. Which statements are likely to be right? Select all that apply.",
+   "options": [
+    "One exon codes for the part that anchors the protein in the membrane",
+    "Cells that make the free form have cut the exon out of their DNA",
+    "The two forms have no amino acids in common",
+    "A cell can shift from one form to the other by changing its splicing proteins"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Splicing can change where a protein goes or what it binds while keeping the rest of it.",
+    "options": [
+     "Right: leaving it out gives a protein without an anchor.",
+     "Not right: splicing changes the RNA. The gene stays whole.",
+     "Not right: they share the exons that both keep.",
+     "Right: a signal that changes these proteins can change the balance."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-17",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "About what share of human genes with several exons are alternatively spliced?",
+   "options": [
+    "About 5%",
+    "About 30%",
+    "More than 90%",
+    "Fewer than 1%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Making many mRNAs is the rule. How many of them give a useful protein is still argued about.",
+    "options": [
+     "That was closer to early guesses, before RNA could be sequenced on a large scale.",
+     "Large sequencing studies found far more.",
+     "Right: studies from 2008 on put it at about 95%, though not every form is known to matter.",
+     "The <i>SMN2</i> gene is one of many well-studied human examples."
+    ]
+   }
+  },
+  {
+   "id": "cel-alternative-splicing-18",
+   "unit": "transcription-rna",
+   "topic": "alternative-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation far inside an intron creates a new GU and AG that fit the spliceosome well. What is the most likely effect?",
+   "options": [
+    "The intron can no longer be copied from the gene",
+    "The two real exons on its sides vanish from the gene",
+    "Splicing becomes faster and otherwise stays the same",
+    "A piece of the intron is kept as if it were an exon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The spliceosome reads signals. It does not know which stretches are \"meant\" to be exons.",
+    "options": [
+     "Transcription does not read these signals.",
+     "The DNA of the exons is unchanged.",
+     "New sites give new products. They do not speed up the old ones.",
+     "Right: the stretch between a new AG and a new GU looks like an exon to the spliceosome."
+    ]
+   }
+  }
+ ]
+}

@@ -73,6 +73,40 @@ export const PASSES = {
   // Not sold until both are in the POLAR_PRODUCTS setting (launch steps); the course is hidden.
   'genetics-semester': { course: 'genetics', days: 150 },
   'genetics-year':     { course: 'genetics', days: 365 },
+  // The three college biology courses, as Genetics. Their product ids are in LIVE_PRODUCTS below (docs/college-bio-courses.md).
+  'biochemistry-semester': { course: 'biochemistry', days: 150 },
+  'biochemistry-year': { course: 'biochemistry', days: 365 },
+  'microbiology-semester': { course: 'microbiology', days: 150 },
+  'microbiology-year': { course: 'microbiology', days: 365 },
+  'cellbiology-semester': { course: 'cellbiology', days: 150 },
+  'cellbiology-year': { course: 'cellbiology', days: 365 },
+  // General Chemistry, College Physics, Evolution, the same way (docs/college-science-courses.md).
+  'generalchemistry-semester': { course: 'generalchemistry', days: 150 },
+  'generalchemistry-year': { course: 'generalchemistry', days: 365 },
+  'collegephysics-semester': { course: 'collegephysics', days: 150 },
+  'collegephysics-year': { course: 'collegephysics', days: 365 },
+  'evolution-semester': { course: 'evolution', days: 150 },
+  'evolution-year': { course: 'evolution', days: 365 },
+  'generalbiology-semester': { course: 'generalbiology', days: 150 },
+  'generalbiology-year': { course: 'generalbiology', days: 365 },
+  'biostatistics-semester': { course: 'biostatistics', days: 150 },
+  'biostatistics-year': { course: 'biostatistics', days: 365 },
+  'humanphysiology-semester': { course: 'humanphysiology', days: 150 },
+  'humanphysiology-year': { course: 'humanphysiology', days: 365 },
+  'ecology-semester': { course: 'ecology', days: 150 },
+  'ecology-year': { course: 'ecology', days: 365 },
+  'immunology-semester': { course: 'immunology', days: 150 },
+  'immunology-year': { course: 'immunology', days: 365 },
+  'collegecalculus-semester': { course: 'collegecalculus', days: 150 },
+  'collegecalculus-year': { course: 'collegecalculus', days: 365 },
+  'intropsychology-semester': { course: 'intropsychology', days: 150 },
+  'intropsychology-year': { course: 'intropsychology', days: 365 },
+  'sociology-semester': { course: 'sociology', days: 150 },
+  'sociology-year': { course: 'sociology', days: 365 },
+  'developmentalpsychology-semester': { course: 'developmentalpsychology', days: 150 },
+  'developmentalpsychology-year': { course: 'developmentalpsychology', days: 365 },
+  'nutrition-semester': { course: 'nutrition', days: 150 },
+  'nutrition-year': { course: 'nutrition', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -150,12 +184,51 @@ export function successUrl(returnTo, course) {
   return u.href + '&checkout_id={CHECKOUT_ID}';
 }
 
+/* Production product ids that ship with the code (a product id is public: it is in every checkout link).
+   Used only against the real Polar, never the sandbox, and an id in POLAR_PRODUCTS wins. */
+const LIVE_PRODUCTS = {
+  'biochemistry-semester': 'ee034dd1-823f-458f-acb6-5f117c03140c',
+  'biochemistry-year': 'fc59f102-285a-4758-a508-d086d266cdfb',
+  'microbiology-semester': '608bb2d8-d311-4e18-8fea-d2fd904f2799',
+  'microbiology-year': 'b42556ac-f589-4e4c-9451-b924daf2eaf0',
+  'cellbiology-semester': 'a11f1aed-f288-4a8c-9827-c1f7ea95fa4b',
+  'cellbiology-year': '12ab1115-a10b-4084-970e-b86dda7c3716',
+  'generalchemistry-semester': '16c9cbb7-2ca9-4518-83fd-998ecfdbf638',
+  'generalchemistry-year': '124a3846-c5a6-4d1a-8749-c19812a2319a',
+  'collegephysics-semester': 'ad29ed86-f8fa-49b0-ab41-3be47a482f77',
+  'collegephysics-year': '3c28109d-a719-4b83-9705-d9991aa3e361',
+  'evolution-semester': '5a2a0990-7288-4559-9de5-c4e0b99f62c2',
+  'evolution-year': '5f80a23c-df0d-40cb-9357-eedfdaa0c54c',
+  'biostatistics-semester': '266916a4-19ca-492f-b946-729a3baacb87',
+  'biostatistics-year': '32131590-5f14-45dc-95cd-39d8dd1bfdbc',
+  'generalbiology-semester': '74449ef0-de6e-4e00-95a3-d8054954d0bc',
+  'generalbiology-year': '8ee28898-fd3f-494d-a47c-0fd7ec76671e',
+  'humanphysiology-semester': '0fee9df4-eb4e-4749-a644-11e9fe9b9af9',
+  'humanphysiology-year': 'd180a034-863d-4695-a55d-5cd7cdea0b30',
+  'ecology-semester': '2d1cd9c3-3242-484f-809a-1c8eb9e00db3',
+  'ecology-year': '7e7a834c-f27b-40bb-978f-773a6691bf1d',
+  'immunology-semester': '89011cf5-7e4a-4f96-a4e7-a33152cf5bdf',
+  'immunology-year': '93f0aab0-e69c-4632-a5d7-1d01defc9301',
+  'collegecalculus-semester': '66eb9d53-ad9f-4a9f-a73b-2a9343bd5db4',
+  'collegecalculus-year': '355ae596-7589-4253-b761-526862c2da6f',
+  'intropsychology-semester': 'f9e03f08-de06-472d-bc78-0840d0184e77',
+  'intropsychology-year': 'e7555f84-f9a2-4369-a640-f117cf181d4b',
+  'sociology-semester': 'e53c64a0-e73b-40ec-ba7c-f62c3e4051b7',
+  'sociology-year': '66e104ad-ef72-4492-8933-8b41a3b099ba',
+  'developmentalpsychology-semester': '3af7cfc7-9b93-46b0-aa96-7767cc7573e5',
+  'developmentalpsychology-year': 'b2aca9ef-6540-4d63-9ee7-c8d8bf7b1e97',
+  'nutrition-semester': '75ecf096-567c-438b-9e9f-0add70bf6d4c',
+  'nutrition-year': '0f6cca5f-9ae4-4a4c-8fdd-55ab9cb3095d',
+};
+
 /* POLAR_PRODUCTS is JSON, passId -> Polar product id. Kept in a variable
-   rather than in this file so sandbox and production can differ. */
+   so sandbox and production can differ. With the variable unset, Premium is
+   not set up and nothing is sold. */
 export function productMap(env) {
   try {
     const m = JSON.parse(env.POLAR_PRODUCTS || '{}');
-    return m && typeof m === 'object' ? m : {};
+    if (!m || typeof m !== 'object' || !Object.keys(m).length) return {};
+    return polarApi(env) === 'https://api.polar.sh' ? { ...LIVE_PRODUCTS, ...m } : m;
   } catch {
     return {};
   }
@@ -825,7 +898,7 @@ export async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-export const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics' };
+export const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution', generalbiology: 'General Biology', biostatistics: 'Biostatistics', humanphysiology: 'Human Physiology', ecology: 'Ecology', immunology: 'Immunology', collegecalculus: 'Calculus', intropsychology: 'Introductory Psychology', sociology: 'Sociology', developmentalpsychology: 'Developmental Psychology', nutrition: 'Nutrition' };
 
 export const ENDING_NOTICE_DAYS = 3;
 

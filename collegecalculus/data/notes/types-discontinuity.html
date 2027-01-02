@@ -1,0 +1,54 @@
+<p>"Not continuous" covers very different situations. A missing dot is a small thing. A wall that the graph climbs forever is not. Sorting the breaks tells you what you may still do with the function: fill it in, split it in two, or stay away from that point.</p>
+
+<h2>The limits decide</h2>
+<p>Suppose $f$ is discontinuous at $a$. Forget the value $f(a)$ for a moment and look at the two one-sided limits.</p>
+<figure id="fig-kinds" data-fig="types-discontinuity-four-kinds"><figcaption>Cover the line at $a$ and ask what each side is doing.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Type</th><th>One-sided limits at $a$</th><th>Example at 0</th></tr></thead>
+<tbody>
+<tr><th>Removable</th><td>both are the same number</td><td>$\frac{\sin x}{x}$</td></tr>
+<tr><th>Jump</th><td>two different numbers</td><td>$\frac{|x|}{x}$</td></tr>
+<tr><th>Infinite</th><td>at least one is $\infty$ or $-\infty$</td><td>$\frac{1}{x^2}$</td></tr>
+<tr><th>Oscillating</th><td>at least one does not exist, with no growth to blame</td><td>$\cos\left(\frac{1}{x}\right)$</td></tr>
+</tbody>
+</table>
+
+<h2>Removable: one point is wrong</h2>
+<p>In a <b>removable discontinuity</b> the curve heads for one definite height from both sides. The value is either missing or sitting somewhere else. Give the point the height of the limit and the break is gone. The repaired function is called the <b>continuous extension</b> of $f$.</p>
+<p>These breaks are easy to miss, because a screen draws dots of a certain size and a single missing point is smaller than any dot. Algebra finds them.</p>
+
+<h2>Infinite: a wall</h2>
+<p>At an <b>infinite discontinuity</b> the outputs grow without bound on at least one side. The graph has a vertical asymptote. No number works as a value, since the outputs near $a$ do not stay near any number.</p>
+<div class="worked">
+<p><b>Worked problem: sort the breaks of a quotient.</b> Classify each discontinuity of $f(x) = \frac{x^2 - 5x}{x^3 - 3x^2 - 10x}$.</p>
+<p><b>1. Factor:</b> the top is $x(x - 5)$ and the bottom is $x(x - 5)(x + 2)$.</p>
+<p><b>2. Suspects:</b> the bottom is 0 at 0, 5 and −2.</p>
+<p><b>3. Cancel:</b> for $x \ne 0$ and $x \ne 5$, $f(x) = \frac{1}{x + 2}$.</p>
+<p><b>4. Limits:</b> at 0 the limit is $\frac{1}{2}$ and at 5 it is $\frac{1}{7}$. Both are numbers, so both breaks are removable.</p>
+<p><b>5. What is left:</b> near −2 the bottom goes to 0 and the top is 1. That break is infinite.</p>
+</div>
+<p>Cancel with care when factors repeat. In $\frac{x - 1}{(x - 1)^2}$ one factor of $x - 1$ stays in the bottom, so the break at 1 is infinite even though something canceled.</p>
+
+<h2>Jump: two heights</h2>
+<p>In a <b>jump discontinuity</b> each side has a limit, and the two limits are different numbers. The size of the jump is the distance between them. Prices with steps, tax rules and switches behave like this. In formulas, look for piecewise rules, rounding and absolute values.</p>
+<div class="worked">
+<p><b>Worked problem: an absolute value in a quotient.</b> What does $g(x) = \frac{x^2 + 3x}{|x|}$ do at 0?</p>
+<p><b>1. Right of 0:</b> $|x| = x$, so $g(x) = x + 3$. The limit is 3.</p>
+<p><b>2. Left of 0:</b> $|x| = -x$, so $g(x) = -(x + 3)$. The limit is −3.</p>
+<p><b>3. Sort:</b> two different numbers, so this is a jump. Its size is $3 - (-3) = 6$.</p>
+</div>
+
+<h2>Oscillating: no decision</h2>
+<p>As $x$ approaches 0, $\frac{1}{x}$ runs through every large number. So $\sin\left(\frac{1}{x}\right)$ completes endless full waves before $x$ gets to 0. It reaches 1 and −1 again and again, however close you look. This is an <b>oscillating discontinuity</b>. The function is bounded, and still it has no limit.</p>
+<p>Multiply by $x$ and everything changes. The waves of $x \sin\left(\frac{1}{x}\right)$ are squeezed between $-|x|$ and $|x|$, so the limit at 0 is 0 and the break is removable. Wiggles alone do not make a discontinuity oscillating. They have to keep their size.</p>
+
+<h2>Where books differ</h2>
+<p>Some books call any break that cannot be repaired "essential", or use that word only for the infinite and oscillating kinds. Some count jumps and removable ones together as "first kind" and the rest as "second kind". The one-sided limits you need are the same in every system.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling every zero of the denominator an asymptote.</b> Factor first. It may be a hole.</li>
+<li><b>Saying the function is continuous once you have canceled.</b> The simplified formula is a new function. The old one still has no value there.</li>
+<li><b>Letting the value decide the type.</b> A filled dot can sit on either end of a jump, or nowhere. The type stays the same.</li>
+<li><b>Splitting $|x - a|$ the wrong way.</b> Test one number on each side of $a$.</li>
+</ul>

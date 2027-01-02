@@ -988,6 +988,32 @@
    "why": {
     "correct": "A probability is useful only when you tie it back to the claim. If the claim were true, 78% or fewer sprouting would happen in about 3 of every 1,000 samples, so it would be very unusual. That casts doubt on the claim."
    }
+  },
+  {
+   "id": "stat-sampling-dist-proportion-17",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "sampling-dist-proportion",
+   "practice": "4.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "40% of a large city's voters support a plan. Which sample size makes a sample proportion above 0.50 least likely?",
+   "options": [
+    "A random sample of 100 voters",
+    "All three are equally unlikely",
+    "A random sample of 20 voters",
+    "A random sample of 500 voters"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "All three distributions center at $p = 0.40$. The standard deviation $\\sqrt{\\frac{0.4 \\cdot 0.6}{n}}$ shrinks as $n$ grows, so 0.50 becomes many standard deviations away.",
+    "options": [
+     "This varies less than 20 voters but more than 500.",
+     "The center is 0.40 for each, but the spread depends on the sample size.",
+     "With 20 voters the sample proportion varies a lot, so 0.50 is not rare.",
+     "Right: $\\hat{p}$ varies least around 0.40 when $n$ is largest."
+    ]
+   }
   }
  ]
 }

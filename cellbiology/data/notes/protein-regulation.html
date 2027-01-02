@@ -1,0 +1,50 @@
+<p>Making a new protein takes minutes. Many jobs cannot wait that long. So cells keep proteins ready and switch them on and off. Nearly all of these switches use the same idea: something small is attached, and the protein takes another shape.</p>
+
+<h2>Control from a distance: allostery</h2>
+<p>Many proteins can take two or more shapes and flip between them. A molecule that fits only one of the shapes holds the protein there. If it binds away from the active site and still changes what happens at the active site, we speak of <b>allosteric regulation</b>.</p>
+<figure id="fig-allo" data-fig="protein-regulation-allostery"><figcaption>The second site need not resemble the active site, so F need not resemble the substrate.</figcaption></figure>
+<p>A common use is feedback inhibition: the last product of a pathway slows the first enzyme. When there is plenty of product, the pathway rests. When the product is used up, it leaves the site and work starts again.</p>
+<p>Proteins with several subunits can go one step further. If filling one site makes the others bind better, the response becomes steep, and a small change in the partner moves the protein from mostly off to mostly on.</p>
+
+<h2>A phosphate as a switch</h2>
+<p>A <b>protein kinase</b> moves a phosphate from ATP to the –OH of a serine, threonine or tyrosine. This is <b>phosphorylation</b>. It puts about two negative charges on one spot, which can pull part of the protein into a new position or give another protein something to bind. A <b>protein phosphatase</b> removes the phosphate with water. Human cells have over 500 different protein kinases.</p>
+<figure id="fig-switches" data-fig="protein-regulation-switches"><figcaption>Here both proteins are on with the phosphate. For the top kind the reverse is just as possible.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: which site matters?</b> A protein can be phosphorylated on threonine 40 and serine 210. The kinase raises its activity from 10 to 80. With threonine 40 changed to alanine, the kinase raises it from 10 to 78. With serine 210 changed to alanine, it goes from 10 to 11. What controls the protein?</p>
+<p><b>1. Say what alanine does.</b> It has no –OH, so it cannot carry a phosphate.</p>
+<p><b>2. Threonine 40:</b> the kinase still works, so this site is not the switch.</p>
+<p><b>3. Serine 210:</b> the effect is gone, so this phosphate is needed.</p>
+<p><b>4. Next test:</b> change serine 210 to aspartate. If activity is high without the kinase, the charge is enough. This is called a <b>phosphomimetic mutant</b>.</p>
+</div>
+
+<h2>GTP as a switch with a timer</h2>
+<p><b>GTP-binding proteins</b> hold a small molecule instead of carrying a phosphate of their own. With GTP they are on. They slowly split it to GDP and phosphate, and then they are off. So they turn themselves off, like a light on a timer. Two kinds of helper set the pace:</p>
+<table class="compare">
+<thead><tr><th></th><th>Phosphate on the protein</th><th>GTP-binding protein</th></tr></thead>
+<tbody>
+<tr><th>What changes</th><td>A covalent phosphate</td><td>GDP is exchanged for GTP</td></tr>
+<tr><th>Turned on by</th><td>Often a kinase, sometimes a phosphatase</td><td>A GEF, which opens the pocket so that GDP leaves</td></tr>
+<tr><th>Turned off by</th><td>The opposite enzyme</td><td>Splitting GTP, sped up by a GAP</td></tr>
+<tr><th>Fuel</th><td>ATP</td><td>GTP</td></tr>
+</tbody>
+</table>
+<p>Why does GTP go in after GDP leaves? The GEF does not choose. The cytosol simply holds several times more GTP than GDP.</p>
+<div class="worked">
+<p><b>Worked problem: how much is on?</b> A GTP-binding protein loads GTP at 0.020 per minute and splits it at 0.18 per minute. Then a signal brings in a GEF that makes loading 50 times faster. What share is on, before and after?</p>
+<p><b>1. Use the balance.</b> When nothing changes any more, share on = rate on / (rate on + rate off).</p>
+<p><b>2. Before:</b> $\frac{0.020}{0.020 + 0.18} = 10\%$.</p>
+<p><b>3. New rate on:</b> 50 × 0.020 = 1.0 per minute.</p>
+<p><b>4. After:</b> $\frac{1.0}{1.0 + 0.18} = 85\%$.</p>
+</div>
+<p>The same formula works for a kinase and a phosphatase, as long as neither enzyme is swamped with work. It also shows two ways to turn a protein on: speed up the step that turns it on, or slow down the step that turns it off.</p>
+
+<h2>Why pay for a switch?</h2>
+<p>A cell with an active kinase and an active phosphatase splits ATP all the time and seems to get nothing for it. What it buys is speed. When both steps run fast, the balance can move within seconds after one of them changes. A switch with slow steps would be cheap and always late.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Assuming that a phosphate means "on".</b> Check the data for that protein.</li>
+<li><b>Reading GAP as something that activates the switch.</b> It activates the splitting of GTP, so it turns the switch off.</li>
+<li><b>Saying that a GEF adds a phosphate to GDP.</b> The whole GDP leaves and a new GTP comes in.</li>
+<li><b>Mixing up kinase and phosphatase.</b> The kinase puts on, and the phosphatase takes off.</li>
+</ul>

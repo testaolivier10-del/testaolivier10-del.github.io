@@ -1,0 +1,49 @@
+<p>Titrate a weak acid with sodium hydroxide, and the curve looks almost like the one for a strong acid. Almost. It starts higher, it has an extra gentle slope, and its middle is not at 7. Each difference tells you something. Better still, you can work out every point with tools you already have.</p>
+
+<h2>Ask what is in the flask</h2>
+<figure id="fig-curve" data-fig="weak-titrations-curve"><figcaption>25.0 mL of a 0.100 M weak acid with p<i>K</i><sub>a</sub> 5.0. A is the start, B is halfway, C is the equivalence point and D is beyond it.</figcaption></figure>
+<p>Each bit of NaOH reacts completely: HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O. So at any point, do this in moles first. What you have after that decides the kind of problem.</p>
+<table class="compare">
+<thead><tr><th>Stage</th><th>In the flask</th><th>Kind of problem</th></tr></thead>
+<tbody>
+<tr><th>A, start</th><td>HA</td><td>Weak acid: $\sqrt{K_a C}$</td></tr>
+<tr><th>Between A and C</th><td>HA and A<sup>−</sup></td><td>Buffer: Henderson-Hasselbalch</td></tr>
+<tr><th>B, halfway</th><td>Equal HA and A<sup>−</sup></td><td>pH = p<i>K</i><sub>a</sub></td></tr>
+<tr><th>C, equivalence point</th><td>A<sup>−</sup></td><td>Weak base: use <i>K</i><sub>b</sub></td></tr>
+<tr><th>D, beyond</th><td>A<sup>−</sup> and extra OH<sup>−</sup></td><td>Excess strong base</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: five points for benzoic acid.</b> You titrate 30.0 mL of 0.0800 M benzoic acid (<i>K</i><sub>a</sub> = 6.3 × 10<sup>−5</sup>, p<i>K</i><sub>a</sub> = 4.20) with 0.100 M NaOH.</p>
+<p><b>1. Find the landmarks.</b> $30.0\ \text{mL} \times 0.0800\ \text{M} = 2.40\ \text{mmol}$ of acid. The equivalence point is at 24.0 mL, and halfway is 12.0 mL.</p>
+<p><b>2. 0 mL.</b> $x = \sqrt{6.3 \times 10^{-5} \times 0.0800} = 2.2 \times 10^{-3}\ \text{M}$, so pH = 2.65.</p>
+<p><b>3. 12.0 mL.</b> Halfway: pH = 4.20.</p>
+<p><b>4. 18.0 mL.</b> 1.80 mmol of A<sup>−</sup> and 0.60 mmol of HA: $pH = 4.20 + \log\frac{1.80}{0.60} = 4.68$.</p>
+<p><b>5. 24.0 mL.</b> 2.40 mmol of A<sup>−</sup> in 54.0 mL is 0.0444 M. $K_b = \frac{1.0 \times 10^{-14}}{6.3 \times 10^{-5}} = 1.6 \times 10^{-10}$. $[OH^-] = \sqrt{1.6 \times 10^{-10} \times 0.0444} = 2.7 \times 10^{-6}\ \text{M}$. pOH = 5.58 and pH = 8.42.</p>
+<p><b>6. 30.0 mL.</b> 0.60 mmol of extra OH<sup>−</sup> in 60.0 mL is 0.010 M. pH = 12.00.</p>
+</div>
+
+<h2>Two landmarks worth knowing</h2>
+<p><b>The half-equivalence point.</b> When half of the acid has reacted, HA and A<sup>−</sup> are equal and pH = p<i>K</i><sub>a</sub>. This is the easiest way to measure a p<i>K</i><sub>a</sub>. Find the equivalence volume, go to half of it, and read the pH. That point sits in the middle of the <b>buffer region</b>, where the curve is flattest.</p>
+<p><b>The equivalence point.</b> All the acid has become A<sup>−</sup>, which is a base. So the pH is above 7. The weaker the acid, the stronger its conjugate base, and the higher this pH.</p>
+<p>The volume at the equivalence point has nothing to do with strength. It depends on moles only. Together, the volume and the halfway pH can identify an unknown acid: one gives its molar mass, the other its p<i>K</i><sub>a</sub>.</p>
+
+<h2>A weak base with a strong acid</h2>
+<p>Put a weak base in the flask and run in HCl, and everything is mirrored. The pH starts high and falls. Halfway, the pH equals the p<i>K</i><sub>a</sub> of the <i>conjugate acid</i>. At the equivalence point the flask holds that conjugate acid, so the pH is below 7.</p>
+<figure id="fig-base" data-fig="weak-titrations-base"><figcaption>Hydrazine with HCl. The equivalence point is at pH 4.7.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: ammonia with HCl.</b> 50.0 mL of 0.0600 M NH<sub>3</sub> is titrated with 0.150 M HCl. What is the pH at the equivalence point? (<i>K</i><sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 5.6 × 10<sup>−10</sup>)</p>
+<p><b>1. Volume.</b> $\frac{50.0\ \text{mL} \times 0.0600\ \text{M}}{0.150\ \text{M}} = 20.0\ \text{mL}$</p>
+<p><b>2. What is there.</b> 3.00 mmol of NH<sub>4</sub><sup>+</sup> in 70.0 mL: 0.0429 M</p>
+<p><b>3. Weak acid problem.</b> $[H_3O^+] = \sqrt{5.6 \times 10^{-10} \times 0.0429} = 4.9 \times 10^{-6}\ \text{M}$, so pH = 5.31.</p>
+</div>
+<p>What about a weak acid with a weak base? The jump is so small that you cannot see the end clearly. That is why the titrant is always a strong acid or a strong base.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing pH 7 at the equivalence point.</b> With a weak partner it never is.</li>
+<li><b>Forgetting the total volume at the equivalence point.</b> A<sup>−</sup> is spread through the acid and the base solution together.</li>
+<li><b>Using the ratio at the start or at the equivalence point.</b> One half is missing there.</li>
+<li><b>Reading the p<i>K</i><sub>a</sub> at the equivalence point.</b> Read it at half of that volume.</li>
+<li><b>Using <i>K</i><sub>a</sub> at the equivalence point of a weak acid.</b> The particle in the flask is A<sup>−</sup>. It needs <i>K</i><sub>b</sub>.</li>
+</ul>

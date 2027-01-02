@@ -1,0 +1,72 @@
+{
+ "topic": "cyclins-cdks",
+ "hook": "In 1982 Tim Hunt followed the proteins of sea urchin eggs through their first divisions. One of them did something odd. It built up, vanished as the cells divided, then built up again. He had found the first cyclin.",
+ "prereq": [
+  {
+   "q": "What does a kinase do to its target?",
+   "options": [
+    "Adds a phosphate taken from ATP",
+    "Cuts it into two pieces",
+    "Marks it with ubiquitin"
+   ],
+   "correct": 0,
+   "why": "The phosphate changes the shape or the partners of the target.",
+   "review": "protein-regulation"
+  },
+  {
+   "q": "What happens to a protein that carries a chain of ubiquitin?",
+   "options": [
+    "The proteasome breaks it down",
+    "It moves to the cell surface",
+    "It is copied again"
+   ],
+   "correct": 0,
+   "why": "Destruction cannot be undone, so it gives a process a direction.",
+   "review": "proteasome"
+  }
+ ],
+ "figure": {
+  "figure": "cyclins-cdks-oscillation",
+  "caption": "The kinase is there all along. Its partner is not."
+ },
+ "chain": [
+  {
+   "cause": "Cyclin B is made and binds CDK1",
+   "effect": "Wee1 adds a blocking phosphate, so the pairs wait"
+  },
+  {
+   "cause": "Cdc25 takes the phosphate off",
+   "effect": "CDK1 switches on sharply and the cell enters mitosis"
+  },
+  {
+   "cause": "Active CDK1 helps turn on the APC/C",
+   "effect": "cyclin B is marked and destroyed"
+  },
+  {
+   "cause": "CDK1 loses its partner",
+   "effect": "the cell leaves mitosis and can start again"
+  }
+ ],
+ "ideas": [
+  "CDK = kinase, steady amount. Cyclin = partner, rises and falls.",
+  "Active CDK1 needs a cyclin <b>and</b> no blocking phosphate.",
+  "Wee1 adds the block, Cdc25 removes it.",
+  "Making cyclin B starts mitosis. Destroying it ends mitosis.",
+  "Into S: cyclin D with CDK4 or CDK6 phosphorylates Rb, Rb lets go of E2F, and E2F turns on S phase genes."
+ ],
+ "misconception": {
+  "wrong": "CDK activity goes up because the cell makes more CDK.",
+  "right": "The amount of CDK hardly changes. Activity follows the cyclin and the blocking phosphate."
+ },
+ "check": [
+  "cel-cyclins-cdks-1",
+  "cel-cyclins-cdks-2",
+  "cel-cyclins-cdks-3",
+  "cel-cyclins-cdks-5",
+  "cel-cyclins-cdks-6",
+  "cel-cyclins-cdks-8",
+  "cel-cyclins-cdks-10",
+  "cel-cyclins-cdks-12"
+ ],
+ "summary": "CDKs are kinases that need a cyclin. Cyclins are made and destroyed in each cycle, which gives the cycle its rhythm and its direction. Wee1 and Cdc25 turn slow build-up into a sharp start, and the APC/C ends mitosis by marking cyclin B for destruction."
+}

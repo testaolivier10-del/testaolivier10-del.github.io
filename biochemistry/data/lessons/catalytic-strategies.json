@@ -1,0 +1,72 @@
+{
+ "topic": "catalytic-strategies",
+ "hook": "Swap one histidine for alanine in some enzymes and they run 3000 times slower. Add a small molecule with the same ring to the tube and part of the speed comes back. That one ring was moving protons.",
+ "prereq": [
+  {
+   "q": "A side chain has a pKa of 6.0. Which form is more common at pH 7.0?",
+   "options": [
+    "The form that has lost its proton",
+    "The form that holds its proton",
+    "Both are equally common"
+   ],
+   "correct": 0,
+   "why": "The pH is one unit above the pKa, so the form without the proton is ten times more common.",
+   "review": "acids-ph-pka"
+  },
+  {
+   "q": "What does an enzyme lower?",
+   "options": [
+    "The climb to the transition state",
+    "The energy of the product",
+    "The equilibrium constant"
+   ],
+   "correct": 0,
+   "why": "Enzymes lower the activation energy and leave both ends of the path alone.",
+   "review": "transition-state"
+  }
+ ],
+ "figure": {
+  "figure": "catalytic-strategies-three",
+  "caption": "Protons, a short-lived bond, or a metal ion."
+ },
+ "chain": [
+  {
+   "cause": "A step needs a proton moved",
+   "effect": "a side chain gives or takes it right on the spot"
+  },
+  {
+   "cause": "A step is too hard in one go",
+   "effect": "the enzyme bonds to the substrate and splits it into two easier steps"
+  },
+  {
+   "cause": "A negative charge builds up",
+   "effect": "a metal ion or a positive group steadies it"
+  },
+  {
+   "cause": "Each side chain works in one form",
+   "effect": "the speed depends on pH"
+  }
+ ],
+ "ideas": [
+  "<b>General acid</b>: gives a proton. <b>General base</b>: takes a proton.",
+  "<b>Nucleophile</b>: brings an electron pair to an atom that is short of electrons.",
+  "<b>Covalent catalysis</b> leaves a trace: part of the substrate bonded to the enzyme.",
+  "<b>Metal ions</b> steady charge, make water reactive and hold things in place.",
+  "On a pH-rate profile, the rising side is a group that must lose its proton and the falling side is one that must keep it."
+ ],
+ "misconception": {
+  "wrong": "A side chain in an enzyme has the same pKa as in water.",
+  "right": "The pocket can shift it by several units. A nearby positive charge lowers it, and a nearby negative charge raises it."
+ },
+ "check": [
+  "bch-catalytic-strategies-1",
+  "bch-catalytic-strategies-2",
+  "bch-catalytic-strategies-3",
+  "bch-catalytic-strategies-4",
+  "bch-catalytic-strategies-11",
+  "bch-catalytic-strategies-12",
+  "bch-catalytic-strategies-13",
+  "bch-catalytic-strategies-16"
+ ],
+ "summary": "Enzymes lower peaks with a few tools. Side chains give and take protons, a nucleophile may hold part of the substrate for a moment, and metal ions steady charge and make water reactive. Each group works in one form, so the speed depends on pH and the curve tells you which form is needed."
+}

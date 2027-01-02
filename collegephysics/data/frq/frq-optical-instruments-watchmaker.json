@@ -1,0 +1,295 @@
+{
+ "id": "frq-optical-instruments-watchmaker",
+ "type": "problem",
+ "points": 10,
+ "title": "The eyes of a watchmaker",
+ "units": [
+  "optical-instruments"
+ ],
+ "topics": [
+  "eye-vision-correction",
+  "magnifiers-microscopes"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The eyes of a watchmaker",
+  "invented": true,
+  "text": "A watchmaker aged 51 sees sharply, without any lens, from 20.0 cm to 50.0 cm. For driving there are contact lenses. For fine work there is a magnifier with a focal length of +40.0 mm, held close to the eye.",
+  "table": {
+   "caption": "The eyes of a watchmaker (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Near point without a lens",
+     "20.0 cm"
+    ],
+    [
+     "Far point without a lens",
+     "50.0 cm"
+    ],
+    [
+     "Focal length of the magnifier",
+     "+40.0 mm"
+    ],
+    [
+     "Width of a gear tooth",
+     "0.110 mm"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the defect that matters for driving and find the power of the contact lenses.",
+   "rubric": [
+    {
+     "point": "Nearsighted: the far point is close.",
+     "accept": [
+      "myopia"
+     ]
+    },
+    {
+     "point": "Far things must appear at the far point: $d_i = -0.500\\ \\text{m}$.",
+     "accept": [
+      "virtual image at 50 cm"
+     ]
+    },
+    {
+     "point": "$P = -2.00\\ \\text{D}$.",
+     "accept": [
+      "−2.0 D"
+     ]
+    }
+   ],
+   "sample": "The far point is only 50.0 cm away, so the watchmaker is nearsighted. The lens must make a virtual image of far things at the far point: $P = 0 + \\frac{1}{-0.500\\ \\text{m}} = -2.00\\ \\text{D}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       -1,
+       0.5
+      ]
+     },
+     "prob": false,
+     "unit": "D",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         2.0,
+         1
+        ]
+       },
+       "why": "The image is virtual, so its distance is negative and the lens is diverging."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "With the contact lenses in, what is the closest distance of sharp vision?",
+   "rubric": [
+    {
+     "point": "The image must lie at the near point: $d_i = -0.200\\ \\text{m}$.",
+     "accept": [
+      "$\\frac{1}{d_o} = P - \\frac{1}{d_i}$ with these values"
+     ]
+    },
+    {
+     "point": "$d_o = 33.3\\ \\text{cm}$.",
+     "accept": [
+      "any value from 33 to 34 cm"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1}{d_o} = P - \\frac{1}{d_i} = -2.00\\ \\text{D} + \\frac{1}{0.200\\ \\text{m}} = 3.00\\ \\text{D}$, so $d_o = 0.333\\ \\text{m} = 33.3\\ \\text{cm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         5.0,
+         2.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         20.0,
+         1
+        ]
+       },
+       "why": "That is the near point without the lenses."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         100,
+         {
+          "fn": "add",
+          "args": [
+           5.0,
+           2.0
+          ]
+         }
+        ]
+       },
+       "why": "The contact lens is diverging, so its power is negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "For fine work the watchmaker takes the contact lenses out and uses the magnifier. The eye is fully relaxed. How far from the magnifier is the gear, and what is the angular size of a tooth?",
+   "rubric": [
+    {
+     "point": "The relaxed eye looks at its far point: $d_i = -500\\ \\text{mm}$.",
+     "accept": [
+      "does not use infinity for this eye"
+     ]
+    },
+    {
+     "point": "$d_o = 37.0\\ \\text{mm}$.",
+     "accept": [
+      "any value from 36.7 to 37.4 mm"
+     ]
+    },
+    {
+     "point": "$\\theta = \\frac{0.110\\ \\text{mm}}{37.0\\ \\text{mm}} = 2.97\\ \\text{mrad}$.",
+     "accept": [
+      "0.0030 rad"
+     ]
+    }
+   ],
+   "sample": "Relaxed, this eye sees things at 50.0 cm. So the image must be there: $d_i = -500\\ \\text{mm}$. $\\frac{1}{d_o} = \\frac{1}{40.0\\ \\text{mm}} + \\frac{1}{500\\ \\text{mm}} = 0.0270\\ \\text{mm}^{-1}$ and $d_o = 37.0\\ \\text{mm}$. The eye is right behind the lens, so the tooth fills $\\theta = \\frac{0.110\\ \\text{mm}}{37.0\\ \\text{mm}} = 0.00297\\ \\text{rad}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           40.0
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           500
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         40.0,
+         1
+        ]
+       },
+       "why": "That puts the image at infinity, where this eye does not see sharply."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             40.0
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             500
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "The image is virtual. With its negative distance the two terms add."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Compare this with a colleague whose relaxed eye sees far things sharply and who uses the same magnifier. Who sees the tooth at the larger angle, and why?",
+   "rubric": [
+    {
+     "point": "The colleague holds the gear at the focal length, 40.0 mm, and sees 2.75 mrad.",
+     "accept": [
+      "$\\frac{0.110}{40.0}$"
+     ]
+    },
+    {
+     "point": "The nearsighted watchmaker, since the gear can be closer to the lens, by about 8%.",
+     "accept": [
+      "2.97 mrad is larger than 2.75 mrad"
+     ]
+    }
+   ],
+   "sample": "The colleague needs parallel rays, so the gear is at 40.0 mm and the tooth fills $\\frac{0.110\\ \\text{mm}}{40.0\\ \\text{mm}} = 2.75\\ \\text{mrad}$. The watchmaker holds it at 37.0 mm and sees 2.97 mrad, about 8% more. A nearsighted eye without correction is strong for its length, and that helps with close work."
+  }
+ ]
+}

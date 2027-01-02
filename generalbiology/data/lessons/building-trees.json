@@ -1,0 +1,71 @@
+{
+ "topic": "building-trees",
+ "hook": "Nobody was there when bears and red pandas parted ways. Yet a table of traits or of DNA bases is enough to work out the order of splits, and sometimes the date.",
+ "prereq": [
+  {
+   "q": "What is a clade?",
+   "options": [
+    "An ancestor and all of its descendants",
+    "Any set of species that look alike",
+    "The oldest species in a tree"
+   ],
+   "correct": 0,
+   "why": "It is the kind of group that a tree is made of.",
+   "review": "taxonomy-reading-trees"
+  },
+  {
+   "q": "Which substitution in a gene is most likely to stay in a population by chance?",
+   "options": [
+    "One that has no effect on the protein",
+    "One that stops the protein early",
+    "One that breaks the active site"
+   ],
+   "correct": 0,
+   "why": "Harmful changes are removed by selection. Neutral ones can add up over time.",
+   "review": "gene-mutations"
+  }
+ ],
+ "figure": {
+  "figure": "building-trees-snails",
+  "caption": "Each bar is a new trait. Everything to the right of a teal bar has it."
+ },
+ "chain": [
+  {
+   "cause": "An ancestor gains a new trait",
+   "effect": "its descendants share it"
+  },
+  {
+   "cause": "We find who shares which new traits",
+   "effect": "small clades nest inside larger ones"
+  },
+  {
+   "cause": "Traits disagree",
+   "effect": "the tree with the fewest changes is preferred"
+  },
+  {
+   "cause": "DNA changes at a fairly steady rate",
+   "effect": "the number of differences gives an estimate of time"
+  }
+ ],
+ "ideas": [
+  "Shared derived traits are evidence for clades. Shared ancestral traits are not.",
+  "The outgroup tells old from new.",
+  "Parsimony: count the changes on each tree and prefer the lowest count.",
+  "Clock: set the rate with dated splits, then divide."
+ ],
+ "misconception": {
+  "wrong": "The more traits two species share, the closer they are.",
+  "right": "Count the shared new traits. Shared old ones say nothing about who is closest, and look-alike traits can arise twice."
+ },
+ "check": [
+  "gbi-building-trees-1",
+  "gbi-building-trees-2",
+  "gbi-building-trees-3",
+  "gbi-building-trees-8",
+  "gbi-building-trees-9",
+  "gbi-building-trees-10",
+  "gbi-building-trees-12",
+  "gbi-building-trees-16"
+ ],
+ "summary": "Trees are built from shared derived traits. An outgroup shows which traits are new. When traits conflict, parsimony prefers the tree with the fewest changes, and likelihood uses a model of how DNA changes. If changes add up at a steady rate, dated splits turn differences into time."
+}

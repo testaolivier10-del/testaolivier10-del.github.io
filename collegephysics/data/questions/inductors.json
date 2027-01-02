@@ -1,0 +1,929 @@
+{
+ "stimuli": {
+  "inductors-s1": {
+   "kind": "quantitative",
+   "title": "Switching on a coil",
+   "text": "A coil with an iron core is connected to a 24 V supply at <i>t</i> = 0. The graph shows the current. The dashed line is the final value, 3.0 A.",
+   "invented": true,
+   "figure": "inductors-graph"
+  },
+  "inductors-s2": {
+   "kind": "quantitative",
+   "title": "The coil of a scanner",
+   "text": "The main coil of an MRI scanner has an inductance of 40 H and carries 450 A. It has no resistance as long as it is very cold. The current is raised slowly and then flows on by itself for years.",
+   "invented": true,
+   "table": {
+    "caption": "The coil of a scanner (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Inductance",
+      "40 H"
+     ],
+     [
+      "Final current",
+      "450 A"
+     ],
+     [
+      "Time to raise the current",
+      "30 min"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-inductors-1",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an inductor work against?",
+   "options": [
+    "A steady current that flows in it",
+    "A change of the current in it",
+    "Any voltage that is put across it",
+    "The resistance of the rest of the circuit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lenz’s law, applied to a coil and its own flux.",
+    "options": [
+     "A steady current makes a steady flux and no emf.",
+     "Right: a rising or falling current induces an emf that opposes the change.",
+     "A voltage makes the current in it rise, gradually.",
+     "It has no effect on the resistance."
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-2",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of the circuit, in Ω?",
+   "stimulus": "inductors-s1",
+   "why": {
+    "correct": "In the end the current is steady, and the coil has no emf. Then Ohm’s law holds as usual: $R = \\frac{24\\ \\text{V}}{3.0\\ \\text{A}} = 8.0$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      3.0
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        24,
+        3.0
+       ]
+      },
+      "why": "Divide the voltage by the current."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-3",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The current passes 63% of its final value, 1.9 A, at 0.040 s. What is the inductance, in H?",
+   "stimulus": "inductors-s1",
+   "why": {
+    "correct": "That time is the inductive time constant, $\\tau = \\frac{L}{R}$. $L = \\tau R = (0.040\\ \\text{s})(8.0\\ \\Omega) = 0.32$ H."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8.0,
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "H",
+    "units": [
+     "henries"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.04,
+        8.0
+       ]
+      },
+      "why": "Solve τ = <i>L</i>/<i>R</i> for <i>L</i>: multiply by <i>R</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-4",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage across the inductance just after the switch closes?",
+   "stimulus": "inductors-s1",
+   "options": [
+    "24 V, since no current flows yet",
+    "0 V, since no current flows yet",
+    "12 V, half for the coil and half for the resistance",
+    "15 V, which is 63% of the supply"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Loop rule: supply = <i>IR</i> + coil. At <i>t</i> = 0 the first term is zero.",
+    "options": [
+     "Right: with <i>I</i> = 0 the resistance takes no voltage.",
+     "Zero current does not mean zero emf. The current is <i>changing</i> fastest at this moment.",
+     "The split changes with time. At the start the coil has it all.",
+     "63% belongs to the current after one time constant."
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-5",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy is in the magnetic field of the coil at the end, in joules?",
+   "stimulus": "inductors-s1",
+   "why": {
+    "correct": "$\\frac{1}{2}LI^2 = \\frac{1}{2}(0.32\\ \\text{H})(3.0\\ \\text{A})^2 = 1.4$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.32
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        3.0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "units": [
+     "joules"
+    ],
+    "askUnit": false,
+    "rel": 0.0308,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.32
+         ]
+        },
+        3.0
+       ]
+      },
+      "why": "The current is squared."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.32,
+        {
+         "fn": "pow",
+         "args": [
+          3.0,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "There is a ½, as in ½<i>mv</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-6",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does the field hold at the final current, in MJ?",
+   "stimulus": "inductors-s2",
+   "why": {
+    "correct": "$\\frac{1}{2}LI^2 = \\frac{1}{2}(40\\ \\text{H})(450\\ \\text{A})^2 = 4.1 \\times 10^6$ J = 4.1 MJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          40
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          450,
+          2
+         ]
+        }
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "MJ",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            40
+           ]
+          },
+          450
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "The current is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-7",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What voltage does the supply need while it raises the current evenly in 30 min, in volts?",
+   "stimulus": "inductors-s2",
+   "why": {
+    "correct": "$L\\frac{\\Delta I}{\\Delta t} = (40\\ \\text{H})\\frac{450\\ \\text{A}}{1800\\ \\text{s}} = 10$ V. There is no resistance, so all of it works against the emf of the coil."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        450
+       ]
+      },
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          450
+         ]
+        },
+        30
+       ]
+      },
+      "why": "Change 30 min to 1800 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-8",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The current is raised to just half, 225 A. How much energy does the field hold then, in MJ?",
+   "stimulus": "inductors-s2",
+   "why": {
+    "correct": "The energy goes with the current squared. Half the current gives a quarter: $\\frac{4.05\\ \\text{MJ}}{4} = 1.0$ MJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          40
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          225,
+          2
+         ]
+        }
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "MJ",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.5,
+              40
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              450,
+              2
+             ]
+            }
+           ]
+          },
+          1000000.0
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Half the current gives a <i>quarter</i> of the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-9",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A part of the coil warms up and suddenly has resistance. The current dies within seconds. What happens?",
+   "stimulus": "inductors-s2",
+   "options": [
+    "The energy of the field flows back into the wall outlet",
+    "The energy of the field turns into heat and boils off the cold liquid",
+    "The coil keeps its energy but loses its field",
+    "The voltage in the coil stays at zero throughout"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called a quench. Four megajoules is about the energy in a kilogram of TNT.",
+    "options": [
+     "The coil is no longer connected to a supply, and the resistance makes heat.",
+     "Right: about 4 MJ is set free. The gas must be led out of the building.",
+     "The energy is in the field. When the field goes, the energy goes somewhere.",
+     "A fast change of current in a large inductance makes a large emf."
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-10",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The current in a coil of 0.25 H rises from 0 to 1.6 A in 0.050 s. What is the size of the average emf it induces in itself, in volts?",
+   "why": {
+    "correct": "$L\\frac{\\Delta I}{\\Delta t} = (0.25\\ \\text{H})\\frac{1.6\\ \\text{A}}{0.050\\ \\text{s}} = 8.0$ V. It works against the rise."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        1.6
+       ]
+      },
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          1.6
+         ]
+        },
+        0.05
+       ]
+      },
+      "why": "Divide by the time. A slow rise gives a small emf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-11",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same coil of 0.25 H carries 1.6 A when a switch cuts the current off in 0.20 ms. What is the average emf now, in volts?",
+   "why": {
+    "correct": "$L\\frac{\\Delta I}{\\Delta t} = (0.25\\ \\text{H})\\frac{1.6\\ \\text{A}}{2.0 \\times 10^{-4}\\ \\text{s}} = 2000$ V. It can throw a spark across the switch. A car makes the voltage for its spark plugs in this way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        1.6
+       ]
+      },
+      0.0002
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          1.6
+         ]
+        },
+        0.2
+       ]
+      },
+      "why": "0.20 ms is 2.0 × 10<sup>−4</sup> s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-12",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solenoid has 500 turns, a length of 0.20 m and a cross section of 8.0 cm². What is its inductance, in mH? Use <i>L</i> = μ<sub>0</sub><i>N</i><sup>2</sup><i>A</i>/<i>l</i> with μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$L = \\frac{(4\\pi \\times 10^{-7}\\ \\text{T·m/A})(500)^2(8.0 \\times 10^{-4}\\ \\text{m}^2)}{0.20\\ \\text{m}} = 1.3 \\times 10^{-3}$ H, or 1.3 mH."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000,
+              4e-07
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            500,
+            2
+           ]
+          }
+         ]
+        },
+        0.0008
+       ]
+      },
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "mH",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1000,
+                4e-07
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            500
+           ]
+          },
+          0.0008
+         ]
+        },
+        0.2
+       ]
+      },
+      "why": "The number of turns is squared."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1000,
+                4e-07
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              500,
+              2
+             ]
+            }
+           ]
+          },
+          0.08
+         ]
+        },
+        0.2
+       ]
+      },
+      "why": "8.0 cm² is 8.0 × 10<sup>−4</sup> m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-13",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the inductance of a coil go with the <i>square</i> of its number of turns?",
+   "options": [
+    "More turns have more resistance, and more area",
+    "More turns make flux, and more turns feel it",
+    "More turns carry more current, and more charge",
+    "More turns make a longer coil, and a wider one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>N</i> once for the field it makes, and once more for the emfs that add up.",
+    "options": [
+     "Resistance has no part in the inductance, and each turn has the same area.",
+     "Right: both the field and the total emf are proportional to <i>N</i>.",
+     "The same current flows in all the turns.",
+     "The length and the width are fixed in this comparison."
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-14",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An RL circuit is connected to a battery. The resistance is doubled. What happens to the final current and to the time constant?",
+   "options": [
+    "Both are halved",
+    "Both are doubled",
+    "The current is halved, and the time constant doubles",
+    "The current is halved, and the time constant stays"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Note the difference: in an RC circuit <i>R</i> makes things slower. In an RL circuit it makes them faster.",
+    "options": [
+     "Right: <i>I</i> = <i>V</i>/<i>R</i> and τ = <i>L</i>/<i>R</i>.",
+     "A larger resistance lets less current through, and it gets there sooner.",
+     "That would be so for a capacitor, where τ = <i>RC</i>.",
+     "<i>R</i> is part of the time constant."
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-15",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "A current of 2.0 A flows in a coil of 0.60 H and 15 Ω. The supply is replaced by a plain wire at <i>t</i> = 0. What is the current 0.080 s later, in amps? It falls as <i>I</i><sub>0</sub><i>e</i><sup>−<i>t</i>/τ</sup>.",
+   "why": {
+    "correct": "$\\tau = \\frac{L}{R} = \\frac{0.60\\ \\text{H}}{15\\ \\Omega} = 0.040$ s. The time is 2.0 time constants: $I = (2.0\\ \\text{A})e^{-2.0} = 0.27$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.0,
+      {
+       "fn": "exp",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          -0.08,
+          {
+           "fn": "div",
+           "args": [
+            0.6,
+            15
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.0,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "exp",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              -0.08,
+              {
+               "fn": "div",
+               "args": [
+                0.6,
+                15
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is a rising current. This one falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-16",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements compare inductors and capacitors correctly? Select all that apply.",
+   "options": [
+    "A capacitor stores energy in an electric field, an inductor in a magnetic field",
+    "Both hold their energy long after the circuit is cut",
+    "After a long time on a battery, an inductor acts like a plain wire",
+    "At the first moment, an inductor acts like a plain wire"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "They are opposites in time: one starts as a wire and ends as a gap, the other the reverse.",
+    "options": [
+     "Right: ½<i>CV</i><sup>2</sup> and ½<i>LI</i><sup>2</sup>.",
+     "A capacitor can. An inductor needs a current, and it gives its energy up at once.",
+     "Right: a steady current induces no emf. A capacitor acts like a gap.",
+     "At the first moment it lets no current through, like a gap. A capacitor acts like a wire."
+    ]
+   }
+  },
+  {
+   "id": "cph-inductors-17",
+   "unit": "induction-ac",
+   "topic": "inductors",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A relay coil of 0.090 H is in a circuit with a total resistance of 45 Ω. Write the setup for its time constant in milliseconds. Then give the number.",
+   "why": {
+    "correct": "$\\tau = \\frac{L}{R} = \\frac{0.090\\ \\text{H}}{45\\ \\Omega} = 2.0 \\times 10^{-3}$ s, or 2.0 ms."
+   },
+   "setup": {
+    "answer": "0.090/45*1000",
+    "mistakes": [
+     {
+      "expr": "0.090*45*1000",
+      "why": "For a coil the resistance goes below the line: τ = <i>L</i>/<i>R</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.09,
+         45
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

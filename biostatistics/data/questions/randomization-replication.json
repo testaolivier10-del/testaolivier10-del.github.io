@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "randomization-replication-s1": {
+   "kind": "quantitative",
+   "title": "Four studies of a stair climbing program",
+   "text": "Four teams ask whether a program of climbing stairs at work improves fitness. Each studies 100 employees of one large company.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of chance (invented data for practice)",
+    "cols": [
+     "Study",
+     "How the 100 people got into the study",
+     "How the program was given"
+    ],
+    "rows": [
+     [
+      "1",
+      "drawn at random from all employees",
+      "by lot, to half of them"
+     ],
+     [
+      "2",
+      "answered a poster",
+      "by lot, to half of them"
+     ],
+     [
+      "3",
+      "drawn at random from all employees",
+      "to those who wanted it"
+     ],
+     [
+      "4",
+      "answered a poster",
+      "to those who wanted it"
+     ]
+    ]
+   }
+  },
+  "randomization-replication-s2": {
+   "kind": "quantitative",
+   "title": "Sixty bean plants, three plans",
+   "text": "A team compares bean growth at 20 °C and 25 °C. A growth chamber can be set to just one temperature at a time. The plan says how many chambers are set to each temperature.",
+   "invented": true,
+   "table": {
+    "caption": "Three ways to set up the experiment (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Chambers at each temperature",
+     "Plants in each chamber",
+     "Plants in total"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "30",
+      "60"
+     ],
+     [
+      "2",
+      "5",
+      "6",
+      "60"
+     ],
+     [
+      "3",
+      "5",
+      "2",
+      "20"
+     ]
+    ]
+   }
+  },
+  "randomization-replication-s3": {
+   "kind": "quantitative",
+   "title": "Sodium in fish gills",
+   "text": "Three trout live alone in tanks with road salt in the water, and three live alone in tanks without it. The lab takes one gill sample from each fish and measures it three times.",
+   "invented": true,
+   "table": {
+    "caption": "Sodium, in the units of the lab (invented data for practice)",
+    "cols": [
+     "Fish",
+     "Water",
+     "Reading 1",
+     "Reading 2",
+     "Reading 3"
+    ],
+    "rows": [
+     [
+      "T1",
+      "salt",
+      "8.1",
+      "8.3",
+      "8.2"
+     ],
+     [
+      "T2",
+      "salt",
+      "6.9",
+      "7.1",
+      "7.0"
+     ],
+     [
+      "T3",
+      "salt",
+      "9.0",
+      "8.8",
+      "8.9"
+     ],
+     [
+      "C1",
+      "plain",
+      "6.0",
+      "6.2",
+      "6.1"
+     ],
+     [
+      "C2",
+      "plain",
+      "7.4",
+      "7.2",
+      "7.3"
+     ],
+     [
+      "C3",
+      "plain",
+      "6.3",
+      "6.5",
+      "6.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-randomization-replication-1",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does random assignment do for an experiment?",
+   "options": [
+    "It makes the units a fair picture of the whole population",
+    "It makes the groups the same in each way",
+    "It keeps other differences from piling up in one group",
+    "It makes the response less variable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No confounder can decide who gets the treatment, because a coin decides.",
+    "options": [
+     "That is the job of random sampling, which decides who gets into the study.",
+     "They are alike apart from luck. Perfect equality is not promised.",
+     "Right: chance spreads them over the groups, even those that nobody thought of.",
+     "Units vary as much as before. They are just split fairly."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-2",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In how many of the four studies are the program and no program groups made by random assignment?",
+   "stimulus": "randomization-replication-s1",
+   "why": {
+    "correct": "Studies 1 and 2 use lots to give the program. In the other two, people chose for themselves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Look just at the last column. Being drawn from a list is random sampling."
+     },
+     {
+      "value": 1,
+      "why": "Study 2 also gives the program by lot, although its people are volunteers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-3",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In study 2 the program group ends up much fitter. What can the team say?",
+   "stimulus": "randomization-replication-s1",
+   "options": [
+    "The program works for the whole staff of the company",
+    "The program worked for these volunteers",
+    "Fitter people chose the program",
+    "Nothing, because the people were volunteers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random assignment supports the cause. Random sampling supports carrying the result over to the population.",
+    "options": [
+     "Volunteers may be keener or fitter than the rest, so this goes too far.",
+     "Right: lots formed the groups, so the program is the likely cause, for people like these.",
+     "No one chose it. Lots decided.",
+     "Volunteers limit who the result applies to. They do not spoil the comparison."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-4",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main weakness of study 3?",
+   "stimulus": "randomization-replication-s1",
+   "options": [
+    "Its people do not represent the company",
+    "It has too few people to show anything",
+    "Its people know that they are in a study",
+    "Keen people may be fitter with or without the program"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A random sample does not turn an observational study into an experiment.",
+    "options": [
+     "They were drawn at random from all employees.",
+     "It has as many as the other three.",
+     "That is true of all four, and it is not what sets study 3 apart.",
+     "Right: keenness is linked to the program and to fitness, so it confounds the comparison."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-5",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many experimental units are there at each temperature in plan 2?",
+   "stimulus": "randomization-replication-s2",
+   "why": {
+    "correct": "A temperature is given to a whole chamber, so the chamber is the unit. There are 10 chambers, $\\frac{10}{2} = 5$ at each temperature."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the number of plants at each temperature. Plants in one chamber share one treatment."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of plants in one chamber."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-6",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In plan 1 the plants at 25 °C grow taller. Why can the team not be sure that warmth did it?",
+   "stimulus": "randomization-replication-s2",
+   "options": [
+    "Another difference between the chambers would look the same",
+    "Thirty plants are too few to show a difference",
+    "Plants grow taller at 25 °C whether or not they are in a chamber",
+    "The plants were not measured by a blinded person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With one chamber for each temperature, \"warm\" and \"chamber 2\" are the same thing. More plants do not help.",
+    "options": [
+     "Right: the light may be brighter or the air drier in one of them.",
+     "Thirty plants could show a difference well, if they were independent.",
+     "That would support the claim about warmth.",
+     "That may matter too, but blinding would not separate warmth from the chamber."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-7",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Plan 3 measures 20 plants and plan 1 measures 60. Which plan is better evidence about temperature?",
+   "stimulus": "randomization-replication-s2",
+   "options": [
+    "Plan 1, because it has three times as many plants",
+    "Plan 1, because the plants of a group share the same air",
+    "Plan 3, because it has more units at each temperature",
+    "Neither, because the plans differ in two ways"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Counting plants would have picked the wrong plan.",
+    "options": [
+     "Its plants stand in just one chamber for each temperature.",
+     "That sharing is the trouble. A mishap would hit the whole group.",
+     "Right: five chambers against one. An odd chamber can now be seen as odd.",
+     "They can be compared: what counts is the number of independent units."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-8",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should the temperatures be given to the ten chambers in plan 2?",
+   "stimulus": "randomization-replication-s2",
+   "options": [
+    "Warm for the five chambers near the window",
+    "Number the chambers and draw five by lot",
+    "Warm for the five newest chambers",
+    "Let each student pick the chambers that seem best"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Assign by chance the thing that gets the treatment: here the chamber, and not the plant.",
+    "options": [
+     "The window would then be mixed up with the temperature.",
+     "Right: chance decides, so place and age of the chambers are spread out.",
+     "New chambers may have better lamps, which would confound the comparison.",
+     "People who pick do not pick at random, even if they try to."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-9",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sample size in each group?",
+   "stimulus": "randomization-replication-s3",
+   "why": {
+    "correct": "The fish got the treatment, one to a tank. Six fish in two groups make 3 in each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Those are readings. Three readings of one sample tell you about one fish."
+     },
+     {
+      "value": 18,
+      "why": "That is the number of all readings."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of fish in both groups together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-10",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Average the readings of each fish first, then the fish. How much higher is mean sodium in the salt group?",
+   "stimulus": "randomization-replication-s3",
+   "why": {
+    "correct": "The fish means are 8.2, 7.0 and 8.9 with salt, mean 8.03. Without salt they are 6.1, 7.3 and 6.4, mean 6.60. The difference is 1.43."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         8.2,
+         7.0,
+         8.9
+        ]
+       ]
+      },
+      {
+       "fn": "mean",
+       "args": [
+        [
+         6.1,
+         7.3,
+         6.4
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.2,
+        6.1
+       ]
+      },
+      "why": "That compares just the first fish of each group. Average all three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-11",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Readings of one fish differ by about 0.2. Fish in one group differ by more than 1. What does this mean for the next study?",
+   "stimulus": "randomization-replication-s3",
+   "options": [
+    "Measure each sample ten times",
+    "Buy a more exact instrument",
+    "Take three gill samples from each fish",
+    "Use more fish with one or two readings each"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put your effort where the variation is.",
+    "options": [
+     "The readings already agree well. Ten would add very little.",
+     "The instrument is not the weak point.",
+     "That helps a little, but you would still have three fish.",
+     "Right: most of the variation lies between fish, so more fish tell you more."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-12",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would be the mistake in reporting this study as \"n = 9 in each group\"?",
+   "stimulus": "randomization-replication-s3",
+   "options": [
+    "Readings of one fish would count as fish",
+    "Nine readings are too few to give an average",
+    "The groups would no longer be the same size",
+    "The readings would lose their units"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The readings of one fish are close to each other, so they carry much less news than readings of three fish.",
+    "options": [
+     "Right: this is pseudoreplication. It makes the study look three times as large as it is.",
+     "An average can be taken of nine readings. The problem is what they stand for.",
+     "Both groups would have nine.",
+     "Units have nothing to do with it."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-13",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse gives the new bandage to every second patient who walks in. What is the risk?",
+   "options": [
+    "The two groups will have different sizes",
+    "Too few patients will get the new bandage",
+    "The nurse can foresee who gets the new one",
+    "Taking turns gives a random sample of patients"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With lots, the next assignment cannot be foreseen. Good trials also hide the list from the person who enrolls patients.",
+    "options": [
+     "Taking turns gives equal groups.",
+     "Half of them get it.",
+     "Right: a worried nurse could let a patient go ahead, and the groups would lean.",
+     "It is not random, since the order can be foreseen."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-14",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these add true replication to a study of a diet given to mice? Select all that apply.",
+   "options": [
+    "Weighing each mouse three times on the same day",
+    "Giving the diet to ten more mice, each in its own cage",
+    "Taking blood from both ears of each mouse",
+    "Splitting each blood sample over four tubes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask: could this new number have come out differently because a new unit got the treatment? If not, it is not replication.",
+    "options": [
+     "Not replication: it is the same mouse. It shows how exact the scale is.",
+     "Right: each mouse gets the diet on its own.",
+     "Not replication: both samples come from one mouse.",
+     "Not replication: these are technical replicates of one sample."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-15",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lots split 12 rabbits into two groups of 6. By luck, five of the six heaviest are in one group. What would make such luck less likely?",
+   "options": [
+    "Drawing the lots a second time in the same way",
+    "Using many more rabbits in each group",
+    "Weighing the rabbits more exactly",
+    "Letting the vet choose the groups by eye"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random assignment promises no perfect balance. It promises that the imbalance is luck, and that it shrinks as groups grow. The next topic shows a second cure.",
+    "options": [
+     "The second draw is as open to luck as the first.",
+     "Right: chance evens out in larger groups.",
+     "Exact weights do not change who is in which group.",
+     "Then the groups depend on the judgment of the vet."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-16",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a technical and a biological replicate?",
+   "options": [
+    "A technical one uses a machine, a biological one is done by hand",
+    "A technical one is exact, a biological one is a rough estimate",
+    "A technical one is done first, a biological one checks it later",
+    "A technical one repeats a sample, a biological one is a new organism"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Conclusions about organisms rest on the number of organisms.",
+    "options": [
+     "Both can be measured by machine.",
+     "Each can be exact or rough.",
+     "Order in time has nothing to do with it.",
+     "Right: the first shows how exact the method is, and the second how much organisms differ."
+    ]
+   }
+  },
+  {
+   "id": "bst-randomization-replication-17",
+   "unit": "study-design",
+   "topic": "randomization-replication",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team adds shade dye to 4 of 8 ponds, chosen by lot, and measures 25 snails in each pond. Complete the statement.",
+   "why": {
+    "correct": "What got the dye? A pond. Average the snails of each pond and work with 4 numbers for each group."
+   },
+   "specific": {
+    "frame": "The experimental unit is ___, so there are ___ units for each treatment. Taking the 100 snails in each group as independent would be ___.",
+    "slots": {
+     "a": {
+      "label": "Unit",
+      "options": [
+       "a pond",
+       "a snail",
+       "a jar of dye"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dye is put into a pond. No snail gets it on its own.",
+       "2": "That is the treatment and not a unit."
+      }
+     },
+     "b": {
+      "label": "Number",
+      "options": [
+       "4",
+       "25",
+       "100"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number of snails in each pond.",
+       "2": "That is the number of snails in each group."
+      }
+     },
+     "c": {
+      "label": "Name of the mistake",
+      "options": [
+       "pseudoreplication",
+       "random assignment",
+       "blinding"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That part was done well: lots chose the ponds.",
+       "2": "Blinding is about who knows the groups."
+      }
+     }
+    },
+    "model": "The experimental unit is a pond, so there are 4 units for each treatment. Taking the 100 snails in each group as independent would be pseudoreplication."
+   }
+  }
+ ]
+}

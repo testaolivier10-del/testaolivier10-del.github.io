@@ -1,0 +1,799 @@
+{
+ "stimuli": {
+  "protein-regulation-s1": {
+   "kind": "quantitative",
+   "title": "Is this phosphate the switch?",
+   "text": "Enzyme V can be phosphorylated on serine 88. The lab tests the ordinary enzyme and two mutants, with and without the kinase. S88A has alanine there, which has no –OH. S88D has aspartate, which carries a negative charge.",
+   "invented": true,
+   "table": {
+    "caption": "Activity of enzyme V (% of the highest) (invented data for practice)",
+    "cols": [
+     "Enzyme V",
+     "Activity without kinase",
+     "Activity with kinase"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "5",
+      "90"
+     ],
+     [
+      "S88A",
+      "5",
+      "6"
+     ],
+     [
+      "S88D",
+      "78",
+      "80"
+     ],
+     [
+      "Ordinary, then a phosphatase added",
+      "5",
+      "8"
+     ]
+    ]
+   }
+  },
+  "protein-regulation-s2": {
+   "kind": "quantitative",
+   "title": "A switch with a timer",
+   "text": "A GTP-binding protein is on with GTP and off with GDP. The table gives the chance for each step per minute. After a while, share on = rate on / (rate on + rate off).",
+   "invented": true,
+   "table": {
+    "caption": "Rates for one GTP-binding protein (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Turning on: GDP out, GTP in (per min)",
+     "Turning off: GTP split (per min)"
+    ],
+    "rows": [
+     [
+      "Protein alone",
+      "0.010",
+      "0.040"
+     ],
+     [
+      "With GEF",
+      "1.0",
+      "0.040"
+     ],
+     [
+      "With GAP",
+      "0.010",
+      "4.0"
+     ],
+     [
+      "With both",
+      "1.0",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "protein-regulation-s3": {
+   "kind": "quantitative",
+   "title": "A brake far from the active site",
+   "text": "Enzyme N makes the first step of a pathway that ends in product F. F does not look like the substrate. In the mutant, one amino acid is changed 2.5 nm from the active site.",
+   "invented": true,
+   "table": {
+    "caption": "Rate at the same substrate level (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Added",
+     "Rate"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "Nothing",
+      "62"
+     ],
+     [
+      "Ordinary",
+      "F",
+      "18"
+     ],
+     [
+      "Mutant",
+      "Nothing",
+      "61"
+     ],
+     [
+      "Mutant",
+      "F",
+      "60"
+     ]
+    ]
+   }
+  },
+  "protein-regulation-s4": {
+   "kind": "quantitative",
+   "title": "A gentle slope or a steep one",
+   "text": "Two proteins are each half filled at 10 µM of their partner. Protein G has one site. Protein H has several sites that help each other: filling one makes the others bind better.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to respond (invented data for practice)",
+    "cols": [
+     "Partner (µM)",
+     "G (% filled)",
+     "H (% filled)"
+    ],
+    "rows": [
+     [
+      "5",
+      "33",
+      "11"
+     ],
+     [
+      "10",
+      "50",
+      "50"
+     ],
+     [
+      "20",
+      "67",
+      "89"
+     ],
+     [
+      "40",
+      "80",
+      "98"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-protein-regulation-1",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a protein kinase do?",
+   "options": [
+    "It moves a phosphate from ATP to a protein",
+    "It removes a phosphate from a protein",
+    "It cuts a protein where a phosphate is attached",
+    "It exchanges GDP for GTP on a protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kinases put phosphates on and phosphatases take them off.",
+    "options": [
+     "Right: the phosphate goes onto a side chain with an –OH group.",
+     "That is the job of a protein phosphatase.",
+     "The chain stays whole. A side chain changes.",
+     "That is what a GEF does to a GTP-binding protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-2",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does S88A show?",
+   "stimulus": "protein-regulation-s1",
+   "options": [
+    "Alanine blocks the active site of enzyme V in this mutant",
+    "The kinase does not work under the conditions of this test",
+    "The kinase turns the enzyme on through serine 88",
+    "Serine 88 is needed for the enzyme to fold"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take away the place where the phosphate goes, and see whether the effect goes with it.",
+    "options": [
+     "The activity without kinase is the same as in the ordinary enzyme.",
+     "It raises the ordinary enzyme from 5% to 90%.",
+     "Right: without that –OH, the kinase makes no difference.",
+     "A badly folded enzyme would differ from the ordinary one without kinase too."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-3",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is S88D active without any kinase?",
+   "stimulus": "protein-regulation-s1",
+   "options": [
+    "Aspartate is phosphorylated by itself in water",
+    "Its negative charge acts much like the phosphate",
+    "Aspartate at this place removes the need for a substrate",
+    "The mutant binds the kinase more tightly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A copy is seldom perfect: one charge instead of two gives 78% here and not 90%. In other proteins the trick fails.",
+    "options": [
+     "It has no phosphate. It has a charge of its own.",
+     "Right: such a mutant is called phosphomimetic.",
+     "The active site still works on the same substrate.",
+     "No kinase was in that sample."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-4",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell makes only S88D and no ordinary enzyme V. What do you expect when the cell shuts off the kinase?",
+   "stimulus": "protein-regulation-s1",
+   "options": [
+    "Enzyme V turns off at the usual speed",
+    "Enzyme V turns off, but more slowly",
+    "Enzyme V becomes more active than before",
+    "Enzyme V stays on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mutations that lock a switch in the on position are found in many cancers.",
+    "options": [
+     "Turning off means removing a phosphate. There is none to remove.",
+     "A phosphatase cannot take away the charge of aspartate.",
+     "Losing the kinase does not add activity.",
+     "Right: the charge is built into the chain, so the switch is stuck."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-5",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The phosphatase brings the activity back to 8%. What did it do?",
+   "stimulus": "protein-regulation-s1",
+   "options": [
+    "Added water across the bond to the phosphate",
+    "Moved the phosphate back onto ADP to give ATP",
+    "Cut the chain at serine 88",
+    "Replaced serine 88 with alanine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two directions use different reactions, so the cell can control each one.",
+    "options": [
+     "Right: that is hydrolysis. Free phosphate leaves, and the –OH of the serine is back.",
+     "That would be the kinase reaction in reverse. A phosphatase uses water.",
+     "Then a kinase could not turn the enzyme on again.",
+     "No enzyme swaps amino acids in a finished protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-6",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the protein is on when it is alone?",
+   "stimulus": "protein-regulation-s2",
+   "why": {
+    "correct": "$\\frac{0.010}{0.010 + 0.040} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.01,
+        {
+         "fn": "add",
+         "args": [
+          0.01,
+          0.04
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.01,
+          0.04
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the sum of both rates."
+     },
+     {
+      "value": 80,
+      "why": "That is the share that is off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-7",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent is on with the GEF?",
+   "stimulus": "protein-regulation-s2",
+   "why": {
+    "correct": "$\\frac{1.0}{1.0 + 0.040} = 96\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          0.04
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share for the protein alone. The GEF makes the first step 100 times faster."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.04,
+          1.04
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-8",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With both helpers, 20% is on, just as for the protein alone. What is different?",
+   "stimulus": "protein-regulation-s2",
+   "options": [
+    "Nothing, since the share is the same",
+    "The protein has stopped splitting GTP",
+    "The protein switches on and off far more often and uses more GTP",
+    "The protein is locked in the state with GTP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What do you gain for the cost? The cell can change the share within seconds by adjusting one helper.",
+    "options": [
+     "The share is the same, but each step runs 100 times faster.",
+     "It splits GTP at 4.0 per minute, the fastest rate in the table.",
+     "Right: both steps are 100 times faster, so the balance is kept at a high cost.",
+     "Then the share would be near 100%."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-9",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant still binds the GAP but splits GTP at only 0.0010 per minute, whatever is added. The GEF is absent. What happens to it in a cell?",
+   "stimulus": "protein-regulation-s2",
+   "options": [
+    "It is off about 90% of the time, since loading is slow",
+    "It is on about 90% of the time",
+    "It switches faster than the ordinary protein",
+    "It stays at 20%, since the GEF is missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A switch that cannot turn itself off stays on without a signal. You will meet such mutants again in signaling and cancer.",
+    "options": [
+     "Loading is slow, but unloading is ten times slower still.",
+     "Right: 0.010 / (0.010 + 0.0010) = 91%, and the GAP cannot help.",
+     "Its steps are the slowest in the table.",
+     "20% goes with a rate of 0.040 for turning off."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-10",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does F slow the ordinary enzyme?",
+   "stimulus": "protein-regulation-s3",
+   "why": {
+    "correct": "$\\frac{62 - 18}{62} = 71\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        62,
+        18
+       ]
+      },
+      62
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        62
+       ]
+      },
+      "why": "That is the rate that is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-11",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best evidence that F acts through a second site?",
+   "stimulus": "protein-regulation-s3",
+   "options": [
+    "A change far from the active site removes the effect of F and nothing else",
+    "F lowers the rate of the ordinary enzyme by far more than half, from 62 down to 18",
+    "The mutant is as fast as the ordinary enzyme without F",
+    "F is the last product of the pathway"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Shape matters too: F does not look like the substrate, so it would fit the active site badly.",
+    "options": [
+     "Right: the mutant works at the full rate and no longer responds to F.",
+     "That shows that F inhibits. It does not say where F binds.",
+     "That shows that the active site is fine. It takes the last row to say something about F.",
+     "That tells you why the control is useful, not where F binds."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-12",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in a cell that has the mutant enzyme when F piles up?",
+   "stimulus": "protein-regulation-s3",
+   "options": [
+    "The pathway stops, since F blocks each enzyme in it",
+    "The pathway runs backward and uses up F",
+    "The pathway slows down, as in an ordinary cell",
+    "The pathway goes on, and even more F is made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A product that slows the first step of its own pathway gives feedback inhibition. It works like a thermostat.",
+    "options": [
+     "Nothing in the table says that F acts on other enzymes.",
+     "The enzyme did not change direction.",
+     "That needs the site for F, which is lost.",
+     "Right: the brake is gone, so materials are wasted on F."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-13",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "The partner rises from 5 to 20 µM. By how many percentage points does the filling of H rise?",
+   "stimulus": "protein-regulation-s4",
+   "why": {
+    "correct": "$89 - 11 = 78$ points. G rises by only 34."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      89,
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        67,
+        33
+       ]
+      },
+      "why": "That is the rise for G."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-14",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "H follows $\\frac{x^3}{10^3 + x^3}$, where <i>x</i> is the partner in µM. What percent is filled at 15 µM?",
+   "stimulus": "protein-regulation-s4",
+   "why": {
+    "correct": "$\\frac{3375}{1000 + 3375} = 77\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        15,
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          15,
+          10,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the powers of 3 and gives the value for a protein like G."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-15",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which protein makes the better on and off switch, and why?",
+   "stimulus": "protein-regulation-s4",
+   "options": [
+    "G, because it already responds at low amounts",
+    "H, because a small change in partner moves it from mostly empty to mostly full",
+    "G, because it has a single site and is simpler",
+    "Both are equally good, because they are half filled at the same amount of partner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sites that help each other make the response steep. Hemoglobin uses this to pick up and unload oxygen.",
+    "options": [
+     "A switch should ignore low amounts. G is a third full at 5 µM.",
+     "Right: a fourfold rise takes it from 11% to 89%.",
+     "Being simple does not make a response sharp.",
+     "Half filled is one point on the curve. The slopes there differ."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-regulation-16",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For one protein, the kinase adds a phosphate at a rate of 3.0 per minute to each bare copy, and the phosphatase removes it at 1.0 per minute from each phosphorylated copy. Write the setup for the percent that is phosphorylated once the balance is reached. Then give it.",
+   "why": {
+    "correct": "$\\frac{3.0}{3.0 + 1.0} \\times 100 = 75\\%$."
+   },
+   "setup": {
+    "answer": "100 * 3.0 / (3.0 + 1.0)",
+    "mistakes": [
+     {
+      "expr": "100 * 1.0 / (3.0 + 1.0)",
+      "why": "That is the share without a phosphate."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         3,
+         {
+          "fn": "add",
+          "args": [
+           3,
+           1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "cel-protein-regulation-17",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the helpers of a GTP-binding protein. Complete the statement.",
+   "why": {
+    "correct": "E for exchange turns it on. A GAP activates the GTPase reaction, and that turns the switch off."
+   },
+   "specific": {
+    "frame": "A GEF helps ___ to leave, so the protein turns ___. A GAP speeds up ___.",
+    "slots": {
+     "a": {
+      "label": "What leaves",
+      "options": [
+       "GDP",
+       "phosphate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Phosphate leaves when GTP is split, which turns the protein off."
+      }
+     },
+     "b": {
+      "label": "State after the GEF",
+      "options": [
+       "on",
+       "off"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Once GDP is out, GTP comes in, because the cell has much more of it."
+      }
+     },
+     "c": {
+      "label": "What the GAP speeds up",
+      "options": [
+       "the splitting of GTP",
+       "the making of GTP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A GAP does not make GTP. It helps the protein to split it."
+      }
+     }
+    },
+    "model": "A GEF helps GDP to leave, so the protein turns on. A GAP speeds up the splitting of GTP."
+   }
+  },
+  {
+   "id": "cel-protein-regulation-18",
+   "unit": "molecules-of-cells",
+   "topic": "protein-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about controlling proteins by phosphorylation are right? Select all that apply.",
+   "options": [
+    "It turns proteins on, while removal turns them off",
+    "It can create a docking site for another protein",
+    "It has to wait until new protein is made",
+    "It adds about two negative charges at one spot"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The phosphate is a mark. What the mark means is up to the protein that carries it.",
+    "options": [
+     "Not right: it depends on the protein. Some are turned off by a phosphate.",
+     "Right: many proteins have a domain that binds a phosphorylated stretch.",
+     "Not right: it acts on proteins that are already there, within seconds.",
+     "Right: at the pH of the cytosol a phosphate on a side chain carries close to two."
+    ]
+   }
+  }
+ ]
+}

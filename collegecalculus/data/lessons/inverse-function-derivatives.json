@@ -1,0 +1,71 @@
+{
+ "topic": "inverse-function-derivatives",
+ "hook": "Pour water into a vase at a steady rate. In the wide part the level creeps up, and in the narrow neck it races. If you know how the volume grows with the depth, you know this other rate too. You just turn the first one over.",
+ "prereq": [
+  {
+   "q": "$f(4) = 9$. What is $f^{-1}(9)$?",
+   "options": [
+    "$4$",
+    "$\\frac{1}{9}$",
+    "$\\frac{1}{4}$"
+   ],
+   "correct": 0,
+   "why": "The inverse takes the output back to the input.",
+   "review": "inverse-functions"
+  },
+  {
+   "q": "What is the derivative of $f(g(x))$?",
+   "options": [
+    "$f'(g(x)) \\cdot g'(x)$",
+    "$f'(g'(x))$",
+    "$f'(x) \\cdot g'(x)$"
+   ],
+   "correct": 0,
+   "why": "Outside derivative at the inside, times the derivative of the inside.",
+   "review": "chain-rule"
+  }
+ ],
+ "figure": {
+  "figure": "inverse-function-derivatives-mirror",
+  "caption": "The mirror swaps rise and run. Slope 2 at $(2, 3)$ becomes slope $\\frac{1}{2}$ at $(3, 2)$."
+ },
+ "chain": [
+  {
+   "cause": "Mirror the graph in the line $y = x$",
+   "effect": "$(a, b)$ becomes $(b, a)$"
+  },
+  {
+   "cause": "Mirror the tangent line too",
+   "effect": "rise and run change places"
+  },
+  {
+   "cause": "The slope was $m$",
+   "effect": "the mirrored slope is $\\frac{1}{m}$"
+  },
+  {
+   "cause": "The slope was 0",
+   "effect": "the mirrored line is vertical, so there is no derivative"
+  }
+ ],
+ "ideas": [
+  "$(f^{-1})'(b) = \\frac{1}{f'(a)}$, where $f(a) = b$.",
+  "First find the input $a$ that $f$ sends to $b$. Then take the slope of $f$ at $a$.",
+  "Reciprocal slopes keep their sign.",
+  "The rule needs $f'(a) \\ne 0$."
+ ],
+ "misconception": {
+  "wrong": "$(f^{-1})'(3) = \\frac{1}{f'(3)}$",
+  "right": "3 is an output of $f$, not an input. Find $a$ with $f(a) = 3$ and use $\\frac{1}{f'(a)}$."
+ },
+ "check": [
+  "ccl-inverse-function-derivatives-9",
+  "ccl-inverse-function-derivatives-10",
+  "ccl-inverse-function-derivatives-11",
+  "ccl-inverse-function-derivatives-1",
+  "ccl-inverse-function-derivatives-2",
+  "ccl-inverse-function-derivatives-3",
+  "ccl-inverse-function-derivatives-5",
+  "ccl-inverse-function-derivatives-6"
+ ],
+ "summary": "To find the slope of an inverse at $b$, find the $a$ with $f(a) = b$, take $f'(a)$, and turn it over. You need no formula for the inverse. The sign stays, the unit turns around, and a slope of 0 has no partner."
+}

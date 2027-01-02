@@ -1,0 +1,69 @@
+<p>How many fish live in a murky pond? You cannot see them, and you cannot catch them all. But you can catch ten, give each a small mark and put them back. The next day you catch eight, and two of them have the mark. So about one fish in four is marked. Ten fish are marked. The pond must hold about forty.</p>
+<figure id="fig-pond" data-fig="mark-pond-sample"><figcaption>Red fish carry a mark. The share of red in the net stands for the share of red in the pond.</figcaption></figure>
+
+<h2>The idea as a formula</h2>
+<p>This is <b>mark and recapture</b>. Four letters are enough:</p>
+<ul>
+<li><i>M</i>: animals marked the first time</li>
+<li><i>C</i>: animals caught the second time</li>
+<li><i>R</i>: marked animals among those <i>C</i></li>
+<li><i>N</i>: the size of the population, which you want to know</li>
+</ul>
+<p>The two shares should be equal: $\frac{M}{N} = \frac{R}{C}$. Solve for <i>N</i>:</p>
+<p>$$N = \frac{MC}{R}$$</p>
+<p>This is the <b>Lincoln-Petersen estimate</b>, or Lincoln index. It is named after Carl Petersen, who tagged plaice in Denmark in the 1890s, and Frederick Lincoln, who used bird bands to estimate the ducks of North America in 1930.</p>
+<p>When <i>R</i> is small, the formula tends to come out too high. The <b>Chapman estimate</b> corrects most of that:</p>
+<p>$$N = \frac{(M + 1)(C + 1)}{R + 1} - 1$$</p>
+<p>Your class may use either. With many recaptures they agree closely.</p>
+<div class="worked">
+<p><b>Worked problem: toads at a pond.</b> On one night 45 toads are marked. Three nights later 60 are caught, 18 of them marked. How many toads are there?</p>
+<p><b>1. Lincoln-Petersen:</b> $N = \frac{45 \times 60}{18} = 150$.</p>
+<p><b>2. Check the shares:</b> $\frac{18}{60} = 30\%$ and $\frac{45}{150} = 30\%$.</p>
+<p><b>3. Chapman:</b> $\frac{46 \times 61}{19} - 1 = 147.7 - 1 = 146.7$, so 147.</p>
+<p><b>4. How sure?</b> A common formula for the standard error is $\sqrt{\frac{(M+1)(C+1)(M-R)(C-R)}{(R+1)^2(R+2)}}$. Here it is $\sqrt{\frac{46 \times 61 \times 27 \times 42}{19^2 \times 20}} = 21$. So a rough 95% confidence interval is 147 ± 41: from about 106 to 188 toads.</p>
+</div>
+
+<h2>What must be true</h2>
+<ol>
+<li><b>The population is closed</b> between the two catches: no births, deaths, arrivals or departures. In a short study this is often close to true. (Deaths and departures do little harm if marked and unmarked animals are hit alike. Then <i>N</i> is the size at the first catch.)</li>
+<li><b>Marks last and are seen.</b></li>
+<li><b>All animals have the same chance of being caught</b> in the second round. The mark must not hurt or give them away, and marked animals must have mixed with the rest.</li>
+</ol>
+<p>In real studies one of these is often bent. Do not just say "the estimate is wrong". Say in which direction. Ask what happens to <i>R</i>. Because <i>R</i> is below the line, the estimate moves the opposite way.</p>
+<table class="compare">
+<thead><tr><th>What goes wrong</th><th>Recaptures <i>R</i></th><th>Estimate <i>N</i></th></tr></thead>
+<tbody>
+<tr><th>Marks fall off</th><td>Too few</td><td>Too high</td></tr>
+<tr><th>Marked animals are easier for predators to find</th><td>Too few</td><td>Too high</td></tr>
+<tr><th>Trap-shy: caught once, careful ever after</th><td>Too few</td><td>Too high</td></tr>
+<tr><th>Trap-happy: they come back for the bait</th><td>Too many</td><td>Too low</td></tr>
+<tr><th>Second catch taken where the first were released, before mixing</th><td>Too many</td><td>Too low</td></tr>
+</tbody>
+</table>
+<p>A change in behavior after the first capture is called a <b>trap response</b>. If animals come and go or the study is long, ecologists mark on many occasions and use models for open populations. The Jolly-Seber model is the best known. It also estimates survival.</p>
+<div class="worked">
+<p><b>Worked problem: what if some marks are lost?</b> Researchers mark 100 lizards with paint. Two weeks later they catch 90, and 20 have paint. A test in a cage shows that 10% of the paint marks vanish in two weeks. Correct the estimate.</p>
+<p><b>1. Without correction:</b> $\frac{100 \times 90}{20} = 450$.</p>
+<p><b>2. Marks still there:</b> $0.90 \times 100 = 90$.</p>
+<p><b>3. Corrected:</b> $\frac{90 \times 90}{20} = 405$.</p>
+<p><b>4. Direction:</b> lost marks had made the estimate too high, as the table says.</p>
+</div>
+
+<h2>How many recaptures are enough?</h2>
+<figure id="fig-few" data-fig="mark-few-recaptures"><figcaption>One or two lucky recaptures change the estimate a lot when there are few, and hardly at all when there are many.</figcaption></figure>
+<p>The number of recaptures decides how steady the result is. With fewer than about seven, even the Chapman estimate is not to be trusted much. To get more, mark more animals or make the second catch larger.</p>
+
+<h2>Other ways to count what you cannot see</h2>
+<ul>
+<li><b>Natural marks.</b> Spots, stripes, scars and the edges of tail fins tell whales, cheetahs and many others apart in photographs. DNA from hair or droppings does the same. Nobody has to be caught.</li>
+<li><b>Removal sampling.</b> Fish a closed stretch of stream again and again, keep the fish aside, and watch the catch shrink. If each round takes the same share <i>p</i> of what is left, the first catch is <i>p</i> times the total. For two rounds, $N = \frac{c_1^2}{c_1 - c_2}$.</li>
+<li><b>Distance sampling.</b> Walk a line and note how far away each animal is. Few are seen far away. From the drop with distance you can work out how many were missed.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping <i>C</i> and <i>R</i>.</b> The answer cannot be smaller than <i>M</i>, nor than the number of different animals you caught.</li>
+<li><b>Taking the estimate for a count.</b> Give a range with it.</li>
+<li><b>Mixing up shy and happy.</b> Shy: too few recaptures, estimate too high.</li>
+<li><b>Waiting too short or too long.</b> Too short: no mixing. Too long: births, deaths and travel.</li>
+</ul>

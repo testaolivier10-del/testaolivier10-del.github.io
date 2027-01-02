@@ -1,0 +1,229 @@
+{
+ "id": "frq-abalone-on-a-reef-chain",
+ "type": "problem",
+ "points": 10,
+ "title": "Abalone on a chain of reefs",
+ "units": [
+  "populations-space-risk"
+ ],
+ "topics": [
+  "harvesting-populations",
+  "allee-effects-chance",
+  "metapopulations"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A reef and its snails",
+  "invented": true,
+  "text": "Abalone are large sea snails. They release eggs and sperm into the water, so animals that sit far apart leave few young. On one reef without fishing, growth follows the logistic model at medium and high numbers, with <i>r</i> = 0.24 per year and <i>K</i> = 50,000. Below about 8,000 animals the number shrinks even without fishing. The reef is one of 60 like reefs in a chain.",
+  "table": {
+   "caption": "Abalone reefs (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "<i>r</i>, per year",
+     "0.24"
+    ],
+    [
+     "<i>K</i> of one reef",
+     "50,000"
+    ],
+    [
+     "Reefs in the chain",
+     "60"
+    ],
+    [
+     "Reefs with abalone, steady for many years",
+     "45"
+    ],
+    [
+     "Chance that a reef loses its abalone, per year",
+     "0.05"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the maximum sustainable yield of the reef, and the number of abalone it is taken from.",
+   "rubric": [
+    {
+     "point": "0.24 × 50,000/4 = 3,000 abalone per year.",
+     "accept": [
+      "3,000"
+     ]
+    },
+    {
+     "point": "It is taken from <i>K</i>/2 = 25,000 abalone.",
+     "accept": [
+      "half of the carrying capacity"
+     ]
+    }
+   ],
+   "sample": "Logistic growth is fastest at <i>K</i>/2 = 25,000. There it is 0.24 × 25,000 × 0.5 = 3,000 abalone per year.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "msy",
+      "args": [
+       0.24,
+       50000
+      ]
+     },
+     "prob": false,
+     "tol": 25,
+     "mistakes": [
+      {
+       "value": 12000,
+       "why": "That is <i>rK</i>. The best growth is a quarter of it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The reef holds 15,000 abalone, and a fixed quota of 3,000 a year is allowed. Calculate the growth this year and say what will happen if the quota stays.",
+   "rubric": [
+    {
+     "point": "0.24 × 15,000 × (1 − 0.30) = 2,520 per year.",
+     "accept": [
+      "2,520"
+     ]
+    },
+    {
+     "point": "This is less than 3,000, so the number falls. Growth then falls too, and the reef goes toward zero.",
+     "accept": [
+      "the catch is more than the growth, so the stock collapses"
+     ]
+    }
+   ],
+   "sample": "Growth is 0.24 × 15,000 × (1 − 15,000/50,000) = 3,600 × 0.70 = 2,520. The quota takes 480 more than that. Each year there are fewer abalone, which grow by less, so the stock collapses if the quota stays.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "logisticRate",
+      "args": [
+       0.24,
+       15000,
+       50000
+      ]
+     },
+     "prob": false,
+     "tol": 20,
+     "mistakes": [
+      {
+       "value": 3600,
+       "why": "Multiply by the free share, 1 − 15,000/50,000 = 0.70."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Fishing stops when 6,000 abalone are left. Will the reef recover by itself? Name the effect and explain it for this animal.",
+   "rubric": [
+    {
+     "point": "No. 6,000 is below the threshold of about 8,000, so the number goes on falling.",
+     "accept": [
+      "it keeps shrinking without fishing"
+     ]
+    },
+    {
+     "point": "This is an Allee effect: the snails sit too far apart, so few eggs meet sperm and growth per head is negative.",
+     "accept": [
+      "an Allee effect through failed fertilization at low density"
+     ]
+    }
+   ],
+   "sample": "No. At 6,000 the reef is below its Allee threshold. The animals are so far apart that few eggs are fertilized, so deaths exceed births and the number shrinks further, even with no fishing."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use the Levins model for the whole chain. Find the colonization rate <i>c</i>.",
+   "rubric": [
+    {
+     "point": "<i>P</i>* = 45/60 = 0.75, so <i>e/c</i> = 0.25.",
+     "accept": [
+      "25% of the reefs are empty at balance"
+     ]
+    },
+    {
+     "point": "<i>c</i> = 0.05/0.25 = 0.20 per year.",
+     "accept": [
+      "0.20 with work shown"
+     ]
+    }
+   ],
+   "sample": "The occupied share is 45/60 = 0.75. At balance it equals 1 − <i>e/c</i>, so <i>e/c</i> = 0.25 and <i>c</i> = 0.05/0.25 = 0.20 per year.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.05,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         0.75
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         0.05,
+         0.75
+        ]
+       },
+       "why": "Divide by the empty share, 1 − 0.75 = 0.25."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Fishing spreads along the chain and raises the yearly chance of losing a reef to 0.16. Predict the number of reefs in use at the new balance. Then name one rule that would lower the risk of collapse on a single reef, and say why.",
+   "rubric": [
+    {
+     "point": "<i>P</i>* = 1 − 0.16/0.20 = 0.20, so 12 reefs.",
+     "accept": [
+      "12 of 60"
+     ]
+    },
+    {
+     "point": "One rule with a reason, for example: a quota well below 3,000 that leaves a margin for error, a catch that is a fixed share so that it falls with the stock, or reefs closed to fishing that send out larvae.",
+     "accept": [
+      "closing the reef when it falls near the threshold, because recovery fails below it"
+     ]
+    }
+   ],
+   "sample": "With <i>e</i> = 0.16, <i>P</i>* = 1 − 0.16/0.20 = 0.20, which is 12 reefs in place of 45. One safer rule is to take a fixed share of the stock instead of a fixed number. The catch then falls when the stock falls, which leaves room for recovery."
+  }
+ ]
+}

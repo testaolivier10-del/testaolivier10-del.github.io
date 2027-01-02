@@ -1,0 +1,71 @@
+{
+ "topic": "antigen-presentation",
+ "hook": "A virus hides inside a cell, where no antibody can reach it. But the cell keeps putting samples of its proteins on its surface, and T cells read them all day long.",
+ "prereq": [
+  {
+   "q": "Which arm of the immune system works mostly outside cells?",
+   "options": [
+    "Antibodies",
+    "Cytotoxic T cells",
+    "Both equally"
+   ],
+   "correct": 0,
+   "why": "Antibodies act on what they can touch. A virus inside a living cell is out of their reach.",
+   "review": "antibodies"
+  },
+  {
+   "q": "What happens to a bacterium in a phagolysosome?",
+   "options": [
+    "Enzymes break it into small parts",
+    "It divides safely",
+    "It is sent back out whole"
+   ],
+   "correct": 0,
+   "why": "Those parts are what this topic is about: some of them are shown to T cells.",
+   "review": "innate-cells-phagocytosis"
+  }
+ ],
+ "figure": {
+  "figure": "antigen-presentation-two-routes",
+  "caption": "Where the protein comes from decides which display it gets."
+ },
+ "chain": [
+  {
+   "cause": "A cell cuts proteins into short pieces",
+   "effect": "MHC molecules carry some pieces to the surface"
+  },
+  {
+   "cause": "A dendritic cell brings pieces to a lymph node",
+   "effect": "the rare T cell that fits can find them"
+  },
+  {
+   "cause": "The T cell gets the piece and a second signal",
+   "effect": "it divides into a clone"
+  },
+  {
+   "cause": "Helper T cells release cytokines, and cytotoxic T cells kill",
+   "effect": "B cells, macrophages and infected cells all feel the effect"
+  }
+ ],
+ "ideas": [
+  "Class I: proteins made inside the cell, on nearly every cell with a nucleus, read by CD8 cytotoxic T cells.",
+  "Class II: proteins that were swallowed, on antigen-presenting cells, read by CD4 helper T cells.",
+  "First activation takes two signals: the right piece, and costimulation from a cell that has sensed danger.",
+  "A cytotoxic T cell makes the infected cell take itself apart, one cell at a time."
+ ],
+ "misconception": {
+  "wrong": "Cytotoxic T cells hunt viruses in the blood.",
+  "right": "They hunt infected cells. What they recognize is a viral piece on MHC class I, on the surface of a cell."
+ },
+ "check": [
+  "mbi-antigen-presentation-1",
+  "mbi-antigen-presentation-2",
+  "mbi-antigen-presentation-3",
+  "mbi-antigen-presentation-6",
+  "mbi-antigen-presentation-7",
+  "mbi-antigen-presentation-10",
+  "mbi-antigen-presentation-11",
+  "mbi-antigen-presentation-16"
+ ],
+ "summary": "T cells read short pieces of protein held by MHC molecules. Proteins made inside a cell appear on class I and are read by cytotoxic T cells, which kill the cell. Swallowed proteins appear on class II and are read by helper T cells, which direct the rest of the response. First activation needs the right piece and costimulation."
+}

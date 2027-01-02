@@ -1,0 +1,619 @@
+{
+ "stimuli": {
+  "molecular-clocks-s1": {
+   "kind": "quantitative",
+   "title": "Clams on both sides of a land bridge",
+   "text": "A land bridge rose 3.0 million years ago and split many sea animals into an eastern and a western population. A mitochondrial gene was compared in pairs of clams. The distances are corrected for multiple hits.",
+   "invented": true,
+   "table": {
+    "caption": "Distances between pairs of clams (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Changes per site between the two"
+    ],
+    "rows": [
+     [
+      "A: split by the land bridge",
+      "0.066"
+     ],
+     [
+      "B: two species of the eastern side",
+      "0.154"
+     ],
+     [
+      "C: two species of the western side",
+      "0.031"
+     ]
+    ]
+   }
+  },
+  "molecular-clocks-s2": {
+   "kind": "quantitative",
+   "title": "Is one line faster?",
+   "text": "Three beetles were compared. G and H are closest relatives, and K is the outgroup. The tree is ((G,H),K).",
+   "invented": true,
+   "table": {
+    "caption": "Distances among three beetles (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Changes per site"
+    ],
+    "rows": [
+     [
+      "G and K",
+      "0.42"
+     ],
+     [
+      "H and K",
+      "0.30"
+     ],
+     [
+      "G and H",
+      "0.24"
+     ]
+    ]
+   }
+  },
+  "molecular-clocks-s3": {
+   "kind": "quantitative",
+   "title": "Dating the start of a pandemic",
+   "text": "HIV-1 group M is the form of the virus behind the pandemic. Two samples from Kinshasa, taken in 1959 and 1960, differ at 11.7% of the sites of a short stretch. Worobey and colleagues used these and many later samples with a clock whose rate may differ between branches.",
+   "source": "Worobey and colleagues 2008, Nature",
+   "table": {
+    "caption": "Clock estimates for HIV-1",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Rate, changes per site per year",
+      "0.0025"
+     ],
+     [
+      "Range for the rate",
+      "0.0019 to 0.0030"
+     ],
+     [
+      "Common ancestor of group M",
+      "1908"
+     ],
+     [
+      "Range for the common ancestor",
+      "1884 to 1924"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-molecular-clocks-1",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is a difference between two living species divided by twice the rate to get the time since they split?",
+   "options": [
+    "Both strands of the DNA double helix are changing",
+    "Diploids have two copies of each of their genes",
+    "Both lines have been changing since the split",
+    "The rate has to be averaged over two of the species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$d = 2rt$, so $t = \\frac{d}{2r}$.",
+    "options": [
+     "A change in one strand is matched in the other. It counts once.",
+     "The substitution rate is counted along a line of descent.",
+     "Right: each has had the full time, so the difference is $2rt$.",
+     "Averaging does not give a factor of 2."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-2",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Calibrate the clock with pair A. What is the rate in one line, in changes per site per million years?",
+   "stimulus": "molecular-clocks-s1",
+   "why": {
+    "correct": "$r = \\frac{d}{2t} = \\frac{0.066}{2 \\times 3.0} = 0.011$ per million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.066,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 0.022,
+      "why": "Two lines share the difference. Divide by $2t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-3",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long ago did the two species of pair B split, in million years?",
+   "stimulus": "molecular-clocks-s1",
+   "why": {
+    "correct": "$t = \\frac{0.154}{2 \\times 0.011} = 7.0$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clockAge",
+     "args": [
+      0.154,
+      0.011
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "Divide by $2r$, since both lines changed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-4",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some pairs of species may have split long before the bridge was complete. How would using such a pair affect the clock?",
+   "stimulus": "molecular-clocks-s1",
+   "options": [
+    "The rate would come out too high",
+    "The rate would come out too low",
+    "The rate would not change, since the bridge is well dated",
+    "The rate would be right, but the ages would be too old"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A calibration is only as good as the link between the dated event and the split.",
+    "options": [
+     "Right: a large difference would be put down to just 3 million years.",
+     "A split older than assumed means more changes, not fewer.",
+     "The bridge is dated, but the split of this pair is not.",
+     "A rate that is too high makes ages too young."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-5",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect if G and H had changed at the same rate since they split?",
+   "stimulus": "molecular-clocks-s2",
+   "options": [
+    "A distance of 0 between G and H",
+    "A distance from G to H equal to that from G to K",
+    "Twice the distance from G to K as from H to K",
+    "Equal distances from G and from H to K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the relative rate test. It needs an outgroup but no dates.",
+    "options": [
+     "They have been separate for some time.",
+     "K split off earlier, so it should be farther away.",
+     "Equal rates give equal distances.",
+     "Right: the path from K to their branch point is shared, and the rest would be of equal length."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-6",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How long is the branch from the common ancestor of G and H to G? Use $\\frac{d_{GH} + d_{GK} - d_{HK}}{2}$.",
+   "stimulus": "molecular-clocks-s2",
+   "why": {
+    "correct": "$\\frac{0.24 + 0.42 - 0.30}{2} = 0.18$. For H it is $0.24 - 0.18 = 0.06$. G has changed three times as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.24,
+          0.42
+         ]
+        },
+        0.3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.12,
+      "why": "That is half of the distance. It would hold if the two rates were equal."
+     },
+     {
+      "value": 0.06,
+      "why": "That is the branch to H."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-7",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You estimate the age of the split of G and H with one average rate for all beetles. What is the danger?",
+   "stimulus": "molecular-clocks-s2",
+   "options": [
+    "There is no danger, since the errors of G and H cancel out",
+    "The date can be far off, since the rates differ",
+    "The tree will turn out to be wrong, so that K is closer to G",
+    "The distance from G to H will change with the rate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test the rates first. If they differ, use a method that allows it.",
+    "options": [
+     "They cancel only if the average rate happens to fit both together.",
+     "Right: if the average fits H, the many changes in G make the split look too old.",
+     "The date is at risk here. The tree is given.",
+     "The distance is measured. The date depends on the rate."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-8",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the rate of 0.0025 and no correction for multiple hits, how many years before 1960 did the two early samples have their common ancestor?",
+   "stimulus": "molecular-clocks-s3",
+   "why": {
+    "correct": "$\\frac{0.117}{2 \\times 0.0025} = 23$ years, so around 1937."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clockAge",
+     "args": [
+      0.117,
+      0.0025
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 46.8,
+      "why": "Both lines changed. Divide by twice the rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-9",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Correct the difference for multiple hits with $d = -\\frac{3}{4}\\ln(1 - \\frac{4}{3}p)$. What is $d$?",
+   "stimulus": "molecular-clocks-s3",
+   "why": {
+    "correct": "$1 - \\frac{4}{3} \\times 0.117 = 0.844$. $-0.75 \\times \\ln 0.844 = 0.127$. The estimate moves back to about 25 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "jukesCantor",
+     "args": [
+      0.117
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.117,
+      "why": "That is the raw difference. The corrected value must be larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-10",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The full study puts the ancestor of the whole group near 1908, much earlier than your quick estimate. Which reasons make sense?",
+   "stimulus": "molecular-clocks-s3",
+   "options": [
+    "Fast sites hide many changes, and two samples are not the whole group",
+    "The virus changed faster in 1960 than today, so that the split has to be older",
+    "The samples were taken in 1959 and 1960, before the pandemic had begun to spread",
+    "The early samples came from another virus that was not related to group M"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A quick clock is a first guess. Real studies use many samples and more careful models, and they report a range.",
+    "options": [
+     "Right: fast sites hide more changes, and the ancestor of all may be older than that of two.",
+     "A faster rate would make the split younger.",
+     "The high diversity in 1960 shows that it had been spreading for decades.",
+     "Both belong to group M."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-11",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Virus samples from 1980 have 0.10 changes per site since the root of their tree, and samples from 2010 have 0.16. The rate was steady. In which year did the common ancestor live?",
+   "why": {
+    "correct": "Rate: $\\frac{0.16 - 0.10}{30} = 0.002$ per year. From the root to 1980: $\\frac{0.10}{0.002} = 50$ years. So 1930."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1980,
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        {
+         "fn": "div",
+         "args": [
+          0.06,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1955,
+      "why": "Do not divide by $2r$ here. The changes are counted along one path, from the root to the sample."
+     },
+     {
+      "value": 50,
+      "why": "That is the number of years before 1980. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-12",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study dates a split to 34 million years ago, with a range of 26 to 45. A fossil from one of the two lines is 30 million years old. What is the right conclusion?",
+   "options": [
+    "The study is wrong, since 34 is not 30",
+    "The fossil is wrong, since it is younger than the split",
+    "The two agree",
+    "The split took place 32 million years ago, in the middle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fossil can even improve the estimate: ages from 26 to 30 can be ruled out.",
+    "options": [
+     "The fossil gives a lowest age and not the age itself.",
+     "A fossil in a line is expected to be younger than its start.",
+     "Right: the split must be at least 30 million years old, and most of the range allows that.",
+     "Averaging the two has no meaning."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-13",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mitochondrial DNA of sharks changes seven to eight times more slowly than that of hoofed mammals and primates (Martin and colleagues, 1992). A student dates a split between two sharks with the mammal rate. What happens?",
+   "options": [
+    "The split looks much too old",
+    "The split looks much too recent",
+    "The date is right, since it is the same gene",
+    "The date is right if the distance is corrected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Calibrate a clock within the group you study.",
+    "options": [
+     "That would happen if the rate used were too low.",
+     "Right: few differences are read as little time.",
+     "The gene is the same, but its rate depends on the animal.",
+     "Correction for multiple hits does not fix a wrong rate."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-14",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the neutral theory make a molecular clock plausible?",
+   "options": [
+    "Neutral mutations arise at equal intervals",
+    "Neutral genes are the same in different species",
+    "Neutral change is faster than the change by selection",
+    "Neutral substitutions build up at the mutation rate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Selection can come in bursts. Drift of neutral mutations goes on at an even average pace.",
+    "options": [
+     "They arise at random, like the clicks of a counter near a weak source. The average is steady.",
+     "They differ, and that is what the clock counts.",
+     "It is the steadiness that counts for a clock.",
+     "Right: so the pace does not depend on population size or on changing conditions."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-15",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can make the rate of a clock differ between groups of animals? Select all that apply.",
+   "options": [
+    "Generation time",
+    "The mutation rate per generation",
+    "The date on which the samples were sequenced",
+    "The number of species in the group"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "There is no single clock for all of life. There are many, each for a gene and a group.",
+    "options": [
+     "Right: with more generations a year, more copying errors build up per year.",
+     "Right: it differs among species.",
+     "That has no effect, except in fast viruses, where it is used as a calibration.",
+     "Counting species does not change the rate within a line."
+    ]
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-16",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two frogs differ by 0.090 changes per site. A pair of relatives with a fossil date of 20 million years for their split differs by 0.120. Type the setup for the age of the first split in million years.",
+   "why": {
+    "correct": "With one rate, time goes with distance: $20 \\times \\frac{0.090}{0.120} = 15$ million years. The factor of 2 cancels."
+   },
+   "setup": {
+    "answer": "20*0.090/0.120",
+    "mistakes": [
+     {
+      "expr": "20*0.120/0.090",
+      "why": "The smaller difference belongs to the younger split."
+     },
+     {
+      "expr": "20*0.090/(2*0.120)",
+      "why": "The factor of 2 is in both pairs, so it drops out."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20,
+         0.09
+        ]
+       },
+       0.12
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "evo-molecular-clocks-17",
+   "unit": "molecular-evolution",
+   "topic": "molecular-clocks",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fossil that clearly belongs to one line of a split is 48 million years old. What does it tell you about the age of the split?",
+   "options": [
+    "It is 48 million years, give or take an error",
+    "It is at most 48 million years",
+    "It is at least 48 million years",
+    "It is half of 48 million years, 24 million"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fossils give a lowest age. Clock studies put this in as a limit and not as an exact date.",
+    "options": [
+     "The split can be much older than the first fossil that was found.",
+     "The line would then be younger than its own fossil.",
+     "Right: the line already existed. The first fossils of a line come after its start.",
+     "Nothing is halved here."
+    ]
+   }
+  }
+ ]
+}

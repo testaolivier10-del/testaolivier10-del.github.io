@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling bias, sampling… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="In a research forest every tree has been measured, so the true mean trunk width is known: 34.0 cm.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/sampling-bias-error.html">
+<meta property="og:title" content="Sampling bias, sampling… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="In a research forest every tree has been measured, so the true mean trunk width is known: 34.0 cm.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/sampling-bias-error.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/sampling-bias-error.html#reading",
+      "name": "Sampling bias, sampling error and precision",
+      "url": "https://levlprep.com/biostatistics/notes/sampling-bias-error.html",
+      "description": "In a research forest every tree has been measured, so the true mean trunk width is known: 34.0 cm.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "sampling bias sampling error and precision explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data and samples",
+          "item": "https://levlprep.com/biostatistics/chapters/data-samples.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sampling bias, sampling error and precision: notes",
+          "item": "https://levlprep.com/biostatistics/notes/sampling-bias-error.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="sampling-bias-error" data-unit="data-samples">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/data-samples.html">Data and samples</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Sampling bias, sampling error and precision: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.4</p>
+<h1 class="deck bk-title" id="r3Title">Sampling bias, sampling <span>error and precision</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=sampling-bias-error">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/sampling-bias-error.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="sampling-bias-error">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/data-samples.html"><span class="bk-toc-chap-n">1</span><span><b>Data and samples</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="data-samples"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="populations-parameters"><a href="populations-parameters.html"><span class="bk-toc-n">1.1</span>Populations, samples, parameters and statistics</a></li><li data-toc-t="variable-types"><a href="variable-types.html"><span class="bk-toc-n">1.2</span>Types of variables and data tables</a></li><li data-toc-t="sampling-methods"><a href="sampling-methods.html"><span class="bk-toc-n">1.3</span>Random sampling and other sampling methods</a></li><li class="current" data-toc-t="sampling-bias-error"><a href="#main" aria-current="page"><span class="bk-toc-n">1.4</span>Sampling bias, sampling error and precision</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-ways-to-miss">Two ways to miss</a><a href="#precise-accurate-or-neither">Precise, accurate, or neither</a><a href="#where-bias-comes-from">Where bias comes from</a><a href="#what-to-do-about-each">What to do about each</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/graphs-summaries.html"><span class="bk-toc-n">2</span>Graphs and summaries</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>In a research forest every tree has been measured, so the true mean trunk width is known: 34.0 cm. A student draws 100 trees at random from the map and gets 34.5 cm. A classmate measures 100 trees along the trail and gets 37.1 cm. Both missed. But they missed for different reasons, and only one of them can fix it by measuring more trees.</p>
+
+<h2 id="two-ways-to-miss">Two ways to miss</h2>
+<p><b><span class="gl" tabindex="0" data-c="sampling-error">Sampling error</span></b> is the difference between an <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> and the truth that comes from the luck of the draw. The first student happened to get a few wide trees. Next time it may be a few narrow ones. Sampling error is not a mistake. It comes with every <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>, in both directions, and it gets smaller as the sample grows.</p>
+<p><b><span class="gl" tabindex="0" data-c="sampling-bias">Sampling bias</span></b> is a way of choosing that favors some units, so estimates lean to one side. It is also called selection bias. Trees by the trail get more light and grow wider. The classmate would get about 37 cm next time, and the time after that. A larger sample gives more trees of the same favored kind.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Sampling error</th><th>Bias</th></tr></thead>
+<tbody>
+<tr><th>Cause</th><td>luck in which units were drawn</td><td>the method favors some units or answers</td></tr>
+<tr><th>Direction</th><td>either way</td><td>the same way each time</td></tr>
+<tr><th>Larger sample</th><td>makes it smaller</td><td>does not help</td></tr>
+<tr><th>Cure</th><td>more units, or a better design</td><td>a better method</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="precise-accurate-or-neither">Precise, accurate, or neither</h2>
+<p>Imagine repeating the whole study many times. <b><span class="gl" tabindex="0" data-c="precision">Precision</span></b> is how closely the estimates agree with each other. <b><span class="gl" tabindex="0" data-c="accuracy">Accuracy</span></b> is how close they come to the truth.</p>
+<figure id="fig-bias"  class="bst-figure"><div class="bst-figimg" data-fig="bias-and-precision"><img src="../figures/bias-and-precision.svg" alt="Four rows of ten estimates each, with a dashed line at the true value. Little bias and precise: dots packed around the line. Little bias and imprecise: dots spread widely on both sides of the line. Biased and precise: dots packed well to the right of the line. Biased and imprecise: dots spread widely, mostly to the right of the line." width="640" height="531" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Each dot is one study. Look for two things: how wide is the cloud, and is it centered on the true value? <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A real study gives you just one dot. You can judge its precision from the sample size and from how much the units vary. You cannot see its bias in the data at all. To find bias you have to know how the sample was drawn.</p>
+<p>Words differ here. Some books call an estimate accurate if it is merely unbiased. Others, and most labs, ask for both: little bias and good precision.</p>
+<div class="worked">
+<p><b>Worked problem: bias or bad luck?</b> The true mean length of the 700 tagged fish in a pond is 21.0 cm. A net with wide gaps is used on five days, 40 fish each day. The means are 23.8, 24.1, 23.6, 24.0 and 24.0 cm. What is going on?</p>
+<p><b>1. Do they agree with each other?</b> Yes, within 0.5 cm. The method is precise.</p>
+<p><b>2. Do they center on the truth?</b> Their average is <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>23.8</mn><mo>+</mo><mn>24.1</mn><mo>+</mo><mn>23.6</mn><mo>+</mo><mn>24.0</mn><mo>+</mo><mn>24.0</mn></mrow><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{23.8 + 24.1 + 23.6 + 24.0 + 24.0}{5}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>23.9</mn></mrow><annotation encoding="application/x-tex">= 23.9</annotation></semantics></math> cm.</p>
+<p><b>3. Size of the bias:</b> <math class="bst-m"><semantics><mrow><mn>23.9</mn><mo>−</mo><mn>21.0</mn><mo>=</mo><mn>2.9</mn></mrow><annotation encoding="application/x-tex">23.9 - 21.0 = 2.9</annotation></semantics></math> cm too long.</p>
+<p><b>4. Why?</b> Small fish slip through the gaps. Using the same net on 50 more days would not bring them back. A finer net would.</p>
+</div>
+
+<h2 id="where-bias-comes-from">Where bias comes from</h2>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="undercoverage">Undercoverage</span>.</b> Part of the <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> is not on the frame. A phone survey of landlines in the United States misses most young adults, who have only a cell phone.</li>
+<li><b><span class="gl" tabindex="0" data-c="nonresponse-bias">Nonresponse</span>.</b> People were drawn but did not answer, and they differ from those who did.</li>
+<li><b><span class="gl" tabindex="0" data-c="volunteer-bias">Volunteer bias</span>.</b> People chose themselves. Those with strong feelings, or with the illness in question, are more likely to come forward.</li>
+<li><b>Survivorship bias.</b> The dead, the dropped out and the broken are missing from the records.</li>
+<li><b><span class="gl" tabindex="0" data-c="measurement-bias">Measurement bias</span>.</b> The right units are asked or measured in a way that leans. A scale reads too high, a question pushes toward one answer, or people say what sounds good. In surveys this is also called response bias.</li>
+</ul>
+<p>Good surveys work hard on nonresponse and still have a lot of it. In a large yearly health survey by phone in the United States, the Behavioral Risk Factor Surveillance System, half of the states and territories had a response rate below about 45% in 2023, according to the CDC. Silence alone is not bias. It becomes bias when the silent people differ in the thing you measure. Surveys adjust their results for known differences, such as age, but they cannot adjust for what they do not know.</p>
+<div class="worked">
+<p><b>Worked problem: how much can silence matter?</b> A college asks 2,000 students whether they had the flu this winter. 800 answer, and 240 of them say yes. Suppose that just 15% of the silent students had the flu. What is the true proportion, and how far off is the survey?</p>
+<p><b>1. Survey figure:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>240</mn><mn>800</mn></mfrac><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">\frac{240}{800} = 0.30</annotation></semantics></math>.</p>
+<p><b>2. Silent students:</b> <math class="bst-m"><semantics><mrow><mn>2000</mn><mo>−</mo><mn>800</mn><mo>=</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">2000 - 800 = 1200</annotation></semantics></math>, and <math class="bst-m"><semantics><mrow><mn>0.15</mn><mo>×</mo><mn>1200</mn><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">0.15 \times 1200 = 180</annotation></semantics></math> with flu.</p>
+<p><b>3. Everyone:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>240</mn><mo>+</mo><mn>180</mn></mrow><mn>2000</mn></mfrac><mo>=</mo><mn>0.21</mn></mrow><annotation encoding="application/x-tex">\frac{240 + 180}{2000} = 0.21</annotation></semantics></math>.</p>
+<p><b>4. Compare:</b> 30% against 21%. Students who were sick had more to say, so the survey came out 9 points too high.</p>
+</div>
+
+<h2 id="what-to-do-about-each">What to do about each</h2>
+<p>Against sampling error: draw more units, or use <a class="gl" href="../notes/sampling-methods.html" data-c="stratified-sample">strata</a> if the population falls into groups that differ. Precision improves slowly. Going from 100 to 400 units makes the typical miss about half as large, not a quarter. The chapter on estimation shows why.</p>
+<p>Against bias: use chance to choose, check the frame, follow up on people who do not answer, test the questions on a few people first, and calibrate instruments against a known standard. These steps have to come before the data. Afterward it is usually too late.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>"The sample is large, so the result is right."</b> Large samples are precise. They can be precisely wrong.</li>
+<li><b>Calling every miss bias.</b> One <a class="gl" href="../notes/sampling-methods.html" data-c="random-sampling">random sample</a> that lands too high is luck. Bias is a lean that would come back.</li>
+<li><b>Naming a bias without its direction.</b> Say who is missing, how they differ, and whether that makes the estimate too high or too low.</li>
+<li><b>Reading "error" as "mistake".</b> Sampling error is there even when everyone did everything right.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:sampling-bias-error">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="sampling-methods.html"><span>&larr; Previous topic</span><b>Random sampling and other sampling methods</b></a><a class="tb-chapter-link next" href="frequency-tables-bar-graphs.html"><span>Next topic &rarr;</span><b>Frequency tables and bar graphs</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/sampling-bias-error.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:sampling-bias-error">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

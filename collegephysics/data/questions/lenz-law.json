@@ -1,0 +1,766 @@
+{
+ "stimuli": {
+  "lenz-law-s1": {
+   "kind": "visual",
+   "title": "A loop crosses a field",
+   "text": "A closed square loop of wire is pulled to the right at a steady speed through a region with a uniform field into the page. The figure shows it at three moments.",
+   "invented": true,
+   "figure": "lenz-law-loop"
+  },
+  "lenz-law-s2": {
+   "kind": "quantitative",
+   "title": "A magnet falls through a pipe",
+   "text": "A strong magnet of mass 40 g is dropped through upright pipes, each 1.50 m long. In the metal pipes it soon falls at a steady speed. A plain steel cylinder of the same size and mass, not magnetized, takes 0.55 s in every pipe. Neither copper nor aluminum is ferromagnetic.",
+   "invented": true,
+   "table": {
+    "caption": "A magnet falls through a pipe (invented data for practice)",
+    "cols": [
+     "Pipe",
+     "Resistivity (10<sup>−8</sup> Ω·m)",
+     "Time for the magnet (s)"
+    ],
+    "rows": [
+     [
+      "Plastic",
+      "very large",
+      "0.55"
+     ],
+     [
+      "Aluminum",
+      "2.7",
+      "3.1"
+     ],
+     [
+      "Copper",
+      "1.7",
+      "5.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-lenz-law-1",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the field of an induced current work against?",
+   "options": [
+    "The change of the flux through the loop",
+    "The magnetic field through the loop",
+    "The current that already flows in the loop",
+    "The resistance of the wire in the loop"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Change\" is the key word in Lenz’s law.",
+    "options": [
+     "Right: it tries to keep the flux as it was.",
+     "If the field is getting weaker, the induced field points the same way and supports it.",
+     "A loop with no current at all can have an induced one.",
+     "The resistance limits the current. It does not set its direction."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-2",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does the induced current flow at moment 1?",
+   "stimulus": "lenz-law-s1",
+   "options": [
+    "Clockwise",
+    "Zero current, because the field is uniform",
+    "Counterclockwise",
+    "First clockwise, then counterclockwise"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Flux in, growing. Oppose it: field out. Grip rule: counterclockwise.",
+    "options": [
+     "That current would add to the growing flux instead of working against it.",
+     "The field is uniform, but more of the loop is inside every moment.",
+     "Right: the flux into the page is growing, so the induced field points out of the page.",
+     "While the loop enters, the flux grows the whole time. The direction does not change."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-3",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the induced current at moment 2?",
+   "stimulus": "lenz-law-s1",
+   "options": [
+    "Counterclockwise, as at moment 1",
+    "Clockwise, as large as at moment 3",
+    "Zero, since the flux stays the same",
+    "At its largest, since the flux is largest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Motion alone is not enough. The flux has to change.",
+    "options": [
+     "At moment 1 the flux was growing. Now it is steady.",
+     "At moment 3 the flux is falling. Now it is steady.",
+     "Right: the loop moves, but the field through it does not change.",
+     "The rate of change counts, not the flux."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-4",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does the induced current flow at moment 3?",
+   "stimulus": "lenz-law-s1",
+   "options": [
+    "Counterclockwise",
+    "Zero current, because the loop is leaving the field",
+    "Out of the page",
+    "Clockwise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flux in, shrinking. Support it: field in. Grip rule: clockwise.",
+    "options": [
+     "That was for growing flux. Now the flux shrinks.",
+     "While it leaves, the flux changes, and that induces a current.",
+     "The current runs around the wire, in the plane of the page.",
+     "Right: the flux into the page is shrinking, so the induced field points into the page to support it."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-5",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which way does the field push on the loop at moments 1 and 3?",
+   "stimulus": "lenz-law-s1",
+   "options": [
+    "To the right both times",
+    "To the left at 1, to the right at 3",
+    "To the left both times",
+    "To the right at 1, to the left at 3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The hand that pulls has to do work, and this work becomes the heat in the wire.",
+    "options": [
+     "Then the loop would speed up and make energy from nothing.",
+     "At 3 the current is reversed, but a different side of the loop is in the field.",
+     "Right: the push works against the motion as it enters and as it leaves.",
+     "At 1 the current flows up in the right side. In a field into the page, that side is pushed left."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-6",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the magnet fall so slowly in the copper pipe?",
+   "stimulus": "lenz-law-s2",
+   "options": [
+    "Copper is attracted by the magnet and sticks to it",
+    "It induces currents in the pipe that push back on it",
+    "Air is trapped under it in the metal pipe",
+    "Copper shields the magnet from gravity"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Moving magnet, changing flux in the pipe, induced currents, and a force against the motion.",
+    "options": [
+     "Copper is not ferromagnetic. A magnet at rest does not stick to it.",
+     "Right: rings of current form ahead of it and behind it, and both work against the fall.",
+     "Then the plain cylinder would be slow as well.",
+     "Nothing shields gravity."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-7",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take the fall in copper as steady all the way. How much heat do the currents make each second, in watts?",
+   "stimulus": "lenz-law-s2",
+   "why": {
+    "correct": "At a steady speed the kinetic energy does not change, so all the potential energy lost becomes heat: $\\frac{mgh}{t} = \\frac{(0.040\\ \\text{kg})(9.80\\ \\text{m/s}^2)(1.50\\ \\text{m})}{5.0\\ \\text{s}} = 0.12$ W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          9.8
+         ]
+        },
+        1.5
+       ]
+      },
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "askUnit": false,
+    "rel": 0.0234,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          9.8
+         ]
+        },
+        1.5
+       ]
+      },
+      "why": "That is the total heat in joules. Divide by the time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          1.5
+         ]
+        },
+        5.0
+       ]
+      },
+      "why": "Use the weight, <i>mg</i>, not the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-8",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the fall in aluminum faster than in copper?",
+   "stimulus": "lenz-law-s2",
+   "options": [
+    "Aluminum is lighter, so it pulls less on the magnet",
+    "Its larger resistance allows smaller currents",
+    "Aluminum has a larger dielectric constant",
+    "Aluminum lets less of the magnetic field through"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same emf at the same speed, but a smaller current. The braking is weaker.",
+    "options": [
+     "The pipe does not pull on it by gravity in any way that you would notice.",
+     "Right: the magnet must then fall faster to get the same upward push.",
+     "This is about currents in a metal, not about an insulator.",
+     "Neither metal blocks a steady magnetic field."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-9",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The copper pipe is cooled with liquid nitrogen, which lowers its resistivity a lot. What happens to the time of the fall?",
+   "stimulus": "lenz-law-s2",
+   "options": [
+    "It gets shorter",
+    "It stays at 5.0 s",
+    "It gets longer",
+    "It drops to 0.55 s"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Less resistance, more current at each speed, more braking.",
+    "options": [
+     "That would need a higher resistance and weaker currents.",
+     "The currents depend on the resistance of the pipe.",
+     "Right: larger currents brake more strongly, so the steady speed is lower.",
+     "That is a fall with no braking at all."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-10",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You push the north pole of a magnet toward a closed ring that faces you. How does the current run, as you see it?",
+   "options": [
+    "Counterclockwise",
+    "Clockwise",
+    "Toward you, off the ring",
+    "No current runs in it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The induced field points toward you. Grip rule: counterclockwise as you see it.",
+    "options": [
+     "Right: your side of the ring becomes a north pole and pushes the magnet back.",
+     "That would make your side a south pole, which would pull the magnet in.",
+     "The current stays in the ring.",
+     "The flux through the ring grows, so a current is induced."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-11",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A ring of radius 6.0 cm lies on the page in a field out of the page. The field falls from 0.80 T to 0.20 T in 0.15 s. The ring has a resistance of 0.50 Ω. What current flows, in mA?",
+   "why": {
+    "correct": "$A = \\pi(0.060\\ \\text{m})^2 = 0.0113$ m². The emf is $\\frac{(0.60\\ \\text{T})(0.0113\\ \\text{m}^2)}{0.15\\ \\text{s}} = 0.045$ V, so $I = \\frac{0.045\\ \\text{V}}{0.50\\ \\Omega} = 0.090$ A = 90 mA. It runs counterclockwise, to support the falling field."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000,
+              {
+               "fn": "sub",
+               "args": [
+                0.8,
+                0.2
+               ]
+              }
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            0.06,
+            2
+           ]
+          }
+         ]
+        },
+        0.15
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "mA",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1000,
+                0.8
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              0.06,
+              2
+             ]
+            }
+           ]
+          },
+          0.15
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "Use the change of the field, 0.60 T."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  1000,
+                  {
+                   "fn": "sub",
+                   "args": [
+                    0.8,
+                    0.2
+                   ]
+                  }
+                 ]
+                },
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            0.06
+           ]
+          },
+          0.15
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "The flux needs the area, π<i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-12",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What field does a current of 90 mA make at the center of that ring of radius 6.0 cm, in μT? Use μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$B = \\frac{\\mu_0 I}{2R} = \\frac{(4\\pi \\times 10^{-7}\\ \\text{T·m/A})(0.090\\ \\text{A})}{2(0.060\\ \\text{m})} = 9.4 \\times 10^{-7}$ T, or 0.94 μT. The induced current works against the change, but it cannot come close to stopping it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000000.0,
+            4e-07
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        0.09
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000000.0,
+            2e-07
+           ]
+          },
+          0.09
+         ]
+        },
+        0.06
+       ]
+      },
+      "why": "That is a long straight wire. At the center of a ring there is no π below the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-13",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that an induced current helped the change that causes it. Which law of physics would break?",
+   "options": [
+    "Newton’s law of gravitation",
+    "Conservation of energy",
+    "Coulomb’s law",
+    "Ohm’s law"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You have to do work against the induced current, and that work is the source of its energy.",
+    "options": [
+     "Gravity has no part in this.",
+     "Right: a small push on a magnet would grow by itself and give endless energy.",
+     "Charges at rest are not involved.",
+     "The current could still equal the emf divided by the resistance."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-14",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A metal disk spins between the poles of a magnet and is braked. Many slots are now cut into the disk. What happens to the braking?",
+   "options": [
+    "It gets stronger, because the slots let more field through",
+    "It gets weaker, because the current loops are cut up",
+    "It stays the same, because the metal is the same",
+    "It gets stronger, because the disk is lighter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Large solid pieces allow large eddy currents. Thin or slotted pieces do not.",
+    "options": [
+     "The field passes through copper or aluminum either way.",
+     "Right: the currents have no wide paths left.",
+     "The paths of the currents matter, not just the metal.",
+     "A lighter disk is easier to stop, but the braking force falls."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-15",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The magnets of a spin bike take energy from its metal wheel at 180 W. How much heat does the wheel gain in 15 min, in kJ?",
+   "why": {
+    "correct": "$(180\\ \\text{J/s})(15 \\times 60\\ \\text{s}) = 1.6 \\times 10^5$ J, or 160 kJ. The rider does this work, and the eddy currents turn it into heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          180,
+          15
+         ]
+        },
+        60
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          180,
+          15
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Power is in joules per second. Change 15 min to 900 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-16",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wire loop lies on a table in a field that points up through it. Seen from above, which changes induce a <i>clockwise</i> current? Select all that apply.",
+   "options": [
+    "The field gets stronger",
+    "The field gets weaker",
+    "The loop is stretched to a larger area",
+    "The loop is slid along the table within the field"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Clockwise from above means an induced field that points down, against growing upward flux.",
+    "options": [
+     "Right: the induced field must point down, and seen from above that is clockwise.",
+     "The induced field then points up: counterclockwise.",
+     "Right: the upward flux grows.",
+     "The flux stays the same, so there is no current."
+    ]
+   }
+  },
+  {
+   "id": "cph-lenz-law-17",
+   "unit": "induction-ac",
+   "topic": "lenz-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A square loop with sides of 0.10 m and a resistance of 0.25 Ω faces a field that grows by 0.50 T each second. Write the setup for the induced current in amps. Then give the number.",
+   "why": {
+    "correct": "The emf is $\\frac{\\Delta B}{\\Delta t}A = (0.50\\ \\text{T/s})(0.010\\ \\text{m}^2) = 5.0 \\times 10^{-3}$ V. $I = \\frac{5.0 \\times 10^{-3}\\ \\text{V}}{0.25\\ \\Omega} = 0.020$ A."
+   },
+   "setup": {
+    "answer": "0.50 * 0.10^2 / 0.25",
+    "mistakes": [
+     {
+      "expr": "0.50 * 0.10 / 0.25",
+      "why": "The area of the square is the side squared."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         {
+          "fn": "pow",
+          "args": [
+           0.1,
+           2
+          ]
+         }
+        ]
+       },
+       0.25
+      ]
+     },
+     "prob": false,
+     "unit": "A",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "citric-acid-cycle-regulation-s1": {
+   "kind": "quantitative",
+   "title": "How much of the complex is switched on?",
+   "text": "Muscle samples are taken from volunteers in three states. The table shows the share of the pyruvate dehydrogenase complex without phosphate on E1, which is the active form.",
+   "invented": true,
+   "table": {
+    "caption": "The pyruvate dehydrogenase complex in muscle (invented data for practice)",
+    "cols": [
+     "State",
+     "Active form (%)",
+     "[NADH]/[NAD<sup>+</sup>] (relative)",
+     "Ca<sup>2+</sup> (relative)"
+    ],
+    "rows": [
+     [
+      "Rest, after a meal",
+      "30",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "Rest, after a 40-hour fast",
+      "6",
+      "2.1",
+      "1.0"
+     ],
+     [
+      "Hard cycling",
+      "84",
+      "0.8",
+      "6.5"
+     ]
+    ]
+   }
+  },
+  "citric-acid-cycle-regulation-s2": {
+   "kind": "quantitative",
+   "title": "ADP and isocitrate dehydrogenase",
+   "text": "Isocitrate dehydrogenase from a muscle is measured with plenty of NAD<sup>+</sup>. Treat it as a simple Michaelis-Menten enzyme. (The real enzyme is cooperative, so its response is sharper.)",
+   "invented": true,
+   "table": {
+    "caption": "Rate constants with and without ADP (invented data for practice)",
+    "cols": [
+     "Condition",
+     "<i>V</i><sub>max</sub> (units)",
+     "<i>K</i><sub>m</sub> for isocitrate (mM)"
+    ],
+    "rows": [
+     [
+      "No ADP",
+      "120",
+      "0.60"
+     ],
+     [
+      "With ADP",
+      "120",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "citric-acid-cycle-regulation-s3": {
+   "kind": "quantitative",
+   "title": "A changed enzyme in a tumor",
+   "text": "Some brain tumors and leukemias carry a change in one of the two copies of the gene <i>IDH1</i>. Its enzyme uses NADP<sup>+</sup> and works in the cytosol. The table compares three groups of cells.",
+   "invented": true,
+   "table": {
+    "caption": "Two metabolites in tumor cells (invented data for practice)",
+    "cols": [
+     "Cells",
+     "α-Ketoglutarate (mM)",
+     "2-Hydroxyglutarate (mM)"
+    ],
+    "rows": [
+     [
+      "Two usual copies",
+      "1.0",
+      "0.1"
+     ],
+     [
+      "One changed copy",
+      "0.8",
+      "14"
+     ],
+     [
+      "One changed copy + drug",
+      "1.0",
+      "0.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-citric-acid-cycle-regulation-1",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three enzymes of the citric acid cycle are its main control points?",
+   "options": [
+    "Citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase",
+    "Aconitase, fumarase and malate dehydrogenase",
+    "Citrate synthase, succinyl-CoA synthetase and malate dehydrogenase",
+    "Aconitase, succinate dehydrogenase and pyruvate dehydrogenase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Control works best at steps that are far from equilibrium.",
+    "options": [
+     "Right: steps 1, 3 and 4 are far from equilibrium in cells.",
+     "These run close to equilibrium, so their direction follows the concentrations.",
+     "The last two are close to equilibrium in cells and poor places for control.",
+     "The pyruvate dehydrogenase complex is controlled tightly, but it comes before the cycle."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-2",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the active share rise from rest after a meal to hard cycling?",
+   "stimulus": "citric-acid-cycle-regulation-s1",
+   "why": {
+    "correct": "84/30 = 2.8 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the difference in percentage points. A factor is a ratio, 84/30."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        6
+       ]
+      },
+      "why": "That compares cycling with the fasted state."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-3",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains the low active share after the fast?",
+   "stimulus": "citric-acid-cycle-regulation-s1",
+   "options": [
+    "Fasting removes the calcium that holds the complex together",
+    "With no pyruvate about, the complex breaks down into E1, E2 and E3",
+    "Burning fat raises NADH and acetyl-CoA, which turn on the kinase",
+    "NADH is used up during a fast, so the phosphatase stops"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High product levels say that fuel is plentiful. Pyruvate can then be kept for making glucose.",
+    "options": [
+     "Calcium is the same as after a meal in the table.",
+     "The complex is controlled by phosphate, not by falling apart.",
+     "Right: the kinase puts phosphate on E1, and glucose is spared.",
+     "NADH is higher in the fasted muscle, at 2.1."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-4",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the pyruvate dehydrogenase phosphatase. What happens to the active share when hard cycling starts?",
+   "stimulus": "citric-acid-cycle-regulation-s1",
+   "options": [
+    "It rises as usual, because calcium acts on the complex directly",
+    "It stays low, because the phosphate cannot be taken off E1",
+    "It rises higher than usual, because the kinase has no opponent",
+    "It stays the same, because work does not change the share"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Kinase: off. Phosphatase: on. Block the one that turns it on, and it stays off.",
+    "options": [
+     "The main action of calcium here is on the phosphatase.",
+     "Right: the switch can still be turned off but no longer on.",
+     "Without an opponent, the kinase puts on more phosphate. That turns the complex off.",
+     "The table shows a large rise with work."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-5",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Isocitrate in the matrix is 0.040 mM. What is the rate without ADP, in units?",
+   "stimulus": "citric-acid-cycle-regulation-s2",
+   "why": {
+    "correct": "$v = \\frac{120 \\times 0.040}{0.60 + 0.040} = 7.5$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      120,
+      0.6,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That leaves 0.040 out of the bottom of the fraction."
+     },
+     {
+      "from": {
+       "fn": "mm",
+       "args": [
+        120,
+        0.1,
+        0.04
+       ]
+      },
+      "why": "That is the rate with ADP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-6",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times faster is the enzyme with ADP at the same 0.040 mM isocitrate?",
+   "stimulus": "citric-acid-cycle-regulation-s2",
+   "why": {
+    "correct": "With ADP: $\\frac{120 \\times 0.040}{0.10 + 0.040} = 34.3$ units. 34.3/7.5 = 4.6 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mm",
+       "args": [
+        120,
+        0.1,
+        0.04
+       ]
+      },
+      {
+       "fn": "mm",
+       "args": [
+        120,
+        0.6,
+        0.04
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the ratio of the Km values. It would be reached only when isocitrate is far below both of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-7",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 6.0 mM isocitrate, ADP would make almost no difference. Why?",
+   "stimulus": "citric-acid-cycle-regulation-s2",
+   "options": [
+    "ADP is broken down when isocitrate is high",
+    "Isocitrate pushes ADP off its site at high concentration",
+    "ADP lowers <i>V</i><sub>max</sub> at high isocitrate",
+    "The enzyme is almost full either way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A change in <i>K</i><sub>m</sub> matters when the substrate is scarce, and in the matrix it is.",
+    "options": [
+     "ADP is a signal here and is not used up by the enzyme.",
+     "They bind at different places. The effect would vanish even with ADP bound.",
+     "<i>V</i><sub>max</sub> is 120 in both rows.",
+     "Right: 6.0 mM is far above both <i>K</i><sub>m</sub> values, so both rates are near <i>V</i><sub>max</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-8",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the changed enzyme do?",
+   "stimulus": "citric-acid-cycle-regulation-s3",
+   "options": [
+    "It has stopped working, so isocitrate builds up",
+    "It turns α-ketoglutarate into 2-hydroxyglutarate",
+    "It makes α-ketoglutarate faster than usual",
+    "It turns 2-hydroxyglutarate into CO<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a gain of a new function. The usual product becomes the substrate.",
+    "options": [
+     "A lost activity would not make a new product at 14 mM.",
+     "Right: the change gives the enzyme a new reaction, using NADPH.",
+     "α-Ketoglutarate is a little lower, not higher.",
+     "Then 2-hydroxyglutarate would fall."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-9",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is one changed copy of the gene enough to cause this effect?",
+   "stimulus": "citric-acid-cycle-regulation-s3",
+   "options": [
+    "The changed copy destroys the usual copy of the gene",
+    "One usual copy makes too little enzyme for the citric acid cycle",
+    "A new product appears no matter what the other copy does",
+    "Cells use one copy of each gene at a time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A lost activity can be covered by the second copy. A harmful new activity cannot.",
+    "options": [
+     "The usual copy is still there and still makes enzyme.",
+     "This enzyme is in the cytosol. The cycle uses a different one.",
+     "Right: the usual enzyme does not remove 2-hydroxyglutarate, so it piles up.",
+     "For most genes both copies are used."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-10",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drug lowers 2-hydroxyglutarate to 0.6 mM. What kind of drug would do that?",
+   "stimulus": "citric-acid-cycle-regulation-s3",
+   "options": [
+    "One that blocks the changed enzyme",
+    "One that supplies more α-ketoglutarate",
+    "One that blocks the usual enzyme and spares the changed one",
+    "One that speeds up the citric acid cycle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Block the reaction that makes the harmful product.",
+    "options": [
+     "Right: with its source shut off, 2-hydroxyglutarate falls. Drugs of this kind are in use.",
+     "More substrate would give more 2-hydroxyglutarate.",
+     "The usual enzyme helps to supply α-ketoglutarate, but the changed one would go on working.",
+     "That does not remove the changed enzyme in the cytosol."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-11",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes speed up the citric acid cycle in a muscle that starts to work? Select all that apply.",
+   "options": [
+    "More NADH in the matrix",
+    "More ADP in the matrix",
+    "More calcium in the matrix",
+    "More succinyl-CoA in the matrix"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Signs of need speed the cycle up. Its own products slow it down.",
+    "options": [
+     "Not right: NADH is a product of three steps and slows them.",
+     "Right: ADP turns on isocitrate dehydrogenase and signals a need for ATP.",
+     "Right: it turns on isocitrate and α-ketoglutarate dehydrogenases, and the complex that feeds the cycle.",
+     "Not right: it holds back step 4 and competes with acetyl-CoA in step 1."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-12",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Citrate slows citrate synthase. What kind of control is that?",
+   "options": [
+    "Control by phosphorylation",
+    "Feedforward activation",
+    "Control by the amount of enzyme",
+    "Product inhibition"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The product of the step sits in the place of a substrate.",
+    "options": [
+     "No phosphate is added to citrate synthase here.",
+     "Feedforward means that an early molecule turns on a later step.",
+     "That takes hours, since new protein has to be made.",
+     "Right: citrate competes with oxaloacetate for the active site."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-13",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Acetyl-CoA is high in the liver during a fast. How does it steer pyruvate?",
+   "options": [
+    "Toward oxaloacetate: the carboxylase is on and the dehydrogenase is off",
+    "Toward acetyl-CoA: the dehydrogenase is on and the carboxylase is off",
+    "Toward lactate: both of the enzymes in the matrix are turned off",
+    "Toward CO<sub>2</sub>: both of the enzymes in the matrix are turned on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One signal, two opposite effects at a fork in the road.",
+    "options": [
+     "Right: so pyruvate can go on to glucose.",
+     "Acetyl-CoA is the product of the dehydrogenase and slows it down.",
+     "Acetyl-CoA is needed to turn the carboxylase on.",
+     "The dehydrogenase is slowed directly and through its kinase."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-14",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dichloroacetate blocks pyruvate dehydrogenase kinase. What should it do to blood lactate?",
+   "options": [
+    "Raise it, because the complex picks up more phosphate",
+    "Raise it, because glycolysis has to run faster",
+    "Lower it, because more pyruvate becomes acetyl-CoA",
+    "Leave it unchanged, because lactate is made in the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block the enzyme that says \"off\", and more of the complex is on.",
+    "options": [
+     "With the kinase blocked, less phosphate is added.",
+     "Pyruvate is burned more completely, so less glycolysis is needed.",
+     "Right: the complex stays on and draws pyruvate away from lactate.",
+     "Lactate and pyruvate are linked by a reaction close to equilibrium. Draw off one and the other follows."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-15",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "O<sub>2</sub> suddenly runs out in a tissue. In the first seconds, what slows the cycle?",
+   "options": [
+    "CO<sub>2</sub> builds up and blocks steps 3 and 4",
+    "NADH rises, and NAD<sup>+</sup> falls",
+    "ADP rises and turns the dehydrogenases off",
+    "Less of the enzymes is made from their genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NAD<sup>+</sup> is a substrate, and NADH is a competitor for its place.",
+    "options": [
+     "CO<sub>2</sub> still diffuses away and is not the main signal.",
+     "Right: the respiratory chain no longer takes electrons, so the three dehydrogenases lack NAD<sup>+</sup> and are held back by NADH.",
+     "ADP does rise, but it turns isocitrate dehydrogenase on.",
+     "That would take hours."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-16",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "NADH competes with NAD<sup>+</sup> on a dehydrogenase. <i>V</i><sub>max</sub> is 90 units, <i>K</i><sub>m</sub> for NAD<sup>+</sup> is 0.050 mM and <i>K</i><sub>i</sub> for NADH is 0.020 mM. What is the rate with 0.50 mM NAD<sup>+</sup> and 0.20 mM NADH, in units?",
+   "why": {
+    "correct": "NADH raises the apparent <i>K</i><sub>m</sub> by the factor 1 + 0.20/0.020 = 11, to 0.55 mM. Then $v = \\frac{90 \\times 0.50}{0.55 + 0.50} = 43$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mixed",
+     "args": [
+      90,
+      0.05,
+      0.5,
+      0.2,
+      0.02,
+      null
+     ],
+     "pick": "v"
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mm",
+       "args": [
+        90,
+        0.05,
+        0.5
+       ]
+      },
+      "why": "That is the rate with no NADH. A competitive inhibitor raises the apparent Km."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        11
+       ]
+      },
+      "why": "NADH does not divide the rate by 11. It multiplies the Km by 11."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-regulation-17",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "ATP and NADH are high in a liver cell after a large meal, and step 3 slows. What happens to citrate?",
+   "options": [
+    "It is turned into isocitrate faster, so it falls",
+    "It builds up, and some leaves for the cytosol",
+    "It is split into acetyl-CoA and oxaloacetate in the matrix",
+    "It is stored in the matrix until the next fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A slow step 3 sends the backlog out of the mitochondrion.",
+    "options": [
+     "Isocitrate piles up as well, and aconitase works in both directions.",
+     "Right: there it slows glycolysis and supplies acetyl groups for making fat.",
+     "Citrate synthase does not run backward to a useful degree. The splitting enzyme is in the cytosol.",
+     "Cells store fuel as glycogen and fat, not as citrate."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi-square test for… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="After an operation, 240 patients are randomly assigned to one of three painkillers, 80 to each.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/contingency-chi-square.html">
+<meta property="og:title" content="Chi-square test for… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="After an operation, 240 patients are randomly assigned to one of three painkillers, 80 to each.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/contingency-chi-square.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/contingency-chi-square.html#reading",
+      "name": "Chi-square test for contingency tables",
+      "url": "https://levlprep.com/biostatistics/notes/contingency-chi-square.html",
+      "description": "After an operation, 240 patients are randomly assigned to one of three painkillers, 80 to each.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "chi-square test for contingency tables explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counts and categories",
+          "item": "https://levlprep.com/biostatistics/chapters/categorical-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chi-square test for contingency tables: notes",
+          "item": "https://levlprep.com/biostatistics/notes/contingency-chi-square.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="contingency-chi-square" data-unit="categorical-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/categorical-tests.html">Counts and categories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chi-square test for contingency tables: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.4</p>
+<h1 class="deck bk-title" id="r3Title">Chi-square test <span>for contingency tables</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=contingency-chi-square">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/contingency-chi-square.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="contingency-chi-square">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-n">10</span>Assumptions, ranks and resampling</a>
+    <a class="bk-toc-chap" href="../chapters/categorical-tests.html"><span class="bk-toc-chap-n">11</span><span><b>Counts and categories</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="categorical-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="chi-square-goodness-of-fit"><a href="chi-square-goodness-of-fit.html"><span class="bk-toc-n">11.1</span>Chi-square goodness of fit</a></li><li data-toc-t="fitting-count-models"><a href="fitting-count-models.html"><span class="bk-toc-n">11.2</span>Testing genetic ratios and Poisson counts</a></li><li data-toc-t="two-proportions"><a href="two-proportions.html"><span class="bk-toc-n">11.3</span>Comparing two proportions</a></li><li class="current" data-toc-t="contingency-chi-square"><a href="#main" aria-current="page"><span class="bk-toc-n">11.4</span>Chi-square test for contingency tables</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-would-the-table-look-like">What would the table look like with no link?</a><a href="#two-names-one-calculation">Two names, one calculation</a><a href="#two-by-two-tables">Two-by-two tables</a><a href="#how-strong-is-the-link">How strong is the link?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="fisher-small-counts"><a href="fisher-small-counts.html"><span class="bk-toc-n">11.5</span>Fisher's exact test and small counts</a></li><li data-toc-t="intervals-risk-odds"><a href="intervals-risk-odds.html"><span class="bk-toc-n">11.6</span>Confidence intervals for risk ratios and odds ratios</a></li><li data-toc-t="mcnemar-paired-counts"><a href="mcnemar-paired-counts.html"><span class="bk-toc-n">11.7</span>McNemar's test for paired categories</a></li><li data-toc-t="simpson-mantel-haenszel"><a href="simpson-mantel-haenszel.html"><span class="bk-toc-n">11.8</span>Simpson's paradox and the Mantel-Haenszel test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>After an operation, 240 patients are <a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">randomly assigned</a> to one of three painkillers, 80 to each. The next morning a nurse writes down whether they had no nausea, mild nausea or severe nausea (invented data).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Drug</th><th>None</th><th>Mild</th><th>Severe</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>48</td><td>22</td><td>10</td><td>80</td></tr>
+<tr><th>B</th><td>36</td><td>28</td><td>16</td><td>80</td></tr>
+<tr><th>C</th><td>30</td><td>26</td><td>24</td><td>80</td></tr>
+<tr><th>Total</th><td>114</td><td>76</td><td>50</td><td>240</td></tr>
+</tbody>
+</table></div>
+<p>Does nausea depend on the drug? A z-test compares two proportions. Here are three groups and three outcomes, so we need a test for the whole table.</p>
+
+<h2 id="what-would-the-table-look-like">What would the table look like with no link?</h2>
+<p>Over all drugs, 114 of 240 patients (47.5%) had no nausea. If the drug made no difference, 47.5% of each group would have none: <math class="bst-m"><semantics><mrow><mn>80</mn><mo>×</mo><mfrac><mn>114</mn><mn>240</mn></mfrac><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">80 \times \frac{114}{240} = 38</annotation></semantics></math> patients. The same reasoning works for each cell:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mtext>row total</mtext><mo>×</mo><mtext>column total</mtext></mrow><mtext>grand total</mtext></mfrac></mrow><annotation encoding="application/x-tex">E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}</annotation></semantics></math></p>
+<p>This is the <a class="gl" href="../notes/independence-multiplication-rule.html" data-c="multiplication-rule">multiplication rule</a> for <a class="gl" href="../notes/independence-multiplication-rule.html" data-c="independent-events">independent events</a>. Multiply the proportion in the row by the proportion in the column, then by the number of units.</p>
+<figure id="fig-expected"  class="bst-figure"><div class="bst-figimg" data-fig="contingency-expected-counts"><img src="../figures/contingency-expected-counts.svg" alt="A table of three drugs by none, mild and severe nausea. Drug A has 48, 22 and 10 patients, drug B 36, 28 and 16, drug C 30, 26 and 24. The expected counts, 38.0, 25.3 and 16.7, stand in brackets and are the same for each drug. The first is worked out as 80 times 114 divided by 240." width="640" height="483" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Observed counts with expected counts in brackets. The groups have the same size, so each row expects the same counts. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>From here on you know the way: add <math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>O</mi><mo>−</mo><mi>E</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>E</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{(O - E)^2}{E}</annotation></semantics></math> over all cells. The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a> are <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mtext>rows</mtext><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mtext>columns</mtext><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\text{rows} - 1)(\text{columns} - 1)</annotation></semantics></math>. Once the totals are fixed, that many cells can be filled in freely, and the rest follow.</p>
+<div class="worked">
+<p><b>Worked problem: painkillers.</b> Test at α = 0.05 whether the spread of nausea is the same for the three drugs.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the three drugs have the same proportions of none, mild and severe. <i>H</i><sub>A</sub>: at least one drug differs.</p>
+<p><b>2. Conditions.</b> Random assignment, each patient in one cell, and all expected counts at least 5 (38, 25.3 and 16.7).</p>
+<p><b>3. Statistic.</b> Column "none": <math class="bst-m"><semantics><mrow><mfrac><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>38</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{10^2 + (-2)^2 + (-8)^2}{38}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>4.42</mn></mrow><annotation encoding="application/x-tex">= 4.42</annotation></semantics></math>. Column "mild": 0.74. Column "severe": 5.92. Together <math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mn>11.08</mn></mrow><annotation encoding="application/x-tex">\chi^2 = 11.08</annotation></semantics></math>.</p>
+<p><b>4. Decision.</b> df = <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">(3 - 1)(3 - 1) = 4</annotation></semantics></math>, the <a class="gl" href="../notes/significance-critical-values.html" data-c="critical-value">critical value</a> is 9.488, and p = 0.026. Reject.</p>
+<p><b>5. Describe.</b> Severe nausea: 13% with A, 20% with B, 30% with C. No nausea: 60%, 45% and 38%.</p>
+<p><b>6. Conclusion.</b> Nausea differs between the drugs, and chance decided who got which one, so the drug is a fair explanation. The largest gaps are in drug A and drug C. The test does not say which pairs of drugs differ.</p>
+</div>
+<figure id="fig-mosaic"  class="bst-figure"><div class="bst-figimg" data-fig="contingency-painkillers"><img src="../figures/contingency-painkillers.svg" alt="Three columns, one for each drug. Drug A: 48 patients with no nausea, 22 mild, 10 severe. Drug B: 36, 28 and 16. Drug C: 30, 26 and 24. Dashed lines at 38 and 63.3 patients show where the tiles would meet if the drugs were alike. Drug A has more patients without nausea, and drug C has more with severe nausea." width="640" height="490" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A mosaic plot shows the pattern that the p-value hides. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="two-names-one-calculation">Two names, one calculation</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Test of independence</th><th>Test of homogeneity</th></tr></thead>
+<tbody>
+<tr><th>Data</th><td>one <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>, two variables noted for each unit</td><td>separate samples or treatment groups, one outcome</td></tr>
+<tr><th>Null hypothesis</th><td>the variables are not <a class="gl" href="../notes/two-variable-graphs.html" data-c="association">associated</a></td><td>all groups have the same proportions</td></tr>
+<tr><th>Example</th><td>200 salamanders, sorted by age and shelter</td><td>80 patients on each of three drugs</td></tr>
+</tbody>
+</table></div>
+<p>The numbers come out the same. Many classes use the word "independence" for both, or say "contingency test".</p>
+
+<h2 id="two-by-two-tables">Two-by-two tables</h2>
+<div class="worked">
+<p><b>Worked problem: turtles.</b> Of 80 turtles with algae on the shell, 36 carry leeches. Of 100 turtles without algae, 30 do. Are algae and leeches associated?</p>
+<p><b>1. Totals.</b> 66 with leeches, 114 without, 180 turtles.</p>
+<p><b>2. Expected.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>80</mn><mo>×</mo><mn>66</mn></mrow><mn>180</mn></mfrac><mo>=</mo><mn>29.3</mn></mrow><annotation encoding="application/x-tex">\frac{80 \times 66}{180} = 29.3</annotation></semantics></math>. The others follow from the totals: 50.7, 36.7 and 63.3. Each gap is 6.67.</p>
+<p><b>3. Statistic.</b> <math class="bst-m"><semantics><mrow><msup><mn>6.67</mn><mn>2</mn></msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>29.3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>50.7</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>36.7</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>63.3</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">6.67^2 \left(\frac{1}{29.3} + \frac{1}{50.7} + \frac{1}{36.7} + \frac{1}{63.3}\right)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>4.31</mn></mrow><annotation encoding="application/x-tex">= 4.31</annotation></semantics></math> with 1 degree of freedom.</p>
+<p><b>4. Decision.</b> The critical value is 3.841, and p = 0.038. Reject.</p>
+<p><b>5. Conclusion.</b> Leeches are more common on turtles with algae, 45% against 30%. Nobody assigned algae to turtles. Perhaps slow, old turtles gather both.</p>
+</div>
+<p>With 1 degree of freedom, chi-square is the square of the <i>z</i> from the two-proportion test: here <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2.08</mn></mrow><annotation encoding="application/x-tex">z = 2.08</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msup><mn>2.08</mn><mn>2</mn></msup><mo>=</mo><mn>4.31</mn></mrow><annotation encoding="application/x-tex">2.08^2 = 4.31</annotation></semantics></math>. The p-values are the same. The z-test can also be one-sided. Chi-square cannot.</p>
+<p><b><span class="gl" tabindex="0" data-c="yates-correction">Yates's correction</span></b> is a <a class="gl" href="../notes/central-limit.html" data-c="continuity-correction">continuity correction</a> for <a class="gl" href="../notes/risk-ratio-difference.html" data-c="two-by-two-table">two-by-two tables</a>. It makes each gap 0.5 smaller before squaring. For the turtles it gives <math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mn>3.69</mn></mrow><annotation encoding="application/x-tex">\chi^2 = 3.69</annotation></semantics></math> and p = 0.055, now above 0.05. Some programs use it by default, and some classes teach it. Many statisticians find it too cautious. If two programs disagree about a two-by-two table, look for this first, and report which version you used.</p>
+
+<h2 id="how-strong-is-the-link">How strong is the link?</h2>
+<p>Chi-square doubles if all counts double, so it cannot measure strength. <b><span class="gl" tabindex="0" data-c="cramers-v">Cramér's V</span></b> takes the sample size out:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><msqrt><mfrac><msup><mi>χ</mi><mn>2</mn></msup><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">V = \sqrt{\frac{\chi^2}{n \times m}}</annotation></semantics></math></p>
+<p>where <i>m</i> is the smaller of (rows − 1) and (columns − 1). It runs from 0 to 1. For the drugs <math class="bst-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mfrac><mn>11.08</mn><mrow><mn>240</mn><mo>×</mo><mn>2</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{11.08}{240 \times 2}}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">= 0.15</annotation></semantics></math>, a weak link. In a two-by-two table V is called phi, and a <a class="gl" href="../notes/risk-ratio-difference.html" data-c="risk-ratio">risk ratio</a> or an <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">odds ratio</a> usually says more.</p>
+<p>Chi-square also ignores order. It treats none, mild and severe as three names. When the categories have an order, a test for trend, such as the Cochran-Armitage test, can use it and may find a steady rise that chi-square misses.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Testing a table of percents or means.</b> The cells must hold counts.</li>
+<li><b>Counting the totals as a row or a column.</b> They add no degrees of freedom.</li>
+<li><b>Checking observed counts for the rule of 5.</b> Check the expected counts.</li>
+<li><b>Counting a unit twice.</b> Each unit belongs in one cell.</li>
+<li><b>Stopping at "they are associated".</b> Give the percents and the direction.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:contingency-chi-square">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="two-proportions.html"><span>&larr; Previous topic</span><b>Comparing two proportions</b></a><a class="tb-chapter-link next" href="fisher-small-counts.html"><span>Next topic &rarr;</span><b>Fisher's exact test and small counts</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/contingency-chi-square.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:contingency-chi-square">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

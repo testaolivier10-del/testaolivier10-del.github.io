@@ -1,0 +1,165 @@
+{
+ "id": "frq-blocking-the-il6-receptor",
+ "type": "problem",
+ "points": 9,
+ "title": "Blocking the IL-6 receptor",
+ "units": [
+  "cytokines-inflammation"
+ ],
+ "topics": [
+  "cytokines-receptors",
+  "jak-stat-cytokine-signaling",
+  "acute-phase-sepsis"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An antibody for swollen joints",
+  "invented": true,
+  "text": "Omar has had swollen, painful joints for two years because of an immune response against his own tissue. His doctor starts an antibody that sits in the IL-6 receptor and keeps IL-6 out. C-reactive protein (CRP) and IL-6 are measured in his blood. CRP has a half-life of 19 hours.",
+  "table": {
+   "caption": "Omar's blood values (invented data for practice)",
+   "cols": [
+    "Hours after the first dose",
+    "CRP (mg/L)",
+    "IL-6 (pg/mL)"
+   ],
+   "rows": [
+    [
+     "0",
+     "88",
+     "45"
+    ],
+    [
+     "57",
+     "12",
+     "160"
+    ],
+    [
+     "336",
+     "2",
+     "150"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "The antibody does not bind CRP, yet CRP falls. Trace the path from IL-6 to CRP, naming the organ and the two kinds of signaling proteins inside its cells. Then say what the antibody does to this path.",
+   "rubric": [
+    {
+     "point": "IL-6 acts on cells of the liver, which make CRP.",
+     "accept": [
+      "the liver makes acute phase proteins"
+     ]
+    },
+    {
+     "point": "Inside the cell, JAKs add phosphates and a STAT (STAT3) carries the signal to the genes.",
+     "accept": [
+      "JAK then STAT"
+     ]
+    },
+    {
+     "point": "With the receptor blocked there is no signal, so the liver makes less CRP.",
+     "accept": [
+      "the CRP gene is read less"
+     ]
+    }
+   ],
+   "sample": "IL-6 binds to its receptor on liver cells. JAKs on the inner end of the receptor add phosphates, STAT3 docks, receives a phosphate, pairs up and switches on genes, the CRP gene among them. The antibody keeps IL-6 out of the receptor, so this signal stops and the liver makes less CRP."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Suppose the liver had stopped making CRP at once. What level would you expect at 57 hours? Compare it with the measured value.",
+   "rubric": [
+    {
+     "point": "57 hours is 3 half-lives, so 88/8 = 11 mg/L.",
+     "accept": [
+      "11"
+     ]
+    },
+    {
+     "point": "The measured 12 mg/L is close to this, so production almost stopped.",
+     "accept": [
+      "nearly no CRP is being made"
+     ]
+    }
+   ],
+   "sample": "57/19 = 3 half-lives. 88 → 44 → 22 → 11 mg/L. The measured 12 mg/L is very close, so the liver almost stopped making CRP after the first dose.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "halfLife",
+      "args": [
+       88,
+       57,
+       19
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         88,
+         3
+        ]
+       },
+       "why": "Three half-lives halve the level three times. That is a division by 8, not by 3."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "IL-6 in the blood goes up during treatment. Explain how this can happen while the treatment works.",
+   "rubric": [
+    {
+     "point": "IL-6 is normally taken up and removed when it binds its receptor, so it now stays in the blood.",
+     "accept": [
+      "the receptor no longer clears IL-6"
+     ]
+    },
+    {
+     "point": "The cells still cannot respond, because the receptor is blocked. The effect depends on filled receptors, not on the level alone.",
+     "accept": [
+      "more IL-6, but it cannot bind"
+     ]
+    }
+   ],
+   "sample": "IL-6 leaves the blood partly by binding to its receptor and being taken into cells. With the receptor blocked it is made as before but removed more slowly, so its level rises. This does no harm to the treatment, because IL-6 that finds no free receptor sends no signal."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Months later Omar has a cough and feels unwell. His temperature is normal and his CRP is 3 mg/L. Why should his doctor not take this as proof that there is no bacterial infection?",
+   "rubric": [
+    {
+     "point": "CRP depends on the IL-6 signal, which is blocked, so CRP can stay low in an infection.",
+     "accept": [
+      "the test no longer works in this patient"
+     ]
+    },
+    {
+     "point": "IL-6 also helps to cause fever, so fever can be missing or weak too.",
+     "accept": [
+      "the usual warning signs are hidden"
+     ]
+    }
+   ],
+   "sample": "Both signs depend on IL-6. With its receptor blocked, the liver makes little CRP even when macrophages release a lot of IL-6, and fever may be weaker as well. So the usual warning signs can be hidden, and the doctor has to look for the infection in other ways, such as a chest image or a culture."
+  }
+ ]
+}

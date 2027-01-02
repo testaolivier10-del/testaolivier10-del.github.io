@@ -1,0 +1,175 @@
+{
+ "id": "frq-differential-equations-hot-stone",
+ "type": "problem",
+ "points": 10,
+ "title": "A hot stone in a bucket",
+ "units": [
+  "differential-equations"
+ ],
+ "topics": [
+  "mixing-cooling",
+  "separable-equations",
+  "differential-equation-solutions"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>A stone from the fire has 290 °C. It is put into a bucket of water at 15 °C. The stone gives heat to the water, and for each 4 degrees that the stone cools, the water gets 1 degree warmer. Heat loss to the air is left out. Let $T(t)$ be the temperature of the stone and $W(t)$ the temperature of the water, in °C, after $t$ minutes. The stone cools at the rate $T' = -0.2(T - W)$. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write $W$ in terms of $T$.",
+   "rubric": [
+    {
+     "point": "The water has gained $\\frac{290 - T}{4}$ degrees.",
+     "accept": [
+      "the gain written as $0.25(290 - T)$"
+     ]
+    },
+    {
+     "point": "$W = 15 + 0.25(290 - T) = 87.5 - 0.25T$.",
+     "accept": [
+      "any equal form"
+     ]
+    }
+   ],
+   "sample": "The stone has cooled by $290 - T$ degrees, so the water has gained a quarter of that: $W = 15 + 0.25(290 - T) = 87.5 - 0.25T$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that $T' = -0.25(T - 70)$.",
+   "rubric": [
+    {
+     "point": "Puts $W$ in: $T - W = 1.25T - 87.5$.",
+     "accept": [
+      "$T' = -0.2(T - 87.5 + 0.25T)$"
+     ]
+    },
+    {
+     "point": "$-0.2 \\cdot 1.25(T - 70) = -0.25(T - 70)$.",
+     "accept": [
+      "$T' = -0.25T + 17.5$ and factors out $-0.25$"
+     ]
+    }
+   ],
+   "sample": "$T - W = T - 87.5 + 0.25T = 1.25T - 87.5 = 1.25(T - 70)$. So $T' = -0.2 \\cdot 1.25(T - 70) = -0.25(T - 70)$."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Solve for $T(t)$. What is the temperature of the stone after 6 minutes?",
+   "rubric": [
+    {
+     "point": "Separates or uses the gap: $\\ln|T - 70| = -0.25t + C$.",
+     "accept": [
+      "$u = T - 70$ satisfies $u' = -0.25u$"
+     ]
+    },
+    {
+     "point": "$T = 70 + 220e^{-0.25t}$.",
+     "accept": [
+      "$T = 220e^{-t/4} + 70$"
+     ]
+    },
+    {
+     "point": "About 119 °C.",
+     "accept": [
+      "119.1"
+     ]
+    }
+   ],
+   "sample": "The gap $T - 70$ starts at 220 and decays with the constant 0.25. So $T = 70 + 220e^{-0.25t}$. After 6 minutes: $70 + 220e^{-1.5} \\approx 119$ °C.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "70+220*e^(-1.5)",
+       0
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "unit": "°C",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 49.1,
+       "why": "That is the gap to 70. Add 70."
+      },
+      {
+       "value": 64.7,
+       "why": "The number that decays is the gap $290 - 70 = 220$, not 290."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "When is the stone only 5 degrees warmer than the water?",
+   "rubric": [
+    {
+     "point": "$T - W = 1.25(T - 70) = 275e^{-0.25t}$.",
+     "accept": [
+      "computes $W$ and $T$ separately and subtracts"
+     ]
+    },
+    {
+     "point": "$t = 4\\ln 55 \\approx 16.0$ minutes.",
+     "accept": [
+      "16 minutes"
+     ]
+    }
+   ],
+   "sample": "From part b, $T - W = 1.25(T - 70) = 275e^{-0.25t}$. Set it equal to 5: $e^{0.25t} = 55$, so $t = 4\\ln 55 \\approx 16.0$ minutes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       4,
+       {
+        "fn": "ln",
+        "args": [
+         55
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "unit": "min",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 15.14,
+       "why": "You set $T - 70 = 5$. The question is about the gap between stone and water, $1.25(T - 70)$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "What is the meaning of the number 70?",
+   "rubric": [
+    {
+     "point": "It is the steady value: both the stone and the water end at 70 °C.",
+     "accept": [
+      "at $T = 70$ also $W = 87.5 - 17.5 = 70$"
+     ]
+    }
+   ],
+   "sample": "At $T = 70$ the water has $W = 87.5 - 17.5 = 70$ °C as well. Then no heat flows any more, and $T' = 0$. Both come closer and closer to 70 °C."
+  }
+ ]
+}

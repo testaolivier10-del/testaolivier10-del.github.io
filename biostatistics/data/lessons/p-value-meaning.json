@@ -1,0 +1,71 @@
+{
+ "topic": "p-value-meaning",
+ "hook": "Twelve snails each choose between two tiles, one with algae on it and one bare. Ten pick the algae. Coins can do that too, now and then. How often? The answer has a name, and nearly every biology paper prints it.",
+ "prereq": [
+  {
+   "q": "What does a null hypothesis give you?",
+   "options": [
+    "An exact value for the parameter",
+    "A list of the likely results",
+    "The direction that you expect"
+   ],
+   "correct": 0,
+   "why": "It is exact, so it predicts what samples look like.",
+   "review": "null-alternative"
+  },
+  {
+   "q": "What does a sampling distribution show?",
+   "options": [
+    "How a statistic varies from sample to sample",
+    "How the individuals in one sample vary",
+    "How a population changes with time"
+   ],
+   "correct": 0,
+   "why": "It collects the statistic from many samples of the same size.",
+   "review": "sampling-distribution-idea"
+  }
+ ],
+ "figure": {
+  "figure": "p-value-null-distribution",
+  "caption": "What 12 snails would do by chance. The red bars are as far from 6 as the real result, or farther."
+ },
+ "chain": [
+  {
+   "cause": "Take the null hypothesis as true",
+   "effect": "you know how the statistic would vary by chance"
+  },
+  {
+   "cause": "Mark the observed result in that picture",
+   "effect": "you see how far out it lies"
+  },
+  {
+   "cause": "Add up everything at least that far out",
+   "effect": "the total chance is the p-value"
+  },
+  {
+   "cause": "The p-value is small",
+   "effect": "the data are hard to square with the null hypothesis"
+  }
+ ],
+ "ideas": [
+  "The p-value is a chance for <b>data</b>, worked out as if the null hypothesis were true.",
+  "\"At least as extreme\" means one tail or two. The alternative decides.",
+  "Small p-value: the data do not fit the null hypothesis well. Large p-value: they fit it, and may fit other values too.",
+  "A result farther from the null value, or more data behind the same result, makes the p-value smaller."
+ ],
+ "misconception": {
+  "wrong": "p = 0.04 means that there is a 4% chance that the null hypothesis is true.",
+  "right": "p = 0.04 means that results this extreme would come up 4% of the time if the null hypothesis were true."
+ },
+ "check": [
+  "bst-p-value-meaning-1",
+  "bst-p-value-meaning-2",
+  "bst-p-value-meaning-3",
+  "bst-p-value-meaning-5",
+  "bst-p-value-meaning-7",
+  "bst-p-value-meaning-10",
+  "bst-p-value-meaning-15",
+  "bst-p-value-meaning-17"
+ ],
+ "summary": "A p-value is the probability, worked out as if the null hypothesis were true, of a result at least as extreme as yours. Find it by adding up the matching part of the null distribution, on one side or on both. Small values are evidence against the null hypothesis. Large values mean that the data fit it, not that it is true."
+}

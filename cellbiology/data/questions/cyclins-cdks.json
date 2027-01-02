@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "cyclins-cdks-s1": {
+   "kind": "quantitative",
+   "title": "One division in a fertilized egg",
+   "text": "Samples are taken from eggs that divide together. The cells enter mitosis just before 50 minutes and leave it by 60 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Proteins and activity through one cycle (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Cyclin B (% of highest)",
+     "CDK1 protein (% of highest)",
+     "CDK1 kinase activity (% of highest)"
+    ],
+    "rows": [
+     [
+      "0",
+      "4",
+      "100",
+      "2"
+     ],
+     [
+      "20",
+      "40",
+      "100",
+      "3"
+     ],
+     [
+      "40",
+      "80",
+      "100",
+      "6"
+     ],
+     [
+      "50",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "60",
+      "8",
+      "100",
+      "4"
+     ]
+    ]
+   }
+  },
+  "cyclins-cdks-s2": {
+   "kind": "quantitative",
+   "title": "Cell cycles in a tube",
+   "text": "Cytoplasm from frog eggs keeps cycling in a tube, and sperm nuclei added to it go in and out of mitosis. Here all the egg's own mRNA is destroyed, the enzyme that destroyed it is blocked, and then one mRNA is added.",
+   "invented": true,
+   "table": {
+    "caption": "Extract experiments (modeled on work from 1989) (invented data for practice)",
+    "cols": [
+     "Extract",
+     "What the nuclei do"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "Enter and leave mitosis 3 times"
+     ],
+     [
+      "mRNA destroyed, nothing added",
+      "Stay in interphase"
+     ],
+     [
+      "mRNA destroyed, luciferase mRNA added",
+      "Stay in interphase"
+     ],
+     [
+      "mRNA destroyed, cyclin B mRNA added",
+      "Enter and leave mitosis 3 times"
+     ],
+     [
+      "mRNA destroyed, mRNA for cyclin B that cannot be destroyed",
+      "Enter mitosis and stay there"
+     ]
+    ]
+   }
+  },
+  "cyclins-cdks-s3": {
+   "kind": "quantitative",
+   "title": "Yeast that divide at the wrong size",
+   "text": "Fission yeast are rods that grow longer and divide in the middle. The mutants lose the named protein when the culture is warmed.",
+   "invented": true,
+   "table": {
+    "caption": "Cell length (invented data for practice)",
+    "cols": [
+     "Strain at the warm temperature",
+     "Length at division (µm)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "14.0"
+     ],
+     [
+      "No working Wee1",
+      "7.5"
+     ],
+     [
+      "No working Cdc25",
+      "Grows past 30 and does not divide"
+     ],
+     [
+      "Neither protein works",
+      "Divides, at varied lengths"
+     ]
+    ]
+   }
+  },
+  "cyclins-cdks-s4": {
+   "kind": "quantitative",
+   "title": "A drug that blocks CDK4 and CDK6",
+   "text": "CDK4 and CDK6 work with cyclin D in G1. Two human cell lines are treated for 24 hours and given EdU for the last 30 minutes. One line has no Rb protein.",
+   "invented": true,
+   "table": {
+    "caption": "Cells in S phase (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "Drug",
+     "Cells taking up EdU (%)"
+    ],
+    "rows": [
+     [
+      "With Rb",
+      "No",
+      "31"
+     ],
+     [
+      "With Rb",
+      "Yes",
+      "4"
+     ],
+     [
+      "No Rb",
+      "No",
+      "36"
+     ],
+     [
+      "No Rb",
+      "Yes",
+      "35"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cyclins-cdks-1",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a cyclin do to its CDK?",
+   "options": [
+    "It breaks the CDK down once mitosis is finished",
+    "It adds a phosphate that turns the CDK off",
+    "It carries the gene for the CDK into the nucleus",
+    "It binds the CDK and turns it on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The kinase needs its partner. That is where the name cyclin-dependent kinase comes from.",
+    "options": [
+     "It is the cyclin that is broken down. The CDK stays.",
+     "A kinase such as Wee1 does that. A cyclin is not a kinase.",
+     "Cyclins are proteins that bind the CDK protein itself.",
+     "Right: without a cyclin the active site is badly shaped and the kinase does almost nothing."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-2",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What rules out \"the cell makes more CDK1 before mitosis\" as the reason for the jump in activity?",
+   "stimulus": "cyclins-cdks-s1",
+   "options": [
+    "Cyclin B is low at the start of the cycle",
+    "The amount of CDK1 protein stays steady",
+    "Kinase activity is highest at 50 minutes",
+    "Kinase activity is low again at 60 minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Measure amount and activity separately. A protein can be plentiful and switched off.",
+    "options": [
+     "That is about cyclin B. The claim is about the amount of CDK1.",
+     "Right: activity changes 50-fold while the amount of kinase stays put.",
+     "That is the jump to be explained. It does not say what caused it.",
+     "That shows it was switched off, but not that the amount was steady."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-3",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the cyclin B present at 50 minutes was gone at 60 minutes?",
+   "stimulus": "cyclins-cdks-s1",
+   "why": {
+    "correct": "$\\frac{100 - 8}{100} = 92\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        8
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is what is left. The question asks what is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-4",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose cyclin B falls by half in equal stretches of time between 50 and 60 minutes. What is its half-life, in minutes?",
+   "stimulus": "cyclins-cdks-s1",
+   "why": {
+    "correct": "The number of halvings is $\\frac{\\log(100/8)}{\\log 2} = 3.64$, and $\\frac{10}{3.64} = 2.7$ min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      10,
+      8,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Halving in 5 minutes would leave 25% after 10 minutes. Here 8% is left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        12.5
+       ]
+      },
+      "why": "You divided by the fold change. Divide by the number of halvings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-5",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 40 minutes cyclin B is at 80% but CDK1 activity is at 6%. What best explains this?",
+   "stimulus": "cyclins-cdks-s1",
+   "options": [
+    "Wee1 has blocked the CDK1 that has cyclin bound",
+    "Cyclin B needs to pass its phosphate on to CDK1 to activate it",
+    "CDK1 has been destroyed and has to be made again",
+    "The APC/C is taking cyclin B away from CDK1 at 40 minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cyclin builds up slowly, but mitosis has to start sharply. The stored, blocked pairs make that possible.",
+    "options": [
+     "Right: the pairs are made and held back. Removing the phosphate then switches them on together.",
+     "Cyclin B does not donate a phosphate. It binds and changes the shape.",
+     "The table shows CDK1 at 100% at 40 minutes.",
+     "Then cyclin B would be falling, and it is still rising."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-6",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the luciferase mRNA there to test?",
+   "stimulus": "cyclins-cdks-s2",
+   "options": [
+    "Whether the extract glows during mitosis",
+    "Whether luciferase can replace cyclin B in a cell",
+    "Whether making just any protein can restart the cycle",
+    "Whether the first mRNA was fully destroyed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good negative control does everything the test sample does except the one step that matters.",
+    "options": [
+     "Light is not what is being measured here.",
+     "No one expects that. It was picked because it has nothing to do with division.",
+     "Right: it controls for adding mRNA and translating it.",
+     "The row with nothing added answers that."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-7",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these results show about cyclin B?",
+   "stimulus": "cyclins-cdks-s2",
+   "options": [
+    "It is one of several new proteins that each cycle needs",
+    "It is the only new protein this extract has to make",
+    "It is the one protein that takes part in carrying out mitosis",
+    "It enters mitosis by itself, without a kinase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Destroying mRNA removes what can be made, and leaves the proteins that already exist.",
+    "options": [
+     "The other mRNAs are gone, and the extract still cycles.",
+     "Right: cyclin B mRNA alone restores the cycles. Everything else needed was in the egg already.",
+     "Many proteins do. They were already there and did not have to be made.",
+     "CDK1 is in the extract. Destroying mRNA does not remove proteins."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-8",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do nuclei stay in mitosis when cyclin B cannot be destroyed?",
+   "stimulus": "cyclins-cdks-s2",
+   "options": [
+    "CDK1 stays active, and that keeps nuclei in mitosis",
+    "CDK1 is destroyed instead of the cyclin",
+    "The extract has run out of energy for a second cycle",
+    "The changed cyclin B no longer binds to the CDK1 in the extract"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Entry needs synthesis. Exit needs destruction. That is what makes it a cycle.",
+    "options": [
+     "Right: making cyclin starts mitosis, and destroying it is what ends mitosis.",
+     "Then its activity would fall and the nuclei would leave mitosis.",
+     "The normal cyclin B sample cycled 3 times in the same kind of extract.",
+     "Then the nuclei would not have entered mitosis."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-9",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect if cycloheximide, which blocks translation, is added to the untreated extract in interphase, before cyclin B has built up?",
+   "stimulus": "cyclins-cdks-s2",
+   "options": [
+    "The nuclei would cycle faster than before",
+    "The nuclei would enter mitosis and stay there",
+    "Nothing would change, because the proteins are already there",
+    "The nuclei would stay in interphase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Removing the mRNA and blocking translation should have the same result. Two routes to one answer make the conclusion stronger.",
+    "options": [
+     "Nothing here would speed them up. A needed protein is no longer made.",
+     "Without new cyclin they cannot enter it.",
+     "That is true of most of the proteins, but cyclin B has to be made again in each cycle.",
+     "Right: the mRNA is there, but it cannot be translated into cyclin B."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-10",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times longer is a normal cell at division than a cell without Wee1?",
+   "stimulus": "cyclins-cdks-s3",
+   "why": {
+    "correct": "$\\frac{14.0}{7.5} = 1.9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      7.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "That is the difference in µm. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-11",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row without Wee1 say about Wee1's normal job?",
+   "stimulus": "cyclins-cdks-s3",
+   "options": [
+    "It makes the cell grow longer at a faster rate",
+    "It builds the wall between the two daughter cells",
+    "It holds the cell back from mitosis until it has grown",
+    "It breaks down cyclin at the end of mitosis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Wee\" is a Scottish word for small. Losing a protein that slows a step makes the step come early.",
+    "options": [
+     "Growth rate was not measured, and a cell can be short because it divided early.",
+     "These cells do divide. They do it early.",
+     "Right: without the brake, cells divide at about half the usual length.",
+     "That is the APC/C's job, and losing it would stop cells in mitosis."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-12",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells without Cdc25 cannot divide, but cells without both proteins can. What is the best explanation?",
+   "stimulus": "cyclins-cdks-s3",
+   "options": [
+    "Wee1 can do the job of Cdc25 when Cdc25 is missing",
+    "Without Wee1 there is no blocking phosphate for Cdc25 to remove",
+    "Cdc25 normally destroys the Wee1 protein in each cycle",
+    "Two mutations cancel each other out in most pathways"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the logic of a double mutant: the need for a remover disappears when nothing is added.",
+    "options": [
+     "In the double mutant Wee1 is missing as well.",
+     "Right: Cdc25 is needed only because Wee1 has acted.",
+     "The two act on the same phosphate on CDK1. Nothing here shows one destroying the other.",
+     "They do so here for a reason: the two enzymes add and remove the same phosphate."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-13",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the drug lower the share of cells in S in the line with Rb?",
+   "stimulus": "cyclins-cdks-s4",
+   "why": {
+    "correct": "$\\frac{31 - 4}{31} = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          31,
+          4
+         ]
+        },
+        31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the drop in percentage points. Compare it with the starting value, 31."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-14",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the drug do almost nothing to cells without Rb?",
+   "stimulus": "cyclins-cdks-s4",
+   "options": [
+    "CDK4 and CDK6 act on Rb, and there is none",
+    "Cells without Rb have no E2F, so few of them can enter S phase",
+    "The drug fails to get into cells that have no Rb",
+    "Cells without Rb use E2F to break the drug down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocking a step does nothing if what comes after it is already done.",
+    "options": [
+     "Right: with Rb gone, E2F is already free and S phase genes are on.",
+     "They do enter S: 35% to 36% are there.",
+     "Nothing suggests that, and Rb is not a transporter.",
+     "E2F is a transcription factor for S phase genes. No breakdown was shown."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-15",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A third cell line has Rb that cannot be phosphorylated. What would you predict without any drug?",
+   "stimulus": "cyclins-cdks-s4",
+   "options": [
+    "Most cells enter S phase early, because Rb is broken",
+    "The cells behave like the line that has no Rb",
+    "About a third of the cells are in S, as in the line with Rb",
+    "Few cells enter S, because E2F stays bound"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Phosphate on Rb is what lets go of E2F. Without it the gate to S stays shut.",
+    "options": [
+     "This Rb still holds E2F. It has lost its off switch.",
+     "It is the opposite case: one lacks the brake, the other cannot release it.",
+     "Those cells can phosphorylate their Rb. These cannot.",
+     "Right: the result should look like the drug, for a related reason."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-16",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the entry into S phase in order.",
+   "why": {
+    "correct": "Outside signals act on G1. Cyclin E is one of the genes E2F turns on, and cyclin E with CDK2 adds more phosphate to Rb."
+   },
+   "specific": {
+    "frame": "Growth factors raise the level of ___. It binds CDK4 or CDK6, which phosphorylate ___. That frees ___, which turns on genes for DNA copying.",
+    "slots": {
+     "a": {
+      "label": "Cyclin",
+      "options": [
+       "cyclin D",
+       "cyclin B"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cyclin B works with CDK1 to start mitosis."
+      }
+     },
+     "b": {
+      "label": "Target",
+      "options": [
+       "Rb",
+       "Wee1",
+       "the APC/C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Wee1 acts on CDK1 before mitosis.",
+       "2": "That marks proteins for destruction at the end of mitosis."
+      }
+     },
+     "c": {
+      "label": "Freed protein",
+      "options": [
+       "E2F",
+       "Cdc25"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a phosphatase that acts before mitosis."
+      }
+     }
+    },
+    "model": "Growth factors raise the level of cyclin D. It binds CDK4 or CDK6, which phosphorylate Rb. That frees E2F, which turns on genes for DNA copying."
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-17",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would make CDK1 less active? Select all that apply.",
+   "options": [
+    "Adding more Cdc25 to the cell",
+    "Adding more Wee1 to the cell",
+    "Destroying the cyclin B in the cell",
+    "Blocking the proteasome during mitosis"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Two controls: is a cyclin bound, and is the blocking phosphate off?",
+    "options": [
+     "Not right: Cdc25 removes the blocking phosphate, so activity rises.",
+     "Right: more CDK1 would carry the blocking phosphate.",
+     "Right: CDK1 without a cyclin is nearly inactive.",
+     "Not right: cyclin B would stay, and CDK1 would stay active."
+    ]
+   }
+  },
+  {
+   "id": "cel-cyclins-cdks-18",
+   "unit": "cell-division-death",
+   "topic": "cyclins-cdks",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Different cyclins appear at different times. Why does that matter if one kinase can pair with more than one of them?",
+   "options": [
+    "Each cyclin carries its own ATP for the kinase",
+    "Each cyclin changes the kinase's gene",
+    "Each cyclin steers the kinase to other targets",
+    "Each cyclin makes the kinase add a different chemical group to it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Yeast get through the whole cycle with one main CDK and several cyclins.",
+    "options": [
+     "ATP comes from the cell. Cyclins do not carry it.",
+     "Cyclins act on the protein, not on the gene.",
+     "Right: so the same kinase can start DNA copying at one time and mitosis at another.",
+     "CDKs add phosphate, whichever cyclin is bound."
+    ]
+   }
+  }
+ ]
+}

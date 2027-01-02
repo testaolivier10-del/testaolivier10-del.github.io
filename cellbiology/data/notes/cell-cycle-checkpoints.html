@@ -1,0 +1,49 @@
+<p>In 1988 Ted Weinert and Leland Hartwell studied yeast mutants that X-rays kill easily. Many such mutants cannot repair DNA. One, called <i>rad9</i>, was different. After X-rays, normal yeast stopped in G2, mended their chromosomes and went on. The <i>rad9</i> cells did not stop. They kept dividing with broken chromosomes for a few rounds and died.</p>
+
+<h2>A missing pause, not a missing repair</h2>
+<p>How do you show that the pause is what they lack? Give them one. The researchers held irradiated <i>rad9</i> cells in G2 for several hours with a drug that takes microtubules apart, then let them go. Many more survived.</p>
+<figure id="fig-yeast" data-fig="cell-cycle-checkpoints-yeast"><figcaption>The break is the same in both rows. So are the repair enzymes. Two chromosomes are drawn out of the 16 in a yeast cell, each as a single line.</figcaption></figure>
+<p>That gave a clear meaning to the word <b>checkpoint</b>: a control that keeps the next step from starting until the last one is finished. It can be lost without harm to the steps themselves.</p>
+<div class="worked">
+<p><b>Worked problem: repair or pause?</b> Two mutant strains are sensitive to X-rays. Survival without a hold is 6% for strain P and 7% for strain Q. After a 4-hour hold in G2 it is 41% for P and 8% for Q. Unirradiated cells survive the hold at 97% in both strains. What is wrong with each?</p>
+<p><b>1. Check the control.</b> The hold alone kills almost none.</p>
+<p><b>2. Compare each strain with itself.</b> P: $\frac{41}{6} = 6.8$ times better. Q: $\frac{8}{7} = 1.1$ times, which is hardly a change.</p>
+<p><b>3. Reason.</b> Extra time helps P, so P can repair and fails to wait. Extra time does nothing for Q, so Q cannot repair, or repairs very slowly.</p>
+<p><b>4. Next test.</b> Watch both after X-rays. Q should stop in G2 by itself. P should not.</p>
+</div>
+
+<h2>Restriction point: is it time to divide?</h2>
+<p>A mammalian cell in G1 listens to its growth factors. Take them away early in G1 and it goes into G0. Take them away late in G1 and it divides anyway. The moment in between is the <b>restriction point</b>. It is where phosphate on Rb frees enough E2F for the loop with cyclin E to run by itself.</p>
+<p>Some proteins hold the gate shut. <b>CDK inhibitors</b> bind to cyclin-CDK pairs. One of them, p27, is high in resting cells and is destroyed as they return to the cycle.</p>
+
+<h2>DNA damage: ATM, p53, p21</h2>
+<p>A double-strand break switches on the kinase <b>ATM</b>. (A related kinase, ATR, responds to stalled replication forks.) One target is <b>p53</b>. In a healthy cell p53 is made all the time and destroyed within about half an hour, because a ubiquitin ligase called MDM2 keeps marking it. After damage p53 is phosphorylated, MDM2 loses its hold, and p53 builds up.</p>
+<p>p53 is a transcription factor. One gene it turns on makes the CDK inhibitor <b>p21</b>. With CDK2 blocked, the cell waits in G1. In G2 there is a faster route as well: the damage signal shuts down Cdc25, so CDK1 keeps its blocking phosphate. If damage is too great, p53 can also lead a cell to die or to stop dividing for good.</p>
+<div class="worked">
+<p><b>Worked problem: order from mutants.</b> After radiation, normal cells raise p53 9-fold and p21 12-fold. Cells without ATM raise them 2-fold and 2-fold in the first hour. Cells without p21 raise p53 9-fold. Put the three in order.</p>
+<p><b>1. Remove ATM.</b> Both others hardly rise, so ATM comes first.</p>
+<p><b>2. Remove p21.</b> p53 still rises, so p53 does not depend on p21.</p>
+<p><b>3. Write the order.</b> ATM, then p53, then p21.</p>
+<p><b>4. Explain the 2-fold.</b> Another kinase must reach p53 too. ATR does, more slowly.</p>
+</div>
+
+<h2>Spindle assembly checkpoint: is everyone attached?</h2>
+<p>In mitosis the copies of each chromosome are held by microtubules from opposite sides of the cell. The <b>spindle assembly checkpoint</b> waits for the last one. A chromosome that is not attached sends out a signal, with the protein Mad2 as part of it, that keeps the APC/C off. Cyclin B stays, CDK1 stays active and the cell stays in mitosis.</p>
+
+<h2>Three gates side by side</h2>
+<table class="compare">
+<thead><tr><th>Control</th><th>Asks</th><th>Holds</th><th>If it is lost</th></tr></thead>
+<tbody>
+<tr><th>Restriction point (G1)</th><td>Are there growth factors?</td><td>Rb on E2F</td><td>Division without a signal</td></tr>
+<tr><th>DNA damage (G1, S, G2)</th><td>Is the DNA intact?</td><td>CDKs, through p21 or the blocking phosphate</td><td>Broken DNA is copied or shared out</td></tr>
+<tr><th>Spindle assembly (M)</th><td>Is each chromosome attached?</td><td>The APC/C</td><td>Wrong chromosome numbers</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving the checkpoint the job of repair.</b> It buys time. Repair enzymes do the work.</li>
+<li><b>Thinking that p53 is switched on by making more mRNA.</b> The main change is that the protein stops being destroyed.</li>
+<li><b>Reading a high mitotic index as fast growth.</b> Here it means that cells are stuck.</li>
+<li><b>Leaving out the unirradiated mutant.</b> Without that control you cannot tell a checkpoint gene from a gene that each cycle needs.</li>
+</ul>

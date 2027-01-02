@@ -1,0 +1,62 @@
+<p>The dot product told you how much two vectors point the same way. For many questions you need something else: a direction that is perpendicular to both. That is what the second product gives. It exists only in space, and its result is again a vector.</p>
+
+<h2>How to compute it</h2>
+<p>The <b>cross product</b> of $\mathbf{a} = \left\langle a_1, a_2, a_3 \right\rangle $ and $\mathbf{b} = \left\langle b_1, b_2, b_3 \right\rangle $ is</p>
+<p>$$\mathbf{a} \times \mathbf{b} = \left\langle a_2b_3 - a_3b_2,\ a_3b_1 - a_1b_3,\ a_1b_2 - a_2b_1 \right\rangle .$$</p>
+<p>Hardly anybody remembers this as it stands. Use a <b>determinant</b>. For two rows and two columns it is</p>
+<p>$$\left|\begin{matrix} a & b \\ c & d \end{matrix}\right| = ad - bc.$$</p>
+<p>Now write $\mathbf{i}, \mathbf{j}, \mathbf{k}$ in the first row and the two vectors below:</p>
+<p>$$\mathbf{a} \times \mathbf{b} = \left|\begin{matrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{matrix}\right|$$</p>
+<p>For the component of $\mathbf{i}$, cover its row and column and take the small determinant that is left. Do the same for $\mathbf{j}$ and $\mathbf{k}$. The middle one gets a <b>minus sign</b>.</p>
+<div class="worked">
+<p><b>Worked problem: compute and check.</b> Find $\left\langle 2, 1, -1 \right\rangle  \times \left\langle 3, 4, 2 \right\rangle $.</p>
+<p><b>1. For $\mathbf{i}$:</b> $1 \cdot 2 - (-1) \cdot 4 = 6$.</p>
+<p><b>2. For $\mathbf{j}$, with a minus:</b> $-\left(2 \cdot 2 - (-1) \cdot 3\right) = -7$.</p>
+<p><b>3. For $\mathbf{k}$:</b> $2 \cdot 4 - 1 \cdot 3 = 5$.</p>
+<p><b>4. Result:</b> $\left\langle 6, -7, 5 \right\rangle $.</p>
+<p><b>5. Check:</b> $\left\langle 6, -7, 5 \right\rangle  \cdot \left\langle 2, 1, -1 \right\rangle  = 12 - 7 - 5 = 0$, and with $\left\langle 3, 4, 2 \right\rangle $: $18 - 28 + 10 = 0$. It is perpendicular to both.</p>
+</div>
+<p>Do this check each time. It takes ten seconds and finds nearly all sign mistakes.</p>
+
+<h2>What it means</h2>
+<figure id="fig-par" data-fig="cross-product-parallelogram"><figcaption>The cross product stands at a right angle on the parallelogram of a and b.</figcaption></figure>
+<p><b>Direction.</b> $\mathbf{a} \times \mathbf{b}$ is perpendicular to $\mathbf{a}$ and to $\mathbf{b}$. There are two such directions. The right hand decides: curl your fingers from $\mathbf{a}$ to $\mathbf{b}$ the short way, and your thumb shows $\mathbf{a} \times \mathbf{b}$. If you swap the two vectors, the thumb turns around: $\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b})$.</p>
+<p><b>Length.</b> $|\mathbf{a} \times \mathbf{b}| = |\mathbf{a}||\mathbf{b}|\sin\theta$. This is the area of the parallelogram with the sides $\mathbf{a}$ and $\mathbf{b}$: its base is $|\mathbf{a}|$, and its height is $|\mathbf{b}|\sin\theta$. (You can prove the formula by showing that $|\mathbf{a} \times \mathbf{b}|^2 = |\mathbf{a}|^2|\mathbf{b}|^2 - (\mathbf{a} \cdot \mathbf{b})^2$.)</p>
+<p>So parallel vectors have the cross product zero. That also holds for $\mathbf{a} \times \mathbf{a}$. For the unit vectors along the axes you get</p>
+<p>$$\mathbf{i} \times \mathbf{j} = \mathbf{k}, \qquad \mathbf{j} \times \mathbf{k} = \mathbf{i}, \qquad \mathbf{k} \times \mathbf{i} = \mathbf{j}.$$</p>
+<div class="worked">
+<p><b>Worked problem: the area of a triangle in space.</b> The corners are $P = (1, 1, 0)$, $Q = (3, 0, 2)$ and $R = (2, 3, 1)$.</p>
+<p><b>1. Two edges from $P$:</b> $\left\langle 2, -1, 2 \right\rangle $ and $\left\langle 1, 2, 1 \right\rangle $.</p>
+<p><b>2. Cross product:</b> $\left\langle -1 - 4,\ 2 - 2,\ 4 + 1 \right\rangle  = \left\langle -5, 0, 5 \right\rangle $.</p>
+<p><b>3. Magnitude:</b> $\sqrt{25 + 0 + 25} = 5\sqrt{2}$.</p>
+<p><b>4. Half of it:</b> the area is $\frac{5\sqrt{2}}{2} \approx 3.54$.</p>
+</div>
+<figure id="fig-tarp" data-fig="cross-product-tarp"><figcaption>The same idea for a tarp. The red arrow also tells in which direction it is tilted.</figcaption></figure>
+
+<h2>Volume</h2>
+<p>Three vectors span a slanted box (called a parallelepiped). The base has the area $|\mathbf{b} \times \mathbf{c}|$. The height is the part of $\mathbf{a}$ in the direction of $\mathbf{b} \times \mathbf{c}$. Base times height is the <b>scalar triple product</b>:</p>
+<p>$$V = |\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|$$</p>
+<p>If it is 0, the box is flat, and the three vectors lie in one plane.</p>
+
+<h2>Torque</h2>
+<p>If a force $\mathbf{F}$ acts at the point $\mathbf{r}$, measured from the axis, its turning effect is the <b>torque</b> $\mathbf{r} \times \mathbf{F}$. The magnitude is $|\mathbf{r}||\mathbf{F}|\sin\theta$. A long lever helps, and so does a right angle. The direction of the torque is the axis about which the force tries to turn the object.</p>
+
+<h2>Dot or cross?</h2>
+<table class="compare">
+<thead><tr><th></th><th>$\mathbf{a} \cdot \mathbf{b}$</th><th>$\mathbf{a} \times \mathbf{b}$</th></tr></thead>
+<tbody>
+<tr><th>Result</th><td>number</td><td>vector</td></tr>
+<tr><th>Size</th><td>$|\mathbf{a}||\mathbf{b}|\cos\theta$</td><td>$|\mathbf{a}||\mathbf{b}|\sin\theta$</td></tr>
+<tr><th>Zero if</th><td>perpendicular</td><td>parallel</td></tr>
+<tr><th>Swap the order</th><td>nothing changes</td><td>the sign changes</td></tr>
+<tr><th>Good for</th><td>angles, projections, work</td><td>normals, areas, torque</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>The sign in the middle.</b> The $\mathbf{j}$ component has a minus sign in the determinant.</li>
+<li><b>The wrong order.</b> $\mathbf{a} \times \mathbf{b}$ and $\mathbf{b} \times \mathbf{a}$ are opposite.</li>
+<li><b>Forgetting the half.</b> The magnitude is the parallelogram. A triangle needs $\frac{1}{2}$.</li>
+<li><b>Moving brackets.</b> $(\mathbf{a} \times \mathbf{b}) \times \mathbf{c}$ is usually not $\mathbf{a} \times (\mathbf{b} \times \mathbf{c})$.</li>
+</ul>

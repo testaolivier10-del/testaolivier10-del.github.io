@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive, uncompetitive… — Biochemistry Lesson | LevlPrep</title>
+<meta name="description" content="Ask two questions: does the inhibitor bind free enzyme, and does it bind ES? Binding to free enzyme multiplies K m by α.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/reversible-inhibition.html">
+<meta property="og:title" content="Competitive, uncompetitive… — Biochemistry Lesson | LevlPrep">
+<meta property="og:description" content="Ask two questions: does the inhibitor bind free enzyme, and does it bind ES? Binding to free enzyme multiplies K m by α.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/reversible-inhibition.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/reversible-inhibition.html#lesson",
+      "name": "Competitive, uncompetitive and mixed inhibition",
+      "url": "https://levlprep.com/biochemistry/lessons/reversible-inhibition.html",
+      "description": "Ask two questions: does the inhibitor bind free enzyme, and does it bind ES? Binding to free enzyme multiplies K m by α.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "competitive inhibitor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "uncompetitive inhibitor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mixed inhibitor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "noncompetitive inhibitor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "inhibition constant"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "IC50"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enzyme kinetics and regulation",
+          "item": "https://levlprep.com/biochemistry/chapters/enzyme-kinetics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Competitive, uncompetitive and mixed inhibition",
+          "item": "https://levlprep.com/biochemistry/lessons/reversible-inhibition.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="reversible-inhibition" data-unit="enzyme-kinetics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/enzyme-kinetics.html">Enzyme kinetics and regulation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Competitive, uncompetitive and mixed inhibition</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/initial-rates.html" data-toc-t="initial-rates"><span class="tb-toc-tick"></span>Initial rates and the steady state</a><a class="tb-toc-topic" href="../lessons/michaelis-menten.html" data-toc-t="michaelis-menten"><span class="tb-toc-tick"></span>The Michaelis-Menten equation</a><a class="tb-toc-topic" href="../lessons/kcat-efficiency.html" data-toc-t="kcat-efficiency"><span class="tb-toc-tick"></span>kcat and catalytic efficiency</a><a class="tb-toc-topic" href="../lessons/lineweaver-burk.html" data-toc-t="lineweaver-burk"><span class="tb-toc-tick"></span>Lineweaver-Burk plots</a><a class="tb-toc-topic on" href="../lessons/reversible-inhibition.html" data-toc-t="reversible-inhibition" aria-current="page"><span class="tb-toc-tick"></span>Competitive, uncompetitive and mixed inhibition</a><a class="tb-toc-topic" href="../lessons/irreversible-inhibition.html" data-toc-t="irreversible-inhibition"><span class="tb-toc-tick"></span>Irreversible inhibitors</a><a class="tb-toc-topic" href="../lessons/enzyme-allostery.html" data-toc-t="enzyme-allostery"><span class="tb-toc-tick"></span>Allosteric enzymes</a><a class="tb-toc-topic" href="../lessons/covalent-regulation.html" data-toc-t="covalent-regulation"><span class="tb-toc-tick"></span>Phosphorylation, zymogens and other covalent control</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="Irreversible inhibitors" data-next-unit="enzyme-kinetics">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 7 · Topic 7.5</div>
+    <h1>Competitive, uncompetitive and mixed inhibition</h1>
+    <p class="lede">Ask two questions: does the inhibitor bind free enzyme, and does it bind ES?</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Calculate</span><span class="bch-tag">Interpret data</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 7 · Enzyme kinetics and regulation</p>
+    <p class="bch-ls-links"><a href="../chapters/enzyme-kinetics.html">&larr; Back to the chapter</a><a href="../notes/reversible-inhibition.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">Many drugs work by sitting in the <a class="gl" href="../notes/enzyme-basics.html" data-c="active-site">active site</a> of one enzyme, where its natural substrate should go. Others can bind while the substrate is in place, and then flooding the enzyme with substrate does not help it escape. Two numbers from a rate experiment tell the two apart.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/enzyme-basics.html">Enzymes, cofactors and the active site</a></li><li><a href="../notes/michaelis-menten.html">The Michaelis-Menten equation</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="reversible-inhibition-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> What does the crossing point on the upright axis of a Lineweaver-Burk plot give you?</p><ol class="bch-opts"><li>1/Vmax</li><li>−1/Km</li><li>The slope</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>If two lines cross there at the same point, the maximum rate has not changed.</p><ul><li><b>Correct:</b> 1/Vmax: </li><li>−1/Km: </li><li>The slope: </li></ul></details></div><div class="bch-q" data-qid="reversible-inhibition-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What does a dissociation constant of 2 μM tell you about an inhibitor?</p><ol class="bch-opts"><li>Half of the sites are filled at 2 μM of free inhibitor</li><li>The enzyme slows down by 2 μM</li><li>2 μM of enzyme is needed</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Inhibition constants are dissociation constants.</p><ul><li><b>Correct:</b> Half of the sites are filled at 2 μM of free inhibitor: </li><li>The enzyme slows down by 2 μM: </li><li>2 μM of enzyme is needed: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="reversible-inhibition-lines"><img src="../figures/reversible-inhibition-lines.svg" alt="Three plots of 1/rate against 1/[S], each with a blue line without inhibitor and a red line with it. Competitive: the lines meet on the upright axis. Uncompetitive: the lines are parallel and the red one is higher. Mixed: the lines meet to the left of the upright axis, and the red one is steeper and higher." width="640" height="448" loading="lazy" decoding="async"></div><figcaption>Where the lines meet tells you what has not changed. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause">The inhibitor binds free enzyme</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">less enzyme is open to substrate: the apparent <i>K</i><sub>m</sub> rises by α</span></li><li><span class="bch-cause">It binds ES</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">trapped ES makes no product: the apparent <i>V</i><sub>max</sub> falls by α′</span></li><li><span class="bch-cause">Substrate is added</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">free enzyme turns into ES</span></li><li><span class="bch-cause">If the inhibitor binds free enzyme alone</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">substrate wins and the inhibition disappears</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li>α = 1 + [I]/<i>K</i><sub>i</sub>, for free enzyme. α′ = 1 + [I]/<i>K</i><sub>i</sub>′, for ES.</li><li><i>v</i><sub>0</sub> = <i>V</i><sub>max</sub>[S]/(α<i>K</i><sub>m</sub> + α′[S])</li><li><b>Competitive:</b> α alone. <i>V</i><sub>max</sub> same, <i>K</i><sub>m</sub> up.</li><li><b>Uncompetitive:</b> α′ alone. Both down by the same factor.</li><li><b>Mixed:</b> both. <i>V</i><sub>max</sub> down, and <i>K</i><sub>m</sub> up if <i>K</i><sub>i</sub> is the smaller one. <b>Noncompetitive:</b> α = α′, so <i>K</i><sub>m</sub> stays.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> A <span class="gl" tabindex="0" data-c="noncompetitive-inhibitor">noncompetitive inhibitor</span> is any inhibitor that binds outside the active site.</p><p class="bch-right"><b>What actually happens:</b> The names describe how the rates change. An inhibitor bound at a distant site is still competitive if it and the substrate cannot be bound at the same time.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-q" data-qid="bch-reversible-inhibition-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Which kind of inhibitor can be overcome by adding much more substrate?</p><ol class="bch-opts"><li>A competitive inhibitor</li><li>An uncompetitive inhibitor</li><li>A noncompetitive inhibitor</li><li>A mixed inhibitor</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Only competition for the free enzyme can be won with more substrate.</p><ul><li><b>Correct:</b> A competitive inhibitor: Right: inhibitor and substrate cannot be bound at once, so the more common one wins.</li><li>An uncompetitive inhibitor: It binds ES, and more substrate makes more ES for it to bind.</li><li>A noncompetitive inhibitor: It binds ES just as well as free enzyme, so substrate does not push it off.</li><li>A mixed inhibitor: It also binds ES, so part of the effect stays.</li></ul></details></div><div class="bch-set"><section class="bch-stim" data-stim="reversible-inhibition-s1" aria-labelledby="stim-reversible-inhibition-s1"><p class="bch-stim-k">Data</p><h3 id="stim-reversible-inhibition-s1">A drug candidate named J</h3><div class="bch-stim-text">The constants of an enzyme were measured with and without J.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Effect of J (invented data for practice)"><table class="bch-data"><caption>Effect of J (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">Apparent <i>V</i><sub>max</sub> (nmol/min)</th><th scope="col">Apparent <i>K</i><sub>m</sub> (μM)</th></tr></thead><tbody><tr><th scope="row">No J</th><td>120</td><td>2.0</td></tr><tr><th scope="row">6.0 μM J</th><td>120</td><td>8.0</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-reversible-inhibition-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What kind of inhibitor is J?</p><ol class="bch-opts"><li>Uncompetitive</li><li>Noncompetitive</li><li>Competitive</li><li>Mixed</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p><i>V</i><sub>max</sub> unchanged means that enough substrate still fills every site.</p><ul><li>Uncompetitive: That would lower both numbers by the same factor.</li><li>Noncompetitive: That would lower <i>V</i><sub>max</sub> and leave <i>K</i><sub>m</sub> alone.</li><li><b>Correct:</b> Competitive: Right: the apparent <i>K</i><sub>m</sub> goes up and <i>V</i><sub>max</sub> does not change.</li><li>Mixed: That would lower <i>V</i><sub>max</sub> as well.</li></ul></details></div><div class="bch-q" data-qid="bch-reversible-inhibition-4"><p class="bch-q-stem"><span class="bch-q-n">3.</span> What is the <i>K</i><sub>i</sub> of J, in μM? Use α = 1 + [I]/<i>K</i><sub>i</sub>.</p><p class="bch-small">Type a number, then its unit (μM).</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><mn>4.0</mn><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>6.0</mn><msub><mi>K</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">4.0 = 1 + \frac{6.0}{K_i}</annotation></semantics></math>, so <math class="bch-m"><semantics><mrow><mfrac><mn>6.0</mn><msub><mi>K</mi><mi>i</mi></msub></mfrac><mo>=</mo><mn>3.0</mn></mrow><annotation encoding="application/x-tex">\frac{6.0}{K_i} = 3.0</annotation></semantics></math> and <math class="bch-m"><semantics><mrow><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">K_i = 2.0</annotation></semantics></math> μM.</p><ul><li>Answer: 2 μM</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="reversible-inhibition-s2" aria-labelledby="stim-reversible-inhibition-s2"><p class="bch-stim-k">Data</p><h3 id="stim-reversible-inhibition-s2">A drug candidate named L</h3><div class="bch-stim-text">The same enzyme was tested with L.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Effect of L (invented data for practice)"><table class="bch-data"><caption>Effect of L (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">Apparent <i>V</i><sub>max</sub> (nmol/min)</th><th scope="col">Apparent <i>K</i><sub>m</sub> (μM)</th></tr></thead><tbody><tr><th scope="row">No L</th><td>120</td><td>2.0</td></tr><tr><th scope="row">30 μM L</th><td>40</td><td>0.67</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-reversible-inhibition-7"><p class="bch-q-stem"><span class="bch-q-n">4.</span> Where does L bind?</p><ol class="bch-opts"><li>To the free enzyme alone</li><li>To the free enzyme and to ES equally well</li><li>To the substrate, before it meets the enzyme</li><li>To the ES complex</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>L traps ES. Less ES reacts, so <i>V</i><sub>max</sub> falls. E and S are pulled toward ES, so <i>K</i><sub>m</sub> falls too.</p><ul><li>To the free enzyme alone: That would raise the apparent <i>K</i><sub>m</sub> and leave <i>V</i><sub>max</sub> alone.</li><li>To the free enzyme and to ES equally well: That would leave <i>K</i><sub>m</sub> at 2.0 μM.</li><li>To the substrate, before it meets the enzyme: That would lower the free substrate, not the maximum rate.</li><li><b>Correct:</b> To the ES complex: Right: both constants fall by the same factor of 3, the mark of an uncompetitive inhibitor.</li></ul></details></div><div class="bch-q" data-qid="bch-reversible-inhibition-9"><p class="bch-q-stem"><span class="bch-q-n">5.</span> At which substrate concentration does L slow the enzyme by the largest factor?</p><ol class="bch-opts"><li>At 200 μM, where nearly all enzyme is ES</li><li>At 0.02 μM, where 99% of the enzyme is free</li><li>At 2.0 μM, where half of the sites are full</li><li>At any of them, by the same factor</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>More substrate makes an uncompetitive inhibitor work better. It is the reverse of competition.</p><ul><li><b>Correct:</b> At 200 μM, where nearly all enzyme is ES: Right: L can bind nothing but ES, so its full threefold effect shows there.</li><li>At 0.02 μM, where 99% of the enzyme is free: There is almost no ES to bind, so L does next to nothing.</li><li>At 2.0 μM, where half of the sites are full: The factor there is 2, less than the full 3.</li><li>At any of them, by the same factor: That describes a noncompetitive inhibitor.</li></ul></details></div></div><div class="bch-q" data-qid="bch-reversible-inhibition-16"><p class="bch-q-stem"><span class="bch-q-n">6.</span> For a competitive inhibitor, IC50 = <i>K</i><sub>i</sub>(1 + [S]/<i>K</i><sub>m</sub>). A drug has a <i>K</i><sub>i</sub> of 0.20 μM. What is its IC50 in a test with [S] at 3 times <i>K</i><sub>m</sub>, in μM?</p><p class="bch-small">Type a number, then its unit (μM).</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><mn>0.20</mn><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.80</mn></mrow><annotation encoding="application/x-tex">0.20 \times (1 + 3) = 0.80</annotation></semantics></math> μM.</p><ul><li>Answer: 0.8 μM</li></ul></details></div><div class="bch-q" data-qid="bch-reversible-inhibition-18"><p class="bch-q-stem"><span class="bch-q-n">7.</span> Match the pattern of the lines to the inhibitor.</p><p class="bch-small">Fill in each blank.</p><details class="bch-q-key"><summary>Show the answer</summary><p>Upright axis: <i>V</i><sub>max</sub>. Horizontal axis: <i>K</i><sub>m</sub>. Where the lines meet, that constant is unchanged.</p><ul><li>A complete answer: Lines that meet on the upright axis mean a competitive inhibitor, parallel lines an uncompetitive one, and lines that meet on the horizontal axis a noncompetitive one.</li></ul></details></div><div class="bch-q" data-qid="bch-reversible-inhibition-19"><p class="bch-q-stem"><span class="bch-q-n">8.</span> Which statement about a pure noncompetitive inhibitor is right? Select all that apply.</p><ol class="bch-opts"><li>It binds at the place where the substrate binds</li><li>It can be overcome with enough substrate</li><li>It lowers the rate by the same factor at low and at high substrate</li><li>It raises the apparent <i>K</i><sub>m</sub></li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>It is as if part of the enzyme had been taken out of the tube.</p><ul><li>It binds at the place where the substrate binds: Not right: then it could not bind ES as well.</li><li>It can be overcome with enough substrate: Not right: the apparent <i>V</i><sub>max</sub> is lower at any substrate concentration.</li><li><b>Correct:</b> It lowers the rate by the same factor at low and at high substrate: Right: α and α′ are equal, so the factor does not depend on [S].</li><li>It raises the apparent <i>K</i><sub>m</sub>: Not right: with α = α′ the apparent <i>K</i><sub>m</sub> stays the same.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">Ask two questions: does the inhibitor bind free enzyme, and does it bind ES? Binding to free enzyme multiplies <i>K</i><sub>m</sub> by α. Binding to ES multiplies [S] in the bottom of the equation by α′, which lowers both constants. Competitive, uncompetitive and <span class="gl" tabindex="0" data-c="mixed-inhibitor">mixed inhibitors</span> are the three answers.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="irreversible-inhibition.html">Irreversible inhibitors &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/enzyme-basics.html">Back: Enzymes, cofactors and the active site (6.1)</a></li><li><a href="../notes/michaelis-menten.html">Back: The Michaelis-Menten equation (7.2)</a></li><li><a href="irreversible-inhibition.html">Next: Irreversible inhibitors (7.6)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="irreversible-inhibition.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:reversible-inhibition">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"reversible-inhibition","unit":"enzyme-kinetics","free":false,"prereq":[{"id":"reversible-inhibition-pre-1","type":"single","unit":"enzyme-kinetics","topic":"reversible-inhibition","q":"What does the crossing point on the upright axis of a Lineweaver-Burk plot give you?","options":["1/Vmax","−1/Km","The slope"],"correct":0,"why":{"correct":"If two lines cross there at the same point, the maximum rate has not changed.","options":["","",""]},"reviewHref":"../notes/lineweaver-burk.html","reviewTitle":"Lineweaver-Burk plots"},{"id":"reversible-inhibition-pre-2","type":"single","unit":"enzyme-kinetics","topic":"reversible-inhibition","q":"What does a dissociation constant of 2 μM tell you about an inhibitor?","options":["Half of the sites are filled at 2 μM of free inhibitor","The enzyme slows down by 2 μM","2 μM of enzyme is needed"],"correct":0,"why":{"correct":"Inhibition constants are dissociation constants.","options":["","",""]},"reviewHref":"../notes/binding-equilibria.html","reviewTitle":"Binding and the dissociation constant"}],"check":[{"id":"bch-reversible-inhibition-1","type":"single","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"1","level":"recall","diff":1,"q":"Which kind of inhibitor can be overcome by adding much more substrate?","options":["A competitive inhibitor","An uncompetitive inhibitor","A noncompetitive inhibitor","A mixed inhibitor"],"correct":0,"why":{"correct":"Only competition for the free enzyme can be won with more substrate.","options":["Right: inhibitor and substrate cannot be bound at once, so the more common one wins.","It binds ES, and more substrate makes more ES for it to bind.","It binds ES just as well as free enzyme, so substrate does not push it off.","It also binds ES, so part of the effect stays."]}},{"id":"bch-reversible-inhibition-2","type":"single","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"5","level":"apply","diff":1,"stimulus":"reversible-inhibition-s1","q":"What kind of inhibitor is J?","options":["Uncompetitive","Noncompetitive","Competitive","Mixed"],"correct":2,"why":{"correct":"\u003ci>V\u003c/i>\u003csub>max\u003c/sub> unchanged means that enough substrate still fills every site.","options":["That would lower both numbers by the same factor.","That would lower \u003ci>V\u003c/i>\u003csub>max\u003c/sub> and leave \u003ci>K\u003c/i>\u003csub>m\u003c/sub> alone.","Right: the apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub> goes up and \u003ci>V\u003c/i>\u003csub>max\u003c/sub> does not change.","That would lower \u003ci>V\u003c/i>\u003csub>max\u003c/sub> as well."]}},{"id":"bch-reversible-inhibition-4","type":"numeric","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"4","level":"analyze","diff":2,"stimulus":"reversible-inhibition-s1","q":"What is the \u003ci>K\u003c/i>\u003csub>i\u003c/sub> of J, in μM? Use α = 1 + [I]/\u003ci>K\u003c/i>\u003csub>i\u003c/sub>.","numeric":{"from":{"fn":"div","args":[6,3]},"prob":false,"unit":"μM","askUnit":false,"rel":0.02,"mistakes":[{"value":1.5,"why":"Take off the 1 first: [I]/Ki is 3.0, not 4.0."},{"value":18,"why":"Divide the inhibitor concentration by 3.0. Do not multiply."}],"answer":2},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmn>4.0\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmfrac>\u003cmn>6.0\u003c/mn>\u003cmsub>\u003cmi>K\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">4.0 = 1 + \\frac{6.0}{K_i}\u003c/annotation>\u003c/semantics>\u003c/math>, so \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>6.0\u003c/mn>\u003cmsub>\u003cmi>K\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>3.0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{6.0}{K_i} = 3.0\u003c/annotation>\u003c/semantics>\u003c/math> and \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>K\u003c/mi>\u003cmi>i\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>2.0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">K_i = 2.0\u003c/annotation>\u003c/semantics>\u003c/math> μM."}},{"id":"bch-reversible-inhibition-7","type":"single","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"5","level":"apply","diff":2,"stimulus":"reversible-inhibition-s2","q":"Where does L bind?","options":["To the free enzyme alone","To the free enzyme and to ES equally well","To the substrate, before it meets the enzyme","To the ES complex"],"correct":3,"why":{"correct":"L traps ES. Less ES reacts, so \u003ci>V\u003c/i>\u003csub>max\u003c/sub> falls. E and S are pulled toward ES, so \u003ci>K\u003c/i>\u003csub>m\u003c/sub> falls too.","options":["That would raise the apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub> and leave \u003ci>V\u003c/i>\u003csub>max\u003c/sub> alone.","That would leave \u003ci>K\u003c/i>\u003csub>m\u003c/sub> at 2.0 μM.","That would lower the free substrate, not the maximum rate.","Right: both constants fall by the same factor of 3, the mark of an uncompetitive inhibitor."]}},{"id":"bch-reversible-inhibition-9","type":"single","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"6","level":"analyze","diff":3,"stimulus":"reversible-inhibition-s2","q":"At which substrate concentration does L slow the enzyme by the largest factor?","options":["At 200 μM, where nearly all enzyme is ES","At 0.02 μM, where 99% of the enzyme is free","At 2.0 μM, where half of the sites are full","At any of them, by the same factor"],"correct":0,"why":{"correct":"More substrate makes an uncompetitive inhibitor work better. It is the reverse of competition.","options":["Right: L can bind nothing but ES, so its full threefold effect shows there.","There is almost no ES to bind, so L does next to nothing.","The factor there is 2, less than the full 3.","That describes a noncompetitive inhibitor."]}},{"id":"bch-reversible-inhibition-16","type":"numeric","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"4","level":"analyze","diff":3,"q":"For a competitive inhibitor, IC50 = \u003ci>K\u003c/i>\u003csub>i\u003c/sub>(1 + [S]/\u003ci>K\u003c/i>\u003csub>m\u003c/sub>). A drug has a \u003ci>K\u003c/i>\u003csub>i\u003c/sub> of 0.20 μM. What is its IC50 in a test with [S] at 3 times \u003ci>K\u003c/i>\u003csub>m\u003c/sub>, in μM?","numeric":{"from":{"fn":"mul","args":[0.2,4]},"prob":false,"unit":"μM","askUnit":false,"rel":0.03,"mistakes":[{"value":0.6,"why":"Do not forget the 1 in the brackets."},{"value":0.2,"why":"The two are equal only when there is almost no substrate."}],"answer":0.8},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmn>0.20\u003c/mn>\u003cmo>×\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>3\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmn>0.80\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.20 \\times (1 + 3) = 0.80\u003c/annotation>\u003c/semantics>\u003c/math> μM."}},{"id":"bch-reversible-inhibition-18","type":"specific","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"5","level":"apply","diff":2,"q":"Match the pattern of the lines to the inhibitor.","specific":{"frame":"Lines that meet on the upright axis: ___. Lines that never meet: ___. Lines that meet on the horizontal axis: ___.","slots":{"a":{"label":"Upright axis","options":["competitive","uncompetitive","noncompetitive"],"correct":0,"why":{"1":"Its lines are parallel.","2":"It changes \u003ci>V\u003c/i>\u003csub>max\u003c/sub>, so the crossing on the upright axis moves."}},"b":{"label":"Never meet","options":["uncompetitive","competitive","mixed"],"correct":0,"why":{"1":"Its lines share 1/\u003ci>V\u003c/i>\u003csub>max\u003c/sub>.","2":"Its lines meet to the left of the upright axis."}},"c":{"label":"Horizontal axis","options":["noncompetitive","competitive","uncompetitive"],"correct":0,"why":{"1":"It changes the apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub>, so the crossing on the horizontal axis moves.","2":"It lowers the apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub>, so that crossing moves left."}}},"model":"Lines that meet on the upright axis mean a competitive inhibitor, parallel lines an uncompetitive one, and lines that meet on the horizontal axis a noncompetitive one."},"why":{"correct":"Upright axis: \u003ci>V\u003c/i>\u003csub>max\u003c/sub>. Horizontal axis: \u003ci>K\u003c/i>\u003csub>m\u003c/sub>. Where the lines meet, that constant is unchanged."}},{"id":"bch-reversible-inhibition-19","type":"multi","unit":"enzyme-kinetics","topic":"reversible-inhibition","practice":"1","level":"apply","diff":2,"q":"Which statement about a pure noncompetitive inhibitor is right? Select all that apply.","options":["It binds at the place where the substrate binds","It can be overcome with enough substrate","It lowers the rate by the same factor at low and at high substrate","It raises the apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub>"],"correct":[2],"why":{"correct":"It is as if part of the enzyme had been taken out of the tube.","options":["Not right: then it could not bind ES as well.","Not right: the apparent \u003ci>V\u003c/i>\u003csub>max\u003c/sub> is lower at any substrate concentration.","Right: α and α′ are equal, so the factor does not depend on [S].","Not right: with α = α′ the apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub> stays the same."]}}],"stimuli":{"reversible-inhibition-s1":{"kind":"quantitative","title":"A drug candidate named J","html":"\u003cdiv class=\"bch-stim-text\">The constants of an enzyme were measured with and without J.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Effect of J (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Effect of J (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">Apparent \u003ci>V\u003c/i>\u003csub>max\u003c/sub> (nmol/min)\u003c/th>\u003cth scope=\"col\">Apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub> (μM)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">No J\u003c/th>\u003ctd>120\u003c/td>\u003ctd>2.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">6.0 μM J\u003c/th>\u003ctd>120\u003c/td>\u003ctd>8.0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"reversible-inhibition-s2":{"kind":"quantitative","title":"A drug candidate named L","html":"\u003cdiv class=\"bch-stim-text\">The same enzyme was tested with L.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Effect of L (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Effect of L (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">Apparent \u003ci>V\u003c/i>\u003csub>max\u003c/sub> (nmol/min)\u003c/th>\u003cth scope=\"col\">Apparent \u003ci>K\u003c/i>\u003csub>m\u003c/sub> (μM)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">No L\u003c/th>\u003ctd>120\u003c/td>\u003ctd>2.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">30 μM L\u003c/th>\u003ctd>40\u003c/td>\u003ctd>0.67\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

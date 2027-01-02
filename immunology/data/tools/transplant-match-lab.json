@@ -1,0 +1,66 @@
+{
+ "slug": "transplant-match-lab",
+ "kind": "simulator",
+ "topic": "hla-matching-crossmatch",
+ "intro": "<p>A patient needs a kidney, and several people offer one. Tap a person and the lab answers three questions in the order it asks them in life. Do the blood groups fit? Does the patient already have antibodies against this donor? How many HLA types are new? You see the red cells clump or stay loose, the donor's white cells live or die, and the typing cards fill in. Then the kidney sets off, and you see what stops it. A second view puts a hundred donors in front of one serum. Everyone here is invented.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Two questions can stop a transplant.</b> The first is the blood group: a person makes antibody against the A or B sugar they lack. The second is the crossmatch: serum of the patient meets cells of the donor, and a positive result means that antibody was found. Both kinds of antibody are ready before the operation, so they would reach the graft's vessels within minutes.</p><p><b>The third shifts the odds.</b> A mismatch is a type the donor has and the patient lacks, counted over HLA-A, HLA-B and HLA-DR. T cells can react to new types, but they need days, and drugs hold them down. So a kidney with six new types can be used, and one with none cannot if antibody or blood group says no.</p><p><b>How much antibody a test needs.</b> The killing test needs enough to fire complement. The flow cytometer shows antibody that only binds. Beads show traces and name the type. With that list, any donor can be checked on paper: the virtual crossmatch. The share of donors it rules out is the cPRA.</p>",
+ "contexts": [
+  {
+   "id": "count",
+   "types": [
+    "count"
+   ],
+   "topic": "hla-matching-crossmatch"
+  },
+  {
+   "id": "stop",
+   "types": [
+    "stop"
+   ],
+   "topic": "hla-matching-crossmatch"
+  },
+  {
+   "id": "serum",
+   "types": [
+    "serum"
+   ],
+   "topic": "hla-matching-crossmatch"
+  },
+  {
+   "id": "swap",
+   "types": [
+    "swap"
+   ],
+   "topic": "hla-matching-crossmatch"
+  },
+  {
+   "id": "haplo",
+   "types": [
+    "haplo"
+   ],
+   "topic": "hla-genetics"
+  },
+  {
+   "id": "sibs",
+   "types": [
+    "sibs"
+   ],
+   "topic": "hla-genetics"
+  },
+  {
+   "id": "cpra",
+   "types": [
+    "cpra"
+   ],
+   "topic": "hla-matching-crossmatch"
+  },
+  {
+   "id": "tests",
+   "types": [
+    "tests"
+   ],
+   "topic": "hla-matching-crossmatch"
+  }
+ ]
+}

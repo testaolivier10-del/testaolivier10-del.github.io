@@ -1,0 +1,72 @@
+{
+ "topic": "membrane-proteins",
+ "hook": "About a quarter of your genes code for proteins that live in membranes, and more than half of all medicines act on them. You can often spot such a protein from its sequence alone, with simple averages.",
+ "prereq": [
+  {
+   "q": "Which side chains prefer to be away from water?",
+   "options": [
+    "Leu, Ile, Val and Phe",
+    "Lys, Arg and Asp",
+    "Ser, Asn and Gln"
+   ],
+   "correct": 0,
+   "why": "They are nonpolar, so the hydrophobic effect favors hiding them.",
+   "review": "amino-acid-side-chains"
+  },
+  {
+   "q": "How thick is the oily core of a bilayer?",
+   "options": [
+    "About 3 nm",
+    "About 30 nm",
+    "About 0.3 nm"
+   ],
+   "correct": 0,
+   "why": "The whole membrane is about 5 nm with the heads.",
+   "review": "membrane-structure"
+  }
+ ],
+ "figure": {
+  "figure": "membrane-proteins-kinds",
+  "caption": "Ask what would set each one free."
+ },
+ "chain": [
+  {
+   "cause": "The core of a membrane is oily",
+   "effect": "side chains facing the lipids must be nonpolar"
+  },
+  {
+   "cause": "The backbone still has polar N–H and C=O groups",
+   "effect": "it folds into a helix or a closed barrel, which pairs them all"
+  },
+  {
+   "cause": "About 20 residues are needed to cross as a helix",
+   "effect": "a hydropathy plot shows a peak that wide"
+  },
+  {
+   "cause": "Each crossing changes sides",
+   "effect": "counting helices tells you where the ends are"
+  }
+ ],
+ "ideas": [
+  "<b>Integral:</b> in the core, needs detergent. <b>Peripheral:</b> on the surface, salt or pH frees it.",
+  "<b>Helix length:</b> 3.0 nm ÷ 0.15 nm per residue = 20 residues.",
+  "<b>Hydropathy plot:</b> slide a window of 19 and look for averages above about 1.6.",
+  "Odd number of crossings: ends on opposite sides. Even number: same side.",
+  "<b>Positive-inside rule:</b> cytosolic loops have more Lys and Arg."
+ ],
+ "misconception": {
+  "wrong": "A protein in a membrane is oily all over.",
+  "right": "Only the belt that touches the lipid tails is oily. The parts in water are as polar as in any other protein, and a pore can be lined with polar groups."
+ },
+ "check": [
+  "bch-membrane-proteins-1",
+  "bch-membrane-proteins-2",
+  "bch-membrane-proteins-5",
+  "bch-membrane-proteins-6",
+  "bch-membrane-proteins-7",
+  "bch-membrane-proteins-9",
+  "bch-membrane-proteins-12",
+  "bch-membrane-proteins-16"
+ ],
+ "summary": "Integral proteins sit in the oily core and need detergent to come out. Peripheral ones sit on the surface. A chain crosses as an α helix of about 20 nonpolar residues, or as part of a β barrel. A hydropathy plot finds the helices, and counting crossings gives the arrangement."
+}

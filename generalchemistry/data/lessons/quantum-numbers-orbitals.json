@@ -1,0 +1,72 @@
+{
+ "topic": "quantum-numbers-orbitals",
+ "hook": "If an electron has no path, how do you give it an address? Chemists use four short numbers. With them you can name the place of any electron in any atom, from hydrogen to uranium.",
+ "prereq": [
+  {
+   "q": "What does the wave of an electron tell you?",
+   "options": [
+    "How likely it is to be found in each place",
+    "The exact path it follows",
+    "Its color"
+   ],
+   "correct": 0,
+   "why": "The wave gives probabilities, not a path.",
+   "review": "matter-waves-uncertainty"
+  },
+  {
+   "q": "In the Bohr model, what does a larger <i>n</i> mean?",
+   "options": [
+    "Higher energy and farther from the nucleus",
+    "Lower energy and closer in",
+    "A larger nuclear charge"
+   ],
+   "correct": 0,
+   "why": "That part of the model survives in the modern one.",
+   "review": "bohr-line-spectra"
+  }
+ ],
+ "figure": {
+  "figure": "quantum-numbers-orbitals-shapes",
+  "caption": "The letter tells you the shape. Two colors mark opposite signs of the wave."
+ },
+ "chain": [
+  {
+   "cause": "An electron is a wave held by the nucleus",
+   "effect": "only certain waves, called orbitals, are allowed"
+  },
+  {
+   "cause": "Three whole numbers label each orbital",
+   "effect": "<i>n</i> gives size and energy, <i>ℓ</i> gives shape, <i>m</i><sub>ℓ</sub> gives direction"
+  },
+  {
+   "cause": "Each electron also has a spin of +½ or −½",
+   "effect": "an orbital can hold two electrons with opposite spins"
+  },
+  {
+   "cause": "No two electrons share all four numbers",
+   "effect": "each shell has room for 2<i>n</i>² electrons"
+  }
+ ],
+ "ideas": [
+  "<i>n</i> = 1, 2, 3 ... <i>ℓ</i> = 0 to <i>n</i> − 1. <i>m</i><sub>ℓ</sub> = −<i>ℓ</i> to +<i>ℓ</i>. <i>m</i><sub>s</sub> = +½ or −½.",
+  "Letters: <i>ℓ</i> = 0 s, 1 p, 2 d, 3 f.",
+  "Orbitals in a subshell: 2<i>ℓ</i> + 1, so 1, 3, 5, 7. Double it for electrons: 2, 6, 10, 14.",
+  "A shell has <i>n</i>² orbitals and room for 2<i>n</i>² electrons.",
+  "Nodes: <i>n</i> − 1 in total, of which <i>ℓ</i> pass through the nucleus."
+ ],
+ "misconception": {
+  "wrong": "An orbital is an orbit: a track that the electron runs along.",
+  "right": "An orbital is a region with a shape. It shows where the electron is likely to be, and says nothing about a path."
+ },
+ "check": [
+  "gch-quantum-numbers-orbitals-1",
+  "gch-quantum-numbers-orbitals-2",
+  "gch-quantum-numbers-orbitals-3",
+  "gch-quantum-numbers-orbitals-5",
+  "gch-quantum-numbers-orbitals-7",
+  "gch-quantum-numbers-orbitals-9",
+  "gch-quantum-numbers-orbitals-10",
+  "gch-quantum-numbers-orbitals-13"
+ ],
+ "summary": "An orbital is an allowed electron wave. <i>n</i> tells you its size, <i>ℓ</i> its shape and <i>m</i><sub>ℓ</sub> its direction, and <i>m</i><sub>s</sub> gives the spin of the electron in it. Start with <i>n</i>, and the rules give you every subshell, orbital and electron that can exist in that shell."
+}

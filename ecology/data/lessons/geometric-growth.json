@@ -1,0 +1,71 @@
+{
+ "topic": "geometric-growth",
+ "hook": "In 1967, when the whooping crane was listed as endangered, about 50 of these birds were left. In the winter of 2025 to 2026 the US Fish and Wildlife Service estimated about 540 on the Texas coast. That is a growth of only about 4% a year, repeated for 58 years.",
+ "prereq": [
+  {
+   "q": "A pond has 60 frogs in an area of 30 square meters. What is their density?",
+   "options": [
+    "2 frogs per square meter",
+    "0.5 frogs per square meter",
+    "1,800 frogs per square meter"
+   ],
+   "correct": 0,
+   "why": "Density is the number divided by the area: 60/30 = 2.",
+   "review": "density-dispersion"
+  },
+  {
+   "q": "Why do ecologists write a model as an equation?",
+   "options": [
+    "To see what follows from a few stated assumptions",
+    "To make a field count unnecessary",
+    "To prove that nature is simple"
+   ],
+   "correct": 0,
+   "why": "A model shows what would happen if its assumptions held. Counts then test it.",
+   "review": "ecological-models"
+  }
+ ],
+ "figure": {
+  "figure": "geometric-growth-census-steps",
+  "caption": "Births come in a burst and deaths come all year. A count on the same date each year gives clean steps."
+ },
+ "chain": [
+  {
+   "cause": "Young are born once a year and some of all ages die",
+   "effect": "the count next year is this year's count times a number, λ"
+  },
+  {
+   "cause": "λ stays the same from year to year",
+   "effect": "the population is multiplied by λ again and again"
+  },
+  {
+   "cause": "Each year's gain is a share of a larger number",
+   "effect": "the gains themselves get larger"
+  },
+  {
+   "cause": "λ falls below 1",
+   "effect": "the same multiplying makes the population shrink"
+  }
+ ],
+ "ideas": [
+  "λ = <i>N</i><sub>next year</sub>/<i>N</i><sub>this year</sub>. Percent change = 100(λ − 1).",
+  "After <i>t</i> years at a steady λ: <i>N</i><sub><i>t</i></sub> = <i>N</i><sub>0</sub>λ<sup><i>t</i></sup>.",
+  "From births and deaths: λ = adult survival + (young per adult × chance a young one is alive at the next count).",
+  "When λ changes from year to year, multiply the values. Their average is the geometric mean, never larger than the ordinary mean."
+ ],
+ "misconception": {
+  "wrong": "A population with λ = 1.5 one year and λ = 0.5 the next ends where it started, because the average is 1.",
+  "right": "Multiply: 1.5 × 0.5 = 0.75. The population has lost a quarter."
+ },
+ "check": [
+  "eco-geometric-growth-2",
+  "eco-geometric-growth-3",
+  "eco-geometric-growth-4",
+  "eco-geometric-growth-6",
+  "eco-geometric-growth-7",
+  "eco-geometric-growth-14",
+  "eco-geometric-growth-15",
+  "eco-geometric-growth-16"
+ ],
+ "summary": "Many populations breed once a year, so their number moves in steps. The multiplier for one step is the finite rate of increase, λ. Count on the same date each year, divide the new count by the old one, and raise λ to a power to look ahead. Above 1 the population grows, below 1 it shrinks, and in changing conditions the yearly values must be multiplied, not averaged the ordinary way."
+}

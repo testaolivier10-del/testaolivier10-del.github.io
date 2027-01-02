@@ -1,0 +1,563 @@
+{
+ "stimuli": {
+  "curvature-s1": {
+   "kind": "quantitative",
+   "title": "A steel spring",
+   "text": "A spring follows the helix $\\mathbf{r}(t) = \\left\\langle 4\\cos t, 4\\sin t, 3t \\right\\rangle $, in millimeters. It has 10 full turns.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "A steel spring",
+    "cols": [
+     "Vector",
+     "Components"
+    ],
+    "rows": [
+     [
+      "$\\mathbf{r}'(t)$",
+      "$\\left\\langle -4\\sin t, 4\\cos t, 3 \\right\\rangle $"
+     ],
+     [
+      "$\\mathbf{r}''(t)$",
+      "$\\left\\langle -4\\cos t, -4\\sin t, 0 \\right\\rangle $"
+     ]
+    ]
+   }
+  },
+  "curvature-s2": {
+   "kind": "quantitative",
+   "title": "A bend in the road",
+   "text": "A road follows the parabola $y = \\frac{x^2}{100}$, with $x$ and $y$ in meters. For a graph, $\\kappa = \\frac{|y''|}{\\left(1 + (y')^2\\right)^{3/2}}$.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "A bend in the road",
+    "cols": [
+     "$x$ (m)",
+     "0",
+     "50"
+    ],
+    "rows": [
+     [
+      "$y'$",
+      "0",
+      "1"
+     ],
+     [
+      "$y''$",
+      "0.02",
+      "0.02"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-curvature-1",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $|\\mathbf{r}'(t)|$.",
+   "stimulus": "curvature-s1",
+   "why": {
+    "correct": "$\\sqrt{16\\sin^2 t + 16\\cos^2 t + 9} = \\sqrt{25} = 5$."
+   },
+   "expr": {
+    "answer": "5",
+    "mistakes": [
+     {
+      "expr": "7",
+      "why": "The root of a sum is not the sum of the roots."
+     },
+     {
+      "expr": "4",
+      "why": "You left out the third component."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-2",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the wire of the whole spring, in millimeters? Give the exact value.",
+   "stimulus": "curvature-s1",
+   "why": {
+    "correct": "10 turns are $t = 0$ to $20\\pi$. $\\int_0^{20\\pi} 5\\,dt = 100\\pi \\approx 314$ mm."
+   },
+   "expr": {
+    "answer": "100pi",
+    "mistakes": [
+     {
+      "expr": "80pi",
+      "why": "That is 10 rounds of a circle. The wire also climbs."
+     },
+     {
+      "expr": "10pi",
+      "why": "That is one turn. The spring has ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-3",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the curvature of the spring, in 1/mm.",
+   "stimulus": "curvature-s1",
+   "why": {
+    "correct": "$\\mathbf{T} = \\frac{1}{5}\\left\\langle -4\\sin t, 4\\cos t, 3 \\right\\rangle $, so $|\\mathbf{T}'| = \\frac{4}{5}$. Divide by the speed: $\\kappa = \\frac{4/5}{5} = \\frac{4}{25}$."
+   },
+   "expr": {
+    "answer": "4/25",
+    "lhs": "\\kappa =",
+    "mistakes": [
+     {
+      "expr": "1/4",
+      "why": "That is the curvature of the circle seen from above. The climb makes the curve a little straighter."
+     },
+     {
+      "expr": "4/5",
+      "why": "That is $|\\mathbf{T}'(t)|$. Divide by $|\\mathbf{r}'(t)| = 5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-4",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone pulls the spring apart, so that it climbs more with each turn and gets a little thinner. In the end the wire is straight. What happens to the curvature on the way?",
+   "stimulus": "curvature-s1",
+   "options": [
+    "It stays at the same value, as the wire keeps its length",
+    "It grows without bound",
+    "It goes to 1",
+    "It goes to 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Curvature measures turning per length, and a straight wire does not turn.",
+    "options": [
+     "The length stays, but the shape changes.",
+     "That would happen if the wire were wound around a thinner and thinner rod.",
+     "A curvature of 1 belongs to a circle with the radius 1.",
+     "Right: a straight line does not change its direction. For the helix $\\kappa = \\frac{a}{a^2 + b^2}$, and here $b$ grows and $a$ gets small."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-5",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the radius of curvature at $x = 0$, in meters?",
+   "stimulus": "curvature-s2",
+   "why": {
+    "correct": "$\\kappa = \\frac{0.02}{1} = 0.02$, so the radius is $\\frac{1}{0.02} = 50$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "That is the curvature. The radius is one over it."
+     },
+     {
+      "value": 100,
+      "why": "$y'' = \\frac{2}{100}$, so $\\kappa = 0.02$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-6",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of curvature at $x = 50$, in meters? Round to a whole number.",
+   "stimulus": "curvature-s2",
+   "why": {
+    "correct": "$\\kappa = \\frac{0.02}{(1 + 1)^{3/2}} = \\frac{0.02}{2.828} \\approx 0.00707$, so the radius is about 141 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "50*2^x",
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The slope is 1 here. The bottom is $2^{3/2}$, not 1."
+     },
+     {
+      "value": 100,
+      "why": "The exponent is $\\frac{3}{2}$: $2^{3/2} \\approx 2.83$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-7",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A car drives through the sharpest point at 15 m/s. The acceleration to the side is $v^2\\kappa$. How large is it, in m/s²?",
+   "stimulus": "curvature-s2",
+   "why": {
+    "correct": "$15^2 \\cdot 0.02 = 4.5$ m/s². That is nearly half of the acceleration of gravity."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      225,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "Square the speed before you multiply."
+     },
+     {
+      "value": 11250,
+      "why": "Multiply by the curvature, or divide by the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-8",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The second derivative of this road is the same everywhere. Why is the bend still sharper at $x = 0$ than at $x = 50$?",
+   "stimulus": "curvature-s2",
+   "options": [
+    "Because $y$ is larger at $x = 50$",
+    "Where the road is steep, a step in $x$ is a longer way along the road",
+    "It is not: equal second derivatives mean equal curvature",
+    "Because $y'$ is positive there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The second derivative is the curvature only where the tangent is level.",
+    "options": [
+     "The height does not appear in the formula.",
+     "Right: the direction changes per meter in $x$, but curvature counts per meter of road.",
+     "That is right only where the slope is 0.",
+     "The slope is squared, so its sign does not matter."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-9",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the length of $\\mathbf{r}(t) = \\left\\langle 2t, t^2, \\frac{t^3}{3} \\right\\rangle $ from $t = 0$ to $t = 3$.",
+   "why": {
+    "correct": "$|\\mathbf{r}'| = \\sqrt{4 + 4t^2 + t^4} = t^2 + 2$. $\\int_0^3 (t^2 + 2)\\,dt = 9 + 6 = 15$."
+   },
+   "expr": {
+    "answer": "15",
+    "mistakes": [
+     {
+      "expr": "9",
+      "why": "You lost the 2 from the perfect square $(t^2 + 2)^2$."
+     },
+     {
+      "expr": "sqrt(198)",
+      "why": "That is the straight distance between the two ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-10",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the curvature of a circle with the radius 5?",
+   "why": {
+    "correct": "One full turn of $2\\pi$ belongs to the length $10\\pi$: $\\kappa = \\frac{2\\pi}{10\\pi} = \\frac{1}{5}$."
+   },
+   "expr": {
+    "answer": "1/5",
+    "lhs": "\\kappa =",
+    "mistakes": [
+     {
+      "expr": "5",
+      "why": "That is the radius. A larger circle bends less."
+     },
+     {
+      "expr": "0",
+      "why": "The direction of the tangent changes all the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-11",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the curvature of $y = e^x$ at $x = 0$. Give the exact value.",
+   "why": {
+    "correct": "$y' = 1$ and $y'' = 1$. $\\kappa = \\frac{1}{(1 + 1)^{3/2}} = \\frac{1}{2\\sqrt{2}} = \\frac{\\sqrt{2}}{4} \\approx 0.35$."
+   },
+   "expr": {
+    "answer": "sqrt(2)/4",
+    "lhs": "\\kappa =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is $y''$. Divide by $(1 + (y')^2)^{3/2}$."
+     },
+     {
+      "expr": "1/2",
+      "why": "The exponent is $\\frac{3}{2}$, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-12",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "At a certain point $\\mathbf{r}' = \\left\\langle 1, 2, 2 \\right\\rangle $ and $\\mathbf{r}'' = \\left\\langle 0, 2, 1 \\right\\rangle $. Find the curvature with $\\kappa = \\frac{|\\mathbf{r}' \\times \\mathbf{r}''|}{|\\mathbf{r}'|^3}$.",
+   "why": {
+    "correct": "$\\left\\langle 1, 2, 2 \\right\\rangle  \\times \\left\\langle 0, 2, 1 \\right\\rangle  = \\left\\langle -2, -1, 2 \\right\\rangle $ with the magnitude 3. $|\\mathbf{r}'| = 3$, so $\\kappa = \\frac{3}{27} = \\frac{1}{9}$."
+   },
+   "expr": {
+    "answer": "1/9",
+    "lhs": "\\kappa =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "Divide by the third power of the speed."
+     },
+     {
+      "expr": "1/3",
+      "why": "The third power $3^3$ is 27, not 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-13",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The ellipse $x = 3\\cos t$, $y = 2\\sin t$ is most sharply bent at $(3, 0)$. Find its curvature there.",
+   "why": {
+    "correct": "In the plane, $\\kappa = \\frac{|x'y'' - y'x''|}{\\left((x')^2 + (y')^2\\right)^{3/2}}$. At $t = 0$: $x' = 0$, $y' = 2$, $x'' = -3$, $y'' = 0$. So $\\kappa = \\frac{6}{8} = \\frac{3}{4}$."
+   },
+   "expr": {
+    "answer": "3/4",
+    "lhs": "\\kappa =",
+    "mistakes": [
+     {
+      "expr": "2/9",
+      "why": "That is the curvature at $(0, 2)$, the flattest place."
+     },
+     {
+      "expr": "1/3",
+      "why": "That would be a circle with the radius 3. The ellipse is bent more sharply here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-14",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the curvature at an inflection point of a graph $y = f(x)$ with a continuous second derivative?",
+   "options": [
+    "As large as possible",
+    "0",
+    "1",
+    "More information is needed, such as the slope"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a moment the curve is as good as straight.",
+    "options": [
+     "That is more often the case near a sharp top.",
+     "Right: at an inflection point $f'' = 0$. The bend changes from one side to the other.",
+     "There is nothing special about the number 1.",
+     "The top of the formula is $|f''| = 0$, so the slope does not matter."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-15",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You drive the same road twice, once slowly and once fast. What is the same both times, at a given point of the road?",
+   "options": [
+    "The velocity vector",
+    "The acceleration to the side",
+    "The derivative $\\mathbf{r}'(t)$",
+    "The unit tangent vector and the curvature"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Curvature is counted per meter of the way, not per second.",
+    "options": [
+     "Its direction is the same, but not its magnitude.",
+     "It is $v^2\\kappa$, so it grows with the square of the speed.",
+     "That is the velocity vector.",
+     "Right: both belong to the shape of the road."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-16",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about curvature are true? Select all that apply.",
+   "options": [
+    "A small circle has a larger curvature than a big one",
+    "A curve with a constant curvature is a circle or a line",
+    "A straight line has the curvature 0",
+    "The curvature is negative if the curve bends to the right"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Curvature says how sharp the bend is, not in which direction it goes.",
+    "options": [
+     "Right: $\\kappa = \\frac{1}{R}$.",
+     "In the plane yes, but a helix in space has a constant curvature too.",
+     "Right: its direction does not change.",
+     "By this definition $\\kappa = \\left|\\frac{d\\mathbf{T}}{ds}\\right|$ is never negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curvature-17",
+   "unit": "three-dimensions",
+   "topic": "curvature",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the three letters T, N and κ stand for?",
+   "why": {
+    "correct": "T and κ belong to the shape of the curve, not to how it is run."
+   },
+   "specific": {
+    "frame": "T is the unit tangent vector. It shows ___. N is perpendicular to T and points ___. The number κ tells how fast T turns ___.",
+    "slots": {
+     "a": {
+      "label": "T",
+      "options": [
+       "the direction of motion",
+       "the speed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T has the length 1, so it says nothing about the speed."
+      }
+     },
+     "b": {
+      "label": "N",
+      "options": [
+       "to the inside of the bend",
+       "to the outside of the bend"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T turns toward the inside, and N has the direction of this change."
+      }
+     },
+     "c": {
+      "label": "Per what?",
+      "options": [
+       "per unit of length",
+       "per second"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then it would depend on the speed."
+      }
+     }
+    },
+    "model": "T is the unit tangent vector. It shows the direction of motion. N is perpendicular to T and points to the inside of the bend. The number κ tells how fast T turns per unit of length."
+   }
+  }
+ ]
+}

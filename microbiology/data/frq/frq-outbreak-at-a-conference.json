@@ -1,0 +1,229 @@
+{
+ "id": "frq-outbreak-at-a-conference",
+ "type": "problem",
+ "title": "An outbreak at a conference",
+ "units": [
+  "infection-epidemiology"
+ ],
+ "topics": [
+  "epidemiology-measures",
+  "transmission",
+  "stages-of-infection",
+  "kochs-postulates"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The outbreak",
+  "invented": true,
+  "text": "Four hundred people attend a three-day conference. A lunch is served on day 1 at noon. Over the next days, 160 attendees report the same diarrheal illness. Investigators interview everyone and build the table below. The suspected pathogen has an incubation period of 6 to 50 hours, typically 24 hours.",
+  "table": {
+   "caption": "Illness by what people ate at the day 1 lunch (invented data for practice)",
+   "cols": [
+    "Dish",
+    "Ate it",
+    "Ill among them",
+    "Did not eat it",
+    "Ill among them"
+   ],
+   "rows": [
+    [
+     "Cold rice salad",
+     "200",
+     "130",
+     "200",
+     "30"
+    ],
+    [
+     "Soup",
+     "320",
+     "126",
+     "80",
+     "34"
+    ],
+    [
+     "Bread",
+     "360",
+     "144",
+     "40",
+     "16"
+    ],
+    [
+     "Melon",
+     "150",
+     "60",
+     "250",
+     "100"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the percent who fell ill among those who ate the cold rice salad and among those who did not. Show both.",
+   "rubric": [
+    {
+     "point": "130/200 = 65% among those who ate it.",
+     "accept": [
+      "65%",
+      "0.65"
+     ]
+    },
+    {
+     "point": "30/200 = 15% among those who did not.",
+     "accept": [
+      "15%",
+      "0.15"
+     ]
+    }
+   ],
+   "sample": "Among those who ate the rice salad, $\\frac{130}{200} = 65\\%$ fell ill. Among those who did not, $\\frac{30}{200} = 15\\%$ fell ill.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       130,
+       200
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         130,
+         400
+        ]
+       },
+       "why": "Divide by the 200 people who ate the dish, not by everyone at the conference."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Three other dishes are in the table. Explain, using numbers, why none of them is a better suspect than the rice salad.",
+   "rubric": [
+    {
+     "point": "For soup, bread and melon the percent ill is close in the two groups (for example melon: 40% against 40%).",
+     "accept": [
+      "the gaps are small",
+      "eaters and non-eaters fell ill at similar rates"
+     ]
+    },
+    {
+     "point": "The rice salad has by far the widest gap, 65% against 15%.",
+     "accept": [
+      "65 against 15 is the largest difference"
+     ]
+    }
+   ],
+   "sample": "Melon gives 60/150 = 40% and 100/250 = 40%, the same in both groups. Soup gives 39% against 43% and bread 40% against 40%, both close. Only the rice salad shows a wide gap, 65% against 15%, so it is the leading suspect."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Thirty people who did not eat the rice salad still fell ill. Give two explanations that fit the evidence, and say how you would tell them apart.",
+   "rubric": [
+    {
+     "point": "Some may have been infected later by another person or a shared surface.",
+     "accept": [
+      "person-to-person spread afterwards",
+      "secondary cases"
+     ]
+    },
+    {
+     "point": "The epidemic curve separates them: late cases about one incubation period after the first wave point to spread from person to person.",
+     "accept": [
+      "plot cases by day of onset",
+      "look at the shape of the curve"
+     ]
+    }
+   ],
+   "sample": "Some of the 30 could be secondary cases, infected by an ill attendee or a shared surface after the lunch. Others could have a different illness or have misremembered the dish. Plotting cases by the hour of onset separates them: a single peak within about one incubation period of the lunch is the food-borne wave, and a later group about one incubation period after that points to person-to-person spread."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The first case felt ill at 6 p.m. on day 1 and the last at 2 p.m. on day 3. Show that this fits the stated incubation period, using the lunch at noon on day 1 as the exposure.",
+   "rubric": [
+    {
+     "point": "First case: 6 hours after the lunch, which is the shortest stated incubation period.",
+     "accept": [
+      "6 h",
+      "matches the 6-hour minimum"
+     ]
+    },
+    {
+     "point": "Last case: 50 hours after the lunch, which is the longest stated period.",
+     "accept": [
+      "50 h",
+      "matches the 50-hour maximum"
+     ]
+    }
+   ],
+   "sample": "From noon on day 1 to 6 p.m. the same day is 6 hours, the shortest incubation period given. From noon on day 1 to 2 p.m. on day 3 is 50 hours, the longest. Every case therefore falls inside the stated range for a single exposure at that lunch.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       24,
+       24,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         24,
+         2
+        ]
+       },
+       "why": "Day 3 at 2 p.m. is two whole days plus two hours after noon on day 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The same bacterium is grown from several patients and from a sample of the leftover rice salad. A colleague says this proves the salad caused the illness by Koch’s postulates. Reply.",
+   "rubric": [
+    {
+     "point": "Finding the microbe in patients and in the food is strong supporting evidence, and it is not the whole of the postulates.",
+     "accept": [
+      "it supports the link",
+      "good evidence but not proof"
+     ]
+    },
+    {
+     "point": "The third postulate, giving a pure culture to a healthy host, is not done in people, so causation rests on the laboratory work together with the epidemiology.",
+     "accept": [
+      "you cannot deliberately infect people",
+      "the postulates cannot be completed here"
+     ]
+    }
+   ],
+   "sample": "Growing the same bacterium from patients and from the salad ties the two together and supports the first two postulates. The third, giving a pure culture to a healthy host and seeing the disease, cannot be done in people. The case for cause here rests on that laboratory match together with the epidemiology: a wide gap in illness between those who ate the dish and those who did not, and onsets that fit a single exposure at the lunch."
+  }
+ ],
+ "points": 10
+}

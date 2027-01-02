@@ -1,0 +1,72 @@
+{
+ "topic": "protein-interactions",
+ "hook": "A protein rarely works alone. Finding out which other proteins it holds, and which stretches of DNA it sits on, is often the step that turns a name on a list into a story.",
+ "prereq": [
+  {
+   "q": "What does an antibody do?",
+   "options": [
+    "It holds one particular protein",
+    "It cuts DNA at a site",
+    "It copies RNA into DNA"
+   ],
+   "correct": 0,
+   "why": "That is what makes it useful for pulling one protein out of thousands.",
+   "review": "gels-blots"
+  },
+  {
+   "q": "What brings a transcription factor to a gene, and what does the rest of it do?",
+   "options": [
+    "One part binds DNA, another recruits help",
+    "The whole protein binds DNA",
+    "The whole protein recruits help"
+   ],
+   "correct": 0,
+   "why": "The two-hybrid test splits a factor into exactly these two parts.",
+   "review": "transcription-factors"
+  }
+ ],
+ "figure": {
+  "figure": "protein-interactions-coip",
+  "caption": "What is on the beads at the end is the result."
+ },
+ "chain": [
+  {
+   "cause": "An antibody on beads holds the bait",
+   "effect": "the bait and its partners stay behind"
+  },
+  {
+   "cause": "Everything else is washed away",
+   "effect": "a western blot shows which partners came"
+  },
+  {
+   "cause": "In yeast, two halves of a factor are joined to two proteins",
+   "effect": "binding switches on a reporter gene"
+  },
+  {
+   "cause": "Proteins are held on their DNA before the pull-down",
+   "effect": "the DNA that comes down shows where the protein sat"
+  }
+ ],
+ "ideas": [
+  "<b>Co-IP:</b> pull the bait, ask who came. It shows company, not direct contact.",
+  "<b>Two-hybrid:</b> binding brings two halves of a factor together and turns on a reporter.",
+  "<b>ChIP:</b> pull the protein with its DNA. <b>Percent input</b> compares it with a sample taken before.",
+  "Controls: a bait that should not work, and cells that lack the protein or the gene.",
+  "A negative result may mean no binding, or a protein that folds badly in the test."
+ ],
+ "misconception": {
+  "wrong": "If two proteins come down together, they touch each other.",
+  "right": "They are in one complex. Another protein may hold both. For direct contact you need purified proteins."
+ },
+ "check": [
+  "cel-protein-interactions-1",
+  "cel-protein-interactions-2",
+  "cel-protein-interactions-3",
+  "cel-protein-interactions-6",
+  "cel-protein-interactions-7",
+  "cel-protein-interactions-10",
+  "cel-protein-interactions-11",
+  "cel-protein-interactions-16"
+ ],
+ "summary": "To find partners, pull one protein out with an antibody and see who comes, or let binding switch on a reporter in yeast. To find where a protein sits on DNA, hold it there, pull it down and read the DNA. In every case the controls decide what the result means: a bait that should fail, and cells without the protein."
+}

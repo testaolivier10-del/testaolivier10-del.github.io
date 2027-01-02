@@ -1,0 +1,72 @@
+{
+ "topic": "viscosity-poiseuille",
+ "hook": "Try to drink a thick milkshake through a thin straw. Then try a wide one. The wide straw is hardly twice as big, but the shake now comes with ease. Your arteries follow the same rule, and it is the steepest rule in this chapter: the fourth power.",
+ "prereq": [
+  {
+   "q": "A level pipe has the same width all along. What does the equation of Bernoulli say about the pressure of an ideal fluid in it?",
+   "options": [
+    "It is the same all along",
+    "It falls along the pipe",
+    "It rises along the pipe"
+   ],
+   "correct": 0,
+   "why": "Speed and height do not change.",
+   "review": "bernoulli"
+  },
+  {
+   "q": "A radius grows by a factor of 3. By what factor does the area of the circle grow?",
+   "options": [
+    "9",
+    "3",
+    "27"
+   ],
+   "correct": 0,
+   "why": "Areas go as the square.",
+   "review": "physics-scaling"
+  }
+ ],
+ "figure": {
+  "figure": "viscosity-poiseuille-profile",
+  "caption": "With viscosity, the wall holds back the layer next to it, and each layer holds back the next."
+ },
+ "chain": [
+  {
+   "cause": "Layers of a fluid slide past each other",
+   "effect": "they rub, and energy is lost as heat"
+  },
+  {
+   "cause": "Energy is lost all along the tube",
+   "effect": "a pressure difference is needed just to keep the flow going"
+  },
+  {
+   "cause": "The tube is wider",
+   "effect": "more fluid is far from the wall, and the flow grows with the fourth power of the radius"
+  },
+  {
+   "cause": "The flow gets fast or the fluid is thin",
+   "effect": "swirls form and the flow becomes turbulent"
+  }
+ ],
+ "ideas": [
+  "<b>Poiseuille's law:</b> $Q = \\frac{\\pi r^4\\Delta P}{8\\eta L}$, for laminar flow in a round tube.",
+  "<b>Flow resistance:</b> $R = \\frac{\\Delta P}{Q} = \\frac{8\\eta L}{\\pi r^4}$.",
+  "<b>Radius rules:</b> half the radius leaves one sixteenth of the flow.",
+  "<b>In a row,</b> resistances add. <b>Side by side,</b> flows add.",
+  "<b>Reynolds number:</b> $Re = \\frac{\\rho vd}{\\eta}$. Below about 2000 laminar, above about 3000 turbulent."
+ ],
+ "misconception": {
+  "wrong": "An artery that has lost 20% of its radius has lost 20% of its flow.",
+  "right": "At the same pressure difference it has lost 59%. The flow goes as the fourth power of the radius: 0.80⁴ = 0.41."
+ },
+ "check": [
+  "cph-viscosity-poiseuille-1",
+  "cph-viscosity-poiseuille-2",
+  "cph-viscosity-poiseuille-3",
+  "cph-viscosity-poiseuille-5",
+  "cph-viscosity-poiseuille-6",
+  "cph-viscosity-poiseuille-7",
+  "cph-viscosity-poiseuille-9",
+  "cph-viscosity-poiseuille-13"
+ ],
+ "summary": "Real fluids rub inside, so they need a pressure difference to keep moving. In smooth flow the flow rate is πr⁴ΔP/(8ηL), and the radius counts most by far. If the Reynolds number is too high, the flow turns turbulent and takes more pressure."
+}

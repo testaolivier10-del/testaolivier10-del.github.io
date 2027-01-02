@@ -1,0 +1,72 @@
+{
+ "topic": "biological-redox",
+ "hook": "You breathe in oxygen for one reason above all: it pulls on electrons harder than nearly anything else in your cells. Food gives electrons up, oxygen takes them, and the drop between the two runs your life.",
+ "prereq": [
+  {
+   "q": "Which vitamin-based coenzyme takes up electrons as a hydride?",
+   "options": [
+    "NAD<sup>+</sup>",
+    "Biotin",
+    "Coenzyme A"
+   ],
+   "correct": 0,
+   "why": "It is made from niacin.",
+   "review": "enzyme-vitamins"
+  },
+  {
+   "q": "What is Δ<i>G</i> when <i>Q</i> equals <i>K</i>′<sub>eq</sub>?",
+   "options": [
+    "Zero",
+    "Δ<i>G</i>°′",
+    "A large negative number"
+   ],
+   "correct": 0,
+   "why": "That is equilibrium.",
+   "review": "actual-free-energy"
+  }
+ ],
+ "figure": {
+  "figure": "biological-redox-tower",
+  "caption": "The further electrons fall on this scale, the more free energy they release."
+ },
+ "chain": [
+  {
+   "cause": "Food molecules give up electrons",
+   "effect": "NAD<sup>+</sup> and FAD take them up"
+  },
+  {
+   "cause": "NADH has a low reduction potential",
+   "effect": "it passes electrons to couples with a higher one"
+  },
+  {
+   "cause": "Electrons move toward a higher potential",
+   "effect": "$\\Delta G^{\\circ\\prime} = -nF\\Delta E^{\\circ\\prime}$ is negative"
+  },
+  {
+   "cause": "Oxygen has a very high potential",
+   "effect": "the whole fall from NADH releases 219 kJ/mol in the standard state"
+  }
+ ],
+ "ideas": [
+  "Oxidation is loss of electrons, reduction is gain. They happen together.",
+  "<b><i>E</i>°′</b> says how strongly a couple pulls on electrons. They move from the lower to the higher value.",
+  "Δ<i>E</i>°′ = acceptor − donor, straight from the table. Do not change any sign first.",
+  "<b>$\\Delta G^{\\circ\\prime} = -nF\\Delta E^{\\circ\\prime}$</b> with <i>F</i> = 96.5 kJ per V per mol. For NADH, <i>n</i> = 2.",
+  "With real concentrations: $E = E^{\\circ\\prime} + \\frac{RT}{nF} \\ln \\frac{[ox]}{[red]}$, and $\\Delta G = -nF\\Delta E$."
+ ],
+ "misconception": {
+  "wrong": "For the couple that is oxidized, turn its potential around, and multiply it by the number of molecules.",
+  "right": "Take both potentials as they stand in the table and subtract: acceptor minus donor. Potentials are not multiplied. The number of electrons enters once, through <i>n</i>."
+ },
+ "check": [
+  "bch-biological-redox-1",
+  "bch-biological-redox-2",
+  "bch-biological-redox-3",
+  "bch-biological-redox-4",
+  "bch-biological-redox-7",
+  "bch-biological-redox-8",
+  "bch-biological-redox-9",
+  "bch-biological-redox-17"
+ ],
+ "summary": "Electrons move from couples with a low reduction potential to couples with a high one, and the free energy released is $nF$ times the gap. NAD<sup>+</sup> and FAD collect electrons from food. The actual potential also depends on the ratio of oxidized to reduced form, which is how a cell keeps NAD<sup>+</sup> ready to take electrons and NADPH ready to give them."
+}

@@ -1,0 +1,232 @@
+{
+ "id": "frq-motor-ankle-reflex-clock",
+ "type": "problem",
+ "points": 9,
+ "title": "An ankle reflex that comes late",
+ "units": [
+  "motor-autonomic-control"
+ ],
+ "topics": [
+  "spinal-reflexes",
+  "voluntary-movement"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Nora’s ankle reflex",
+  "invented": true,
+  "text": "Nora has had diabetes for many years, and her feet feel numb. A tap on the tendon behind the ankle stretches the calf muscle. The time until the muscle is excited is measured. The nerve path from calf to spinal cord is 0.78 m each way. The motor axons of her leg are tested separately and conduct as expected.",
+  "table": {
+   "caption": "Steps of the reflex (invented data for practice)",
+   "cols": [
+    "Step",
+    "Expected value"
+   ],
+   "rows": [
+    [
+     "Spindle begins to fire",
+     "2.0 ms"
+    ],
+    [
+     "Sensory axon",
+     "65 m/s"
+    ],
+    [
+     "Synapse in the cord",
+     "1.0 ms"
+    ],
+    [
+     "Motor axon",
+     "52 m/s"
+    ],
+    [
+     "Motor axon to muscle fiber",
+     "1.0 ms"
+    ],
+    [
+     "Nora’s measured total",
+     "43.0 ms"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How long should the reflex take in a person with the expected values?",
+   "rubric": [
+    {
+     "point": "In: 0.78/65 = 12.0 ms. Out: 0.78/52 = 15.0 ms.",
+     "accept": [
+      "both travel times"
+     ]
+    },
+    {
+     "point": "Total: 2.0 + 12.0 + 1.0 + 15.0 + 1.0 = 31.0 ms.",
+     "accept": [
+      "31 ms"
+     ]
+    }
+   ],
+   "sample": "The signal needs 0.78 m ÷ 65 m/s = 12.0 ms on the way in and 0.78 m ÷ 52 m/s = 15.0 ms on the way out. With the sensor, the synapse and the step to the muscle, the sum is 2.0 + 12.0 + 1.0 + 15.0 + 1.0 = 31.0 ms.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       2,
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.78,
+           65
+          ]
+         }
+        ]
+       },
+       1,
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.78,
+           52
+          ]
+         }
+        ]
+       },
+       1
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 27,
+       "why": "Add the sensor, the synapse and the step to the muscle: 4.0 ms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use the test of her motor axons to find where the delay lies. Then find the speed in that part.",
+   "rubric": [
+    {
+     "point": "The motor axons are fine, so the extra 43.0 − 31.0 = 12.0 ms lie in the sensory axons.",
+     "accept": [
+      "the way in is slow"
+     ]
+    },
+    {
+     "point": "They take 12.0 + 12.0 = 24.0 ms, so the speed is 0.78/0.0240 = 32.5 m/s.",
+     "accept": [
+      "about 33 m/s"
+     ]
+    }
+   ],
+   "sample": "The delay is 43.0 − 31.0 = 12.0 ms. The motor axons conduct as expected, so the sensory axons are the likely place. They take 12.0 + 12.0 = 24.0 ms. The speed is 0.78 m ÷ 0.0240 s = 32.5 m/s, half of the expected value.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.78,
+       {
+        "fn": "div",
+        "args": [
+         24,
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 65,
+       "why": "That is the expected speed. Her sensory axons take 24.0 ms."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         0.78,
+         0.012
+        ]
+       },
+       "why": "12.0 ms is the extra time. Add it to the expected 12.0 ms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Nora stands steadily with open eyes. When she closes them, she sways. Explain.",
+   "rubric": [
+    {
+     "point": "Proprioception from the legs is poor, because its axons are damaged.",
+     "accept": [
+      "signals from spindles and joints arrive late or not at all"
+     ]
+    },
+    {
+     "point": "With open eyes, vision makes up for it. With closed eyes this help is gone.",
+     "accept": [
+      "the eyes replace the missing sense"
+     ]
+    }
+   ],
+   "sample": "To stand still, the brain needs to know how the legs are placed. This news comes from proprioceptors, from the vestibular system and from the eyes. The axons of the proprioceptors are damaged. While her eyes are open, vision makes up for this. With closed eyes the vestibular system alone is not enough, and she sways."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Years later a blocked artery damages the motor cortex on the left side of Nora’s brain. Which leg becomes weak? How would you expect muscle tone and tendon reflexes to change over the weeks in a person with healthy sensory axons, and why may Nora differ?",
+   "rubric": [
+    {
+     "point": "The right leg, because the corticospinal tract crosses in the medulla.",
+     "accept": [
+      "opposite side"
+     ]
+    },
+    {
+     "point": "In others: stiff muscles and brisk reflexes, because the cord has lost control from the brain.",
+     "accept": [
+      "upper motor neuron signs"
+     ]
+    },
+    {
+     "point": "In Nora the reflex still depends on her damaged sensory axons, so it may stay weak.",
+     "accept": [
+      "the arc itself is damaged"
+     ]
+    }
+   ],
+   "sample": "The right leg becomes weak, because most axons of the corticospinal tract cross in the medulla. Damage to upper motor neurons usually brings stiffness and brisk reflexes after some weeks, since the arc in the cord has lost its control from above. In Nora the way into the cord is damaged. The motor neurons get a weak signal from the spindles, so her ankle reflex may stay weak in spite of the stroke."
+  }
+ ]
+}

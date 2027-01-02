@@ -1,0 +1,71 @@
+{
+ "topic": "cell-potential-free-energy",
+ "hook": "A voltmeter costs ten dollars and takes one second to read. From that one number you can get a free energy change and an equilibrium constant that no one could measure by looking for leftover reactants.",
+ "prereq": [
+  {
+   "q": "If Δ<i>G</i>° is negative, what is true of <i>K</i>?",
+   "options": [
+    "<i>K</i> is above 1",
+    "<i>K</i> is below 1",
+    "<i>K</i> is negative"
+   ],
+   "correct": 0,
+   "why": "Products are favored at equilibrium.",
+   "review": "free-energy-equilibrium"
+  },
+  {
+   "q": "Which half-reaction runs at the cathode?",
+   "options": [
+    "The one with the higher <i>E</i>°",
+    "The one with the lower <i>E</i>°",
+    "The one with more electrons"
+   ],
+   "correct": 0,
+   "why": "It is the reduction.",
+   "review": "standard-potentials"
+  }
+ ],
+ "figure": {
+  "figure": "cell-potential-free-energy-k",
+  "caption": "Small voltages mean huge equilibrium constants. The scale on the left counts powers of ten."
+ },
+ "chain": [
+  {
+   "cause": "Each coulomb delivers <i>E</i> joules",
+   "effect": "<i>n</i> moles of electrons deliver <i>nFE</i> joules"
+  },
+  {
+   "cause": "That work comes out of the free energy",
+   "effect": "Δ<i>G</i>° = −<i>nFE</i>°"
+  },
+  {
+   "cause": "Δ<i>G</i>° is also −<i>R</i><i>T</i> ln <i>K</i>",
+   "effect": "a voltage gives you <i>K</i>"
+  },
+  {
+   "cause": "The link between them is an exponent",
+   "effect": "a few tenths of a volt make <i>K</i> enormous"
+  }
+ ],
+ "ideas": [
+  "Δ<i>G</i>° = −<i>nF</i><i>E</i>°, with <i>F</i> = 96,485 C/mol. The answer is in joules.",
+  "ln <i>K</i> = <i>nFE</i>°/<i>R</i><i>T</i>. At 25 °C: log <i>K</i> = <i>nE</i>°/0.0592.",
+  "<i>n</i> is the number of electrons in the balanced equation, before they cancel.",
+  "To combine two half-reactions into a third half-reaction, add Δ<i>G</i>° values and divide by the new <i>n</i>."
+ ],
+ "misconception": {
+  "wrong": "A larger voltage always means a more negative Δ<i>G</i>°.",
+  "right": "Δ<i>G</i>° is <i>n</i> times the voltage (times −<i>F</i>). A cell with a lower voltage and more electrons can release more energy for the equation as written."
+ },
+ "check": [
+  "gch-cell-potential-free-energy-1",
+  "gch-cell-potential-free-energy-2",
+  "gch-cell-potential-free-energy-3",
+  "gch-cell-potential-free-energy-5",
+  "gch-cell-potential-free-energy-6",
+  "gch-cell-potential-free-energy-9",
+  "gch-cell-potential-free-energy-12",
+  "gch-cell-potential-free-energy-14"
+ ],
+ "summary": "Voltage, free energy and equilibrium constant are three ways to say the same thing. Δ<i>G</i>° = −<i>nFE</i>° and ln <i>K</i> = <i>nFE</i>°/<i>R</i><i>T</i>. A few tenths of a volt already mean a reaction that goes nearly to completion."
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector functions and plane… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Parametric equations give x and y as functions of t . Vectors put the two numbers into one object.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/vector-functions-plane.html">
+<meta property="og:title" content="Vector functions and plane… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Parametric equations give x and y as functions of t . Vectors put the two numbers into one object.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/vector-functions-plane.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/vector-functions-plane.html#reading",
+      "name": "Vector functions and plane motion",
+      "url": "https://levlprep.com/collegecalculus/notes/vector-functions-plane.html",
+      "description": "Parametric equations give x and y as functions of t . Vectors put the two numbers into one object.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "vector functions and plane motion explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Conic sections and plane vectors",
+          "item": "https://levlprep.com/collegecalculus/chapters/conics-vectors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Vector functions and plane motion: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/vector-functions-plane.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="vector-functions-plane" data-unit="conics-vectors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/conics-vectors.html">Conic sections and plane vectors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Vector functions and plane motion: notes</span></nav>
+<p class="issue">Chapter 20 <i></i> Topic 20.5</p>
+<h1 class="deck bk-title" id="r3Title">Vector functions <span>and plane motion</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=vector-functions-plane">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/vector-functions-plane.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="vector-functions-plane">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 20 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/parametric-polar.html"><span class="bk-toc-n">19</span>Parametric and polar curves</a>
+    <a class="bk-toc-chap" href="../chapters/conics-vectors.html"><span class="bk-toc-chap-n">20</span><span><b>Conic sections and plane vectors</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="conics-vectors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parabolas"><a href="parabolas.html"><span class="bk-toc-n">20.1</span>Parabolas</a></li><li data-toc-t="ellipses-hyperbolas"><a href="ellipses-hyperbolas.html"><span class="bk-toc-n">20.2</span>Ellipses and hyperbolas</a></li><li data-toc-t="polar-conics"><a href="polar-conics.html"><span class="bk-toc-n">20.3</span>Conics in polar coordinates</a></li><li data-toc-t="plane-vectors"><a href="plane-vectors.html"><span class="bk-toc-n">20.4</span>Vectors in the plane</a></li><li class="current" data-toc-t="vector-functions-plane"><a href="#main" aria-current="page"><span class="bk-toc-n">20.5</span>Vector functions and plane motion</a><div class="bk-toc-onpage"><p>On this page</p><a href="#vector-functions">Vector functions</a><a href="#the-derivative-is-an-arrow-along">The derivative is an arrow along the path</a><a href="#constant-speed-but-accelerated">Constant speed, but accelerated</a><a href="#integrals-and-the-way-back">Integrals, and the way back</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/three-dimensions.html"><span class="bk-toc-n">21</span>Into three dimensions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p><a class="gl" href="../notes/parametric-curves.html" data-c="parametric-equations">Parametric equations</a> give <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> as functions of <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. <a class="gl" href="../notes/plane-vectors.html" data-c="vector-quantity">Vectors</a> put the two numbers into one object. Combine both ideas, and you have the language in which physicists describe motion.</p>
+
+<h2 id="vector-functions">Vector functions</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="vector-function">vector function</span></b> gives a vector for each value of <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>,</mo><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi mathvariant="bold">i</mi><mo>+</mo><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi mathvariant="bold">j</mi></mrow><annotation encoding="application/x-tex">\mathbf{r}(t) = \left\langle x(t), y(t) \right\rangle  = x(t)\,\mathbf{i} + y(t)\,\mathbf{j}</annotation></semantics></math></p>
+<p>Draw <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{r}(t)</annotation></semantics></math> as an arrow from the origin. Then its tip is at the point <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>,</mo><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x(t), y(t))</annotation></semantics></math>, and when <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> runs, the tip draws a curve. In motion problems <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{r}(t)</annotation></semantics></math> is called the <b><span class="gl" tabindex="0" data-c="position-vector">position vector</span></b>. The curve is the same as the one from the parametric equations. What is new is that you can now calculate with arrows.</p>
+
+<h2 id="the-derivative-is-an-arrow-along">The derivative is an arrow along the path</h2>
+<p>Take the positions at <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> and at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">t + h</annotation></semantics></math>. The difference <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{r}(t + h) - \mathbf{r}(t)</annotation></semantics></math> is the arrow from the first point to the second. Divide it by <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>, and let <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> go to 0. In the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> the arrow lies along the tangent. This limit is the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> <math class="ccl-m"><semantics><mrow><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{r}'(t)</annotation></semantics></math>.</p>
+<figure id="fig-derivative"  class="ccl-figure"><div class="ccl-figimg" data-fig="vector-functions-plane-derivative"><img src="../figures/vector-functions-plane-derivative.svg" alt="Two green arrows from the origin lead to two points of a curve, at the times t and t plus h. A gray arrow connects the two points. The orange velocity arrow at the first point lies along the tangent." width="640" height="483" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The gray arrow becomes shorter and shorter. Divided by h, it approaches the orange velocity. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Limits work in each component, and so do derivatives:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>,</mo><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}'(t) = \left\langle x'(t), y'(t) \right\rangle</annotation></semantics></math></p>
+<p>If <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> is the time, <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{v}(t) = \mathbf{r}'(t)</annotation></semantics></math> is the <b><span class="gl" tabindex="0" data-c="velocity-vector">velocity vector</span></b>. Its direction is the direction of motion. Its <a class="gl" href="../notes/plane-vectors.html" data-c="vector-magnitude">magnitude</a> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">v</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{v}|</annotation></semantics></math> is the speed, the same root that you used for the <a class="gl" href="../notes/arc-length.html" data-c="arc-length-graph">length of a curve</a>. The <b><span class="gl" tabindex="0" data-c="acceleration-vector">acceleration vector</span></b> is <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="bold">v</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t)</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: velocity, speed and tangent.</b> A point moves with <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>,</mo><mn>4</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}(t) = \left\langle t^2 + 1, 4t - t^2 \right\rangle</annotation></semantics></math>. Study it at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>.</p>
+<p><b>1. Position:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}(1) = \left\langle 2, 3 \right\rangle</annotation></semantics></math>.</p>
+<p><b>2. Velocity:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mi>t</mi><mo>,</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v}(t) = \left\langle 2t, 4 - 2t \right\rangle</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v}(1) = \left\langle 2, 2 \right\rangle</annotation></semantics></math>. The point moves to the upper right.</p>
+<p><b>3. Speed:</b> <math class="ccl-m"><semantics><mrow><msqrt><mrow><mn>4</mn><mo>+</mo><mn>4</mn></mrow></msqrt><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>2.8</mn></mrow><annotation encoding="application/x-tex">\sqrt{4 + 4} = 2\sqrt{2} \approx 2.8</annotation></semantics></math>.</p>
+<p><b>4. <a class="gl" href="../notes/higher-derivatives.html" data-c="acceleration">Acceleration</a>:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle 2, -2 \right\rangle</annotation></semantics></math> at all times.</p>
+<p><b>5. <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">Tangent line</a>:</b> start at the point and follow the velocity: <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>+</mo><mi>s</mi><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 2, 3 \right\rangle  + s\left\langle 2, 2 \right\rangle</annotation></semantics></math>, where <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math> is any number.</p>
+</div>
+
+<h2 id="constant-speed-but-accelerated">Constant speed, but accelerated</h2>
+<p>For motion on a circle, <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>R</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>ω</mi><mi>t</mi><mo>,</mo><mi>R</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>ω</mi><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r} = \left\langle R\cos\omega t, R\sin\omega t \right\rangle</annotation></semantics></math>, the speed is <math class="ccl-m"><semantics><mrow><mi>R</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">R\omega</annotation></semantics></math>, a constant. But the velocity keeps turning, so the acceleration is not zero. <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiate</a> twice: <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>ω</mi><mn>2</mn></msup><mi mathvariant="bold">r</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} = -\omega^2\mathbf{r}</annotation></semantics></math>. It points to the center, and its magnitude is <math class="ccl-m"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">\omega^2 R</annotation></semantics></math>, which is the speed squared divided by <math class="ccl-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math>. This is what you feel in a car in a curve, although the speedometer does not move.</p>
+<p>In general, the acceleration does two jobs. One part of it lies along the path and changes the speed. The other part points to the inside of the bend and changes the direction.</p>
+
+<h2 id="integrals-and-the-way-back">Integrals, and the way back</h2>
+<p>Integrals also work component by component. If you know the acceleration, the starting velocity and the starting position, you can find the whole motion. Each integration gives a constant vector, one constant for each component.</p>
+<p>The most important case is a throw. If you leave out the resistance of the air, the only acceleration is that of gravity, <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>g</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle 0, -g \right\rangle</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>g</mi><mo>≈</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">g \approx 9.8</annotation></semantics></math> m/s² or 32 ft/s². Start at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, h)</annotation></semantics></math> with the speed <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> and the angle <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> above the horizontal. Integrate twice:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>v</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>v</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mi>g</mi><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v}(t) = \left\langle v\cos\theta, v\sin\theta - gt \right\rangle</annotation></semantics></math></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo stretchy="false">(</mo><mi>v</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>t</mi><mo>,</mo><mspace width="0.25em"></mspace><mi>h</mi><mo>+</mo><mo stretchy="false">(</mo><mi>v</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>t</mi><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}(t) = \left\langle (v\cos\theta)t,\ h + (v\sin\theta)t - \tfrac{1}{2}gt^2 \right\rangle</annotation></semantics></math></p>
+<figure id="fig-throw"  class="ccl-figure"><div class="ccl-figimg" data-fig="vector-functions-plane-throw"><img src="../figures/vector-functions-plane-throw.svg" alt="A parabola that starts at the origin, rises to its top halfway along and comes down to the ground again. At four points the velocity is drawn. Its horizontal part is the same each time, its vertical part gets smaller, is 0 at the top and then points down." width="640" height="426" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Sideways the motion is steady. Up and down it is free fall. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a stone from a cliff.</b> From a cliff 20 m above the sea a stone is thrown with 15 m/s at <math class="ccl-m"><semantics><mrow><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">30^\circ</annotation></semantics></math> above the horizontal. Where does it hit the water?</p>
+<p><b>1. Components:</b> <math class="ccl-m"><semantics><mrow><mn>15</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>≈</mo><mn>12.99</mn></mrow><annotation encoding="application/x-tex">15\cos 30^\circ \approx 12.99</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>15</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>7.5</mn></mrow><annotation encoding="application/x-tex">15\sin 30^\circ = 7.5</annotation></semantics></math>.</p>
+<p><b>2. Height:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>20</mn><mo>+</mo><mn>7.5</mn><mi>t</mi><mo>−</mo><mn>4.9</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 20 + 7.5t - 4.9t^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>.</p>
+<p><b>3. Time:</b> <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>7.5</mn><mo>+</mo><msqrt><mrow><mn>56.25</mn><mo>+</mo><mn>392</mn></mrow></msqrt></mrow><mn>9.8</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{7.5 + \sqrt{56.25 + 392}}{9.8}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mfrac><mn>28.67</mn><mn>9.8</mn></mfrac></mrow><annotation encoding="application/x-tex">\approx \frac{28.67}{9.8}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>2.93</mn></mrow><annotation encoding="application/x-tex">\approx 2.93</annotation></semantics></math> s. The other solution is negative.</p>
+<p><b>4. Distance:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≈</mo><mn>12.99</mn><mo>⋅</mo><mn>2.93</mn><mo>≈</mo><mn>38.0</mn></mrow><annotation encoding="application/x-tex">x \approx 12.99 \cdot 2.93 \approx 38.0</annotation></semantics></math> m.</p>
+<p><b>5. Speed at the water:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo>≈</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>12.99</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>21.17</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v} \approx \left\langle 12.99, -21.17 \right\rangle</annotation></semantics></math>, so about 24.8 m/s.</p>
+</div>
+<p>The plan is always the same. Use the vertical component to find the time. Use the time to find the horizontal distance.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Speed or velocity?</b> The velocity is a vector, the speed is a number.</li>
+<li><b>One constant for both components.</b> Each needs its own.</li>
+<li><b>Using the whole speed sideways.</b> Split it with cosine and sine first.</li>
+<li><b>Speed 0 at the top.</b> Only the vertical part is 0 there.</li>
+<li><b>Differentiating the magnitude.</b> The derivative of <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">r</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{r}|</annotation></semantics></math> is not <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{r}'|</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:vector-functions-plane">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="plane-vectors.html"><span>&larr; Previous topic</span><b>Vectors in the plane</b></a><a class="tb-chapter-link next" href="space-vectors.html"><span>Next topic &rarr;</span><b>Points and vectors in space</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/vector-functions-plane.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:vector-functions-plane">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

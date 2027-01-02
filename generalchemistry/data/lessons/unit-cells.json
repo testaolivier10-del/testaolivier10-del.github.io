@@ -1,0 +1,72 @@
+{
+ "topic": "unit-cells",
+ "hook": "A grocer who stacks oranges and a crystal of gold solve the same problem: how to fill space with round things. From the size of one tiny box you can work out the density of the whole ring on your finger.",
+ "prereq": [
+  {
+   "q": "What is density?",
+   "options": [
+    "Mass divided by volume",
+    "Volume divided by mass",
+    "Mass times volume"
+   ],
+   "correct": 0,
+   "why": "g/cm³ says it.",
+   "review": "density-temperature"
+  },
+  {
+   "q": "What repeats in a crystalline solid?",
+   "options": [
+    "The arrangement of its particles",
+    "The color of its faces",
+    "Its melting point"
+   ],
+   "correct": 0,
+   "why": "The pattern is the same everywhere.",
+   "review": "types-of-solids"
+  }
+ ],
+ "figure": {
+  "figure": "unit-cells-cubic",
+  "caption": "Count shares, not balls: a corner is worth 1/8, a face 1/2, the center 1."
+ },
+ "chain": [
+  {
+   "cause": "X-rays give the type and the edge of the cell",
+   "effect": "you know its volume"
+  },
+  {
+   "cause": "You count the shares of atoms in the cell",
+   "effect": "you know its mass"
+  },
+  {
+   "cause": "Mass divided by volume",
+   "effect": "the density of the cell, and of the whole crystal"
+  },
+  {
+   "cause": "Atoms touch along one line in the cell",
+   "effect": "geometry gives their radius"
+  }
+ ],
+ "ideas": [
+  "Atoms in the cell: simple cubic 1, body-centered 2, face-centered 4.",
+  "Touching: <i>a</i> = 2<i>r</i>, <i>a</i>√3 = 4<i>r</i>, <i>a</i>√2 = 4<i>r</i>.",
+  "Density = (atoms × molar mass) ÷ (Avogadro's number × <i>a</i>³). Edge in cm.",
+  "1 pm = 10<sup>−10</sup> cm.",
+  "Neighbors: 6, 8, 12. Space filled: 52%, 68%, 74%."
+ ],
+ "misconception": {
+  "wrong": "A face-centered cell holds 14 atoms, because 14 are drawn.",
+  "right": "Most of them are shared with other cells. 8 × 1/8 + 6 × 1/2 = 4."
+ },
+ "check": [
+  "gch-unit-cells-1",
+  "gch-unit-cells-2",
+  "gch-unit-cells-3",
+  "gch-unit-cells-4",
+  "gch-unit-cells-5",
+  "gch-unit-cells-6",
+  "gch-unit-cells-12",
+  "gch-unit-cells-16"
+ ],
+ "summary": "A unit cell is the repeating box of a crystal. Count the shares of the atoms in it to get its mass, cube the edge to get its volume, and divide to get the density. The line along which atoms touch links the edge to the radius."
+}

@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "what-sociology-is-s1": {
+   "kind": "quantitative",
+   "title": "Marrying later",
+   "text": "The Census Bureau reports the median age at first marriage. The median is the middle value: half of those who marry for the first time are younger, and half are older.",
+   "source": "U.S. Census Bureau, Families and Living Arrangements, release of December 2, 2025",
+   "table": {
+    "caption": "Median age at first marriage, United States (years)",
+    "cols": [
+     "Year",
+     "Men",
+     "Women"
+    ],
+    "rows": [
+     [
+      "1975",
+      "23.5",
+      "21.1"
+     ],
+     [
+      "2025",
+      "30.8",
+      "28.4"
+     ]
+    ]
+   }
+  },
+  "what-sociology-is-s2": {
+   "kind": "quantitative",
+   "title": "Two dining halls",
+   "text": "A college opens two dining halls with the same menu and prices. First-year students are assigned to one of them at random. After eight weeks, an office asks how many new people each student eats with.",
+   "invented": true,
+   "table": {
+    "caption": "Eating with new people (invented data for practice)",
+    "cols": [
+     "Hall",
+     "Seating",
+     "Students asked",
+     "Ate with 5 or more new people a week"
+    ],
+    "rows": [
+     [
+      "Alder",
+      "Tables for ten",
+      "240",
+      "156"
+     ],
+     [
+      "Birch",
+      "Tables for two",
+      "260",
+      "78"
+     ]
+    ]
+   }
+  },
+  "what-sociology-is-s3": {
+   "kind": "text",
+   "title": "A column in a student paper",
+   "text": "Read the column. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "\"Every fall the same thing happens. The bus from the east side is full by 7:10, and the students who live there reach their 8:00 class late. My roommate says they are lazy. I looked it up: there is one bus an hour, and the east side has the cheapest rent in town. Students with the least money live where the bus is worst. Kai, who lives there, is never late. He gets up at 5:30 and walks.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-what-sociology-is-1",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does sociology study?",
+   "options": [
+    "How the brain produces thoughts, dreams and memories",
+    "How people live in groups and how groups shape them",
+    "How a good society ought to be run",
+    "How one person can win friends and influence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sociologist looks at relations between people, from a pair of friends to a whole country.",
+    "options": [
+     "That is work for psychology and brain science.",
+     "Right: the subject is the group and its effects on the people in it.",
+     "Research can inform that debate, but what ought to be is a question of values.",
+     "That is self help. Sociology asks about patterns across many people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-2",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many years did the median age for women rise from 1975 to 2025?",
+   "stimulus": "what-sociology-is-s1",
+   "why": {
+    "correct": "$28.4 - 21.1 = 7.3$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      28.4,
+      21.1
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28.4,
+        23.5
+       ]
+      },
+      "why": "You started from the men in 1975. Stay in the column for women."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-3",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1975, how many years older was the median first-time groom than the median first-time bride?",
+   "stimulus": "what-sociology-is-s1",
+   "why": {
+    "correct": "$23.5 - 21.1 = 2.4$ years. In 2025 the gap is $30.8 - 28.4 = 2.4$ years as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      23.5,
+      21.1
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30.8,
+        21.1
+       ]
+      },
+      "why": "You compared men in 2025 with women in 1975. Stay in one row."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28.4,
+        21.1
+       ]
+      },
+      "why": "That is the change for women over time. Compare men and women in the same year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-4",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both ages rose by about seven years. What makes this a social pattern?",
+   "stimulus": "what-sociology-is-s1",
+   "options": [
+    "A law told couples to wait about seven more years",
+    "Each couple in 2025 married at about age 30, which is new",
+    "Millions of separate decisions moved in one direction",
+    "People in 2025 think harder than people did in 1975"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A pattern is a fact about a group. It leaves room for every kind of individual.",
+    "options": [
+     "No such law exists. The shift came without an order.",
+     "A median is a middle. Many couples were much younger or much older.",
+     "Right: each couple decided for itself, yet the middle of the whole group shifted.",
+     "The table shows ages. It says nothing about how hard anyone thought."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-5",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman married for the first time at 22 in 2025. What does the table let you say about her?",
+   "stimulus": "what-sociology-is-s1",
+   "options": [
+    "She will regret marrying before she was ready to do so",
+    "She married younger than most first-time brides that year",
+    "She probably grew up in a traditional family",
+    "Her marriage shows that the median is wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A group figure can place a person in the group. It cannot explain or predict that person.",
+    "options": [
+     "A median says nothing about how a marriage will turn out.",
+     "Right: the middle age was 28.4, so 22 lies in the younger half.",
+     "The table has no information about families of origin.",
+     "Half of the brides are below a median by definition."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-6",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the Alder students ate with five or more new people a week?",
+   "stimulus": "what-sociology-is-s2",
+   "why": {
+    "correct": "$\\frac{156}{240} = 0.65 = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      156,
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        156,
+        500
+       ]
+      },
+      "why": "You divided by the students of both halls. Use only the 240 from Alder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-7",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between the two halls, in percentage points?",
+   "stimulus": "what-sociology-is-s2",
+   "why": {
+    "correct": "Alder has 65%. Birch has $\\frac{78}{260} = 30\\%$. The difference is 35 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        156,
+        240
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        78,
+        260
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        156,
+        78
+       ]
+      },
+      "why": "You subtracted the counts. The halls have different numbers of students, so compare percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-8",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best sociological reading of the result?",
+   "stimulus": "what-sociology-is-s2",
+   "options": [
+    "Outgoing students chose the hall with the large tables",
+    "Students in Birch disliked one another",
+    "The setting made meeting people easier in one hall",
+    "Table size decides who will become friends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Structure here is as plain as furniture. It opens some choices and closes others, and people still choose.",
+    "options": [
+     "Students did not choose. They were assigned at random.",
+     "Nobody was asked about liking. Small tables alone could give this result.",
+     "Right: students were assigned at random, so the clearest difference is the arrangement around them.",
+     "It changes the chances. In Birch, 30% still ate with many new people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-9",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dana, in Birch, eats alone and says, \"I am just not a social person.\" What would a sociologist add?",
+   "stimulus": "what-sociology-is-s2",
+   "options": [
+    "Dana is wrong about having a quiet nature",
+    "In Alder, the same Dana might eat with more people",
+    "Dana should be moved to another dining hall at once",
+    "Dana proves that Birch students are unfriendly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We tend to explain our lives by our character. Sociology asks what the arrangement adds.",
+    "options": [
+     "Dana may well be quiet. The point is that the setting matters too.",
+     "Right: the setting changes how likely company is, so part of the story lies outside the person.",
+     "That is advice. The question asks what a sociologist would notice.",
+     "One person cannot stand for a group of 260."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-10",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of the column describes social structure?",
+   "stimulus": "what-sociology-is-s3",
+   "options": [
+    "One bus an hour serves the cheapest area",
+    "The roommate thinks that the students are lazy",
+    "Kai gets up at 5:30 and walks to class",
+    "The writer looked something up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for what stays in place whichever person you put there.",
+    "options": [
+     "Right: routes and rents are lasting arrangements that shape who can arrive on time.",
+     "That is an opinion about their character.",
+     "That is what one person chooses to do within the arrangement.",
+     "That is how the writer learned about it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-11",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does Kai show that the bus schedule does not matter?",
+   "stimulus": "what-sociology-is-s3",
+   "options": [
+    "Yes, since anyone could simply do as he does each morning",
+    "Yes, since one exception ends a social pattern",
+    "No, since he is probably not telling the truth",
+    "No, he arrives on time at a cost that others do not pay"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An exception tells you what it takes to beat the pattern. That is often useful to know.",
+    "options": [
+     "Someone with a night job, a child or a bad knee may not be able to.",
+     "Patterns are about most people. Exceptions fit inside them.",
+     "The column gives no reason to doubt him.",
+     "Right: he has to start at 5:30 and walk. The schedule still weighs on him."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-12",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fact would best test the claim that the students are lazy?",
+   "stimulus": "what-sociology-is-s3",
+   "options": [
+    "How many of them say that they like early classes",
+    "How the roommate gets to the 8:00 class each day",
+    "How often they are late when the bus has room",
+    "How cheap the rent on the east side is"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good test makes the two explanations predict different things.",
+    "options": [
+     "Liking a class is not the same as being able to get there.",
+     "That tells you about the roommate.",
+     "Right: if lateness vanishes when the bus has room, the cause is the bus.",
+     "That explains who lives there. It does not test laziness against the bus."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-13",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a social pattern.",
+   "why": {
+    "correct": "Keep the two levels apart: the group has the pattern, and people have lives."
+   },
+   "specific": {
+    "frame": "A social pattern describes ___. It is found by ___, and it tells you ___ about one member.",
+    "slots": {
+     "a": {
+      "label": "What it is about",
+      "options": [
+       "a group",
+       "one typical person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No single person has to match a pattern. It belongs to the group."
+      }
+     },
+     "b": {
+      "label": "How we find it",
+      "options": [
+       "comparing many people",
+       "knowing one person well"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One life, however well known, cannot show what is common."
+      }
+     },
+     "c": {
+      "label": "What it says about one person",
+      "options": [
+       "little for certain",
+       "what will happen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A pattern gives chances. It does not predict a person."
+      }
+     }
+    },
+    "model": "A social pattern describes a group. It is found by comparing many people, and it tells you little for certain about one member."
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-14",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are questions for a sociologist? Select all that apply.",
+   "options": [
+    "Do people who live alone see their neighbors more often?",
+    "Is it wrong to eat alone each evening?",
+    "Why do some towns have many more clubs than others?",
+    "What did my cousin dream about last night?",
+    "Which chemical gives coffee its smell?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Sociological questions are about people in relation to others, and evidence can answer them.",
+    "options": [
+     "Right: it compares groups of people and how they relate to others.",
+     "Not right: \"wrong\" asks for a moral judgment, which data cannot settle.",
+     "Right: it asks why groups differ.",
+     "Not right: it concerns one mind on one night.",
+     "Not right: that is chemistry."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-15",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements describe a social structure and not a single choice? Select all that apply.",
+   "options": [
+    "Shops in the town close on Sundays by law",
+    "Rosa forgot to buy milk on Saturday",
+    "Omar prefers the market to the supermarket",
+    "A customer paid with coins this morning"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Ask whether it would still be there if the people changed. The Sunday law would.",
+    "options": [
+     "Right: the law stays in place whoever shops there.",
+     "Not right: that is one person on one day.",
+     "Not right: that is a personal taste.",
+     "Not right: that is one act."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-16",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group is the clearest example of a society?",
+   "options": [
+    "The passengers on a flight from Denver to Boston one morning",
+    "The people in the world who are left-handed",
+    "The people of Iceland, with their laws and way of life",
+    "The four players at a card table on a Friday night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A society is large and lasting, and its members live by many of the same arrangements.",
+    "options": [
+     "They share a place for a few hours and little else.",
+     "They share a trait. They have no territory or life in common.",
+     "Right: they share a territory and a way of life, and they depend on one another.",
+     "They are a small group within a society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-what-sociology-is-17",
+   "unit": "sociological-perspective",
+   "topic": "what-sociology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1975, 20% of U.S. households had one person. In 2025, 29% did (Census Bureau). Which explanation is sociological?",
+   "options": [
+    "People today have become more selfish than their grandparents were",
+    "People marry later, and more of them outlive a spouse by many years",
+    "Each of these people simply wanted to live alone",
+    "One famous actor made living alone popular"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To explain a change in a rate, look for something that changed for many people.",
+    "options": [
+     "That judges character, and the data say nothing about it.",
+     "Right: it points to changes in the lives of whole groups. Each part would then be checked with data.",
+     "Some did. That does not explain why the share rose for the whole country.",
+     "One person is unlikely to move millions of households over 50 years."
+    ]
+   }
+  }
+ ]
+}

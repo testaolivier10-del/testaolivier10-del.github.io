@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clades and natural groups — Evolution Lesson | LevlPrep</title>
+<meta name="description" content="A clade is an ancestor with all of its descendants. Check any group by finding the most recent common ancestor and listing everything that comes from it.">
+<link rel="canonical" href="https://levlprep.com/evolution/lessons/clades-groups.html">
+<meta property="og:title" content="Clades and natural groups — Evolution Lesson | LevlPrep">
+<meta property="og:description" content="A clade is an ancestor with all of its descendants. Check any group by finding the most recent common ancestor and listing everything that comes from it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/evolution/lessons/clades-groups.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/evolution/lessons/clades-groups.html#lesson",
+      "name": "Clades and natural groups",
+      "url": "https://levlprep.com/evolution/lessons/clades-groups.html",
+      "description": "A clade is an ancestor with all of its descendants. Check any group by finding the most recent common ancestor and listing everything that comes from it.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".evo-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "clade"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "paraphyletic group"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "polyphyletic group"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "nested clades"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phylogenetic trees",
+          "item": "https://levlprep.com/evolution/chapters/phylogenetic-trees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Clades and natural groups",
+          "item": "https://levlprep.com/evolution/lessons/clades-groups.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="evo" data-topic="clades-groups" data-unit="phylogenetic-trees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="evolution">
+<section class="band short r3-lband" aria-label="Evolution: Learn"><div class="hwrap"><div>
+<nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/phylogenetic-trees.html">Phylogenetic trees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Clades and natural groups</span></nav>
+<p class="issue">Evolution <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/evolution.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="evolution">
+<button type="button" class="tb-toc-btn" aria-controls="evo-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail evo-nav-ref" id="evo-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="evo-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 83 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-evolution"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Evolution and its evidence</span><span class="tb-toc-count" data-toc-ch="evidence-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#natural-selection"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Natural selection</span><span class="tb-toc-count" data-toc-ch="natural-selection">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#phylogenetic-trees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Phylogenetic trees</span><span class="tb-toc-count" data-toc-ch="phylogenetic-trees">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/reading-trees.html" data-toc-t="reading-trees"><span class="tb-toc-tick"></span>Reading a tree</a><a class="tb-toc-topic on" href="../lessons/clades-groups.html" data-toc-t="clades-groups" aria-current="page"><span class="tb-toc-tick"></span>Clades and natural groups</a><a class="tb-toc-topic" href="../lessons/homology-homoplasy.html" data-toc-t="homology-homoplasy"><span class="tb-toc-tick"></span>Homology, convergence and reversal</a><a class="tb-toc-topic" href="../lessons/parsimony.html" data-toc-t="parsimony"><span class="tb-toc-tick"></span>Building trees by parsimony</a><a class="tb-toc-topic" href="../lessons/distance-likelihood.html" data-toc-t="distance-likelihood"><span class="tb-toc-tick"></span>Distance, likelihood and Bayesian trees</a><a class="tb-toc-topic" href="../lessons/tree-support.html" data-toc-t="tree-support"><span class="tb-toc-tick"></span>How sure is a tree?</a><a class="tb-toc-topic" href="../lessons/using-trees.html" data-toc-t="using-trees"><span class="tb-toc-tick"></span>Using trees to answer questions</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genetic-variation"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Where variation comes from</span><span class="tb-toc-count" data-toc-ch="genetic-variation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hardy-weinberg"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Allele frequencies and Hardy-Weinberg</span><span class="tb-toc-count" data-toc-ch="hardy-weinberg">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#selection-models"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Selection on one gene</span><span class="tb-toc-count" data-toc-ch="selection-models">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#drift-gene-flow"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Drift, gene flow and population structure</span><span class="tb-toc-count" data-toc-ch="drift-gene-flow">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#quantitative-traits"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Evolution of quantitative traits</span><span class="tb-toc-count" data-toc-ch="quantitative-traits">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-evolution"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Molecular evolution</span><span class="tb-toc-count" data-toc-ch="molecular-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-sexual-selection"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Sex and sexual selection</span><span class="tb-toc-count" data-toc-ch="sex-sexual-selection">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-life-history"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Social behavior and life histories</span><span class="tb-toc-count" data-toc-ch="social-life-history">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#speciation"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Species and speciation</span><span class="tb-toc-count" data-toc-ch="speciation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coevolution"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Coevolution</span><span class="tb-toc-count" data-toc-ch="coevolution">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#macroevolution"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">The history of life</span><span class="tb-toc-count" data-toc-ch="macroevolution">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#human-evolution"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Human evolution</span><span class="tb-toc-count" data-toc-ch="human-evolution">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="evo-ls cx-ls evo-stepped" data-course="evolution" data-next-title="Homology, convergence and reversal" data-next-unit="phylogenetic-trees">
+  <main id="main" class="evo-ls-main evo-lesson ls-main">
+  <header class="evo-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.2</div>
+    <h1>Clades and natural groups</h1>
+    <p class="lede">A clade is an ancestor with all of its descendants.</p>
+    <p class="evo-tags evo-nav-ref"><span class="evo-tag">Read and build a tree</span><span class="evo-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="evo-ls-rail evo-nav-ref" aria-label="Lesson parts">
+    <p class="evo-ls-k cx-ls-k">Chapter 3 · Phylogenetic trees</p>
+    <p class="evo-ls-links"><a href="../chapters/phylogenetic-trees.html">&larr; Back to the chapter</a><a href="../notes/clades-groups.html">Read the notes</a></p>
+    <div class="evo-ls-prog cx-ls-prog"><div class="evo-ls-track"><div class="evo-ls-fill"></div></div><span class="evo-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="evo-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="evo-ls-card">
+  <section class="evo-part evo-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="evo-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="evo-step-body evo-hook">Is a trout closer kin to a lungfish than a bear is? Both are fish, after all. The answer is no. A lungfish is closer kin to you than to a trout, and the word "fish" hides it.</div>
+  </section>
+  <section class="evo-part evo-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="evo-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Earlier topics"><ul class="evo-links"><li><a href="../notes/reading-trees.html">Reading a tree</a></li></ul></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="evo-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="evo-step-body"><div class="evo-qs" data-set="prereq"><div class="evo-q" data-qid="clades-groups-pre-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> What makes two taxa closer relatives than a third?</p><ol class="evo-opts"><li>A more recent common ancestor</li><li>A shorter distance on the page</li><li>A more similar way of life</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Trace both lines back to where they meet.</p><ul><li><b>Correct:</b> A more recent common ancestor: </li><li>A shorter distance on the page: </li><li>A more similar way of life: </li></ul></details></div><div class="evo-q" data-qid="clades-groups-pre-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> In ((X,Y),Z), what is the sister of Z?</p><ol class="evo-opts"><li>The pair of X and Y</li><li>X alone</li><li>Y alone</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Z shares its branch point with the pair.</p><ul><li><b>Correct:</b> The pair of X and Y: </li><li>X alone: </li><li>Y alone: </li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="figure" aria-labelledby="h-figure">
+    <p class="evo-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="evo-step-body"><figure class="evo-figure evo-lesson-fig"><div class="evo-figimg" data-fig="clades-groups-kinds"><img src="../figures/clades-groups-kinds.svg" alt="The same tree of species A to E three times, with group members in orange. Clade: A, B and C, an ancestor and all its descendants. Paraphyletic: A and C, with B left out. Polyphyletic: B and E, two distant tips joined by a likeness that arose twice." width="640" height="448" loading="lazy" decoding="async"></div><figcaption>The same tree three times. Ask each time: is anything missing, and is there one shared ancestor in the group? <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="evo-part evo-step" id="chain" aria-labelledby="h-chain">
+    <p class="evo-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="evo-step-body"><ol class="evo-chain"><li><span class="evo-cause">Pick a set of species</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">find their <a class="gl" href="../notes/reading-trees.html" data-c="mrca">most recent common ancestor</a></span></li><li><span class="evo-cause">Follow every line that leaves that ancestor</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">you have the full list of descendants</span></li><li><span class="evo-cause">Compare the list with your set</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">nothing missing: it is a <span class="gl" tabindex="0" data-c="clade">clade</span></span></li><li><span class="evo-cause">Something is missing, or the likeness arose more than once</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">the group is <span class="gl" tabindex="0" data-c="paraphyletic-group">paraphyletic</span> or <span class="gl" tabindex="0" data-c="polyphyletic-group">polyphyletic</span></span></li></ol></div>
+  </section>
+  <section class="evo-part evo-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="evo-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="evo-step-body"><ul class="evo-ideas"><li>Clade: an ancestor and all of its descendants. One snip removes it.</li><li>Paraphyletic: a clade with a branch left out.</li><li>Polyphyletic: tips joined by a likeness that arose separately.</li><li>Clades nest. Two clades are one inside the other, or separate.</li></ul></div>
+  </section>
+  <section class="evo-part evo-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="evo-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="evo-step-body evo-misconception"><p class="evo-wrong"><b>The wrong idea:</b> Species with the same everyday name, such as fish or wasps, make up a natural group.</p><p class="evo-right"><b>What actually happens:</b> Everyday names often follow looks. Fish leave out the four-limbed animals and wasps leave out ants and bees, so neither is a clade.</p></div>
+  </section>
+  <section class="evo-part evo-step" id="check" aria-labelledby="h-check">
+    <p class="evo-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="evo-step-body"><p class="evo-hint">Anything you miss goes into your review queue.</p><div class="evo-qs" data-set="check"><div class="evo-set"><section class="evo-stim" data-stim="clades-groups-s1" aria-labelledby="stim-clades-groups-s1"><p class="evo-stim-k">Figure</p><h3 id="stim-clades-groups-s1">Animals with backbones</h3><div class="evo-stim-text">A simplified tree of seven living animals with backbones.</div><figure class="evo-figure"><div class="evo-figimg" data-fig="clades-groups-vertebrates"><img src="../figures/clades-groups-vertebrates.svg" alt="A tree. Point 1 splits the shark from the rest. Point 2a splits off the trout and 2b the lungfish. Point 3 is the ancestor of the frog, bear, lizard and eagle, and that clade is tinted. The bear splits next, then the lizard and the eagle. A bracket marks shark, trout and lungfish as fish." width="640" height="493" loading="lazy" decoding="async"></div><figcaption><span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure><p class="evo-small evo-stim-src">Data: Branching order: textbook consensus, simplified</p></section><div class="evo-q" data-qid="evo-clades-groups-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> Which of these groups is a clade on the tree?</p><ol class="evo-opts"><li>Frog, bear, lizard and eagle</li><li>Shark, trout and lungfish</li><li>Bear and eagle</li><li>Trout, lungfish and frog</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Find the most recent common ancestor of the members. Then check that every one of its descendants is in the group.</p><ul><li><b>Correct:</b> Frog, bear, lizard and eagle: Right: they are the descendants of the point marked 3, and none is missing.</li><li>Shark, trout and lungfish: The ancestor they share also gave rise to the other four.</li><li>Bear and eagle: Their shared ancestor also gave rise to the lizard.</li><li>Trout, lungfish and frog: Their shared ancestor also gave rise to the bear, the lizard and the eagle.</li></ul></details></div><div class="evo-q" data-qid="evo-clades-groups-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> Shark, trout and lungfish are all called fish. Why do fish not form a clade?</p><ol class="evo-opts"><li>They live in different kinds of water</li><li>They do not share a common ancestor with each other at any point</li><li>They look too different from one another</li><li>Their common ancestor also gave rise to four-limbed animals</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>By descent, you are a kind of fish. The everyday word leaves out one branch.</p><ul><li>They live in different kinds of water: Where they live has nothing to do with the definition.</li><li>They do not share a common ancestor with each other at any point: They do: the point marked 1.</li><li>They look too different from one another: Looks do not decide what is a clade.</li><li><b>Correct:</b> Their common ancestor also gave rise to four-limbed animals: Right: leave those out and you have a paraphyletic group.</li></ul></details></div><div class="evo-q" data-qid="evo-clades-groups-4"><p class="evo-q-stem"><span class="evo-q-n">3.</span> How many clades with two or more of these animals are on the tree, counting the whole tree?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>Each branch point defines one clade. A tree with 7 tips that splits in two each time has <math class="evo-m"><semantics><mrow><mn>7</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">7 - 1 = 6</annotation></semantics></math> branch points.</p><ul><li>Answer: 6</li></ul></details></div></div><div class="evo-set"><section class="evo-stim" data-stim="clades-groups-s2" aria-labelledby="stim-clades-groups-s2"><p class="evo-stim-k">Figure</p><h3 id="stim-clades-groups-s2">Wasps, ants and bees</h3><div class="evo-stim-text">A simplified tree of six insects of one order. People call the ichneumon, the yellowjacket and the digger wasp "wasps".</div><figure class="evo-figure"><div class="evo-figimg" data-fig="clades-groups-wasps"><img src="../figures/clades-groups-wasps.svg" alt="A tree. The sawfly splits off first. The tinted clade holds the ichneumon wasp, the yellowjacket wasp, the ant, the digger wasp and the bee. Within it the ichneumon wasp splits first, then the yellowjacket, then the ant, and the digger wasp and the bee are sisters. The three wasps are spread through the clade." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure><p class="evo-small evo-stim-src">Data: Branching order: Peters and others, Current Biology, 2017, simplified</p></section><div class="evo-q" data-qid="evo-clades-groups-5"><p class="evo-q-stem"><span class="evo-q-n">4.</span> What kind of group are the three wasps?</p><ol class="evo-opts"><li>Paraphyletic, because ants and bees are left out</li><li>A clade, because each of them is called a wasp</li><li>Polyphyletic, because each wasp arose from a separate ancestor</li><li>A clade, because they share the same narrow waist</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Ants and bees are wasps that changed. By descent they belong inside.</p><ul><li><b>Correct:</b> Paraphyletic, because ants and bees are left out: Right: the ancestor of the three wasps also gave rise to ants and bees.</li><li>A clade, because each of them is called a wasp: The name does not make a clade.</li><li>Polyphyletic, because each wasp arose from a separate ancestor: Their common ancestor was itself a wasp, and wasps kept its way of life.</li><li>A clade, because they share the same narrow waist: Ants and bees have the narrow waist too.</li></ul></details></div><div class="evo-q" data-qid="evo-clades-groups-6"><p class="evo-q-stem"><span class="evo-q-n">5.</span> What is the smallest number of tips on this tree that must be added to the three wasps to make a clade?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>The most recent common ancestor of the three wasps also gave rise to the ant and the bee. Add those two. The sawfly splits off before it, so it stays out.</p><ul><li>Answer: 2</li></ul></details></div></div><div class="evo-q" data-qid="evo-clades-groups-11"><p class="evo-q-stem"><span class="evo-q-n">6.</span> What is a clade?</p><ol class="evo-opts"><li>A group of species that look alike</li><li>A group of species that live in one place</li><li>An ancestor and all of its descendants</li><li>An ancestor and its closest living relative</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>One snip with scissors takes a clade off the tree in one piece.</p><ul><li>A group of species that look alike: Looks can mislead.</li><li>A group of species that live in one place: Place does not define descent.</li><li><b>Correct:</b> An ancestor and all of its descendants: Right: nothing left out, nothing added.</li><li>An ancestor and its closest living relative: That leaves out other descendants.</li></ul></details></div><div class="evo-q" data-qid="evo-clades-groups-12"><p class="evo-q-stem"><span class="evo-q-n">7.</span> "Invertebrates" are all animals without a backbone. What kind of group is that?</p><ol class="evo-opts"><li>Paraphyletic: the vertebrate branch is left out</li><li>A clade: its members share the lack of a backbone</li><li>Polyphyletic: the backbone was lost many times</li><li>Not a group, because its members share no common ancestor</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Groups defined by what they lack are often paraphyletic.</p><ul><li><b>Correct:</b> Paraphyletic: the vertebrate branch is left out: Right: the ancestor of all invertebrates is the ancestor of all animals.</li><li>A clade: its members share the lack of a backbone: Lacking something that the ancestor also lacked does not mark a clade.</li><li>Polyphyletic: the backbone was lost many times: The members never had one.</li><li>Not a group, because its members share no common ancestor: They share the ancestor of all animals.</li></ul></details></div><div class="evo-q" data-qid="evo-clades-groups-14"><p class="evo-q-stem"><span class="evo-q-n">8.</span> Turtles were once placed outside the group of lizards, crocodiles and birds. DNA data now make them the sister group of crocodiles and birds. What happens to the clade "crocodiles plus birds"?</p><ol class="evo-opts"><li>It stops being a clade, because turtles now have to be added</li><li>It becomes paraphyletic, because a relative was found</li><li>It becomes polyphyletic, because the tree was redrawn</li><li>It stays a clade, with turtles as its sister group</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>A clade is a claim about a tree. When the tree changes, check each clade again.</p><ul><li>It stops being a clade, because turtles now have to be added: The ancestor of crocodiles and birds is not an ancestor of turtles.</li><li>It becomes paraphyletic, because a relative was found: Finding a sister outside a clade leaves the clade whole.</li><li>It becomes polyphyletic, because the tree was redrawn: The two still share an ancestor of their own.</li><li><b>Correct:</b> It stays a clade, with turtles as its sister group: Right: nothing was inserted between crocodiles and birds.</li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="summary" aria-labelledby="h-summary">
+    <p class="evo-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="evo-step-body">A clade is an ancestor with all of its descendants. Check any group by finding the most recent <a class="gl" href="../notes/what-evolution-is.html" data-c="common-ancestor">common ancestor</a> and listing everything that comes from it. If a branch is missing the group is paraphyletic. If a separately evolved likeness holds it together it is polyphyletic. Clades are useful because their members share inherited features.</div>
+  </section>
+  <section class="evo-part evo-step" id="next" aria-labelledby="h-next">
+    <p class="evo-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="homology-homoplasy.html">Homology, convergence and reversal &rarr;</a></p></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="connections" aria-labelledby="h-connections">
+    <p class="evo-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="evo-step-body"><ul class="evo-links evo-nav-ref"><li><a href="../notes/reading-trees.html">Back: Reading a tree (3.1)</a></li><li><a href="homology-homoplasy.html">Next: Homology, convergence and reversal (3.3)</a></li></ul></div>
+  </section>
+    <div class="evo-ls-actions evo-nav-ref"><button type="button" class="evo-ls-back">&larr; Previous</button><button type="button" class="evo-ls-go">Continue &rarr;</button><a class="evo-ls-go" hidden href="homology-homoplasy.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.evo-ls'),p=s&&s.querySelectorAll('.evo-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.evo-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('evolution_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="lesson:clades-groups">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="evo-page-data">{"topic":"clades-groups","unit":"phylogenetic-trees","free":false,"prereq":[{"id":"clades-groups-pre-1","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","q":"What makes two taxa closer relatives than a third?","options":["A more recent common ancestor","A shorter distance on the page","A more similar way of life"],"correct":0,"why":{"correct":"Trace both lines back to where they meet.","options":["","",""]},"reviewHref":"../notes/reading-trees.html","reviewTitle":"Reading a tree"},{"id":"clades-groups-pre-2","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","q":"In ((X,Y),Z), what is the sister of Z?","options":["The pair of X and Y","X alone","Y alone"],"correct":0,"why":{"correct":"Z shares its branch point with the pair.","options":["","",""]},"reviewHref":"../notes/reading-trees.html","reviewTitle":"Reading a tree"}],"check":[{"id":"evo-clades-groups-1","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","practice":"2","level":"apply","diff":1,"stimulus":"clades-groups-s1","q":"Which of these groups is a clade on the tree?","options":["Frog, bear, lizard and eagle","Shark, trout and lungfish","Bear and eagle","Trout, lungfish and frog"],"correct":0,"why":{"correct":"Find the most recent common ancestor of the members. Then check that every one of its descendants is in the group.","options":["Right: they are the descendants of the point marked 3, and none is missing.","The ancestor they share also gave rise to the other four.","Their shared ancestor also gave rise to the lizard.","Their shared ancestor also gave rise to the bear, the lizard and the eagle."]}},{"id":"evo-clades-groups-2","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","practice":"2","level":"apply","diff":2,"stimulus":"clades-groups-s1","q":"Shark, trout and lungfish are all called fish. Why do fish not form a clade?","options":["They live in different kinds of water","They do not share a common ancestor with each other at any point","They look too different from one another","Their common ancestor also gave rise to four-limbed animals"],"correct":3,"why":{"correct":"By descent, you are a kind of fish. The everyday word leaves out one branch.","options":["Where they live has nothing to do with the definition.","They do: the point marked 1.","Looks do not decide what is a clade.","Right: leave those out and you have a paraphyletic group."]}},{"id":"evo-clades-groups-4","type":"numeric","unit":"phylogenetic-trees","topic":"clades-groups","practice":"4","level":"apply","diff":2,"stimulus":"clades-groups-s1","q":"How many clades with two or more of these animals are on the tree, counting the whole tree?","numeric":{"from":{"fn":"sub","args":[7,1]},"prob":false,"tol":0.1,"mistakes":[{"value":7,"why":"That is the number of tips. Count the branch points."},{"value":5,"why":"You may have left out the whole tree, which is a clade too."}],"answer":6},"why":{"correct":"Each branch point defines one clade. A tree with 7 tips that splits in two each time has \u003cmath class=\"evo-m\">\u003csemantics>\u003cmrow>\u003cmn>7\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>6\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">7 - 1 = 6\u003c/annotation>\u003c/semantics>\u003c/math> branch points."}},{"id":"evo-clades-groups-5","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","practice":"2","level":"apply","diff":2,"stimulus":"clades-groups-s2","q":"What kind of group are the three wasps?","options":["Paraphyletic, because ants and bees are left out","A clade, because each of them is called a wasp","Polyphyletic, because each wasp arose from a separate ancestor","A clade, because they share the same narrow waist"],"correct":0,"why":{"correct":"Ants and bees are wasps that changed. By descent they belong inside.","options":["Right: the ancestor of the three wasps also gave rise to ants and bees.","The name does not make a clade.","Their common ancestor was itself a wasp, and wasps kept its way of life.","Ants and bees have the narrow waist too."]}},{"id":"evo-clades-groups-6","type":"numeric","unit":"phylogenetic-trees","topic":"clades-groups","practice":"2","level":"apply","diff":2,"stimulus":"clades-groups-s2","q":"What is the smallest number of tips on this tree that must be added to the three wasps to make a clade?","numeric":{"from":{"fn":"add","args":[1,1]},"prob":false,"tol":0.1,"mistakes":[{"value":3,"why":"The sawfly line leaves before the ancestor of the three wasps. It does not belong."},{"value":1,"why":"Check both missing lines, the ant and the bee."}],"answer":2},"why":{"correct":"The most recent common ancestor of the three wasps also gave rise to the ant and the bee. Add those two. The sawfly splits off before it, so it stays out."}},{"id":"evo-clades-groups-11","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","practice":"1","level":"recall","diff":1,"q":"What is a clade?","options":["A group of species that look alike","A group of species that live in one place","An ancestor and all of its descendants","An ancestor and its closest living relative"],"correct":2,"why":{"correct":"One snip with scissors takes a clade off the tree in one piece.","options":["Looks can mislead.","Place does not define descent.","Right: nothing left out, nothing added.","That leaves out other descendants."]}},{"id":"evo-clades-groups-12","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","practice":"1","level":"apply","diff":2,"q":"\"Invertebrates\" are all animals without a backbone. What kind of group is that?","options":["Paraphyletic: the vertebrate branch is left out","A clade: its members share the lack of a backbone","Polyphyletic: the backbone was lost many times","Not a group, because its members share no common ancestor"],"correct":0,"why":{"correct":"Groups defined by what they lack are often paraphyletic.","options":["Right: the ancestor of all invertebrates is the ancestor of all animals.","Lacking something that the ancestor also lacked does not mark a clade.","The members never had one.","They share the ancestor of all animals."]}},{"id":"evo-clades-groups-14","type":"single","unit":"phylogenetic-trees","topic":"clades-groups","practice":"6","level":"apply","diff":2,"q":"Turtles were once placed outside the group of lizards, crocodiles and birds. DNA data now make them the sister group of crocodiles and birds. What happens to the clade \"crocodiles plus birds\"?","options":["It stops being a clade, because turtles now have to be added","It becomes paraphyletic, because a relative was found","It becomes polyphyletic, because the tree was redrawn","It stays a clade, with turtles as its sister group"],"correct":3,"why":{"correct":"A clade is a claim about a tree. When the tree changes, check each clade again.","options":["The ancestor of crocodiles and birds is not an ancestor of turtles.","Finding a sister outside a clade leaves the clade whole.","The two still share an ancestor of their own.","Right: nothing was inserted between crocodiles and birds."]}}],"stimuli":{"clades-groups-s1":{"kind":"visual","title":"Animals with backbones","html":"\u003cdiv class=\"evo-stim-text\">A simplified tree of seven living animals with backbones.\u003c/div>\u003cfigure class=\"evo-figure\">\u003cdiv class=\"evo-figimg\" data-fig=\"clades-groups-vertebrates\">\u003cimg src=\"figures/clades-groups-vertebrates.svg\" alt=\"A tree. Point 1 splits the shark from the rest. Point 2a splits off the trout and 2b the lungfish. Point 3 is the ancestor of the frog, bear, lizard and eagle, and that clade is tinted. The bear splits next, then the lizard and the eagle. A bracket marks shark, trout and lungfish as fish.\" width=\"640\" height=\"493\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"evo-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"evo-small evo-stim-src\">Data: Branching order: textbook consensus, simplified\u003c/p>"},"clades-groups-s2":{"kind":"visual","title":"Wasps, ants and bees","html":"\u003cdiv class=\"evo-stim-text\">A simplified tree of six insects of one order. People call the ichneumon, the yellowjacket and the digger wasp \"wasps\".\u003c/div>\u003cfigure class=\"evo-figure\">\u003cdiv class=\"evo-figimg\" data-fig=\"clades-groups-wasps\">\u003cimg src=\"figures/clades-groups-wasps.svg\" alt=\"A tree. The sawfly splits off first. The tinted clade holds the ichneumon wasp, the yellowjacket wasp, the ant, the digger wasp and the bee. Within it the ichneumon wasp splits first, then the yellowjacket, then the ant, and the digger wasp and the bee are sisters. The three wasps are spread through the clade.\" width=\"640\" height=\"477\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"evo-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"evo-small evo-stim-src\">Data: Branching order: Peters and others, Current Biology, 2017, simplified\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EvoSection = 'learn'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-expr.js" defer></script>
+<script src="../assets/evo-math.js" defer></script>
+<script src="../assets/evo-calc.js" defer></script>
+<script src="../assets/evo-grade.js" defer></script>
+<script src="../assets/evo-questions.js" defer></script>
+<script src="../assets/evo-lesson.js" defer></script>
+<script src="../assets/evo-toc.js" defer></script>
+</body>
+</html>

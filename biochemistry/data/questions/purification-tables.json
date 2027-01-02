@@ -1,0 +1,827 @@
+{
+ "stimuli": {
+  "purification-tables-s1": {
+   "kind": "quantitative",
+   "title": "Purifying an enzyme from pea seedlings",
+   "text": "Three steps after the crude extract. One unit turns 1 µmol of starting compound into product each minute at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Protein and activity after each step (invented data for practice)",
+    "cols": [
+     "Step",
+     "Total protein (mg)",
+     "Total activity (units)"
+    ],
+    "rows": [
+     [
+      "Crude extract",
+      "5000",
+      "20,000"
+     ],
+     [
+      "Ammonium sulfate",
+      "1500",
+      "16,000"
+     ],
+     [
+      "Ion exchange",
+      "180",
+      "12,600"
+     ],
+     [
+      "Affinity column",
+      "4.0",
+      "9,000"
+     ]
+    ]
+   }
+  },
+  "purification-tables-s2": {
+   "kind": "quantitative",
+   "title": "Measuring the enzyme by color",
+   "text": "The product is yellow and has a molar absorptivity of 0.018 for each µM and cm. You add 20 µL of an enzyme sample to 0.98 mL of reaction mix in a cell 1.0 cm wide and read the absorbance. The sample holds 0.050 mg/mL of protein.",
+   "invented": true,
+   "table": {
+    "caption": "Absorbance of the yellow product (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Absorbance"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.000"
+     ],
+     [
+      "1",
+      "0.090"
+     ],
+     [
+      "2",
+      "0.180"
+     ],
+     [
+      "3",
+      "0.270"
+     ],
+     [
+      "6",
+      "0.450"
+     ]
+    ]
+   }
+  },
+  "purification-tables-s3": {
+   "kind": "quantitative",
+   "title": "Which tubes to keep",
+   "text": "The enzyme came off a column across five tubes of 2.0 mL each.",
+   "invented": true,
+   "table": {
+    "caption": "Five tubes from one column (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Protein (mg/mL)",
+     "Activity (units/mL)"
+    ],
+    "rows": [
+     [
+      "18",
+      "0.10",
+      "20"
+     ],
+     [
+      "19",
+      "0.40",
+      "160"
+     ],
+     [
+      "20",
+      "0.60",
+      "300"
+     ],
+     [
+      "21",
+      "0.50",
+      "250"
+     ],
+     [
+      "22",
+      "0.30",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-purification-tables-1",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the specific activity after the ion-exchange step, in units/mg?",
+   "stimulus": "purification-tables-s1",
+   "why": {
+    "correct": "$\\frac{12{,}600}{180} = 70$ units/mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificActivity",
+     "args": [
+      12600,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "units/mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "specificActivity",
+       "args": [
+        12600,
+        5000
+       ]
+      },
+      "why": "That divides by the protein in the crude extract. Use the protein in the same row."
+     },
+     {
+      "from": {
+       "fn": "specificActivity",
+       "args": [
+        180,
+        12600
+       ]
+      },
+      "why": "That is upside down. Specific activity is units for each mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-2",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the overall yield, as a percent?",
+   "stimulus": "purification-tables-s1",
+   "why": {
+    "correct": "$\\frac{9000}{20{,}000} = 45\\%$ of the starting activity is still there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "yieldPct",
+     "args": [
+      9000,
+      20000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "yieldPct",
+       "args": [
+        9000,
+        12600
+       ]
+      },
+      "why": "That compares with the step before. The overall yield compares with the crude extract."
+     },
+     {
+      "from": {
+       "fn": "yieldPct",
+       "args": [
+        4,
+        5000
+       ]
+      },
+      "why": "That is the share of total protein that is left. Yield follows the activity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-3",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the overall fold purification?",
+   "stimulus": "purification-tables-s1",
+   "why": {
+    "correct": "Crude: $\\frac{20{,}000}{5000} = 4.0$ units/mg. Final: $\\frac{9000}{4.0} = 2250$ units/mg. $\\frac{2250}{4.0} = 560$-fold."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      {
+       "fn": "specificActivity",
+       "args": [
+        9000,
+        4
+       ]
+      },
+      {
+       "fn": "specificActivity",
+       "args": [
+        20000,
+        5000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        4
+       ]
+      },
+      "why": "That is how much the total protein fell. It overstates the gain, because some enzyme was lost too."
+     },
+     {
+      "from": {
+       "fn": "specificActivity",
+       "args": [
+        9000,
+        4
+       ]
+      },
+      "why": "That is the final specific activity. Divide it by the value for the crude extract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-4",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step raised the specific activity by the largest factor?",
+   "stimulus": "purification-tables-s1",
+   "options": [
+    "Breaking the cells and making the crude extract",
+    "Adding ammonium sulfate",
+    "The ion-exchange step",
+    "The affinity column"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Divide each specific activity by the one before it. That gives the gain of a single step.",
+    "options": [
+     "That is the starting point, with 4.0 units/mg.",
+     "From 4.0 to 10.7 units/mg is about 2.7 times.",
+     "From 10.7 to 70 units/mg is about 6.6 times.",
+     "Right: from 70 to 2250 units/mg is about 32 times."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-5",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In which step was the largest share of the enzyme that entered it lost?",
+   "stimulus": "purification-tables-s1",
+   "options": [
+    "Ammonium sulfate, which lost 4,000 units",
+    "Ion exchange, which lost 3,400 units",
+    "The affinity column, which lost 3,600 units",
+    "The three steps lost equal shares"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare each loss with what went into that step, not with the crude extract.",
+    "options": [
+     "It lost the most units, but they were 20% of the 20,000 that entered.",
+     "That is 21% of the 16,000 that entered.",
+     "Right: that is 29% of the 12,600 that entered.",
+     "The shares are 20%, 21% and 29%."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-6",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the product concentration rise in the first 3 minutes, in µM/min?",
+   "stimulus": "purification-tables-s2",
+   "why": {
+    "correct": "The absorbance climbs by 0.090 each minute. $\\frac{0.090}{0.018 \\times 1.0} = 5.0$ µM/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "beerLambert",
+     "args": [
+      0.09,
+      0.018,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "uM/min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "beerLambert",
+       "args": [
+        0.27,
+        0.018,
+        1
+       ]
+      },
+      "why": "That is the concentration after 3 minutes. Divide by the 3 minutes."
+     },
+     {
+      "from": {
+       "fn": "beerLambert",
+       "args": [
+        0.075,
+        0.018,
+        1
+       ]
+      },
+      "why": "That uses the reading at 6 minutes, when the reaction had already slowed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-7",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One unit makes 1 µmol of product each minute. How many units are in 1 mL of the enzyme sample?",
+   "stimulus": "purification-tables-s2",
+   "why": {
+    "correct": "5.0 µM/min in 1.00 mL is 0.0050 µmol/min, or 0.0050 units. That came from 0.020 mL of sample: $\\frac{0.0050}{0.020} = 0.25$ units/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "beerLambert",
+         "args": [
+          0.09,
+          0.018,
+          1
+         ]
+        },
+        0.001
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "units/mL",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.005,
+      "why": "That is the number of units in the cell. It came from only 20 µL, so scale it up to 1 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-8",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the specific activity of the sample, in units/mg?",
+   "stimulus": "purification-tables-s2",
+   "why": {
+    "correct": "$\\frac{0.25 \\text{ units/mL}}{0.050 \\text{ mg/mL}} = 5.0$ units/mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificActivity",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "beerLambert",
+           "args": [
+            0.09,
+            0.018,
+            1
+           ]
+          },
+          0.001
+         ]
+        },
+        0.02
+       ]
+      },
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "units/mg",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 0.0125,
+      "why": "That multiplies the two numbers. Divide the units by the milligrams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-9",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why should the reading at 6 minutes be left out of the rate?",
+   "stimulus": "purification-tables-s2",
+   "options": [
+    "The line has bent, so the rate is no longer the starting rate",
+    "The absorbance has gone past the limit of any instrument",
+    "The product has turned back into the enzyme",
+    "The enzyme has doubled its rate by then"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As the starting compound runs down or the enzyme loses its shape, the reaction slows. The straight part at the start reflects the amount of enzyme.",
+    "options": [
+     "Right: 0.450 in 6 minutes is 0.075 for each minute, below the 0.090 seen at first.",
+     "An absorbance of 0.45 is easy to read.",
+     "Products do not become enzyme.",
+     "The rate went down, not up."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-10",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tubes hold the purest enzyme?",
+   "stimulus": "purification-tables-s3",
+   "options": [
+    "19 and 20",
+    "20 and 21",
+    "21 and 22",
+    "18 and 22"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide activity by protein in each tube. Purity follows the ratio, not the amount.",
+    "options": [
+     "Tube 19 has 400 units/mg, below tube 20.",
+     "Right: both have 500 units/mg, the highest of the five.",
+     "Tube 22 has 200 units/mg, so more than half of its protein is something else.",
+     "Both have 200 units/mg, the lowest of the five."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-11",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the activity in the five tubes do you keep if you pool tubes 20 and 21?",
+   "stimulus": "purification-tables-s3",
+   "why": {
+    "correct": "The tubes have equal volumes, so units/mL can be added. $\\frac{300 + 250}{790} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        300,
+        250
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        20,
+        160,
+        300,
+        250,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.1,
+        1.9
+       ]
+      },
+      "why": "That is the share of the protein. Yield follows the activity."
+     },
+     {
+      "value": 40,
+      "why": "Two of five tubes is 40% of the volume, but these two hold most of the enzyme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-12",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would the specific activity of the pool be if you added tube 19 as well, in units/mg?",
+   "stimulus": "purification-tables-s3",
+   "why": {
+    "correct": "$\\frac{160 + 300 + 250}{0.40 + 0.60 + 0.50} = \\frac{710}{1.50} = 473$ units/mg. You would keep 90% of the activity and lose a little purity."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        160,
+        300,
+        250
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        0.4,
+        0.6,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "units/mg",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        400,
+        500,
+        500
+       ]
+      },
+      "why": "That averages the three ratios. Tubes with more protein count for more, so add units and milligrams first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-13",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tubes 20 and 21 have the same specific activity. Running the pool on one more column, of a new kind, leaves it unchanged. What does that suggest?",
+   "stimulus": "purification-tables-s3",
+   "options": [
+    "The enzyme has lost its activity",
+    "The pool is still a mixture of many proteins",
+    "The enzyme is probably close to pure",
+    "The activity assay has stopped working"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A specific activity that stays level through a new step is a classic sign of purity. A gel is the usual second check.",
+    "options": [
+     "Then the specific activity would have dropped toward zero.",
+     "A new kind of column would probably remove some of them and raise the ratio.",
+     "Right: when nothing more can be taken away, the ratio stops rising.",
+     "It still gives 500 units/mg, a steady and sensible number."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-14",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a rise in specific activity tell you?",
+   "options": [
+    "Each enzyme molecule works faster than before",
+    "A larger share of the protein is your enzyme",
+    "The total amount of enzyme has gone up",
+    "The sample has been made more concentrated"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Units count your enzyme. Milligrams count all protein.",
+    "options": [
+     "The molecules are the same. There is less of the other proteins around them.",
+     "Right: the same activity now sits in fewer milligrams.",
+     "Purification does not make enzyme. Total activity usually falls.",
+     "Removing water changes units/mL and mg/mL together and leaves their ratio alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-15",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After one step the total activity goes from 8,000 to 11,000 units. Which explanation is most likely?",
+   "options": [
+    "The column made new enzyme from amino acids",
+    "Some of the enzyme stuck to the column",
+    "The total protein went up in the same step",
+    "The step removed something that slowed the enzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Yields above 100% are seen in real work. They mean that the first number was too low.",
+    "options": [
+     "Beads do not build proteins.",
+     "That would lower the total.",
+     "A column does not add protein, and protein alone does not add activity.",
+     "Right: crude extracts can hold inhibitors, and taking them away reveals activity that was hidden."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-16",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tube of partly purified enzyme stands on a warm bench overnight. Nothing is added or taken out. The total protein is unchanged, but the total activity and the specific activity have both dropped by half. What probably happened?",
+   "options": [
+    "Half of the enzyme lost its folded shape",
+    "Half of the enzyme molecules evaporated",
+    "Half of the other proteins were removed",
+    "Water left the tube, so the enzyme is more diluted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Loss of activity without loss of protein points to unfolding or damage. That is why these steps are done in the cold.",
+    "options": [
+     "Right: the protein is still there and still counted in mg, but half of the enzyme no longer works.",
+     "Proteins do not evaporate, and the total protein has not changed.",
+     "Nothing was taken out, and removing them would raise the specific activity.",
+     "Losing water makes a sample more concentrated, and totals do not change when only water moves."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-17",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in a purification table is the goal of a step? Select all that apply.",
+   "options": [
+    "Specific activity goes up while yield falls only a little",
+    "Total protein goes up from one step to the next",
+    "Specific activity stays the same while yield falls by half",
+    "Yield and specific activity both fall"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A good step trades a small loss of enzyme for a large loss of everything else.",
+    "options": [
+     "Right: you remove other proteins and keep yours.",
+     "Not right: a step removes protein. It does not add any.",
+     "Not right: that step lost enzyme and removed other proteins in the same proportion.",
+     "Not right: enzyme was lost and what remains is a smaller share of the protein."
+    ]
+   }
+  },
+  {
+   "id": "bch-purification-tables-18",
+   "unit": "studying-proteins",
+   "topic": "purification-tables",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crude extract has 90 mg of protein and 270 units. A purified sample has 0.15 mg and 180 units. Write the setup for the fold purification. Then give the number.",
+   "why": {
+    "correct": "$\\frac{180 / 0.15}{270 / 90} = \\frac{1200}{3.0} = 400$ times."
+   },
+   "setup": {
+    "answer": "(180 / 0.15) / (270 / 90)",
+    "mistakes": [
+     {
+      "expr": "(270 / 90) / (180 / 0.15)",
+      "why": "Upside down. The purified sample goes on top, so the answer should be above 1."
+     },
+     {
+      "expr": "(180 / 0.15) * (270 / 90)",
+      "why": "That multiplies the two specific activities. To compare them, divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       {
+        "fn": "specificActivity",
+        "args": [
+         180,
+         0.15
+        ]
+       },
+       {
+        "fn": "specificActivity",
+        "args": [
+         270,
+         90
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 4
+    }
+   }
+  }
+ ]
+}

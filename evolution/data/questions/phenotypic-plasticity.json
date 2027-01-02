@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "phenotypic-plasticity-s1": {
+   "kind": "quantitative",
+   "title": "Shade and the jewelweed",
+   "text": "Jewelweed seedlings that sense neighbors, through the color of the light, grow tall and thin. Dudley and Schmitt made 240 tall and 240 short seedlings from the same families, by growing them under different light filters for two weeks. Then they planted both kinds outdoors.",
+   "source": "Dudley and Schmitt 1996, American Naturalist",
+   "table": {
+    "caption": "Results of the field test",
+    "cols": [
+     "Planting",
+     "Distance between plants",
+     "Kind with more offspring"
+    ],
+    "rows": [
+     [
+      "Crowded",
+      "3 cm",
+      "tall"
+     ],
+     [
+      "Open",
+      "20 cm",
+      "short"
+     ]
+    ]
+   }
+  },
+  "phenotypic-plasticity-s2": {
+   "kind": "quantitative",
+   "title": "Three snails and the smell of a crab",
+   "text": "A small pond snail can breed without sex. Copies of three genotypes were raised in plain water or in water that had held a crab. Shell thickness was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Shell thickness of three genotypes (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Plain water (mm)",
+     "Crab water (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.60",
+      "0.90"
+     ],
+     [
+      "2",
+      "0.70",
+      "0.75"
+     ],
+     [
+      "3",
+      "0.50",
+      "1.00"
+     ]
+    ]
+   }
+  },
+  "phenotypic-plasticity-s3": {
+   "kind": "quantitative",
+   "title": "Heat and the wings of flies",
+   "text": "C. H. Waddington gave fruit fly pupae a heat shock of 40 °C. Some adults lacked the small crossveins of the wing. He bred from those flies in each generation, always after a heat shock. From time to time he raised some of their young without heat.",
+   "source": "Waddington 1953, Evolution",
+   "table": {
+    "caption": "Results of the selection line",
+    "cols": [
+     "Stage",
+     "Flies without crossveins"
+    ],
+    "rows": [
+     [
+      "Generation 1, with heat",
+      "34%"
+     ],
+     [
+      "Generation 23, selected line, with heat",
+      "97%"
+     ],
+     [
+      "Generation 14, selected line, no heat",
+      "a few"
+     ],
+     [
+      "Generation 16, selected line, no heat",
+      "1% to 2%"
+     ],
+     [
+      "Later lines bred from these, no heat",
+      "67% to 95%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-phenotypic-plasticity-1",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a reaction norm show?",
+   "options": [
+    "Several genotypes in one and the same environment",
+    "One genotype across several environments",
+    "One population across many generations of selection",
+    "The average phenotype of a species in the wild"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Grow copies or close relatives of a genotype in each environment, and join the points.",
+    "options": [
+     "That is a comparison of genotypes. It gives a single point for each.",
+     "Right: it is a line for a single genotype.",
+     "That would show evolution, not plasticity.",
+     "A norm needs one genotype in known conditions."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-2",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results say about the plastic response?",
+   "stimulus": "phenotypic-plasticity-s1",
+   "options": [
+    "It is a sign of stress that lowers fitness wherever it occurs",
+    "It has no influence on fitness in the field",
+    "It is favored in open places too, since tall plants get more light",
+    "It is adaptive: each form wins where it is normally made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To test a plastic response, put both phenotypes into both environments.",
+    "options": [
+     "Tall plants had more offspring in the crowded plots.",
+     "The better kind changed with the planting.",
+     "In the open, short plants did better.",
+     "Right: growing tall pays among neighbors and costs in the open."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-3",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers use the same families for tall and short plants?",
+   "stimulus": "phenotypic-plasticity-s1",
+   "options": [
+    "So that the plants of one family can fertilize one another",
+    "So that tall plants inherit their height from their parents",
+    "So that the two kinds differ in form but not in genes",
+    "So that tall and short plants grow at the same speed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The light treatment changed the phenotype and left the genotype alone.",
+    "options": [
+     "Mating was not the point of the test.",
+     "Height was set by the light filter.",
+     "Right: any difference in offspring then comes from being tall or short.",
+     "They did not, and the filters made sure of that."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-4",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a field where plants are crowded every year without exception, how might the response evolve?",
+   "stimulus": "phenotypic-plasticity-s1",
+   "options": [
+    "Plants may become tall whatever the light, if sensing has a cost",
+    "Plants will become shorter, since the plants around them are tall",
+    "The ability to respond will be favored even more strongly",
+    "Nothing can change, since a plastic trait has no genetic basis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plasticity pays if the environment varies and a reliable cue tells which one it is.",
+    "options": [
+     "Right: a cue is worth reading only if conditions vary.",
+     "Short plants do worse when crowded.",
+     "It is of use where conditions change from place to place or year to year.",
+     "The ability to respond is itself genetic and varies."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-5",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much does crab water raise shell thickness on average over the three genotypes, in mm?",
+   "stimulus": "phenotypic-plasticity-s2",
+   "why": {
+    "correct": "The changes are 0.30, 0.05 and 0.50. $\\frac{0.85}{3} = 0.28$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       0.3,
+       0.05,
+       0.5
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.85,
+      "why": "Divide the sum by the three genotypes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-6",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pattern shows a genotype by environment interaction here?",
+   "stimulus": "phenotypic-plasticity-s2",
+   "options": [
+    "The three genotypes have thicker shells in crab water than in plain water",
+    "The genotypes differ in plain water",
+    "The thickest shell is found in crab water",
+    "The genotypes gain different amounts from the cue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Interaction is about differences in slope.",
+    "options": [
+     "That is plasticity. It would hold with parallel lines too.",
+     "That is a genetic difference in one environment.",
+     "One value says nothing on how the lines run.",
+     "Right: 0.30, 0.05 and 0.50 mm. The three lines are not parallel."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-7",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Thicker shells are favored in each environment. Which genotype is fittest in plain water, and which one with crabs?",
+   "stimulus": "phenotypic-plasticity-s2",
+   "options": [
+    "Genotype 3 in both, since it responds most",
+    "Genotype 2 in plain water, genotype 3 with crabs",
+    "Genotype 1 in both, since it is second in each",
+    "Genotype 2 in both, since it starts thickest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where reaction norms cross, selection favors different genotypes in different places. That can keep variation.",
+    "options": [
+     "In plain water it has the thinnest shell.",
+     "Right: the ranking turns around, so no genotype is best in both.",
+     "Second is not best in either.",
+     "With crabs it is the thinnest."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-8",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the share with heat rise from 34% to 97%?",
+   "stimulus": "phenotypic-plasticity-s3",
+   "options": [
+    "Alleles that make flies respond to heat became more common",
+    "Flies got used to the heat after many generations of shocks",
+    "Heat caused mutations that remove the crossveins from the wing",
+    "The heat shocks became stronger from one generation to the next"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ability to respond varied genetically, so selection could act on it.",
+    "options": [
+     "Right: he bred from the responders in each generation.",
+     "Getting used to it would lower the response, and it is not passed on.",
+     "Then the flies would differ from the start in the alleles they gain. Selection on existing variation is enough.",
+     "The temperature stayed the same."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-9",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the end the wings lacked crossveins without any heat. What is the best explanation?",
+   "stimulus": "phenotypic-plasticity-s3",
+   "options": [
+    "The effect of the heat was written into the DNA of the eggs",
+    "Heat had destroyed the gene for crossveins in the first generation",
+    "Enough alleles had built up to cross the threshold unaided",
+    "The flies remembered the heat that their parents had lived through"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is genetic assimilation. It is ordinary selection on a threshold trait.",
+    "options": [
+     "No such step is needed. A parallel line bred from flies that did not respond went the other way.",
+     "Then all flies would have lacked them early.",
+     "Right: early on, genotype plus heat was needed. Later the genotype alone was enough.",
+     "The effect stayed for generations and followed the rules of selection on many genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-10",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which extra line shows that selection, and not the repeated heat itself, caused the change?",
+   "stimulus": "phenotypic-plasticity-s3",
+   "options": [
+    "One bred from flies without crossveins and kept free of heat shocks",
+    "One shocked each time but bred from flies with crossveins",
+    "One given twice as many heat shocks and bred from the same flies",
+    "One kept at room temperature with parents that were picked at random"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same treatment, opposite choice of parents, opposite result.",
+    "options": [
+     "At the start there are no such flies to breed from.",
+     "Right: it got the same heat, and its share fell to about 14%.",
+     "More heat and selection together cannot be told apart.",
+     "This is a useful control, but it lacks both the heat and the selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-11",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "setup",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The reaction norm of a cricket genotype for song is a straight line. It gives 52 pulses per second at 18 °C and 76 at 26 °C. Type the setup for the rate at 23 °C.",
+   "why": {
+    "correct": "The slope is $\\frac{76 - 52}{26 - 18} = 3$ per degree. From 18 to 23 °C it adds $3 \\times 5 = 15$. So 67 pulses per second."
+   },
+   "setup": {
+    "answer": "52+(76-52)/(26-18)*(23-18)",
+    "mistakes": [
+     {
+      "expr": "52+(76-52)/(26-18)*23",
+      "why": "Count the degrees from 18 °C, where the line has the value 52."
+     },
+     {
+      "expr": "(52+76)/2",
+      "why": "That is the middle, at 22 °C."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       52,
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-12",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two populations of a plant differ in height by 20 cm in the wild. Grown in one garden from seed, they do not differ at all. What was the cause of the difference in the wild?",
+   "options": [
+    "Different alleles for height",
+    "A genotype by environment interaction",
+    "Countergradient variation",
+    "Their environments"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same garden, or the same tank, is the test.",
+    "options": [
+     "Then a difference would remain in the garden.",
+     "That needs genetic differences in the response. These plants respond alike in the garden.",
+     "That is the reverse case: alike in the wild, different in the garden.",
+     "Right: under the same conditions the difference is gone, so it was plastic."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-13",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Atlantic silversides from Nova Scotia, New York and South Carolina were raised in the same tanks for generations. The northern fish grew fastest, and the southern ones slowest. In the sea, fish of all three places reach about the same size by winter. How do these facts fit together?",
+   "options": [
+    "The tanks were too warm for the fish from the south",
+    "The fish of the three places have the same genotypes",
+    "Genes for fast growth offset the short summer",
+    "Growth depends on temperature and not on genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is countergradient variation (Conover and Present 1990). Equal looks in nature hid a genetic difference.",
+    "options": [
+     "Northern fish grew faster at warm temperatures, which southern fish meet more often.",
+     "In the same tanks they would then grow alike.",
+     "Right: the environment slows northern fish, and their genes speed them up.",
+     "In the same tanks the temperature was the same."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-14",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Grass from an old seed collection of 1980 and grass of 2020 from the same hill are grown side by side. They flower on day 142 and day 138. On the hill itself, flowering has moved from day 145 to day 135. What percent of the change on the hill is genetic?",
+   "why": {
+    "correct": "Side by side they differ by 4 days, so 4 days are genetic. The change on the hill is 10 days. $\\frac{4}{10} = 40\\%$. The rest is plasticity."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the plastic share."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          142
+         ]
+        }
+       ]
+      },
+      "why": "Compare the two changes, 4 days and 10 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-15",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Wild Soay sheep on St Kilda have become smaller since 1985, although larger sheep survive better. A 2009 study found that most of the change was a response to milder winters and to earlier breeding by young mothers. What does this show?",
+   "options": [
+    "A trait can change against the direction of selection",
+    "Selection has favored small sheep on the island since 1985",
+    "Body size in these sheep has no genetic variance left",
+    "Milder winters have caused mutations for small size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A change in the mean is not evolution until you show that genes have changed.",
+    "options": [
+     "Right: conditions moved all sheep more than selection could move the genes.",
+     "Larger sheep still survived better.",
+     "Nothing here says so. The plastic change was just larger.",
+     "The change is far too fast and too uniform for that."
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-16",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a trial with many genotypes in several fields, $V_G = 12$, $V_E = 20$ and the interaction adds $V_{G \\times E} = 8$. What percent of the phenotypic variance comes from the interaction?",
+   "why": {
+    "correct": "$V_P = 12 + 20 + 8 = 40$. $\\frac{8}{40} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        8,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Put the interaction itself into the total: 40, not 32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-phenotypic-plasticity-17",
+   "unit": "quantitative-traits",
+   "topic": "phenotypic-plasticity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Under which conditions do you expect adaptive plasticity to evolve? Select all that apply.",
+   "options": [
+    "Conditions differ from year to year",
+    "A cue tells in time what conditions will come",
+    "One form is best whatever the conditions",
+    "Genotypes do not differ in their response"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Plasticity needs variable conditions, a reliable cue, and genetic variation in the response.",
+    "options": [
+     "Right: a fixed form would often be the wrong one.",
+     "Right: without a warning the wrong form is made.",
+     "Then a fixed form does as well at a lower price.",
+     "Without genetic variation in the response, selection has nothing to act on."
+    ]
+   }
+  }
+ ]
+}

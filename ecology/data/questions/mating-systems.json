@@ -1,0 +1,757 @@
+{
+ "stimuli": {
+  "mating-systems-s1": {
+   "kind": "quantitative",
+   "title": "Who raises young birds?",
+   "text": "In 2006 Andrew Cockburn estimated how the young are cared for in the bird species of the world.",
+   "source": "Cockburn, Proceedings of the Royal Society B 273 (2006), rounded",
+   "table": {
+    "caption": "Parental care in birds",
+    "cols": [
+     "Who cares for the young",
+     "Percent of species"
+    ],
+    "rows": [
+     [
+      "A pair",
+      "81"
+     ],
+     [
+      "A pair or group with helpers",
+      "9"
+     ],
+     [
+      "The female alone",
+      "8"
+     ],
+     [
+      "The male alone",
+      "1"
+     ],
+     [
+      "Birds of another species (as in cuckoos)",
+      "1"
+     ]
+    ]
+   }
+  },
+  "mating-systems-s2": {
+   "kind": "quantitative",
+   "title": "Choosing a territory",
+   "text": "In a marsh songbird, males hold territories of different quality. A female can settle as the only female or as the second one. A second female gets little help from the male. The table shows the young that a female raises on average.",
+   "invented": true,
+   "table": {
+    "caption": "Success of females (invented data for practice)",
+    "cols": [
+     "Territory",
+     "Young raised by the first female",
+     "Young raised by the second female"
+    ],
+    "rows": [
+     [
+      "A (best)",
+      "5.0",
+      "3.6"
+     ],
+     [
+      "B",
+      "4.1",
+      "2.9"
+     ],
+     [
+      "C",
+      "3.2",
+      "2.2"
+     ],
+     [
+      "D (poorest)",
+      "2.4",
+      "1.6"
+     ]
+    ]
+   }
+  },
+  "mating-systems-s3": {
+   "kind": "quantitative",
+   "title": "Whose chicks?",
+   "text": "DNA tests show the fathers of all chicks in four neighboring nests of a small bird. No other males live nearby.",
+   "invented": true,
+   "table": {
+    "caption": "Fathers and nests (invented data for practice)",
+    "cols": [
+     "Male",
+     "Chicks in his nest",
+     "Of these, his own",
+     "His chicks in other nests"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "4",
+      "3"
+     ],
+     [
+      "2",
+      "4",
+      "2",
+      "0"
+     ],
+     [
+      "3",
+      "3",
+      "1",
+      "1"
+     ],
+     [
+      "4",
+      "5",
+      "3",
+      "2"
+     ]
+    ]
+   }
+  },
+  "mating-systems-s4": {
+   "kind": "quantitative",
+   "title": "Sand towers",
+   "text": "In a lake fish, each male builds a tower of sand, and females visit and spawn at some of them. Researchers changed 40 towers at random and counted spawnings for ten days.",
+   "invented": true,
+   "table": {
+    "caption": "Towers and spawnings (invented data for practice)",
+    "cols": [
+     "What was done",
+     "Mean spawnings per male"
+    ],
+    "rows": [
+     [
+      "Tower lowered by a third",
+      "1.1"
+     ],
+     [
+      "Tower left alone",
+      "2.4"
+     ],
+     [
+      "Sand taken off and put back",
+      "2.3"
+     ],
+     [
+      "Tower raised by a third",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-mating-systems-1",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a species of wader, some females lay eggs for two or three males in one summer, and each male sits on one clutch. What is this mating system called?",
+   "options": [
+    "Monogamy",
+    "Polygyny",
+    "A lek",
+    "Polyandry"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Poly means many. In polyandry the \"andr\" stands for males, in polygyny the \"gyn\" stands for females.",
+    "options": [
+     "That is one male with one female.",
+     "That is one male with several females.",
+     "On a lek, males display in a group and females raise the young.",
+     "Right: one female with several males."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-2",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Take 11,000 as the number of bird species. In about how many does the female care alone?",
+   "stimulus": "mating-systems-s1",
+   "why": {
+    "correct": "$0.08 \\times 11{,}000 = 880$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      11000,
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        11000,
+        0.81
+       ]
+      },
+      "why": "That is the number with care by a pair."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        11000,
+        0.8
+       ]
+      },
+      "why": "8% is 0.08, not 0.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-3",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About 9% of mammal species live in pairs of one male and one female. Which difference between birds and mammals explains best why pairs are so much more common in birds?",
+   "stimulus": "mating-systems-s1",
+   "options": [
+    "A father bird can warm eggs and bring food",
+    "Mammals have more young at a time than birds",
+    "Mammals live longer, so they meet more partners",
+    "Birds can fly, so males can guard larger areas"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When two parents can raise many more young than one, staying pays for the male as well.",
+    "options": [
+     "Right: a second parent can add a lot. In mammals, pregnancy and milk leave him less to do.",
+     "Numbers of young overlap widely in the two groups.",
+     "Many birds live long and still breed in pairs.",
+     "A larger area would make several mates easier, not harder."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-4",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Do these numbers show that 81% of bird species are faithful to one partner?",
+   "stimulus": "mating-systems-s1",
+   "options": [
+    "Yes, since both birds of the pair raise the young together",
+    "Yes, since birds with several mates do not help at a nest",
+    "No, since care does not show who the father is",
+    "No, since the numbers are based on a few species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Social monogamy and genetic monogamy are two different things.",
+    "options": [
+     "Raising young together does not show who the father is.",
+     "Some males do both.",
+     "Right: DNA tests find young of other males in most species.",
+     "The estimate covers the birds of the world."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-5",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Females arrive one after another, and each takes the best place left. The first takes A and the second takes B. What should the third do?",
+   "stimulus": "mating-systems-s2",
+   "options": [
+    "Take C as the first female",
+    "Join the first female on A",
+    "Join the second female on B",
+    "Take D as the first female"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare each empty territory with a second place on each taken one.",
+    "options": [
+     "She would raise 3.2 there.",
+     "Right: 3.6 is the best number left.",
+     "She would raise 2.9 there.",
+     "2.4 is the lowest of her main choices."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-6",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more young does the third female raise by this choice than on the best empty territory?",
+   "stimulus": "mating-systems-s2",
+   "why": {
+    "correct": "$3.6 - 3.2 = 0.4$ young."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.6,
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "young",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5,
+        3.6
+       ]
+      },
+      "why": "That is what she loses against the first female on A. Compare with territory C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-7",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Five females arrive in all. Which male stays without a mate?",
+   "stimulus": "mating-systems-s2",
+   "options": [
+    "The male on A",
+    "The male on B",
+    "The male on C",
+    "The male on D"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Follow the choices: A, B, second on A, C, second on B. The females chose for themselves, and the male on D is left over.",
+    "options": [
+     "He has two mates.",
+     "The fifth female joins B: 2.9 is more than the 2.4 on D.",
+     "The fourth female takes C: 3.2 is more than 2.9.",
+     "Right: his land offers less than a second place on either of the two best territories."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-8",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another year, chicks need twice as much food, and a male cannot help two nests at all. A second female now raises 1.0 young on A. What does the model predict?",
+   "stimulus": "mating-systems-s2",
+   "options": [
+    "Females settle with unmated males first",
+    "More females join the male on A",
+    "Females stop choosing by the quality of the territory",
+    "Males on poor territories get two mates"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The more a father's help matters, the harder it is for polygyny to pay for a female.",
+    "options": [
+     "Right: even D, the poorest place, offers more than 1.0 if first females still do as in the table.",
+     "A second place there is now the poorest choice.",
+     "They still take the best empty one first.",
+     "A second place on D is worse still."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-9",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the chicks in the four nests are extra-pair young?",
+   "stimulus": "mating-systems-s3",
+   "why": {
+    "correct": "Not his own: $0 + 2 + 2 + 2 = 6$ of 16 chicks, so 37.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        16
+       ]
+      },
+      "why": "That is the share of chicks that belong to the male of the nest."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "That is the share of nests with such chicks. Count the chicks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-10",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chicks did male 1 father in all?",
+   "stimulus": "mating-systems-s3",
+   "why": {
+    "correct": "$4 + 3 = 7$ chicks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "chicks",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "He has 3 more in the nests of others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-11",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does the test change the picture of success among the males?",
+   "stimulus": "mating-systems-s3",
+   "options": [
+    "The males are more alike than the nests suggest",
+    "The males differ more than the nests suggest",
+    "Male 4 did best, since his nest was the largest",
+    "The females raised fewer chicks than was thought"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Large differences in success give sexual selection more to work with, even in birds that live in pairs.",
+    "options": [
+     "Nests hold 3 to 5 chicks. The number fathered runs from 2 to 7.",
+     "Right: 7, 2, 2 and 5 chicks, against 4, 4, 3 and 5 in the nests.",
+     "He fathered 5 in all. Male 1 fathered 7.",
+     "The number of chicks in the nests is the same as before."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-12",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was sand taken off some towers and put back?",
+   "stimulus": "mating-systems-s4",
+   "options": [
+    "To make these towers better than the others",
+    "To see whether females notice a new tower",
+    "To check that the disturbance alone has no effect",
+    "To give the males more practice at building"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A control should copy each part of the treatment except the one being tested.",
+    "options": [
+     "They ended up as they were before.",
+     "The tower was not new. It was the same one with the same height.",
+     "Right: 2.3 against 2.4 says that handling did not matter.",
+     "The researchers did the work, and practice was not studied."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-13",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many spawnings did a raised tower bring, compared with a lowered one?",
+   "stimulus": "mating-systems-s4",
+   "why": {
+    "correct": "$\\frac{4.0}{1.1} = 3.6$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      1.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4,
+        1.1
+       ]
+      },
+      "why": "That is the difference. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        2.4
+       ]
+      },
+      "why": "That compares with towers left alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-14",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the experiment show that a survey of natural towers could not?",
+   "stimulus": "mating-systems-s4",
+   "options": [
+    "That height itself changes the number of spawnings",
+    "That tall towers are found in this lake",
+    "That females gain healthier young from tall towers",
+    "That males with tall towers live longer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chance decided which male got a tall tower, so the quality of the male cannot explain the result.",
+    "options": [
+     "Right: in a survey, tall towers might just belong to strong or old males.",
+     "A survey shows that easily.",
+     "The young were not studied. Why females prefer height remains open.",
+     "Survival was not measured."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-15",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of sexual selection? Select all that apply.",
+   "options": [
+    "Stags with larger antlers win fights and mate with more hinds",
+    "Dark mice are caught by owls less often on dark soil",
+    "Female crickets walk toward the male with the longest song",
+    "Plants with deep roots survive a drought and set seed"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask whether the advantage comes from getting mates.",
+    "options": [
+     "Right: rivalry for mates.",
+     "That is about survival.",
+     "Right: choice by the other sex.",
+     "That is about survival and seed set, not about getting mates."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-16",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Male bullfrogs defend the pools where eggs develop best, and females lay there. A few males get most of the mates. What keeps other males from mating?",
+   "options": [
+    "They fail to find the females that are ready to lay",
+    "They hold no place that females need",
+    "They have used up their sperm",
+    "They are busy raising the young of other males"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If food or nest sites come in rich patches, a male who holds one can have several mates.",
+    "options": [
+     "The females are easy to find. They come to the best pools.",
+     "Right: this is polygyny by defending a resource.",
+     "Males without mates have plenty.",
+     "Male care is not part of this story."
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-17",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "On a lek of 25 male birds, 3 males get 51 of the 60 matings seen. What percent of the matings go to these three?",
+   "why": {
+    "correct": "$\\frac{51}{60} = 85\\%$ of the matings go to 12% of the males."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      51,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is their share of the males."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        51,
+        75
+       ]
+      },
+      "why": "Divide by the 60 matings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mating-systems-18",
+   "unit": "evolution-behavior",
+   "topic": "mating-systems",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a species in which males leave after mating.",
+   "why": {
+    "correct": "Where the food is, how females are spread out and how much care the young need decide which system you find."
+   },
+   "specific": {
+    "frame": "If one parent can raise the young alone and females live in groups, a male can gain most by ___. The usual result is ___. Such males are often ___ than the females.",
+    "slots": {
+     "a": {
+      "label": "Best for the male",
+      "options": [
+       "seeking more mates",
+       "staying to feed the young"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If his help adds little, staying costs him other matings."
+      }
+     },
+     "b": {
+      "label": "Mating system",
+      "options": [
+       "polygyny",
+       "polyandry",
+       "monogamy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one female with several males.",
+       "2": "Pairs are expected when two parents are needed."
+      }
+     },
+     "c": {
+      "label": "Size",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rivalry among males often favors size."
+      }
+     }
+    },
+    "model": "A male can gain most by seeking more mates. The usual result is polygyny. Such males are often larger than the females."
+   }
+  }
+ ]
+}

@@ -433,7 +433,7 @@
       var g = G, w = W, h = H;
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
       svg.querySelector('defs').innerHTML = defs();
-      var bg = '<rect width="' + w + '" height="' + g.gy + '" fill="url(#ft2-wall)"/>';
+      var bg = '<rect width="' + w + '" height="' + g.gy + '" fill="url(#ft2-wall)"/>' + window.LevlFx.art.lab(w, g.gy, { win: 0.06, shelf: 0.8 });
       if(st.tab !== 'flow') bg += '<rect width="' + w + '" height="' + g.gy + '" fill="url(#ft2-tile)" opacity=".5"/>';
       bg += '<rect y="' + n1(g.gy) + '" width="' + w + '" height="' + n1(h - g.gy) + '" fill="url(#ft2-bench)"/><line class="ft2-edge" x1="0" x2="' + w + '" y1="' + n1(g.gy + 0.5) + '" y2="' + n1(g.gy + 0.5) + '"/>';
       gBg.innerHTML = bg; gW.innerHTML = ''; gF.innerHTML = ''; gL.innerHTML = '';

@@ -575,6 +575,32 @@
    "why": {
     "correct": "The interpretation names the confidence level, the interval, and the parameter in context: the proportion of all students at the university, not the 400 in the sample."
    }
+  },
+  {
+   "id": "stat-ci-one-proportion-17",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "ci-one-proportion",
+   "practice": "4.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 95% confidence interval for a proportion, based on 400 people, has a margin of error of 0.049. Researchers want a margin about half as large with the same confidence. How many people do they need?",
+   "options": [
+    "About 800, since doubling the sample size halves the margin",
+    "About 200, since a smaller sample has a smaller margin",
+    "About 400, since only the confidence level sets the margin",
+    "About 1,600, since the margin shrinks with the square root of $n$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The margin is $z^*\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$. To halve it with the same $z^*$ and a similar $\\hat{p}$, multiply $n$ by 4: $400 \\times 4 = 1600$.",
+    "options": [
+     "Doubling $n$ divides the margin by only $\\sqrt{2} \\approx 1.41$.",
+     "A smaller sample gives a larger margin of error.",
+     "The margin depends on both the confidence level and the sample size.",
+     "Right: $\\sqrt{4} = 2$, so four times the sample halves the margin."
+    ]
+   }
   }
  ]
 }

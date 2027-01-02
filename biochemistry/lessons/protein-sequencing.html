@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequencing and mass spectrometry — Biochemistry | LevlPrep</title>
+<meta name="description" content="Cut a chain with enzymes that have known sites, read or weigh the pieces, and use overlaps to order them.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/protein-sequencing.html">
+<meta property="og:title" content="Sequencing and mass spectrometry — Biochemistry | LevlPrep">
+<meta property="og:description" content="Cut a chain with enzymes that have known sites, read or weigh the pieces, and use overlaps to order them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/protein-sequencing.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/protein-sequencing.html#lesson",
+      "name": "Sequencing and mass spectrometry",
+      "url": "https://levlprep.com/biochemistry/lessons/protein-sequencing.html",
+      "description": "Cut a chain with enzymes that have known sites, read or weigh the pieces, and use overlaps to order them.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Edman degradation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "protease"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "trypsin"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "chymotrypsin"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mass spectrometry"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mass-to-charge ratio"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "residue mass"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "tandem mass spectrometry"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Purifying and studying proteins",
+          "item": "https://levlprep.com/biochemistry/chapters/studying-proteins.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sequencing and mass spectrometry",
+          "item": "https://levlprep.com/biochemistry/lessons/protein-sequencing.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="protein-sequencing" data-unit="studying-proteins">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/studying-proteins.html">Purifying and studying proteins</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Sequencing and mass spectrometry</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/protein-chromatography.html" data-toc-t="protein-chromatography"><span class="tb-toc-tick"></span>Chromatography</a><a class="tb-toc-topic" href="../lessons/protein-electrophoresis.html" data-toc-t="protein-electrophoresis"><span class="tb-toc-tick"></span>SDS-PAGE and isoelectric focusing</a><a class="tb-toc-topic" href="../lessons/purification-tables.html" data-toc-t="purification-tables"><span class="tb-toc-tick"></span>Specific activity and purification tables</a><a class="tb-toc-topic on" href="../lessons/protein-sequencing.html" data-toc-t="protein-sequencing" aria-current="page"><span class="tb-toc-tick"></span>Sequencing and mass spectrometry</a><a class="tb-toc-topic" href="../lessons/protein-structure-methods.html" data-toc-t="protein-structure-methods"><span class="tb-toc-tick"></span>X-ray crystallography, cryo-EM and NMR</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="X-ray crystallography, cryo-EM and NMR" data-next-unit="studying-proteins">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 4 · Topic 4.4</div>
+    <h1>Sequencing and mass spectrometry</h1>
+    <p class="lede">Cut a chain with enzymes that have known sites, read or weigh the pieces, and use overlaps to order them.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Calculate</span><span class="bch-tag">Interpret data</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 4 · Purifying and studying proteins</p>
+    <p class="bch-ls-links"><a href="../chapters/studying-proteins.html">&larr; Back to the chapter</a><a href="../notes/protein-sequencing.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">A <span class="gl" tabindex="0" data-c="mass-spectrometry">mass spectrometer</span> can weigh a protein so exactly that it notices when two cysteines have joined and lost two hydrogen atoms. From the same machine you can read the order of the amino acids.</div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="protein-sequencing-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Which end of a peptide has a free amino group?</p><ol class="bch-opts"><li>The end written on the left</li><li>The end written on the right</li><li>Both ends</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Sequences are written from the amino end to the carboxyl end.</p><ul><li><b>Correct:</b> The end written on the left: </li><li>The end written on the right: </li><li>Both ends: </li></ul></details></div><div class="bch-q" data-qid="protein-sequencing-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> Which side chains are positive at pH 7?</p><ol class="bch-opts"><li>Lysine and arginine</li><li>Aspartate and glutamate</li><li>Leucine and valine</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Trypsin finds these two and cuts after them.</p><ul><li><b>Correct:</b> Lysine and arginine: </li><li>Aspartate and glutamate: </li><li>Leucine and valine: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="protein-sequencing-overlap"><img src="../figures/protein-sequencing-overlap.svg" alt="A peptide of 14 amino acids, GFAKLMERYSWKVD, drawn as beads. Above it are the four pieces made by trypsin, which cuts after K and R: GFAK, LMER, YSWK and VD. Below it are the four pieces made by chymotrypsin, which cuts after F, W and Y: GF, AKLMERY, SW and KVD. The long piece AKLMERY bridges two of the trypsin cuts." width="640" height="483" loading="lazy" decoding="async"></div><figcaption>Pieces from one enzyme bridge the cuts made by the other. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause">Cut the protein with a <span class="gl" tabindex="0" data-c="protease">protease</span> that knows its site</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">you get short pieces with ends you can predict</span></li><li><span class="bch-cause">Weigh the pieces, or read them from one end</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">you know what each piece is</span></li><li><span class="bch-cause">Cut a second sample at other sites</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">the new pieces overlap the first ones</span></li><li><span class="bch-cause">Line up the overlaps</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">the order of the whole chain appears</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li><b><span class="gl" tabindex="0" data-c="trypsin">Trypsin</span></b> cuts after K and R, but not before P.</li><li><b><span class="gl" tabindex="0" data-c="edman-degradation">Edman degradation</span></b> reads from the <a class="gl" href="../notes/peptide-bond.html" data-c="n-terminus">amino end</a>, one <a class="gl" href="../notes/peptide-bond.html" data-c="residue">residue</a> in each round, for about 50 rounds at best.</li><li>A mass spectrometer measures <i><span class="gl" tabindex="0" data-c="mass-to-charge">m/z</span></i>. Mass = z × (<i>m/z</i> − 1.007).</li><li>Gaps between fragments of the same series are <b><span class="gl" tabindex="0" data-c="residue-mass">residue masses</span></b>.</li><li>Leucine and isoleucine have the same mass, so mass alone does not tell them apart.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> The peak at the largest <i>m/z</i> is the mass of the protein.</p><p class="bch-right"><b>What actually happens:</b> Each peak is a mass divided by a charge. Work out the charge first, then the mass.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-set"><section class="bch-stim" data-stim="protein-sequencing-s1" aria-labelledby="stim-protein-sequencing-s1"><p class="bch-stim-k">Data</p><h3 id="stim-protein-sequencing-s1">Two sets of pieces from one peptide</h3><div class="bch-stim-text">A peptide was cut in two separate tubes. Trypsin cuts after K and R. Chymotrypsin here cuts after F, W and Y. Each piece was sequenced. The pieces are listed in no particular order, with the amino end on the left.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Pieces of the peptide (invented data for practice)"><table class="bch-data"><caption>Pieces of the peptide (invented data for practice)</caption><thead><tr><th scope="col">Tube</th><th scope="col">Pieces</th></tr></thead><tbody><tr><th scope="row">Trypsin</th><td>LMER, VD, YSWK, GFAK</td></tr><tr><th scope="row">Chymotrypsin</th><td>KVD, GF, SW, AKLMERY</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-protein-sequencing-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Which tryptic piece comes from the carboxyl end of the peptide?</p><ol class="bch-opts"><li>LMER</li><li>VD</li><li>YSWK</li><li>GFAK</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Look for the piece whose last amino acid does not fit the enzyme.</p><ul><li>LMER: It ends in R, so trypsin cut there and more chain followed.</li><li><b>Correct:</b> VD: Right: it does not end in K or R, so trypsin did not make its right end. That end was already there.</li><li>YSWK: It ends in K, a place where trypsin cuts.</li><li>GFAK: It ends in K, a place where trypsin cuts.</li></ul></details></div><div class="bch-q" data-qid="bch-protein-sequencing-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What is the sequence of the whole peptide?</p><ol class="bch-opts"><li>GFAKYSWKLMERVD</li><li>LMERGFAKYSWKVD</li><li>GFAKLMERYSWKVD</li><li>YSWKGFAKLMERVD</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Use one set to bridge the cuts in the other. Each chymotrypsin piece that contains K or R in its middle joins two tryptic pieces.</p><ul><li>GFAKYSWKLMERVD: Then chymotrypsin would give AKY, and the list has AKLMERY.</li><li>LMERGFAKYSWKVD: Then R would be followed by G. The piece AKLMERY shows R followed by Y.</li><li><b>Correct:</b> GFAKLMERYSWKVD: Right: AKLMERY joins GFAK to LMER to Y, and KVD joins YSWK to VD.</li><li>YSWKGFAKLMERVD: Then R would be followed by V, and AKLMERY would not be possible.</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="protein-sequencing-s2" aria-labelledby="stim-protein-sequencing-s2"><p class="bch-stim-k">Data</p><h3 id="stim-protein-sequencing-s2">Weighing a protein with several charges</h3><div class="bch-stim-text">A pure protein was sprayed into a mass spectrometer. The same protein shows up several times because its molecules pick up different numbers of protons. Each proton adds 1.007 to the mass and one charge. Neighboring peaks differ by one proton.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Peaks from one protein (invented data for practice)"><table class="bch-data"><caption>Peaks from one protein (invented data for practice)</caption><thead><tr><th scope="col">Peak</th><th scope="col"><i>m/z</i></th></tr></thead><tbody><tr><th scope="row">P</th><td>1249.01</td></tr><tr><th scope="row">Q</th><td>1135.55</td></tr><tr><th scope="row">R</th><td>1041.01</td></tr><tr><th scope="row">S</th><td>961.01</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-protein-sequencing-5"><p class="bch-q-stem"><span class="bch-q-n">3.</span> How many charges does peak P carry? Use the peak next to it.</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p>Let P carry <i>z</i> and Q carry <i>z</i> + 1. Both give the same mass: <math class="bch-m"><semantics><mrow><mi>z</mi><mo stretchy="false">(</mo><mn>1249.01</mn><mo>−</mo><mn>1.007</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z(1249.01 - 1.007)</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (z+1)</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">(</mo><mn>1135.55</mn><mo>−</mo><mn>1.007</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1135.55 - 1.007)</annotation></semantics></math>. So <math class="bch-m"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mn>1134.54</mn><mn>113.46</mn></mfrac><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">z = \frac{1134.54}{113.46} = 10</annotation></semantics></math>.</p><ul><li>Answer: 10</li></ul></details></div><div class="bch-q" data-qid="bch-protein-sequencing-6"><p class="bch-q-stem"><span class="bch-q-n">4.</span> What is the mass of the protein, in Da?</p><p class="bch-small">Type a number, then its unit (Da).</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><mn>10</mn><mo>×</mo><mo stretchy="false">(</mo><mn>1249.01</mn><mo>−</mo><mn>1.007</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">10 \times (1249.01 - 1.007)</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>12</mn><mo>,</mo><mn>480</mn></mrow><annotation encoding="application/x-tex">= 12{,}480</annotation></semantics></math> Da.</p><ul><li>Answer: 12,480 Da</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="protein-sequencing-s3" aria-labelledby="stim-protein-sequencing-s3"><p class="bch-stim-k">Data</p><h3 id="stim-protein-sequencing-s3">Reading a peptide from its fragments</h3><div class="bch-stim-text">One peptide was picked and broken in the spectrometer. The table lists fragments that all start at its amino end and carry one charge. Residue masses in Da: G 57.02, A 71.04, S 87.03, V 99.07, L and I 113.08, D 115.03, Q 128.06, K 128.09, E 129.04, F 147.07. The smallest fragment is A followed by V.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Fragments that share the amino end (invented data for practice)"><table class="bch-data"><caption>Fragments that share the amino end (invented data for practice)</caption><thead><tr><th scope="col">Fragment</th><th scope="col"><i>m/z</i></th></tr></thead><tbody><tr><th scope="row">1</th><td>171.11</td></tr><tr><th scope="row">2</th><td>258.14</td></tr><tr><th scope="row">3</th><td>387.19</td></tr><tr><th scope="row">4</th><td>500.27</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-protein-sequencing-9"><p class="bch-q-stem"><span class="bch-q-n">5.</span> Which amino acid comes third in the peptide?</p><ol class="bch-opts"><li>Serine</li><li>Valine</li><li>Alanine</li><li>Glycine</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Each step from one fragment to the next is one residue. Match the difference to the list.</p><ul><li><b>Correct:</b> Serine: Right: 258.14 − 171.11 = 87.03, the residue mass of S.</li><li>Valine: V adds 99.07. It is already in the first fragment.</li><li>Alanine: A adds 71.04, and the step is 87.03.</li><li>Glycine: G adds 57.02, and the step is 87.03.</li></ul></details></div><div class="bch-q" data-qid="bch-protein-sequencing-10"><p class="bch-q-stem"><span class="bch-q-n">6.</span> What do the next two steps say about positions 4 and 5?</p><ol class="bch-opts"><li>Position 4 is Q and position 5 is D</li><li>Position 4 is L or I and position 5 is E</li><li>Position 4 is E and position 5 is L or I</li><li>Position 4 is E and position 5 is D</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>387.19 − 258.14 = 129.05 and 500.27 − 387.19 = 113.08. Small differences in the last digit are rounding.</p><ul><li>Position 4 is Q and position 5 is D: The steps would be 128.06 and 115.03.</li><li>Position 4 is L or I and position 5 is E: That is the right pair in the wrong order. The step of 129.05 comes first.</li><li><b>Correct:</b> Position 4 is E and position 5 is L or I: Right: the steps are 129.05 and 113.08. L and I weigh the same.</li><li>Position 4 is E and position 5 is D: D would add 115.03. The second step is 113.08.</li></ul></details></div></div><div class="bch-q" data-qid="bch-protein-sequencing-14"><p class="bch-q-stem"><span class="bch-q-n">7.</span> Each round of an Edman run works on 97% of the chains that are still in step. What percent is still in step after 30 rounds?</p><p class="bch-small">Type a number, then its unit (%).</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><msup><mn>0.97</mn><mn>30</mn></msup><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">0.97^{30} = 0.40</annotation></semantics></math>, so 40%.</p><ul><li>Answer: 40.1%</li></ul></details></div><div class="bch-q" data-qid="bch-protein-sequencing-17"><p class="bch-q-stem"><span class="bch-q-n">8.</span> You need to know which side chains of a protein carry sugar groups. Why is the DNA sequence of its gene not enough?</p><ol class="bch-opts"><li>The gene lists the amino acids in the reverse order</li><li>The gene leaves out amino acids with charged side chains</li><li>The gene can be read for the first 50 amino acids</li><li>The sugars are added after the chain has been made</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Mass spectrometry of the pieces shows which ones are heavier than the sequence predicts.</p><ul><li>The gene lists the amino acids in the reverse order: The gene gives the order correctly.</li><li>The gene leaves out amino acids with charged side chains: Each amino acid of the chain is coded.</li><li>The gene can be read for the first 50 amino acids: That limit belongs to Edman degradation, not to DNA.</li><li><b>Correct:</b> The sugars are added after the chain has been made: Right: the gene codes the chain. What is added later has to be found on the protein itself.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">Cut a chain with enzymes that have known sites, read or weigh the pieces, and use overlaps to order them. Mass spectrometry gives exact masses, shows added groups, and spells out short sequences from the gaps between fragments.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="protein-structure-methods.html">X-ray crystallography, cryo-EM and NMR &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="protein-structure-methods.html">Next: X-ray crystallography, cryo-EM and NMR (4.5)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="protein-structure-methods.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:protein-sequencing">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"protein-sequencing","unit":"studying-proteins","free":false,"prereq":[{"id":"protein-sequencing-pre-1","type":"single","unit":"studying-proteins","topic":"protein-sequencing","q":"Which end of a peptide has a free amino group?","options":["The end written on the left","The end written on the right","Both ends"],"correct":0,"why":{"correct":"Sequences are written from the amino end to the carboxyl end.","options":["","",""]},"reviewHref":"../notes/peptide-bond.html","reviewTitle":"The peptide bond"},{"id":"protein-sequencing-pre-2","type":"single","unit":"studying-proteins","topic":"protein-sequencing","q":"Which side chains are positive at pH 7?","options":["Lysine and arginine","Aspartate and glutamate","Leucine and valine"],"correct":0,"why":{"correct":"Trypsin finds these two and cuts after them.","options":["","",""]},"reviewHref":"../notes/amino-acid-side-chains.html","reviewTitle":"The twenty side chains"}],"check":[{"id":"bch-protein-sequencing-1","type":"single","unit":"studying-proteins","topic":"protein-sequencing","practice":"5","level":"apply","diff":2,"stimulus":"protein-sequencing-s1","q":"Which tryptic piece comes from the carboxyl end of the peptide?","options":["LMER","VD","YSWK","GFAK"],"correct":1,"why":{"correct":"Look for the piece whose last amino acid does not fit the enzyme.","options":["It ends in R, so trypsin cut there and more chain followed.","Right: it does not end in K or R, so trypsin did not make its right end. That end was already there.","It ends in K, a place where trypsin cuts.","It ends in K, a place where trypsin cuts."]}},{"id":"bch-protein-sequencing-2","type":"single","unit":"studying-proteins","topic":"protein-sequencing","practice":"5","level":"analyze","diff":3,"stimulus":"protein-sequencing-s1","q":"What is the sequence of the whole peptide?","options":["GFAKYSWKLMERVD","LMERGFAKYSWKVD","GFAKLMERYSWKVD","YSWKGFAKLMERVD"],"correct":2,"why":{"correct":"Use one set to bridge the cuts in the other. Each chymotrypsin piece that contains K or R in its middle joins two tryptic pieces.","options":["Then chymotrypsin would give AKY, and the list has AKLMERY.","Then R would be followed by G. The piece AKLMERY shows R followed by Y.","Right: AKLMERY joins GFAK to LMER to Y, and KVD joins YSWK to VD.","Then R would be followed by V, and AKLMERY would not be possible."]}},{"id":"bch-protein-sequencing-5","type":"numeric","unit":"studying-proteins","topic":"protein-sequencing","practice":"4","level":"analyze","diff":3,"stimulus":"protein-sequencing-s2","q":"How many charges does peak P carry? Use the peak next to it.","numeric":{"from":{"fn":"round","args":[{"fn":"div","args":[{"fn":"sub","args":[1135.55,1.007]},{"fn":"sub","args":[1249.01,1135.55]}]}]},"prob":false,"tol":0.2,"mistakes":[{"value":11,"why":"That is the charge on peak Q. A smaller \u003ci>m/z\u003c/i> means more charge."},{"value":1,"why":"If P had one charge, Q would have two, and its \u003ci>m/z\u003c/i> would be about half as large."}],"answer":10},"why":{"correct":"Let P carry \u003ci>z\u003c/i> and Q carry \u003ci>z\u003c/i> + 1. Both give the same mass: \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmi>z\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>1249.01\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1.007\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">z(1249.01 - 1.007)\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>z\u003c/mi>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= (z+1)\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">(\u003c/mo>\u003cmn>1135.55\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1.007\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">(1135.55 - 1.007)\u003c/annotation>\u003c/semantics>\u003c/math>. So \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmi>z\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>1134.54\u003c/mn>\u003cmn>113.46\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>10\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">z = \\frac{1134.54}{113.46} = 10\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bch-protein-sequencing-6","type":"numeric","unit":"studying-proteins","topic":"protein-sequencing","practice":"4","level":"apply","diff":2,"stimulus":"protein-sequencing-s2","q":"What is the mass of the protein, in Da?","numeric":{"from":{"fn":"mul","args":[10,{"fn":"sub","args":[1249.01,1.007]}]},"prob":false,"unit":"Da","tol":2,"mistakes":[{"from":{"fn":"mul","args":[10,1249.01]},"why":"That still includes the ten protons. Take away 1.007 for each charge.","value":12490.1},{"value":1249.01,"why":"That is mass divided by charge. Multiply by the 10 charges."}],"answer":12480.03},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmn>10\u003c/mn>\u003cmo>×\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>1249.01\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1.007\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">10 \\times (1249.01 - 1.007)\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>12\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>480\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 12{,}480\u003c/annotation>\u003c/semantics>\u003c/math> Da."}},{"id":"bch-protein-sequencing-9","type":"single","unit":"studying-proteins","topic":"protein-sequencing","practice":"5","level":"apply","diff":2,"stimulus":"protein-sequencing-s3","q":"Which amino acid comes third in the peptide?","options":["Serine","Valine","Alanine","Glycine"],"correct":0,"why":{"correct":"Each step from one fragment to the next is one residue. Match the difference to the list.","options":["Right: 258.14 − 171.11 = 87.03, the residue mass of S.","V adds 99.07. It is already in the first fragment.","A adds 71.04, and the step is 87.03.","G adds 57.02, and the step is 87.03."]}},{"id":"bch-protein-sequencing-10","type":"single","unit":"studying-proteins","topic":"protein-sequencing","practice":"5","level":"analyze","diff":2,"stimulus":"protein-sequencing-s3","q":"What do the next two steps say about positions 4 and 5?","options":["Position 4 is Q and position 5 is D","Position 4 is L or I and position 5 is E","Position 4 is E and position 5 is L or I","Position 4 is E and position 5 is D"],"correct":2,"why":{"correct":"387.19 − 258.14 = 129.05 and 500.27 − 387.19 = 113.08. Small differences in the last digit are rounding.","options":["The steps would be 128.06 and 115.03.","That is the right pair in the wrong order. The step of 129.05 comes first.","Right: the steps are 129.05 and 113.08. L and I weigh the same.","D would add 115.03. The second step is 113.08."]}},{"id":"bch-protein-sequencing-14","type":"numeric","unit":"studying-proteins","topic":"protein-sequencing","practice":"4","level":"apply","diff":2,"q":"Each round of an Edman run works on 97% of the chains that are still in step. What percent is still in step after 30 rounds?","numeric":{"from":{"fn":"mul","args":[100,{"fn":"pow","args":[0.97,30]}]},"prob":false,"unit":"%","tol":1,"mistakes":[{"value":10,"why":"That takes away 3 percentage points each time. Each round works on 97% of what is left, so multiply."},{"value":97,"why":"That is after one round only."}],"answer":40.1007068543},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>0.97\u003c/mn>\u003cmn>30\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>0.40\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.97^{30} = 0.40\u003c/annotation>\u003c/semantics>\u003c/math>, so 40%."}},{"id":"bch-protein-sequencing-17","type":"single","unit":"studying-proteins","topic":"protein-sequencing","practice":"1","level":"apply","diff":2,"q":"You need to know which side chains of a protein carry sugar groups. Why is the DNA sequence of its gene not enough?","options":["The gene lists the amino acids in the reverse order","The gene leaves out amino acids with charged side chains","The gene can be read for the first 50 amino acids","The sugars are added after the chain has been made"],"correct":3,"why":{"correct":"Mass spectrometry of the pieces shows which ones are heavier than the sequence predicts.","options":["The gene gives the order correctly.","Each amino acid of the chain is coded.","That limit belongs to Edman degradation, not to DNA.","Right: the gene codes the chain. What is added later has to be found on the protein itself."]}}],"stimuli":{"protein-sequencing-s1":{"kind":"quantitative","title":"Two sets of pieces from one peptide","html":"\u003cdiv class=\"bch-stim-text\">A peptide was cut in two separate tubes. Trypsin cuts after K and R. Chymotrypsin here cuts after F, W and Y. Each piece was sequenced. The pieces are listed in no particular order, with the amino end on the left.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pieces of the peptide (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Pieces of the peptide (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Tube\u003c/th>\u003cth scope=\"col\">Pieces\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Trypsin\u003c/th>\u003ctd>LMER, VD, YSWK, GFAK\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Chymotrypsin\u003c/th>\u003ctd>KVD, GF, SW, AKLMERY\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"protein-sequencing-s2":{"kind":"quantitative","title":"Weighing a protein with several charges","html":"\u003cdiv class=\"bch-stim-text\">A pure protein was sprayed into a mass spectrometer. The same protein shows up several times because its molecules pick up different numbers of protons. Each proton adds 1.007 to the mass and one charge. Neighboring peaks differ by one proton.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Peaks from one protein (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Peaks from one protein (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Peak\u003c/th>\u003cth scope=\"col\">\u003ci>m/z\u003c/i>\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">P\u003c/th>\u003ctd>1249.01\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Q\u003c/th>\u003ctd>1135.55\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">R\u003c/th>\u003ctd>1041.01\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S\u003c/th>\u003ctd>961.01\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"protein-sequencing-s3":{"kind":"quantitative","title":"Reading a peptide from its fragments","html":"\u003cdiv class=\"bch-stim-text\">One peptide was picked and broken in the spectrometer. The table lists fragments that all start at its amino end and carry one charge. Residue masses in Da: G 57.02, A 71.04, S 87.03, V 99.07, L and I 113.08, D 115.03, Q 128.06, K 128.09, E 129.04, F 147.07. The smallest fragment is A followed by V.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Fragments that share the amino end (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Fragments that share the amino end (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Fragment\u003c/th>\u003cth scope=\"col\">\u003ci>m/z\u003c/i>\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>171.11\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>258.14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>387.19\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>500.27\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

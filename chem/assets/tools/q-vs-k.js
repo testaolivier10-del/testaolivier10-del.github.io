@@ -438,7 +438,7 @@
           '<linearGradient id="qk2g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="qk2s-gl1"/><stop offset=".35" class="qk2s-gl0"/><stop offset="1" class="qk2s-gl1"/></linearGradient>' +
           '<linearGradient id="qk2g-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="qk2s-st0"/><stop offset=".45" class="qk2s-st1"/><stop offset="1" class="qk2s-st0"/></linearGradient>' +
           '<radialGradient id="qk2g-heat" cx=".5" cy=".5" r=".5"><stop offset="0" class="qk2s-ht0"/><stop offset="1" class="qk2s-ht1"/></radialGradient></defs>');
-        p.push('<rect class="qk2-wall" x="0" y="0" width="' + W + '" height="' + g.yb + '"/>');
+        p.push('<rect class="qk2-wall" x="0" y="0" width="' + W + '" height="' + g.yb + '"/>'); p.push(window.LevlFx.art.lab(W, g.yb, { win: 0.74, shelf: null }));
         for(var ty = 46; ty < g.yb; ty += 58) p.push('<path class="qk2-grout" d="M0 ' + ty + 'H' + W + '"/>');
         p.push('<rect class="qk2-bench" x="0" y="' + g.yb + '" width="' + W + '" height="' + (H - g.yb) + '"/><path class="qk2-benchedge" d="M0 ' + (g.yb + 0.5) + 'H' + W + '"/>');
         // the stand under the cylinder; for CaCO₃ a hot plate glowing (800 °C)

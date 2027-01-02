@@ -1,0 +1,332 @@
+{
+ "id": "frq-vector-addition-drone-survey",
+ "type": "problem",
+ "points": 10,
+ "title": "A drone over a seal colony",
+ "units": [
+  "measurement-vectors"
+ ],
+ "topics": [
+  "vector-addition",
+  "vectors-components",
+  "physics-scaling",
+  "physics-units-estimates"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The flight",
+  "invented": true,
+  "text": "A drone takes off from a boat to count seals on the ice. It flies two straight legs at a fixed height and must then return to the boat, which has not moved. East is +<i>x</i> and north is +<i>y</i>. A full battery lasts for 1.50 km of flight.",
+  "table": {
+   "caption": "The flight (invented data for practice)",
+   "cols": [
+    "Leg",
+    "Length",
+    "Direction"
+   ],
+   "rows": [
+    [
+     "1",
+     "420 m",
+     "28.0° north of east"
+    ],
+    [
+     "2",
+     "310 m",
+     "due north"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the east and north components of leg 1.",
+   "rubric": [
+    {
+     "point": "East: 420 m × cos 28.0° = 371 m.",
+     "accept": [
+      "370 to 372 m"
+     ]
+    },
+    {
+     "point": "North: 420 m × sin 28.0° = 197 m.",
+     "accept": [
+      "196 to 198 m"
+     ]
+    }
+   ],
+   "sample": "The angle is measured from east, so east takes the cosine: $420\\ \\text{m} \\times \\cos 28.0^\\circ = 371\\ \\text{m}$. North takes the sine: $420\\ \\text{m} \\times \\sin 28.0^\\circ = 197\\ \\text{m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       420,
+       {
+        "fn": "cos",
+        "args": [
+         28
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         420,
+         {
+          "fn": "sin",
+          "args": [
+           28
+          ]
+         }
+        ]
+       },
+       "why": "That is the north component. The angle starts from east."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the length and the direction of the straight flight back to the boat.",
+   "rubric": [
+    {
+     "point": "Adds components: the drone is at (371 m, 507 m).",
+     "accept": [
+      "197 + 310 = 507 m north"
+     ]
+    },
+    {
+     "point": "Length 628 m.",
+     "accept": [
+      "627 to 630 m",
+      "consistent with the student's components"
+     ]
+    },
+    {
+     "point": "Direction 53.8° south of west.",
+     "accept": [
+      "36.2° west of south",
+      "54° south of west"
+     ]
+    }
+   ],
+   "sample": "East: 371 m. North: 197 m + 310 m = 507 m. The length is $\\sqrt{371^2 + 507^2}\\ \\text{m} = 628\\ \\text{m}$. The way back has both signs reversed, so it points west and south, at $\\arctan\\frac{507}{371} = 53.8^\\circ$ south of west.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hyp",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         420,
+         {
+          "fn": "cos",
+          "args": [
+           28
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           420,
+           {
+            "fn": "sin",
+            "args": [
+             28
+            ]
+           }
+          ]
+         },
+         310
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         730,
+         1
+        ]
+       },
+       "why": "That is the length of the way out. The way back is one straight line."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Can the drone return on this battery? Give the part of the battery's range that is left.",
+   "rubric": [
+    {
+     "point": "Total flight: 420 + 310 + 628 = 1358 m, less than 1500 m, so yes.",
+     "accept": [
+      "1.36 km compared with 1.50 km"
+     ]
+    },
+    {
+     "point": "142 m are left, about 9% of the range.",
+     "accept": [
+      "9 to 10%"
+     ]
+    }
+   ],
+   "sample": "The whole flight is 420 m + 310 m + 628 m = 1358 m. The battery lasts for 1500 m, so the drone gets back with 142 m to spare. That is $\\frac{142}{1500} = 9.5\\%$ of its range, too little for a headwind."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "From a height of 25 m one photo covers 40 m by 30 m of ice. Both sides of the photo grow in proportion to the height. How many photos, side by side, cover 0.24 km<sup>2</sup> of ice from a height of 50 m?",
+   "rubric": [
+    {
+     "point": "Twice the height gives 2<sup>2</sup> = 4 times the area.",
+     "accept": [
+      "80 m by 60 m"
+     ]
+    },
+    {
+     "point": "One photo covers 4 × 1200 m<sup>2</sup> = 4800 m<sup>2</sup>.",
+     "accept": [
+      "4800 square meters"
+     ]
+    },
+    {
+     "point": "0.24 km<sup>2</sup> = 240,000 m<sup>2</sup>, so 50 photos.",
+     "accept": [
+      "50"
+     ]
+    }
+   ],
+   "sample": "Doubling the height doubles both sides, so a photo covers 80 m × 60 m = 4800 m<sup>2</sup>. One km<sup>2</sup> is 10<sup>6</sup> m<sup>2</sup>, so the ice measures 240,000 m<sup>2</sup>. That takes $\\frac{240000}{4800} = 50$ photos.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.24,
+         {
+          "fn": "pow",
+          "args": [
+           1000,
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         80,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.24,
+           {
+            "fn": "pow",
+            "args": [
+             1000,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           40,
+           30
+          ]
+         }
+        ]
+       },
+       "why": "That is the count from 25 m. From twice the height one photo covers 4 times the area."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.24,
+           {
+            "fn": "pow",
+            "args": [
+             1000,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             40
+            ]
+           },
+           30
+          ]
+         }
+        ]
+       },
+       "why": "Both sides of the photo double, so the area grows 4 times, not 2."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,732 @@
+{
+ "stimuli": {
+  "t-cells-antigens-s1": {
+   "kind": "quantitative",
+   "title": "T cells after a virus",
+   "text": "A person catches a mild virus on day 0. The cytotoxic T cells that recognize one of its peptides are counted in the blood.",
+   "invented": true,
+   "table": {
+    "caption": "T cells for one viral peptide (invented data for practice)",
+    "cols": [
+     "Day",
+     "Cells per mL"
+    ],
+    "rows": [
+     [
+      "0",
+      "30"
+     ],
+     [
+      "3",
+      "30"
+     ],
+     [
+      "5",
+      "480"
+     ],
+     [
+      "7",
+      "7,680"
+     ],
+     [
+      "8",
+      "15,360"
+     ],
+     [
+      "40",
+      "900"
+     ]
+    ]
+   }
+  },
+  "t-cells-antigens-s2": {
+   "kind": "quantitative",
+   "title": "Traffic in a lymph node",
+   "text": "T cells enter a lymph node from the blood, stay for some hours and leave again. When dendritic cells arrive with a microbe, more T cells enter, and for about a day hardly any can leave.",
+   "invented": true,
+   "table": {
+    "caption": "T cells in one node (invented data for practice)",
+    "cols": [
+     "",
+     "Quiet node",
+     "First day of an infection"
+    ],
+    "rows": [
+     [
+      "T cells entering per hour",
+      "4.0 × 10<sup>7</sup>",
+      "9.0 × 10<sup>7</sup>"
+     ],
+     [
+      "T cells leaving per hour",
+      "4.0 × 10<sup>7</sup>",
+      "about 0"
+     ],
+     [
+      "Mean stay (h)",
+      "15",
+      ""
+     ]
+    ]
+   }
+  },
+  "t-cells-antigens-s3": {
+   "kind": "quantitative",
+   "title": "Two things to show",
+   "text": "Dendritic cells are kept for a day with a protein, with pieces of bacterial wall, or with both. Then the lab measures how much peptide of the protein they show and how much of the second signal proteins they carry. T cells that fit the peptide and have never met it are added, and their division is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Dendritic cells and the T cells they meet (units) (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Dendritic cells kept with",
+     "Peptide shown",
+     "Second signal",
+     "Division of T cells"
+    ],
+    "rows": [
+     [
+      "1",
+      "Salt water",
+      "0",
+      "5",
+      "2"
+     ],
+     [
+      "2",
+      "Protein",
+      "100",
+      "6",
+      "14"
+     ],
+     [
+      "3",
+      "Bacterial wall",
+      "0",
+      "92",
+      "4"
+     ],
+     [
+      "4",
+      "Both",
+      "105",
+      "95",
+      "880"
+     ],
+     [
+      "5",
+      "Both, then regulatory T cells added",
+      "104",
+      "30",
+      "220"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-t-cells-antigens-1",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a T cell receptor bind?",
+   "options": [
+    "A whole bacterium floating in the plasma",
+    "Any sugar found on the walls of bacteria",
+    "A peptide that floats freely between cells",
+    "A short peptide held by an MHC protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "T cells inspect cells, not fluids. The MHC protein is the display case.",
+    "options": [
+     "T cells need a cell that shows them a piece. Antibodies can bind free microbes.",
+     "That describes a pattern recognition receptor of innate immunity.",
+     "The peptide has to be held by an MHC protein.",
+     "Right: the receptor touches both the peptide and the protein that holds it."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-2",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times did these cells double between day 5 and day 7?",
+   "stimulus": "t-cells-antigens-s1",
+   "why": {
+    "correct": "7,680/480 = 16 = 2<sup>4</sup>, so 4 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      480,
+      7680
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the fold rise. Ask how many doublings give 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-3",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the doubling time from day 5 to day 7, in hours?",
+   "stimulus": "t-cells-antigens-s1",
+   "why": {
+    "correct": "48 hours / 4 doublings = 12 hours for each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      48,
+      480,
+      7680
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You divided 48 by the fold rise of 16. Divide by the number of doublings, 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-4",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there no rise in the blood for the first three days?",
+   "stimulus": "t-cells-antigens-s1",
+   "options": [
+    "Antigen must reach a lymph node and meet the few cells that fit",
+    "T cells do not divide, so new ones have to come from the thymus",
+    "The virus stays in the blood, where no T cell can be found at first",
+    "Innate immunity blocks T cells until it has finished its own work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The delay is the price of precision. Innate immunity covers these days.",
+    "options": [
+     "Right: dendritic cells travel there, a rare T cell has to come by, and it needs time to start dividing.",
+     "The rise later on shows that they divide quickly.",
+     "T cells pass through the blood all the time.",
+     "Innate cells start the T cell response. They do not hold it back."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-5",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On day 40 the count is far below the peak, yet 30 times the count on day 0. What are these cells mostly?",
+   "stimulus": "t-cells-antigens-s1",
+   "options": [
+    "Cytotoxic cells that still fight the same virus",
+    "New cells from the thymus that have not met it",
+    "Memory cells that can respond faster next time",
+    "Dendritic cells that still carry viral pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More cells and quicker cells: that is what memory means.",
+    "options": [
+     "The virus has been gone for weeks, and most of the fighters have died.",
+     "Those are the 30 per mL that were there at the start.",
+     "Right: a small share of the clone lives on for years.",
+     "The table counts T cells for one peptide."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-6",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many T cells does the quiet node hold? Use amount = flow × mean stay.",
+   "stimulus": "t-cells-antigens-s2",
+   "why": {
+    "correct": "In a steady state 4.0 × 10<sup>7</sup> per hour × 15 hours = 6.0 × 10<sup>8</sup> cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000000.0,
+      15
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000000.0,
+        24
+       ]
+      },
+      "why": "Use the time that a cell stays, 15 hours, not a whole day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-7",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger is the number of T cells in the node after the first 24 hours of the infection, counting the traffic alone?",
+   "stimulus": "t-cells-antigens-s2",
+   "why": {
+    "correct": "Added: 9.0 × 10<sup>7</sup> × 24 = 2.16 × 10<sup>9</sup>. Total: 2.76 × 10<sup>9</sup>. Divided by 6.0 × 10<sup>8</sup>: 4.6 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        600000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          90000000.0,
+          24
+         ]
+        }
+       ]
+      },
+      600000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That compares the added cells with the start. The first cells are still there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-8",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One T cell fills about 2.0 × 10<sup>−10</sup> mL. How many mL do the added cells take up?",
+   "stimulus": "t-cells-antigens-s2",
+   "why": {
+    "correct": "2.16 × 10<sup>9</sup> cells × 2.0 × 10<sup>−10</sup> mL = 0.43 mL. For a node the size of a bean that is a lot."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90000000.0,
+      24,
+      2e-10
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90000000.0,
+        2e-10
+       ]
+      },
+      "why": "That is the volume added in one hour. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-9",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers explain about a sore throat?",
+   "stimulus": "t-cells-antigens-s2",
+   "options": [
+    "Why the throat itself is red and warm",
+    "Why the nodes in the neck swell within a day or two",
+    "Why red blood cells are trapped in the neck",
+    "Why T cells stop looking for antigen when a person is ill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rare T cell and its antigen have to meet. Closing the exit raises the odds.",
+    "options": [
+     "That comes from vessels in the throat that widen.",
+     "Right: cells keep coming and cannot leave. Later the dividing clones add to it.",
+     "The nodes hold back lymphocytes, not red cells.",
+     "They look harder: more of them pass the dendritic cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-10",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In dish 2 the peptide is on display, yet the T cells hardly divide. Why?",
+   "stimulus": "t-cells-antigens-s3",
+   "options": [
+    "Antigen without a second signal does not start them",
+    "Their receptor does not fit the peptide on display",
+    "They used up their energy by dividing too early",
+    "They fit pieces of the bacterial wall and not the protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a safety rule. Antigen seen without any sign of danger is probably the own body.",
+    "options": [
+     "Right: the peptide is there, but the second signal is at 6 units, as in salt water. Such T cells are often switched off.",
+     "The peptide is on display, 100 units of it, and these T cells fit it.",
+     "They hardly divided: 14 units.",
+     "Dish 3 has bacterial wall and no protein, and nothing happens there."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-11",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the regulatory T cells lower the division in dish 5 compared with dish 4?",
+   "stimulus": "t-cells-antigens-s3",
+   "why": {
+    "correct": "(880 − 220)/880 = 660/880 = 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        880,
+        220
+       ]
+      },
+      880
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is what is left. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-12",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What tells a dendritic cell to give the second signal?",
+   "stimulus": "t-cells-antigens-s3",
+   "options": [
+    "A peptide from any protein on its MHC",
+    "Contact with the first T cell that passes by",
+    "Microbial patterns bound by its innate receptors",
+    "The death of a red blood cell in the spleen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Here the two layers meet: innate immunity decides whether adaptive immunity should start.",
+    "options": [
+     "It shows self peptides too, all the time.",
+     "T cells test many dendritic cells without starting.",
+     "Right: toll-like receptors report danger, and the cell puts second signal proteins on its surface.",
+     "This happens millions of times a second in health."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-13",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose 1 in 400,000 T cells fits a certain peptide, and an adult has 4.0 × 10<sup>11</sup> T cells. How many fit?",
+   "why": {
+    "correct": "4.0 × 10<sup>11</sup> / 4.0 × 10<sup>5</sup> = 1.0 × 10<sup>6</sup>. A million cells sounds like many, but they are spread over the whole body."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400000000000.0,
+      400000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400000.0,
+        400000000000.0
+       ]
+      },
+      "why": "The division is upside down. Divide the number of T cells by 400,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-14",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented young animal, 6.0 × 10<sup>7</sup> new T cells start in the thymus each day. Of these 90% die because their receptor cannot read the own MHC, and two thirds of the rest die because they bind self too strongly. Write the setup for the number that leave each day. Then give the number.",
+   "why": {
+    "correct": "6.0 × 10<sup>7</sup> × 0.10 × 1/3 = 2.0 × 10<sup>6</sup>. Just 1 cell in 30 leaves."
+   },
+   "setup": {
+    "answer": "6.0e7*(1-0.90)*(1-2/3)",
+    "mistakes": [
+     {
+      "expr": "6.0e7*0.90*2/3",
+      "why": "Those are the shares that die. Multiply by the shares that live."
+     },
+     {
+      "expr": "6.0e7*(1-0.90-2/3)",
+      "why": "The second loss is two thirds of the rest, so multiply step by step."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       60000000.0,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         0.9
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         "2/3"
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-15",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby is born without a thymus. Which part of defense is most affected?",
+   "options": [
+    "Neutrophils, so splinters do not form pus",
+    "T cells, and with them many antibody responses",
+    "Complement, so bacteria are no longer coated",
+    "Platelets, so small wounds bleed for longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The T stands for thymus. A loss of helper T cells weakens nearly all of adaptive immunity.",
+    "options": [
+     "Neutrophils mature in the marrow.",
+     "Right: T cells mature in the thymus, and B cells need helper T cells for most antigens.",
+     "Complement proteins come mostly from the liver.",
+     "Platelets are shed by cells in the marrow."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-16",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell is infected with a virus. Which of these belong to the way cytotoxic T cells deal with it? Select all that apply.",
+   "options": [
+    "Viral peptides on MHC class I",
+    "Viral peptides on MHC class II",
+    "Perforin and enzymes from the T cell",
+    "Antibodies released by the T cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The virus is lost with the cell that builds it.",
+    "options": [
+     "Right: they are cut from proteins made inside the cell.",
+     "Not right: liver cells carry class I. Class II is for antigen-presenting cells.",
+     "Right: they enter the liver cell and start its death program.",
+     "Not right: antibodies come from cells of the B cell line."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-17",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about clonal selection is right? Select all that apply.",
+   "options": [
+    "An antigen reshapes a receptor until it fits",
+    "One lymphocyte carries receptors for many antigens",
+    "The gene pieces for a receptor are joined when a microbe arrives",
+    "The antigen picks cells that already fit, and they multiply"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Millions of different receptors are made in advance. The microbe finds its opponent.",
+    "options": [
+     "Not right: the receptors exist before the antigen arrives.",
+     "Not right: each cell has many copies of one receptor.",
+     "Not right: this happens during development, by chance.",
+     "Right: selection comes first, then copying."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-18",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two cells show a piece of a protein. Complete the statement.",
+   "why": {
+    "correct": "A trick for memory: 4 × 2 = 8 and 8 × 1 = 8. (Some dendritic cells can also put swallowed material on class I, which helps to start CD8 cells.)"
+   },
+   "specific": {
+    "frame": "A lung cell that makes viral protein shows a piece on MHC class ___, and a T cell with ___ can kill it. A dendritic cell that swallowed a bacterium shows a piece on MHC class ___.",
+    "slots": {
+     "a": {
+      "label": "Lung cell",
+      "options": [
+       "I",
+       "II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class II is for antigen-presenting cells. A lung lining cell shows its own products on class I."
+      }
+     },
+     "b": {
+      "label": "T cell",
+      "options": [
+       "CD8",
+       "CD4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD4 goes with class II. Check: 8 × 1 = 8."
+      }
+     },
+     "c": {
+      "label": "Dendritic cell",
+      "options": [
+       "II",
+       "I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Swallowed material goes mostly to class II. Class I shows what a cell makes itself."
+      }
+     }
+    },
+    "model": "A lung cell that makes viral protein shows a piece on MHC class I, and a T cell with CD8 can kill it. A dendritic cell that swallowed a bacterium shows a piece on MHC class II."
+   }
+  }
+ ]
+}

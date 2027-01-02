@@ -1,0 +1,71 @@
+{
+ "topic": "sample-size-precision",
+ "hook": "\"How many do I need?\" is the first question that everyone asks a statistician. The honest first answer is another question: how precise do you want to be?",
+ "prereq": [
+  {
+   "q": "What is the margin of error of a 95% interval for a mean, with a known σ?",
+   "options": [
+    "$1.96 \\times \\frac{\\sigma}{\\sqrt{n}}$",
+    "$1.96 \\times \\sigma$",
+    "$\\frac{\\sigma}{\\sqrt{n}}$"
+   ],
+   "correct": 0,
+   "why": "It is the multiplier times the standard error.",
+   "review": "confidence-interval-meaning"
+  },
+  {
+   "q": "You want half the margin of error. How much more data do you need?",
+   "options": [
+    "4 times as much",
+    "2 times as much",
+    "1.4 times as much"
+   ],
+   "correct": 0,
+   "why": "The standard error falls with the square root of <i>n</i>.",
+   "review": "standard-error-bars"
+  }
+ ],
+ "figure": {
+  "figure": "sample-size-margin-curve",
+  "caption": "Going from ±10 to ±5 points costs about 290 more people. Going from ±3 to ±2 costs about 1,300 more."
+ },
+ "chain": [
+  {
+   "cause": "You choose a margin of error and a confidence level",
+   "effect": "the formula fixes the standard error that you need"
+  },
+  {
+   "cause": "Individuals vary a lot",
+   "effect": "you need more of them to reach it"
+  },
+  {
+   "cause": "You halve the margin",
+   "effect": "the sample grows by a factor of 4"
+  },
+  {
+   "cause": "Some people will not take part",
+   "effect": "you invite more than you need"
+  }
+ ],
+ "ideas": [
+  "For a mean: $n = \\left(\\frac{z^* \\sigma}{E}\\right)^2$. For a proportion: $n = p(1 - p)\\left(\\frac{z^*}{E}\\right)^2$.",
+  "Round up to the next whole number.",
+  "No idea about <i>p</i>? Use 0.5.",
+  "Then adjust the plan for people who drop out or refuse, and for clusters."
+ ],
+ "misconception": {
+  "wrong": "A good sample is a fixed share of the population, such as 10%.",
+  "right": "What counts is the number, not the share. The size of the population matters only when it is small."
+ },
+ "check": [
+  "bst-sample-size-precision-1",
+  "bst-sample-size-precision-2",
+  "bst-sample-size-precision-4",
+  "bst-sample-size-precision-6",
+  "bst-sample-size-precision-7",
+  "bst-sample-size-precision-10",
+  "bst-sample-size-precision-13",
+  "bst-sample-size-precision-16"
+ ],
+ "summary": "To plan a study, turn the margin of error around and solve for n. You need the margin you want, the confidence level, and a planning value for σ or p from a pilot study, an earlier paper or a safe guess. Round up. Half the margin takes four times the sample. Then add people for refusals and dropouts, and multiply by a design effect if the sample comes in clusters."
+}

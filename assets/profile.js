@@ -31,6 +31,22 @@
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', dir: 'microeconomics' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', dir: 'human-geography' },
     { key: 'genetics', name: 'Genetics', path: '/genetics/', dir: 'genetics' },
+    { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', dir: 'biochemistry' },
+    { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', dir: 'microbiology' },
+    { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', dir: 'cellbiology' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', dir: 'generalchemistry' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', dir: 'collegephysics' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/', dir: 'evolution' },
+    { key: 'generalbiology', name: 'General Biology', path: '/generalbiology/', dir: 'generalbiology' },
+    { key: 'biostatistics', name: 'Biostatistics', path: '/biostatistics/', dir: 'biostatistics' },
+    { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/', dir: 'humanphysiology' },
+    { key: 'ecology', name: 'Ecology', path: '/ecology/', dir: 'ecology' },
+    { key: 'immunology', name: 'Immunology', path: '/immunology/', dir: 'immunology' },
+    { key: 'collegecalculus', name: 'Calculus', path: '/collegecalculus/', dir: 'collegecalculus' },
+    { key: 'intropsychology', name: 'Introductory Psychology', path: '/intropsychology/', dir: 'intropsychology' },
+    { key: 'sociology', name: 'Sociology', path: '/sociology/', dir: 'sociology' },
+    { key: 'developmentalpsychology', name: 'Developmental Psychology', path: '/developmentalpsychology/', dir: 'developmentalpsychology' },
+    { key: 'nutrition', name: 'Nutrition', path: '/nutrition/', dir: 'nutrition' },
   ];
   // courses:end
   var root = document.getElementById('pfRoot');

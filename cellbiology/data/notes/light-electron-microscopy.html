@@ -1,0 +1,47 @@
+<p>Blow up a phone photo of a distant sign, and the letters get larger without getting clearer. A microscope has the same limit. The question to ask is not how much it enlarges, but how close two things can be and still look like two.</p>
+
+<h2>Resolution, not magnification</h2>
+<p><b>Resolution</b> is the smallest distance at which two points still look separate. A smaller number is better. Light is a wave, so it spreads a little as it passes a lens, and each glowing point turns into a small blur. When two blurs overlap too much, you see one.</p>
+<figure id="fig-dots" data-fig="light-electron-microscopy-resolution"><figcaption>The curves are computed for a very good lens. At 120 nm the information is gone, and no enlargement brings it back.</figcaption></figure>
+<p>For a light microscope the limit is about</p>
+<p>$$d = \frac{\lambda}{2 \times NA}$$</p>
+<p>Here $\lambda$ is the wavelength. NA is the <b>numerical aperture</b>, a number on the lens that says how wide a cone of light it collects. The best oil lenses reach about 1.4. Some textbooks write $\frac{0.61 \lambda}{NA}$, which uses a slightly stricter rule for "separate" and gives a value about 20% larger. Either way, the answer is close to 200 nm for visible light.</p>
+<div class="worked">
+<p><b>Worked problem: can this lens do it?</b> A lens has a numerical aperture of 0.65. Can it separate two granules 350 nm apart in red light of 640 nm? In blue light of 450 nm?</p>
+<p><b>1. Red:</b> $\frac{640}{2 \times 0.65} = 492$ nm. That is more than 350 nm, so no.</p>
+<p><b>2. Blue:</b> $\frac{450}{2 \times 0.65} = 346$ nm. That is just under 350 nm, so barely yes.</p>
+<p><b>3. Lesson:</b> a shorter wavelength or a larger numerical aperture gives finer detail.</p>
+</div>
+
+<h2>Making things visible</h2>
+<p>Most cells are nearly clear, so you also need contrast. Stains give it, but they often kill the cell. Phase-contrast optics give it to living cells by turning small delays in the light into differences in brightness.</p>
+<p><b>Fluorescence</b> gives the strongest contrast of all. A <b>fluorophore</b> takes in light of one color, loses a little of the energy as heat, and gives off light of a longer wavelength. Filters then block the lamp and pass the glow, so labeled molecules shine on a black background.</p>
+<figure id="fig-filters" data-fig="light-electron-microscopy-filters"><figcaption>Blue goes down and green comes back. Two filters and a special mirror keep them apart.</figcaption></figure>
+<p>To mark one protein, many labs use <b>immunofluorescence</b>. The cells are fixed and their membranes opened. A primary antibody binds the protein. Then secondary antibodies, which carry fluorophores, bind the primary one. Several can bind each primary antibody, which makes the signal brighter.</p>
+<div class="worked">
+<p><b>Worked problem: subtracting the background.</b> Stained cells have a brightness of 540. With secondary antibody alone they have 80. Cells that cannot make the protein, stained with both antibodies, have 135. How much of the signal is the protein?</p>
+<p><b>1. Pick the right control.</b> Cells without the protein include everything that is not the target: their own glow, stray secondary antibody, and primary antibody stuck to other things.</p>
+<p><b>2. Subtract:</b> 540 − 135 = 405.</p>
+<p><b>3. As a share:</b> $\frac{405}{540} = 75\%$.</p>
+</div>
+
+<h2>Beyond the ordinary light microscope</h2>
+<table class="compare">
+<thead><tr><th>Method</th><th>Main idea</th><th>Good for</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><th>Confocal</th><td>A pinhole blocks light from other depths</td><td>Slices through thick or living samples</td><td>Strong light can harm cells; the limit is still about 200 nm</td></tr>
+<tr><th>Super-resolution</th><td>Neighboring fluorophores light up at different times</td><td>Protein patterns of 20 to 100 nm</td><td>Slow; needs special labels or lasers</td></tr>
+<tr><th>TEM</th><td>Electrons pass through a thin slice</td><td>Membranes, ribosomes, the inside of organelles</td><td>Fixed cells in a vacuum</td></tr>
+<tr><th>SEM</th><td>Electrons scan a surface</td><td>The shape of surfaces</td><td>Shows the outside only</td></tr>
+</tbody>
+</table>
+<p>One super-resolution trick is easy to picture. If two dots 50 nm apart glow at the same time, they blur together. If they glow one after the other, you can find the center of each blur on its own, and then draw both centers on one map.</p>
+<p><b>Electron microscopy</b> gets its detail from the very short wavelength of electrons. In cells, the sample itself usually sets the limit, at a few nanometers. In cryo-electron microscopy the sample is frozen so fast that ice crystals do not form. With many thousands of pictures of the same purified molecule combined, it can show where single atoms lie.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a smaller number as worse resolution.</b> 20 nm is better than 200 nm.</li>
+<li><b>Saying that small things cannot be seen by light.</b> A single glowing molecule can be seen as a dot. Its size and shape cannot.</li>
+<li><b>Expecting an electron microscope to show living cells or colors.</b> It does neither.</li>
+<li><b>Trusting a bright picture without controls.</b> Ask what the cells look like without the protein.</li>
+</ul>

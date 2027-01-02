@@ -1,0 +1,164 @@
+{
+ "id": "frq-membrane-transport-two-routes",
+ "type": "problem",
+ "points": 9,
+ "title": "One solute, two ways into a kidney cell",
+ "units": [
+  "membrane-transport"
+ ],
+ "topics": [
+  "channels-carriers",
+  "active-transport",
+  "epithelial-transport"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Uptake of solute N",
+  "invented": true,
+  "text": "Kidney tubule cells in a dish take up an uncharged solute called N. The rate of entry is measured in the first seconds, when there is almost no N inside. It is done with normal Na<sup>+</sup> outside, and again with no Na<sup>+</sup> outside. Rates are in nmol per mg of protein each minute.",
+  "table": {
+   "caption": "Rate of entry of solute N (invented data for practice)",
+   "cols": [
+    "N outside (mM)",
+    "Rate with Na<sup>+</sup>",
+    "Rate without Na<sup>+</sup>"
+   ],
+   "rows": [
+    [
+     "1",
+     "22",
+     "2"
+    ],
+    [
+     "2",
+     "34",
+     "4"
+    ],
+    [
+     "6",
+     "57",
+     "12"
+    ],
+    [
+     "18",
+     "90",
+     "36"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Describe the rate without Na<sup>+</sup>. What does its shape suggest about how N enters in that case?",
+   "rubric": [
+    {
+     "point": "The rate is proportional to concentration (2 for each mM), a straight line through zero.",
+     "accept": [
+      "doubles when the concentration doubles"
+     ]
+    },
+    {
+     "point": "It does not level off, so N enters by simple diffusion with no limited number of binding sites.",
+     "accept": [
+      "diffusion through lipid",
+      "no sign of a carrier in this range"
+     ]
+    }
+   ],
+   "sample": "Without Na<sup>+</sup> the rate is 2 units for each mM all the way from 1 to 18 mM, which is a straight line through zero. There is no sign of leveling off, so this looks like simple diffusion and not a carrier."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the part of the uptake that depends on Na<sup>+</sup> at each concentration. This part has a highest rate of 60. At what concentration is it half of that?",
+   "rubric": [
+    {
+     "point": "Subtracts the two columns: 20, 30, 45 and 54.",
+     "accept": [
+      "differences with one small slip"
+     ]
+    },
+    {
+     "point": "Half of the highest rate is 30.",
+     "accept": [
+      "30 units"
+     ]
+    },
+    {
+     "point": "That happens at 2 mM.",
+     "accept": [
+      "Km of 2 mM"
+     ]
+    }
+   ],
+   "sample": "The part that needs Na<sup>+</sup> is the difference between the columns: 20, 30, 45 and 54 at 1, 2, 6 and 18 mM. Half of 60 is 30, and that is the value at 2 mM.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       34,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 34,
+       "why": "That includes the diffusion that goes on without Na⁺. Take away the 4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Ouabain, which blocks the sodium-potassium pump, is added. After one minute the uptake of N is nearly normal. After an hour it is close to the \"without Na<sup>+</sup>\" column. Explain both results.",
+   "rubric": [
+    {
+     "point": "The carrier runs on the Na<sup>+</sup> gradient and not on the pump or ATP itself, and that gradient is still there after one minute.",
+     "accept": [
+      "it is secondary active transport, so there is a delay"
+     ]
+    },
+    {
+     "point": "Over an hour Na<sup>+</sup> leaks in and builds up, the gradient fades, and only diffusion is left.",
+     "accept": [
+      "the Na<sup>+</sup> gradient runs down"
+     ]
+    }
+   ],
+   "sample": "N enters with Na<sup>+</sup> on a symporter, which uses the Na<sup>+</sup> gradient. Blocking the pump does not touch the symporter, and after one minute the gradient is still there. Over an hour Na<sup>+</sup> leaks in and is not pumped out, so the gradient fades and only the simple diffusion remains."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the body, these cells move N from the tubule fluid to the blood. On which side of the cell must the Na<sup>+</sup>-dependent carrier be, and what else does the cell need on the other side to finish the job?",
+   "rubric": [
+    {
+     "point": "The symporter is on the apical side, facing the tubule fluid.",
+     "accept": [
+      "luminal side"
+     ]
+    },
+    {
+     "point": "The basolateral side needs a way out for N, such as a carrier for facilitated diffusion.",
+     "accept": [
+      "an exit carrier on the blood side, where the pump also sits"
+     ]
+    }
+   ],
+   "sample": "The symporter must be on the apical membrane, which faces the tubule fluid, so that N is loaded into the cell from there. The basolateral membrane needs a carrier that lets N out down its gradient to the interstitial fluid and blood. The sodium-potassium pump is on that side too."
+  }
+ ]
+}

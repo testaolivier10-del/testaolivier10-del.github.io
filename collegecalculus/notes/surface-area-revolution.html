@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surface area of revolution — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Turn a region, and you get a solid. Turn just a curve, and you get its skin: a surface of revolution . A lamp shade, a dome and a vase are examples.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/surface-area-revolution.html">
+<meta property="og:title" content="Surface area of revolution — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Turn a region, and you get a solid. Turn just a curve, and you get its skin: a surface of revolution . A lamp shade, a dome and a vase are examples.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/surface-area-revolution.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/surface-area-revolution.html#reading",
+      "name": "Surface area of revolution",
+      "url": "https://levlprep.com/collegecalculus/notes/surface-area-revolution.html",
+      "description": "Turn a region, and you get a solid. Turn just a curve, and you get its skin: a surface of revolution . A lamp shade, a dome and a vase are examples.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "surface area of revolution explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Length, work and mass",
+          "item": "https://levlprep.com/collegecalculus/chapters/physical-applications.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Surface area of revolution: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/surface-area-revolution.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="surface-area-revolution" data-unit="physical-applications">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/physical-applications.html">Length, work and mass</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Surface area of revolution: notes</span></nav>
+<p class="issue">Chapter 12 <i></i> Topic 12.2</p>
+<h1 class="deck bk-title" id="r3Title">Surface area <span>of revolution</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=surface-area-revolution">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/surface-area-revolution.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="surface-area-revolution">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 12 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+    <a class="bk-toc-chap" href="../chapters/physical-applications.html"><span class="bk-toc-chap-n">12</span><span><b>Length, work and mass</b><small>6 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="physical-applications"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="arc-length"><a href="arc-length.html"><span class="bk-toc-n">12.1</span>Arc length</a></li><li class="current" data-toc-t="surface-area-revolution"><a href="#main" aria-current="page"><span class="bk-toc-n">12.2</span>Surface area of revolution</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-band-and-its-slant">A band and its slant</a><a href="#why-not-straight-tubes">Why not straight tubes?</a><a href="#a-surprise-on-the-ball">A surprise on the ball</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="work-springs-ropes"><a href="work-springs-ropes.html"><span class="bk-toc-n">12.3</span>Work: springs and ropes</a></li><li data-toc-t="work-pumping"><a href="work-pumping.html"><span class="bk-toc-n">12.4</span>Work: pumping a liquid</a></li><li data-toc-t="hydrostatic-force"><a href="hydrostatic-force.html"><span class="bk-toc-n">12.5</span>Hydrostatic force</a></li><li data-toc-t="center-of-mass"><a href="center-of-mass.html"><span class="bk-toc-n">12.6</span>Moments and center of mass</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/integration-techniques.html"><span class="bk-toc-n">13</span>Techniques of integration</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Turn a region, and you get a solid. Turn just a curve, and you get its skin: a <b><span class="gl" tabindex="0" data-c="surface-of-revolution">surface of revolution</span></b>. A lamp shade, a dome and a vase are examples. This page finds the area of such a skin, which is what you need for paint, sheet metal or heat loss.</p>
+
+<h2 id="a-band-and-its-slant">A band and its slant</h2>
+<p>Take a tiny piece of the curve and turn it about the axis. It sweeps out a narrow ring, a <b>band of the surface</b>. Cut the ring open and lay it flat. You get a strip.</p>
+<ul>
+<li>Its length is the way around, <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">2\pi r</annotation></semantics></math>, where <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> is the distance from the piece to the axis.</li>
+<li>Its width is the length of the piece itself, <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">ds = \sqrt{1 + f'(x)^2}\,dx</annotation></semantics></math>. This is the <b><span class="gl" tabindex="0" data-c="slant-height">slant height</span></b> of the band, measured along the curve.</li>
+</ul>
+<p>So one band has the area <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">2\pi r\,ds</annotation></semantics></math>, and the whole <b><span class="gl" tabindex="0" data-c="surface-area-formula">surface area of revolution</span></b> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mo largeop="true" movablelimits="false">∫</mo><mn>2</mn><mi>π</mi><mi>r</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">S = \int 2\pi r\,ds</annotation></semantics></math></p>
+<figure id="fig-band"  class="ccl-figure"><div class="ccl-figimg" data-fig="surface-area-revolution-band"><img src="../figures/surface-area-revolution-band.svg" alt="The curve y = √x from 0.75 to 2 is turned about the x-axis. One narrow orange band is marked. Opened up, it is a strip with the length 2πy and the width ds." width="640" height="432" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The curve <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">y = \sqrt{x}</annotation></semantics></math> turns about the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis. Each band is a strip that is <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">2\pi y</annotation></semantics></math> long and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math> wide. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For the graph of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> this means:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Axis</th><th>Distance <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></th><th>Area</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis</th><td><math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>, if <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) \ge 0</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">2\pi\int_a^b f(x)\sqrt{1 + f'(x)^2}\,dx</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis</th><td><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, if <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \ge 0</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>x</mi><msqrt><mrow><mn>1</mn><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">2\pi\int_a^b x\sqrt{1 + f'(x)^2}\,dx</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>Both formulas need a <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a>, as for arc length. Only the distance depends on the axis. The <a class="gl" href="../notes/arc-length.html" data-c="length-element">length element</a> belongs to the curve.</p>
+<div class="worked">
+<p><b>Worked problem: a dish.</b> The curve <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{x^2}{4}</annotation></semantics></math> from <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">x = 2\sqrt{3}</annotation></semantics></math> is turned about the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis and makes a dish. Find its area.</p>
+<p><b>1. Distance:</b> to the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis it is <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p><b>2. Length element:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">y' = \frac{x}{2}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>4</mn></mfrac></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">ds = \sqrt{1 + \frac{x^2}{4}}\,dx</annotation></semantics></math>.</p>
+<p><b>3. Set up:</b> <math class="ccl-m"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></msubsup><mi>x</mi><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>4</mn></mfrac></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">= 2\pi\int_0^{2\sqrt{3}} x\sqrt{1 + \frac{x^2}{4}}\,dx</annotation></semantics></math>.</p>
+<p><b>4. Substitute:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">u = 1 + \frac{x^2}{4}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">x\,dx = 2\,du</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> runs from 1 to 4. <math class="ccl-m"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>4</mn></msubsup><msqrt><mi>u</mi></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">= 4\pi\int_1^4 \sqrt{u}\,du</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>8</mn><mi>π</mi></mrow><mn>3</mn></mfrac><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \frac{8\pi}{3}(8 - 1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>56</mn><mi>π</mi></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{56\pi}{3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>58.6</mn></mrow><annotation encoding="application/x-tex">\approx 58.6</annotation></semantics></math>.</p>
+<p><b>5. Compare:</b> the opening is a circle with the area <math class="ccl-m"><semantics><mrow><mi>π</mi><mo>⋅</mo><mn>12</mn><mo>≈</mo><mn>37.7</mn></mrow><annotation encoding="application/x-tex">\pi \cdot 12 \approx 37.7</annotation></semantics></math>. A dish needs more metal than a flat lid. Good.</p>
+</div>
+<p>The factor <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> from the distance made the substitution possible. That happens often: an arc length integral may be hopeless, while the surface integral for the same curve is easy.</p>
+
+<h2 id="why-not-straight-tubes">Why not straight tubes?</h2>
+<p>For volumes we used <a class="gl" href="../notes/disk-washer.html" data-c="disk-method">disks</a> with straight edges and still got the exact value. Why does the skin need more care? Think of a cone whose side has the slope 1. Replace it by many tiny steps, like a staircase of tubes. The volume of the staircase gets closer and closer to that of the cone. But the skin of the tubes stays too small by the factor <math class="ccl-m"><semantics><mrow><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math>, however fine the steps are. The slant is a matter of direction, and small steps do not change directions.</p>
+
+<h2 id="a-surprise-on-the-ball">A surprise on the ball</h2>
+<div class="worked">
+<p><b>Worked problem: a <span class="gl" tabindex="0" data-c="sphere-zone">zone of a sphere</span>.</b> Turn <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">y = \sqrt{R^2 - x^2}</annotation></semantics></math> from <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x = a</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x = b</annotation></semantics></math> about the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis. This gives the part of a ball's skin between two parallel cuts, a <b>zone of a sphere</b>.</p>
+<p><b>1. Derivative:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">y' = \frac{-x}{\sqrt{R^2 - x^2}}</annotation></semantics></math>.</p>
+<p><b>2. Length element:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mo stretchy="false">(</mo><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">+ (y')^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{R^2 - x^2 + x^2}{R^2 - x^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><msup><mi>R</mi><mn>2</mn></msup><msup><mi>y</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">= \frac{R^2}{y^2}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><mfrac><mi>R</mi><mi>y</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">ds = \frac{R}{y}\,dx</annotation></semantics></math>.</p>
+<p><b>3. Area:</b> <math class="ccl-m"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>y</mi><mo>⋅</mo><mfrac><mi>R</mi><mi>y</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">= 2\pi\int_a^b y \cdot \frac{R}{y}\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><mi>R</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2\pi R(b - a)</annotation></semantics></math>.</p>
+</div>
+<p>The <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> cancels. So the area depends only on the distance between the cuts, not on where you cut. Near the edge the bands are shorter but slant more, and the two effects balance exactly. With <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">a = -R</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>b</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">b = R</annotation></semantics></math> you get the whole sphere, <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4\pi R^2</annotation></semantics></math>. (At the two ends the tangent is vertical and <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> does not exist. Take cuts close to the ends and let them move there: the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> is the same.)</p>
+<figure id="fig-globe"  class="ccl-figure"><div class="ccl-figimg" data-fig="surface-area-revolution-globe"><img src="../figures/surface-area-revolution-globe.svg" alt="A ball with level cuts at 60 and 30 degrees north, at the equator and at 30 degrees south. An arrow marks the distance h between the cut at 30 degrees north and the equator, measured straight up." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The area between two cuts depends only on their distance <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>, measured along the axis of the ball. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> instead of <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>.</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mn>2</mn><mi>π</mi><mi>y</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int 2\pi y\,dx</annotation></semantics></math> is the area of straight tubes. It is too small.</li>
+<li><b>The wrong distance.</b> For the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis the distance is <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, even if the curve is given as <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math>.</li>
+<li><b><math class="ccl-m"><semantics><mrow><mi>π</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi y^2</annotation></semantics></math>.</b> That is the area of a slice and leads to a volume.</li>
+<li><b>Forgotten ends.</b> The formula gives the side only. A closed can needs its lid and its bottom too.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:surface-area-revolution">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="arc-length.html"><span>&larr; Previous topic</span><b>Arc length</b></a><a class="tb-chapter-link next" href="work-springs-ropes.html"><span>Next topic &rarr;</span><b>Work: springs and ropes</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/surface-area-revolution.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:surface-area-revolution">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

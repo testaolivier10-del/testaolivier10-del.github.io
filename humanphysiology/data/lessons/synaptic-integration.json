@@ -1,0 +1,72 @@
+{
+ "topic": "synaptic-integration",
+ "hook": "A neuron in your spinal cord may have 10,000 synapses on it. Each one whispers yes or no. Many times a second the cell adds them all up and gives one answer: fire, or stay silent.",
+ "prereq": [
+  {
+   "q": "Where do impulses normally start in a neuron?",
+   "options": [
+    "At the start of the axon",
+    "At the tips of the dendrites",
+    "In the nucleus"
+   ],
+   "correct": 0,
+   "why": "It has the most Na<sup>+</sup> channels, so it reaches threshold first.",
+   "review": "neurons-graded-potentials"
+  },
+  {
+   "q": "What does a short time constant do to a voltage change?",
+   "options": [
+    "It fades sooner",
+    "It fades later",
+    "It becomes larger"
+   ],
+   "correct": 0,
+   "why": "The membrane charges and discharges quickly.",
+   "review": "cable-properties"
+  }
+ ],
+ "figure": {
+  "figure": "synaptic-integration-neuron",
+  "caption": "Pluses and minuses arrive all over the cell. One place counts them."
+ },
+ "chain": [
+  {
+   "cause": "Transmitter opens channels in the receiving cell",
+   "effect": "a small EPSP or IPSP appears"
+  },
+  {
+   "cause": "Each one spreads and fades",
+   "effect": "near synapses count for more than far ones"
+  },
+  {
+   "cause": "They overlap in time and place",
+   "effect": "they add up at the start of the axon"
+  },
+  {
+   "cause": "The sum reaches threshold",
+   "effect": "the neuron fires"
+  }
+ ],
+ "ideas": [
+  "<b>EPSP</b>: toward threshold. Often channels that pass both Na<sup>+</sup> and K<sup>+</sup>, with a reversal potential near 0 mV.",
+  "<b>IPSP</b>: away from threshold, or held near rest. Usually Cl<sup>−</sup> or K<sup>+</sup> channels.",
+  "<b>Temporal</b>: same synapse, close in time. <b>Spatial</b>: different synapses, same time.",
+  "Shunting inhibition leaks excitation away without changing the resting voltage.",
+  "Presynaptic inhibition turns down one input by lowering its release."
+ ],
+ "misconception": {
+  "wrong": "One EPSP is enough to fire a neuron.",
+  "right": "In most neurons one EPSP is under 1 mV, and about 15 mV are needed. Many must add up."
+ },
+ "check": [
+  "hph-synaptic-integration-1",
+  "hph-synaptic-integration-2",
+  "hph-synaptic-integration-3",
+  "hph-synaptic-integration-5",
+  "hph-synaptic-integration-6",
+  "hph-synaptic-integration-12",
+  "hph-synaptic-integration-13",
+  "hph-synaptic-integration-14"
+ ],
+ "summary": "Synapses cause small graded potentials: EPSPs push the cell toward threshold and IPSPs hold it back. They add up over time and over space, and the start of the axon fires if the sum reaches threshold. Inhibition can also work by leaking current away or by turning down one input before it arrives."
+}

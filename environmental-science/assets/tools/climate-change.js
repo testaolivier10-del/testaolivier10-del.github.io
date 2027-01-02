@@ -221,6 +221,7 @@
   function caughtFor(ppm){ return Math.round(4 + 0.55 * K.forcing(ppm)); }
   function co3Rel(ph){ return Math.pow(10, ph - 8.2); }
 
+  var FX = window.LevlFx, FA = FX.art;   // drawn scenery and motion (assets/course/scene-fx.js)
   function explore(host, data){
     var Kt = window.LevlKit2;
     var st = { tab: 'greenhouse', ppm: 420, cl: 0.25, oppm: 420, dT: 0, ice: 0, gl: 0, mode: 'explore', take: false, last: null };
@@ -234,9 +235,9 @@
     var head = Kt.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'ccv-scene';
-    sceneBox.innerHTML = '<svg class="ccv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="ccv-bg"></g><g class="ccv-mid"></g><g class="ccv-top"></g></svg><div class="ccv-fade" aria-hidden="true"></div>';
+    sceneBox.innerHTML = '<svg class="ccv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="ccv-bg"></g></svg><svg class="ccv-svg ccv-over" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><g class="ccv-mid"></g><g class="ccv-top"></g></svg><div class="ccv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.ccv-bg'), gMid = svg.querySelector('.ccv-mid'), gTop = svg.querySelector('.ccv-top'), fade = sceneBox.querySelector('.ccv-fade');
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.ccv-bg'), over = sceneBox.querySelector('.ccv-over'), gMid = over.querySelector('.ccv-mid'), gTop = over.querySelector('.ccv-top'), fade = sceneBox.querySelector('.ccv-fade');
     var layer = Kt.layer(sceneBox);
     var lines = document.createElement('div'); lines.className = 'ccv-lines';
     var cause = Kt.cause({ label: 'Why' });
@@ -303,13 +304,13 @@
       var a = Math.atan2(dy, dx), hs = 8, h = 'M' + r1(x1) + ' ' + r1(y1) + ' L' + r1(x1 - hs * Math.cos(a - 0.45)) + ' ' + r1(y1 - hs * Math.sin(a - 0.45)) + ' L' + r1(x1 - hs * Math.cos(a + 0.45)) + ' ' + r1(y1 - hs * Math.sin(a + 0.45)) + 'Z';
       return '<g class="ccv-ray ' + cls + '"><polyline points="' + pts.join(' ') + '"/><path class="ccv-head" d="' + h + '"/></g>';
     }
-    function co2Svg(x, y, s){ return '<g class="ccv-co2" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s + ')"><circle class="o" cx="-6.4" cy="0" r="3.6"/><circle class="o" cx="6.4" cy="0" r="3.6"/><circle class="c" cx="0" cy="0" r="4"/></g>'; }
+    function co2Svg(x, y, s, k, still){ k = k || 0; var m = FA.mol([[-9, 0, 5.6, '#D9482B'], [9, 0, 5.6, '#D9482B'], [0, 0, 6.2, '#3A4350']]); return '<g class="ccv-co2" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s + ')"><g class="' + (still ? 'ccv-vib' : 'fx-float') + '" style="--fx-d:' + r1(10 + hash(k, 3) * 8) + 's;--fx-l:-' + r1(hash(k, 5) * 16) + 's;--fx-x:' + (G.phone ? 9 : 15) + 'px">' + m + '</g></g>'; }
     function defsOnce(){
       if(defs.childNodes.length) return;
       defs.innerHTML =
-        '<linearGradient id="ccv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ccv-sky0"/><stop offset="1" class="ccv-sky1"/></linearGradient>' +
-        '<linearGradient id="ccv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ccv-sea0"/><stop offset="1" class="ccv-sea1"/></linearGradient>' +
-        '<radialGradient id="ccv-sunG"><stop offset="0" class="ccv-sun0"/><stop offset="1" class="ccv-sun1"/></radialGradient>' +
+        FA.grad('ccv-sky', [[0, '#4FA3E0'], [0.6, '#A9D8F3'], [1, '#E6F4FA']]) + FA.grad('ccv-space', [[0, '#0B1640'], [0.16, '#1E4C93'], [0.42, '#5FAEE4'], [1, '#D8EFF9']]) +
+        FA.grad('ccv-sea', [[0, '#4DB3DC'], [0.35, '#2582B8'], [1, '#0E3F6B']]) + FA.grad('ccv-flood', [[0, '#2C8CC4', 0], [0.3, '#2C8CC4', 0.62], [1, '#2C8CC4', 0.62]], { x2: 1, y2: 0 }) + FA.grad('ccv-hillg', [[0, '#8CC063'], [1, '#4E8C40']]) + FA.grad('ccv-far', [[0, '#8FB0C9'], [1, '#C6DAE6']]) + FA.grad('ccv-mid2', [[0, '#6E9E86'], [1, '#A5C79C']]) +
+        FA.grad('ccv-sandg', [[0, '#F6E3B1'], [1, '#D9B976']]) + FA.grad('ccv-iceg', [[0, '#FFFFFF'], [0.55, '#E3F3FB'], [1, '#A9D3EA']]) + FA.grad('ccv-rockg', [[0, '#8A7F76'], [1, '#4F4843']]) + FA.grad('ccv-stackg', [[0, '#B0644A'], [1, '#7E4130']], { x2: 1, y2: 0 }) +
         '<g id="ccv-house">' + EA.house(-14, 0, 28, 19, { k: 0, roof: 13 }) + '</g>' +
         '<g id="ccv-tree">' + EA.tree(0, 0, 32) + '</g>';
     }
@@ -360,9 +361,8 @@
     /* ---------------------------------------------------- Greenhouse */
     var E = {};
     function skyAndGround(out, groundCls){
-      out.push('<rect x="0" y="0" width="' + G.W + '" height="' + G.gy + '" fill="url(#ccv-sky)"/>');
-      out.push('<circle cx="' + r1(G.sun.x) + '" cy="' + r1(G.sun.y) + '" r="' + r1(G.sun.r * 2) + '" fill="url(#ccv-sunG)"/><circle class="ccv-sun" cx="' + r1(G.sun.x) + '" cy="' + r1(G.sun.y) + '" r="' + G.sun.r + '"/>');
-      out.push('<rect class="' + groundCls + '" x="0" y="' + G.gy + '" width="' + G.W + '" height="' + (G.H - G.gy) + '"/>');
+      out.push('<rect x="0" y="0" width="' + G.W + '" height="' + G.gy + '" fill="url(#' + (groundCls === 'ccv-sand' ? 'ccv-space' : 'ccv-sky') + ')"/>' + FA.sun(G.sun.x, G.sun.y, G.sun.r, { glow: 3.2 }));
+      if(groundCls !== 'ccv-sand') out.push(FA.cloud(G.W * 0.38, G.H * 0.17, G.phone ? 70 : 120, { i: 0, op: 0.8 }) + (G.phone ? '' : FA.cloud(G.W * 0.66, G.H * 0.12, 100, { i: 2, op: 0.7 })));
     }
     function town(out, x0, x1){
       var y = G.gy, n = Math.max(3, Math.round((x1 - x0) / (G.phone ? 46 : 60)));
@@ -371,10 +371,17 @@
     function drawGreenStatic(){
       var out = [], W = G.W, gy = G.gy, S0 = G.stack;
       skyAndGround(out, 'ccv-field');
-      for(var r = 0; r < 6; r++) out.push('<path class="ccv-furrow" d="M' + r1(W * 0.3) + ' ' + r1(gy + 6 + r * (G.H - gy) / 6) + ' H' + r1(W * 0.72) + '"/>');
-      // the factory and its stack
-      out.push('<rect class="ccv-factory" x="' + r1(S0.x - (G.phone ? 34 : 50)) + '" y="' + r1(gy - (G.phone ? 26 : 36)) + '" width="' + (G.phone ? 46 : 66) + '" height="' + (G.phone ? 26 : 36) + '"/><rect class="ccv-stack" x="' + r1(S0.x) + '" y="' + r1(S0.top) + '" width="' + S0.w + '" height="' + r1(gy - S0.top) + '"/><rect class="ccv-stackband" x="' + r1(S0.x) + '" y="' + r1(S0.top + 6) + '" width="' + S0.w + '" height="5"/>');
+      var ph = G.phone, H = G.H, u = ph ? 0.72 : clamp(W / 1150, 0.8, 1.15);
+      out.push('<path fill="url(#ccv-far)" d="' + FA.ridge(0, W, gy - (ph ? 10 : 14), ph ? 56 : 96, ph ? 7 : 11, 6, gy) + '"/><path fill="url(#ccv-mid2)" d="' + FA.ridge(0, W, gy - 2, ph ? 26 : 40, ph ? 6 : 9, 17, gy, true) + '"/>');
+      out.push('<path fill="url(#ccv-hillg)" d="M0 ' + r1(gy - 3) + 'Q' + r1(W * 0.25) + ' ' + r1(gy - 11) + ' ' + r1(W * 0.5) + ' ' + r1(gy - 3) + 'T' + W + ' ' + r1(gy - 4) + 'V' + H + 'H0z"/>');
+      // the power station: turbine hall, boiler house and the stack the plume leaves
+      var fx0 = S0.x + S0.w / 2, R = function(x, y, w, h, c){ return '<rect x="' + r1(fx0 + x * u) + '" y="' + r1(gy + y * u) + '" width="' + r1(w * u) + '" height="' + r1(h * u) + '" fill="' + c + '"/>'; };
+      out.push('<path fill="url(#ccv-stackg)" d="M' + r1(S0.x - 2) + ' ' + r1(gy) + 'L' + r1(S0.x + S0.w * 0.16) + ' ' + r1(S0.top) + 'h' + r1(S0.w * 0.68) + 'L' + r1(S0.x + S0.w + 2) + ' ' + r1(gy) + 'z"/><path fill="#F3EDE3" d="M' + r1(S0.x + S0.w * 0.15) + ' ' + r1(S0.top + 5) + 'h' + r1(S0.w * 0.7) + 'v9h' + r1(-S0.w * 0.71) + 'z"/><path fill="#F3EDE3" d="M' + r1(S0.x + S0.w * 0.13) + ' ' + r1(S0.top + 23) + 'h' + r1(S0.w * 0.74) + 'v9h' + r1(-S0.w * 0.75) + 'z"/>');
+      out.push(R(-92, -44, 78, 44, '#C9BCA6') + R(-34, -44, 20, 44, '#A99B82') + R(-94, -48, 82, 5, '#8E806A') + R(-126, -26, 36, 26, '#D8CDB9') + R(-128, -29, 40, 4, '#8E806A')); for(var q = 0; q < 10; q++) out.push(R(-87 + (q % 5) * 10.4, -38 + Math.floor(q / 5) * 14, 7, 8, q % 3 ? '#FFDE8A' : '#8CA4B4')); for(q = 0; q < 3; q++) out.push(R(-121 + q * 10, -20, 6, 8, '#FFDE8A'));
+      // the town and its trees, the field in front
+      var nT = ph ? 7 : 15; for(q = 0; q < nT; q++) out.push(FA.tree(W * (0.3 + 0.55 * (q + hash(q, 41) * 0.6) / nT), gy - 3 - hash(q, 43) * 5, (ph ? 28 : 44) + hash(q, 42) * 16, q % 3 ? 'oak' : 'pine', 1, q));
       town(out, W * 0.34, W * 0.82);
+      out.push('<path fill="#5B9447" opacity=".55" d="M' + r1(W * 0.26) + ' ' + H + 'Q' + r1(W * 0.5) + ' ' + r1(gy + 10) + ' ' + r1(W * 0.8) + ' ' + H + 'z"/>' + FA.grass(0, W, gy + 9, 10, ph ? 60 : 170, 7) + FA.grass(0, W, H + 1, 15, ph ? 50 : 140, 9, ['#3F7D33', '#5C9C43']));
       // the thermometer on its post
       var Th = G.thermo; out.push('<rect class="ccv-post" x="' + r1(Th.x - 3) + '" y="' + r1(Th.y1) + '" width="6" height="' + r1(gy - Th.y1) + '"/><rect class="ccv-tube" x="' + r1(Th.x - 9) + '" y="' + r1(Th.y0 - 8) + '" width="18" height="' + r1(Th.y1 - Th.y0 + 16) + '" rx="9"/><circle class="ccv-bulb" cx="' + r1(Th.x) + '" cy="' + r1(Th.y1 + 8) + '" r="12"/>');
       for(var t = 0; t <= TH_MAX; t += 1){ var yy = Th.y1 - (Th.y1 - Th.y0) * t / TH_MAX; out.push('<line class="ccv-tt" x1="' + r1(Th.x - 9) + '" x2="' + r1(Th.x - 15) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + (t % 2 === 0 ? T_(Th.x - 18, yy + 4, (t ? '+' : '') + t, 'ccv-tk', 'end', G.f.small) : '')); }
@@ -388,7 +395,7 @@
       E.ir = mk('g'); gMid.appendChild(E.ir);
       E.mols = []; var mg = mk('g'); gMid.appendChild(mg);
       // molecules: the first ten sit on the infrared paths (they are the ones that catch it), the rest float in the air
-      for(var i = 0; i < MOLS; i++){ var p = molAt(i), m = mk('g', 'ccv-mol is-off'); m.innerHTML = co2Svg(p[0], p[1], G.phone ? 0.85 : 1.05); mg.appendChild(m); E.mols.push(m); }
+      for(var i = 0; i < MOLS; i++){ var p = molAt(i), m = mk('g', 'ccv-mol is-off'); m.innerHTML = co2Svg(p[0], p[1], G.phone ? 0.8 : 1, i, i < N_IR); mg.appendChild(m); E.mols.push(m); }
       E.mer = mk('rect', 'ccv-mer', { x: G.thermo.x - 5, width: 10, rx: 5 }); gMid.appendChild(E.mer);
       E.pills = mk('g'); gTop.appendChild(E.pills);
       E.lastCaught = -1;
@@ -408,15 +415,12 @@
         E.ir.innerHTML = ir.join(''); E.lastCaught = caught;
       }
       G.caughtDrawn = caught; G.molsDrawn = n;
-      // smoke from the stack: more puffs as CO₂ rises
-      var P = G.plume, np = Math.round(2 + (p - 280) / 920 * 9), sm = [];
-      for(var k = 0; k < np; k++){ var t = (k + 0.5) / 11, x = P[0] + (P[2] - P[0]) * t * 0.9 + (hash(k, 4) - 0.5) * 10, y = P[1] + (P[3] - P[1]) * t * 0.9; sm.push('<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1((G.phone ? 8 : 11) + t * (G.phone ? 14 : 22)) + '"/>'); }
-      E.smoke.innerHTML = sm.join('');
+      // the plume itself is drawn on the canvas (drawAir), thicker as CO₂ rises
       // the thermometer: the long run warming, read from the drawn mercury
       var Th = G.thermo, w = K.warming(p), hpx = (Th.y1 - Th.y0) * clamp(w, 0, TH_MAX) / TH_MAX + 8;
       E.mer.setAttribute('y', r1(Th.y1 + 8 - hpx)); E.mer.setAttribute('height', r1(hpx));
       var wd = (hpx - 8) / (Th.y1 - Th.y0) * TH_MAX;
-      E.pills.innerHTML = pill(Th.x - 16, Th.y0 - 40, '+' + fx(wd, 1) + ' °C over time', 'is-warm', f.small, 'end') + pill(G.W * 0.58, G.air.y0 - 22, 'CO₂ ' + Math.round(p) + ' ppm', 'is-co2', f.small);
+      E.pills.innerHTML = pill(Th.x - 16, Th.y0 - 40, '+' + fx(wd, 1) + ' °C over time', 'is-warm', f.small, 'end') + pill(G.W * (G.phone ? 0.62 : 0.52), G.air.y0 - (G.phone ? 30 : 46), 'CO₂ ' + Math.round(p) + ' ppm', 'is-co2', f.small);
       G.warmDrawn = wd;
       var pr = Math.round(p), tag = pr === 560 ? ' (×2)' : pr === 280 ? ' (1850)' : '';   // the same ppm as the pill (review 2026-12-22)
       if(st.take) cause.take('CO₂ traps more of the heat going out; it does not let more sunlight in.');
@@ -428,24 +432,29 @@
     function drawOzoneStatic(){
       var out = [], W = G.W, gy = G.gy, O = G.o3;
       skyAndGround(out, 'ccv-sand');
-      out.push('<rect class="ccv-strat" x="0" y="' + r1(O.y0) + '" width="' + W + '" height="' + r1(O.y1 - O.y0) + '" rx="0"/>');
-      out.push(T_(W - 10, O.y0 - 8, 'Ozone layer (stratosphere, 15 to 35 km up)', 'ccv-band', 'end', G.f.small));
+      var ph = G.phone, H = G.H;
+      out.push('<g opacity=".8">' + FA.stars(W * 0.98, O.y0 * 0.8, ph ? 16 : 34, 12) + '</g>');
+      out.push('<defs>' + FA.grad('ccv-o3g', [[0, '#9FD8FF', 0], [0.25, '#7CC6FF', 0.5], [0.75, '#7CC6FF', 0.5], [1, '#9FD8FF', 0]]) + '</defs><g class="ccv-o3band"><rect x="0" y="' + r1(O.y0 - 12) + '" width="' + W + '" height="' + r1(O.y1 - O.y0 + 24) + '" fill="url(#ccv-o3g)"/>' + FA.wave(0, W, O.y0, 4, 130, null, 'fill="none" stroke="#D6F0FF" stroke-width="2" opacity=".8"', { d: 14 }) + FA.wave(0, W, O.y1, 4, 160, null, 'fill="none" stroke="#D6F0FF" stroke-width="2" opacity=".8"', { d: 18, back: true }) + '</g>');
+      out.push(FA.cloud(W * 0.3, H * 0.56, ph ? 80 : 140, { i: 1, op: 0.9 }) + FA.cloud(W * 0.56, H * 0.63, ph ? 60 : 110, { i: 3, op: 0.8 }));
+      out.push(T_(W - 10, O.y0 - 8, 'Ozone layer (stratosphere, 15 to 35 km up)', 'ccv-band is-high', 'end', G.f.small));
       out.push(T_(W - 10, O.y1 + 18, 'Lower air (troposphere)', 'ccv-band is-low', 'end', G.f.small));
-      // the beach: sea at the right, an umbrella and a person
-      out.push('<rect class="ccv-beachsea" x="' + r1(W * 0.86) + '" y="' + r1(gy - 4) + '" width="' + r1(W * 0.14) + '" height="' + r1(G.H - gy + 4) + '"/>');
-      var B = G.beach, s = G.phone ? 0.85 : 1.1;
-      out.push('<g transform="translate(' + r1(B.x) + ' ' + r1(gy) + ') scale(' + s + ')"><path class="ccv-pole" d="M-18 0 V-50"/><path class="ccv-umb" d="M-48 -46 Q-18 -76 12 -46 Z"/><ellipse class="ccv-towel" cx="10" cy="-2" rx="26" ry="5"/><circle class="ccv-skin" cx="26" cy="-10" r="6"/><path class="ccv-body" d="M20 -8 L-6 -6 L-6 -1 L20 -2 Z"/></g>');
-      // the cans and fridge
-      var C = G.cans; out.push('<g transform="translate(' + r1(C.x) + ' ' + r1(gy) + ') scale(' + s + ')"><rect class="ccv-fridge" x="-26" y="-56" width="30" height="56" rx="4"/><line class="ccv-fline" x1="-26" x2="4" y1="-36" y2="-36"/><rect class="ccv-can" x="12" y="-28" width="12" height="28" rx="3"/><rect class="ccv-cap" x="14" y="-34" width="8" height="6" rx="1"/><path class="ccv-spray" d="M24 -32 l12 -6 M24 -30 l13 -1 M24 -28 l12 4"/></g>');
+      // the beach: the sea coming in, palms, an umbrella, a person on a towel
+      var B = G.beach, s = ph ? 0.85 : 1.15, sx = W * (ph ? 0.6 : 0.62);
+      out.push('<path fill="url(#ccv-far)" opacity=".8" d="' + FA.ridge(W * 0.3, W * 0.72, gy - 8, ph ? 18 : 30, 6, 31, gy, true) + '"/><rect x="0" y="' + r1(gy - (ph ? 12 : 18)) + '" width="' + W + '" height="' + r1(H - gy + 20) + '" fill="url(#ccv-sea)"/>' + FA.wave(0, W, gy - (ph ? 8 : 12), 2, 50, null, 'fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"', { d: 7 }));
+      out.push('<path fill="url(#ccv-sandg)" d="M0 ' + r1(gy - 6) + 'Q' + r1(W * 0.3) + ' ' + r1(gy - 12) + ' ' + r1(W * 0.55) + ' ' + r1(gy - 2) + 'T' + W + ' ' + r1(gy - 6) + 'V' + H + 'H0z"/><path fill="none" stroke="#C9A765" stroke-width="1.6" opacity=".6" d="M' + r1(W * 0.5) + ' ' + r1(H - 12) + 'q30 -7 60 0t60 0M' + r1(W * 0.66) + ' ' + r1(gy + 20) + 'q24 -5 48 0t48 0"/>');
+      out.push(FA.tree(W * (ph ? 0.95 : 0.92), gy + 4, ph ? 78 : 128, 'palm', 1, 5) + (ph ? '' : FA.tree(W * 0.965, gy + 14, 104, 'palm', 1, 8)));
+      out.push('<g transform="translate(' + r1(B.x) + ' ' + r1(gy + 6) + ') scale(' + s + ')"><ellipse cx="0" cy="2" rx="50" ry="6" fill="#8A6A35" opacity=".28"/><path stroke="#8A6540" stroke-width="3" d="M-20 1L-14 -54"/><g><path fill="#E8574A" d="M-52 -44Q-44 -72 -12 -74Q20 -70 24 -40Q-14 -54 -52 -44z"/><path fill="#FFF3E2" d="M-33 -47Q-30 -68 -12 -74Q-14 -60 -16 -49zM2 -46Q0 -66 -12 -74Q14 -68 24 -40z"/></g><path fill="#3E9BD8" d="M-22 -1L44 -3L48 4L-26 5z"/><path fill="#fff" opacity=".7" d="M-8 -1.6L-6 4.6h6L-2 -2zM14 -2.2L17 4.4h6L20 -2.4z"/><path fill="#C98B5E" d="M-18 -3Q-6 -7 8 -6L8 0L-18 1z"/><path fill="#2F6FB5" d="M4 -8Q12 -11 18 -8L18 0L4 0z"/><path fill="#D99E70" d="M16 -9Q28 -12 32 -8L32 -1L16 0z"/><circle cx="38" cy="-7" r="6.4" fill="#D99E70"/><path fill="#3B2A20" d="M33 -10Q36 -16 42 -13Q46 -10 44 -4Q41 -9 33 -10z"/><path fill="#1D2733" d="M35 -8h6v2.4h-6z"/></g>');
+      // where CFCs came from: an old fridge and a spray can
+      var C = G.cans; out.push('<g transform="translate(' + r1(C.x) + ' ' + r1(gy) + ') scale(' + s + ')"><ellipse cx="0" cy="1" rx="38" ry="5" fill="#8A6A35" opacity=".25"/><rect x="-32" y="-70" width="36" height="70" rx="5" fill="#EDF2F5" stroke="#7C8A95" stroke-width="1.6"/><path fill="#CBD6DE" d="M-4 -68v66h4a4 4 0 0 0 4 -4v-58a4 4 0 0 0 -4 -4z"/><path stroke="#7C8A95" stroke-width="1.6" d="M-32 -46H4"/><path stroke="#7C8A95" stroke-width="3" stroke-linecap="round" d="M-26 -62v9M-26 -38v14"/><rect x="13" y="-32" width="15" height="32" rx="3" fill="#D9503F"/><path fill="#F4C64A" d="M13 -22h15v9h-15z"/><path fill="#8E9AA4" d="M15 -36q5.5 -5 11 0v4h-11z"/><rect x="18" y="-43" width="6" height="5" rx="1.4" fill="#F0F3F5"/></g>'); G.can = [C.x + 25 * s, gy - 41 * s];
       var T0 = G.cltrack; CL_TICKS.forEach(function(tk, i){ var x = T0[0] + (T0[2] - T0[0]) * tk[0]; out.push('<circle class="ccv-tick" cx="' + r1(x) + '" cy="' + r1(T0[1]) + '" r="3"/>' + T_(i === 0 ? x - 2 : i === 1 ? x + 6 : x - 6, T0[1] + G.f.small + 14, tk[1], 'ccv-tickl', i === 0 ? 'start' : i === 1 ? 'start' : 'end', G.f.small)); });
       gBg.innerHTML = out.join('');
       gMid.innerHTML = ''; gTop.innerHTML = '';
       E.uv = mk('g'); gMid.appendChild(E.uv);
       E.o3 = []; var og = mk('g'); gMid.appendChild(og);
       for(var i = 0; i < O3MAX; i++){ var x = W * (0.03 + 0.94 * (i + hash(i, 4) * 0.6) / O3MAX), y = O.y0 + 10 + hash(i, 6) * (O.y1 - O.y0 - 20), m = mk('g', 'ccv-o3w', { transform: 'translate(' + r1(x) + ' ' + r1(y) + ')' });
-        m.innerHTML = '<circle class="ccv-oa a1" cx="-5" cy="2" r="3.4"/><circle class="ccv-oa a2" cx="0" cy="-2.6" r="3.4"/><circle class="ccv-oa a3" cx="5" cy="2" r="3.4"/>'; og.appendChild(m); E.o3.push(m); }
+        m.innerHTML = '<g class="fx-float" style="--fx-d:' + r1(11 + hash(i, 8) * 8) + 's;--fx-l:-' + r1(hash(i, 9) * 14) + 's;--fx-x:' + (G.phone ? 5 : 9) + 'px">' + [['a1', -7, 3, '#2B7FCB'], ['a2', 0, -3.4, '#6DB9F2'], ['a3', 7, 3, '#2B7FCB']].map(function(a){ return '<g class="ccv-oa ' + a[0] + '">' + FA.mol([[a[1], a[2], G.phone ? 4.6 : 5.6, a[3]]]) + '</g>'; }).join('') + '</g>'; og.appendChild(m); E.o3.push(m); }
       E.cl = []; var cg = mk('g'); gMid.appendChild(cg);
-      for(i = 0; i < 12; i++){ var c = mk('circle', 'ccv-cl is-off', { cx: r1(W * (0.06 + 0.88 * hash(i, 12))), cy: r1(O.y0 + 8 + hash(i, 13) * (O.y1 - O.y0 - 16)), r: G.phone ? 3.4 : 4 }); cg.appendChild(c); E.cl.push(c); }
+      for(i = 0; i < 12; i++){ var c = mk('g', 'ccv-cl is-off', { transform: 'translate(' + r1(W * (0.06 + 0.88 * hash(i, 12))) + ' ' + r1(O.y0 + 8 + hash(i, 13) * (O.y1 - O.y0 - 16)) + ')' }); c.innerHTML = '<g class="fx-float" style="--fx-d:' + r1(5 + hash(i, 14) * 4) + 's;--fx-l:-' + r1(hash(i, 15) * 9) + 's;--fx-x:' + (G.phone ? 16 : 34) + 'px">' + FA.mol([[0, 0, G.phone ? 5 : 6.4, '#2FAE66']]) + '</g>'; cg.appendChild(c); E.cl.push(c); }
       E.pills = mk('g'); gTop.appendChild(E.pills);
       E.lastUv = -1;
     }
@@ -473,23 +482,28 @@
     /* ---------------------------------------------------- Ocean pH */
     function drawOceanStatic(){
       var out = [], W = G.W, H = G.H, sy = G.sea;
-      out.push('<rect x="0" y="0" width="' + W + '" height="' + sy + '" fill="url(#ccv-sky)"/>');
-      out.push('<rect x="0" y="' + sy + '" width="' + W + '" height="' + (H - sy) + '" fill="url(#ccv-sea)"/>');
-      for(var w = 0; w < 12; w++){ var wx = hash(w, 3) * W, wy = sy + 6 + hash(w, 5) * 16; out.push('<path class="ccv-wave" d="M' + r1(wx) + ' ' + r1(wy) + ' q6 -3 12 0 t12 0"/>'); }
-      out.push('<path class="ccv-floor" d="M0 ' + r1(H - 30) + ' C' + r1(W * 0.25) + ' ' + r1(H - 44) + ' ' + r1(W * 0.6) + ' ' + r1(H - 24) + ' ' + W + ' ' + r1(H - 36) + ' V' + H + ' H0Z"/>');
-      // the buoy and its dial
-      var Bq = G.buoy, rr = G.phone ? 24 : 30; out.push('<path class="ccv-buoy" d="M' + r1(Bq.x - rr * 0.9) + ' ' + r1(Bq.y + 4) + ' Q' + r1(Bq.x) + ' ' + r1(Bq.y + rr * 0.9) + ' ' + r1(Bq.x + rr * 0.9) + ' ' + r1(Bq.y + 4) + ' Z"/><rect class="ccv-mast" x="' + r1(Bq.x - 2.5) + '" y="' + r1(Bq.y - rr * 1.6) + '" width="5" height="' + r1(rr * 1.6) + '"/><circle class="ccv-dial" cx="' + r1(Bq.x) + '" cy="' + r1(Bq.y - rr * 1.6 - rr) + '" r="' + rr + '"/>');
+      var ph = G.phone, i;
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + (sy + 6) + '" fill="url(#ccv-sky)"/>' + FA.cloud(W * 0.6, sy - 34, ph ? 70 : 130, { i: 0, op: 0.85 }) + (ph ? '' : FA.cloud(W * 0.04, sy - 22, 110, { i: 2, op: 0.7 })));
+      out.push('<path fill="url(#ccv-far)" d="' + FA.ridge(W * 0.55, W, sy, ph ? 16 : 30, 7, 13, sy + 4, true) + '"/>');
+      out.push('<rect x="0" y="' + sy + '" width="' + W + '" height="' + (H - sy) + '" fill="url(#ccv-sea)"/>'); for(i = 0; i < 6; i++) out.push('<path fill="#CFF0FF" opacity=".07" d="M' + r1(W * (0.04 + i * 0.17)) + ' ' + sy + 'h' + r1(W * 0.06) + 'l' + r1(-W * 0.09) + ' ' + (H - sy) + 'h' + r1(-W * 0.09) + 'z"/>');
+      out.push(FA.wave(0, W, sy, 4, 70, sy + 13, 'fill="#8AD0EC" opacity=".75"', { d: 6 }) + FA.wave(0, W, sy + 5, 3.4, 90, null, 'fill="none" stroke="#fff" stroke-width="2" opacity=".6"', { d: 9, back: true }));
+      out.push('<path fill="url(#ccv-sandg)" d="M0 ' + r1(H - 30) + ' C' + r1(W * 0.25) + ' ' + r1(H - 46) + ' ' + r1(W * 0.6) + ' ' + r1(H - 22) + ' ' + W + ' ' + r1(H - 38) + ' V' + H + ' H0Z"/>');
+      for(i = 0; i < (ph ? 5 : 11); i++) out.push(FA.weed(W * (0.03 + 0.95 * hash(i, 61)), H - 28, (ph ? 28 : 44) + hash(i, 62) * 34, i, i % 2 ? '#2E8B6B' : '#4FA877'));
+      // a small shoal and two reef fish
+      for(i = 0; i < (ph ? 3 : 6); i++) out.push('<g transform="translate(' + r1(W * (0.7 + 0.045 * i)) + ' ' + r1(sy + (H - sy) * (0.3 + 0.07 * (i % 3))) + ')"><g class="fx-swim" style="--fx-x:' + (ph ? 24 : 60) + 'px;--fx-d:' + (13 + i) + 's;--fx-l:-' + i + 's">' + FA.fish(i % 3 === 2 ? 'orange' : 'silver', ph ? 24 : 34) + '</g></g>');
+      // the buoy and its dial, riding the swell
+      var Bq = G.buoy, rr = ph ? 24 : 30; out.push('<path fill="#E85D3B" stroke="#8A2E1A" stroke-width="1.5" d="M' + r1(Bq.x - rr) + ' ' + r1(Bq.y - 4) + 'h' + r1(rr * 2) + 'Q' + r1(Bq.x + rr * 0.7) + ' ' + r1(Bq.y + rr * 0.8) + ' ' + r1(Bq.x) + ' ' + r1(Bq.y + rr * 0.85) + 'Q' + r1(Bq.x - rr * 0.7) + ' ' + r1(Bq.y + rr * 0.8) + ' ' + r1(Bq.x - rr) + ' ' + r1(Bq.y - 4) + 'z"/><path fill="#FFF3E2" d="M' + r1(Bq.x - rr * 0.93) + ' ' + r1(Bq.y + 4) + 'h' + r1(rr * 1.86) + 'l-3 8h' + r1(-rr * 1.86 + 6) + 'z"/><path stroke="#5E666D" stroke-width="3" fill="none" d="M' + r1(Bq.x - rr * 0.6) + ' ' + r1(Bq.y - 4) + 'L' + r1(Bq.x - 4) + ' ' + r1(Bq.y - rr * 1.6) + 'M' + r1(Bq.x + rr * 0.6) + ' ' + r1(Bq.y - 4) + 'L' + r1(Bq.x + 4) + ' ' + r1(Bq.y - rr * 1.6) + '"/><circle class="ccv-dial" cx="' + r1(Bq.x) + '" cy="' + r1(Bq.y - rr * 1.6 - rr) + '" r="' + rr + '"/>');
       [7.6, 7.8, 8.0, 8.2].forEach(function(v){ var a = phAng(v), x = Bq.x + Math.cos(a) * (rr - 5), y = Bq.y - rr * 2.6 + Math.sin(a) * (rr - 5); out.push('<circle class="ccv-dtick" cx="' + r1(x) + '" cy="' + r1(y) + '" r="1.6"/>'); });
       // the named ticks: above and below the track in turn, so they never touch
       var T0 = G.otrack; TICKS_CO2.forEach(function(tk, i){ var x = T0[0] + (T0[2] - T0[0]) * (tk[0] - 280) / 920; out.push('<circle class="ccv-tick" cx="' + r1(x) + '" cy="' + r1(T0[1]) + '" r="3"/>' + T_(x, i % 2 ? T0[1] + G.f.small + 12 : T0[1] - 12, tk[1], 'ccv-tickl', i === 0 ? 'start' : 'middle', G.f.small)); });
       gBg.innerHTML = out.join('');
       gMid.innerHTML = ''; gTop.innerHTML = '';
       E.air = []; var ag = mk('g'); gMid.appendChild(ag);
-      for(var i = 0; i < MOLS; i++){ var m = mk('g', 'ccv-mol is-off'); m.innerHTML = co2Svg(W * (0.03 + 0.94 * hash(i, 21)), H * 0.2 + hash(i, 22) * (sy - H * 0.2 - 16), G.phone ? 0.8 : 1); ag.appendChild(m); E.air.push(m); }
+      for(var i = 0; i < MOLS; i++){ var m = mk('g', 'ccv-mol is-off'); m.innerHTML = co2Svg(W * (0.03 + 0.94 * hash(i, 21)), H * 0.2 + hash(i, 22) * (sy - H * 0.2 - 16), G.phone ? 0.75 : 0.95, i); ag.appendChild(m); E.air.push(m); }
       E.into = mk('g', 'ccv-into'); gMid.appendChild(E.into);
       E.reef = mk('g'); gMid.appendChild(E.reef);
       E.co3 = []; E.hp = []; var ig = mk('g'); gMid.appendChild(ig);
-      for(i = 0; i < 14; i++){ var x = W * (0.04 + 0.6 * hash(i, 31)), y = sy + 30 + hash(i, 32) * (H - sy - 120), c = mk('g', 'ccv-co3', { transform: 'translate(' + r1(x) + ' ' + r1(y) + ')' }); c.innerHTML = '<circle class="c" r="3.6"/><circle class="o" cx="0" cy="-6" r="2.8"/><circle class="o" cx="5.2" cy="3" r="2.8"/><circle class="o" cx="-5.2" cy="3" r="2.8"/>'; ig.appendChild(c); E.co3.push(c); }
+      for(i = 0; i < 14; i++){ var x = W * (0.04 + 0.6 * hash(i, 31)), y = sy + 30 + hash(i, 32) * (H - sy - 120), c = mk('g', 'ccv-co3', { transform: 'translate(' + r1(x) + ' ' + r1(y) + ')' }); c.innerHTML = '<g class="fx-float" style="--fx-d:' + r1(9 + hash(i, 33) * 7) + 's;--fx-l:-' + r1(hash(i, 34) * 12) + 's;--fx-x:7px">' + FA.mol([[0, -7.4, 4.8, '#F2F6F9'], [6.4, 3.7, 4.8, '#F2F6F9'], [-6.4, 3.7, 4.8, '#F2F6F9'], [0, 0, 5, '#4A5563']]) + '</g>'; ig.appendChild(c); E.co3.push(c); }
       // H⁺ ions at spots kept apart from each other (and from the carbonate ions), so no two labels touch
       var used = E.co3.map(function(c){ var m = /translate\(([\d.]+) ([\d.]+)\)/.exec(c.getAttribute('transform')); return [+m[1], +m[2]]; }), hs = [];
       for(i = 0; i < 400 && hs.length < 16; i++){ var hx = W * (0.05 + 0.62 * hash(i, 41)), hy = sy + 30 + hash(i, 42) * (H - sy - 120);
@@ -505,14 +519,15 @@
       var nc = Math.round(14 * rel), nh = Math.round(6 * Math.pow(10, 8.2 - ph));
       E.co3.forEach(function(e, i){ e.classList.toggle('is-off', i >= nc); }); E.hp.forEach(function(e, i){ e.classList.toggle('is-off', i >= nh); });
       G.co3Drawn = nc; G.hDrawn = nh;
-      // CO₂ going into the sea: three arrows, thicker with more CO₂
+      // CO₂ going into the sea: three arrows, thicker with more CO₂; the gas itself is seen sinking in as bubbles (drawAir)
       var into = []; for(var i = 0; i < 3; i++){ var x = W * (0.15 + i * 0.18); into.push('<path class="ccv-inarr" style="stroke-width:' + r1(1.5 + (p - 280) / 920 * 3) + 'px" d="M' + r1(x) + ' ' + r1(sy - 34) + ' V' + r1(sy + 26) + ' M' + r1(x - 6) + ' ' + r1(sy + 18) + ' L' + r1(x) + ' ' + r1(sy + 27) + ' L' + r1(x + 6) + ' ' + r1(sy + 18) + '"/>'); }
       E.into.innerHTML = into.join('');
       // the reef: corals pale and oyster shells thin with less carbonate
       var cs = clamp((rel - 0.4) / 0.6, 0, 1), col = 'hsl(' + Math.round(8 + cs * 4) + ',' + Math.round(20 + cs * 55) + '%,' + Math.round(78 - cs * 20) + '%)', shell = r1(1.1 + 2.6 * clamp((rel - 0.4) / 0.6, 0, 1)), rf = [], fy = H - 34;
-      for(i = 0; i < (G.phone ? 4 : 6); i++){ var cx = W * (0.1 + i * (G.phone ? 0.2 : 0.13)), s2 = G.phone ? 0.8 : 1;
-        rf.push('<g transform="translate(' + r1(cx) + ' ' + r1(fy) + ') scale(' + s2 + ')"><path class="ccv-coral" style="stroke:' + col + '" d="M0 0 V-34 M0 -20 L-12 -32 M0 -26 L10 -40 M-12 -32 L-16 -44 M10 -40 L16 -48"/></g>'); }
-      for(i = 0; i < (G.phone ? 3 : 5); i++){ var ox = W * (0.17 + i * (G.phone ? 0.2 : 0.13)), oy = fy + 6; rf.push('<g transform="translate(' + r1(ox) + ' ' + r1(oy) + ')"><path class="ccv-oyster" style="stroke-width:' + shell + 'px" d="M-12 0 C-14 -9 -6 -15 2 -14 C10 -13 14 -6 12 0 C8 3 -8 3 -12 0 Z"/></g>'); }
+      var RC = ['#F0705F', '#E85D9B', '#F29A3E', '#9C6BD8'];
+      for(i = 0; i < (G.phone ? 5 : 10); i++){ var cx = W * (0.07 + i * (G.phone ? 0.155 : 0.078)), k2 = (G.phone ? 0.72 : 1) * (0.85 + hash(i, 71) * 0.4), cc = FX.mix('#F1EEE6', RC[i % 4], 0.08 + 0.92 * cs), cd = FX.mix('#CFCAC0', RC[i % 4], 0.05 + 0.75 * cs);
+        rf.push('<g transform="translate(' + r1(cx) + ' ' + r1(fy + 2 + hash(i, 72) * 8) + ') scale(' + r1(k2 * 10) / 10 + ')">' + (i % 3 === 0 ? '<path fill="none" stroke="' + cd + '" stroke-width="9" stroke-linecap="round" d="M0 2V-24M0 -10L-15 -26V-40M0 -18L13 -32V-50M0 -24V-46M-15 -30L-24 -40"/><path fill="none" stroke="' + cc + '" stroke-width="5.4" stroke-linecap="round" d="M0 2V-24M0 -10L-15 -26V-40M0 -18L13 -32V-50M0 -24V-46M-15 -30L-24 -40"/>' : i % 3 === 1 ? '<path fill="' + cd + '" d="M-26 4Q-28 -24 0 -25T26 4z"/><path fill="none" stroke="' + cc + '" stroke-width="3" stroke-linecap="round" d="M-19 0Q-20 -16 -6 -17M-11 0Q-8 -10 -1 -9T8 -18M2 1Q4 -8 11 -7T19 -3M-2 -18Q6 -22 13 -14"/>' : '<g class="fx-weed"><path fill="' + cc + '" d="M-3 3Q-6 -18 -24 -30Q-22 -44 -8 -40Q-6 -54 6 -50Q20 -50 18 -36Q28 -26 14 -20Q4 -12 3 3z"/><path fill="none" stroke="' + cd + '" stroke-width="1.6" d="M0 1Q-3 -20 -16 -32M0 -8Q0 -28 -2 -42M1 -6Q4 -22 12 -36M2 -10Q8 -18 15 -24"/></g>') + '</g>'); }
+      for(i = 0; i < (G.phone ? 3 : 6); i++){ var ox = W * (0.13 + i * (G.phone ? 0.2 : 0.125)), oy = fy + 13; rf.push('<g transform="translate(' + r1(ox) + ' ' + r1(oy) + ')"><path class="ccv-oyster" style="stroke-width:' + shell + 'px" d="M-16 2C-19 -8 -8 -18 3 -17C14 -15 19 -6 16 2C10 6 -10 6 -16 2z"/><path fill="none" stroke="#8D7A66" stroke-width="1" d="M-11 0C-12 -6 -4 -12 3 -12M-5 1C-5 -3 0 -7 5 -7"/></g>'); }
       E.reef.innerHTML = rf.join('');
       G.shellDrawn = +shell;
       // the dial
@@ -531,19 +546,22 @@
     function riseNow(){ return K.expansion(K.BETA, 700, dr.dT) + dr.gl * K.GREENLAND; }
     function drawSeaStatic(){
       var out = [], W = G.W, H = G.H, s0 = G.sl0, L = G.land, mp = G.mPx;
-      out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ccv-sky)"/>');
-      // land at the left (Greenland's bedrock), its ice drawn in the moving layer; the harbor's land at the right
-      var top = G.glTop;
-      out.push('<path class="ccv-rock" d="M0 ' + r1(H) + ' V' + r1(top) + ' C' + r1(L.x1 * 0.3) + ' ' + r1(top - 8) + ' ' + r1(L.x1 * 0.75) + ' ' + r1(top - 4) + ' ' + r1(L.x1 * 0.92) + ' ' + r1(top + 6) + ' L' + r1(L.x1) + ' ' + r1(top + 34) + ' L' + r1(L.x1 + 28) + ' ' + r1(H) + ' Z"/>');
-      var hx = G.ruler.x - (G.phone ? 40 : 70);
-      out.push('<path class="ccv-shore" d="M' + r1(hx) + ' ' + r1(H) + ' L' + r1(hx + 20) + ' ' + r1(s0 - 2 * mp) + ' H' + W + ' V' + H + ' Z"/>');
-      // houses on the harbor's land, 2 m above today's sea
-      for(var i = 0; i < 3; i++){ var x = hx + 40 + i * (G.phone ? 26 : 40); if(x < W - 16) out.push('<use href="#ccv-house" transform="translate(' + r1(x) + ' ' + r1(s0 - 2 * mp) + ') scale(' + (G.phone ? 0.7 : 0.9) + ')"/>'); }
+      var top = G.glTop, ph = G.phone, hx = G.ruler.x - (ph ? 40 : 70), shoreY = s0 - 2 * mp, i;
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ccv-sky)"/>' + FA.sun(W * 0.62, H * 0.13, ph ? 18 : 26, { glow: 3 }) + FA.cloud(W * 0.4, H * 0.2, ph ? 60 : 120, { i: 1, op: 0.85 }) + FA.cloud(W * 0.7, H * 0.3, ph ? 60 : 110, { i: 3, op: 0.8 }));
+      out.push('<path fill="url(#ccv-far)" d="' + FA.ridge(W * 0.28, W * 0.8, s0 - 2, ph ? 34 : 70, 8, 27, s0 + 20) + '"/>');
+      var rock = '<path fill="url(#ccv-rockg)" d="M0 ' + H + 'V' + r1(top) + 'C' + r1(L.x1 * 0.3) + ' ' + r1(top - 8) + ' ' + r1(L.x1 * 0.75) + ' ' + r1(top - 4) + ' ' + r1(L.x1 * 0.92) + ' ' + r1(top + 6) + 'L' + r1(L.x1 - 6) + ' ' + r1(top + 34) + 'L' + r1(L.x1 + 6) + ' ' + r1(top + 80) + 'L' + r1(L.x1 + 2) + ' ' + r1(top + 130) + 'L' + r1(L.x1 + 20) + ' ' + r1(top + 190) + 'L' + r1(L.x1 + 28) + ' ' + H + 'z"/><g fill="none" stroke="#3A3430" stroke-width="2" opacity=".35">' + [0, 1, 2, 3, 4, 5].map(function(k){ return '<path d="M' + r1(L.x1 * (0.1 + k * 0.15)) + ' ' + r1(top + 26 + hash(k, 3) * 30) + 'l' + r1(12 - hash(k, 4) * 20) + ' 44l14 26l-8 50"/>'; }).join('') + '</g><path fill="#B3A79C" opacity=".6" d="M0 ' + r1(top + 1) + 'C' + r1(L.x1 * 0.3) + ' ' + r1(top - 8) + ' ' + r1(L.x1 * 0.75) + ' ' + r1(top - 4) + ' ' + r1(L.x1 * 0.92) + ' ' + r1(top + 6) + 'l-3 9C' + r1(L.x1 * 0.7) + ' ' + r1(top + 5) + ' ' + r1(L.x1 * 0.3) + ' ' + r1(top + 2) + ' 0 ' + r1(top + 11) + 'z"/>';
+      var shore = '<path fill="url(#ccv-sandg)" d="M' + r1(hx) + ' ' + H + 'L' + r1(hx + 20) + ' ' + r1(shoreY + 3) + 'H' + W + 'V' + H + 'z"/><path fill="url(#ccv-hillg)" d="M' + r1(hx + 17) + ' ' + r1(shoreY + 9) + 'L' + r1(hx + 22) + ' ' + r1(shoreY - 1) + 'H' + W + 'V' + r1(shoreY + 10) + 'z"/>';
+      for(i = 0; i < 4; i++){ var x = hx + (ph ? 38 : 44) + i * (ph ? 25 : 42); if(x < W - 12 && Math.abs(x - G.ruler.x) > 16) shore += '<use href="#ccv-house" transform="translate(' + r1(x) + ' ' + r1(shoreY) + ') scale(' + (ph ? 0.72 : 1.05) + ')"/>'; }
+      if(!ph) shore += FA.tree(hx + 30, shoreY, 34, 'oak', 1, 3) + FA.tree(W - 14, shoreY, 44, 'pine', 1, 4);
+      G.seaFront = rock + shore;
       gBg.innerHTML = out.join('');
       gMid.innerHTML = ''; gTop.innerHTML = '';
-      E.sea = mk('rect', 'ccv-searect', { x: 0, width: W }); gMid.insertBefore(E.sea, gMid.firstChild);
+      E.sea = mk('rect', 'ccv-searect', { x: 0, width: W, fill: 'url(#ccv-sea)' }); gMid.insertBefore(E.sea, gMid.firstChild);
       // the sea goes behind the land: redraw the land over it
-      var front = mk('g'); front.innerHTML = out[1] + out[2]; gMid.appendChild(front);
+      var front = mk('g'); front.innerHTML = G.seaFront; gMid.appendChild(front);
+      E.swell = mk('g'); E.swell.innerHTML = FA.wave(0, W, 0, 3.4, 66, 11, 'fill="#8AD0EC" opacity=".7"', { d: 6 }) + FA.wave(0, W, 5, 3, 84, null, 'fill="none" stroke="#fff" stroke-width="2" opacity=".6"', { d: 9, back: true }); gMid.insertBefore(E.swell, front);
+      // where the sea stands above the town, its water covers the houses
+      E.flood = mk('rect', '', { x: r1(G.ruler.x - (G.phone ? 40 : 70)), width: W, fill: 'url(#ccv-flood)' }); gMid.appendChild(E.flood);
       E.gl = mk('g'); gMid.appendChild(E.gl);
       E.melt = mk('path', 'ccv-meltw'); gMid.appendChild(E.melt);
       E.ice = mk('g'); gMid.appendChild(E.ice);
@@ -557,14 +575,16 @@
     }
     function paintSea(){
       var W = G.W, H = G.H, s0 = G.sl0, mp = G.mPx, L = G.land, f = G.f, rise = riseNow(), sl = s0 - rise * mp;
-      E.sea.setAttribute('y', r1(sl)); E.sea.setAttribute('height', r1(H - sl));
+      E.sea.setAttribute('y', r1(sl)); E.sea.setAttribute('height', r1(H - sl)); E.swell.setAttribute('transform', 'translate(0 ' + r1(sl) + ')'); E.flood.setAttribute('y', r1(sl)); E.flood.setAttribute('height', r1(Math.max(0, s0 - 2 * mp + 10 - sl)));
       // Greenland's ice: a dome on the land that shrinks as it melts; meltwater runs to the sea while it melts
       var g = 1 - dr.gl, ih = (G.phone ? 60 : 90) * g, base = G.glTop + 2;
-      E.gl.innerHTML = g > 0.01 ? '<path class="ccv-icesheet" d="M' + r1(L.x1 * 0.05) + ' ' + r1(base) + ' C' + r1(L.x1 * 0.2) + ' ' + r1(base - ih) + ' ' + r1(L.x1 * 0.75) + ' ' + r1(base - ih) + ' ' + r1(L.x1 * 0.92) + ' ' + r1(base + 8) + ' Z"/>' : '';
-      E.melt.setAttribute('d', dr.gl > 0 && dr.gl < 1 ? 'M' + r1(L.x1 * 0.86) + ' ' + r1(base + 4) + ' C' + r1(L.x1 * 0.98) + ' ' + r1(base + 30) + ' ' + r1(L.x1 * 1.02) + ' ' + r1(sl - 30) + ' ' + r1(L.x1 * 1.08) + ' ' + r1(sl) : '');
+      E.gl.innerHTML = g > 0.01 ? (function(){ var x0 = -6, x1 = L.x1 * 0.95, w = x1 - x0, y1 = base + 8, d = 'M' + r1(x0) + ' ' + r1(base + 2) + 'V' + r1(base - ih * 0.8) + 'C' + r1(x0 + w * 0.3) + ' ' + r1(base - ih * 1.02) + ' ' + r1(x0 + w * 0.68) + ' ' + r1(base - ih * 0.98) + ' ' + r1(x0 + w * 0.86) + ' ' + r1(base - ih * 0.62) + 'L' + r1(x0 + w * 0.93) + ' ' + r1(base - ih * 0.5) + 'L' + r1(x1) + ' ' + r1(y1) + 'Q' + r1(x0 + w * 0.5) + ' ' + r1(base - 8) + ' ' + r1(x0) + ' ' + r1(base + 2) + 'z';
+        var cr = ''; for(var i = 0; i < 7; i++){ var cx = x0 + w * (0.2 + i * 0.105); cr += 'M' + r1(cx) + ' ' + r1(base - ih * (0.86 - 0.02 * i)) + 'q' + r1(4 - hash(i, 2) * 8) + ' ' + r1(ih * 0.25) + ' ' + r1(3 - hash(i, 3) * 6) + ' ' + r1(ih * 0.6); }
+        return '<path class="ccv-icesheet" fill="url(#ccv-iceg)" d="' + d + '"/><path fill="#7FBFE0" opacity=".45" d="M' + r1(x0 + w * 0.86) + ' ' + r1(base - ih * 0.62) + 'L' + r1(x0 + w * 0.93) + ' ' + r1(base - ih * 0.5) + 'L' + r1(x1) + ' ' + r1(y1) + 'L' + r1(x0 + w * 0.84) + ' ' + r1(base) + 'z"/><path fill="none" stroke="#8CC4E2" stroke-width="1.8" opacity=".8" d="' + cr + '"/>'; })() : '';
+      E.melt.setAttribute('d', dr.gl > 0 && dr.gl < 1 ? 'M' + r1(L.x1 * 0.86) + ' ' + r1(base + 4) + ' C' + r1(L.x1 * 0.98) + ' ' + r1(base + 30) + ' ' + r1(L.x1 * 1.02) + ' ' + r1(sl - 30) + ' ' + r1(L.x1 * 1.08) + ' ' + r1(sl) : ''); E.melt.setAttribute('class', 'ccv-meltw fx-flow');
       // the sea ice floats on the water line and shrinks as it melts
       var si = G.seaIce, k = 1 - dr.ice, iw = si.w * k, ih2 = (G.phone ? 14 : 18) * Math.sqrt(k);
-      E.ice.innerHTML = k > 0.01 ? '<path class="ccv-seaice" d="M' + r1(si.x - iw / 2) + ' ' + r1(sl - ih2 * 0.12) + ' L' + r1(si.x - iw * 0.4) + ' ' + r1(sl - ih2 * 0.35) + ' L' + r1(si.x + iw * 0.38) + ' ' + r1(sl - ih2 * 0.3) + ' L' + r1(si.x + iw / 2) + ' ' + r1(sl - ih2 * 0.1) + ' L' + r1(si.x + iw * 0.42) + ' ' + r1(sl + ih2 * 0.85) + ' L' + r1(si.x - iw * 0.44) + ' ' + r1(sl + ih2 * 0.88) + ' Z"/><line class="ccv-wl" x1="' + r1(si.x - iw / 2) + '" x2="' + r1(si.x + iw / 2) + '" y1="' + r1(sl) + '" y2="' + r1(sl) + '"/>' : '';
+      E.ice.innerHTML = k > 0.01 ? '<g class="ccv-berg"><path fill="#CBE7F5" opacity=".95" d="M' + r1(si.x - iw * 0.3) + ' ' + r1(sl - ih2 * 0.3) + 'l' + r1(iw * 0.12) + ' ' + r1(-ih2 * 0.7) + 'l' + r1(iw * 0.14) + ' ' + r1(ih2 * 0.4) + 'l' + r1(iw * 0.13) + ' ' + r1(-ih2 * 0.32) + 'l' + r1(iw * 0.14) + ' ' + r1(ih2 * 0.6) + 'z"/></g><path class="ccv-seaice" fill="url(#ccv-iceg)" d="M' + r1(si.x - iw / 2) + ' ' + r1(sl - ih2 * 0.12) + ' L' + r1(si.x - iw * 0.4) + ' ' + r1(sl - ih2 * 0.35) + ' L' + r1(si.x + iw * 0.38) + ' ' + r1(sl - ih2 * 0.3) + ' L' + r1(si.x + iw / 2) + ' ' + r1(sl - ih2 * 0.1) + ' L' + r1(si.x + iw * 0.42) + ' ' + r1(sl + ih2 * 0.85) + ' L' + r1(si.x - iw * 0.44) + ' ' + r1(sl + ih2 * 0.88) + ' Z"/><line class="ccv-wl" x1="' + r1(si.x - iw / 2) + '" x2="' + r1(si.x + iw / 2) + '" y1="' + r1(sl) + '" y2="' + r1(sl) + '"/>' : '';
       // the thermometer in the water (the quiet knob's track sits under it)
       var T0 = G.ttrack, tx = T0[0] - 18; E.th.innerHTML = '<rect class="ccv-tube" x="' + r1(tx - 5) + '" y="' + r1(T0[1] - 26) + '" width="10" height="28" rx="5"/><circle class="ccv-bulb" cx="' + r1(tx) + '" cy="' + r1(T0[1] + 5) + '" r="7"/><rect class="ccv-mer" x="' + r1(tx - 2.5) + '" y="' + r1(T0[1] - 6 - dr.dT * 6) + '" width="5" height="' + r1(10 + dr.dT * 6) + '"/>';
       var risen = (s0 - sl) / mp;
@@ -583,6 +603,26 @@
       else cause.set([{ t: 'Tap an ice to melt it', role: 'n' }, { t: 'watch the ruler', role: 'sea' }]);
       live.textContent = cause.text();
     }
+    /* ---- the air and water on a canvas between the backdrop and the molecules */
+    var air = null, plume = new FX.Smoke({ rate: 12, life: 6.5, r0: 10, r1: 54, vx: 40, vy: -26, spread: 6, color: '#7F8084', alpha: 0.75 }), mist = new FX.Smoke({ rate: 14, life: 2.4, r0: 3, r1: 20, vx: 26, vy: -20, spread: 5, color: '#8FE3B4', alpha: 0.6 }), bub = [], bubN = 0;
+    function startAir(){ if(air){ air.kick(); return; } FX.live(sceneBox); air = FX.canvas(sceneBox, { before: over, step: airStep, draw: function(c, w, h, t, dt){ if(!G) return; if(dt) airStep(dt, t); drawAir(c, w, h, t); } }); }
+    function airStep(dt, t){
+      if(!G) return; var g = G, i;
+      if(st.tab === 'greenhouse'){ var q = (dr.ppm - 280) / 920, P = g.plume; plume.step(dt, g.stack.x + g.stack.w / 2, g.stack.top - 3, { rate: 4 + q * 16, r0: g.stack.w * 0.45, r1: (g.phone ? 26 : 44) * (0.8 + q * 0.8), vx: (P[2] - P[0]) / 5.2, vy: (P[3] - P[1]) / 4.4 }); }
+      else if(st.tab === 'ozone' && g.can){ if(dr.cl > 0.02) mist.step(dt, g.can[0], g.can[1], { rate: 6 + dr.cl * 26, r1: 10 + dr.cl * 20 }); else mist.step(dt, g.can[0], g.can[1], { rate: 0 }); }
+      else if(st.tab === 'ocean'){ var qo = (dr.oppm - 280) / 920; bubN += dt * (3 + qo * 22); while(bubN > 1 && bub.length < 90){ bubN--; var k = Math.floor(Math.random() * 3); bub.push({ x: g.W * (0.15 + k * 0.18) + (Math.random() - 0.5) * 30, y: g.sea - 30, a: 0, s: Math.random() * 6 }); } for(i = bub.length - 1; i >= 0; i--){ var b = bub[i]; b.a += dt / 3.2; b.y += dt * (g.phone ? 34 : 48) * (1 - b.a * 0.5); b.x += Math.sin(b.s + b.a * 9) * dt * 14; if(b.a >= 1) bub.splice(i, 1); } }
+    }
+    function drawAir(c, W, H, t){
+      var g = G, i;
+      if(st.tab === 'greenhouse'){
+        // the warm air near the ground: a glow that deepens with the trapped heat
+        var w = clamp((g.warmDrawn || 0) / TH_MAX, 0, 1), gr = c.createLinearGradient(0, g.gy, 0, g.H * 0.2); gr.addColorStop(0, 'rgba(255,120,40,' + (0.05 + w * 0.5) + ')'); gr.addColorStop(1, 'rgba(255,150,70,' + w * 0.12 + ')'); c.fillStyle = gr; c.fillRect(0, 0, W, g.gy);
+        plume.draw(c, { r0: g.stack.w * 0.45, r1: (g.phone ? 26 : 44) * (0.8 + (dr.ppm - 280) / 920 * 0.8) });
+      } else if(st.tab === 'ozone'){ mist.draw(c, { r1: 10 + dr.cl * 20 });
+        var B = g.beach, uv = clamp(((g.uvDrawn || 2) - 2) / 5, 0, 1); if(uv > 0){ var r = g.phone ? 70 : 110, gg = c.createRadialGradient(B.x + 20, g.gy, 0, B.x + 20, g.gy, r); gg.addColorStop(0, 'rgba(170,80,220,' + (0.12 + uv * 0.3) + ')'); gg.addColorStop(1, 'rgba(170,80,220,0)'); c.fillStyle = gg; c.fillRect(B.x - r, g.gy - r, r * 2 + 40, r * 2); }
+      } else if(st.tab === 'ocean'){ bub.forEach(function(b){ var under = b.y > g.sea; c.globalAlpha = Math.min(1, b.a * 8) * (1 - b.a) * 0.9; c.fillStyle = under ? '#D9F3FF' : '#5A6470'; c.beginPath(); c.arc(b.x, b.y, under ? 2.6 : 2.2, 0, 6.3); c.fill(); }); c.globalAlpha = 1;
+        var q = clamp((dr.oppm - 280) / 920, 0, 1); c.fillStyle = 'rgba(150,120,70,' + q * 0.13 + ')'; c.fillRect(0, g.sea, W, H - g.sea); }
+    }
     function melt(which){ st[which] = 1; st.last = which; st.take = false; go(); }
     function iceReset(){ cancelAnimationFrame(raf); raf = 0; st.ice = 0; st.gl = 0; dr.ice = 0; dr.gl = 0; st.last = null; st.take = false; xfade(); paint(); }
 
@@ -595,6 +635,7 @@
       cIce.el.hidden = st.tab !== 'sea' || st.ice > 0; cGl.el.hidden = st.tab !== 'sea' || st.gl > 0; again.hidden = st.tab !== 'sea' || (!st.ice && !st.gl);
       ({ greenhouse: paintGreen, ozone: paintOzone, ocean: paintOcean, sea: paintSea })[st.tab]();
       if(st.tab === 'greenhouse' || st.tab === 'ocean') tickLabels();
+      if(air) air.kick();
       if(cue.active()) cue.place();
     }
     /* A named tick (1850, Today, Doubled) under the CO₂ knob's ring or its tag steps aside; the tag then carries its
@@ -624,10 +665,11 @@
       lastW = W; lastH = H0;
       G = geo(W);
       sceneBox.style.height = G.H + 'px';
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H); over.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
       drawnTab = '';
       placeControls();
       paint();
+      startAir();
       if(cue.active()) cue.place();
       if(tour && tour.active()) tour.place();
     }

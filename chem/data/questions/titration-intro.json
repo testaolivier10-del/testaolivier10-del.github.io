@@ -549,6 +549,35 @@
    "why": {
     "correct": "The titrant's concentration changes the volume needed, not the moles. The answer for the acid stays the same."
    }
+  },
+  {
+   "id": "chem-titration-intro-18",
+   "type": "numeric",
+   "unit": "unit-4",
+   "topic": "titration-intro",
+   "practice": "5.F",
+   "level": "apply",
+   "diff": 2,
+   "q": "25.0 mL of H₂SO₄ is fully neutralized by 40.0 mL of 0.150 M NaOH. What is the concentration of the acid, in mol/L?",
+   "numeric": {
+    "answer": 0.12,
+    "tol": 0.001,
+    "unit": "M",
+    "sigfigs": 3,
+    "mistakes": [
+     {
+      "value": 0.24,
+      "why": "H₂SO₄ gives two H⁺, so divide the moles of NaOH by 2."
+     },
+     {
+      "value": 0.48,
+      "why": "Each acid needs two NaOH: divide by 2, do not multiply."
+     }
+    ]
+   },
+   "why": {
+    "correct": "NaOH: 0.0400 L × 0.150 M = 0.00600 mol. Each H₂SO₄ needs 2 NaOH, so there is 0.00300 mol of acid. 0.00300/0.0250 = 0.120 M."
+   }
   }
  ]
 }

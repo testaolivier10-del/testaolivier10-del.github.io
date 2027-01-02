@@ -1,0 +1,239 @@
+{
+ "id": "frq-vessels-hot-tub",
+ "type": "problem",
+ "points": 10,
+ "title": "Getting out of a hot tub",
+ "units": [
+  "blood-vessels"
+ ],
+ "topics": [
+  "blood-flow-resistance",
+  "arteries-pulse-pressure",
+  "arterioles-blood-flow-control",
+  "baroreceptor-reflex",
+  "venous-return"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before, during and just after a hot bath",
+  "invented": true,
+  "text": "An invented healthy volunteer was measured sitting in a cool room, sitting in hot water for 20 minutes, and in the first 10 seconds after climbing out and standing up. Take right atrial pressure as zero.",
+  "table": {
+   "caption": "Heart rate, stroke volume and blood pressure (invented data for practice)",
+   "cols": [
+    "Moment",
+    "Heart rate (beats/min)",
+    "Stroke volume (mL)",
+    "Systolic (mmHg)",
+    "Diastolic (mmHg)"
+   ],
+   "rows": [
+    [
+     "Cool room",
+     "66",
+     "76",
+     "120",
+     "78"
+    ],
+    [
+     "Hot water",
+     "98",
+     "74",
+     "112",
+     "64"
+    ],
+    [
+     "Just after standing up",
+     "112",
+     "46",
+     "88",
+     "55"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the mean arterial pressure and the cardiac output in the cool room and in the hot water. Use the usual rule for the mean.",
+   "rubric": [
+    {
+     "point": "Mean pressure: 78 + 42/3 = 92 mmHg in the cool room and 64 + 48/3 = 80 mmHg in the hot water.",
+     "accept": [
+      "92 and 80 mmHg"
+     ]
+    },
+    {
+     "point": "Cardiac output: 66 × 76 = 5.0 L/min in the cool room and 98 × 74 = 7.3 L/min in the hot water.",
+     "accept": [
+      "5.0 and 7.3 L/min",
+      "5016 and 7252 mL/min"
+     ]
+    }
+   ],
+   "sample": "Cool room: 78 + (120 − 78)/3 = 92 mmHg, and 66 × 76 = 5016 mL/min = 5.0 L/min. Hot water: 64 + (112 − 64)/3 = 80 mmHg, and 98 × 74 = 7252 mL/min = 7.3 L/min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "cardiacOutput",
+      "args": [
+       98,
+       74
+      ]
+     },
+     "prob": false,
+     "unit": "L/min",
+     "tol": 0.08,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "cardiacOutput",
+        "args": [
+         66,
+         76
+        ]
+       },
+       "why": "That is the cool room. Use the row for the hot water."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "By what factor did the total peripheral resistance change in the hot water? Explain which vessels caused this and why.",
+   "rubric": [
+    {
+     "point": "Resistance went from 92/5.02 = 18.3 to 80/7.25 = 11.0 mmHg per L/min, a factor of 0.60.",
+     "accept": [
+      "0.60",
+      "a fall of about 40%"
+     ]
+    },
+    {
+     "point": "The arterioles of the skin widened, because sympathetic constriction there drops (and active widening sets in) when the body warms.",
+     "accept": [
+      "skin arterioles dilate",
+      "less sympathetic tone in the skin"
+     ]
+    },
+    {
+     "point": "A small gain in radius is enough, because resistance goes with one over the fourth power of the radius.",
+     "accept": [
+      "Poiseuille's law",
+      "radius to the fourth power"
+     ]
+    }
+   ],
+   "sample": "Resistance = mean pressure/output. Cool room: 92/5.02 = 18.3. Hot water: 80/7.25 = 11.0 mmHg per L/min. The factor is 0.60. The skin arterioles widened to get rid of heat: sympathetic nerves that hold them narrow fire less, and others widen them actively. Resistance goes with 1/radius⁴, so a small rise in radius has a large effect.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         80,
+         {
+          "fn": "cardiacOutput",
+          "args": [
+           98,
+           74
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         92,
+         {
+          "fn": "cardiacOutput",
+          "args": [
+           66,
+           76
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         80,
+         92
+        ]
+       },
+       "why": "That is the factor for the pressure. Divide each pressure by its own cardiac output."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 4,
+   "prompt": "Trace the baroreceptor reflex in the first seconds after the volunteer stands up. Start with the change in the leg veins.",
+   "rubric": [
+    {
+     "point": "Blood collects in the leg veins, so venous return, filling and stroke volume fall, and arterial pressure drops.",
+     "accept": [
+      "less preload",
+      "venous pooling lowers stroke volume"
+     ]
+    },
+    {
+     "point": "The walls of the carotid sinus and the aortic arch are stretched less, so the baroreceptors fire less.",
+     "accept": [
+      "lower firing of the sensors"
+     ]
+    },
+    {
+     "point": "The medulla lowers vagal firing and raises sympathetic firing.",
+     "accept": [
+      "less parasympathetic, more sympathetic output"
+     ]
+    },
+    {
+     "point": "The heart beats faster and stronger, and arterioles and veins constrict, which brings pressure back up.",
+     "accept": [
+      "higher rate, force, resistance and venous tone"
+     ]
+    }
+   ],
+   "sample": "Standing raises the pressure in the leg veins. They widen and fill, so less blood returns, the ventricle fills less and stroke volume falls from 74 to 46 mL. Arterial pressure drops. The carotid sinus and aortic arch are stretched less, and their sensors fire less. The medulla cuts vagal firing and raises sympathetic firing. The heart beats faster and more strongly, and arterioles and veins constrict. Output and resistance rise, and so does pressure."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The same person hardly notices standing up in the cool room. Give one reason why the risk of fainting is greater after the hot water.",
+   "rubric": [
+    {
+     "point": "The heat keeps skin vessels wide, so resistance is low when output falls (or: warm veins hold more blood, the heart rate is already raised and has less left to give, or sweat has cost plasma volume).",
+     "accept": [
+      "low starting resistance",
+      "skin vessels compete with the reflex",
+      "less room to raise the heart rate",
+      "more pooling in warm veins"
+     ]
+    }
+   ],
+   "sample": "Heat holds the skin arterioles open and works against the reflex, so resistance starts low and rises less. Pressure is already 80 mmHg before standing, the heart rate is already 98, and wide warm veins take in more blood."
+  }
+ ]
+}

@@ -1,0 +1,780 @@
+{
+ "stimuli": {
+  "radioactive-decay-s1": {
+   "kind": "visual",
+   "title": "From radon to lead",
+   "text": "Radon-222 is a gas that seeps out of the ground and collects in cellars. The map shows the chain of decays that starts with it. Each circle is a nucleus.",
+   "invented": true,
+   "figure": "radioactive-decay-chain"
+  },
+  "radioactive-decay-s2": {
+   "kind": "quantitative",
+   "title": "Inside a smoke detector",
+   "text": "Many smoke detectors hold a tiny amount of americium-241, which turns into neptunium-237 by alpha decay.",
+   "source": "Atomic Mass Evaluation 2020, rounded",
+   "table": {
+    "caption": "Inside a smoke detector",
+    "cols": [
+     "Atom",
+     "Mass (u)"
+    ],
+    "rows": [
+     [
+      "<sup>241</sup>Am",
+      "241.056827"
+     ],
+     [
+      "<sup>237</sup>Np",
+      "237.048172"
+     ],
+     [
+      "<sup>4</sup>He",
+      "4.002603"
+     ]
+    ]
+   }
+  },
+  "radioactive-decay-s3": {
+   "kind": "quantitative",
+   "title": "Which radiation is it?",
+   "text": "A counter stands 3 cm from a small source. Sheets of different materials are placed between them. Without the source the counter shows 25 counts a minute from the surroundings.",
+   "invented": true,
+   "table": {
+    "caption": "Which radiation is it? (invented data for practice)",
+    "cols": [
+     "Between source and counter",
+     "Counts per minute"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "820"
+     ],
+     [
+      "One sheet of paper",
+      "818"
+     ],
+     [
+      "4 mm of aluminum",
+      "310"
+     ],
+     [
+      "4 mm of aluminum and 5 cm of lead",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-radioactive-decay-1",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What leaves the nucleus in alpha decay?",
+   "options": [
+    "A fast electron that was made in the nucleus",
+    "A photon of very high energy, with no charge",
+    "Two protons and two neutrons bound together",
+    "One proton, so that the element changes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>A</i> falls by 4 and <i>Z</i> by 2.",
+    "options": [
+     "That is beta minus decay.",
+     "That is gamma decay.",
+     "Right: a helium-4 nucleus.",
+     "Two protons leave, together with two neutrons."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-2",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many alpha particles does one radon nucleus give off in all on its way to lead-206?",
+   "stimulus": "radioactive-decay-s1",
+   "why": {
+    "correct": "Just alpha decay changes <i>A</i>, by 4 each time: $\\frac{222 - 206}{4} = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        222,
+        206
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        222,
+        206
+       ]
+      },
+      "why": "The mass number falls by 16, and each alpha decay takes 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-3",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many fewer neutrons does lead-206 have than radon-222?",
+   "stimulus": "radioactive-decay-s1",
+   "why": {
+    "correct": "Radon-222 has $222 - 86 = 136$ neutrons and lead-206 has $206 - 82 = 124$. That is 12 fewer. Eight left in the four alpha particles, and four turned into protons in the beta minus decays."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        222,
+        86
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        206,
+        82
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "The alpha particles take 8. Each beta minus decay turns one more neutron into a proton."
+     },
+     {
+      "value": 16,
+      "why": "That is the change in the number of all nucleons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-4",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Polonium-214 decays along the chain. What does it become?",
+   "stimulus": "radioactive-decay-s1",
+   "options": [
+    "Bismuth-214",
+    "Lead-206",
+    "Polonium-210",
+    "Lead-210"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Follow the arrow: two to the left and four down.",
+    "options": [
+     "That nucleus comes before it in the chain.",
+     "That is the end of the chain, three steps later.",
+     "That has the same <i>Z</i>. An alpha decay takes away two protons.",
+     "Right: <i>A</i> falls by 4 and <i>Z</i> by 2, from 84 to 82."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-5",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Radon is a gas, and its products are solids. Why does breathing it for years raise the risk of lung cancer?",
+   "stimulus": "radioactive-decay-s1",
+   "options": [
+    "Its alpha particles pass through the whole body from the outside",
+    "Its solid products stick in the lung and send out alpha particles right beside the cells",
+    "It reacts with the blood in the lungs and forms a strong acid",
+    "Its gamma rays are stronger than those of any other element"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Smokers face a far higher risk from the same radon.",
+    "options": [
+     "Alpha particles stop in the dead outer layer of the skin.",
+     "Right: alpha particles do great damage over a very short path.",
+     "Radon is a noble gas and hardly reacts.",
+     "Most of the harm comes from the alpha particles."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-6",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does one decay set free, in MeV? (1 u is worth 931.5 MeV)",
+   "stimulus": "radioactive-decay-s2",
+   "why": {
+    "correct": "$\\Delta m = 241.056827 - 237.048172 - 4.002603 = 0.006052$ u. $E = (0.006052)(931.5) = 5.64$ MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          241.056827,
+          237.048172
+         ]
+        },
+        4.002603
+       ]
+      },
+      931.5
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          241.056827,
+          237.048172
+         ]
+        },
+        931.5
+       ]
+      },
+      "why": "The alpha particle has mass too. Subtract both products."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-7",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The nucleus was at rest. The alpha particle gets the share 237/241 of the energy. How fast does it leave, in units of 10<sup>7</sup> m/s? (mass of the alpha particle 6.64 × 10<sup>−27</sup> kg, 1 MeV = 1.60 × 10<sup>−13</sup> J)",
+   "stimulus": "radioactive-decay-s2",
+   "why": {
+    "correct": "$K = 5.64\\left(\\frac{237}{241}\\right) = 5.55\\ \\text{MeV} = 8.9 \\times 10^{-13}$ J. $v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2(8.9 \\times 10^{-13})}{6.64 \\times 10^{-27}}} = 1.6 \\times 10^{7}$ m/s, about 5% of <i>c</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  5.637
+                 ]
+                },
+                237
+               ]
+              },
+              241
+             ]
+            },
+            1.602e-13
+           ]
+          },
+          6.64e-27
+         ]
+        }
+       ]
+      },
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  5.637,
+                  237
+                 ]
+                },
+                241
+               ]
+              },
+              1.602e-13
+             ]
+            },
+            6.64e-27
+           ]
+          }
+         ]
+        },
+        10000000.0
+       ]
+      },
+      "why": "From <i>K</i> = ½<i>mv</i>², <i>v</i> = √(2<i>K</i>/<i>m</i>)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-8",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the alpha particle get nearly all of the energy, and the neptunium nucleus just a little?",
+   "stimulus": "radioactive-decay-s2",
+   "options": [
+    "The alpha particle has less charge, so the nucleus pushes it away harder",
+    "Both have equal and opposite momentum, so the lighter is faster",
+    "The neptunium nucleus turns its share of the energy into mass",
+    "The alpha particle leaves first, and the energy is used up by then"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a recoil, like a cannon and its ball.",
+    "options": [
+     "The electric forces on the two are equal and opposite.",
+     "Right: with equal <i>p</i>, <i>K</i> = <i>p</i>²/(2<i>m</i>) is larger for the smaller mass.",
+     "The masses in the table are final. The energy is shared as motion.",
+     "Both start to move at the same moment."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-9",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the detector on the ceiling safe for the people below?",
+   "stimulus": "radioactive-decay-s2",
+   "options": [
+    "Its alpha particles have too little energy to harm a cell",
+    "Its alpha particles stop within a few centimeters of air",
+    "Its nuclei decay just while smoke is present",
+    "Its radiation is pulled down into the ground by gravity"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Keep the source outside the body, and alpha particles are easy to stop.",
+    "options": [
+     "They have millions of electron volts. Swallowed americium would be harmful.",
+     "Right: they do not even get out of the plastic case.",
+     "Decay goes on all the time. Smoke changes the current in the air of the detector.",
+     "Gravity has no visible effect on such fast particles."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-10",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kinds of radiation does the source give off?",
+   "stimulus": "radioactive-decay-s3",
+   "options": [
+    "Alpha and gamma",
+    "Alpha and beta",
+    "Gamma alone",
+    "Beta and gamma"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what each sheet takes away.",
+    "options": [
+     "Paper would have cut the count if there were alpha particles.",
+     "Paper stops alpha particles, and the count did not change.",
+     "4 mm of aluminum hardly weakens gamma rays, and the count fell by more than half.",
+     "Right: paper stops nothing, aluminum stops a part, and the rest goes on to the lead."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-11",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many counts per minute came from particles that the aluminum stopped?",
+   "stimulus": "radioactive-decay-s3",
+   "why": {
+    "correct": "$818 - 310 = 508$ counts per minute from beta particles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      818,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "counts per minute",
+    "tol": 3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          818,
+          310
+         ]
+        },
+        25
+       ]
+      },
+      "why": "The 25 from the surroundings are in both numbers, so they cancel in the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-12",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percentage of the gamma rays that got through the aluminum also gets through the lead?",
+   "stimulus": "radioactive-decay-s3",
+   "why": {
+    "correct": "Take away the 25 counts from the surroundings first: $310 - 25 = 285$ and $40 - 25 = 15$. $\\frac{15}{285} = 0.053$, or 5.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          40,
+          25
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        310,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          40
+         ]
+        },
+        310
+       ]
+      },
+      "why": "The 25 counts from the surroundings do not come from the source. Subtract them from both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-13",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Carbon-14 turns into nitrogen-14 by beta minus decay. The atomic masses are 14.003242 u and 14.003074 u. With atomic masses the electron is already counted. How much energy is set free, in keV? (1 u is worth 931.5 MeV)",
+   "why": {
+    "correct": "$\\Delta m = 0.000168$ u. $E = (0.000168)(931.5\\ \\text{MeV}) = 0.156$ MeV, or 156 keV. The electron and the antineutrino share it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          14.003242,
+          14.003074
+         ]
+        },
+        931.5
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "keV",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              14.003242,
+              14.003074
+             ]
+            },
+            0.000549
+           ]
+          },
+          931.5
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "A nitrogen atom has one more electron than a carbon atom, so its mass already includes the new one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-14",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Cobalt-60 has <i>Z</i> = 27. It decays by beta minus. What is the new nucleus?",
+   "options": [
+    "Iron-60, with <i>Z</i> = 26",
+    "Cobalt-59, with <i>Z</i> = 27",
+    "Manganese-56, with <i>Z</i> = 25",
+    "Nickel-60, with <i>Z</i> = 28"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Charge is conserved: 27 = 28 + (−1).",
+    "options": [
+     "That would be beta plus decay.",
+     "No nucleon leaves in beta decay.",
+     "That would be alpha decay.",
+     "Right: a neutron became a proton. The mass number stays 60."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-15",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The electrons from one kind of beta decay have all energies from zero to a fixed maximum. What did this tell physicists?",
+   "options": [
+    "Energy is not conserved in the decay of a nucleus",
+    "The nuclei had different masses before they decayed",
+    "A third particle leaves and takes the rest of the energy",
+    "The electrons lose energy at random on their way out of the atom"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With two products the energies would be fixed, as in alpha decay.",
+    "options": [
+     "Some thought so for a while. The missing energy was found in the neutrino.",
+     "All nuclei of one isotope in the same state have the same mass.",
+     "Right: the neutrino, proposed in 1930 and detected in 1956.",
+     "The spread is there even for the thinnest sources."
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-16",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Technetium-99m drops to a lower state and gives off a gamma ray of 141 keV. What is its wavelength, in pm? Use <i>hc</i> = 1240 eV·nm.",
+   "why": {
+    "correct": "$\\lambda = \\frac{1240\\ \\text{eV·nm}}{141{,}000\\ \\text{eV}} = 0.00879$ nm, or 8.8 pm. That is far smaller than an atom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1240,
+        141000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        141000
+       ]
+      },
+      "why": "That is in nanometers. 1 nm is 1000 pm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radioactive-decay-17",
+   "unit": "atomic-nuclear",
+   "topic": "radioactive-decay",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nucleus gives off a gamma ray. What is true? Select all that apply.",
+   "options": [
+    "Its mass number stays the same",
+    "Its atomic number falls by one",
+    "It becomes another element",
+    "Its mass stays exactly the same"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The nucleus just drops to a lower energy.",
+    "options": [
+     "Right: no nucleon leaves.",
+     "A photon carries no charge.",
+     "<i>Z</i> stays the same, so the element does too.",
+     "Energy left, so the mass falls by <i>E</i>/<i>c</i>²."
+    ]
+   }
+  }
+ ]
+}

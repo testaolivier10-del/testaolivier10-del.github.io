@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "phosphorus-sulfur-cycles-s1": {
+   "kind": "quantitative",
+   "title": "Phosphorus on the farmland of the world",
+   "text": "Values are averages for all cropland in kg of phosphorus (P) per hectare per year. Gains are positive and losses negative. \"Organic\" counts manure and crop remains put on the field, minus what the crops take up.",
+   "source": "Alewell and colleagues (2020), rounded",
+   "table": {
+    "caption": "Phosphorus balance of cropland",
+    "cols": [
+     "Term",
+     "kg of P per hectare per year"
+    ],
+    "rows": [
+     [
+      "Mineral fertilizer",
+      "+8.8"
+     ],
+     [
+      "Dust and rain",
+      "+0.3"
+     ],
+     [
+      "Organic",
+      "−5.2"
+     ],
+     [
+      "Washed away with soil",
+      "−5.9"
+     ]
+    ]
+   }
+  },
+  "phosphorus-sulfur-cycles-s2": {
+   "kind": "quantitative",
+   "title": "A lake that would not clear",
+   "text": "A town sent its sewage into a lake for 40 years. Then it built a treatment plant. The table shows tonnes of phosphorus per year.",
+   "invented": true,
+   "table": {
+    "caption": "Phosphorus budget of a lake (invented data for practice)",
+    "cols": [
+     "Time",
+     "Inflow",
+     "Outflow"
+    ],
+    "rows": [
+     [
+      "Before the plant",
+      "4.0",
+      "2.5"
+     ],
+     [
+      "Year 5 after",
+      "0.8",
+      "1.6"
+     ],
+     [
+      "Year 25 after",
+      "0.8",
+      "0.7"
+     ]
+    ]
+   }
+  },
+  "phosphorus-sulfur-cycles-s3": {
+   "kind": "quantitative",
+   "title": "Two marshes",
+   "text": "A freshwater marsh and a salt marsh have the same plants per area and the same temperature. The mud below has no oxygen. Millimolar (mM) is a unit of concentration.",
+   "invented": true,
+   "table": {
+    "caption": "Water and gas in two marshes (invented data for practice)",
+    "cols": [
+     "Marsh",
+     "Sulfate in the water (mM)",
+     "Sulfide in the mud (mM)",
+     "Methane given off (g per m² per year)"
+    ],
+    "rows": [
+     [
+      "Fresh",
+      "0.2",
+      "0.02",
+      "40"
+     ],
+     [
+      "Salt",
+      "25",
+      "3",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-phosphorus-sulfur-cycles-1",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the phosphorus of a wild plant come from in the first place?",
+   "options": [
+    "From minerals in rock",
+    "From phosphorus gas in the air",
+    "From bacteria in nodules on its roots",
+    "From sunlight in the leaves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After that, the same atoms go round between soil and plants many times.",
+    "options": [
+     "Right: weathering sets phosphate free, bit by bit.",
+     "There is hardly any gas with phosphorus in the air.",
+     "Those supply nitrogen.",
+     "Light gives energy, not atoms."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-2",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the yearly balance, in kg of P per hectare?",
+   "stimulus": "phosphorus-sulfur-cycles-s1",
+   "why": {
+    "correct": "$8.8 + 0.3 - 5.2 - 5.9 = -2.0$. On average, cropland loses phosphorus. (The paper gives −1.9, from numbers before rounding.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9.1,
+      11.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 2.0,
+      "why": "Mind the sign: losses are larger than gains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-3",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the balance be without mineral fertilizer, if nothing else changed at first?",
+   "stimulus": "phosphorus-sulfur-cycles-s1",
+   "why": {
+    "correct": "$0.3 - 5.2 - 5.9 = -10.8$ kg per hectare per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.3,
+      11.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That still includes the fertilizer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-4",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure would bring the balance above zero without mining more rock?",
+   "stimulus": "phosphorus-sulfur-cycles-s1",
+   "options": [
+    "Plow the slopes more often, so that rock breaks up faster",
+    "Grow crops that fix nitrogen in place of others",
+    "Keep the soil covered, and cut erosion by half",
+    "Sell the manure, and use the money for better seed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The largest loss is soil that washes away with the phosphorus bound to it.",
+    "options": [
+     "Loose bare soil washes away sooner.",
+     "That adds nitrogen, not phosphorus.",
+     "Right: it saves about 3 kg, more than the deficit of 2.",
+     "That removes phosphorus from the field."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-5",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the incoming phosphorus stayed in the lake before the plant was built?",
+   "stimulus": "phosphorus-sulfur-cycles-s2",
+   "why": {
+    "correct": "$4.0 - 2.5 = 1.5$ tonnes stayed. $\\frac{1.5}{4.0} = 37.5\\%$, nearly all of it in the mud."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 62.5,
+      "why": "That is the share that left the lake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-6",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much phosphorus did the mud give up in year 5, in tonnes, if the amount in the water did not change?",
+   "stimulus": "phosphorus-sulfur-cycles-s2",
+   "why": {
+    "correct": "More left than came in: $1.6 - 0.8 = 0.8$ tonnes. The rest must come from the mud."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.6,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "You added the two. The mud supplies the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-7",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which season do you expect most of this release from the mud?",
+   "stimulus": "phosphorus-sulfur-cycles-s2",
+   "options": [
+    "In early spring, when the lake mixes from top to bottom",
+    "In late summer, when the bottom water has lost its oxygen",
+    "In winter, when the water is coldest and richest in oxygen",
+    "At the same rate in each month, since the mud does not move"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why a lake can stay green for years after its inflow is clean.",
+    "options": [
+     "Mixing brings oxygen, which helps iron to hold on to phosphate.",
+     "Right: iron then changes its form and lets go of phosphate.",
+     "Cold and oxygen both slow the release.",
+     "The release depends on oxygen, not on movement of the mud."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-8",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Managers want to speed up the recovery. Which measure acts on the cause in year 5?",
+   "stimulus": "phosphorus-sulfur-cycles-s2",
+   "options": [
+    "A second treatment plant for the inflow",
+    "Large fish that eat smaller fish, set free in the lake",
+    "Fertilizer with nitrogen, spread on the lake",
+    "A clay or metal salt that binds phosphate in the mud"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such treatments exist, but they last only if the inflow stays low.",
+    "options": [
+     "The inflow is low already. Most of the problem lies in the lake.",
+     "That may shift the food web, but it leaves the mud as it is.",
+     "That feeds algae.",
+     "Right: it holds the phosphorus where it is."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-9",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much methane does the freshwater marsh give off?",
+   "stimulus": "phosphorus-sulfur-cycles-s3",
+   "why": {
+    "correct": "$\\frac{40}{1} = 40$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "That is the difference in grams. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-10",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What best explains why the salt marsh gives off so little methane?",
+   "stimulus": "phosphorus-sulfur-cycles-s3",
+   "options": [
+    "Microbes that use sulfate take the fuel first",
+    "Salt kills the microbes in the mud of the marsh",
+    "Methane dissolves far better in salt water than in fresh water",
+    "Oxygen gets deeper into the mud of a salt marsh"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Microbes use the best available substitute for oxygen first: nitrate, then iron, then sulfate. Methane comes last.",
+    "options": [
+     "Right: sulfate yields more energy than making methane, so its users win the competition for food.",
+     "The sulfide shows that microbes are active there.",
+     "It dissolves a little less in salt water.",
+     "The text says that both muds lack oxygen."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-11",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sea rises and salt water enters the freshwater marsh. What do you predict for the first years?",
+   "stimulus": "phosphorus-sulfur-cycles-s3",
+   "options": [
+    "More methane and less sulfide",
+    "Less methane and more sulfide",
+    "No change, since the plants are the same",
+    "More sulfate, but no sulfide, since the mud lacks oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One new ion changes the chemistry of the whole mud.",
+    "options": [
+     "With sulfate, the opposite is expected.",
+     "Right: sulfate arrives and its users take over. Sulfide can also poison the freshwater plants.",
+     "The microbes in the mud respond to sulfate, not to plant names.",
+     "It is the lack of oxygen that lets sulfide form."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-12",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two cycles.",
+   "why": {
+    "correct": "A gas phase lets an element spread over whole regions within days."
+   },
+   "specific": {
+    "frame": "The phosphorus cycle has ___ gas phase. The sulfur cycle has gases such as SO₂ and ___. Most sulfur that people release comes from ___.",
+    "slots": {
+     "a": {
+      "label": "Phosphorus",
+      "options": [
+       "no important",
+       "a large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Phosphorus travels in water, dust and living things."
+      }
+     },
+     "b": {
+      "label": "A sulfur gas",
+      "options": [
+       "hydrogen sulfide",
+       "nitrous oxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a gas with nitrogen."
+      }
+     },
+     "c": {
+      "label": "Main human source",
+      "options": [
+       "burning coal and oil",
+       "mining phosphate rock"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the main human source of phosphorus."
+      }
+     }
+    },
+    "model": "Phosphorus has no important gas phase. Sulfur has gases such as hydrogen sulfide, and people release it mostly by burning coal and oil."
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-13",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field holds 1,600 kg of phosphorus per hectare in its upper soil. It loses 4 kg a year by erosion and gets nothing back. What share does it lose in 20 years, in percent? (Take the loss as constant.)",
+   "why": {
+    "correct": "$20 \\times 4 = 80$ kg. $\\frac{80}{1600} = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      80,
+      1600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the loss of a single year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-14",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fertilizer labels often state phosphorus as P₂O₅, which is 43.6% phosphorus by mass. A 40 kg bag is 18% P₂O₅. Write the setup for the kg of phosphorus in the bag. Then give the number.",
+   "why": {
+    "correct": "$40 \\times 0.18 = 7.2$ kg of P₂O₅, and $7.2 \\times 0.436 = 3.1$ kg of phosphorus."
+   },
+   "setup": {
+    "answer": "40 * 0.18 * 0.436",
+    "mistakes": [
+     {
+      "expr": "40 * 0.18",
+      "why": "That is the mass of P₂O₅, which also contains oxygen."
+     },
+     {
+      "expr": "40 * 0.18 / 0.436",
+      "why": "Phosphorus is a part of P₂O₅, so multiply by its share."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       40,
+       0.18,
+       0.436
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-15",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements explain why old tropical soils are often poor in phosphorus? Select all that apply.",
+   "options": [
+    "Rain there contains a chemical that destroys phosphorus atoms",
+    "Millions of years of rain have washed much of it out",
+    "Iron and aluminum minerals hold on to what remains",
+    "Tropical plants turn phosphorus into a gas"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Dust helps a little. Winds carry some from the Sahara as far as the Amazon.",
+    "options": [
+     "Not right: atoms are not destroyed in soil.",
+     "Right: little fresh rock is left within reach of roots.",
+     "Right: the phosphorus is there, but bound tightly.",
+     "Not right: there is no such gas flow of any size."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-16",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a farm stream, phosphorus peaks during storms, when the water is brown. Nitrate stays high in the clear water of dry weeks too. What explains the difference?",
+   "options": [
+    "Phosphorus falls with the rain, and nitrate rises from the stream bed",
+    "Storms wash nitrate out of the air and turn it into phosphorus",
+    "Algae take up nitrate in storms and phosphorus in dry weeks",
+    "Phosphorus rides on eroded soil, nitrate seeps in with groundwater"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a strip of grass that catches soil helps against phosphorus more than against nitrate in groundwater.",
+    "options": [
+     "Rain holds very little phosphorus.",
+     "One element does not become another.",
+     "Fast brown water leaves algae little time and light.",
+     "Right: phosphate clings to particles, and nitrate moves with the water."
+    ]
+   }
+  },
+  {
+   "id": "eco-phosphorus-sulfur-cycles-17",
+   "unit": "nutrient-cycles",
+   "topic": "phosphorus-sulfur-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Which gas carries most of the natural sulfur from the open sea to the air?",
+   "options": [
+    "Sulfur dioxide from burning ships",
+    "Hydrogen sulfide from the deep sea floor",
+    "Dimethyl sulfide from algae",
+    "Sulfur vapor from sea salt"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the air it turns into sulfate particles, on which cloud drops can form.",
+    "options": [
+     "That is a human source.",
+     "Most of it reacts long before it reaches the surface.",
+     "Right: it is also a part of the smell of the sea.",
+     "Sea spray carries sulfate as tiny drops, not as sulfur vapor."
+    ]
+   }
+  }
+ ]
+}

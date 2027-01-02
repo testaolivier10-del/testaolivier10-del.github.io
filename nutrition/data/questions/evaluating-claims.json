@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "evaluating-claims-s1": {
+   "kind": "quantitative",
+   "title": "A headline and its numbers",
+   "text": "A news site writes: \"Daily handful of seeds HALVES risk of bowel disease!\" The study behind it is an invented trial in which chance decided who ate seeds. It ran for 5 years.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the seed trial (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "New cases of the disease"
+    ],
+    "rows": [
+     [
+      "Seeds every day",
+      "2,000",
+      "10"
+     ],
+     [
+      "No seeds",
+      "2,000",
+      "20"
+     ]
+    ]
+   }
+  },
+  "evaluating-claims-s2": {
+   "kind": "quantitative",
+   "title": "Four people with advice",
+   "text": "A student with a new diagnosis of celiac disease (a disease in which gluten harms the gut) looks for help with food. Four people offer it.",
+   "invented": true,
+   "table": {
+    "caption": "Four invented sources of advice (invented data for practice)",
+    "cols": [
+     "Name",
+     "Background",
+     "What they say"
+    ],
+    "rows": [
+     [
+      "Rowan",
+      "Registered dietitian (RDN) at a clinic",
+      "\"Let's go through labels together. I will write to your doctor.\""
+     ],
+     [
+      "Skye",
+      "Weekend course, calls herself a certified nutrition expert",
+      "\"My gluten capsules let you eat bread again. 49 dollars.\""
+     ],
+     [
+      "Teo",
+      "Bodybuilder with 600,000 followers",
+      "\"I cut out gluten and my skin cleared up. Trust me.\""
+     ],
+     [
+      "Uma",
+      "Professor of plant chemistry",
+      "\"I study wheat proteins, but I do not treat patients.\""
+     ]
+    ]
+   }
+  },
+  "evaluating-claims-s3": {
+   "kind": "quantitative",
+   "title": "A review of vitamin X and colds",
+   "text": "A team searches for every randomized trial on whether vitamin X shortens a cold. The table lists all that they found (invented).",
+   "invented": true,
+   "table": {
+    "caption": "All trials found, with who paid (invented data for practice)",
+    "cols": [
+     "Trial",
+     "People",
+     "Paid for by",
+     "Colds shorter by (days)"
+    ],
+    "rows": [
+     [
+      "1",
+      "60",
+      "A maker of vitamin X",
+      "1.6"
+     ],
+     [
+      "2",
+      "80",
+      "A maker of vitamin X",
+      "1.4"
+     ],
+     [
+      "3",
+      "900",
+      "A public health agency",
+      "0.2"
+     ],
+     [
+      "4",
+      "1,100",
+      "A public health agency",
+      "0.1"
+     ],
+     [
+      "5",
+      "700",
+      "A university",
+      "0.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-evaluating-claims-1",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"peer reviewed\" tell you about a study?",
+   "options": [
+    "Other experts checked it before it was published",
+    "Other scientists repeated it and got the same result",
+    "The government has approved its advice for the public",
+    "Its result is certain and will not change in the future"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Peer review is a filter at the door. It is worth having, and it is not a guarantee.",
+    "options": [
+     "Right: they look at the methods and the reasoning.",
+     "That is replication, a separate and later step.",
+     "Journals, not governments, run peer review.",
+     "Later studies can and do overturn published ones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-2",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the risk ratio, seeds compared with no seeds?",
+   "stimulus": "evaluating-claims-s1",
+   "why": {
+    "correct": "$\\frac{10/2000}{20/2000} = \\frac{0.5\\%}{1.0\\%} = 0.5$. \"Halves\" is true."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      10,
+      2000,
+      20,
+      2000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the other way round, no seeds compared with seeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-3",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the absolute risk difference in percentage points. Then give the number.",
+   "stimulus": "evaluating-claims-s1",
+   "why": {
+    "correct": "$1.0\\% - 0.5\\% = 0.5$ percentage points."
+   },
+   "setup": {
+    "answer": "20/2000*100-10/2000*100",
+    "mistakes": [
+     {
+      "expr": "20/2000-10/2000",
+      "why": "That is a fraction, 0.005. Multiply by 100 for percentage points."
+     },
+     {
+      "expr": "20-10",
+      "why": "Those are cases. Divide each by the size of its group first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         20,
+         2000
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         10,
+         2000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-4",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many people would have to eat seeds every day for 5 years to prevent one case?",
+   "stimulus": "evaluating-claims-s1",
+   "why": {
+    "correct": "The difference is 0.5 in 100, which is 1 in 200. So $\\frac{1}{0.005} = 200$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          20,
+          2000
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          10,
+          2000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is how many fewer cases there were in 2,000 people. Ask how many people it takes for one."
+     },
+     {
+      "value": 2,
+      "why": "That comes from the ratio. Use the difference between the risks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-5",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which headline is the most honest?",
+   "stimulus": "evaluating-claims-s1",
+   "options": [
+    "Seeds prevent bowel disease, a five-year trial proves",
+    "Seeds make no difference, since both risks are tiny",
+    "Seeds cut a small risk, from 10 to 5 in 1,000 people",
+    "Seeds help 50 out of 100 people who eat them daily"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A relative number tells you the direction and the factor. You need the absolute numbers to see how much it matters.",
+    "options": [
+     "Ten people in the seed group still got it.",
+     "The risk was halved. Small is not the same as nothing.",
+     "Right: it gives both risks, so readers can see the size.",
+     "One person in 200 avoided a case."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-6",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who is trained and tested to give this student personal advice about food?",
+   "stimulus": "evaluating-claims-s2",
+   "options": [
+    "Skye, who calls herself a certified expert",
+    "Rowan, who is an RDN and works with doctors",
+    "Teo, who has seen results in his own body",
+    "Uma, who holds the highest degree of the four"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for training that fits the question, not for the longest title or the largest audience.",
+    "options": [
+     "A weekend certificate is not a national exam, and the title is one that anyone can use.",
+     "Right: approved degree, supervised practice and a national exam.",
+     "One body is an anecdote, and he may not have the disease.",
+     "Her degree is in another subject, and she says so herself."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-7",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which feature of Skye's offer is the clearest warning sign?",
+   "stimulus": "evaluating-claims-s2",
+   "options": [
+    "She is polite and answers the student quickly",
+    "She learned about nutrition in a short course",
+    "She talks about gluten, which is not a real substance",
+    "She sells the product that her advice depends on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A capsule that made bread safe in celiac disease would be news in every clinic, and an RDN would know of it.",
+    "options": [
+     "Good manners are neither proof nor warning.",
+     "It limits what she knows. The next point is worse.",
+     "Gluten is real: it is a protein in wheat. The claim about the capsule is the problem.",
+     "Right: she gains if the student believes her, and the product could do harm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-8",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main weakness of Teo's evidence?",
+   "stimulus": "evaluating-claims-s2",
+   "options": [
+    "It is one person, with nothing to compare it with",
+    "It comes from a person who exercises a lot",
+    "It was shared online and not in a printed book",
+    "It reports a good result and leaves out bad ones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stories are moving and easy to remember. They cannot tell us what would have happened without the change.",
+    "options": [
+     "Right: his skin might have cleared up anyway, or because of something else he changed.",
+     "That does not make his story false or true.",
+     "Where it was shared matters less than what it is.",
+     "He reports one result. The trouble is that it is only one, with no comparison."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-9",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs should make you slow down before you believe a nutrition claim? Select all that apply.",
+   "options": [
+    "It says how many people were studied and for how long",
+    "It promises a quick and certain cure for many diseases",
+    "It says that doctors are hiding the truth from you",
+    "It says that more research is needed to be sure"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Good claims tell you their limits. Poor ones tell you to hurry.",
+    "options": [
+     "That helps you to judge it. It is a good sign.",
+     "Right: unlike diseases rarely share one cure.",
+     "Right: a hidden plot is offered in place of evidence.",
+     "Honest reports admit limits."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-10",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each trial counts by its number of people. What is the average effect, in days?",
+   "stimulus": "evaluating-claims-s3",
+   "why": {
+    "correct": "$\\frac{60(1.6) + 80(1.4) + 900(0.2) + 1100(0.1) + 700(0.2)}{2840} = \\frac{638}{2840} = 0.22$ days, about 5 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          1.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          1.4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          900,
+          0.2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1100,
+          0.1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          700,
+          0.2
+         ]
+        }
+       ]
+      },
+      2840
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "You averaged the five results as if the trials were the same size. Weight each by its number of people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-11",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An advertisement quotes trial 1 alone. What is this practice called, and why does it mislead?",
+   "stimulus": "evaluating-claims-s3",
+   "options": [
+    "Peer review, since an expert chose the best of the five trials",
+    "Cherry picking, since it hides the larger trials that found little",
+    "Meta-analysis, since it sums up the whole field in one number",
+    "Replication, since trial 2 found nearly the same result as trial 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A systematic review is the cure for cherry picking: the search plan is fixed before anyone knows the answers.",
+    "options": [
+     "Peer review checks one study before it is published.",
+     "Right: choosing the evidence that suits you can support almost any claim.",
+     "A meta-analysis would use all five.",
+     "Nobody repeated anything to make the advertisement."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-12",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The two trials paid for by the maker found the largest effects. What is the fairest conclusion?",
+   "stimulus": "evaluating-claims-s3",
+   "options": [
+    "The maker's trials are false and should be thrown out",
+    "Who paid has no bearing, since numbers are free of bias",
+    "They call for a closer look, and they are also very small",
+    "The public trials are surely wrong, since they found so little"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small trials swing widely by luck, and the ones with exciting results are the most likely to be published.",
+    "options": [
+     "Who paid is a reason to look closely. It is not proof of error.",
+     "Choices about design, comparison and what to publish can lean one way.",
+     "Right: a conflict of interest and small size both weaken trust in them.",
+     "They were larger and had less to gain from any result."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-13",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Rank the evidence on the question \"does this lower blood pressure in people?\"",
+   "why": {
+    "correct": "Each step adds something: first a fair comparison, then agreement across studies."
+   },
+   "specific": {
+    "frame": "The weakest is ___. Stronger is ___. The strongest of the three is ___.",
+    "slots": {
+     "a": {
+      "label": "Weakest",
+      "options": [
+       "one user's story",
+       "a single good trial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A trial has a comparison group. A story has none."
+      }
+     },
+     "b": {
+      "label": "Stronger",
+      "options": [
+       "a single good trial",
+       "one user's story"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A story cannot show what would have happened otherwise."
+      }
+     },
+     "c": {
+      "label": "Strongest",
+      "options": [
+       "a systematic review of many good trials",
+       "a test on cells in a dish"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A dish has no blood pressure to lower."
+      }
+     }
+    },
+    "model": "The weakest is one user's story. Stronger is a single good trial. The strongest of the three is a systematic review of many good trials."
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-14",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label on a tea says: \"Studied at a leading university.\" What would you most want to know next?",
+   "options": [
+    "Which university it was and how high it ranks",
+    "How many people around the world drink this tea",
+    "How long the company has been selling the tea",
+    "What the study tested and what it found"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Studied\" is not \"shown to work\". Ask for the question, the people, the comparison and the result.",
+    "options": [
+     "A famous name does not make a study good.",
+     "Popularity is not evidence that it works.",
+     "Age of a business says nothing about the effect.",
+     "Right: it may have found nothing, or tested something else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-15",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A review in 2005 supported a claim. A larger one in 2024 does not. A friend says: \"Science cannot make up its mind, so I ignore it.\" What is the best reply?",
+   "options": [
+    "Your friend is right, since a true result would stay the same",
+    "Changing with better evidence is how the method should work",
+    "The older review is safer, since it has stood for longer",
+    "The two reviews cancel out, so the claim is half true"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most basic advice has been steady for decades. The headlines change faster than the science does.",
+    "options": [
+     "Our knowledge improves. The body did not change.",
+     "Right: the newer review had more to go on.",
+     "It rested on less evidence.",
+     "Evidence is weighed. It is not split down the middle."
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-16",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report says that a daily drink \"raises the risk of kidney stones by 60%\". Without the drink, 5 in 100 adults get stones over 10 years. How many in 100 would get them with the drink?",
+   "why": {
+    "correct": "Up 60% means a risk ratio of 1.6: $5 \\times 1.6 = 8$ in 100, which is 3 more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      1.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "You added 60 to 5. The 60% is taken of the 5: it is 3 more."
+     },
+     {
+      "value": 3,
+      "why": "That is the extra. Add it to the 5 who would get stones anyway."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-evaluating-claims-17",
+   "unit": "nutrition-science",
+   "topic": "evaluating-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a trial, a powder lowers the risk of condition F from 40% to 30%. In another trial, a second powder lowers the risk of condition G from 0.4% to 0.2%. If both conditions are equally serious, which powder helps more people out of 1,000, and why?",
+   "options": [
+    "The first: 100 fewer cases against 2",
+    "The second: it cuts the risk in half, not by a quarter",
+    "The second: its final risk of 0.2% is the lower one",
+    "Neither: a risk ratio is needed to compare the powders"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Use the ratio to see the strength of an effect. Use the difference to see how many people it reaches.",
+    "options": [
+     "Right: 400 falls to 300, and 4 falls to 2.",
+     "The factor is larger, but it acts on a very small risk.",
+     "A low final risk says little if the starting risk was low too.",
+     "The ratios are 0.75 and 0.50, and they point the wrong way here."
+    ]
+   }
+  }
+ ]
+}

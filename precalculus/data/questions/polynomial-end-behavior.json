@@ -523,6 +523,32 @@
      "For $x > 1$, $x^4$ is larger than $x^3$: a higher power grows faster."
     ]
    }
+  },
+  {
+   "id": "pcalc-polynomial-end-behavior-17",
+   "type": "single",
+   "unit": "unit-1",
+   "topic": "polynomial-end-behavior",
+   "practice": "3.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A polynomial $p$ satisfies $\\lim_{x \\to -\\infty} p(x) = \\infty$ and $\\lim_{x \\to \\infty} p(x) = -\\infty$, and it has exactly 2 distinct real zeros. Which could be $p(x)$?",
+   "options": [
+    "$-x(x - 2)(x + 2)$",
+    "$x(x - 2)^2$",
+    "$-x(x - 2)$",
+    "$-x(x - 2)^2$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ends that go opposite ways mean odd degree, and falling to the right means a negative leading coefficient. A repeated zero lets a cubic have only two distinct zeros.",
+    "options": [
+     "The ends match, but this has three distinct zeros.",
+     "The positive leading coefficient gives $-\\infty$ on the left and $\\infty$ on the right.",
+     "Even degree makes both ends go the same way.",
+     "Correct: odd degree, negative leading coefficient, zeros 0 and 2."
+    ]
+   }
   }
  ]
 }

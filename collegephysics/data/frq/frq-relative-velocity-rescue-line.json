@@ -1,0 +1,385 @@
+{
+ "id": "frq-relative-velocity-rescue-line",
+ "type": "problem",
+ "points": 10,
+ "title": "A line to a life raft",
+ "units": [
+  "motion-two-dimensions"
+ ],
+ "topics": [
+  "projectile-angle",
+  "relative-velocity",
+  "projectile-launch-horizontal"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The shot",
+  "invented": true,
+  "text": "A ship's crew shoots a light line, tied to a float, toward a life raft. The float leaves the launcher 6.00 m above the water. The ship lies still, and the raft drifts straight away from it at a steady 1.50 m/s. At the moment of the shot the raft is 78.0 m away, measured along the water. Ignore the air and the line. Up is positive.",
+  "table": {
+   "caption": "The shot (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Launch speed",
+     "28.0 m/s"
+    ],
+    [
+     "Launch angle",
+     "40.0° above the horizontal"
+    ],
+    [
+     "Launch height",
+     "6.00 m"
+    ],
+    [
+     "Distance to the raft at the shot",
+     "78.0 m"
+    ],
+    [
+     "Drift of the raft",
+     "1.50 m/s, away from the ship"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the horizontal and vertical components of the launch velocity.",
+   "rubric": [
+    {
+     "point": "Horizontal: 28.0 m/s × cos 40.0° = 21.4 m/s.",
+     "accept": [
+      "21.4 to 21.5 m/s"
+     ]
+    },
+    {
+     "point": "Vertical: 28.0 m/s × sin 40.0° = 18.0 m/s.",
+     "accept": [
+      "18.0 m/s"
+     ]
+    }
+   ],
+   "sample": "$v_{0x} = (28.0\\ \\text{m/s})\\cos 40.0^\\circ = 21.4\\ \\text{m/s}$ and $v_{0y} = (28.0\\ \\text{m/s})\\sin 40.0^\\circ = 18.0\\ \\text{m/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       28.0,
+       {
+        "fn": "sin",
+        "args": [
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         28.0,
+         {
+          "fn": "cos",
+          "args": [
+           40
+          ]
+         }
+        ]
+       },
+       "why": "That is the horizontal component."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How high above the water does the float rise?",
+   "rubric": [
+    {
+     "point": "Uses <i>v<sub>y</sub></i> = 0 at the top: 18.0² / (2 × 9.80) = 16.5 m above the launcher.",
+     "accept": [
+      "16.5 m"
+     ]
+    },
+    {
+     "point": "Adds the launch height: 22.5 m above the water.",
+     "accept": [
+      "22.5 m"
+     ]
+    }
+   ],
+   "sample": "At the top $v_y = 0$, so the float rises $\\frac{(18.0\\ \\text{m/s})^2}{2(9.80\\ \\text{m/s}^2)} = 16.5\\ \\text{m}$ above the launcher. That is $16.5\\ \\text{m} + 6.00\\ \\text{m} = 22.5\\ \\text{m}$ above the water.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       6.0,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             28.0,
+             {
+              "fn": "sin",
+              "args": [
+               40
+              ]
+             }
+            ]
+           },
+           2
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           9.8
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.024,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             28.0,
+             {
+              "fn": "sin",
+              "args": [
+               40
+              ]
+             }
+            ]
+           },
+           2
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           9.8
+          ]
+         }
+        ]
+       },
+       "why": "That is the height above the launcher. Add 6.00 m."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "How long is the float in the air, and how far from the ship does it hit the water?",
+   "rubric": [
+    {
+     "point": "Sets Δ<i>y</i> = −6.00 m, or finds <i>v<sub>y</sub></i> = −21.0 m/s at the water.",
+     "accept": [
+      "a correct quadratic equation for the time"
+     ]
+    },
+    {
+     "point": "Time: 3.98 s.",
+     "accept": [
+      "3.97 to 4.00 s"
+     ]
+    },
+    {
+     "point": "Distance: 21.4 m/s × 3.98 s = 85.4 m.",
+     "accept": [
+      "85 to 86 m"
+     ]
+    }
+   ],
+   "sample": "At the water $v_y = -\\sqrt{(18.0\\ \\text{m/s})^2 + 2(9.80\\ \\text{m/s}^2)(6.00\\ \\text{m})} = -21.0\\ \\text{m/s}$. The time is $\\frac{18.0\\ \\text{m/s} + 21.0\\ \\text{m/s}}{9.80\\ \\text{m/s}^2} = 3.98\\ \\text{s}$, and the distance is $(21.45\\ \\text{m/s})(3.98\\ \\text{s}) = 85.4\\ \\text{m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           28.0,
+           {
+            "fn": "cos",
+            "args": [
+             40
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             28.0,
+             {
+              "fn": "sin",
+              "args": [
+               40
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "sqrt",
+            "args": [
+             {
+              "fn": "add",
+              "args": [
+               {
+                "fn": "pow",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   28.0,
+                   {
+                    "fn": "sin",
+                    "args": [
+                     40
+                    ]
+                   }
+                  ]
+                 },
+                 2
+                ]
+               },
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   2,
+                   9.8
+                  ]
+                 },
+                 6.0
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       9.8
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             28.0,
+             2
+            ]
+           },
+           {
+            "fn": "sin",
+            "args": [
+             80
+            ]
+           }
+          ]
+         },
+         9.8
+        ]
+       },
+       "why": "The range formula holds just for landing at launch height. The float falls 6.00 m farther."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Where is the raft when the float lands, and by how much does the float miss it? A crew member says that the raft's drift can be left out. Answer them, using velocities measured from the raft.",
+   "rubric": [
+    {
+     "point": "The raft has drifted to 78.0 m + 1.50 m/s × 3.98 s = 84.0 m.",
+     "accept": [
+      "about 84 m"
+     ]
+    },
+    {
+     "point": "The float lands about 1.4 m beyond the raft.",
+     "accept": [
+      "1.3 to 1.5 m, or a value consistent with part c"
+     ]
+    },
+    {
+     "point": "Relative to the raft the float moves at 21.4 − 1.5 = 19.9 m/s, so without the drift it would miss by 7.4 m.",
+     "accept": [
+      "the drift changes the miss by 6.0 m, so it matters"
+     ]
+    }
+   ],
+   "sample": "In 3.98 s the raft drifts 6.0 m, so it is at 84.0 m. The float lands at 85.4 m, about 1.4 m beyond it, close enough to reach. From the raft, the float comes closer at 21.45 m/s − 1.50 m/s = 19.95 m/s and covers 79.4 m in 3.98 s, against a gap of 78.0 m. That is the same 1.4 m. If the raft did not drift, the float would land 7.4 m beyond it, so the drift matters."
+  }
+ ]
+}

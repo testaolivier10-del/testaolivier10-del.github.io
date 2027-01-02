@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "power-authority-s1": {
+   "kind": "quantitative",
+   "title": "Why do you do what they say?",
+   "text": "On the invented island of Osk, 250 adults were asked about three people whose word counts. Each person gave one main reason for obeying each of them.",
+   "invented": true,
+   "table": {
+    "caption": "Main reason for obeying, 250 adults (invented data for practice)",
+    "cols": [
+     "Main reason",
+     "Keeper of the wells",
+     "Singer Maud",
+     "Fire inspector"
+    ],
+    "rows": [
+     [
+      "Her family has always done this",
+      "160",
+      "5",
+      "0"
+     ],
+     [
+      "There is no one like her",
+      "30",
+      "190",
+      "10"
+     ],
+     [
+      "The rules give her office this right",
+      "25",
+      "5",
+      "175"
+     ],
+     [
+      "I would be in trouble if I did not",
+      "35",
+      "50",
+      "65"
+     ]
+    ]
+   }
+  },
+  "power-authority-s2": {
+   "kind": "text",
+   "title": "The Lantern Walk",
+   "text": "Read about an invented movement. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "In 1994 Odile Brandt, a baker, began to walk from village to village at night with a lantern and to plant a tree at each stop. People said that a dry spring ran again where she had slept. Thousands walked behind her. She kept no list and no accounts. \"I decide in the morning,\" she said.<br>She died in 2009. For a year the walkers quarreled. One group wanted her son, who had never planted a tree. Another waited for a sign. In the end they met in a gym and wrote eleven rules. A council is now elected every three years. It decides on the route in January. The lantern is carried by whoever holds the office of First Walker, with a contract for two years.<br>\"It is well run,\" an old walker says. \"Nobody runs after it anymore.\""
+  },
+  "power-authority-s3": {
+   "kind": "quantitative",
+   "title": "The closed bridge",
+   "text": "In an invented field experiment a man asks drivers to turn around since a bridge is closed. The researchers changed his appearance at random for each of 240 cars.",
+   "invented": true,
+   "table": {
+    "caption": "Drivers who turned around (invented data for practice)",
+    "cols": [
+     "What the driver sees",
+     "Cars",
+     "Turned around"
+    ],
+    "rows": [
+     [
+      "Everyday clothes",
+      "80",
+      "28"
+     ],
+     [
+      "Orange vest",
+      "80",
+      "56"
+     ],
+     [
+      "Orange vest and a notice from the town",
+      "80",
+      "68"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-power-authority-1",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What turns power into authority?",
+   "options": [
+    "It is written down in a law or a constitution",
+    "It is held by a government",
+    "It is backed by a weapon",
+    "People accept it as rightful"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Weber defined power as the chance to get one's way in spite of resistance. With authority there is little resistance to overcome.",
+    "options": [
+     "That is one source of authority. Custom and personal gifts are others.",
+     "A parent, a coach or a priest can have authority as well.",
+     "A robber has power and no authority.",
+     "Right: authority is power with legitimacy."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-2",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the adults obey the fire inspector mainly because the rules give her office the right?",
+   "stimulus": "power-authority-s1",
+   "why": {
+    "correct": "$\\frac{175}{250} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      175,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        65,
+        250
+       ]
+      },
+      "why": "That is the share who fear trouble."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        250
+       ]
+      },
+      "why": "That is the figure for the keeper of the wells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-3",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which type of authority does the keeper of the wells mainly have?",
+   "stimulus": "power-authority-s1",
+   "options": [
+    "Charismatic, since thirty people say that there is no one like her",
+    "Traditional",
+    "Rational-legal",
+    "No authority, since some fear trouble"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Weber's three types are models. A real person often has a mix, and one type is the strongest.",
+    "options": [
+     "This is 30 of 250. Most point to her family.",
+     "Right: most people point to custom and to her family.",
+     "Only 25 people name the rules of an office.",
+     "For most people the reason is custom, and that is a kind of legitimacy."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-4",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Add up the first three rows as \"accepts her right to decide\". By how many percentage points is this share higher for the keeper of the wells than for the fire inspector?",
+   "stimulus": "power-authority-s1",
+   "why": {
+    "correct": "Keeper: $\\frac{160 + 30 + 25}{250} = 86\\%$. Inspector: $\\frac{0 + 10 + 175}{250} = 74\\%$. Gap: $86 - 74 = 12$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        215,
+        250
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        185,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the difference in people. Turn both into percents first."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          160,
+          250
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          175,
+          250
+         ]
+        }
+       ]
+      },
+      "why": "You compared the largest row of each. Add three rows for both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-5",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The fire inspector retires, and a stranger takes over her job. Which prediction fits the table best?",
+   "stimulus": "power-authority-s1",
+   "options": [
+    "Most people will stop checking their stoves",
+    "People will wait for her daughter to take over",
+    "People will obey if the stranger is a gifted speaker",
+    "Most people will obey the stranger too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the strength of rational-legal authority. It survives a change of person, as a bureaucracy does.",
+    "options": [
+     "This would fit if they had followed her as a person.",
+     "No one named her family as the reason.",
+     "Ten of 250 named a personal gift.",
+     "Right: their reason was the office and not the woman."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-6",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What did Odile's authority rest on?",
+   "stimulus": "power-authority-s2",
+   "options": [
+    "An old custom of the villages",
+    "An election by the members",
+    "Followers' faith in her gifts",
+    "Threats against those who stayed at home"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whether a spring really ran again is not the question. What counts for this type is that people believed it.",
+    "options": [
+     "The walk began with her in 1994.",
+     "There was no list of members and no vote.",
+     "Right: this is charismatic authority.",
+     "Nothing in the text says so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-7",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do we call the change between 2009 and today?",
+   "stimulus": "power-authority-s2",
+   "options": [
+    "Coercion",
+    "Routinization of charisma",
+    "Secularization",
+    "Resocialization"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A charismatic movement faces this problem sooner or later, at the latest when the leader dies.",
+    "options": [
+     "No one was forced. They met and agreed.",
+     "Right: devotion to a person became rules and an office.",
+     "The passage is about who leads and not about a loss of faith.",
+     "That is learning new norms in place of old ones, for example in a barracks."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-8",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One group wanted Odile's son. Toward which type of authority would this have led?",
+   "stimulus": "power-authority-s2",
+   "options": [
+    "Traditional",
+    "Rational-legal",
+    "Charismatic, since he had her gifts",
+    "Coercion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So charisma can turn into custom or into rules. The walkers chose the second.",
+    "options": [
+     "Right: leadership passes down in a family.",
+     "That needs rules and an office that can be filled by anyone who qualifies.",
+     "The text says that he had never planted a tree.",
+     "A son who inherits is not a threat."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-9",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which idea fits the old walker's last remark best?",
+   "stimulus": "power-authority-s2",
+   "options": [
+    "Rules destroy an organization within a few years",
+    "A movement needs a leader's family in order to last",
+    "People follow a leader for what they get in return",
+    "Rules bring order and cost some of the fire"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Weber saw a gain in fairness and planning and a loss of enthusiasm. He feared a world in which only the rules remain.",
+    "options": [
+     "The walk still takes place, and it is well run.",
+     "The walkers did without it.",
+     "That is social exchange, and he is not speaking of gains.",
+     "Right: this is Weber's point on rationalization."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-10",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely were drivers to turn around for the vest alone as for everyday clothes?",
+   "stimulus": "power-authority-s3",
+   "why": {
+    "correct": "Vest: $\\frac{56}{80} = 70\\%$. Everyday clothes: $\\frac{28}{80} = 35\\%$. $70 \\div 35 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        56,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        28,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        70,
+        35
+       ]
+      },
+      "why": "That is the gap in percentage points. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        68,
+        28
+       ]
+      },
+      "why": "That compares the notice with everyday clothes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-11",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion does the design allow?",
+   "stimulus": "power-authority-s3",
+   "options": [
+    "Drivers are more obedient than walkers",
+    "Signs of an office make people obey more",
+    "The man in the vest has more charisma",
+    "The vest gives him a legal right to close a bridge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Uniforms, titles and stamps carry legitimacy. This is also why swindlers like to wear them.",
+    "options": [
+     "No walkers took part.",
+     "Right: only the signs differed, and chance decided who saw which.",
+     "It was the same man each time.",
+     "It gives the look of one. The right comes from the town."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-12",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"Of the drivers who turned around, many may have feared a fine.\" What would help most to settle this?",
+   "stimulus": "power-authority-s3",
+   "options": [
+    "Ask drivers afterward why they turned",
+    "Repeat the study with 24,000 cars and with the same three conditions",
+    "Use a brighter vest",
+    "Count the drivers who shouted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Acceptance and fear can lead to the same act. Weber's concept needs the actor's meaning, and that has to be asked or inferred with care.",
+    "options": [
+     "Right: obedience looks the same whatever the reason is.",
+     "More cars give a more exact number. The reason stays unknown.",
+     "That tells something about vests.",
+     "It shows annoyance and not why others obeyed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-13",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A landlord's son tells tenants, \"Pay twice the rent or your windows will be broken.\" They pay. What is this?",
+   "options": [
+    "Traditional authority, since he is the landlord's son",
+    "Rational-legal authority",
+    "Charismatic authority",
+    "Coercion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The tenants obey, and still he has no authority. If a stronger person helps them, they will stop at once.",
+    "options": [
+     "Being a son does not make a threat rightful in the tenants' eyes.",
+     "No rule allows this.",
+     "They do not admire him.",
+     "Right: they pay for fear of harm."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-14",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements express rational-legal authority? Select all that apply.",
+   "options": [
+    "\"The form needs the signature of the treasurer, whoever that is this year.\"",
+    "\"My grandmother settled quarrels here, and so do I.\"",
+    "\"The judge has to follow the law as well.\"",
+    "\"When he speaks, I would walk through fire.\""
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for an office, a written rule, and limits that hold for the officeholder as well.",
+    "options": [
+     "Right: the right belongs to the office.",
+     "Not right: This is custom, so it is traditional.",
+     "Right: those who give orders are bound by the rules.",
+     "Not right: This is devotion to a person."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-15",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A functionalist and a conflict theorist look at a town where nearly everyone trusts the council. What might each say?",
+   "options": [
+    "First: ask who shaped the trust. Second: trust saves force",
+    "First: trust saves force. Second: ask who shaped the trust",
+    "First: trust is rare. Second: trust is common",
+    "First: councils are useless. Second: councils are neutral"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Here the idea of hegemony from the chapter on culture helps. People may accept an order that serves others more than them.",
+    "options": [
+     "These are swapped.",
+     "Right: both take legitimacy seriously and see something else in it.",
+     "The question gives the level of trust. The theories explain it.",
+     "A functionalist asks what the council does for the town, and a conflict theorist doubts that it is neutral."
+    ]
+   }
+  },
+  {
+   "id": "sgy-power-authority-16",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about three leaders.",
+   "why": {
+    "correct": "Ask why people obey: because of the past, the person or the rules."
+   },
+   "specific": {
+    "frame": "A prince who rules since his mother ruled has ___ authority. A healer whom crowds follow for her gifts has ___ authority. A tax officer who acts under a law has ___ authority.",
+    "slots": {
+     "a": {
+      "label": "The prince",
+      "options": [
+       "traditional",
+       "charismatic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He rules by descent, whether or not he inspires anyone."
+      }
+     },
+     "b": {
+      "label": "The healer",
+      "options": [
+       "charismatic",
+       "rational-legal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She holds no office and follows no written rule."
+      }
+     },
+     "c": {
+      "label": "The tax officer",
+      "options": [
+       "rational-legal",
+       "traditional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The right comes from a law and could be changed by a new law."
+      }
+     }
+    },
+    "model": "A prince who rules since his mother ruled has traditional authority. A healer whom crowds follow for her gifts has charismatic authority. A tax officer who acts under a law has rational-legal authority."
+   }
+  },
+  {
+   "id": "sgy-power-authority-17",
+   "unit": "politics-power",
+   "topic": "power-authority",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nadia, newly made a shift leader, tells a friend, \"They used to laugh at my ideas. Now they write them down.\" Which link to social structure explains this best?",
+   "options": [
+    "Her ideas became better on the day she was promoted, and people saw it at once",
+    "Her colleagues have grown more polite with age",
+    "She has learned to speak louder",
+    "Her new office gives her words weight"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If she steps down, the pens may stop moving. That is a good test of whether authority belongs to the person or to the office.",
+    "options": [
+     "A person does not change overnight. The position does.",
+     "This would hardly happen within a week.",
+     "The case names a new position and no new voice.",
+     "Right: the right to decide comes with the position."
+    ]
+   }
+  }
+ ]
+}

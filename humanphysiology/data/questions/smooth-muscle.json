@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "smooth-muscle-s1": {
+   "kind": "quantitative",
+   "title": "A strip of artery in four baths",
+   "text": "Strips from the wall of an artery are made to contract in two ways: by a bath with high K<sup>+</sup>, which depolarizes the cells, or by norepinephrine, which acts on a receptor coupled to a G protein. Force is given in percent of that in the normal bath.",
+   "invented": true,
+   "table": {
+    "caption": "Force in percent (invented data for practice)",
+    "cols": [
+     "Bath",
+     "High K<sup>+</sup>",
+     "Norepinephrine"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "100",
+      "100"
+     ],
+     [
+      "No Ca<sup>2+</sup> outside the cells",
+      "2",
+      "35"
+     ],
+     [
+      "No Ca<sup>2+</sup> outside, store in the cells emptied",
+      "2",
+      "3"
+     ],
+     [
+      "Normal Ca<sup>2+</sup>, light-chain kinase blocked",
+      "3",
+      "4"
+     ]
+    ]
+   }
+  },
+  "smooth-muscle-s2": {
+   "kind": "quantitative",
+   "title": "Holding on for twenty minutes",
+   "text": "A strip from an artery is stimulated without a break. Ca<sup>2+</sup>, the share of myosin with a phosphate, the force and the use of ATP are followed.",
+   "invented": true,
+   "table": {
+    "caption": "A long contraction (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Free Ca<sup>2+</sup> (µM)",
+     "Myosin with phosphate (%)",
+     "Force (%)",
+     "ATP use (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.10",
+      "4",
+      "0",
+      "5"
+     ],
+     [
+      "1",
+      "0.60",
+      "55",
+      "60",
+      "100"
+     ],
+     [
+      "5",
+      "0.25",
+      "22",
+      "100",
+      "35"
+     ],
+     [
+      "20",
+      "0.20",
+      "18",
+      "98",
+      "28"
+     ]
+    ]
+   }
+  },
+  "smooth-muscle-s3": {
+   "kind": "quantitative",
+   "title": "Filling a bladder",
+   "text": "A strip from the wall of a bladder is stretched quickly by 20% and then held at the new length. It is not stimulated.",
+   "invented": true,
+   "table": {
+    "caption": "Tension after a stretch (invented data for practice)",
+    "cols": [
+     "Time after the stretch",
+     "Tension (mN)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "2.0"
+     ],
+     [
+      "At once",
+      "12.0"
+     ],
+     [
+      "1 min",
+      "7.0"
+     ],
+     [
+      "5 min",
+      "4.0"
+     ],
+     [
+      "15 min",
+      "3.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-smooth-muscle-1",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does high K<sup>+</sup> make the strip contract?",
+   "stimulus": "smooth-muscle-s1",
+   "options": [
+    "K<sup>+</sup> enters and binds to calmodulin",
+    "It acts on the same receptor as norepinephrine does",
+    "It opens voltage-gated Ca<sup>2+</sup> channels",
+    "It makes the store release its Ca<sup>2+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The equilibrium potential for K<sup>+</sup> moves toward zero, and the cell depolarizes with it.",
+    "options": [
+     "Calmodulin binds Ca<sup>2+</sup>.",
+     "K<sup>+</sup> is not a ligand of that receptor.",
+     "Right: it depolarizes the cells. The row without Ca<sup>2+</sup> outside shows that this Ca<sup>2+</sup> has to enter.",
+     "Then some force would be left without Ca<sup>2+</sup> outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-2",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where does the Ca<sup>2+</sup> for the 35% with norepinephrine come from?",
+   "stimulus": "smooth-muscle-s1",
+   "options": [
+    "From outside, through voltage-gated channels",
+    "From the sarcoplasmic reticulum, released by IP<sub>3</sub>",
+    "From the mitochondria, through the electron transport chain",
+    "From troponin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A receptor can start a contraction without a change in voltage. This is pharmacomechanical coupling.",
+    "options": [
+     "There is no Ca<sup>2+</sup> outside in this bath.",
+     "Right: with the store emptied, the force falls from 35 to 3%.",
+     "The table tests the store, and emptying it ends the force.",
+     "Smooth muscle has no troponin."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-3",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With norepinephrine, what percentage of the force depends on Ca<sup>2+</sup> from outside the cells?",
+   "stimulus": "smooth-muscle-s1",
+   "why": {
+    "correct": "Without Ca<sup>2+</sup> outside, 35% is left. So 100 − 35 = 65% depends on it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the part that works without Ca<sup>2+</sup> from outside."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-4",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks myosin phosphatase and nothing else. What will it do to a strip with a low, steady Ca<sup>2+</sup>?",
+   "stimulus": "smooth-muscle-s1",
+   "options": [
+    "The force rises, although Ca<sup>2+</sup> stays the same",
+    "The force falls, because the light chains lose their phosphate",
+    "Nothing, because Ca<sup>2+</sup> has not changed",
+    "The force falls, because Ca<sup>2+</sup> is pumped out faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The body does the same with Rho kinase. It is called calcium sensitization.",
+    "options": [
+     "Right: phosphate is still put on the light chains and no longer taken off.",
+     "Blocking the phosphatase keeps the phosphate on.",
+     "Force depends on the balance of two enzymes, and one of them is out.",
+     "The pumps are not touched."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-5",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is the ATP use for each unit of force lower at 20 min than at 1 min?",
+   "stimulus": "smooth-muscle-s2",
+   "why": {
+    "correct": "At 1 min: 100/60 = 1.67. At 20 min: 28/98 = 0.286. 1.67/0.286 = 5.8 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        60
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        28,
+        98
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        28
+       ]
+      },
+      "why": "That compares ATP use alone. The force has changed too, so divide each value by its force first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-6",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is this late stage called, and what is odd about it?",
+   "stimulus": "smooth-muscle-s2",
+   "options": [
+    "Rigor: the force is held for a long time without any ATP",
+    "Fused tetanus: the force is held by a rapid series of action potentials",
+    "Fatigue: the force falls although Ca<sup>2+</sup> stays high",
+    "Latch state: high force with little Ca<sup>2+</sup> and phosphate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cheap force that lasts is what a blood vessel needs.",
+    "options": [
+     "ATP is used, and the muscle can relax when the stimulus ends.",
+     "Tetanus uses much ATP.",
+     "The force stays, and Ca<sup>2+</sup> falls.",
+     "Right: heads that lose their phosphate while attached let go very slowly."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-7",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would happen in skeletal muscle if free Ca<sup>2+</sup> fell back to a third of its peak like this?",
+   "stimulus": "smooth-muscle-s2",
+   "options": [
+    "The force would stay as well, because of titin",
+    "The force would drop, since troponin would lose Ca<sup>2+</sup>",
+    "The force would rise, since more ATP would be left over",
+    "The fiber would switch to calmodulin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fast on and off suits skeletal muscle. Cheap and lasting suits smooth muscle.",
+    "options": [
+     "Titin works when the muscle is stretched.",
+     "Right: a skeletal fiber has no latch state. Its force follows Ca<sup>2+</sup> closely.",
+     "ATP is not what limits the force here.",
+     "Its thin filaments are controlled by troponin."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-8",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage does the tension fall from the moment of the stretch to 5 min?",
+   "stimulus": "smooth-muscle-s3",
+   "why": {
+    "correct": "(12.0 − 4.0)/12.0 = 0.67, or 67%, although the length does not change."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        8,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "That is what is left. The question asks for the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-9",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What use is this behavior to the bladder?",
+   "stimulus": "smooth-muscle-s3",
+   "options": [
+    "It can fill at a low pressure",
+    "It can empty without a stimulus",
+    "It can hold back urine by squeezing hard",
+    "It can make more urine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is stress relaxation. The stomach uses it during a meal.",
+    "options": [
+     "Right: the wall gives way after each bit of filling, so urine can go on flowing in.",
+     "Emptying needs a contraction, and that needs a signal.",
+     "The tension gets smaller, not larger.",
+     "That is the work of the kidneys."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-10",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some other smooth muscles, such as those in small arteries, contract when they are stretched. What does this do for the vessel?",
+   "stimulus": "smooth-muscle-s3",
+   "options": [
+    "It lets the vessel swell up a good deal when the pressure rises",
+    "It empties the vessel in one stroke",
+    "It keeps the flow nearly steady when pressure rises",
+    "It saves the ATP that the heart uses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You will meet this response again with the blood vessels. It is one of the ways in which organs control their own flow.",
+    "options": [
+     "That is what happens without the response.",
+     "The wall narrows a little. It does not close.",
+     "Right: stretch opens channels, the cells depolarize, Ca<sup>2+</sup> enters, and the vessel narrows.",
+     "The heart then has to pump against a narrower vessel."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-11",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the first protein that Ca<sup>2+</sup> binds to when smooth muscle contracts?",
+   "options": [
+    "Troponin",
+    "Myosin phosphatase",
+    "Dense bodies",
+    "Calmodulin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Skeletal muscle is switched on at the thin filament. Smooth muscle is switched on at the thick one.",
+    "options": [
+     "Smooth muscle has none.",
+     "This enzyme ends the contraction, and Ca<sup>2+</sup> does not switch it on.",
+     "They are anchors for the thin filaments.",
+     "Right: Ca<sup>2+</sup> with calmodulin turns on the light-chain kinase."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-12",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The smooth muscle around a small artery shortens by 30%, and the opening gets narrower in the same proportion. What percentage of the area of the opening is left?",
+   "why": {
+    "correct": "The diameter is 0.70 of what it was. Area goes with the square: 0.70² = 0.49, or 49%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.7,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the diameter. Square it for the area."
+     },
+     {
+      "value": 30,
+      "why": "That is by how much the muscle shortened."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-13",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strip of gut 20 mm long shortens by 40% in 50 s. How fast is that, in mm per second?",
+   "why": {
+    "correct": "40% of 20 mm is 8 mm. 8 mm/50 s = 0.16 mm/s. A skeletal fiber of this length could shorten hundreds of times faster."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        0.4
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mm/s",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        50
+       ]
+      },
+      "why": "The strip shortens by 40% of its length, which is 8 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-14",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are true of smooth muscle and not of skeletal muscle? Select all that apply.",
+   "options": [
+    "Hormones can make it contract or relax",
+    "Its thin filaments contain actin",
+    "It can contract without an action potential",
+    "Its heads split ATP in the cross-bridge cycle"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The motor is similar. The switch is different.",
+    "options": [
+     "Right: skeletal fibers contract on orders from a motor neuron.",
+     "Both kinds have actin.",
+     "Right: graded changes in voltage or a second messenger may be enough.",
+     "This is the same in both, though slower in smooth muscle."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-15",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The wall of an artery releases nitric oxide next to its smooth muscle. What follows inside the muscle cells? Select all that apply.",
+   "options": [
+    "More light chains carry a phosphate",
+    "cGMP rises, Ca<sup>2+</sup> falls and the cells relax",
+    "IP<sub>3</sub> opens the Ca<sup>2+</sup> store",
+    "Gap junctions close, and the cells work one by one"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Nitroglycerin, used for chest pain, releases nitric oxide in the same place.",
+    "options": [
+     "The phosphatase wins, so fewer do.",
+     "Right: a kinase turned on by cGMP lowers Ca<sup>2+</sup> and helps the phosphatase.",
+     "That is the route of a signal to contract.",
+     "That is not how nitric oxide relaxes a vessel."
+    ]
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-16",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two kinds of smooth muscle.",
+   "why": {
+    "correct": "Many muscles lie somewhere between these two kinds."
+   },
+   "specific": {
+    "frame": "In the wall of the gut the cells are joined by ___, so they contract ___. In the iris each cell has its own nerve contact. This kind is called ___.",
+    "slots": {
+     "a": {
+      "label": "Link",
+      "options": [
+       "gap junctions",
+       "tight junctions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These seal the gaps between epithelial cells. They carry no current from cell to cell."
+      }
+     },
+     "b": {
+      "label": "How",
+      "options": [
+       "together",
+       "one at a time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Current passes from cell to cell, so they act as a sheet."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "multi-unit",
+       "single-unit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the name for the sheet in the gut."
+      }
+     }
+    },
+    "model": "In the wall of the gut the cells are joined by gap junctions, so they contract together. In the iris each cell has its own nerve contact. This kind is called multi-unit."
+   }
+  },
+  {
+   "id": "hph-smooth-muscle-17",
+   "unit": "muscle-physiology",
+   "topic": "smooth-muscle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can smooth muscle still pull well when it is stretched to twice its length?",
+   "options": [
+    "Its filaments get longer",
+    "It has no short, fixed sarcomeres",
+    "It has more titin than other muscles",
+    "It has no Z discs, so nothing holds the thin filaments"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hollow organs change their size a great deal and still have to squeeze.",
+    "options": [
+     "Filaments keep their length here too.",
+     "Right: long filaments with heads all along them overlap over a wide range, and the cell can rebuild their arrangement.",
+     "Springs give passive force. The question is about pulling.",
+     "Dense bodies hold them."
+    ]
+   }
+  }
+ ]
+}

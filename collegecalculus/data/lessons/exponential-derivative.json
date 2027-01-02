@@ -1,0 +1,71 @@
+{
+ "topic": "exponential-derivative",
+ "hook": "Picture a road that gets steeper as you climb, by one simple law: at 10 meters above the valley its slope is 10, at 50 meters it is 50. Is there a curve like that, with the slope equal to the height at each point? There is, and it is the reason why one odd number, 2.718..., turns up all over science.",
+ "prereq": [
+  {
+   "q": "What is $a^{x + h}$ ?",
+   "options": [
+    "$a^x \\cdot a^h$",
+    "$a^x + a^h$",
+    "$a^{xh}$"
+   ],
+   "correct": 0,
+   "why": "Adding exponents means multiplying powers.",
+   "review": "exponentials-logs"
+  },
+  {
+   "q": "What is the derivative of $6x^4 - 5$ ?",
+   "options": [
+    "$24x^3$",
+    "$24x^3 - 5$",
+    "$6x^3$"
+   ],
+   "correct": 0,
+   "why": "The 4 comes down, the exponent drops to 3, and the constant 5 gives 0.",
+   "review": "power-sum-rules"
+  }
+ ],
+ "figure": {
+  "figure": "exponential-derivative-three-bases",
+  "caption": "The green curve is the one with the slope 1 at 0. Its base is $e$."
+ },
+ "chain": [
+  {
+   "cause": "Write the difference quotient for $a^x$",
+   "effect": "the factor $a^x$ comes out"
+  },
+  {
+   "cause": "Look at what is left, $\\frac{a^h - 1}{h}$",
+   "effect": "its limit is a constant, the slope at 0"
+  },
+  {
+   "cause": "Choose the base so that this constant is 1",
+   "effect": "you have found $e$"
+  },
+  {
+   "cause": "Multiply $e^x$ by 1",
+   "effect": "$e^x$ is its own derivative"
+  }
+ ],
+ "ideas": [
+  "For each base, slope = (slope at 0) · (height).",
+  "$\\frac{d}{dx}(e^x) = e^x$, because $\\lim_{h \\to 0} \\frac{e^h - 1}{h} = 1$.",
+  "$Ce^x$ and $e^{x + c}$ are also equal to their own derivatives.",
+  "Base $x$, fixed exponent: power rule. Exponent $x$, fixed base: exponential rule."
+ ],
+ "misconception": {
+  "wrong": "The derivative of $e^x$ is $xe^{x - 1}$.",
+  "right": "The power rule needs a fixed exponent. In $e^x$ the exponent is the variable, and the derivative is $e^x$ itself."
+ },
+ "check": [
+  "ccl-exponential-derivative-9",
+  "ccl-exponential-derivative-1",
+  "ccl-exponential-derivative-2",
+  "ccl-exponential-derivative-3",
+  "ccl-exponential-derivative-5",
+  "ccl-exponential-derivative-6",
+  "ccl-exponential-derivative-10",
+  "ccl-exponential-derivative-11"
+ ],
+ "summary": "For any base, the derivative of $a^x$ is $a^x$ times the slope of the graph at 0. For the base $e$ that slope is 1, so $e^x$ is its own derivative: its slope equals its height at each point. Keep the power rule for a variable base and the exponential rule for a variable exponent."
+}

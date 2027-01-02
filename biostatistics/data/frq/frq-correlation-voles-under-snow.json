@@ -1,0 +1,292 @@
+{
+ "id": "frq-correlation-voles-under-snow",
+ "type": "problem",
+ "points": 10,
+ "title": "Voles under the snow",
+ "units": [
+  "correlation"
+ ],
+ "topics": [
+  "correlation-coefficient-r",
+  "testing-correlation",
+  "spearman-rank",
+  "correlation-traps"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Voles in six mountain meadows",
+  "invented": true,
+  "text": "In winter, voles live in tunnels under the snow. A biologist picks six mountain meadows at random, measures the snow depth and counts the voles caught in one night with the same number of traps. The mean depth is 6 dm and the mean count is 8 voles. For 4 degrees of freedom the two-sided critical value of <i>t</i> at α = 0.05 is 2.776.",
+  "table": {
+   "caption": "Snow depth and voles caught (invented data for practice)",
+   "cols": [
+    "Meadow",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "rows": [
+    [
+     "Snow depth (dm)",
+     "2",
+     "4",
+     "5",
+     "7",
+     "8",
+     "10"
+    ],
+    [
+     "Voles",
+     "3",
+     "5",
+     "4",
+     "9",
+     "12",
+     "15"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the correlation coefficient. Show the sum of the products of deviations.",
+   "rubric": [
+    {
+     "point": "The products of deviations add up to 67.",
+     "accept": [
+      "20 + 6 + 4 + 1 + 8 + 28"
+     ]
+    },
+    {
+     "point": "The squared deviations add up to 42 (depth) and 116 (voles).",
+     "accept": [
+      "standard deviations of 2.90 and 4.82 with a covariance of 13.4"
+     ]
+    },
+    {
+     "point": "<i>r</i> is about 0.96.",
+     "accept": [
+      "0.95 to 0.97 with work shown"
+     ]
+    }
+   ],
+   "sample": "The deviations of depth are −4, −2, −1, 1, 2, 4, and those of the counts are −5, −3, −4, 1, 4, 7. The products add up to $20 + 6 + 4 + 1 + 8 + 28 = 67$. The squares add up to 42 and 116. So $r = \\frac{67}{\\sqrt{42 \\times 116}} = \\frac{67}{69.8} = 0.96$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "regress",
+      "args": [
+       [
+        2,
+        4,
+        5,
+        7,
+        8,
+        10
+       ],
+       [
+        3,
+        5,
+        4,
+        9,
+        12,
+        15
+       ]
+      ],
+      "pick": "r"
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         67,
+         158
+        ]
+       },
+       "why": "Multiply the two sums of squares and take the square root. Do not add them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Test whether the population correlation is 0. Give the statistic, the degrees of freedom and a conclusion in the words of the study.",
+   "rubric": [
+    {
+     "point": "<i>t</i> is about 6.9.",
+     "accept": [
+      "6.6 to 7.1, depending on rounding of <i>r</i>"
+     ]
+    },
+    {
+     "point": "There are 4 degrees of freedom.",
+     "accept": [
+      "<i>n</i> − 2"
+     ]
+    },
+    {
+     "point": "Reject: there is evidence that vole counts and snow depth are correlated in such meadows.",
+     "accept": [
+      "any wording that names both variables and the population and does not claim a cause"
+     ]
+    }
+   ],
+   "sample": "$t = 0.96\\sqrt{\\frac{4}{1 - 0.921}} = 6.85$ with $6 - 2 = 4$ degrees of freedom. This is beyond 2.776, so reject the null hypothesis. There is evidence that meadows with deeper snow tend to have more voles.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "rTest",
+      "args": [
+       {
+        "fn": "regress",
+        "args": [
+         [
+          2,
+          4,
+          5,
+          7,
+          8,
+          10
+         ],
+         [
+          3,
+          5,
+          4,
+          9,
+          12,
+          15
+         ]
+        ],
+        "pick": "r"
+       },
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.96,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             6,
+             0.0786
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "Use <i>n</i> − 2 = 4 in the top, not 6."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the Spearman rank correlation. Why is it not affected if the count of 15 voles is changed to 40?",
+   "rubric": [
+    {
+     "point": "$\\sum d^2 = 2$ and $r_s = 0.94$.",
+     "accept": [
+      "0.943"
+     ]
+    },
+    {
+     "point": "40 would still be the largest count, so its rank stays 6.",
+     "accept": [
+      "the ranks do not change"
+     ]
+    }
+   ],
+   "sample": "The depths have ranks 1 to 6 and the counts have ranks 1, 3, 2, 4, 5, 6. So $\\sum d^2 = 0 + 1 + 1 + 0 + 0 + 0 = 2$ and $r_s = 1 - \\frac{6 \\times 2}{6 \\times 35} = 0.94$. A count of 40 would still be the largest and keep rank 6.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "spearman",
+      "args": [
+       [
+        2,
+        4,
+        5,
+        7,
+        8,
+        10
+       ],
+       [
+        3,
+        5,
+        4,
+        9,
+        12,
+        15
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         12,
+         210
+        ]
+       },
+       "why": "Subtract this fraction from 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A second team studies 40 meadows, all with 2 to 4 dm of snow, and finds <i>r</i> = 0.15. Give one reason why this does not have to contradict the first study. Then explain why neither study shows that deep snow protects voles from owls.",
+   "rubric": [
+    {
+     "point": "The range of depths is restricted, so scatter hides the pattern.",
+     "accept": [
+      "the snow depth hardly varies in the second study"
+     ]
+    },
+    {
+     "point": "Meadows were observed: other things change with depth, or no one measured owls.",
+     "accept": [
+      "a named confounder such as height above sea level, food or temperature",
+      "more voles may come for other reasons"
+     ]
+    }
+   ],
+   "sample": "The second team saw a small part of the range of depths. With so little difference in depth, the scatter among meadows dominates and <i>r</i> comes closer to 0. In both studies the snow was as it was. Deep meadows may lie higher, have more grass or stay warmer at the ground. No one looked at owls at all."
+  }
+ ]
+}

@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "special-fatty-acids-s1": {
+   "kind": "quantitative",
+   "title": "Three fatty acids with 18 carbons",
+   "text": "All three need 8 cycles and give 9 acetyl-CoA. Use 2.5 ATP for NADH, 1.5 for FADH<sub>2</sub>, 10 for acetyl-CoA, and take away 2 for activation.",
+   "source": "Standard structures of the three fatty acids",
+   "table": {
+    "caption": "Three chains of the same length",
+    "cols": [
+     "Fatty acid",
+     "Double bonds",
+     "Position"
+    ],
+    "rows": [
+     [
+      "Stearate",
+      "0",
+      "none"
+     ],
+     [
+      "Oleate",
+      "1",
+      "cis, at carbon 9"
+     ],
+     [
+      "Linoleate",
+      "2",
+      "cis, at carbons 9 and 12"
+     ]
+    ]
+   }
+  },
+  "special-fatty-acids-s2": {
+   "kind": "quantitative",
+   "title": "Two odd chains",
+   "text": "Pentadecanoate (15 carbons) is found in milk fat, and heptadecanoate (17 carbons) is a common lab standard. The last cycle leaves a three-carbon piece. Turning that piece into succinyl-CoA costs 1 ATP. Going on from succinyl-CoA to oxaloacetate gives 1 GTP, 1 FADH<sub>2</sub> and 1 NADH.",
+   "source": "Standard structures of the two fatty acids",
+   "table": {
+    "caption": "Two odd chains",
+    "cols": [
+     "Fatty acid",
+     "Carbons"
+    ],
+    "rows": [
+     [
+      "Pentadecanoate",
+      "15"
+     ],
+     [
+      "Heptadecanoate",
+      "17"
+     ]
+    ]
+   }
+  },
+  "special-fatty-acids-s3": {
+   "kind": "quantitative",
+   "title": "High methylmalonic acid",
+   "text": "Three people had very high levels of an acid in infancy. Methylmalonic acid leaks out when methylmalonyl-CoA builds up. Propionylcarnitine rises when propionyl-CoA builds up. Each person was then given vitamin B<sub>12</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "Propionylcarnitine (µM)",
+     "Methylmalonic acid (µM)",
+     "Methylmalonic acid after B<sub>12</sub> (µM)"
+    ],
+    "rows": [
+     [
+      "Unaffected",
+      "0.3",
+      "0.2",
+      "0.2"
+     ],
+     [
+      "F",
+      "14",
+      "95",
+      "92"
+     ],
+     [
+      "G",
+      "12",
+      "88",
+      "9"
+     ],
+     [
+      "H",
+      "22",
+      "0.3",
+      "0.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-special-fatty-acids-1",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net ATP yield from oleate?",
+   "stimulus": "special-fatty-acids-s1",
+   "why": {
+    "correct": "One cycle starts with its double bond already in place, so one FADH<sub>2</sub> is not made. $7 \\times 1.5 + 8 \\times 2.5 + 90 - 2 = 118.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          1.5
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          2.5
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          9,
+          10
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the yield of stearate. One FAD step is skipped in oleate, which costs 1.5 ATP."
+     },
+     {
+      "value": 116,
+      "why": "The cycle with the double bond still makes its NADH and its acetyl-CoA. Only the FADH2 is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-2",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which extra enzyme does oleate need, and why?",
+   "stimulus": "special-fatty-acids-s1",
+   "options": [
+    "A reductase, to remove the double bond with NADPH",
+    "An isomerase, to move the double bond one place",
+    "A carboxylase, to add a carbon next to the bond",
+    "A second thiolase, to cut the double bond itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take 2 from the position for each cycle: 9, 7, 5, 3.",
+    "options": [
+     "That enzyme is needed when a double bond starts at an even carbon.",
+     "Right: after 3 cycles the double bond is between carbons 3 and 4, and the hydratase needs it between 2 and 3.",
+     "That enzyme works on the three-carbon piece of odd chains.",
+     "Thiolase cuts next to a C=O on carbon 3, not at a double bond."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-3",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compared with stearate, linoleate skips one FAD step and uses one NADPH. Count that NADPH as 2.5 ATP. What is the net yield?",
+   "stimulus": "special-fatty-acids-s1",
+   "why": {
+    "correct": "Start from oleate, which also skips one FAD step: 118.5. Take away 2.5 for the NADPH: 116."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            7,
+            1.5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            8,
+            2.5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            9,
+            10
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 118.5,
+      "why": "That leaves out the NADPH used by the reductase."
+     },
+     {
+      "value": 117,
+      "why": "That skips two FAD steps. The second double bond does not skip one. It costs an NADPH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-4",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does each double bond lower the yield?",
+   "stimulus": "special-fatty-acids-s1",
+   "options": [
+    "A chain with a bend is slower to enter the matrix",
+    "A double bond holds more energy that is lost as heat",
+    "Each double bond stops one acetyl-CoA from forming",
+    "Two electrons are already gone from the chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An unsaturated chain is slightly more oxidized before it starts.",
+    "options": [
+     "Oleate uses the same carnitine shuttle as stearate.",
+     "The difference is in the number of electrons, not in heat from the bond.",
+     "All three chains give 9 acetyl-CoA.",
+     "Right: a double bond means two hydrogens fewer, so fewer electrons are left to give."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-5",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many acetyl-CoA does heptadecanoate give?",
+   "stimulus": "special-fatty-acids-s2",
+   "why": {
+    "correct": "Set aside the 3 carbons of the last piece: $17 - 3 = 14$. Then $\\frac{14}{2} = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        17,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "8 pieces of 2 would use 16 carbons and leave 1. The chain ends in a piece of 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-6",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cycles does pentadecanoate need?",
+   "stimulus": "special-fatty-acids-s2",
+   "why": {
+    "correct": "$15 - 3 = 12$ carbons leave as 6 acetyl-CoA, one for each cut. The last cut leaves propionyl-CoA, not another acetyl-CoA, so cycles and acetyl-CoA are equal: 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        15,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "In an even chain the cycles are one fewer than the acetyl-CoA. Here the last piece is propionyl-CoA, so they are equal."
+     },
+     {
+      "value": 7,
+      "why": "Seven cuts would need at least 16 carbons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-7",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the net ATP from pentadecanoate when its acetyl-CoA is burned and its last piece goes as far as oxaloacetate.",
+   "stimulus": "special-fatty-acids-s2",
+   "why": {
+    "correct": "6 cycles give 24 and 6 acetyl-CoA give 60. The last piece costs 1 and gives $1 + 1.5 + 2.5 = 5$, a net of 4. $24 + 60 + 4 - 2 = 86$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            6,
+            4
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            6,
+            10
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          1.5,
+          2.5
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 82,
+      "why": "That leaves out the three-carbon piece, which adds a net of 4."
+     },
+     {
+      "value": 87,
+      "why": "Making succinyl-CoA from the last piece costs 1 ATP."
+     },
+     {
+      "value": 88,
+      "why": "Take away 2 for activation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-8",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of these fatty acids can the liver use to make new glucose?",
+   "stimulus": "special-fatty-acids-s2",
+   "options": [
+    "The acetyl-CoA from each cycle",
+    "The whole chain, once it is activated",
+    "The three-carbon piece at the end",
+    "The NADH and FADH<sub>2</sub> from each cycle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Succinyl-CoA enters after both CO<sub>2</sub> losses, so its carbon can leave as glucose.",
+    "options": [
+     "Its two carbons go in, but two leave as CO<sub>2</sub> before oxaloacetate, so there is no net gain.",
+     "Most of the chain becomes acetyl-CoA, which gives no net glucose.",
+     "Right: it becomes succinyl-CoA and then oxaloacetate, which is a net gain of four carbons for the cycle.",
+     "They carry electrons, not carbon."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-9",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme does person H most likely lack?",
+   "stimulus": "special-fatty-acids-s3",
+   "options": [
+    "Propionyl-CoA carboxylase",
+    "Methylmalonyl-CoA mutase",
+    "Enoyl-CoA isomerase",
+    "Acyl-CoA synthetase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What is high lies before the block. What is not high lies after it.",
+    "options": [
+     "Right: propionyl-CoA builds up, and methylmalonyl-CoA is not made.",
+     "Then methylmalonic acid would be high, as in person F.",
+     "That enzyme works on double bonds, not on three-carbon pieces.",
+     "Then long fatty acids would not be activated, and propionyl-CoA would not rise."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-10",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What best explains why B<sub>12</sub> helps person G but not person F?",
+   "stimulus": "special-fatty-acids-s3",
+   "options": [
+    "G lacks the mutase protein, and B<sub>12</sub> takes its place",
+    "G has the mutase but too little cofactor",
+    "G has a faulty carboxylase, which uses B<sub>12</sub>",
+    "G stops making propionyl-CoA when B<sub>12</sub> is given"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More cofactor can rescue an enzyme that is present. It cannot rescue one that is missing.",
+    "options": [
+     "A cofactor cannot do the reaction without its enzyme.",
+     "Right: more B<sub>12</sub> makes up for a weak step in making or binding the cofactor. F probably lacks a working mutase.",
+     "The carboxylase uses biotin, and in G it works, since methylmalonic acid is made.",
+     "B<sub>12</sub> does not act on the steps that make propionyl-CoA."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-11",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fatty acid would raise methylmalonic acid the most in person F?",
+   "stimulus": "special-fatty-acids-s3",
+   "options": [
+    "Octanoate, 8 carbons",
+    "Oleate, 18 carbons with a double bond",
+    "Palmitate, 16 carbons",
+    "Undecanoate, 11 carbons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for an odd number of carbons.",
+    "options": [
+     "An even chain gives acetyl-CoA.",
+     "Its double bond needs an isomerase, but the chain is even.",
+     "An even chain ends as acetyl-CoA, with nothing left over.",
+     "Right: an odd chain ends in propionyl-CoA, which leads to the blocked step."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-12",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps in order, from propionyl-CoA into the citric acid cycle.",
+   "options": [
+    "A carboxylase with biotin adds CO<sub>2</sub>, at a cost of 1 ATP",
+    "D-methylmalonyl-CoA forms",
+    "An epimerase turns the D form into the L form",
+    "A mutase with vitamin B<sub>12</sub> moves the CoA group to the next carbon",
+    "Succinyl-CoA enters the cycle"
+   ],
+   "why": {
+    "correct": "Three carbons become four, the shape is corrected, and then the chain is straightened into succinyl-CoA."
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-13",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which vitamin does propionyl-CoA carboxylase use?",
+   "options": [
+    "Biotin",
+    "Vitamin B<sub>12</sub>",
+    "Riboflavin",
+    "Niacin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Enzymes that add CO<sub>2</sub> with ATP usually use biotin.",
+    "options": [
+     "Right: it carries the activated CO<sub>2</sub>, as in pyruvate carboxylase.",
+     "That is the cofactor of the mutase, two steps later.",
+     "This makes FAD, used by the acyl-CoA dehydrogenases.",
+     "This makes NAD<sup>+</sup>, used by dehydrogenases."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-14",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A chain of 24 carbons is shortened to 8 carbons in a peroxisome. How many ATP are lost compared with the same cycles in a mitochondrion? Count only the first step of each cycle.",
+   "why": {
+    "correct": "$\\frac{24 - 8}{2} = 8$ cycles. In each, the electrons that would make FADH<sub>2</sub> go to O<sub>2</sub>. $8 \\times 1.5 = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          24,
+          8
+         ]
+        },
+        2
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        11,
+        1.5
+       ]
+      },
+      "why": "11 cycles would finish the chain. The peroxisome stops at 8 carbons, after 8 cycles."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        4
+       ]
+      },
+      "why": "Only the first step loses its electrons to O2. The NADH step is not part of this count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-15",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chain has one cis double bond that starts at carbon 11. How many full cycles run before the isomerase is needed?",
+   "why": {
+    "correct": "Each cycle lowers the position by 2. The isomerase acts when the double bond starts at carbon 3: $\\frac{11 - 3}{2} = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "After 5 cycles the double bond would start at carbon 1. The isomerase acts when it starts at carbon 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-16",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child cannot bring very-long-chain fatty acids into peroxisomes. What would you expect in the blood?",
+   "options": [
+    "More 8-carbon acylcarnitine",
+    "More fatty acids with 24 and 26 carbons",
+    "More methylmalonic acid",
+    "More glycerol, with fewer fatty acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This happens in X-linked adrenoleukodystrophy, where the peroxisomal transporter does not work.",
+    "options": [
+     "That fits a missing dehydrogenase for medium chains.",
+     "Right: mitochondria do not take these chains, so they pile up.",
+     "That fits a problem with the mutase or vitamin B<sub>12</sub>.",
+     "Fat cells release both, and this child has no problem there."
+    ]
+   }
+  },
+  {
+   "id": "bch-special-fatty-acids-17",
+   "unit": "lipid-metabolism",
+   "topic": "special-fatty-acids",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about burning oleate are right? Select all that apply.",
+   "options": [
+    "It gives one acetyl-CoA fewer than stearate",
+    "Its double bond is removed with NADPH",
+    "One of its cycles makes no FADH<sub>2</sub>",
+    "Its last piece is propionyl-CoA"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One double bond at an odd position needs the isomerase and costs one FADH<sub>2</sub>.",
+    "options": [
+     "Not right: both have 18 carbons and give 9.",
+     "Not right: the isomerase moves the double bond without a carrier.",
+     "Right: the double bond is already there, so the FAD step is skipped.",
+     "Not right: that happens in odd chains."
+    ]
+   }
+  }
+ ]
+}

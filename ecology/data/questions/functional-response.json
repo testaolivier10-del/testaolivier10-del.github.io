@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "functional-response-s1": {
+   "kind": "quantitative",
+   "title": "A mantis in a cage",
+   "text": "A mantis hunts flies in a cage for some hours at each of five densities. The numbers fit an attack rate <i>a</i> = 0.50 m² per hour and a handling time <i>h</i> = 0.20 hours per fly.",
+   "invented": true,
+   "table": {
+    "caption": "Flies eaten by one mantis (invented data for practice)",
+    "cols": [
+     "Flies per m²",
+     "Flies eaten per hour"
+    ],
+    "rows": [
+     [
+      "5",
+      "1.67"
+     ],
+     [
+      "10",
+      "2.50"
+     ],
+     [
+      "20",
+      "3.33"
+     ],
+     [
+      "40",
+      "4.00"
+     ],
+     [
+      "80",
+      "4.44"
+     ]
+    ]
+   }
+  },
+  "functional-response-s2": {
+   "kind": "quantitative",
+   "title": "Wolves and moose",
+   "text": "François Messier (1994) put together studies from many parts of North America. The number of moose killed per wolf in 100 days fits<br>$\\frac{3.36 N}{0.46 + N}$, where <i>N</i> is the number of moose per km².",
+   "source": "Curve from F. Messier (1994), Ecology 75, 478-488; table computed from it",
+   "table": {
+    "caption": "Values from the curve",
+    "cols": [
+     "Moose per km²",
+     "Killed per wolf in 100 days"
+    ],
+    "rows": [
+     [
+      "0.23",
+      "1.12"
+     ],
+     [
+      "0.46",
+      "1.68"
+     ],
+     [
+      "1.00",
+      "2.30"
+     ],
+     [
+      "2.00",
+      "2.73"
+     ]
+    ]
+   }
+  },
+  "functional-response-s3": {
+   "kind": "quantitative",
+   "title": "Jays and hidden acorns",
+   "text": "Acorns are buried in leaf litter in test patches of equal size. One jay searches each patch for an hour.",
+   "invented": true,
+   "table": {
+    "caption": "Acorns found by a jay (invented data for practice)",
+    "cols": [
+     "Acorns in the patch",
+     "Acorns found"
+    ],
+    "rows": [
+     [
+      "10",
+      "1"
+     ],
+     [
+      "20",
+      "4"
+     ],
+     [
+      "40",
+      "14"
+     ],
+     [
+      "80",
+      "24"
+     ],
+     [
+      "160",
+      "28"
+     ]
+    ]
+   }
+  },
+  "functional-response-s4": {
+   "kind": "quantitative",
+   "title": "Warblers and budworms",
+   "text": "Caterpillars of the spruce budworm feed on conifers. In some years they are so many that they strip whole forests. The table shows three stages of an invented outbreak.",
+   "invented": true,
+   "table": {
+    "caption": "Warblers in an outbreak (invented data for practice)",
+    "cols": [
+     "Caterpillars per hectare",
+     "Eaten per warbler per day",
+     "Warblers per hectare"
+    ],
+    "rows": [
+     [
+      "10,000",
+      "60",
+      "2"
+     ],
+     [
+      "100,000",
+      "200",
+      "5"
+     ],
+     [
+      "1,000,000",
+      "240",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-functional-response-1",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which kind of functional response is this?",
+   "stimulus": "functional-response-s1",
+   "options": [
+    "Type I, since more flies mean more eaten at each step",
+    "Type II, since the gains get smaller from the start",
+    "Type III, since the curve levels off at high density",
+    "No response, since the mantis stays the same animal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the steps. In Type II the rise per added fly is steepest at the lowest density.",
+    "options": [
+     "In Type I the line is straight. Here each doubling adds less.",
+     "Right: +0.83, +0.83, +0.67 and +0.44, although the density doubles each time.",
+     "Type III levels off too, but it starts slowly and then speeds up.",
+     "The response is the change in what one animal eats."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-2",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest number of flies that this mantis could eat per hour, however many there are?",
+   "stimulus": "functional-response-s1",
+   "why": {
+    "correct": "With endless flies there is no search time. Each fly takes 0.20 hours, so the limit is $\\frac{1}{h} = \\frac{1}{0.20} = 5$ flies per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "flies per hour",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.44,
+      "why": "That is the value at 80 flies per m². The limit is a little higher."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the attack rate divided by the handling time. The limit depends on <i>h</i> alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-3",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of flies eaten per hour at 30 flies per m². Then give the number.",
+   "stimulus": "functional-response-s1",
+   "why": {
+    "correct": "$\\frac{aN}{1 + ahN} = \\frac{0.50 \\times 30}{1 + 0.50 \\times 0.20 \\times 30} = \\frac{15}{4} = 3.75$ flies per hour."
+   },
+   "setup": {
+    "answer": "0.50 * 30 / (1 + 0.50 * 0.20 * 30)",
+    "mistakes": [
+     {
+      "expr": "0.50 * 30",
+      "why": "That is a mantis that needs no time to eat. Divide by 1 + <i>ahN</i>."
+     },
+     {
+      "expr": "0.50 * 30 / (0.50 * 0.20 * 30)",
+      "why": "The 1 in the denominator is missing."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "typeII",
+      "args": [
+       0.5,
+       0.2,
+       30
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "eco-functional-response-4",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of each hour does the mantis spend handling flies at a density of 20 per m²?",
+   "stimulus": "functional-response-s1",
+   "why": {
+    "correct": "It eats 3.33 flies, and each takes 0.20 hours: $3.33 \\times 0.20 = 0.67$ hours, or 67% of the time. Just 33% is left for searching."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        3.33,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the time for one fly as a percent of an hour. It eats 3.33 flies."
+     },
+     {
+      "value": 33,
+      "why": "That is the time left for searching."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-5",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An area of 1,000 km² has 1.00 moose per km² and 30 wolves. How many moose do the wolves kill in 100 days?",
+   "stimulus": "functional-response-s2",
+   "why": {
+    "correct": "Each wolf kills $\\frac{3.36 \\times 1.00}{0.46 + 1.00} = 2.30$ moose. Thirty wolves kill $30 \\times 2.30 = 69$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "div",
+       "args": [
+        3.36,
+        1.46
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "moose",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        3.36
+       ]
+      },
+      "why": "That is the most that 30 wolves could kill with moose everywhere."
+     },
+     {
+      "value": 2.3,
+      "why": "That is the kill of one wolf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-6",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the number 0.46 mean?",
+   "stimulus": "functional-response-s2",
+   "options": [
+    "The share of the moose that wolves kill",
+    "The density below which wolves stop hunting moose",
+    "The largest number of moose that one wolf can kill",
+    "The density at which a wolf kills at half its limit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some classes write this half-saturation form instead of the one with <i>a</i> and <i>h</i>. The curve is the same: 0.46 stands for 1/(<i>ah</i>).",
+    "options": [
+     "A share has no unit. This number is in moose per km².",
+     "The curve goes down to zero without a gap.",
+     "That is 3.36 in 100 days.",
+     "Right: at 0.46 moose per km² it kills 1.68, half of 3.36."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-7",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the number of wolves stays the same and moose go from 1.00 to 2.00 per km². What happens to the chance that a given moose is killed? Give the new chance divided by the old one.",
+   "stimulus": "functional-response-s2",
+   "why": {
+    "correct": "The kill per moose is proportional to $\\frac{2.73}{2.00} = 1.37$ and before to $\\frac{2.30}{1.00} = 2.30$. The ratio is $\\frac{1.37}{2.30} = 0.59$. Each moose is safer in the larger crowd."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2.732,
+        2
+       ]
+      },
+      2.301
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.732,
+        2.301
+       ]
+      },
+      "why": "That is the change in kills per wolf. Divide by the number of moose, which doubled."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-8",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the acorns does the jay find in a patch with 40?",
+   "stimulus": "functional-response-s3",
+   "why": {
+    "correct": "$\\frac{14}{40} = 0.35$, or 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the number found, not the percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-9",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What shows that this is a Type III functional response?",
+   "stimulus": "functional-response-s3",
+   "options": [
+    "The share found rises first and then falls",
+    "The number found is highest in the patch with the most acorns",
+    "The number found levels off near 28 acorns",
+    "The jay finds some acorns in each patch"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Turn the counts into shares. That separates Type II from Type III at a glance.",
+    "options": [
+     "Right: 10%, 20%, 35%, 30% and 18%. In Type II the share falls from the start.",
+     "That is true of all three types.",
+     "Type II levels off as well.",
+     "This says nothing about the shape."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-10",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely reason for the slow start at low density?",
+   "stimulus": "functional-response-s3",
+   "options": [
+    "Acorns take longer to open when they are rare",
+    "The jay is full after one acorn",
+    "With few finds, the jay gets no practice",
+    "Buried acorns move to other patches"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good hiding places for the first few prey, or turning to other food, give the same shape.",
+    "options": [
+     "The time to open an acorn does not depend on how many others there are.",
+     "In richer patches it takes 28.",
+     "Right: it learns where and how to look just where acorns are common.",
+     "Acorns stay where they are."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-11",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At which densities could such a predator help to hold a prey population steady?",
+   "stimulus": "functional-response-s3",
+   "options": [
+    "At high densities, where it eats the most prey",
+    "At low densities, where the share eaten rises",
+    "At any density, since it eats prey at each one of them",
+    "At no density, since one predator has a small appetite"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A Type II predator does the opposite: the fewer prey there are, the larger the share it takes.",
+    "options": [
+     "There the share eaten falls as prey increase, so the prey get away.",
+     "Right: more prey means a higher risk for each one. That is density dependence.",
+     "Eating is not enough. The share has to rise with density.",
+     "The same holds for many predators together."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-12",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the caterpillars do the warblers eat per day at 10,000 per hectare?",
+   "stimulus": "functional-response-s4",
+   "why": {
+    "correct": "$60 \\times 2 = 120$ caterpillars, and $\\frac{120}{10{,}000} = 1.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        2
+       ]
+      },
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the share taken by one warbler. There are two."
+     },
+     {
+      "value": 120,
+      "why": "That is the number eaten. Divide by 10,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-13",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which column shows the numerical response?",
+   "stimulus": "functional-response-s4",
+   "options": [
+    "Caterpillars per hectare",
+    "Eaten per warbler per day",
+    "No column, since the table has no time in it",
+    "Warblers per hectare"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Functional: each predator eats more. Numerical: there are more predators. Multiply the two for the total.",
+    "options": [
+     "That is prey density, the cause and not the response.",
+     "That is the functional response, the change in one bird.",
+     "Prey density can take the place of time here.",
+     "Right: there are more birds where food is richer."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-14",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 10,000 to 1,000,000 caterpillars, the birds eat 12 times as many. Why does the outbreak go on?",
+   "stimulus": "functional-response-s4",
+   "options": [
+    "The birds leave because there are too many caterpillars",
+    "Birds eat other insects during an outbreak",
+    "The share of the caterpillars that is eaten fell",
+    "The caterpillars learn to avoid the birds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both responses level off. Once the prey pass that point, their growth outruns the predators.",
+    "options": [
+     "Their number goes up from 2 to 6.",
+     "The table counts just the caterpillars eaten, and these go up.",
+     "Right: the caterpillars rose 100 times, so it went from 1.2% to 0.14% per day.",
+     "Nothing in the table shows this."
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-15",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a wood, birds can eat at most 45,000 cicadas in the weeks when adults are out. If 1,500,000 come up, what percent escapes the birds?",
+   "why": {
+    "correct": "The birds eat at most $\\frac{45{,}000}{1{,}500{,}000} = 3\\%$, so 97% escape. If just 50,000 came up, 90% could be eaten."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          45000,
+          1500000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the share eaten. The question asks who escapes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-functional-response-16",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hedgehogs eat beetles and slugs. In dry years they eat beetles almost only, although some slugs are around. In wet years slugs are common, and most of the food is slugs. Complete the statement.",
+   "why": {
+    "correct": "Rare food is ignored, and common food gets more than its share of attention."
+   },
+   "specific": {
+    "frame": "This is ___. For slugs it gives a functional response of ___. At low density, the risk for each slug ___ as slugs become more common.",
+    "slots": {
+     "a": {
+      "label": "Behavior",
+      "options": [
+       "prey switching",
+       "predator satiation",
+       "a numerical response"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is escape through numbers. Here the predator changes its food.",
+       "2": "The number of hedgehogs is not mentioned."
+      }
+     },
+     "b": {
+      "label": "Type",
+      "options": [
+       "Type III",
+       "Type II",
+       "Type I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In Type II, slugs would be eaten at a high share even when they are rare.",
+       "2": "In Type I the share eaten would be steady."
+      }
+     },
+     "c": {
+      "label": "Risk",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It falls at high density, when the hedgehogs are full."
+      }
+     }
+    },
+    "model": "This is prey switching. For slugs it gives a functional response of Type III. At low density, the risk for each slug rises as slugs become more common."
+   }
+  },
+  {
+   "id": "eco-functional-response-17",
+   "unit": "predation-herbivory",
+   "topic": "functional-response",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would raise the top rate at which one predator can eat? Select all that apply.",
+   "options": [
+    "Prey become easier to find",
+    "There are twice as many prey",
+    "Each prey takes half as long to kill and eat",
+    "More predators arrive"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The attack rate shapes the start of the curve. The handling time sets its ceiling.",
+    "options": [
+     "That raises <i>a</i>. The curve climbs faster but ends at the same height.",
+     "This moves the predator along the same curve.",
+     "Right: the top rate is 1/<i>h</i>, so half the handling time means twice the rate.",
+     "That is a numerical response. One predator eats no faster."
+    ]
+   }
+  }
+ ]
+}

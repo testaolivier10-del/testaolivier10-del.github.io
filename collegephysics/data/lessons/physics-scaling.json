@@ -1,0 +1,71 @@
+{
+ "topic": "physics-scaling",
+ "hook": "A mouse can fall from a tall shelf and run off. A horse that fell from the same shelf would be badly hurt. Both are made of the same stuff. What differs is how area and volume grow with size.",
+ "prereq": [
+  {
+   "q": "How many square millimeters are in 1 cm<sup>2</sup>?",
+   "options": [
+    "100",
+    "10",
+    "1000"
+   ],
+   "correct": 0,
+   "why": "1 cm is 10 mm along each side, and 10 × 10 = 100.",
+   "review": "physics-units-estimates"
+  },
+  {
+   "q": "Which pair differs by two orders of magnitude?",
+   "options": [
+    "3 m and 300 m",
+    "3 m and 30 m",
+    "3 m and 6 m"
+   ],
+   "correct": 0,
+   "why": "Two orders of magnitude is a factor of 10<sup>2</sup> = 100.",
+   "review": "physics-units-estimates"
+  }
+ ],
+ "figure": {
+  "figure": "scaling-three-cubes",
+  "caption": "The volume runs ahead of the area as the cube grows."
+ },
+ "chain": [
+  {
+   "cause": "Every length is multiplied by the same number <i>s</i>",
+   "effect": "areas are multiplied by <i>s</i><sup>2</sup>"
+  },
+  {
+   "cause": "A volume has three lengths in it",
+   "effect": "volumes and masses are multiplied by <i>s</i><sup>3</sup>"
+  },
+  {
+   "cause": "Volume grows faster than surface",
+   "effect": "each bit of the inside has less surface"
+  },
+  {
+   "cause": "Surface limits heat, oxygen and food",
+   "effect": "large bodies need lungs, blood vessels and thick legs"
+  }
+ ],
+ "ideas": [
+  "Work with ratios: new over old. Constants such as π and ½ cancel.",
+  "<i>y</i> ∝ <i>x</i><sup><i>n</i></sup> means: multiply <i>x</i> by <i>s</i>, and <i>y</i> is multiplied by <i>s</i><sup><i>n</i></sup>.",
+  "Length to volume: cube. Volume back to length: cube root.",
+  "To test a rule against data, compare ratios of values, not differences."
+ ],
+ "misconception": {
+  "wrong": "A ball with twice the diameter has twice the volume.",
+  "right": "It has 2<sup>3</sup> = 8 times the volume and 2<sup>2</sup> = 4 times the surface."
+ },
+ "check": [
+  "cph-physics-scaling-2",
+  "cph-physics-scaling-3",
+  "cph-physics-scaling-4",
+  "cph-physics-scaling-5",
+  "cph-physics-scaling-6",
+  "cph-physics-scaling-12",
+  "cph-physics-scaling-15",
+  "cph-physics-scaling-17"
+ ],
+ "summary": "Many physics questions need just a ratio. If <i>y</i> goes as <i>x</i> to some exponent, raise the scale factor to that exponent. Areas grow with the square of length and volumes with the cube, so surface per volume falls as things get larger. Inverse relations work the same way with the factor on the bottom."
+}

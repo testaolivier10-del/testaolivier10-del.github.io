@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "enzyme-basics-s1": {
+   "kind": "quantitative",
+   "title": "An enzyme that stops working",
+   "text": "Enzyme P was mixed with EDTA, a small molecule that grips metal ions, and then dialyzed to wash the EDTA and its metal away. Metal ions were added back to separate samples, each at the same concentration.",
+   "invented": true,
+   "table": {
+    "caption": "Activity of enzyme P (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Activity (units/mg)"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "120"
+     ],
+     [
+      "After EDTA and dialysis",
+      "3"
+     ],
+     [
+      "Then zinc added",
+      "108"
+     ],
+     [
+      "Then magnesium added",
+      "4"
+     ],
+     [
+      "Then calcium added",
+      "3"
+     ]
+    ]
+   }
+  },
+  "enzyme-basics-s2": {
+   "kind": "quantitative",
+   "title": "Counting zinc",
+   "text": "A pure enzyme has one chain of 40,000 g/mol. A sample was tested for protein and for zinc.",
+   "invented": true,
+   "table": {
+    "caption": "A pure sample of the enzyme (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Protein",
+      "2.4 mg/mL"
+     ],
+     [
+      "Zinc",
+      "57 μM"
+     ],
+     [
+      "<i>K</i><sub>d</sub> of the zinc site",
+      "2.0 nM"
+     ]
+    ]
+   }
+  },
+  "enzyme-basics-s3": {
+   "kind": "quantitative",
+   "title": "Four versions of one substrate",
+   "text": "An enzyme breaks an ester bond in its natural substrate, S. Chemists made three relatives of S and measured how well each binds and whether it reacts.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of S and three relatives (invented data for practice)",
+    "cols": [
+     "Compound",
+     "What is different",
+     "<i>K</i><sub>d</sub> (μM)",
+     "Reacts?"
+    ],
+    "rows": [
+     [
+      "S",
+      "Nothing",
+      "20",
+      "Yes"
+     ],
+     [
+      "1",
+      "Mirror image of S",
+      "900",
+      "No"
+     ],
+     [
+      "2",
+      "An OH group replaced by H",
+      "640",
+      "Slowly"
+     ],
+     [
+      "3",
+      "A CH<sub>3</sub> group added near the ester bond",
+      "Above 5000",
+      "No"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-enzyme-basics-1",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an active site?",
+   "options": [
+    "The whole outer surface of an enzyme",
+    "The stretch of 10 to 20 neighboring residues at the start of the chain",
+    "The pocket where the substrate binds and reacts",
+    "The place where the ribosome attached the first amino acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Binding and reaction happen in the same small pocket.",
+    "options": [
+     "The active site is a small part of the enzyme. Most of the surface touches water.",
+     "Its side chains usually come from places far apart in the sequence.",
+     "Right: a small pocket or groove that holds the substrate next to the reacting groups.",
+     "That is the N-terminus. It has no fixed link to where substrates bind."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-2",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between an apoenzyme and a holoenzyme?",
+   "options": [
+    "The holoenzyme has its cofactor and the apoenzyme lacks it",
+    "The holoenzyme has bound substrate and the apoenzyme is empty",
+    "The holoenzyme is unfolded and the apoenzyme is folded",
+    "The holoenzyme has several subunits and the apoenzyme has one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Apoenzyme + cofactor = holoenzyme.",
+    "options": [
+     "Right: \"holo\" means whole.",
+     "An enzyme with bound substrate is the enzyme-substrate complex. These two words are about the cofactor.",
+     "Both can be folded. They differ by the cofactor.",
+     "The number of subunits is the quaternary structure, a separate matter."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-3",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the first three rows show?",
+   "stimulus": "enzyme-basics-s1",
+   "options": [
+    "EDTA unfolded the enzyme for good",
+    "Enzyme P needs a bound metal ion as a cofactor",
+    "Zinc is the substrate of enzyme P",
+    "EDTA fills the active site in place of the substrate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove it and activity goes. Put it back and activity returns. That is the test for a cofactor.",
+    "options": [
+     "Then adding zinc back could not restore 108 of the 120 units.",
+     "Right: taking the metal away stops the enzyme and putting zinc back restores it.",
+     "A substrate is used up and turned into product. Here zinc lets the enzyme work.",
+     "EDTA was washed out by dialysis, and the enzyme was still inactive afterwards."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-4",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the untreated activity did zinc restore?",
+   "stimulus": "enzyme-basics-s1",
+   "why": {
+    "correct": "$\\frac{108}{120} = 90\\%$. The missing 10% may be enzyme that was damaged on the way, or that did not regain its zinc."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      108,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        105,
+        120
+       ]
+      },
+      "why": "That is the gain over the treated sample. The question compares the restored activity with the untreated one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-5",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the protein in the second row called?",
+   "stimulus": "enzyme-basics-s1",
+   "options": [
+    "A holoenzyme",
+    "A coenzyme",
+    "An enzyme-substrate complex",
+    "An apoenzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Apo\" means away: the cofactor is away.",
+    "options": [
+     "That is the enzyme with its cofactor in place.",
+     "A coenzyme is a small organic molecule, a helper of the enzyme.",
+     "No substrate is bound here. What is missing is a metal ion.",
+     "Right: the protein is there, and its cofactor has been removed."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-6",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which prediction fits the magnesium row best?",
+   "stimulus": "enzyme-basics-s1",
+   "options": [
+    "The metal site suits zinc and does not make a working enzyme with magnesium",
+    "Magnesium would restore the activity if the zinc were left in as well",
+    "Any metal ion with a charge of +2 can take the place of zinc",
+    "Magnesium destroyed the enzyme that EDTA had left behind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Size, charge and preferred partners all matter. Two ions with the same charge are not interchangeable.",
+    "options": [
+     "Right: at the same concentration, magnesium gives back almost nothing.",
+     "The zinc would do that by itself, so the result would say nothing about magnesium.",
+     "Magnesium and calcium are both +2, and neither one works.",
+     "The value of 4 is about the same as before the magnesium was added."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-7",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the enzyme concentration, in μM? (1 mg/mL is 1 g/L.)",
+   "stimulus": "enzyme-basics-s2",
+   "why": {
+    "correct": "$\\frac{2.4}{40000} = 6.0 \\times 10^{-5}$ M, which is 60 μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        2.4,
+        40000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000,
+        2.4
+       ]
+      },
+      "why": "That is upside down. Divide g/L by g/mol to get mol/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-8",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many zinc ions are there for each enzyme chain?",
+   "stimulus": "enzyme-basics-s2",
+   "why": {
+    "correct": "$\\frac{57}{60} = 0.95$, close to one zinc for each chain."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      57,
+      60
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        57
+       ]
+      },
+      "why": "That is chains for each zinc. Put the zinc on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-9",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of that ratio?",
+   "stimulus": "enzyme-basics-s2",
+   "options": [
+    "Each zinc ion is shared by two chains",
+    "Zinc is bound loosely across the surface",
+    "Each chain has one zinc site, and about 5% are empty",
+    "Zinc is not needed, because the ratio is below 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ratios near a whole number point to specific sites.",
+    "options": [
+     "Sharing would give about 0.5.",
+     "Loose binding would not settle close to a whole number.",
+     "Right: 0.95 is close to 1, and a small share of apoenzyme is common after purification.",
+     "Need is tested by activity. The ratio tells you how many sites are filled."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-10",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sample is diluted into a buffer that holds free zinc at 18 nM. What percent of the zinc sites are filled?",
+   "stimulus": "enzyme-basics-s2",
+   "why": {
+    "correct": "$\\frac{18}{18 + 2.0} = 0.90$, so 90% are filled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        18,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          18
+         ]
+        }
+       ]
+      },
+      "why": "That divides the two numbers. Use the binding equation: [L]/([L] + Kd)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-11",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more weakly does compound 2 bind than S?",
+   "stimulus": "enzyme-basics-s3",
+   "why": {
+    "correct": "$\\frac{640}{20} = 32$ times. A larger <i>K</i><sub>d</sub> means weaker binding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      640,
+      20
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 620,
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-12",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compound 1 has the same groups as S. Why does it bind so much worse?",
+   "stimulus": "enzyme-basics-s3",
+   "options": [
+    "Mirror images differ in charge, so it is pushed away",
+    "Its groups cannot all reach their partners in the pocket at once",
+    "Mirror images are larger, so the pocket is too small for it",
+    "The enzyme turns it into S before it can bind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pocket is made of L-amino acids, so it has a handedness too. A right-hand glove does not fit a left hand.",
+    "options": [
+     "Mirror images have the same charges and the same groups.",
+     "Right: turn it to match some contacts and the others point the wrong way.",
+     "The two have the same size.",
+     "Changing one mirror image into the other means breaking covalent bonds, and it would have to bind first."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-13",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does compound 3 suggest about the pocket?",
+   "stimulus": "enzyme-basics-s3",
+   "options": [
+    "The pocket is lined with positive charges there",
+    "The pocket opens to water near the ester bond",
+    "The ester bond of S lies outside the pocket",
+    "The pocket fits closely around the ester bond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A tight fit near the reacting bond is why enzymes are so choosy.",
+    "options": [
+     "A CH<sub>3</sub> group has no charge, so this says nothing about charge.",
+     "Then there would be room for an extra group.",
+     "The bond that reacts sits at the center of the active site.",
+     "Right: even one extra CH<sub>3</sub> group nearly abolishes binding."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-14",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the enzyme class from the reaction.",
+   "why": {
+    "correct": "Ask what changes: a group moves, water splits a bond, or electrons move."
+   },
+   "specific": {
+    "frame": "An enzyme that moves a phosphate group from ATP to a sugar is a ___. One that uses water to split a peptide bond is a ___. One that moves electrons from one molecule to another is an ___.",
+    "slots": {
+     "a": {
+      "label": "Moves a group",
+      "options": [
+       "transferase",
+       "hydrolase",
+       "ligase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A hydrolase uses water to split a bond. Here the phosphate goes to a sugar.",
+       "2": "A ligase joins two molecules and pays with ATP. Here one group changes places."
+      }
+     },
+     "b": {
+      "label": "Splits with water",
+      "options": [
+       "hydrolase",
+       "lyase",
+       "isomerase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A lyase breaks bonds without water, and leaves a double bond or a ring.",
+       "2": "An isomerase rearranges one molecule. Here one molecule becomes two."
+      }
+     },
+     "c": {
+      "label": "Moves electrons",
+      "options": [
+       "oxidoreductase",
+       "transferase",
+       "translocase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Transferases move groups of atoms. Electron transfer has its own class.",
+       "2": "A translocase moves something across a membrane."
+      }
+     }
+    },
+    "model": "An enzyme that moves a phosphate group is a transferase, one that splits bonds with water is a hydrolase, and one that moves electrons is an oxidoreductase."
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-15",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enzyme splits a C–C bond. No water is used, and one product has a new double bond. Which class is it?",
+   "options": [
+    "Lyase",
+    "Hydrolase",
+    "Ligase",
+    "Isomerase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Class names describe the reaction, not the shape of the protein.",
+    "options": [
+     "Right: lyases break bonds without water or electron transfer, often leaving a double bond.",
+     "A hydrolase adds water across the bond that it breaks.",
+     "Ligases join molecules, using the energy of ATP.",
+     "An isomerase turns one molecule into one rearranged molecule."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-16",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The active site of an enzyme is formed by residues 41, 133 and 268. How can they act together?",
+   "options": [
+    "Peptide bonds link the three residues directly",
+    "The chain is cut, and the three pieces join",
+    "Folding brings them close together in space",
+    "Each one works in a different copy of the enzyme"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is also why unfolding an enzyme stops it. The residues are all still there, but the pocket is gone.",
+    "options": [
+     "Peptide bonds join neighbors in the sequence, such as 41 and 42.",
+     "The chain stays whole. Cutting it is not needed.",
+     "Right: tertiary structure puts distant parts of the chain side by side.",
+     "They act on the same substrate at the same time, in one pocket."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-17",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell extract is active. It is split by dialysis into large molecules (inside the bag) and small ones (outside). Neither part works alone, and mixing them restores activity. The outside part still helps after boiling. What is in the outside part?",
+   "options": [
+    "A second enzyme that the first one needs",
+    "A small, heat-stable cofactor",
+    "A piece of the enzyme that broke off",
+    "The product of the reaction"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small and heat-stable points to a metal ion or a coenzyme.",
+    "options": [
+     "Enzymes are too large to pass through the bag, and most are ruined by boiling.",
+     "Right: it passes through the bag, survives boiling and is needed for activity.",
+     "A piece of a protein would seldom refold and work after boiling.",
+     "Products do not switch an enzyme on as a missing part would. The mix needs something to start with."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-18",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about cofactors are right? Select all that apply.",
+   "options": [
+    "Each enzyme needs one to work",
+    "A coenzyme is one kind of cofactor",
+    "A cofactor is used up in place of the substrate",
+    "Cofactors are short proteins"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Cofactor is the wide word. Coenzyme and metal ion are the two kinds.",
+    "options": [
+     "Not right: many enzymes need nothing but their own side chains.",
+     "Right: coenzymes are the small organic cofactors. Metal ions are the other kind.",
+     "Not right: it is part of the working enzyme and is restored for the next round.",
+     "Not right: they are metal ions or small organic molecules."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-basics-19",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-basics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding is the best evidence for induced fit?",
+   "options": [
+    "The enzyme binds S more tightly than the mirror image of S",
+    "The enzyme works faster when more S is added",
+    "The enzyme has the same structure with and without S",
+    "Two domains close around S in the crystal with S bound"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Induced fit is about a change of shape, so you need two structures to compare.",
+    "options": [
+     "That shows a selective pocket. A rigid pocket would do it too.",
+     "Any enzyme does this until its sites are full.",
+     "That would speak against induced fit.",
+     "Right: the shape changes when the substrate binds."
+    ]
+   }
+  }
+ ]
+}

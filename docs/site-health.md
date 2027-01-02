@@ -85,6 +85,15 @@ After the 2026-11-14 check (Google still about 9 impressions a day, and a search
 - New courses and the sitemap. A new course goes live for students as usual, but its folder goes in
   `scripts/sitemap-hold.json` at launch so `build-sitemap.mjs` leaves it out until its pages have real depth;
   then remove it from the list. Courses live before 2026-11-14 are not held.
+  Lifted for Biochemistry, Microbiology and Cell and Molecular Biology on 2026-12-28, on the owner's word ("add them"),
+  two days after launch: 498 URLs, taking the sitemap from 2118 to 2616. Each has 8 tools, a full question bank and
+  77-99 topics, so the pages have the depth the rule asks for. Genetics stays held. Watch the indexed count in Search
+  Console: if it falls again, these are the folders to put back.
+  A rebuild wanted to bump the lastmod of 1059 notes pages at the same time, because #314 changed one link target
+  and one label word in their readable text. That is not a content update, so their real dates were kept and only the
+  stored hash moved on; the 16 course homes, which gained an All topics list, did bump. If a shared change touches
+  every page's text again, check the diff before letting the dates move: false freshness on a thousand pages is the
+  signal this site can least afford.
 - Not done (owner): rewriting single pages to beat the pages ranking above them, because it would make those
   pages differ from the rest of their course.
 

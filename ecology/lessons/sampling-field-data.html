@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadrats, transects and random sampling — Ecology | LevlPrep</title>
+<meta name="description" content="Quadrats have a known area, transects follow a gradient, and spots are chosen by chance, at regular steps, or by chance within zones.">
+<link rel="canonical" href="https://levlprep.com/ecology/lessons/sampling-field-data.html">
+<meta property="og:title" content="Quadrats, transects and random sampling — Ecology | LevlPrep">
+<meta property="og:description" content="Quadrats have a known area, transects follow a gradient, and spots are chosen by chance, at regular steps, or by chance within zones.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/lessons/sampling-field-data.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/lessons/sampling-field-data.html#lesson",
+      "name": "Quadrats, transects and random sampling",
+      "url": "https://levlprep.com/ecology/lessons/sampling-field-data.html",
+      "description": "Quadrats have a known area, transects follow a gradient, and spots are chosen by chance, at regular steps, or by chance within zones.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "quadrat"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "transect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "random sampling"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "systematic sampling"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "stratified sampling"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sampling bias"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "percent cover"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "detection probability"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ecology and how ecologists work",
+          "item": "https://levlprep.com/ecology/chapters/ecology-science.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Quadrats, transects and random sampling",
+          "item": "https://levlprep.com/ecology/lessons/sampling-field-data.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="sampling-field-data" data-unit="ecology-science">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="ecology">
+<section class="band short r3-lband" aria-label="Ecology: Learn"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/ecology-science.html">Ecology and how ecologists work</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Quadrats, transects and random sampling</span></nav>
+<p class="issue">Ecology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="ecology">
+<button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail eco-nav-ref" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="eco-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 115 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#ecology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Ecology and how ecologists work</span><span class="tb-toc-count" data-toc-ch="ecology-science">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/what-ecology-is.html" data-toc-t="what-ecology-is"><span class="tb-toc-tick"></span>What ecology is</a><a class="tb-toc-topic" href="../lessons/experiments-ecology.html" data-toc-t="experiments-ecology"><span class="tb-toc-tick"></span>Experiments and natural experiments</a><a class="tb-toc-topic on" href="../lessons/sampling-field-data.html" data-toc-t="sampling-field-data" aria-current="page"><span class="tb-toc-tick"></span>Quadrats, transects and random sampling</a><a class="tb-toc-topic" href="../lessons/ecology-statistics.html" data-toc-t="ecology-statistics"><span class="tb-toc-tick"></span>Data, variation and statistical tests</a><a class="tb-toc-topic" href="../lessons/ecological-models.html" data-toc-t="ecological-models"><span class="tb-toc-tick"></span>Models and systems thinking</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#climate-soils"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Climate and soils</span><span class="tb-toc-count" data-toc-ch="climate-soils">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#biomes-waters"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Biomes and aquatic systems</span><span class="tb-toc-count" data-toc-ch="biomes-waters">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coping-environment"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Living with heat, water and light</span><span class="tb-toc-count" data-toc-ch="coping-environment">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evolution-behavior"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Evolution and behavioral ecology</span><span class="tb-toc-count" data-toc-ch="evolution-behavior">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distribution-abundance"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Where organisms live and how many</span><span class="tb-toc-count" data-toc-ch="distribution-abundance">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#population-growth"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Population growth</span><span class="tb-toc-count" data-toc-ch="population-growth">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#life-tables-histories"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Life tables and life histories</span><span class="tb-toc-count" data-toc-ch="life-tables-histories">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#populations-space-risk"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Populations in space, at risk and in use</span><span class="tb-toc-count" data-toc-ch="populations-space-risk">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#competition-species"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Competition between species</span><span class="tb-toc-count" data-toc-ch="competition-species">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#predation-herbivory"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Predation and herbivory</span><span class="tb-toc-count" data-toc-ch="predation-herbivory">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#parasites-mutualists"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Parasites, disease and mutualism</span><span class="tb-toc-count" data-toc-ch="parasites-mutualists">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#community-diversity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Communities and species diversity</span><span class="tb-toc-count" data-toc-ch="community-diversity">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#food-webs-energy"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Food webs and energy flow</span><span class="tb-toc-count" data-toc-ch="food-webs-energy">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#disturbance-succession"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Disturbance and succession</span><span class="tb-toc-count" data-toc-ch="disturbance-succession">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#biogeography-landscapes"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Biogeography and landscape ecology</span><span class="tb-toc-count" data-toc-ch="biogeography-landscapes">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nutrient-cycles"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nutrient cycles</span><span class="tb-toc-count" data-toc-ch="nutrient-cycles">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#global-change"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Global change</span><span class="tb-toc-count" data-toc-ch="global-change">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#conservation-ecology"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Conservation and restoration</span><span class="tb-toc-count" data-toc-ch="conservation-ecology">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="eco-ls cx-ls eco-stepped" data-course="ecology" data-next-title="Data, variation and statistical tests" data-next-unit="ecology-science" data-next-free="1">
+  <main id="main" class="eco-ls-main eco-lesson ls-main">
+  <header class="eco-ls-hero">
+    <div class="eyebrow">Chapter 1 · Topic 1.3</div>
+    <h1>Quadrats, transects and random sampling</h1>
+    <p class="lede">Ecologists count samples and scale up.</p>
+    <p class="eco-tags eco-nav-ref"><span class="eco-tag">Design a study</span><span class="eco-tag">Interpret data</span></p>
+  </header>
+  <aside class="eco-ls-rail eco-nav-ref" aria-label="Lesson parts">
+    <p class="eco-ls-k cx-ls-k">Chapter 1 · Ecology and how ecologists work</p>
+    <p class="eco-ls-links"><a href="../chapters/ecology-science.html">&larr; Back to the chapter</a><a href="../notes/sampling-field-data.html">Read the notes</a></p>
+    <div class="eco-ls-prog cx-ls-prog"><div class="eco-ls-track"><div class="eco-ls-fill"></div></div><span class="eco-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="eco-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="eco-ls-card">
+  <section class="eco-part eco-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="eco-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="eco-step-body eco-hook">How many daisies grow in a field the size of ten soccer pitches? Nobody counts them all. You count a few small squares well, and let arithmetic do the rest. The hard part is deciding where to put the squares.</div>
+  </section>
+  <section class="eco-part eco-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="eco-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="eco-step-body"><div class="eco-qs" data-set="prereq"><div class="eco-q" data-qid="sampling-field-data-pre-1"><p class="eco-q-stem"><span class="eco-q-n">1.</span> Why do researchers assign plots to treatments by tossing a coin?</p><ol class="eco-opts"><li>so that hidden differences do not line up with the treatment</li><li>so that every plot gets the same treatment</li><li>so that fewer plots are needed</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>Chance does not favor either group.</p><ul><li><b>Correct:</b> so that hidden differences do not line up with the treatment: </li><li>so that every plot gets the same treatment: </li><li>so that fewer plots are needed: </li></ul></details></div><div class="eco-q" data-qid="sampling-field-data-pre-2"><p class="eco-q-stem"><span class="eco-q-n">2.</span> You take 8 soil samples from one treated pond. How many replicates is that?</p><ol class="eco-opts"><li>1</li><li>8</li><li>4</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>The pond was treated once, so it is one replicate.</p><ul><li><b>Correct:</b> 1: </li><li>8: </li><li>4: </li></ul></details></div></div></div>
+  </section>
+  <section class="eco-part eco-step" id="figure" aria-labelledby="h-figure">
+    <p class="eco-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="eco-step-body"><figure class="eco-figure eco-lesson-fig"><div class="eco-figimg" data-fig="sampling-designs"><img src="../figures/sampling-designs.svg" alt="The same meadow three times, with plants in patches. Random: six quadrats at spots picked by chance. Systematic: six quadrats at regular distances. Stratified: the meadow is split into a wet and a dry zone with three quadrats at random in each." width="640" height="374" loading="lazy" decoding="async"></div><figcaption>One meadow, three plans. The plants are the same in each picture. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="eco-part eco-step" id="chain" aria-labelledby="h-chain">
+    <p class="eco-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="eco-step-body"><ol class="eco-chain"><li><span class="eco-cause">You cannot count everything</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">you count in a sample of known area</span></li><li><span class="eco-cause">Spots are picked by chance and not by eye</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">the sample stands for the whole site</span></li><li><span class="eco-cause">The count divided by the area sampled</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">gives a number per square meter</span></li><li><span class="eco-cause">That number times the whole area</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">gives an estimate of the total</span></li></ol></div>
+  </section>
+  <section class="eco-part eco-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="eco-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="eco-step-body"><ul class="eco-ideas"><li>Quadrats give numbers per area. Transects show change along a gradient.</li><li>A zero is data. Keep it.</li><li>Stratify when zones differ, and weight each zone by its area.</li><li>Bias pushes every estimate the same way. More samples do not cure it.</li><li>What you see is not all there is: some individuals are missed.</li></ul></div>
+  </section>
+  <section class="eco-part eco-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="eco-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="eco-step-body eco-misconception"><p class="eco-wrong"><b>The wrong idea:</b> To place a <span class="gl" tabindex="0" data-c="quadrat">quadrat</span> at random, close your eyes and throw it.</p><p class="eco-right"><b>What actually happens:</b> You still choose where to stand and which way to throw. Use random numbers as coordinates on a grid.</p></div>
+  </section>
+  <section class="eco-part eco-step" id="check" aria-labelledby="h-check">
+    <p class="eco-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="eco-step-body"><p class="eco-hint">Anything you miss goes into your review queue.</p><div class="eco-qs" data-set="check"><div class="eco-q" data-qid="eco-sampling-field-data-1"><p class="eco-q-stem"><span class="eco-q-n">1.</span> What is a quadrat used for?</p><ol class="eco-opts"><li>Marking animals so that they can be known again</li><li>Keeping animals out of a piece of ground</li><li>Counting organisms in a known area</li><li>Measuring the slope of a hillside</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>The frame matters because its area is known.</p><ul><li>Marking animals so that they can be known again: That is done with tags, bands or paint.</li><li>Keeping animals out of a piece of ground: That is a fence or a cage.</li><li><b>Correct:</b> Counting organisms in a known area: Right: a known area turns a count into a number per square meter.</li><li>Measuring the slope of a hillside: That takes a level and a tape.</li></ul></details></div><div class="eco-set"><section class="eco-stim" data-stim="sampling-field-data-s1" aria-labelledby="stim-sampling-field-data-s1"><p class="eco-stim-k">Data</p><h3 id="stim-sampling-field-data-s1">Cushion plants on a mountain pass</h3><div class="eco-stim-text">Eight quadrats, each 0.5 m by 0.5 m, are placed at spots picked with random numbers. The flat part of the pass has an area of 1,500 m².</div><div class="table-wrap" tabindex="0" role="region" aria-label="Cushion plants in eight quadrats (invented data for practice)"><table class="eco-data"><caption>Cushion plants in eight quadrats (invented data for practice)</caption><thead><tr><th scope="col">Quadrat</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row">Plants counted</th><td>3</td><td>0</td><td>5</td><td>2</td><td>7</td><td>1</td><td>4</td><td>2</td></tr></tbody></table></div><p class="eco-small eco-stim-src">Data made up for practice.</p></section><div class="eco-q" data-qid="eco-sampling-field-data-2"><p class="eco-q-stem"><span class="eco-q-n">2.</span> What is the average number of plants per quadrat?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p>The counts add to 24, and <math class="eco-m"><semantics><mrow><mfrac><mn>24</mn><mn>8</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{24}{8} = 3</annotation></semantics></math> plants per quadrat.</p><ul><li>Answer: 3</li></ul></details></div><div class="eco-q" data-qid="eco-sampling-field-data-3"><p class="eco-q-stem"><span class="eco-q-n">3.</span> How many plants is that per square meter?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p>One quadrat covers <math class="eco-m"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.5 \times 0.5 = 0.25</annotation></semantics></math> m². So <math class="eco-m"><semantics><mrow><mfrac><mn>3</mn><mn>0.25</mn></mfrac><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\frac{3}{0.25} = 12</annotation></semantics></math> plants per square meter.</p><ul><li>Answer: 12</li></ul></details></div><div class="eco-q" data-qid="eco-sampling-field-data-4"><p class="eco-q-stem"><span class="eco-q-n">4.</span> Write the setup for the estimated number of plants on the flat part of the pass, starting from the total count of 24 plants. Then give the number.</p><p class="eco-small">Type the setup, then the answer.</p><details class="eco-q-key"><summary>Show the answer</summary><p>The eight quadrats cover <math class="eco-m"><semantics><mrow><mn>8</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">8 \times 0.25 = 2</annotation></semantics></math> m² and hold 24 plants. So <math class="eco-m"><semantics><mrow><mfrac><mn>24</mn><mn>2</mn></mfrac><mo>×</mo><mn>1</mn><mo>,</mo><mn>500</mn><mo>=</mo><mn>18</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">\frac{24}{2} \times 1{,}500 = 18{,}000</annotation></semantics></math> plants.</p><ul><li>Setup: <math class="eco-m"><semantics><mrow><mfrac><mn>24</mn><mrow><mn>8</mn><mo>×</mo><mn>0.25</mn></mrow></mfrac><mo>×</mo><mn>1500</mn></mrow><annotation encoding="application/x-tex">\frac{24}{8 \times 0.25} \times 1500</annotation></semantics></math>; answer 18,000</li></ul></details></div></div><div class="eco-set"><section class="eco-stim" data-stim="sampling-field-data-s2" aria-labelledby="stim-sampling-field-data-s2"><p class="eco-stim-k">Data</p><h3 id="stim-sampling-field-data-s2">Snails around a pond</h3><div class="eco-stim-text">A pond has a narrow reed belt and a large area of open mud. Quadrats of 1 m² are placed by chance in each part.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Pond snails in two zones (invented data for practice)"><table class="eco-data"><caption>Pond snails in two zones (invented data for practice)</caption><thead><tr><th scope="col">Part</th><th scope="col">Area (m²)</th><th scope="col">Quadrats</th><th scope="col">Snails per m² (average)</th></tr></thead><tbody><tr><th scope="row">Reeds</th><td>200</td><td>5</td><td>15</td></tr><tr><th scope="row">Open mud</th><td>800</td><td>5</td><td>2</td></tr></tbody></table></div><p class="eco-small eco-stim-src">Data made up for practice.</p></section><div class="eco-q" data-qid="eco-sampling-field-data-6"><p class="eco-q-stem"><span class="eco-q-n">5.</span> Estimate the total number of snails in the pond.</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p>Reeds: <math class="eco-m"><semantics><mrow><mn>200</mn><mo>×</mo><mn>15</mn><mo>=</mo><mn>3</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">200 \times 15 = 3{,}000</annotation></semantics></math>. Mud: <math class="eco-m"><semantics><mrow><mn>800</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>600</mn></mrow><annotation encoding="application/x-tex">800 \times 2 = 1{,}600</annotation></semantics></math>. Together 4,600 snails.</p><ul><li>Answer: 4600</li></ul></details></div><div class="eco-q" data-qid="eco-sampling-field-data-7"><p class="eco-q-stem"><span class="eco-q-n">6.</span> What is the average number of snails per square meter over the whole pond?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p><math class="eco-m"><semantics><mrow><mfrac><mrow><mn>4</mn><mo>,</mo><mn>600</mn></mrow><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow></mfrac><mo>=</mo><mn>4.6</mn></mrow><annotation encoding="application/x-tex">\frac{4{,}600}{1{,}000} = 4.6</annotation></semantics></math> snails per square meter.</p><ul><li>Answer: 4.6</li></ul></details></div></div><div class="eco-q" data-qid="eco-sampling-field-data-14"><p class="eco-q-stem"><span class="eco-q-n">7.</span> You want to show how plants change from the top of a dune down to a wet hollow. Which method fits best?</p><ol class="eco-opts"><li>A transect from the top to the hollow</li><li>Ten frames placed by chance on the top</li><li>One large frame in the hollow</li><li>A count of the plants along the nearest road</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>Run the line along the gradient, the direction in which conditions change.</p><ul><li><b>Correct:</b> A transect from the top to the hollow: Right: a line along the change shows where each species begins and ends.</li><li>Ten frames placed by chance on the top: They would describe the top and tell you nothing about the change.</li><li>One large frame in the hollow: That describes one end of the change.</li><li>A count of the plants along the nearest road: The road may not run from dry to wet ground.</li></ul></details></div><div class="eco-q" data-qid="eco-sampling-field-data-17"><p class="eco-q-stem"><span class="eco-q-n">8.</span> Two teams estimate the number of anemones per square meter on the same rock shelf. The true value is 20. Team 1 gets 14, 15, 14 and 15. Team 2 gets 12, 27, 23 and 18. Complete the statement.</p><p class="eco-small">Fill in each blank.</p><details class="eco-q-key"><summary>Show the answer</summary><p>Precise means that repeats agree. Accurate means close to the truth. More of the same samples cure poor precision, never bias.</p><ul><li>A complete answer: Team 1 is more precise, but its results are biased low. Team 2 is on average close to the truth, with an average of 20.</li></ul></details></div></div></div>
+  </section>
+  <section class="eco-part eco-step" id="summary" aria-labelledby="h-summary">
+    <p class="eco-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="eco-step-body">Ecologists count samples and scale up. Quadrats have a known area, transects follow a gradient, and spots are chosen by chance, at regular steps, or by chance within zones. Watch for bias from choosing spots, from skipping zeros and from animals that go unseen.</div>
+  </section>
+  <section class="eco-part eco-step" id="next" aria-labelledby="h-next">
+    <p class="eco-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="eco-step-body"><nav class="eco-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="ecology-statistics.html">Data, variation and statistical tests &rarr;</a></p></nav></div>
+  </section>
+  <section class="eco-part eco-step" id="connections" aria-labelledby="h-connections">
+    <p class="eco-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="eco-step-body"><ul class="eco-links eco-nav-ref"><li><a href="ecology-statistics.html">Next: Data, variation and statistical tests (1.4)</a></li></ul></div>
+  </section>
+    <div class="eco-ls-actions eco-nav-ref"><button type="button" class="eco-ls-back">&larr; Previous</button><button type="button" class="eco-ls-go">Continue &rarr;</button><a class="eco-ls-go" hidden href="ecology-statistics.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.eco-ls'),p=s&&s.querySelectorAll('.eco-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.eco-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('ecology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="lesson:sampling-field-data">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="eco-page-data">{"topic":"sampling-field-data","unit":"ecology-science","free":true,"prereq":[{"id":"sampling-field-data-pre-1","type":"single","unit":"ecology-science","topic":"sampling-field-data","q":"Why do researchers assign plots to treatments by tossing a coin?","options":["so that hidden differences do not line up with the treatment","so that every plot gets the same treatment","so that fewer plots are needed"],"correct":0,"why":{"correct":"Chance does not favor either group.","options":["","",""]},"reviewHref":"../notes/experiments-ecology.html","reviewTitle":"Experiments and natural experiments"},{"id":"sampling-field-data-pre-2","type":"single","unit":"ecology-science","topic":"sampling-field-data","q":"You take 8 soil samples from one treated pond. How many replicates is that?","options":["1","8","4"],"correct":0,"why":{"correct":"The pond was treated once, so it is one replicate.","options":["","",""]},"reviewHref":"../notes/experiments-ecology.html","reviewTitle":"Experiments and natural experiments"}],"check":[{"id":"eco-sampling-field-data-1","type":"single","unit":"ecology-science","topic":"sampling-field-data","practice":"1","level":"recall","diff":1,"q":"What is a quadrat used for?","options":["Marking animals so that they can be known again","Keeping animals out of a piece of ground","Counting organisms in a known area","Measuring the slope of a hillside"],"correct":2,"why":{"correct":"The frame matters because its area is known.","options":["That is done with tags, bands or paint.","That is a fence or a cage.","Right: a known area turns a count into a number per square meter.","That takes a level and a tape."]}},{"id":"eco-sampling-field-data-2","type":"numeric","unit":"ecology-science","topic":"sampling-field-data","practice":"3","level":"apply","diff":1,"stimulus":"sampling-field-data-s1","q":"What is the average number of plants per quadrat?","numeric":{"from":{"fn":"mean","args":[[3,0,5,2,7,1,4,2]]},"prob":false,"tol":0.02,"mistakes":[{"from":{"fn":"div","args":[24,7]},"why":"You left out the empty quadrat. A zero is a real result and counts as one of the eight.","value":3.42857142857}],"answer":3},"why":{"correct":"The counts add to 24, and \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmn>8\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{24}{8} = 3\u003c/annotation>\u003c/semantics>\u003c/math> plants per quadrat."}},{"id":"eco-sampling-field-data-3","type":"numeric","unit":"ecology-science","topic":"sampling-field-data","practice":"2","level":"apply","diff":2,"stimulus":"sampling-field-data-s1","q":"How many plants is that per square meter?","numeric":{"from":{"fn":"div","args":[{"fn":"mean","args":[[3,0,5,2,7,1,4,2]]},{"fn":"mul","args":[0.5,0.5]}]},"prob":false,"tol":0.1,"mistakes":[{"from":{"fn":"div","args":[3,0.5]},"why":"You divided by the side of the frame. Divide by its area, 0.25 m².","value":6},{"from":{"fn":"mul","args":[3,0.25]},"why":"You multiplied by the area. A square meter holds 4 such frames, so the number has to go up.","value":0.75}],"answer":12},"why":{"correct":"One quadrat covers \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>0.5\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.5\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.25\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.5 \\times 0.5 = 0.25\u003c/annotation>\u003c/semantics>\u003c/math> m². So \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>0.25\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{3}{0.25} = 12\u003c/annotation>\u003c/semantics>\u003c/math> plants per square meter."}},{"id":"eco-sampling-field-data-4","type":"setup","unit":"ecology-science","topic":"sampling-field-data","practice":"2","level":"apply","diff":2,"stimulus":"sampling-field-data-s1","q":"Write the setup for the estimated number of plants on the flat part of the pass, starting from the total count of 24 plants. Then give the number.","setup":{"answer":"24 / (8 * 0.25) * 1500","mistakes":[{"expr":"24 / 8 * 1500","why":"That treats each quadrat as 1 m². Each one covers 0.25 m²."}],"then":{"from":{"fn":"mul","args":[{"fn":"div","args":[24,{"fn":"mul","args":[8,0.25]}]},1500]},"prob":false,"rel":0.01,"answer":18000},"answerHtml":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmrow>\u003cmn>8\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.25\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>×\u003c/mo>\u003cmn>1500\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{24}{8 \\times 0.25} \\times 1500\u003c/annotation>\u003c/semantics>\u003c/math>"},"why":{"correct":"The eight quadrats cover \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>8\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.25\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">8 \\times 0.25 = 2\u003c/annotation>\u003c/semantics>\u003c/math> m² and hold 24 plants. So \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>×\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>500\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>18\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>000\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{24}{2} \\times 1{,}500 = 18{,}000\u003c/annotation>\u003c/semantics>\u003c/math> plants."}},{"id":"eco-sampling-field-data-6","type":"numeric","unit":"ecology-science","topic":"sampling-field-data","practice":"2","level":"apply","diff":2,"stimulus":"sampling-field-data-s2","q":"Estimate the total number of snails in the pond.","numeric":{"from":{"fn":"add","args":[{"fn":"mul","args":[200,15]},{"fn":"mul","args":[800,2]}]},"prob":false,"rel":0.01,"mistakes":[{"from":{"fn":"mul","args":[1000,8.5]},"why":"You used the plain average of 15 and 2. The mud covers four times the area of the reeds, so it must count four times as much.","value":8500}],"answer":4600},"why":{"correct":"Reeds: \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>200\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>15\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>3\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>000\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">200 \\times 15 = 3{,}000\u003c/annotation>\u003c/semantics>\u003c/math>. Mud: \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>800\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>600\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">800 \\times 2 = 1{,}600\u003c/annotation>\u003c/semantics>\u003c/math>. Together 4,600 snails."}},{"id":"eco-sampling-field-data-7","type":"numeric","unit":"ecology-science","topic":"sampling-field-data","practice":"2","level":"apply","diff":2,"stimulus":"sampling-field-data-s2","q":"What is the average number of snails per square meter over the whole pond?","numeric":{"from":{"fn":"div","args":[{"fn":"add","args":[{"fn":"mul","args":[200,15]},{"fn":"mul","args":[800,2]}]},1000]},"prob":false,"tol":0.05,"mistakes":[{"value":8.5,"why":"That is the average of the two zones as if they were equal in size."}],"answer":4.6},"why":{"correct":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>600\u003c/mn>\u003c/mrow>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>000\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>4.6\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{4{,}600}{1{,}000} = 4.6\u003c/annotation>\u003c/semantics>\u003c/math> snails per square meter."}},{"id":"eco-sampling-field-data-14","type":"single","unit":"ecology-science","topic":"sampling-field-data","practice":"4","level":"apply","diff":1,"q":"You want to show how plants change from the top of a dune down to a wet hollow. Which method fits best?","options":["A transect from the top to the hollow","Ten frames placed by chance on the top","One large frame in the hollow","A count of the plants along the nearest road"],"correct":0,"why":{"correct":"Run the line along the gradient, the direction in which conditions change.","options":["Right: a line along the change shows where each species begins and ends.","They would describe the top and tell you nothing about the change.","That describes one end of the change.","The road may not run from dry to wet ground."]}},{"id":"eco-sampling-field-data-17","type":"specific","unit":"ecology-science","topic":"sampling-field-data","practice":"1","level":"apply","diff":2,"q":"Two teams estimate the number of anemones per square meter on the same rock shelf. The true value is 20. Team 1 gets 14, 15, 14 and 15. Team 2 gets 12, 27, 23 and 18. Complete the statement.","specific":{"frame":"Team 1 is more ___, but its results are ___. Team 2 is on average ___.","slots":{"a":{"label":"Team 1 is more","options":["precise","accurate"],"correct":0,"why":{"1":"Its values lie about 5 below the truth. They agree with each other, which is precision."}},"b":{"label":"Its results are","options":["biased low","spread widely"],"correct":0,"why":{"1":"The four values differ by only 1."}},"c":{"label":"Team 2 on average is","options":["close to the truth","far below the truth"],"correct":0,"why":{"1":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmn>12\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>27\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>23\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>18\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>80\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">12 + 27 + 23 + 18 = 80\u003c/annotation>\u003c/semantics>\u003c/math>, and 80 divided by 4 is 20."}}},"model":"Team 1 is more precise, but its results are biased low. Team 2 is on average close to the truth, with an average of 20."},"why":{"correct":"Precise means that repeats agree. Accurate means close to the truth. More of the same samples cure poor precision, never bias."}}],"stimuli":{"sampling-field-data-s1":{"kind":"quantitative","title":"Cushion plants on a mountain pass","html":"\u003cdiv class=\"eco-stim-text\">Eight quadrats, each 0.5 m by 0.5 m, are placed at spots picked with random numbers. The flat part of the pass has an area of 1,500 m².\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Cushion plants in eight quadrats (invented data for practice)\">\u003ctable class=\"eco-data\">\u003ccaption>Cushion plants in eight quadrats (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quadrat\u003c/th>\u003cth scope=\"col\">1\u003c/th>\u003cth scope=\"col\">2\u003c/th>\u003cth scope=\"col\">3\u003c/th>\u003cth scope=\"col\">4\u003c/th>\u003cth scope=\"col\">5\u003c/th>\u003cth scope=\"col\">6\u003c/th>\u003cth scope=\"col\">7\u003c/th>\u003cth scope=\"col\">8\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Plants counted\u003c/th>\u003ctd>3\u003c/td>\u003ctd>0\u003c/td>\u003ctd>5\u003c/td>\u003ctd>2\u003c/td>\u003ctd>7\u003c/td>\u003ctd>1\u003c/td>\u003ctd>4\u003c/td>\u003ctd>2\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"eco-small eco-stim-src\">Data made up for practice.\u003c/p>"},"sampling-field-data-s2":{"kind":"quantitative","title":"Snails around a pond","html":"\u003cdiv class=\"eco-stim-text\">A pond has a narrow reed belt and a large area of open mud. Quadrats of 1 m² are placed by chance in each part.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pond snails in two zones (invented data for practice)\">\u003ctable class=\"eco-data\">\u003ccaption>Pond snails in two zones (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Part\u003c/th>\u003cth scope=\"col\">Area (m²)\u003c/th>\u003cth scope=\"col\">Quadrats\u003c/th>\u003cth scope=\"col\">Snails per m² (average)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Reeds\u003c/th>\u003ctd>200\u003c/td>\u003ctd>5\u003c/td>\u003ctd>15\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Open mud\u003c/th>\u003ctd>800\u003c/td>\u003ctd>5\u003c/td>\u003ctd>2\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"eco-small eco-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-expr.js" defer></script>
+<script src="../assets/eco-math.js" defer></script>
+<script src="../assets/eco-calc.js" defer></script>
+<script src="../assets/eco-grade.js" defer></script>
+<script src="../assets/eco-questions.js" defer></script>
+<script src="../assets/eco-lesson.js" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+</body>
+</html>

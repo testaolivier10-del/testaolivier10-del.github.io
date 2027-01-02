@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "research-process-soc-s1": {
+   "kind": "quantitative",
+   "title": "Laundry rooms and neighbors",
+   "text": "A researcher asks tenants in two kinds of apartment building: \"Is there a neighbor here you could ask to hold a spare key?\"",
+   "invented": true,
+   "table": {
+    "caption": "A neighbor for the spare key (invented data for practice)",
+    "cols": [
+     "Building",
+     "Tenants asked",
+     "Said yes"
+    ],
+    "rows": [
+     [
+      "Shared laundry room",
+      "84",
+      "63"
+     ],
+     [
+      "Washer in each apartment",
+      "96",
+      "48"
+     ]
+    ]
+   }
+  },
+  "research-process-soc-s2": {
+   "kind": "quantitative",
+   "title": "Two measures of trust on a street",
+   "text": "Five residents of one street are measured twice, two weeks apart. Nothing important happened on the street in between. Measure P is a single question: \"How do you feel about people around here, from 0 to 10?\" Measure Q is the number of locks on the front door.",
+   "invented": true,
+   "table": {
+    "caption": "Two measures, taken twice (invented data for practice)",
+    "cols": [
+     "Resident",
+     "P, first time",
+     "P, second time",
+     "Q, first time",
+     "Q, second time"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "7",
+      "4",
+      "2",
+      "2"
+     ],
+     [
+      "Ben",
+      "3",
+      "8",
+      "1",
+      "1"
+     ],
+     [
+      "Cruz",
+      "6",
+      "2",
+      "3",
+      "3"
+     ],
+     [
+      "Dee",
+      "5",
+      "9",
+      "2",
+      "2"
+     ],
+     [
+      "Eli",
+      "8",
+      "6",
+      "1",
+      "2"
+     ]
+    ]
+   }
+  },
+  "research-process-soc-s3": {
+   "kind": "text",
+   "title": "A winter at the bike shop",
+   "text": "Read this account of a small study.",
+   "source": "Invented passage for practice",
+   "passage": "Mara spent a winter in a volunteer shop where people learn to fix their own bicycles. She came with no theory. She wrote down who spoke to whom. By February she noticed that people who had asked for help early later gave the most help. She looked back through her notes for people who did not fit, and found two. From this she built a general idea: asking for help is what pulls a newcomer into a group. A year later a second researcher started from that idea. He predicted that in a community garden, newcomers who asked a question in their first week would volunteer more in the second month. Then he counted."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-research-process-soc-1",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a statement a hypothesis?",
+   "options": [
+    "Evidence could show it to be wrong",
+    "It has been proved by an earlier study",
+    "It is a guess that the researcher hopes is true",
+    "It is written as a question that has several possible answers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The question asks, the hypothesis answers, and the evidence decides.",
+    "options": [
+     "Right: a claim that nothing could count against cannot be tested.",
+     "A proved claim would need no test. A hypothesis is what goes into the test.",
+     "Hope is not required. What matters is that the claim can be checked.",
+     "That is a research question. A hypothesis is one possible answer, stated plainly."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-2",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of tenants in buildings with a shared laundry room said yes?",
+   "stimulus": "research-process-soc-s1",
+   "why": {
+    "correct": "$\\frac{63}{84} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      63,
+      84
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That is the count of people. Divide it by the 84 who were asked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-3",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the two kinds of building differ?",
+   "stimulus": "research-process-soc-s1",
+   "why": {
+    "correct": "75% minus 50% is 25 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        63,
+        84
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        48,
+        96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "You subtracted the counts. The groups differ in size, so turn both into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-4",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The idea behind the study is \"neighborly trust\". Which part of the study is its operational definition?",
+   "stimulus": "research-process-soc-s1",
+   "options": [
+    "The buildings with a shared laundry room",
+    "A yes to the spare key question",
+    "The claim that shared rooms bring people together",
+    "The feeling that the people next door will not let you down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An idea has a meaning. An operational definition has a procedure.",
+    "options": [
+     "Those are the places compared. They do not measure trust.",
+     "Right: that answer is the exact thing recorded and counted as trust.",
+     "That is the reasoning behind the study, before anything is measured.",
+     "That is what trust means. The operational definition is how this study counted it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-5",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the table?",
+   "stimulus": "research-process-soc-s1",
+   "options": [
+    "Tenants with a shared laundry room were more likely to name a key holder",
+    "Shared laundry rooms cause trust between neighbors",
+    "A tenant with a washer at home trusts the neighbors half as much",
+    "People who want friends choose buildings with old laundry rooms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say what was measured, about whom, and stop there.",
+    "options": [
+     "Right: this says what was found, about these tenants, in the words that were measured.",
+     "The buildings may differ in rent, age or length of stay. The table alone cannot rule those out.",
+     "The table counts people who said yes. It does not measure how much anyone trusts.",
+     "That may happen, but nothing in the table shows why anyone moved in."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-6",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points did answers to measure P change on average? Ignore the direction of each change.",
+   "stimulus": "research-process-soc-s2",
+   "why": {
+    "correct": "The changes are 3, 5, 4, 4 and 2. Their average is $\\frac{18}{5} = 3.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       3,
+       5,
+       4,
+       4,
+       2
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Ups and downs cancel if you keep their signs. Here the question is how far answers moved, whichever way."
+     },
+     {
+      "value": 18,
+      "why": "That is the total change. Divide by the 5 residents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-7",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the repeated measurements show?",
+   "stimulus": "research-process-soc-s2",
+   "options": [
+    "P has higher reliability because its scores vary more",
+    "Both have low reliability because Eli changed on both",
+    "Q has higher reliability than P",
+    "Reliability is unknown until a third measure is added to the study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reliability is about getting the same reading twice.",
+    "options": [
+     "Scores that jump when nothing changed are a sign of low reliability.",
+     "One new lock is a small change. Look at all five residents.",
+     "Right: the lock counts barely moved while the P scores jumped by 3.6 points on average.",
+     "Repeating the same measure on people who have not changed is a standard way to judge it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-8",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the main problem with measure Q as a measure of trust?",
+   "stimulus": "research-process-soc-s2",
+   "options": [
+    "It has weak reliability: the count is different at each visit",
+    "It has weak validity: locks may reflect landlords or old doors",
+    "It is a number, and numbers are useless for studying feelings",
+    "It was collected by looking, so residents could not lie about it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A steady measure can be steadily wrong about the idea.",
+    "options": [
+     "It was the same for four of the five residents.",
+     "Right: a landlord may fit two locks for a tenant who trusts everybody.",
+     "Feelings are often studied with numbers. The issue is whether this number tracks this feeling.",
+     "That is a strength of the measure. It does not tell you that locks mean distrust."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-9",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change would most improve measure P?",
+   "stimulus": "research-process-soc-s2",
+   "options": [
+    "Ask several specific questions, such as lending a tool or leaving a child for an hour",
+    "Ask the same vague question of five hundred residents",
+    "Change the scale so that it runs from 0 to 100",
+    "Ask residents to guess how much their neighbors trust them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Vague questions hurt both reliability and validity.",
+    "options": [
+     "Right: clear, concrete questions steady the answers and cover more of what trust means.",
+     "More people do not repair a question that nobody reads the same way.",
+     "The wording is still vague, so answers would still wander.",
+     "That measures something else: how trusted a person feels."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-10",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How did Mara reason?",
+   "stimulus": "research-process-soc-s3",
+   "options": [
+    "Deductively, from a general idea down to a prediction",
+    "By replication, repeating a study that somebody else had already published",
+    "By peer review, checking the work of the shop's volunteers",
+    "Inductively, from observations up to a general idea"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Inductive work builds explanations. Deductive work tests them.",
+    "options": [
+     "That is the second researcher. Mara started without a theory.",
+     "No earlier study is mentioned. She was looking at the shop for the first time.",
+     "Peer review is experts reading a study. Here she watched people.",
+     "Right: the notes came first and the explanation grew out of them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-11",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did Mara look for people who did not fit her idea?",
+   "stimulus": "research-process-soc-s3",
+   "options": [
+    "To remove them so that the pattern would look perfect",
+    "To prove that her idea is true of any group",
+    "To see how far the idea holds before relying on it",
+    "To find volunteers who should be given less work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Looking for what does not fit is a habit worth copying.",
+    "options": [
+     "Dropping cases that do not fit hides the evidence that matters most.",
+     "Two cases that do not fit cannot prove that, and no single shop could.",
+     "Right: cases that do not fit show the limits of an explanation, or that it needs to change.",
+     "She was studying the shop, not managing it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-12",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of the second study.",
+   "stimulus": "research-process-soc-s3",
+   "why": {
+    "correct": "Evidence supports or weakens a hypothesis. It does not prove it once and for all."
+   },
+   "specific": {
+    "frame": "The second researcher reasoned ___. \"Asked a question in the first week\" is his ___. If the garden shows the same pattern, Mara's idea is ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "deductively",
+       "inductively"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He began with the idea and tested a prediction from it."
+      }
+     },
+     "b": {
+      "label": "What it is",
+      "options": [
+       "operational definition of asking for help",
+       "hypothesis",
+       "literature review"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hypothesis is the whole claim: early askers will volunteer more.",
+       "2": "That is a search through published work."
+      }
+     },
+     "c": {
+      "label": "Standing",
+      "options": [
+       "better supported",
+       "proved for all groups",
+       "no longer in need of testing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two settings cannot cover all groups.",
+       "2": "Support is not the end of testing. Other groups may differ."
+      }
+     }
+    },
+    "model": "The second researcher reasoned deductively. \"Asked a question in the first week\" is his operational definition of asking for help. If the garden shows the same pattern, the idea is better supported."
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-13",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A student plans to study why some tenants join tenant associations. Why should a literature review come before the interviews?",
+   "options": [
+    "It may show what is known and which questions worked before",
+    "It lets the student skip collecting new data for the project",
+    "It gives the student the conclusion that the interviews should reach",
+    "It proves that the topic matters to society at large"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read first, so that you add to what is known and do not repeat old mistakes.",
+    "options": [
+     "Right: others may have found the answer, or a good way to ask.",
+     "It can, now and then, but its main use is to shape a better study.",
+     "Fixing the conclusion in advance would defeat the purpose of asking.",
+     "Published work shows interest. It does not prove importance."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-14",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions can be answered by collecting evidence? Select all that apply.",
+   "options": [
+    "Do renters move more often than owners of the same age?",
+    "Is it wrong for a landlord to raise the rent during a bad year?",
+    "Do people who work nights know fewer neighbors by name?",
+    "Should cities value quiet more than growth?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Research answers \"what is\" and \"why\". \"What ought to be\" also needs a choice about values.",
+    "options": [
+     "Right: both moves and ages can be recorded and compared.",
+     "Not right: this asks what is right. Evidence can inform it but cannot settle it.",
+     "Right: it names two things that can be measured.",
+     "Not right: this asks which goal to prefer, which is a judgment."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-15",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does peer review do for a study? Select all that apply.",
+   "options": [
+    "It makes the results true",
+    "It gives other experts a chance to catch weak methods",
+    "It repeats the study with a new group of people",
+    "It keeps findings that people dislike out of journals"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Peer review is a filter, not a guarantee.",
+    "options": [
+     "Not right: reviewers can miss errors, and honest studies can still be mistaken.",
+     "Right: reviewers read the methods and the reasoning before the study appears.",
+     "Not right: that is replication. Reviewers read. They seldom collect new data.",
+     "Not right: the task is to judge methods and claims, not popularity."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-16",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One study of 60 tenants finds that shared laundry rooms go with more trust. A second study, with 900 tenants in another city, finds no difference. What is the best response?",
+   "options": [
+    "Keep the first result, since it was published before the second",
+    "Ask how the studies differ, and treat the first result as less certain",
+    "Average the two results and report the average as the truth",
+    "Conclude that sociology is unable to find out much about trust"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One study is a start. Confidence grows when different people find the same thing.",
+    "options": [
+     "Being first says nothing about being right.",
+     "Right: a failed replication lowers confidence, and the difference between the cities may itself be interesting.",
+     "The two may differ in people, questions or buildings. Averaging hides that.",
+     "Finding out that a result does not travel is part of finding out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-research-process-soc-17",
+   "unit": "sociology-research",
+   "topic": "research-process-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Students in dorms with a kitchen on each floor will report more friends from other countries than students in dorms with one kitchen.\" What is this?",
+   "options": [
+    "A hypothesis",
+    "A literature review",
+    "An operational definition of friendship",
+    "A finding from a completed study"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A useful check: can you picture the table that would prove it wrong?",
+    "options": [
+     "Right: it relates two measurable things and could turn out to be false.",
+     "That would report what others have published.",
+     "It does not say how friends would be counted.",
+     "The words \"will report\" show that the evidence is not in yet."
+    ]
+   }
+  }
+ ]
+}

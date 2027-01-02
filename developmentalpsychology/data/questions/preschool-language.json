@@ -1,0 +1,583 @@
+{
+ "stimuli": {
+  "preschool-language-s1": {
+   "kind": "quantitative",
+   "title": "Which one is the tibbo?",
+   "text": "Thirty-two children of 3 play store. On the table are a spoon, a shoe and a strange tool that they have never seen. \"May I have the tibbo?\" asks the shopkeeper. The word is not said again that day. A week later the children see five strange tools, and then they are asked for its name.",
+   "invented": true,
+   "table": {
+    "caption": "One word, met once (invented data for practice)",
+    "cols": [
+     "Step",
+     "Right answers"
+    ],
+    "rows": [
+     [
+      "Same day: hands over the strange tool",
+      "28 of 32"
+     ],
+     [
+      "A week later: picks it out of five strange tools",
+      "16 of 32"
+     ],
+     [
+      "A week later: says its name",
+      "4 of 32"
+     ]
+    ]
+   }
+  },
+  "preschool-language-s2": {
+   "kind": "text",
+   "title": "Talk at the feeding trough",
+   "source": "Invented talk for practice",
+   "passage": "<p>Wambui is 3 1/2 and helps on her uncle's farm.</p><p>Wambui: \"The sheeps eated it all!\"<br>Uncle: \"They ate it all? Then they were hungry.\"<br>Wambui: \"Yes, they eated it all. And that one falled over.\"<br>Uncle: \"Did it fall? Poor thing!\"</p><p>Her mother is puzzled. \"At 2 she said ate and fell. Now she says it wrong!\"</p>"
+  },
+  "preschool-language-s3": {
+   "kind": "quantitative",
+   "title": "How common are language disorders?",
+   "text": "In Surrey, England, researchers screened 7,267 children in their first year of school and tested 529 of them closely.",
+   "source": "Norbury and colleagues, Journal of Child Psychology and Psychiatry, 2016",
+   "table": {
+    "caption": "Language at the start of school",
+    "cols": [
+     "Group",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Language disorder without a known cause",
+      "7.58% of children"
+     ],
+     [
+      "Language disorder together with another condition",
+      "2.34% of children"
+     ],
+     [
+      "Goals for the first school year missed: children with language disorder",
+      "88%"
+     ],
+     [
+      "Goals for the first school year missed: other children",
+      "30%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-preschool-language-1",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With five tools a guess is right one time in five. How many of the 32 children would pick the right tool by chance after a week?",
+   "stimulus": "preschool-language-s1",
+   "why": {
+    "correct": "$\\frac{32}{5} = 6.4$ children. In fact 16 did, so something was kept."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      32,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        32,
+        2
+       ]
+      },
+      "why": "This would be right with two tools. There are five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-2",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do most children find the tibbo on the first day?",
+   "stimulus": "preschool-language-s1",
+   "options": [
+    "They know the word from home",
+    "The strange tool lies nearest to them",
+    "The spoon and the shoe have names already",
+    "The shopkeeper points at it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bilingual children use this rule less strictly. In their world things often have two names.",
+    "options": [
+     "It was made up for the study.",
+     "Nothing in the text says so.",
+     "Right: a new name must belong to the thing without one. This is mutual exclusivity.",
+     "She just asks for it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-3",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three rows show about learning a word?",
+   "stimulus": "preschool-language-s1",
+   "options": [
+    "A fast start, then slow strengthening",
+    "A word is learned completely at the first meeting",
+    "One meeting leaves no trace",
+    "Children can say a new word before they understand it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As with first words, recognizing runs ahead of saying.",
+    "options": [
+     "Right: 28, 16 and 4 of 32 pass as the demands rise.",
+     "Then the second and third rows would be as high as the first.",
+     "16 are right after a week, and chance gives about 6.",
+     "Saying it is the hardest of the three steps."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-4",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is \"falled\" an example of?",
+   "stimulus": "preschool-language-s2",
+   "options": [
+    "Overextension",
+    "Overregularization",
+    "Telegraphic speech",
+    "A speech disorder, since she used the right form a year ago"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nobody says \"falled\" to her. She has built it herself.",
+    "options": [
+     "That is using one word for too many things, such as \"dog\" for a sheep.",
+     "Right: she applies the rule for the past, add -ed, to an exception.",
+     "Her sentences hold the small words too.",
+     "Nearly all children who learn English do this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-5",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did she say \"fell\" at 2 and \"falled\" now?",
+   "stimulus": "preschool-language-s2",
+   "options": [
+    "She has become less attentive",
+    "Her uncle speaks too fast",
+    "She forgot the word \"fell\" because she had not heard it for a long time",
+    "At 2 she copied single words, and now she has a rule"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Better, then worse, then better again: a curve in the shape of a U is often a sign of a new idea.",
+    "options": [
+     "Her speech has grown in every other way.",
+     "He speaks calmly and gives the right forms.",
+     "She has just heard \"fall\", and \"fell\" is common.",
+     "Right: the rule is new and at first applied too widely."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-6",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The uncle answers, \"They ate it all?\" Wambui still says \"eated\". What fits research on correction?",
+   "stimulus": "preschool-language-s2",
+   "options": [
+    "One right form changes little at once",
+    "Correction should be stricter until she gets each verb right",
+    "She does not listen to adults",
+    "Hearing the right form has no effect in the long run"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You know his way of answering from Talking with infants: a recast.",
+    "options": [
+     "Right: children keep their form for a while, and hearing the right one many times does its work.",
+     "Correcting form tends to stop the talk and does not speed learning.",
+     "She answers what he says.",
+     "She will drop \"eated\" because she keeps hearing \"ate\"."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-7",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a class of 30, about how many children have a language disorder of either kind, by these figures?",
+   "stimulus": "preschool-language-s3",
+   "why": {
+    "correct": "$7.58 + 2.34 = 9.92\\%$, and $30 \\times 0.0992 = 3.0$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          7.58,
+          2.34
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        0.0758
+       ]
+      },
+      "why": "That leaves out the children with another condition. Add 2.34%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-8",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this disorder often called hidden?",
+   "stimulus": "preschool-language-s3",
+   "options": [
+    "It appears in adulthood",
+    "Trouble at school may be put down to laziness or poor behavior",
+    "It is so rare that few teachers will meet it",
+    "It disappears during the first weeks of school, before anyone has had time to test the child for it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what the child understood before you ask why the child did not obey.",
+    "options": [
+     "These children had just started school.",
+     "Right: a child who does not follow what is said may seem not to listen.",
+     "By these figures there are about three children in each class.",
+     "By definition it lasts."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-9",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The study found that children with average and with lower scores on puzzles without words had much the same language problems and needs. What follows?",
+   "stimulus": "preschool-language-s3",
+   "options": [
+    "Puzzles without words are useless",
+    "Children with lower puzzle scores should be left out of language support",
+    "Help should not depend on the puzzle score",
+    "Language disorders are caused by low intelligence, as the two go together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The authors drew this conclusion. Many services had asked for a gap between the two kinds of score.",
+    "options": [
+     "They measure something else quite well.",
+     "Their needs were as great.",
+     "Right: the need shows in the language itself and in daily life.",
+     "Many of these children had average scores."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-10",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does pragmatics deal with?",
+   "options": [
+    "The sounds of a language",
+    "The order of words in a sentence",
+    "How many words a child knows, and how fast the number grows from month to month",
+    "The use of language to suit listener and situation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Give me that\" and \"May I have that?\" ask for one thing. The difference is pragmatics.",
+    "options": [
+     "That is the level of sounds.",
+     "That is grammar.",
+     "That is vocabulary.",
+     "Right: whom am I talking to, and what do they need to know?"
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-11",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Joaquim, 4, talks to his baby cousin in short, high sentences and to his grandfather in long ones. Which skill is this, and which claim does it speak against?",
+   "options": [
+    "Pragmatics, and the claim that 4-year-olds never think of the listener",
+    "Overregularization, and the claim that grammar is copied",
+    "Fast mapping, and the claim that words are learned slowly",
+    "Stuttering, because he changes his way of speaking when he talks to somebody else"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rochel Gelman and Marilyn Shatz saw this in the 1970s, when Piaget's picture of the egocentric child was still the common one.",
+    "options": [
+     "Right: he fits his speech to the person.",
+     "He makes no grammar mistake here.",
+     "He learns no new word here.",
+     "Changing style is not getting stuck."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-12",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which activities build phonological awareness? Select all that apply.",
+   "options": [
+    "Copying the letter B ten times",
+    "Clapping the parts of \"el-e-phant\"",
+    "Finding words that rhyme with \"moon\"",
+    "Looking at pictures of animals in silence"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "It is about the ear, not the eye. You can do it in the dark.",
+    "options": [
+     "This trains the hand and the shape of a letter.",
+     "Correct: syllables are parts of the sound.",
+     "Correct: a rhyme is a shared sound at the end.",
+     "No sounds of words are involved."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-13",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child is most in need of a check of hearing and speech soon?",
+   "options": [
+    "Ines, 3, who says \"goed\" and \"foots\"",
+    "Bo, 3, whom strangers can hardly understand and who speaks in single words",
+    "Cleo, 2 1/2, who for two weeks has repeated the first word when she is excited",
+    "Dov, 4, who mixes words from his two languages when he tells a story to someone who speaks both"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A hearing test comes first, since a child may miss sounds without anyone noticing.",
+    "options": [
+     "This is typical of a child who has found a rule.",
+     "Right: at 3 most children talk in sentences that others mostly understand.",
+     "This is common at her age. If it lasts for months or she struggles, she should be seen too.",
+     "This is what bilingual people do."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-14",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Teo, 3, holds a book the right way up, turns the pages from front to back and \"reads\" the story from memory. What does this show?",
+   "options": [
+    "He can read",
+    "He has no interest in the text",
+    "Emergent literacy",
+    "A habit that should be corrected, so that he does not learn to guess at words"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reading grows out of years of small steps like this one.",
+    "options": [
+     "He tells the story from memory and from the pictures.",
+     "He is busy with it.",
+     "Right: he knows what books are and how they work, well before he can read.",
+     "Pretend reading is a good sign at 3."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-language-15",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A child says about 50 words at 18 months and understands about 10,000 at 6 years. Write the setup for the average number of new words a day over these 4.5 years. Use 365 days a year. Treat the 50 words as all that she knew.",
+   "why": {
+    "correct": "$\\frac{10{,}000 - 50}{4.5 \\times 365} = \\frac{9950}{1642.5} \\approx 6$ words a day."
+   },
+   "setup": {
+    "answer": "(10000 - 50) / (4.5 * 365)",
+    "mistakes": [
+     {
+      "expr": "(10000 - 50) / (4.5 * 12)",
+      "why": "That gives words a month. Use 365 days a year."
+     },
+     {
+      "expr": "10000 / (6 * 365)",
+      "why": "That counts from birth. The time runs from 18 months to 6 years."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         10000,
+         50
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         4.5,
+         365
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "dvp-preschool-language-16",
+   "unit": "early-childhood-cognitive",
+   "topic": "preschool-language",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison with the CDC list.",
+   "why": {
+    "correct": "From turns, to being understood, to telling what the listener has not seen."
+   },
+   "specific": {
+    "frame": "By 3 most children hold a conversation of at least two ___ and are understood by others ___. By 5 most can tell a story with at least two ___ and use simple rhymes.",
+    "slots": {
+     "a": {
+      "label": "Conversation",
+      "options": [
+       "exchanges",
+       "hours"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two turns back and forth are meant."
+      }
+     },
+     "b": {
+      "label": "Understood",
+      "options": [
+       "most of the time",
+       "by the family alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits a younger child."
+      }
+     },
+     "c": {
+      "label": "Story",
+      "options": [
+       "connected events",
+       "printed pages"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The child tells the story and does not write it."
+      }
+     }
+    },
+    "model": "By 3 most children hold a conversation of at least two exchanges and are understood by others most of the time. By 5 most can tell a story with at least two connected events and use simple rhymes."
+   }
+  }
+ ]
+}

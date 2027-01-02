@@ -1,0 +1,959 @@
+{
+ "stimuli": {
+  "eye-vision-correction-s1": {
+   "kind": "quantitative",
+   "title": "The eye as one lens",
+   "text": "Treat the eye as one thin lens in air, 1.70 cm in front of the retina. (A real eye is about 2.4 cm long, but it is filled with fluid. This simple model gives the right power.)",
+   "invented": true,
+   "table": {
+    "caption": "Three objects (invented data for practice)",
+    "cols": [
+     "Looking at",
+     "Object distance",
+     "Power needed (D)"
+    ],
+    "rows": [
+     [
+      "a far hill",
+      "very large",
+      "?"
+     ],
+     [
+      "a face",
+      "80 cm",
+      "?"
+     ],
+     [
+      "a needle",
+      "14 cm",
+      "?"
+     ]
+    ]
+   }
+  },
+  "eye-vision-correction-s2": {
+   "kind": "quantitative",
+   "title": "Eyes of a runner",
+   "text": "Without correction a runner sees sharply from 12.0 cm to 40.0 cm. The runner wants to see far things.",
+   "invented": true,
+   "table": {
+    "caption": "The eyes without correction (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Near point",
+      "12.0 cm"
+     ],
+     [
+      "Far point",
+      "40.0 cm"
+     ],
+     [
+      "Distance from glasses to the eye",
+      "1.5 cm"
+     ]
+    ]
+   }
+  },
+  "eye-vision-correction-s3": {
+   "kind": "quantitative",
+   "title": "Reading glasses and age",
+   "text": "The range of accommodation is the difference between the largest and the smallest power of the eye. A rule from surveys gives its average as 18.5 D − (0.30 D per year)(age). Take eyes that see far things sharply when relaxed.",
+   "source": "Hofstetter's average rule (1950), based on older surveys; near points calculated",
+   "table": {
+    "caption": "Average range by age",
+    "cols": [
+     "Age (years)",
+     "Range of accommodation (D)",
+     "Near point (cm)"
+    ],
+    "rows": [
+     [
+      "20",
+      "12.5",
+      "8.0"
+     ],
+     [
+      "40",
+      "6.5",
+      "15"
+     ],
+     [
+      "50",
+      "3.5",
+      "29"
+     ],
+     [
+      "56",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-eye-vision-correction-1",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does the eye change its focus from a far tree to a near book?",
+   "options": [
+    "Its lens moves forward, away from the retina",
+    "Its lens bulges and gets a larger power",
+    "Its pupil gets wider to let in more light",
+    "Its retina moves back until the image is sharp"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the lens equation d<sub>i</sub> is fixed by the size of the eye. A smaller d<sub>o</sub> needs a larger 1/f.",
+    "options": [
+     "A camera or a fish does it this way. In the human eye the lens keeps its place.",
+     "Right: this is accommodation. The image distance is fixed, so the focal length must change.",
+     "A wider pupil changes the brightness, not the focus.",
+     "The length of the eye is fixed."
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-2",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What power does the eye need for the far hill, in diopters?",
+   "stimulus": "eye-vision-correction-s1",
+   "why": {
+    "correct": "For a very distant object $\\frac{1}{d_o} = 0$, so $P = \\frac{1}{d_i} = \\frac{1}{0.0170\\ \\text{m}} = 58.8\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.017
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        1.7
+       ]
+      },
+      "why": "Diopters need meters: 1.70 cm = 0.0170 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-3",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What power does it need for the needle, in diopters?",
+   "stimulus": "eye-vision-correction-s1",
+   "why": {
+    "correct": "$P = \\frac{1}{d_o} + \\frac{1}{d_i} = \\frac{1}{0.14\\ \\text{m}} + \\frac{1}{0.0170\\ \\text{m}} = 7.1\\ \\text{D} + 58.8\\ \\text{D} = 66.0\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.017
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.14
+       ]
+      },
+      "why": "That is only the part for the object. Add 1/<i>d</i><sub>i</sub>."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.017
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.14
+         ]
+        }
+       ]
+      },
+      "why": "For a near object the eye needs more power, not less. Add the two terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-4",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many diopters does the power change when the person looks from the hill to the face?",
+   "stimulus": "eye-vision-correction-s1",
+   "why": {
+    "correct": "The term $\\frac{1}{d_i}$ stays the same, so the change is $\\frac{1}{d_o} = \\frac{1}{0.80\\ \\text{m}} = 1.25\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "rel": 0.043,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.017
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.8
+         ]
+        }
+       ]
+      },
+      "why": "That is the total power for the face. The question asks for the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-5",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How tall is the image of a 28 cm tall face on the retina, in mm? The face is 80 cm away.",
+   "stimulus": "eye-vision-correction-s1",
+   "why": {
+    "correct": "The size of $m$ is $\\frac{d_i}{d_o} = \\frac{1.70}{80} = 0.0213$. The image is $0.0213(280\\ \\text{mm}) = 5.95\\ \\text{mm}$ tall, and upside down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        280,
+        1.7
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          1.7
+         ]
+        },
+        80
+       ]
+      },
+      "why": "That is in centimeters. The question asks for millimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-6",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What power do contact lenses need, in diopters? Give the sign.",
+   "stimulus": "eye-vision-correction-s2",
+   "why": {
+    "correct": "The lens must take light from a very distant object and make a virtual image at the far point: $d_i = -0.400\\ \\text{m}$. $P = \\frac{1}{\\infty} + \\frac{1}{-0.400\\ \\text{m}} = -2.50\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5,
+        1
+       ]
+      },
+      "why": "The image is virtual, in front of the eye, so <i>d</i><sub>i</sub> is negative. The lens is diverging."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1,
+        0.12
+       ]
+      },
+      "why": "That is the near point. Far things must appear at the far point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-7",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With these contact lenses on, what is the closest distance at which the runner sees sharply, in cm?",
+   "stimulus": "eye-vision-correction-s2",
+   "why": {
+    "correct": "The lens must put the image at the old near point, $d_i = -12.0\\ \\text{cm}$. $\\frac{1}{d_o} = \\frac{1}{f} - \\frac{1}{d_i} = \\frac{1}{-40.0\\ \\text{cm}} + \\frac{1}{12.0\\ \\text{cm}} = 0.0583\\ \\text{cm}^{-1}$, so $d_o = 17.1\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          12.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          40.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12.0,
+        1
+       ]
+      },
+      "why": "That is the near point without the lens. A diverging lens moves it farther out."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            12.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            40.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "A diverging lens has a negative focal length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-8",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The runner prefers glasses, 1.5 cm in front of the eyes. Write the setup for their power. Then give it in diopters.",
+   "stimulus": "eye-vision-correction-s2",
+   "why": {
+    "correct": "The far point is 40.0 cm from the eye, so it is 38.5 cm from the glasses. $P = \\frac{1}{-0.385\\ \\text{m}} = -2.60\\ \\text{D}$."
+   },
+   "setup": {
+    "answer": "1/(-(0.400 m - 0.015 m))",
+    "mistakes": [
+     {
+      "expr": "1/(-(0.400 m + 0.015 m))",
+      "why": "The glasses sit between the eye and the far point, so they are closer to it than the eye is."
+     },
+     {
+      "expr": "1/(0.400 m - 0.015 m)",
+      "why": "The image is virtual, so its distance is negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "mul",
+        "args": [
+         -1,
+         {
+          "fn": "sub",
+          "args": [
+           0.4,
+           0.015
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "D",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-9",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average near point at age 56, in cm?",
+   "stimulus": "eye-vision-correction-s3",
+   "why": {
+    "correct": "The range is 18.5 D − 0.30(56) D = 1.7 D. The relaxed eye sees far away, so $\\frac{1}{d_o} = 1.7\\ \\text{D}$ at the near point, and $d_o = 0.588\\ \\text{m} = 59\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        18.5,
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          56
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 1.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        18.5,
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          56
+         ]
+        }
+       ]
+      },
+      "why": "That is the range in diopters. The near point is 1 over it, in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-10",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader aged 56 wants to hold a book at 35 cm and to use just half of the 1.7 D, so that the eyes do not tire. What power must the reading glasses add, in diopters? Ignore the gap between glasses and eye.",
+   "stimulus": "eye-vision-correction-s3",
+   "why": {
+    "correct": "A book at 35 cm needs $\\frac{1}{0.35\\ \\text{m}} = 2.86\\ \\text{D}$ above the relaxed eye. The eye gives 0.85 D, so the glasses give 2.86 D − 0.85 D = +2.01 D."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.35
+       ]
+      },
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.35
+       ]
+      },
+      "why": "That is the whole need. The eye itself supplies 0.85 D of it."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.35
+         ]
+        },
+        1.7
+       ]
+      },
+      "why": "That uses the full range. The question allows half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-11",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show?",
+   "stimulus": "eye-vision-correction-s3",
+   "options": [
+    "The eye loses power with age and can no longer see far things",
+    "The near point moves in, because the lens hardens",
+    "The loss is sudden and begins at about 45",
+    "The loss begins early, but the near point moves slowly at first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From 20 to 40 the near point moves by 7 cm. From 40 to 56 it moves by more than 40 cm.",
+    "options": [
+     "The loss concerns the extra power for near things. The relaxed power stays about the same.",
+     "A stiff lens bulges less, so the near point moves out.",
+     "The range falls all the time. People notice it when the near point passes reading distance.",
+     "Right: the range falls steadily, but 1 over the range grows slowly at first and then fast."
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-12",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farsighted patient has a near point of 1.10 m and wants to read at 28.0 cm. What power do contact lenses need, in diopters?",
+   "why": {
+    "correct": "A page at $d_o = 0.280\\ \\text{m}$ must appear at the near point: $d_i = -1.10\\ \\text{m}$. $P = \\frac{1}{0.280\\ \\text{m}} + \\frac{1}{-1.10\\ \\text{m}} = 3.57\\ \\text{D} - 0.91\\ \\text{D} = +2.66\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.28
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        1.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.28
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          1.1
+         ]
+        }
+       ]
+      },
+      "why": "The image is virtual, so <i>d</i><sub>i</sub> is negative."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.28
+       ]
+      },
+      "why": "The eye does not need parallel light. It can focus from 1.10 m on."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-13",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A prescription says −4.25 D. How far away can this person see sharply without glasses, in cm? Ignore the gap between glasses and eye.",
+   "why": {
+    "correct": "The lens puts images of far things at the far point: $d_i = f = \\frac{1}{-4.25\\ \\text{D}} = -0.235\\ \\text{m}$. The far point is 23.5 cm from the eye."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      4.25
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.023,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.25,
+        1
+       ]
+      },
+      "why": "That number is the size of the power. The far point is 1 over it, in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-14",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone with a far point of 1.60 m puts on reading glasses of +1.25 D that belong to a friend. What is the greatest distance of sharp vision now, in cm? Ignore the gap between glasses and eye.",
+   "why": {
+    "correct": "The image must lie at the far point: $d_i = -1.60\\ \\text{m}$. $\\frac{1}{d_o} = P - \\frac{1}{d_i} = 1.25\\ \\text{D} + 0.625\\ \\text{D} = 1.875\\ \\text{D}$, so $d_o = 0.533\\ \\text{m} = 53.3\\ \\text{cm}$. The glasses bring the limit closer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        1.25,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          1.6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        1.25
+       ]
+      },
+      "why": "That holds for an eye whose far point is infinitely far away. This one is nearsighted as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1.25,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1.6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The image is virtual. With its minus sign the two terms add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-15",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about eyes and lenses are right? Select all that apply.",
+   "options": [
+    "A nearsighted person may read tiny print without glasses at 15 cm",
+    "Glasses change the shape of the eye until it sees well",
+    "A farsighted eye is too strong for its length",
+    "The lens inside the eye does most of the bending of light"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The cornea has a fixed, large power. The lens behind it does the fine tuning.",
+    "options": [
+     "Right: a near point that is close to the eye helps with near work.",
+     "They change the light on its way in. The eye stays as it is.",
+     "It is too weak for its length: light would meet behind the retina.",
+     "The cornea does about two thirds, because there the light passes from air into tissue."
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-16",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient sees the vertical bars of a window sharply and the horizontal bars as a blur. What is the likely cause, and which lens helps?",
+   "options": [
+    "Presbyopia, a stiff lens; a converging lens",
+    "Nearsightedness; a diverging lens",
+    "Astigmatism; a lens curved more in one direction",
+    "Farsightedness; a converging lens"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A blur that depends on the direction of the lines points to a cornea that is not round.",
+    "options": [
+     "Presbyopia blurs near things, in all directions alike.",
+     "Nearsightedness blurs far things, in all directions alike.",
+     "Right: the eye has two different powers. A cylinder shaped lens evens them out.",
+     "Farsightedness blurs near things, in all directions alike."
+    ]
+   }
+  },
+  {
+   "id": "cph-eye-vision-correction-17",
+   "unit": "optical-instruments",
+   "topic": "eye-vision-correction",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "An eye is slightly too long for its power. Complete the description.",
+   "why": {
+    "correct": "The diverging lens spreads the light a little, so that it meets farther back."
+   },
+   "specific": {
+    "frame": "Light from far things meets ___ the retina. This eye is ___, and it needs a ___ lens.",
+    "slots": {
+     "a": {
+      "label": "Place",
+      "options": [
+       "in front of",
+       "behind"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens if the eye is too short or too weak."
+      }
+     },
+     "b": {
+      "label": "Defect",
+      "options": [
+       "nearsighted",
+       "farsighted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A farsighted eye is too short for its power."
+      }
+     },
+     "c": {
+      "label": "Lens",
+      "options": [
+       "diverging",
+       "converging"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would make the light meet even farther in front of the retina."
+      }
+     }
+    },
+    "model": "Light from far things meets in front of the retina. This eye is nearsighted, and it needs a diverging lens."
+   }
+  }
+ ]
+}

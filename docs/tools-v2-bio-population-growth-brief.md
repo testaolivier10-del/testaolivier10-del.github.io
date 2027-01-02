@@ -30,3 +30,7 @@ as 40 places, so the free share of K can be counted.
   are two buttons with fixed years. The model still runs in steps of 0.1 year.
 - Run one trial and Run a series are now two tables behind "?" (this run every two years; four growth rates).
 - Flood and Hard frost became Hard winter; the change in K became Drought.
+
+## Independent review and the plain sentence
+Review 2026-12-24: BLOCK, every must fix done, recheck PASS the same day. 2027-01-01: the arrow pills under the picture became one or two
+plain sentences (`cause.say`), as the owner asked on 2026-12-28. Owner's word to go live: 2027-01-01.

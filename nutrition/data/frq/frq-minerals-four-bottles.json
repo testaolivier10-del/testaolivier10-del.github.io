@@ -1,0 +1,227 @@
+{
+ "id": "frq-minerals-four-bottles",
+ "type": "problem",
+ "points": 8,
+ "title": "Four bottles in a kitchen drawer",
+ "units": [
+  "trace-minerals"
+ ],
+ "topics": [
+  "zinc",
+  "copper-manganese",
+  "iodine",
+  "supplements"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "What Mr. Aydin takes",
+  "invented": true,
+  "text": "Mr. Aydin, 61, takes the products below each day. He feels unsteady on his feet, and a blood test shows anemia. His iron and vitamin B12 are fine. The RDA of zinc is 11 mg for men, and the UL is 40 mg.",
+  "table": {
+   "caption": "Four products (invented data for practice)",
+   "cols": [
+    "Product",
+    "Main content of one tablet",
+    "Tablets a day",
+    "Words on the label"
+   ],
+   "rows": [
+    [
+     "Immune Forte",
+     "Zinc, 25 mg",
+     "3",
+     "\"Supports your defense\""
+    ],
+    [
+     "Sea Power",
+     "Iodine from kelp, 900 mcg",
+     "2",
+     "\"Natural thyroid food\""
+    ],
+    [
+     "Metabo",
+     "Chromium, 200 mcg",
+     "1",
+     "\"Clinically proven weight control\""
+    ],
+    [
+     "Everyday Multi",
+     "Zinc 11 mg, copper 0.5 mg, iodine 150 mcg",
+     "1",
+     "Seal of an independent lab"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much zinc does he get from the tablets in a day, and how many times the UL is that?",
+   "rubric": [
+    {
+     "point": "$3 \\times 25 + 11 = 86$ mg.",
+     "accept": [
+      "86 mg"
+     ]
+    },
+    {
+     "point": "$\\frac{86}{40} = 2.15$ times the UL.",
+     "accept": [
+      "about 2.2 times"
+     ]
+    }
+   ],
+   "sample": "He gets $3 \\times 25 + 11 = 86$ mg, which is $\\frac{86}{40} = 2.15$ times the UL, before any food is counted.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         25
+        ]
+       },
+       11
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         3,
+         25
+        ]
+       },
+       "why": "Add the zinc in the multivitamin."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         25,
+         11
+        ]
+       },
+       "why": "He takes three tablets of Immune Forte."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain how the zinc can lead to his anemia and his unsteady walk.",
+   "rubric": [
+    {
+     "point": "Much zinc makes gut cells build metallothionein, which traps copper, so he becomes short of copper.",
+     "accept": [
+      "copper is trapped in gut cells",
+      "copper deficiency"
+     ]
+    },
+    {
+     "point": "Without copper proteins iron cannot leave its stores, and nerves are damaged.",
+     "accept": [
+      "ceruloplasmin",
+      "iron stays in the stores; nerves suffer"
+     ]
+    }
+   ],
+   "sample": "The high dose of zinc makes his gut cells build more metallothionein. It holds copper, which is then lost with the cells. Without copper proteins iron does not get from the stores onto transferrin, so too little hemoglobin is made. A lack of copper also harms the nerves of the legs."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much iodine do the tablets bring in a day? Compare with the UL of 1,100 mcg and name one possible effect on the thyroid.",
+   "rubric": [
+    {
+     "point": "$2 \\times 900 + 150 = 1950$ mcg, which is 850 mcg above the UL.",
+     "accept": [
+      "1,950 mcg",
+      "above the UL"
+     ]
+    },
+    {
+     "point": "Too much iodine can slow the gland (or make it overactive).",
+     "accept": [
+      "hypothyroidism",
+      "hyperthyroidism",
+      "goiter"
+     ]
+    }
+   ],
+   "sample": "He gets $2 \\times 900 + 150 = 1950$ mcg, 850 mcg above the UL. So much iodine can slow the thyroid, and in some people it does the opposite and sets it racing.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         900
+        ]
+       },
+       150
+      ]
+     },
+     "prob": false,
+     "unit": "mcg",
+     "tol": 3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         2,
+         900
+        ]
+       },
+       "why": "Add the iodine in the multivitamin."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Judge the words on the labels of Metabo and of Everyday Multi. What does each of them show, and what does it not show?",
+   "rubric": [
+    {
+     "point": "Metabo: trials found less than 1 kg of difference from a placebo, so \"clinically proven\" hides how small the effect is.",
+     "accept": [
+      "very small effect",
+      "not useful for health"
+     ]
+    },
+    {
+     "point": "The seal shows that the content is right. It does not show that the product does him good.",
+     "accept": [
+      "content was tested",
+      "no proof of effect"
+     ]
+    }
+   ],
+   "sample": "\"Clinically proven weight control\" hides the size of the effect. In trials the difference from a placebo was less than a kilogram. The seal on Everyday Multi means that an independent lab found the right content. It says nothing about a benefit for his health."
+  }
+ ]
+}

@@ -1,0 +1,770 @@
+{
+ "stimuli": {
+  "ventilation-pressures-s1": {
+   "kind": "quantitative",
+   "title": "One quiet breath",
+   "text": "Pressures during one breath of an invented adult, relative to the atmosphere. Volume is the air added since the breath began. Breathing in lasts from 0 to 2 s.",
+   "invented": true,
+   "table": {
+    "caption": "Pressures and volume in one breath (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Alveolar pressure (cmH<sub>2</sub>O)",
+     "Pleural pressure (cmH<sub>2</sub>O)",
+     "Added volume (mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "−4.0",
+      "0"
+     ],
+     [
+      "1.0",
+      "−1.5",
+      "−7.0",
+      "300"
+     ],
+     [
+      "2.0",
+      "0",
+      "−7.0",
+      "600"
+     ],
+     [
+      "3.5",
+      "+1.0",
+      "−4.5",
+      "300"
+     ],
+     [
+      "5.0",
+      "0",
+      "−4.0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "ventilation-pressures-s2": {
+   "kind": "quantitative",
+   "title": "A breath against a closed tube",
+   "text": "An invented volunteer seals the lips around a tube that is shut at the far end. The lungs hold 2.60 L of air. The volunteer tries to breathe in and holds the effort. Pressures here are absolute, and the atmosphere is 1033 cmH<sub>2</sub>O.",
+   "invented": true,
+   "table": {
+    "caption": "Trying to breathe in with the tube shut (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Pressure at the mouth (cmH<sub>2</sub>O)",
+     "Volume of air in the lungs (L)"
+    ],
+    "rows": [
+     [
+      "Before the effort",
+      "1033",
+      "2.60"
+     ],
+     [
+      "During the effort",
+      "1013",
+      "?"
+     ]
+    ]
+   }
+  },
+  "ventilation-pressures-s3": {
+   "kind": "visual",
+   "title": "Reading a breath",
+   "text": "The graph shows volume and two pressures through one quiet breath, computed from a simple model of the lung.",
+   "invented": true,
+   "figure": "ventilation-pressures-traces"
+  },
+  "ventilation-pressures-s4": {
+   "kind": "quantitative",
+   "title": "A lung that let go",
+   "text": "A thin patch on the surface of the left lung of an invented student tears without any injury. Air passes from the lung into the pleural space until the pressures are equal. Pressures are at the end of a quiet breath out.",
+   "invented": true,
+   "table": {
+    "caption": "Two sides of one chest (invented data for practice)",
+    "cols": [
+     "Side",
+     "Alveolar pressure (cmH<sub>2</sub>O)",
+     "Pleural pressure (cmH<sub>2</sub>O)",
+     "Air in the lung (L)"
+    ],
+    "rows": [
+     [
+      "Right",
+      "0",
+      "−5",
+      "1.3"
+     ],
+     [
+      "Left",
+      "0",
+      "0",
+      "0.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-ventilation-pressures-1",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of the airways belongs to the respiratory zone?",
+   "options": [
+    "The trachea and the two main bronchi",
+    "The bronchioles lined with smooth muscle",
+    "The ducts and sacs lined with alveoli",
+    "The nose, the throat and the larynx"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what the wall is made of. Where it is made of alveoli, gas is exchanged.",
+    "options": [
+     "These large tubes carry air. Their walls are far too thick for gas exchange.",
+     "They set the resistance and carry air onward. They have no alveoli.",
+     "Right: gas crosses to the blood where the wall is an alveolus.",
+     "They warm, moisten and clean the air."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-2",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the transpulmonary pressure at 1.0 s, in cmH<sub>2</sub>O?",
+   "stimulus": "ventilation-pressures-s1",
+   "why": {
+    "correct": "Alveolar minus pleural: −1.5 − (−7.0) = +5.5 cmH<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -1.5,
+      -7
+     ]
+    },
+    "prob": false,
+    "unit": "cmH2O",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -8.5,
+      "why": "Subtracting a negative number adds it: −1.5 − (−7.0) = −1.5 + 7.0."
+     },
+     {
+      "value": -5.5,
+      "why": "The order is turned around. Take alveolar minus pleural, so the pressure that opens the lung is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-3",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the transpulmonary pressure at 3.5 s. Then give the number, in cmH<sub>2</sub>O.",
+   "stimulus": "ventilation-pressures-s1",
+   "why": {
+    "correct": "1.0 − (−4.5) = +5.5 cmH<sub>2</sub>O."
+   },
+   "setup": {
+    "answer": "1.0 - (-4.5)",
+    "mistakes": [
+     {
+      "expr": "1.0 - 4.5",
+      "why": "The pleural pressure is −4.5, and the minus sign goes in with it: 1.0 − (−4.5)."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       -4.5
+      ]
+     },
+     "prob": false,
+     "unit": "cmH2O",
+     "tol": 0.05
+    },
+    "units": [
+     "cmH2O"
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-4",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 1.0 s and at 3.5 s the pleural pressures differ, yet the lung holds the same volume. Why?",
+   "stimulus": "ventilation-pressures-s1",
+   "options": [
+    "The lung volume follows the alveolar pressure, equal at both times",
+    "The pressure across the lung wall is the same at both times",
+    "The lung is stretched by muscles, so pressures do not matter",
+    "The air is moving at both times, and moving air has no volume"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A balloon does not care about the pressure inside alone. The difference across its wall sets how far it stretches.",
+    "options": [
+     "It is −1.5 at one time and +1.0 at the other.",
+     "Right: the transpulmonary pressure is 5.5 cmH<sub>2</sub>O both times, and that sets the size of the lung.",
+     "The muscles act on the chest wall. The lung feels only the pressure across its own wall.",
+     "Air is moving, but its volume is counted: 300 mL has been added both times."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-5",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does no air flow at 2.0 s, although the lung is at its fullest?",
+   "stimulus": "ventilation-pressures-s1",
+   "options": [
+    "The pleural pressure has gone back to its starting value",
+    "The alveoli are full and have no more room for any air",
+    "The transpulmonary pressure has dropped back to zero",
+    "The alveolar pressure equals the atmospheric one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flow needs a difference between alveoli and atmosphere. Volume needs a difference across the lung wall. Keep the two apart.",
+    "options": [
+     "It is −7.0, well below the starting −4.0.",
+     "A deeper breath could add far more than 600 mL.",
+     "It is at its highest here, 7.0 cmH<sub>2</sub>O.",
+     "Right: with no difference in pressure between mouth and alveoli, nothing drives flow."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-6",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 1.0 s air flows in at 0.60 L/s. What is the airway resistance, in cmH<sub>2</sub>O per L/s?",
+   "stimulus": "ventilation-pressures-s1",
+   "why": {
+    "correct": "From \"Flow down gradients\": resistance = pressure difference/flow = (0 − (−1.5))/0.60 = 2.5 cmH<sub>2</sub>O per L/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.5,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "cmH2O/(L/s)",
+    "units": [
+     "cmH2O s/L",
+     "cmH2O per L/s"
+    ],
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        0.6
+       ]
+      },
+      "why": "That uses the pleural pressure. Air flows between the mouth and the alveoli, so use the alveolar pressure."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        0.6
+       ]
+      },
+      "why": "Divide the pressure difference by the flow. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-7",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the volume of air in the lungs during the effort. Then give the number, in L.",
+   "stimulus": "ventilation-pressures-s2",
+   "why": {
+    "correct": "Boyle's law: P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>. So V<sub>2</sub> = 1033 × 2.60/1013 = 2.65 L. No air came in. The same air spread out."
+   },
+   "setup": {
+    "answer": "1033 * 2.60 / 1013",
+    "mistakes": [
+     {
+      "expr": "1013 * 2.60 / 1033",
+      "why": "Upside down. The pressure fell, so the volume must come out larger than 2.60."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1033,
+         2.6
+        ]
+       },
+       1013
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "tol": 0.006
+    },
+    "units": [
+     "cmH2O",
+     "L"
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-8",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mL did the chest get larger?",
+   "stimulus": "ventilation-pressures-s2",
+   "why": {
+    "correct": "2.651 − 2.600 = 0.051 L = 51 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1033,
+            2.6
+           ]
+          },
+          1013
+         ]
+        },
+        2.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1033,
+            2.6
+           ]
+          },
+          1013
+         ]
+        }
+       ]
+      },
+      "why": "That is the whole lung volume. Subtract the 2600 mL at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-9",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the pressure at the mouth stand in for the alveolar pressure here?",
+   "stimulus": "ventilation-pressures-s2",
+   "options": [
+    "No air is moving, so there is no pressure drop along the airways",
+    "The mouth and the alveoli are the same distance from the muscles",
+    "The airways have such thin walls that pressure leaks through them",
+    "The tube is wide enough to have hardly any resistance of its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pressure difference = flow × resistance. With zero flow the difference is zero, whatever the resistance.",
+    "options": [
+     "Right: pressure is lost along a tube only when something flows through it.",
+     "Distance does not matter. Flow through a resistance does.",
+     "The walls are not what makes the two pressures equal.",
+     "The tube is shut. It is the lack of flow that counts."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-10",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "When does air flow into the lungs fastest?",
+   "stimulus": "ventilation-pressures-s3",
+   "options": [
+    "Halfway through breathing in, at 1 s",
+    "Just as breathing in starts, at 0 s",
+    "At the end of breathing in, at 2 s",
+    "Halfway through breathing out, 3.5 s"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two clues agree: the lowest alveolar pressure and the steepest part of the volume curve.",
+    "options": [
+     "Right: the alveolar pressure is lowest there, so the driving difference is largest.",
+     "The alveolar pressure is still zero at that moment, so there is no flow yet.",
+     "The volume is highest, but its curve is flat: flow is zero.",
+     "Air is moving out there, because the alveolar pressure is above zero."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-11",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what is the transpulmonary pressure at the end of breathing in (2 s), in cmH<sub>2</sub>O?",
+   "stimulus": "ventilation-pressures-s3",
+   "why": {
+    "correct": "The alveolar pressure is 0 and the pleural pressure is −7.5, so 0 − (−7.5) = 7.5 cmH<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      -7.5
+     ]
+    },
+    "prob": false,
+    "unit": "cmH2O",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the value at the start, before the lung was stretched."
+     },
+     {
+      "value": -7.5,
+      "why": "That is the pleural pressure. Subtract it from the alveolar pressure, 0 − (−7.5)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-12",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person now breathes the same volume through a narrow straw, at the same pace. Which trace changes most in shape?",
+   "stimulus": "ventilation-pressures-s3",
+   "options": [
+    "Volume, which ends up much higher at 2 s",
+    "Pleural pressure, which moves up toward zero",
+    "Alveolar pressure, which swings more widely",
+    "Hardly any, because the lung itself is unchanged"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pressure difference = flow × resistance. Keep the flow and raise the resistance, and the alveolar pressure must swing further.",
+    "options": [
+     "The volume breathed is the same, by the way the question is set up.",
+     "It has to drop further, because the muscles must pull harder.",
+     "Right: the same flow through more resistance needs a larger difference in pressure.",
+     "The lung is the same, but the path for air has more resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-13",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the transpulmonary pressure on the left side, and what does it do to the lung?",
+   "stimulus": "ventilation-pressures-s4",
+   "options": [
+    "−5 cmH<sub>2</sub>O, which pulls the lung inward",
+    "+5 cmH<sub>2</sub>O, which keeps the lung open",
+    "0 cmH<sub>2</sub>O, which keeps the lung at its usual size",
+    "0 cmH<sub>2</sub>O, which lets the lung shrink by recoil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The lung is always pulling inward. It stays open only while the pressure across its wall holds it open.",
+    "options": [
+     "That is the pleural pressure on the right side.",
+     "That is the value on the right side, where the lung is still open.",
+     "With nothing holding it open, the elastic lung shrinks.",
+     "Right: 0 − 0 = 0, so nothing stands against the inward pull of the lung."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-14",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the chest wall on the left side?",
+   "stimulus": "ventilation-pressures-s4",
+   "options": [
+    "It is pulled inward by the shrinking lung",
+    "It springs outward, to a larger size",
+    "It stays where it was, because bone is stiff",
+    "It moves in time with the lung but more slowly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lung and chest wall are two springs that hold each other. Uncouple them and each goes to its own resting size.",
+    "options": [
+     "The two are no longer coupled. The air between them has let go of the pull.",
+     "Right: the inward pull of the lung was holding it back, and that pull is gone.",
+     "The chest wall is springy. At rest it is held in below its own natural size.",
+     "Air now separates the two, so they no longer move together."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-15",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Doctors remove the air from the pleural space through a tube. Why does the lung open again?",
+   "stimulus": "ventilation-pressures-s4",
+   "options": [
+    "The tube blows air into the airways of the lung",
+    "The lung muscle contracts again and pulls it open",
+    "Pleural pressure falls below alveolar pressure",
+    "Alveolar pressure is pushed far above the atmosphere"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Any way of opening a lung raises alveolar minus pleural pressure. Here the pleural side is lowered.",
+    "options": [
+     "The tube sits in the pleural space, outside the lung.",
+     "The lung has no muscle that can expand it.",
+     "Right: that restores a positive transpulmonary pressure, and the lung is stretched open.",
+     "The alveoli stay open to the outside air, so at rest their pressure is zero."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-16",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which muscles does a person use to blow out hard through a trumpet? Select all that apply.",
+   "options": [
+    "The diaphragm, which flattens as it shortens",
+    "The abdominal wall muscles, which push the diaphragm up",
+    "The external intercostals, which lift the ribs",
+    "The internal intercostals, which pull the ribs down"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Quiet breathing out needs no muscle. Forced breathing out does.",
+    "options": [
+     "Not right: that makes the chest larger and pulls air in.",
+     "Right: they raise the pressure in the belly and squeeze the chest from below.",
+     "Not right: lifting the ribs makes the chest larger.",
+     "Right: that makes the chest smaller."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-17",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A spinal cord injury just below the neck leaves the diaphragm working but cuts off the muscles between the ribs and in the belly. What is lost most?",
+   "options": [
+    "A strong cough",
+    "Quiet breathing in",
+    "Quiet breathing out",
+    "The pull of the lung inward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The phrenic nerves to the diaphragm leave the spinal cord in the neck (C3 to C5). The nerves to the other breathing muscles leave lower down.",
+    "options": [
+     "Right: a cough needs the belly and the internal intercostals to squeeze air out fast.",
+     "The diaphragm does most of that work, and its nerve leaves the cord higher up, in the neck.",
+     "That comes from the recoil of the lung, which needs no nerve.",
+     "That comes from the lung tissue itself."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-18",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for quiet breathing in.",
+   "why": {
+    "correct": "Volume changes first, pressure follows, and flow comes last."
+   },
+   "specific": {
+    "frame": "The diaphragm shortens and the chest gets larger. Pleural pressure ___. The lung is stretched, so alveolar pressure ___ the atmospheric value, and air flows ___.",
+    "slots": {
+     "a": {
+      "label": "Pleural pressure",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The chest wall pulls away from the lung, so the pressure between them drops."
+      }
+     },
+     "b": {
+      "label": "Alveolar pressure",
+      "options": [
+       "drops below",
+       "rises above",
+       "stays equal to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More space for the same air means a lower pressure.",
+       "2": "Then no air would move."
+      }
+     },
+     "c": {
+      "label": "Direction",
+      "options": [
+       "in",
+       "out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Air flows toward the lower pressure, which is now in the alveoli."
+      }
+     }
+    },
+    "model": "Pleural pressure falls. The lung is stretched, so alveolar pressure drops below the atmospheric value, and air flows in until the two are equal."
+   }
+  },
+  {
+   "id": "hph-ventilation-pressures-19",
+   "unit": "breathing-mechanics",
+   "topic": "ventilation-pressures",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about pressures at the end of a quiet breath out is right? Select all that apply.",
+   "options": [
+    "Alveolar pressure is below atmospheric pressure",
+    "Pleural pressure is equal to atmospheric pressure",
+    "The inward pull of the lung equals the outward pull of the chest wall",
+    "The breathing muscles are holding the lung open"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "With the muscles relaxed, the resting volume is where two springs balance.",
+    "options": [
+     "Not right: with the airway open and no flow, the two are equal.",
+     "Not right: that would let the lung shrink.",
+     "Right: that balance is what sets the resting volume.",
+     "Not right: they are relaxed. The chest wall does it with its own spring."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidence intervals for… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="People who type all day often get sore wrists. In a trial, 400 of them are randomly assigned to wear a soft splint at night or not.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/intervals-risk-odds.html">
+<meta property="og:title" content="Confidence intervals for… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="People who type all day often get sore wrists. In a trial, 400 of them are randomly assigned to wear a soft splint at night or not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/intervals-risk-odds.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/intervals-risk-odds.html#reading",
+      "name": "Confidence intervals for risk ratios and odds ratios",
+      "url": "https://levlprep.com/biostatistics/notes/intervals-risk-odds.html",
+      "description": "People who type all day often get sore wrists. In a trial, 400 of them are randomly assigned to wear a soft splint at night or not.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "confidence intervals for risk ratios and odds ratios explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counts and categories",
+          "item": "https://levlprep.com/biostatistics/chapters/categorical-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Confidence intervals for risk ratios and odds ratios: notes",
+          "item": "https://levlprep.com/biostatistics/notes/intervals-risk-odds.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="intervals-risk-odds" data-unit="categorical-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/categorical-tests.html">Counts and categories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Confidence intervals for risk ratios and odds ratios: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.6</p>
+<h1 class="deck bk-title" id="r3Title">Confidence intervals for risk <span>ratios and odds ratios</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=intervals-risk-odds">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/intervals-risk-odds.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="intervals-risk-odds">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-n">10</span>Assumptions, ranks and resampling</a>
+    <a class="bk-toc-chap" href="../chapters/categorical-tests.html"><span class="bk-toc-chap-n">11</span><span><b>Counts and categories</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="categorical-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="chi-square-goodness-of-fit"><a href="chi-square-goodness-of-fit.html"><span class="bk-toc-n">11.1</span>Chi-square goodness of fit</a></li><li data-toc-t="fitting-count-models"><a href="fitting-count-models.html"><span class="bk-toc-n">11.2</span>Testing genetic ratios and Poisson counts</a></li><li data-toc-t="two-proportions"><a href="two-proportions.html"><span class="bk-toc-n">11.3</span>Comparing two proportions</a></li><li data-toc-t="contingency-chi-square"><a href="contingency-chi-square.html"><span class="bk-toc-n">11.4</span>Chi-square test for contingency tables</a></li><li data-toc-t="fisher-small-counts"><a href="fisher-small-counts.html"><span class="bk-toc-n">11.5</span>Fisher's exact test and small counts</a></li><li class="current" data-toc-t="intervals-risk-odds"><a href="#main" aria-current="page"><span class="bk-toc-n">11.6</span>Confidence intervals for risk ratios and odds ratios</a><div class="bk-toc-onpage"><p>On this page</p><a href="#ratios-are-lopsided">Ratios are lopsided</a><a href="#an-interval-for-a-risk-ratio">An interval for a risk ratio</a><a href="#an-interval-for-an-odds-ratio">An interval for an odds ratio</a><a href="#what-makes-the-interval-short">What makes the interval short?</a><a href="#reading-intervals-in-papers">Reading intervals in papers</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="mcnemar-paired-counts"><a href="mcnemar-paired-counts.html"><span class="bk-toc-n">11.7</span>McNemar's test for paired categories</a></li><li data-toc-t="simpson-mantel-haenszel"><a href="simpson-mantel-haenszel.html"><span class="bk-toc-n">11.8</span>Simpson's paradox and the Mantel-Haenszel test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>People who type all day often get sore wrists. In a trial, 400 of them are <a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">randomly assigned</a> to wear a soft splint at night or not. After six months 24 of 200 with a splint and 40 of 200 without one have wrist pain (invented data). The risks are 12% and 20%, so the <a class="gl" href="../notes/risk-ratio-difference.html" data-c="risk-ratio">risk ratio</a> is 0.60.</p>
+<p>That is the <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a>. How far off could it be? You know how to make an interval for the <i>difference</i>. Medical papers more often give one for the <i>ratio</i>.</p>
+
+<h2 id="ratios-are-lopsided">Ratios are lopsided</h2>
+<p>A ratio cannot go below 0, but it can go as high as you like. "Half the risk" is 0.5 and "twice the risk" is 2, equally strong effects at unequal distances from 1. So <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> ratios have a long tail to the right, and "estimate ± 1.96 <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard errors</a>" does not fit.</p>
+<figure id="fig-log"  class="bst-figure"><div class="bst-figimg" data-fig="intervals-log-makes-symmetric"><img src="../figures/intervals-log-makes-symmetric.svg" alt="Two curves for many studies in which the true risk ratio is 1. The sample risk ratios bunch up below 1 and have a long tail to the right, past 3. Their logarithms form a symmetric bell curve around 0." width="640" height="534" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Many imagined studies with a true ratio of 1. The log makes the distribution symmetric. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The way out is the natural logarithm, ln. The log of 0.5 is −0.69 and the log of 2 is +0.69. Now they are mirror images, and no difference is <math class="bst-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ln(1) = 0</annotation></semantics></math>. So build the interval on the <a class="gl" href="../notes/misleading-graphs.html" data-c="log-scale">log scale</a>, and then turn the limits back with <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math>.</p>
+
+<h2 id="an-interval-for-a-risk-ratio">An interval for a risk ratio</h2>
+<p>Let <i>a</i> of <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n_1</annotation></semantics></math> and <i>c</i> of <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">n_2</annotation></semantics></math> people have the outcome. The <b><span class="gl" tabindex="0" data-c="se-log-ratio">standard error of the log risk ratio</span></b> is</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>c</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">SE = \sqrt{\frac{1}{a} - \frac{1}{n_1} + \frac{1}{c} - \frac{1}{n_2}}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: splints.</b> Find the 95% <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a> for the risk ratio.</p>
+<p><b>1. Log of the ratio.</b> <math class="bst-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>0.60</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.511</mn></mrow><annotation encoding="application/x-tex">\ln(0.60) = -0.511</annotation></semantics></math>.</p>
+<p><b>2. Standard error.</b> <math class="bst-m"><semantics><mrow><msqrt><mrow><mfrac><mn>1</mn><mn>24</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>200</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>40</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>200</mn></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{1}{24} - \frac{1}{200} + \frac{1}{40} - \frac{1}{200}}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mn>0.0567</mn></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{0.0567}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.238</mn></mrow><annotation encoding="application/x-tex">= 0.238</annotation></semantics></math>.</p>
+<p><b>3. Limits on the log scale.</b> <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.511</mn><mo>±</mo><mn>1.96</mn><mo>×</mo><mn>0.238</mn></mrow><annotation encoding="application/x-tex">-0.511 \pm 1.96 \times 0.238</annotation></semantics></math> gives −0.977 and −0.044.</p>
+<p><b>4. Turn back.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.977</mn></mrow></msup><mo>=</mo><mn>0.38</mn></mrow><annotation encoding="application/x-tex">e^{-0.977} = 0.38</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.044</mn></mrow></msup><mo>=</mo><mn>0.96</mn></mrow><annotation encoding="application/x-tex">e^{-0.044} = 0.96</annotation></semantics></math>.</p>
+<p><b>5. In words.</b> With a splint, the risk of wrist pain was 0.60 times as high. The data fit anything from 0.38 to 0.96 times. The interval leaves out 1, so the difference is significant at the 0.05 level.</p>
+<p><b>6. What it does not show.</b> The benefit may be large (a 62% lower risk) or hardly there (4% lower). And these are people who type all day, not all people.</p>
+</div>
+<figure id="fig-scales"  class="bst-figure"><div class="bst-figimg" data-fig="intervals-risk-ratio-scales"><img src="../figures/intervals-risk-ratio-scales.svg" alt="The interval from 0.38 to 0.96 around a risk ratio of 0.60. On the plain scale the right arm, 0.36, is longer than the left arm, 0.22. On the log scale both arms have the same length: divide or multiply by 1.6. In both cases the interval just leaves out 1." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The right arm is longer on the plain scale. On the log scale both arms are equal. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A quick check of any interval for a ratio: the estimate divided by the lower limit should equal the upper limit divided by the estimate. Here both are 1.6.</p>
+
+<h2 id="an-interval-for-an-odds-ratio">An interval for an odds ratio</h2>
+<p>The method is the same. Just the standard error changes, and it is easier to remember: one over each cell.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>b</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>c</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>d</mi></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">SE = \sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: ladders and back pain.</b> In a <a class="gl" href="../notes/cohort-case-control.html" data-c="case-control-study">case-control study</a>, 45 of 150 house painters with back pain and 36 of 200 without it carry their ladder on one shoulder. Find the <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">odds ratio</a> and its 95% interval.</p>
+<p><b>1. Cells.</b> Cases: 45 yes, 105 no. Controls: 36 yes, 164 no.</p>
+<p><b>2. <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">Odds</a> ratio.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>45</mn><mo>×</mo><mn>164</mn></mrow><mrow><mn>105</mn><mo>×</mo><mn>36</mn></mrow></mfrac><mo>=</mo><mn>1.95</mn></mrow><annotation encoding="application/x-tex">\frac{45 \times 164}{105 \times 36} = 1.95</annotation></semantics></math>, and <math class="bst-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1.95</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.669</mn></mrow><annotation encoding="application/x-tex">\ln(1.95) = 0.669</annotation></semantics></math>.</p>
+<p><b>3. Standard error.</b> <math class="bst-m"><semantics><mrow><msqrt><mrow><mfrac><mn>1</mn><mn>45</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>105</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>36</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>164</mn></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{1}{45} + \frac{1}{105} + \frac{1}{36} + \frac{1}{164}}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.256</mn></mrow><annotation encoding="application/x-tex">= 0.256</annotation></semantics></math>.</p>
+<p><b>4. Limits.</b> <math class="bst-m"><semantics><mrow><mn>0.669</mn><mo>±</mo><mn>1.96</mn><mo>×</mo><mn>0.256</mn></mrow><annotation encoding="application/x-tex">0.669 \pm 1.96 \times 0.256</annotation></semantics></math> gives 0.167 and 1.171. Turned back: 1.18 and 3.23.</p>
+<p><b>5. In words.</b> The odds of one-shoulder carrying are about twice as high in painters with back pain, with a 95% interval from 1.2 to 3.2. This is an <a class="gl" href="../notes/two-variable-graphs.html" data-c="association">association</a>. Painters with pain may also have changed how they carry things.</p>
+</div>
+
+<h2 id="what-makes-the-interval-short">What makes the interval short?</h2>
+<p>Look under the root. The largest term comes from the <i>smallest</i> cell. With 8 exposed cases, 1/8 = 0.125 swamps everything else, even if there are thousands of controls. That is why studies of rare exposures give wide intervals.</p>
+<p>What if a cell is 0? Then the odds ratio is 0 or has no value, and 1/0 has no value either. A common way out is the <b><span class="gl" tabindex="0" data-c="half-count-correction">half-count correction</span></b>: add 0.5 to all four cells. It gives a rough answer. Exact methods on a computer do better.</p>
+
+<h2 id="reading-intervals-in-papers">Reading intervals in papers</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>95% interval for a ratio</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>0.55 to 0.89</td><td>lower risk, clearly</td></tr>
+<tr><td>0.90 to 1.88</td><td>not settled, and a real increase is possible</td></tr>
+<tr><td>0.80 to 11.3</td><td>almost no information, because the study is too small</td></tr>
+<tr><td>1.02 to 1.08</td><td>higher risk, clearly, but by very little</td></tr>
+<tr><td>0.97 to 1.04</td><td>any effect is small, in either direction</td></tr>
+</tbody>
+</table></div>
+<p>Compare the second row with the last. Both contain 1, yet they say different things. "Not significant" alone would hide that.</p>
+<p>The match with a test is close but not perfect. A chi-square test and this interval use slightly different standard errors, so near the edge they can disagree.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Looking for 0 in the interval.</b> For a ratio, no difference is 1.</li>
+<li><b>Forgetting to turn the limits back.</b> A ratio cannot be negative. If you see −0.98, you are still on the log scale.</li>
+<li><b>Using log base 10.</b> Use ln, and turn back with <i>e</i>.</li>
+<li><b>Mixing the two formulas.</b> Risks use row totals with minus signs. Odds use the four cells with plus signs.</li>
+<li><b>Quoting just the estimate.</b> "Triples the risk" and "somewhere between 0.8 and 11 times" are the same study.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:intervals-risk-odds">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="fisher-small-counts.html"><span>&larr; Previous topic</span><b>Fisher's exact test and small counts</b></a><a class="tb-chapter-link next" href="mcnemar-paired-counts.html"><span>Next topic &rarr;</span><b>McNemar's test for paired categories</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/intervals-risk-odds.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:intervals-risk-odds">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -51,6 +51,22 @@
     { key: 'apmicro', dir: 'microeconomics' },
     { key: 'aphug', dir: 'human-geography' },
     { key: 'genetics', dir: 'genetics' },
+    { key: 'biochemistry', dir: 'biochemistry' },
+    { key: 'microbiology', dir: 'microbiology' },
+    { key: 'cellbiology', dir: 'cellbiology' },
+    { key: 'generalchemistry', dir: 'generalchemistry' },
+    { key: 'collegephysics', dir: 'collegephysics' },
+    { key: 'evolution', dir: 'evolution' },
+    { key: 'generalbiology', dir: 'generalbiology' },
+    { key: 'biostatistics', dir: 'biostatistics' },
+    { key: 'humanphysiology', dir: 'humanphysiology' },
+    { key: 'ecology', dir: 'ecology' },
+    { key: 'immunology', dir: 'immunology' },
+    { key: 'collegecalculus', dir: 'collegecalculus' },
+    { key: 'intropsychology', dir: 'intropsychology' },
+    { key: 'sociology', dir: 'sociology' },
+    { key: 'developmentalpsychology', dir: 'developmentalpsychology' },
+    { key: 'nutrition', dir: 'nutrition' },
   ];
   // courses:end
   function courseKey(){
@@ -112,108 +128,12 @@
       .catch(function(){ return []; });
   }
 
-  // AP® Biology's published notes pages (scripts/build-apbio.mjs writes the
-  // list; it is empty until a unit is published) and its glossary page.
-  function bioPages(){
-    return fetch('/bio/assets/notes-index.json')
+  // Every course but Organic Chemistry and A&P: its build script writes notes-index.json (one entry a published notes page),
+  // so a page the author publishes is indexed without touching this file. Empty until something is published.
+  function coursePages(dir){
+    return fetch('/' + dir + '/assets/notes-index.json')
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/bio/glossary.html', title: 'Glossary', data: '/bio/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Chemistry's, the same way (scripts/build-apchem.mjs).
-  function chemPages(){
-    return fetch('/chem/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/chem/glossary.html', title: 'Glossary', data: '/chem/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Physics 1's, the same way (scripts/build-apphys.mjs).
-  function physPages(){
-    return fetch('/physics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/physics/glossary.html', title: 'Glossary', data: '/physics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Calculus AB's, the same way (scripts/build-apcalc.mjs).
-  function calcPages(){
-    return fetch('/calculus/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/calculus/glossary.html', title: 'Glossary', data: '/calculus/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Calculus BC's, the same way (scripts/build-apcalcbc.mjs).
-  function calcBcPages(){
-    return fetch('/calculus-bc/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/calculus-bc/glossary.html', title: 'Glossary', data: '/calculus-bc/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Statistics's, the same way (scripts/build-apstat.mjs).
-  function statPages(){
-    return fetch('/statistics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/statistics/glossary.html', title: 'Glossary', data: '/statistics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Environmental Science's, the same way (scripts/build-apenv.mjs).
-  function envPages(){
-    return fetch('/environmental-science/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/environmental-science/glossary.html', title: 'Glossary', data: '/environmental-science/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Psychology's, the same way (scripts/build-appsych.mjs).
-  function psyPages(){
-    return fetch('/psychology/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/psychology/glossary.html', title: 'Glossary', data: '/psychology/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Precalculus's, the same way (scripts/build-apprecalc.mjs).
-  function pcalcPages(){
-    return fetch('/precalculus/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/precalculus/glossary.html', title: 'Glossary', data: '/precalculus/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Macroeconomics's, the same way (scripts/build-apmacro.mjs).
-  function macPages(){
-    return fetch('/macroeconomics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/macroeconomics/glossary.html', title: 'Glossary', data: '/macroeconomics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Microeconomics's, the same way (scripts/build-apmicro.mjs).
-  function micPages(){
-    return fetch('/microeconomics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/microeconomics/glossary.html', title: 'Glossary', data: '/microeconomics/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // AP® Human Geography's, the same way (scripts/build-aphug.mjs).
-  function hugPages(){
-    return fetch('/human-geography/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/human-geography/glossary.html', title: 'Glossary', data: '/human-geography/assets/glossary.json' }]) : list; })
-      .catch(function(){ return []; });
-  }
-
-  // Genetics's, the same way (scripts/build-genetics.mjs).
-  function genPages(){
-    return fetch('/genetics/assets/notes-index.json')
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(list){ return list.length ? list.concat([{ file: '/genetics/glossary.html', title: 'Glossary', data: '/genetics/assets/glossary.json' }]) : list; })
+      .then(function(list){ return list.length ? list.concat([{ file: '/' + dir + '/glossary.html', title: 'Glossary', data: '/' + dir + '/assets/glossary.json' }]) : list; })
       .catch(function(){ return []; });
   }
 
@@ -221,19 +141,35 @@
     var k = courseKey();
     if(k === 'ochem') return ochemPages();
     if(k === 'anp') return anpPages();
-    if(k === 'apbio') return bioPages();
-    if(k === 'apchem') return chemPages();
-    if(k === 'apphys') return physPages();
-    if(k === 'apcalc') return calcPages();
-    if(k === 'apcalcbc') return calcBcPages();
-    if(k === 'apstat') return statPages();
-    if(k === 'apenv') return envPages();
-    if(k === 'appsych') return psyPages();
-    if(k === 'apprecalc') return pcalcPages();
-    if(k === 'apmacro') return macPages();
-    if(k === 'apmicro') return micPages();
-    if(k === 'aphug') return hugPages();
-    if(k === 'genetics') return genPages();
+    if(k === 'apbio') return coursePages('bio');
+    if(k === 'apchem') return coursePages('chem');
+    if(k === 'apphys') return coursePages('physics');
+    if(k === 'apcalc') return coursePages('calculus');
+    if(k === 'apcalcbc') return coursePages('calculus-bc');
+    if(k === 'apstat') return coursePages('statistics');
+    if(k === 'apenv') return coursePages('environmental-science');
+    if(k === 'appsych') return coursePages('psychology');
+    if(k === 'apprecalc') return coursePages('precalculus');
+    if(k === 'apmacro') return coursePages('macroeconomics');
+    if(k === 'apmicro') return coursePages('microeconomics');
+    if(k === 'aphug') return coursePages('human-geography');
+    if(k === 'genetics') return coursePages('genetics');
+    if(k === 'nutrition') return coursePages('nutrition');
+    if(k === 'developmentalpsychology') return coursePages('developmentalpsychology');
+    if(k === 'sociology') return coursePages('sociology');
+    if(k === 'intropsychology') return coursePages('intropsychology');
+    if(k === 'collegecalculus') return coursePages('collegecalculus');
+    if(k === 'generalbiology') return coursePages('generalbiology');
+    if(k === 'immunology') return coursePages('immunology');
+    if(k === 'biostatistics') return coursePages('biostatistics');
+    if(k === 'humanphysiology') return coursePages('humanphysiology');
+    if(k === 'ecology') return coursePages('ecology');
+    if(k === 'evolution') return coursePages('evolution');
+    if(k === 'collegephysics') return coursePages('collegephysics');
+    if(k === 'generalchemistry') return coursePages('generalchemistry');
+    if(k === 'cellbiology') return coursePages('cellbiology');
+    if(k === 'microbiology') return coursePages('microbiology');
+    if(k === 'biochemistry') return coursePages('biochemistry');
     return Promise.resolve(NREMT_PAGES);
   }
 
@@ -255,6 +191,22 @@
     if(k === 'apmicro') return '<a href="/microeconomics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'aphug') return '<a href="/human-geography/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'genetics') return '<a href="/genetics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'nutrition') return '<a href="/nutrition/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'developmentalpsychology') return '<a href="/developmentalpsychology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'sociology') return '<a href="/sociology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'intropsychology') return '<a href="/intropsychology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'collegecalculus') return '<a href="/collegecalculus/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'generalbiology') return '<a href="/generalbiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'immunology') return '<a href="/immunology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'biostatistics') return '<a href="/biostatistics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'humanphysiology') return '<a href="/humanphysiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'ecology') return '<a href="/ecology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'evolution') return '<a href="/evolution/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'collegephysics') return '<a href="/collegephysics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'generalchemistry') return '<a href="/generalchemistry/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'cellbiology') return '<a href="/cellbiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'microbiology') return '<a href="/microbiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'biochemistry') return '<a href="/biochemistry/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     return '<a href="/nremt/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
   }
 
@@ -1223,6 +1175,102 @@
       'When do I multiply probabilities and when do I add them?',
       'What does a test cross tell me?',
       'How do I read a chi-square result against the critical value?'
+    ],
+    nutrition: [
+      'What is the difference between LDL and HDL?',
+      'What makes a protein complete?',
+      'What does % Daily Value mean?',
+      'Why are some vitamins toxic in excess?'
+    ],
+    developmentalpsychology: [
+      'How do Piaget and Vygotsky differ?',
+      'What are the patterns of attachment?',
+      'What is the difference between cross-sectional and longitudinal studies?',
+      'What are Erikson\'s stages?'
+    ],
+    sociology: [
+      'What is the sociological imagination?',
+      'How do the three main theories differ?',
+      'What is the difference between prejudice and discrimination?',
+      'What does social construction mean?'
+    ],
+    intropsychology: [
+      'What is the difference between negative reinforcement and punishment?',
+      'How do I tell classical from operant conditioning?',
+      'Why can a correlation not show a cause?',
+      'What are the stages of sleep?'
+    ],
+    collegecalculus: [
+      'How do I know which integration method to use?',
+      'How do I set up a related rates problem?',
+      'Which convergence test should I try first?',
+      'What does the mean value theorem say?'
+    ],
+    generalbiology: [
+      'What is the difference between mitosis and meiosis?',
+      'How does water potential move water?',
+      'How do I solve a dihybrid cross?',
+      'What happens in the light reactions?'
+    ],
+    immunology: [
+      'What is the difference between MHC class I and class II?',
+      'How does V(D)J recombination work?',
+      'What do helper T cells actually help?',
+      'How do I read a flow cytometry plot?'
+    ],
+    biostatistics: [
+      'Which statistical test should I use?',
+      'What does a p-value actually mean?',
+      'How do I read an ANOVA table?',
+      'What is the difference between risk ratio and odds ratio?'
+    ],
+    humanphysiology: [
+      'How do I use the Nernst equation?',
+      'What sets cardiac output?',
+      'How does the kidney concentrate urine?',
+      'How do I read an acid-base problem?'
+    ],
+    ecology: [
+      'What is the difference between exponential and logistic growth?',
+      'How do I read a life table?',
+      'How do I use Lotka-Volterra competition?',
+      'What is a keystone species?'
+    ],
+    evolution: [
+      'How do I read a phylogenetic tree?',
+      'How do I test for Hardy-Weinberg?',
+      'What is the difference between drift and selection?',
+      'What does dN/dS tell me?'
+    ],
+    collegephysics: [
+      'How do I choose which way is positive?',
+      'How do I draw a free body diagram?',
+      'How do I solve a circuit with two loops?',
+      'Is this image real or virtual?'
+    ],
+    generalchemistry: [
+      'How do I find the limiting reactant?',
+      'How do I draw a Lewis structure?',
+      'When can I drop x in an ICE table?',
+      'What does the sign of delta G tell me?'
+    ],
+    cellbiology: [
+      'How does a protein get to the right part of the cell?',
+      'How do I read a Western blot?',
+      'What do cyclins and CDKs do?',
+      'How do I order a signaling pathway from mutants?'
+    ],
+    microbiology: [
+      'How do gram-positive and gram-negative walls differ?',
+      'How do I calculate generation time?',
+      'What is the difference between selective and differential media?',
+      'How do bacteria become resistant to antibiotics?'
+    ],
+    biochemistry: [
+      'How do I use the Henderson-Hasselbalch equation?',
+      'What does Km tell me about an enzyme?',
+      'How do I tell competitive from mixed inhibition?',
+      'Why is the actual free energy different from the standard one?'
     ]
   };
 
@@ -1242,6 +1290,22 @@
     apmicro: 'Ask me anything from this course: every published Microeconomics notes page and the glossary are indexed. I can define a term, walk a graph through its shift or its areas, or point you at the page it came from.',
     aphug: 'Ask me anything from this course: every published Human Geography notes page and the glossary are indexed. I can define a term, apply a model to a real place, or point you at the page it came from.',
     genetics: 'Ask me anything from this course: every published Genetics notes page and the glossary are indexed. I can define a term, work a cross or a probability step by step, or point you at the page it came from.',
+    nutrition: 'Ask me anything from this course: every published Nutrition notes page and the glossary are indexed. I can define a term, explain a nutrient or read a label step by step, or point you at the page it came from.',
+    developmentalpsychology: 'Ask me anything from this course: every published Developmental Psychology notes page and the glossary are indexed. I can define a term, compare theories or work through a case step by step, or point you at the page it came from.',
+    sociology: 'Ask me anything from this course: every published Sociology notes page and the glossary are indexed. I can define a term, apply a theory or read a table step by step, or point you at the page it came from.',
+    intropsychology: 'Ask me anything from this course: every published Introductory Psychology notes page and the glossary are indexed. I can define a term, explain a concept or pick apart a study step by step, or point you at the page it came from.',
+    collegecalculus: 'Ask me anything from this course: every published Calculus notes page and the glossary are indexed. I can define a term, work a limit, derivative or integral step by step, or point you at the page it came from.',
+    generalbiology: 'Ask me anything from this course: every published General Biology notes page and the glossary are indexed. I can define a term, explain an idea or read a graph step by step, or point you at the page it came from.',
+    immunology: 'Ask me anything from this course: every published Immunology notes page and the glossary are indexed. I can define a term, trace an immune response or read an experiment step by step, or point you at the page it came from.',
+    biostatistics: 'Ask me anything from this course: every published Biostatistics notes page and the glossary are indexed. I can define a term, pick a test or work a calculation step by step, or point you at the page it came from.',
+    humanphysiology: 'Ask me anything from this course: every published Human Physiology notes page and the glossary are indexed. I can define a term, trace a mechanism or work a calculation step by step, or point you at the page it came from.',
+    ecology: 'Ask me anything from this course: every published Ecology notes page and the glossary are indexed. I can define a term, work a population model or explain an interaction step by step, or point you at the page it came from.',
+    evolution: 'Ask me anything from this course: every published Evolution notes page and the glossary are indexed. I can define a term, read a tree or work a population problem step by step, or point you at the page it came from.',
+    collegephysics: 'Ask me anything from this course: every published College Physics notes page and the glossary are indexed. I can define a term, set up a problem or explain an idea step by step, or point you at the page it came from.',
+    generalchemistry: 'Ask me anything from this course: every published General Chemistry notes page and the glossary are indexed. I can define a term, work a calculation or explain an idea step by step, or point you at the page it came from.',
+    cellbiology: 'Ask me anything from this course: every published Cell and Molecular Biology notes page and the glossary are indexed. I can define a term, explain a process or an experiment step by step, or point you at the page it came from.',
+    microbiology: 'Ask me anything from this course: every published Microbiology notes page and the glossary are indexed. I can define a term, explain a process or work a count step by step, or point you at the page it came from.',
+    biochemistry: 'Ask me anything from this course: every published Biochemistry notes page and the glossary are indexed. I can define a term, explain a pathway or a calculation step by step, or point you at the page it came from.',
     apprecalc: 'Ask me anything from this course: every published Precalculus notes page and the glossary are indexed. I can define a term, work through a function step by step, or point you at the page it came from.'
   };
 

@@ -451,10 +451,11 @@
       var ctr = top + sh * 0.6, L = sh * (ph ? 0.26 : 0.36);
       // the teller's window: the lender behind the counter, the family in front of it
       bg += '<rect class="ilx-window" x="' + f1(8 + sw * 0.06) + '" y="' + f1(ctr - L * 1.25) + '" width="' + f1(sw * 0.28) + '" height="' + f1(L * 1.25) + '" rx="6"/>';
-      bg += figure(8 + sw * 0.2, ctr, L, 'is-e');
+      var AF = window.LevlFx.art, who = function(x, y, h, n){ return AF.person(x, y, h, 0, { who: n, exact: 1 }); };
+      bg += who(8 + sw * 0.2, ctr + L * 0.42, L * 1.55, 'adultold-cE');
       bg += '<rect class="ilx-counter" x="8" y="' + f1(ctr) + '" width="' + f1(sw) + '" height="' + f1(top + sh - ctr) + '"/>';
-      bg += figure(8 + sw * 0.62, top + sh - 6, L * 0.95, 'is-u') + figure(8 + sw * 0.75, top + sh - 6, L * 0.95, 'is-u') + figure(8 + sw * 0.86, top + sh - 6, L * 0.62, 'is-n');
-      fg += tx(8 + sw * 0.2, ctr + 18, 'Lender', 'ilx-gn', 'middle', f) + tx(8 + sw * 0.74, ctr + 18, 'Borrowers', 'ilx-gn', 'middle', f);
+      bg += who(8 + sw * 0.62, top + sh - 6, L * 1.32, 'adult2-cC') + who(8 + sw * 0.75, top + sh - 6, L * 1.24, 'female2-cG') + who(8 + sw * 0.86, top + sh - 6, L * 0.82, 'girl-cL');
+      fg += tx(8 + sw * 0.2, ctr + 18, 'Lender', 'ilx-gn', 'middle', f) + tx(8 + sw * 0.55, ctr + 18, 'Borrowers', 'ilx-gn', 'end', f);
       var cw = Math.min(210, sw * 0.5), cx = ph ? 8 + sw - cw - 10 : 8 + sw * 0.62 - cw / 2, cy = top + 12, ch4 = 5 * (f + 10) + 14;
       bg += '<rect class="ilx-card" x="' + f1(cx) + '" y="' + f1(cy) + '" width="' + f1(cw) + '" height="' + f1(ch4) + '" rx="8"/>';
       fg += tx(cx + 10, cy + 20, 'One-year loan', 'ilx-rh', 'start', f) + tx(cx + 10, cy + 20 + (f + 10), 'Nominal rate ' + n(i, 1) + '%', 'ilx-rl is-i', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 2 * (f + 10), 'Expected inflation ' + n(pe, 1) + '%', 'ilx-rl is-pe', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 3 * (f + 10), 'Planned real rate ' + n(R.planned, 1) + '%', 'ilx-rl', 'start', f - 0.5);

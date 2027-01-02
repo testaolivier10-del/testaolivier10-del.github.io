@@ -1,0 +1,72 @@
+{
+ "topic": "double-slit",
+ "hook": "Shine a laser pointer through two scratches on a blackened piece of glass. You might expect two bright lines on the wall. You get a whole row of them, evenly spaced, with darkness in between. Cover one scratch, and some of the dark places become bright.",
+ "prereq": [
+  {
+   "q": "Two waves arrive half a wavelength apart. What happens?",
+   "options": [
+    "They cancel",
+    "They add to twice the height",
+    "Nothing changes"
+   ],
+   "correct": 0,
+   "why": "Crest meets trough: destructive interference.",
+   "review": "superposition-standing-waves"
+  },
+  {
+   "q": "What is path difference?",
+   "options": [
+    "How much farther one wave has traveled than the other",
+    "The distance between two crests",
+    "The difference in speed of two waves"
+   ],
+   "correct": 0,
+   "why": "It decides whether waves from two sources arrive in step.",
+   "review": "superposition-standing-waves"
+  }
+ ],
+ "figure": {
+  "figure": "double-slit-crests",
+  "caption": "Along the thick lines the two waves are in step. Where these lines meet a screen, there is a bright fringe."
+ },
+ "chain": [
+  {
+   "cause": "Light passes a narrow slit",
+   "effect": "it spreads out on the other side"
+  },
+  {
+   "cause": "Light from two slits overlaps on a screen",
+   "effect": "each point gets two waves with different path lengths"
+  },
+  {
+   "cause": "The paths differ by a whole number of wavelengths",
+   "effect": "crest meets crest: a bright fringe"
+  },
+  {
+   "cause": "They differ by half a wavelength more",
+   "effect": "crest meets trough: a dark fringe"
+  }
+ ],
+ "ideas": [
+  "<b>Bright:</b> $d\\sin\\theta = m\\lambda$, with $m$ = 0, 1, 2 and so on.",
+  "<b>Dark:</b> $d\\sin\\theta = \\left(m + \\frac{1}{2}\\right)\\lambda$.",
+  "<b>On a far screen,</b> for small angles: $y = \\frac{m\\lambda L}{d}$, so the spacing is $\\frac{\\lambda L}{d}$.",
+  "<b>Units:</b> put λ, <i>d</i>, <i>L</i> and <i>y</i> in meters before you calculate.",
+  "<b>Limit:</b> no order higher than $\\frac{d}{\\lambda}$ exists."
+ ],
+ "misconception": {
+  "wrong": "Two slits give two bright lines, one behind each slit.",
+  "right": "That is what a stream of tiny balls would do. Light spreads from each slit as a wave, and the two waves interfere. The brightest fringe lies behind the wall between the slits."
+ },
+ "check": [
+  "cph-double-slit-1",
+  "cph-double-slit-2",
+  "cph-double-slit-3",
+  "cph-double-slit-4",
+  "cph-double-slit-6",
+  "cph-double-slit-7",
+  "cph-double-slit-16",
+  "cph-double-slit-17"
+ ],
+ "summary": "Light from two narrow slits spreads and overlaps. Where one path is longer by a whole number of wavelengths, the light adds up to a bright fringe. Halfway between, it cancels. The angles follow d sin θ = mλ, and on a distant screen the fringes are λL/d apart. The measurement of a few millimeters on a wall gives the wavelength of light."
+}

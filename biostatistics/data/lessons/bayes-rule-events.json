@@ -1,0 +1,71 @@
+{
+ "topic": "bayes-rule-events",
+ "hook": "An app that is right about 95% of rare birds tells you that you just heard one. The chance that you did is about one in three. The app is fine. The bird is rare, and that matters more than people expect.",
+ "prereq": [
+  {
+   "q": "80% of diseased trees have spots. Is this P(spots | diseased) or P(diseased | spots)?",
+   "options": [
+    "P(spots | diseased)",
+    "P(diseased | spots)",
+    "P(spots and diseased)"
+   ],
+   "correct": 0,
+   "why": "\"Of diseased trees\" names the group, so \"diseased\" stands behind the bar.",
+   "review": "conditional-probability-trees"
+  },
+  {
+   "q": "A tree has two paths to \"ferments\", with probabilities 0.01 and 0.03. What is P(ferments)?",
+   "options": [
+    "0.04",
+    "0.0003",
+    "0.02"
+   ],
+   "correct": 0,
+   "why": "Add across the paths that end in the same outcome.",
+   "review": "conditional-probability-trees"
+  }
+ ],
+ "figure": {
+  "figure": "warbler-app-dots",
+  "caption": "Compare the orange dots with the blue ones. Both kinds are flagged."
+ },
+ "chain": [
+  {
+   "cause": "A thing is rare",
+   "effect": "there are far more cases without it"
+  },
+  {
+   "cause": "Even a small share of those cases gives false alarms",
+   "effect": "the false alarms can outnumber the true ones"
+  },
+  {
+   "cause": "You see an alarm",
+   "effect": "the chance that it is true has risen, but may still be low"
+  },
+  {
+   "cause": "A second, independent piece of evidence comes in",
+   "effect": "the chance rises again, starting from the new level"
+  }
+ ],
+ "ideas": [
+  "Bayes: share with cause and evidence, divided by share with the evidence at all.",
+  "Count it out: imagine 1,000 or 10,000 cases and fill in whole numbers.",
+  "<b>Prior</b> is before the evidence, <b>posterior</b> is after.",
+  "The <b>base rate</b> is how common the thing is to begin with. Leave it out, and you will be far too sure."
+ ],
+ "misconception": {
+  "wrong": "The app flags 95% of the rare calls, so a flagged call is rare with probability 0.95.",
+  "right": "That swaps the condition. Ask what share of all <i>flagged</i> calls are rare. Here it is 0.33."
+ },
+ "check": [
+  "bst-bayes-rule-events-1",
+  "bst-bayes-rule-events-2",
+  "bst-bayes-rule-events-3",
+  "bst-bayes-rule-events-5",
+  "bst-bayes-rule-events-7",
+  "bst-bayes-rule-events-10",
+  "bst-bayes-rule-events-14",
+  "bst-bayes-rule-events-16"
+ ],
+ "summary": "Bayes' theorem turns P(evidence | cause) into P(cause | evidence). Take the share of cases with both, and divide by the share of all cases with the evidence. The result depends on the base rate, so the same evidence means less where the cause is rare. The prior is the probability before the evidence and the posterior the one after. Counting out of 1,000 imagined cases is the safest way to do it."
+}

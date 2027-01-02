@@ -1,0 +1,218 @@
+{
+ "id": "frq-trail-camera-battery",
+ "type": "problem",
+ "points": 10,
+ "title": "A camera in the woods",
+ "units": [
+  "electric-circuits"
+ ],
+ "topics": [
+  "emf-internal-resistance",
+  "series-parallel",
+  "electric-power"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A trail camera",
+  "invented": true,
+  "text": "A camera that watches wild animals runs on a battery. At night the battery also feeds an infrared lamp, joined in parallel with the camera. Treat the camera and the lamp as resistors.",
+  "table": {
+   "caption": "The parts (invented data for practice)",
+   "cols": [
+    "Part",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Emf of the battery",
+     "6.30 V"
+    ],
+    [
+     "Internal resistance",
+     "0.20 Ω"
+    ],
+    [
+     "Camera",
+     "20 Ω"
+    ],
+    [
+     "Infrared lamp",
+     "5.0 Ω"
+    ],
+    [
+     "Charge the battery can supply",
+     "7.5 A·h"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the current that the battery delivers at night, with the camera and the lamp both on.",
+   "rubric": [
+    {
+     "point": "Parallel pair: 4.0 Ω",
+     "accept": [
+      "reciprocals of 20 and 5.0 add to 1/4.0"
+     ]
+    },
+    {
+     "point": "Adds the internal resistance in series: 4.2 Ω",
+     "accept": [
+      "4.0 + 0.20"
+     ]
+    },
+    {
+     "point": "1.5 A",
+     "accept": [
+      "6.30/4.2"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1}{20} + \\frac{1}{5.0} = \\frac{1}{4.0}$, so the pair is 4.0 Ω. With the internal resistance the loop has $4.0 + 0.20 = 4.2$ Ω. $I = \\frac{6.30\\ \\text{V}}{4.2\\ \\Omega} = 1.5$ A.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6.3,
+       {
+        "fn": "add",
+        "args": [
+         0.2,
+         {
+          "fn": "parallel",
+          "args": [
+           20,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "amps",
+     "units": [
+      "A",
+      "amp",
+      "ampere",
+      "amperes"
+     ],
+     "mistakes": [
+      {
+       "value": 1.575,
+       "why": "Add the internal resistance to the 4.0 Ω of the parallel pair."
+      },
+      {
+       "value": 0.25,
+       "why": "The camera and the lamp are side by side, so their reciprocals add."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the terminal voltage of the battery and the current through the lamp.",
+   "rubric": [
+    {
+     "point": "6.0 V",
+     "accept": [
+      "6.30 − (1.5)(0.20)"
+     ]
+    },
+    {
+     "point": "1.2 A",
+     "accept": [
+      "6.0/5.0"
+     ]
+    }
+   ],
+   "sample": "$V = 6.30 - (1.5\\ \\text{A})(0.20\\ \\Omega) = 6.0$ V. The lamp has this voltage: $I = \\frac{6.0\\ \\text{V}}{5.0\\ \\Omega} = 1.2$ A.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6,
+       5
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "amps",
+     "units": [
+      "A",
+      "amp",
+      "ampere",
+      "amperes"
+     ],
+     "mistakes": [
+      {
+       "value": 1.26,
+       "why": "Use the terminal voltage, 6.0 V. A part of the emf is lost inside the battery."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "For how many hours can the battery run both? What fraction of its energy is lost inside the battery?",
+   "rubric": [
+    {
+     "point": "5.0 h",
+     "accept": [
+      "7.5 A·h divided by 1.5 A"
+     ]
+    },
+    {
+     "point": "0.048, or about 5%",
+     "accept": [
+      "0.20/4.2, or 0.30/6.30"
+     ]
+    }
+   ],
+   "sample": "$t = \\frac{7.5\\ \\text{A·h}}{1.5\\ \\text{A}} = 5.0$ h. The same current passes through all of the loop, so the share lost inside is $\\frac{0.20}{4.2} = 0.048$, about 5%."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The lamp burns out. Say whether the terminal voltage and the power of the camera go up, go down or stay the same, and explain.",
+   "rubric": [
+    {
+     "point": "The total resistance rises, so the battery delivers a smaller current",
+     "accept": [
+      "one path fewer"
+     ]
+    },
+    {
+     "point": "Less is lost inside, so the terminal voltage goes up",
+     "accept": [
+      "to about 6.24 V"
+     ]
+    },
+    {
+     "point": "The camera has a slightly higher voltage, so its power goes up",
+     "accept": [
+      "P = V²/R with larger V"
+     ]
+    }
+   ],
+   "sample": "With one path fewer the total resistance rises to 20.2 Ω, and the current falls to 0.31 A. Less voltage is lost inside, $(0.31)(0.20) = 0.06$ V, so the terminal voltage rises to 6.24 V. The camera’s power is $\\frac{V^2}{R}$, so it goes up a little."
+  }
+ ]
+}

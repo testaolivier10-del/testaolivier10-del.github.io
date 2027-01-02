@@ -1,0 +1,57 @@
+<p>You want to know if a drop of pond water holds DNA from a rare frog. There may be ten copies among billions of other molecules. No instrument can see ten copies. So you make more, but just of the one stretch you care about.</p>
+
+<h2>Copying one stretch</h2>
+<p>The method is the polymerase chain reaction, or <b>PCR</b>. The tube holds the DNA, two short primers, nucleotides, and a DNA polymerase that survives heat. A machine then changes the temperature in cycles.</p>
+<figure id="fig-cycle" data-fig="pcr-qpcr-cycle"><figcaption>The two primers point toward each other, so each new strand can be a template in the next cycle.</figcaption></figure>
+<ul>
+<li><b>Hot.</b> The two strands separate.</li>
+<li><b>Cooler.</b> Each primer pairs with its matching place, one on each strand.</li>
+<li><b>Warm.</b> The polymerase extends the primers.</li>
+</ul>
+<p>The product runs from one primer to the other and is called the <b>amplicon</b>. In the next cycle the new strands are templates too. That is why the number doubles: 2, 4, 8, and after 30 perfect cycles about a billion from each starting molecule.</p>
+<p>The primers give PCR its aim. A primer of 20 bases is long enough to match just one place in most genomes. If the tube is too cool in the second step, primers also stick to places that match partly, and extra products appear.</p>
+
+<h2>Seeing the amount</h2>
+<p>After 40 cycles, a tube that began with 100 copies and one that began with 10,000 can look the same, because the reactions run out of supplies. The difference shows on the way there. In <b>quantitative PCR</b> (qPCR) a dye glows when it meets double-stranded product, and the machine reads the glow after every cycle.</p>
+<figure id="fig-curves" data-fig="pcr-qpcr-curves"><figcaption>Computed for perfect doubling. The end points are equal. The starting points of the rise are not.</figcaption></figure>
+<p>The cycle where the signal crosses a set line is the <b>threshold cycle</b>, Ct. One cycle earlier means twice the template. Because 2<sup>3.32</sup> = 10, a tenfold difference is worth 3.32 cycles.</p>
+
+<p>So an ordinary PCR answers "is it there?" and a quantitative one answers "how much?" The second question needs a comparison: with another sample, or with tubes that hold known amounts.</p>
+
+<h2>Measuring an mRNA</h2>
+<p>To measure mRNA, first copy it into cDNA with reverse transcriptase, then run qPCR. Samples never hold exactly the same amount of RNA. So you also measure a <b>reference gene</b> whose mRNA level is steady, and you compare each sample with its own reference.</p>
+<div class="worked">
+<p><b>Worked problem: fold change from Ct values.</b> In untreated cells a gene has a Ct of 26.0 and the reference gene 17.0. In treated cells they are 24.5 and 18.5. How much did the mRNA change?</p>
+<p><b>1. Subtract the reference in each sample.</b> Untreated: 26.0 − 17.0 = 9.0. Treated: 24.5 − 18.5 = 6.0. These are the ΔCt values.</p>
+<p><b>2. Subtract the control sample.</b> 6.0 − 9.0 = −3.0. This is ΔΔCt.</p>
+<p><b>3. Turn cycles into a factor.</b> $2^{-(-3.0)} = 2^3 = 8$ times more.</p>
+<p><b>4. Check the direction.</b> The treated sample needs fewer cycles after correction, so it has more. Good.</p>
+</div>
+<p>This shortcut assumes that both reactions double perfectly. To test that, run a dilution series.</p>
+<div class="worked">
+<p><b>Worked problem: read a standard curve.</b> Known samples of 10<sup>5</sup>, 10<sup>4</sup> and 10<sup>3</sup> copies give Ct 17.0, 20.4 and 23.8. An unknown gives 21.8. How many copies did it have?</p>
+<p><b>1. Cost of a tenfold step.</b> 3.4 cycles.</p>
+<p><b>2. Distance from a known sample.</b> 21.8 − 20.4 = 1.4 cycles later than 10<sup>4</sup>.</p>
+<p><b>3. In tenfold steps.</b> $\frac{1.4}{3.4} = 0.41$.</p>
+<p><b>4. Copies.</b> $10^{4 - 0.41} = 3,900$.</p>
+</div>
+
+<h2>Controls</h2>
+<p>PCR can copy a single stray molecule, so the controls matter as much as the samples.</p>
+<table class="compare">
+<thead><tr><th>Control</th><th>What is left out or put in</th><th>A signal here means</th></tr></thead>
+<tbody>
+<tr><th>No-template control</th><td>Water in place of DNA</td><td>A solution is contaminated, or the primers copy each other</td></tr>
+<tr><th>No reverse transcriptase</th><td>RNA that was not copied into cDNA</td><td>Leftover genomic DNA is being copied</td></tr>
+<tr><th>Positive control</th><td>DNA known to hold the target</td><td>The reaction works. No signal means it failed</td></tr>
+<tr><th>Reference gene</th><td>A second gene, in the same samples</td><td>How much RNA went in</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a high Ct as a high amount.</b> It is the reverse.</li>
+<li><b>Reporting a difference in Ct as a fold change.</b> Three cycles are 2<sup>3</sup> = 8 times, not 3.</li>
+<li><b>Skipping the reference gene.</b> A sample with more RNA will look as if every gene went up.</li>
+<li><b>Writing both primers from the same strand.</b> One copies the top strand and one copies the bottom, and each is written from its own 5′ end.</li>
+</ul>

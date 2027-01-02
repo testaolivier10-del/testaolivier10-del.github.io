@@ -1,0 +1,67 @@
+{
+ "topic": "radiation-dose-imaging",
+ "hook": "A tracer is injected into an arm. An hour later a ring of detectors draws a map of the places in the body that burn the most sugar: the brain, the heart, and a tumor nobody knew about. To use radiation well, you have to know how much of it is too much.",
+ "prereq": [
+  {
+   "q": "What is one becquerel?",
+   "options": [
+    "One decay per second",
+    "One joule per kilogram",
+    "One photon per second"
+   ],
+   "correct": 0,
+   "why": "Activity counts decays. This topic adds what they do to tissue.",
+   "review": "half-life-dating"
+  },
+  {
+   "q": "An electron and a positron at rest annihilate. What comes out?",
+   "options": [
+    "Two photons of 511 keV in opposite directions",
+    "One photon of 1.022 MeV",
+    "A proton"
+   ],
+   "correct": 0,
+   "why": "Two are needed so that the momentum stays zero.",
+   "review": "relativistic-energy"
+  }
+ ],
+ "figure": {
+  "figure": "radiation-dose-imaging-pet",
+  "caption": "Two photons draw one line. Thousands of lines draw a tumor."
+ },
+ "chain": [
+  {
+   "cause": "Radiation leaves energy in tissue",
+   "effect": "it breaks molecules, above all DNA"
+  },
+  {
+   "cause": "Energy per kilogram gives the dose in grays",
+   "effect": "a factor for the kind of radiation gives sieverts, a measure of harm"
+  },
+  {
+   "cause": "Benefit and dose are weighed",
+   "effect": "the exam with the lowest dose that answers the question is chosen"
+  }
+ ],
+ "ideas": [
+  "<b>Absorbed dose:</b> $D = \\frac{E}{m}$, in grays: 1 Gy = 1 J/kg.",
+  "<b>Equivalent dose:</b> grays times 1 for X-rays, gamma and beta, times 20 for alpha. The unit is the sievert.",
+  "<b>PET:</b> positrons and electrons annihilate, and the two photons show the line.",
+  "<b>MRI:</b> protons in a magnetic field absorb radio waves at 42.6 MHz for each tesla. No ionizing dose."
+ ],
+ "misconception": {
+  "wrong": "Any radiation is a poison, so every scan should be avoided.",
+  "right": "Everyone gets a few millisieverts a year from nature. A needed scan adds a small risk and can save a life. The rule is: as low as is reasonable, and no scan without a reason."
+ },
+ "check": [
+  "cph-radiation-dose-imaging-1",
+  "cph-radiation-dose-imaging-2",
+  "cph-radiation-dose-imaging-3",
+  "cph-radiation-dose-imaging-4",
+  "cph-radiation-dose-imaging-6",
+  "cph-radiation-dose-imaging-8",
+  "cph-radiation-dose-imaging-14",
+  "cph-radiation-dose-imaging-17"
+ ],
+ "summary": "Dose is energy per kilogram, in grays. Sieverts add how harmful each kind of radiation is. Exams range from a few thousandths of a millisievert to over 20, beside about 3 a year from nature. X-rays and CT send photons through the body. Tracers and PET send them out of it. MRI works with radio waves and magnets and gives no such dose."
+}

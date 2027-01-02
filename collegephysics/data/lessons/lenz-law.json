@@ -1,0 +1,71 @@
+{
+ "topic": "lenz-law",
+ "hook": "Drop a strong magnet down a copper pipe. Copper does not attract magnets. Yet the magnet drifts down as if through honey, and takes seconds instead of half a second. You can look in from the top and watch it float. The pipe is pushing back, and one sentence tells you why.",
+ "prereq": [
+  {
+   "q": "The flux through a loop of 1 turn falls by 0.6 Wb in 0.2 s. How large is the emf?",
+   "options": [
+    "3 V",
+    "0.12 V",
+    "0.6 V"
+   ],
+   "correct": 0,
+   "why": "Faraday’s law gives the size. Lenz’s law adds the direction.",
+   "review": "magnetic-flux-faraday"
+  },
+  {
+   "q": "A loop on this page carries a counterclockwise current. Which way does its field point inside the loop?",
+   "options": [
+    "Out of the page",
+    "Into the page",
+    "Around the loop"
+   ],
+   "correct": 0,
+   "why": "Curl the right fingers with the current. The thumb gives the field inside.",
+   "review": "fields-from-currents"
+  }
+ ],
+ "figure": {
+  "figure": "lenz-law-magnet",
+  "caption": "Growing flux is opposed. Shrinking flux is supported."
+ },
+ "chain": [
+  {
+   "cause": "The flux through a loop changes",
+   "effect": "an induced current starts"
+  },
+  {
+   "cause": "The flux is growing",
+   "effect": "the induced field points against it"
+  },
+  {
+   "cause": "The flux is shrinking",
+   "effect": "the induced field points along with it"
+  },
+  {
+   "cause": "A magnet and a metal move past each other",
+   "effect": "the induced currents push against the motion"
+  }
+ ],
+ "ideas": [
+  "<b>Lenz’s law:</b> the field of the induced current works against the <i>change</i> of flux.",
+  "Four steps: direction of the field, growing or shrinking, direction of the induced field, grip rule for the current.",
+  "It follows from conservation of energy: you must do work to drive a current.",
+  "In solid metal, eddy currents make heat and brake the motion."
+ ],
+ "misconception": {
+  "wrong": "The induced field always points opposite to the outside field.",
+  "right": "It points opposite when the flux <i>grows</i>. When the flux shrinks, it points the <i>same</i> way."
+ },
+ "check": [
+  "cph-lenz-law-1",
+  "cph-lenz-law-2",
+  "cph-lenz-law-3",
+  "cph-lenz-law-4",
+  "cph-lenz-law-5",
+  "cph-lenz-law-10",
+  "cph-lenz-law-12",
+  "cph-lenz-law-16"
+ ],
+ "summary": "Lenz’s law gives the direction of an induced current: its field works against the change of flux. Growing flux is opposed and shrinking flux is supported. The forces on induced currents work against the motion that causes them, so energy is conserved. In solid metal such eddy currents brake trains and heat pans."
+}

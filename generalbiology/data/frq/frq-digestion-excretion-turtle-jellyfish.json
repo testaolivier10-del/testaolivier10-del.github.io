@@ -1,0 +1,256 @@
+{
+ "id": "frq-digestion-excretion-turtle-jellyfish",
+ "type": "problem",
+ "points": 10,
+ "title": "A turtle that lives on jellyfish",
+ "units": [
+  "digestion-excretion"
+ ],
+ "topics": [
+  "nutrients-diet",
+  "osmoregulation-nitrogen-waste",
+  "kidney-nephron"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One day of a young sea turtle",
+  "text": "A young sea turtle eats 2.0 kg of jellyfish a day and drinks nothing. The table describes its food and its ways of losing salt. A reptile’s kidney cannot make urine that is more concentrated than its blood. The salt glands beside its eyes can release strong tears.",
+  "table": {
+   "caption": "The turtle and its food (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Water in 1 kg of jellyfish",
+     "0.96 L"
+    ],
+    [
+     "Dissolved particles in this water, nearly all salt",
+     "1,000 mOsm/L"
+    ],
+    [
+     "Protein in 1 kg of jellyfish",
+     "12 g"
+    ],
+    [
+     "Fat in 1 kg of jellyfish",
+     "2 g"
+    ],
+    [
+     "Most concentrated urine of the turtle",
+     "400 mOsm/L"
+    ],
+    [
+     "Tears from the salt glands",
+     "1,920 mOsm/L"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much energy, in kcal, does the turtle get from the protein and fat of one day’s food? Use 4 kcal per gram of protein and 9 kcal per gram of fat.",
+   "rubric": [
+    {
+     "point": "One kilogram gives 12 × 4 + 2 × 9 = 66 kcal.",
+     "accept": [
+      "48 + 18"
+     ]
+    },
+    {
+     "point": "2.0 kg give 132 kcal.",
+     "accept": [
+      "132 kcal"
+     ]
+    }
+   ],
+   "sample": "One kilogram of jellyfish gives $12 \\times 4 + 2 \\times 9 = 48 + 18 = 66$ kcal. Two kilograms give $2 \\times 66 = 132$ kcal. That is little for so much food, so the turtle must eat a lot of salty prey.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           12,
+           4
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           9
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 66,
+       "why": "That is the energy in 1 kg. The turtle eats 2.0 kg."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         2,
+         14,
+         4
+        ]
+       },
+       "why": "Fat gives 9 kcal per gram, not 4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many mOsm of dissolved particles does the turtle take in per day? What volume of tears, in liters, would carry all of them away?",
+   "rubric": [
+    {
+     "point": "Particles: 2.0 × 0.96 L × 1,000 mOsm/L = 1,920 mOsm.",
+     "accept": [
+      "1,920 mOsm"
+     ]
+    },
+    {
+     "point": "Tears: 1,920 ÷ 1,920 = 1.0 L.",
+     "accept": [
+      "1 L"
+     ]
+    }
+   ],
+   "sample": "The food holds $2.0 \\times 0.96 = 1.92$ L of water with $1.92 \\times 1{,}000 = 1{,}920$ mOsm. Tears hold 1,920 mOsm per liter, so $\\frac{1{,}920}{1{,}920} = 1.0$ L of tears is enough.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.96,
+         1000
+        ]
+       },
+       1920
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         2,
+         0.96
+        ]
+       },
+       "why": "That is the volume of water in the food. Find the particles, then divide by the strength of the tears."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         960,
+         1920
+        ]
+       },
+       "why": "You used 1 kg of jellyfish. The turtle eats 2.0 kg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Show with a calculation that the turtle would dry out if it had kidneys but no salt glands.",
+   "rubric": [
+    {
+     "point": "Urine needed: 1,920 ÷ 400 = 4.8 L per day.",
+     "accept": [
+      "4.8 L"
+     ]
+    },
+    {
+     "point": "The food brings only 1.92 L of water, so the turtle would lose more water than it gains.",
+     "accept": [
+      "4.8 L is more than 1.92 L"
+     ]
+    }
+   ],
+   "sample": "To remove 1,920 mOsm in urine of 400 mOsm per liter takes $\\frac{1{,}920}{400} = 4.8$ L of urine. The food brings 1.92 L of water. The turtle would lose almost 3 L more than it gets each day. With tears, it needs 1.0 L and keeps 0.92 L for its other losses."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A toxin blocks ATP production in the cells of the salt glands. Predict what happens to the osmolarity of the turtle’s blood, and explain why.",
+   "rubric": [
+    {
+     "point": "The osmolarity rises.",
+     "accept": [
+      "blood gets more concentrated"
+     ]
+    },
+    {
+     "point": "The glands move salt against its gradient by active transport, which needs ATP; without it, the salt from the food stays in the blood.",
+     "accept": [
+      "active transport stops"
+     ]
+    }
+   ],
+   "sample": "The osmolarity of the blood rises. Tears are far more concentrated than blood, so salt has to be moved against its gradient, which takes active transport and ATP. When the pumps stop, the salt from the food stays in the body, and the kidneys cannot remove it fast enough."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Mammals that eat salty food in the sea, such as seals, have no salt glands. Name the part of the nephron that lets a mammal make urine stronger than its blood, and explain how it does so.",
+   "rubric": [
+    {
+     "point": "The loop of Henle.",
+     "accept": [
+      "loop of Henle"
+     ]
+    },
+    {
+     "point": "It moves salt into the medulla, so water leaves the collecting duct by osmosis and the urine gets concentrated.",
+     "accept": [
+      "makes a gradient in the medulla that draws water out of the collecting duct"
+     ]
+    }
+   ],
+   "sample": "The loop of Henle. Its ascending limb moves salt out into the medulla but does not let water follow, so the medulla gets very concentrated. When urine flows through the collecting duct, water leaves by osmosis toward the salty medulla. The urine can then be several times as concentrated as the blood."
+  }
+ ]
+}

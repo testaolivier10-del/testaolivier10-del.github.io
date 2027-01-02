@@ -1,0 +1,72 @@
+{
+ "topic": "ecological-models",
+ "hook": "Pour water into a leaky bucket at a steady rate. The level rises, the leak gets stronger, and at some height the bucket stops filling. Forest carbon, frogs in a pond and nutrients in a lake follow the same logic.",
+ "prereq": [
+  {
+   "q": "What does a sample estimate?",
+   "options": [
+    "a value for the whole site",
+    "a value for the sample alone",
+    "the cause of a pattern"
+   ],
+   "correct": 0,
+   "why": "You count a part to learn about the whole.",
+   "review": "sampling-field-data"
+  },
+  {
+   "q": "Two quantities are correlated. What does that show?",
+   "options": [
+    "they change together",
+    "one causes the other",
+    "they are equal in size"
+   ],
+   "correct": 0,
+   "why": "The cause may lie elsewhere.",
+   "review": "ecology-statistics"
+  }
+ ],
+ "figure": {
+  "figure": "pool-model",
+  "caption": "Same rates, two different starts, one final level."
+ },
+ "chain": [
+  {
+   "cause": "A constant amount comes in",
+   "effect": "the stock rises"
+  },
+  {
+   "cause": "Losses are a share of the stock",
+   "effect": "the more there is, the more is lost"
+  },
+  {
+   "cause": "Losses grow until they equal the gains",
+   "effect": "the stock stops changing: equilibrium"
+  },
+  {
+   "cause": "A rate changes",
+   "effect": "the balance moves to a new level"
+  }
+ ],
+ "ideas": [
+  "Next value = value now + gains − losses.",
+  "At equilibrium, gains = losses. Set them equal and solve.",
+  "Negative feedback steadies a system. Positive feedback carries a change further.",
+  "A model is a set of \"if\" statements. Check the \"ifs\".",
+  "Test a model on data that were not used to build it."
+ ],
+ "misconception": {
+  "wrong": "A model with more detail is always the better model.",
+  "right": "Detail costs clarity and needs more data. A model is good if it answers its question and holds up against new data."
+ },
+ "check": [
+  "eco-ecological-models-1",
+  "eco-ecological-models-2",
+  "eco-ecological-models-3",
+  "eco-ecological-models-4",
+  "eco-ecological-models-8",
+  "eco-ecological-models-9",
+  "eco-ecological-models-10",
+  "eco-ecological-models-15"
+ ],
+ "summary": "A model keeps the parts that matter for a question and leaves the rest out. State variables change, parameters stay fixed, and an equilibrium is where gains equal losses. Feedback loops steady a system or push it away. Sensitivity analysis and new data show how far to trust the result."
+}

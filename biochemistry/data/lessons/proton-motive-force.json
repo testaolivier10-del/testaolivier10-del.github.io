@@ -1,0 +1,71 @@
+{
+ "topic": "proton-motive-force",
+ "hook": "In 1961 Peter Mitchell claimed that mitochondria store energy as a difference in protons and not in a special molecule. Most experts did not believe him. They spent years looking for the molecule and never found it. He got the Nobel Prize in 1978.",
+ "prereq": [
+  {
+   "q": "How many protons does the chain move out of the matrix for one NADH?",
+   "options": [
+    "10",
+    "6",
+    "2"
+   ],
+   "correct": 0,
+   "why": "4 at Complex I, 4 at Complex III and 2 at Complex IV.",
+   "review": "electron-transport-complexes"
+  },
+  {
+   "q": "What decides the free energy of moving an ion across a membrane?",
+   "options": [
+    "The concentration difference and the voltage",
+    "The size of the ion and nothing more",
+    "The number of ATP in the cell"
+   ],
+   "correct": 0,
+   "why": "Both terms count when the solute carries a charge.",
+   "review": "transport-energetics"
+  }
+ ],
+ "figure": {
+  "figure": "proton-motive-force-parts",
+  "caption": "Both forces point the same way: into the matrix."
+ },
+ "chain": [
+  {
+   "cause": "The chain moves protons out",
+   "effect": "the outside gets more positive and more acidic"
+  },
+  {
+   "cause": "The membrane does not let them back",
+   "effect": "the difference builds up like water behind a dam"
+  },
+  {
+   "cause": "The force pulls protons toward the matrix",
+   "effect": "they return wherever there is a way through"
+  },
+  {
+   "cause": "One way through is an enzyme that makes ATP",
+   "effect": "the energy ends up in ATP"
+  }
+ ],
+ "ideas": [
+  "<b>Two parts:</b> charge (about 0.15 to 0.18 V) and pH (about 0.5 to 1 unit).",
+  "<b>In kJ/mol for each proton at 25 °C:</b> 5.7 × ΔpH + 96.5 × voltage. The total is about 20.",
+  "<b>In mitochondria</b> most of it is charge. In chloroplasts most of it is pH.",
+  "<b>The membrane must be closed and tight.</b> A leak turns the energy into heat."
+ ],
+ "misconception": {
+  "wrong": "The proton-motive force is just a pH difference.",
+  "right": "In mitochondria the voltage is the larger part, about three quarters of the total."
+ },
+ "check": [
+  "bch-proton-motive-force-1",
+  "bch-proton-motive-force-2",
+  "bch-proton-motive-force-3",
+  "bch-proton-motive-force-6",
+  "bch-proton-motive-force-7",
+  "bch-proton-motive-force-9",
+  "bch-proton-motive-force-10",
+  "bch-proton-motive-force-13"
+ ],
+ "summary": "Electron transport moves protons out of the matrix and leaves it negative and slightly basic. The voltage and the pH difference add up to about 20 kJ for each mole of protons. The return of protons can make ATP, as shown by vesicles with a foreign pump and by sacs that make ATP in the dark after a jump in pH."
+}

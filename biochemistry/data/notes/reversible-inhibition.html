@@ -1,0 +1,59 @@
+<p>Two drug candidates slow the same enzyme by half in a test tube. In a cell, the substrate piles up behind the blocked enzyme. One drug then loses its grip, and the other grips harder. You can tell in advance which is which from a few rate measurements.</p>
+
+<h2>Two places to bind</h2>
+<p>A reversible inhibitor binds with weak interactions and can leave again. The enzyme exists in two forms, free enzyme (E) and ES. So there are three choices.</p>
+<figure id="fig-sites" data-fig="reversible-inhibition-sites"><figcaption>The usual way to draw the three kinds. What counts is which form of the enzyme the inhibitor binds, not where on the surface it sits.</figcaption></figure>
+<ul>
+<li>A <b>competitive inhibitor</b> binds free enzyme only. Often it resembles the substrate and sits in the active site.</li>
+<li>An <b>uncompetitive inhibitor</b> binds ES only. Its site takes shape when the substrate is bound.</li>
+<li>A <b>mixed inhibitor</b> binds both. If it binds both equally well, it is called a <b>noncompetitive inhibitor</b>.</li>
+</ul>
+
+<h2>Two factors, one equation</h2>
+<p>Each binding step has its own dissociation constant, called an <b>inhibition constant</b>. Turn each into a factor:</p>
+<p>$$\alpha = 1 + \frac{[I]}{K_i} \qquad \alpha' = 1 + \frac{[I]}{K_i'}$$</p>
+<p><b>α</b> (alpha) is for binding to free enzyme, with constant <i>K</i><sub>i</sub>. <b>α′</b> (alpha prime) is for binding to ES, with constant <i>K</i><sub>i</sub>′. Without inhibitor both are 1. At [I] = <i>K</i><sub>i</sub>, α is 2. The rate is</p>
+<p>$$v_0 = \frac{V_{max}[S]}{\alpha K_m + \alpha' [S]}$$</p>
+<p><b>A note on symbols.</b> Books differ. Some write <i>K</i><sub>ic</sub> and <i>K</i><sub>iu</sub> for the two constants, some use <i>K</i><sub>I</sub> and <i>K</i><sub>I</sub>′, and some use α for something else. Some also call every mixed inhibitor "noncompetitive". Check how your course defines them. In this course α always goes with free enzyme and α′ with ES.</p>
+<p>Now compare with the plain equation to see what an experiment will show:</p>
+<table class="compare">
+<thead><tr><th>Kind</th><th>Binds</th><th>Apparent <i>V</i><sub>max</sub></th><th>Apparent <i>K</i><sub>m</sub></th><th>High [S] helps?</th></tr></thead>
+<tbody>
+<tr><th>Competitive</th><td>E</td><td>Same</td><td>α<i>K</i><sub>m</sub>, up</td><td>Yes, fully</td></tr>
+<tr><th>Uncompetitive</th><td>ES</td><td><i>V</i><sub>max</sub>/α′, down</td><td><i>K</i><sub>m</sub>/α′, down</td><td>No, it makes the effect stronger</td></tr>
+<tr><th>Mixed</th><td>E and ES</td><td><i>V</i><sub>max</sub>/α′, down</td><td>α<i>K</i><sub>m</sub>/α′, up or down</td><td>Partly, if it prefers E</td></tr>
+<tr><th>Noncompetitive</th><td>E and ES equally</td><td><i>V</i><sub>max</sub>/α′, down</td><td>Same</td><td>No change</td></tr>
+</tbody>
+</table>
+<p>Why would an <i>inhibitor</i> lower <i>K</i><sub>m</sub>? An uncompetitive inhibitor removes ES by binding it. That pulls more E and S together, so the enzyme looks as if it held its substrate more tightly. It is still slower.</p>
+
+<div class="worked">
+<p><b>Worked problem: name it and find the constant.</b> An enzyme has a <i>V</i><sub>max</sub> of 80 units and a <i>K</i><sub>m</sub> of 10 μM. With 12 μM of an inhibitor, the values are 80 units and 40 μM.</p>
+<p><b>1. Compare <i>V</i><sub>max</sub>.</b> The same, so α′ = 1 and nothing binds ES.</p>
+<p><b>2. Compare <i>K</i><sub>m</sub>.</b> $\alpha = \frac{40}{10} = 4.0$. The inhibitor is competitive.</p>
+<p><b>3. Find <i>K</i><sub>i</sub>.</b> $4.0 = 1 + \frac{12}{K_i}$, so $\frac{12}{K_i} = 3.0$ and $K_i = 4.0$ μM.</p>
+</div>
+
+<h2>The same patterns as lines</h2>
+<figure id="fig-lines" data-fig="reversible-inhibition-lines"><figcaption>Lines that meet on the upright axis share <i>V</i><sub>max</sub>. Parallel lines share <i>K</i><sub>m</sub>/<i>V</i><sub>max</sub>. For a mixed inhibitor the lines meet left of the axis. If they meet exactly on the horizontal axis, <i>K</i><sub>m</sub> is shared and the inhibitor is noncompetitive.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: a mixed inhibitor.</b> An enzyme has <i>V</i><sub>max</sub> 90 units and <i>K</i><sub>m</sub> 6.0 μM. An inhibitor at 8.0 μM has <i>K</i><sub>i</sub> = 2.0 μM and <i>K</i><sub>i</sub>′ = 8.0 μM. Find the apparent constants and the rate at 15 μM substrate.</p>
+<p><b>1. Factors.</b> $\alpha = 1 + \frac{8.0}{2.0} = 5.0$ and $\alpha' = 1 + \frac{8.0}{8.0} = 2.0$.</p>
+<p><b>2. Apparent <i>V</i><sub>max</sub>.</b> $\frac{90}{2.0} = 45$ units.</p>
+<p><b>3. Apparent <i>K</i><sub>m</sub>.</b> $\frac{5.0 \times 6.0}{2.0} = 15$ μM.</p>
+<p><b>4. Rate.</b> 15 μM equals the apparent <i>K</i><sub>m</sub>, so half of 45: 22.5 units. The full equation agrees: $\frac{90 \times 15}{5.0 \times 6.0 + 2.0 \times 15} = \frac{1350}{60} = 22.5$.</p>
+</div>
+
+<h2>Ki or IC50?</h2>
+<p>Drug papers often give an <b>IC50</b>, the concentration that halves the rate in one particular test. For a competitive inhibitor it depends on the substrate:</p>
+<p>$$IC_{50} = K_i \left(1 + \frac{[S]}{K_m}\right)$$</p>
+<p>With [S] at <i>K</i><sub>m</sub>, the IC50 is twice <i>K</i><sub>i</sub>. So two labs can report different IC50 values for the same drug, and both can be right. <i>K</i><sub>i</sub> does not depend on [S], so use it to compare drugs.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the 1.</b> α is 1 + [I]/<i>K</i><sub>i</sub>. If <i>K</i><sub>m</sub> goes up 3 times, [I]/<i>K</i><sub>i</sub> is 2.</li>
+<li><b>Sorting inhibitors by where they bind on the surface.</b> Sort them by E, ES or both.</li>
+<li><b>Thinking that a lower <i>K</i><sub>m</sub> is good news.</b> Look at <i>V</i><sub>max</sub> as well.</li>
+<li><b>Swapping α and α′.</b> At very high substrate all enzyme is ES, so only α′ can change <i>V</i><sub>max</sub>.</li>
+</ul>

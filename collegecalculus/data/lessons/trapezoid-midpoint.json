@@ -1,0 +1,71 @@
+{
+ "topic": "trapezoid-midpoint",
+ "hook": "You can find an exact integral only if you have a formula and an antiderivative. A sensor on a tree gives you neither. It gives you seven numbers in twelve hours. Still, the forester wants to know how much water the tree has used. With two simple rules you get a good answer, and you can even say on which side of the truth it lies.",
+ "prereq": [
+  {
+   "q": "A function is positive and rises on $[0, 6]$. What is true for its left sum?",
+   "options": [
+    "It is smaller than the area",
+    "It is larger than the area",
+    "It equals the area"
+   ],
+   "correct": 0,
+   "why": "In each strip the left end is the lowest point.",
+   "review": "area-riemann-sums"
+  },
+  {
+   "q": "On an interval $f'' \\gt 0$. How does the graph lie compared with its tangent lines?",
+   "options": [
+    "above them",
+    "below them",
+    "it crosses each of them"
+   ],
+   "correct": 0,
+   "why": "A graph that is concave up lies above its tangent lines.",
+   "review": "concavity-second-test"
+  }
+ ],
+ "figure": {
+  "figure": "trapezoid-midpoint-chord-tangent",
+  "caption": "The chord cuts below the arch. The tangent line runs above it. The true area lies between the two."
+ },
+ "chain": [
+  {
+   "cause": "Cut the interval into equal strips",
+   "effect": "each strip is almost straight"
+  },
+  {
+   "cause": "Put a chord or a tangent line on each strip",
+   "effect": "you get trapezoids, whose areas are easy"
+  },
+  {
+   "cause": "The graph bends one way",
+   "effect": "one rule is too large and the other too small"
+  },
+  {
+   "cause": "Take more strips",
+   "effect": "both estimates close in on the integral"
+  }
+ ],
+ "ideas": [
+  "Midpoint rule: $M_n = h\\,(f(m_1) + \\dots + f(m_n))$ with the middles of the strips.",
+  "Trapezoidal rule: $T_n = h\\left(\\frac{f(x_0)}{2} + f(x_1) + \\dots + f(x_{n-1}) + \\frac{f(x_n)}{2}\\right)$.",
+  "Concave up: $T_n$ is too large and $M_n$ too small. Concave down: the other way round.",
+  "With a table of readings, the readings decide which rule you can use."
+ ],
+ "misconception": {
+  "wrong": "The trapezoidal rule is better than the midpoint rule, because a trapezoid fits a curve better than a rectangle.",
+  "right": "Tilt the top of the midpoint rectangle until it touches the graph as a tangent line. The area stays the same, and now you see how well it fits. Usually the midpoint rule is off by about half as much."
+ },
+ "check": [
+  "ccl-trapezoid-midpoint-9",
+  "ccl-trapezoid-midpoint-5",
+  "ccl-trapezoid-midpoint-6",
+  "ccl-trapezoid-midpoint-7",
+  "ccl-trapezoid-midpoint-8",
+  "ccl-trapezoid-midpoint-11",
+  "ccl-trapezoid-midpoint-12",
+  "ccl-trapezoid-midpoint-15"
+ ],
+ "summary": "When there is no antiderivative, or only a table, you estimate the integral from heights. The midpoint rule uses the height in the middle of each strip. The trapezoidal rule joins the ends of the strips by chords. If the graph bends one way, the exact value lies between the two estimates."
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "population-structure-fst",
+ "hook": "You pool fish from two ponds and count heterozygotes. There are too few. Inbreeding? You check each pond alone, and both fit Hardy-Weinberg perfectly. The shortage exists only in your bucket. It tells you something important about the ponds.",
+ "prereq": [
+  {
+   "q": "A shortage of heterozygotes compared with 2pq can come from",
+   "options": [
+    "inbreeding, null alleles or mixed samples",
+    "random mating in one large population",
+    "an advantage of heterozygotes"
+   ],
+   "correct": 0,
+   "why": "Several causes give the same deficit.",
+   "review": "testing-hardy-weinberg"
+  },
+  {
+   "q": "Drift and gene flow act on the difference between populations.",
+   "options": [
+    "Drift raises it, gene flow lowers it",
+    "Both raise it",
+    "Drift lowers it, gene flow raises it"
+   ],
+   "correct": 0,
+   "why": "Drift pulls populations apart. Gene flow makes them alike.",
+   "review": "gene-flow"
+  }
+ ],
+ "figure": {
+  "figure": "population-structure-fst-wahlund",
+  "caption": "Count the two-colored fish in each pond. Then think of all 50 as one population."
+ },
+ "chain": [
+  {
+   "cause": "Populations exchange few migrants",
+   "effect": "drift makes their allele frequencies differ"
+  },
+  {
+   "cause": "Each population has less variation than the whole",
+   "effect": "the average within is below the total"
+  },
+  {
+   "cause": "The gap, as a share of the total",
+   "effect": "is the fixation index F<sub>ST</sub>"
+  },
+  {
+   "cause": "A few migrants per generation",
+   "effect": "keep it low"
+  }
+ ],
+ "ideas": [
+  "$F_{ST} = \\frac{H_T - H_S}{H_T}$. Average the allele frequencies for $H_T$ and the heterozygosities for $H_S$.",
+  "No gene flow: it rises as $1 - (1 - \\frac{1}{2N_e})^t$.",
+  "At balance in the island model: $\\frac{1}{4N_e m + 1}$. One migrant per generation gives 0.20.",
+  "Look for the trend with distance, then for pairs that break it."
+ ],
+ "misconception": {
+  "wrong": "A large population needs more migrants to stay connected.",
+  "right": "What counts is the number, $N_e m$. A large population drifts less, so the same few migrants hold it together."
+ },
+ "check": [
+  "evo-population-structure-fst-1",
+  "evo-population-structure-fst-2",
+  "evo-population-structure-fst-3",
+  "evo-population-structure-fst-4",
+  "evo-population-structure-fst-6",
+  "evo-population-structure-fst-8",
+  "evo-population-structure-fst-10",
+  "evo-population-structure-fst-14"
+ ],
+ "summary": "Species are divided into populations, and the division can be measured. F<sub>ST</sub> gives the share of variation that lies between them. Drift raises it, faster in small populations. Gene flow lowers it, and a few migrants per generation go a long way. Distance, roads and dams all leave their trace in it."
+}

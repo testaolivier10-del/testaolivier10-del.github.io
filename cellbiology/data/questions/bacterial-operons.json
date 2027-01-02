@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "bacterial-operons-s1": {
+   "kind": "quantitative",
+   "title": "Four mutants of a sugar operon",
+   "text": "An invented bacterium uses the enzyme FenA to break down a plant sugar. A separate gene, <i>fenR</i>, makes a regulator. Each strain has one change. Enzyme activity was measured after an hour with and without the sugar.",
+   "invented": true,
+   "table": {
+    "caption": "FenA activity (units) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "What was changed",
+     "Activity, no sugar",
+     "Activity, with sugar"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "Nothing",
+      "2",
+      "240"
+     ],
+     [
+      "m1",
+      "<i>fenR</i> deleted",
+      "235",
+      "242"
+     ],
+     [
+      "m2",
+      "Operator sequence changed",
+      "230",
+      "238"
+     ],
+     [
+      "m3",
+      "FenR can no longer bind the sugar",
+      "2",
+      "2"
+     ],
+     [
+      "m4",
+      "−10 sequence of the promoter changed",
+      "0.1",
+      "3"
+     ]
+    ]
+   }
+  },
+  "bacterial-operons-s2": {
+   "kind": "quantitative",
+   "title": "Adding a second copy",
+   "text": "To tell the mutants apart, each strain received a plasmid. Plasmid P1 carries a normal <i>fenR</i> gene and nothing else. Plasmid P2 carries the whole normal operon, but its <i>fenA</i> is broken and makes no enzyme.",
+   "invented": true,
+   "table": {
+    "caption": "FenA activity with a plasmid added (units) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Plasmid",
+     "Activity, no sugar",
+     "Activity, with sugar"
+    ],
+    "rows": [
+     [
+      "m1",
+      "P1",
+      "3",
+      "236"
+     ],
+     [
+      "m2",
+      "P1",
+      "229",
+      "240"
+     ],
+     [
+      "m2",
+      "P2",
+      "231",
+      "239"
+     ],
+     [
+      "m3",
+      "P1",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "bacterial-operons-s3": {
+   "kind": "quantitative",
+   "title": "Two sugars at once",
+   "text": "In <i>Escherichia coli</i>, the <i>lac</i> operon is controlled by a repressor protein that lets go when lactose is present, and by an activator protein, CAP, that binds only when glucose is scarce. The table shows invented mRNA levels for a normal strain and a strain without CAP.",
+   "invented": true,
+   "table": {
+    "caption": "<i>lac</i> mRNA (relative units) (invented data for practice)",
+    "cols": [
+     "Sugars in the broth",
+     "Normal strain",
+     "Strain without CAP"
+    ],
+    "rows": [
+     [
+      "Neither",
+      "1",
+      "1"
+     ],
+     [
+      "Glucose",
+      "1",
+      "1"
+     ],
+     [
+      "Lactose",
+      "100",
+      "3"
+     ],
+     [
+      "Glucose and lactose",
+      "3",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-bacterial-operons-1",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a group of bacterial genes an operon?",
+   "options": [
+    "Each codes for a part of the same large protein",
+    "They share one promoter and one mRNA",
+    "They sit on a plasmid instead of the chromosome",
+    "They are copied at the same time but from separate promoters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One mRNA carries several coding regions, and ribosomes start at each of them.",
+    "options": [
+     "The proteins are often steps of one pathway, but each gene makes its own protein.",
+     "Right: one start signal controls them, so they switch on and off together.",
+     "Most operons are on the main chromosome.",
+     "With separate promoters, each gene could be controlled on its own."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-2",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the sugar raise FenA activity in the wild type?",
+   "stimulus": "bacterial-operons-s1",
+   "why": {
+    "correct": "$\\frac{240}{2} = 120$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      240,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 238,
+      "why": "That is the difference. \"By what factor\" asks for a ratio, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-3",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does strain m1 say about the normal job of FenR?",
+   "stimulus": "bacterial-operons-s1",
+   "options": [
+    "It keeps the genes off when there is no sugar",
+    "It turns the genes on when the sugar arrives",
+    "It breaks down the sugar before the enzyme can",
+    "It has no job, because activity with sugar is unchanged"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take a part away and see which way the output moves. Losing a repressor protein turns genes on. Losing an activator protein leaves them off.",
+    "options": [
+     "Right: without FenR the genes are on in both conditions, so FenR must have been holding them off.",
+     "Then deleting it would leave the genes off, and activity would stay low.",
+     "The enzyme is made without any sugar in m1, so this is about switching the genes.",
+     "Look at the column without sugar. Activity there rose from 2 to 235."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-4",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is m3 off even when the sugar is present?",
+   "stimulus": "bacterial-operons-s1",
+   "options": [
+    "Its promoter is too weak for RNA polymerase",
+    "The sugar no longer gets into this strain",
+    "It makes no FenR, so nothing turns the genes on",
+    "Its FenR never leaves the operator"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "FenR has two jobs in two places: holding the DNA and sensing the sugar. m3 lost the second one.",
+    "options": [
+     "Only <i>fenR</i> was changed in m3. The promoter is normal.",
+     "Nothing in the change affects how the sugar enters.",
+     "A strain with no FenR is m1, and it is fully on.",
+     "Right: the sugar is the inducer. A regulator that ignores it never lets go."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-5",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strains m1 and m2 look almost the same in the table. What is the best explanation?",
+   "stimulus": "bacterial-operons-s1",
+   "options": [
+    "Both changes destroy the enzyme FenA",
+    "Both changes stop the cell from making FenR",
+    "Both keep FenR off the operator",
+    "Both changes make the promoter stronger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same result can come from a missing protein or a missing binding site. It takes a second experiment to tell them apart.",
+    "options": [
+     "FenA works well in both strains. Activity is above 230.",
+     "In m2 the <i>fenR</i> gene is untouched, so the protein is made.",
+     "Right: m1 has no FenR, and m2 has FenR with nowhere to bind.",
+     "Neither change is in the promoter."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-6",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for m1 with P1 show?",
+   "stimulus": "bacterial-operons-s2",
+   "options": [
+    "A gene controls just the DNA molecule that carries it",
+    "FenR from the plasmid reaches the chromosome",
+    "The plasmid replaced the mutant chromosome",
+    "P1 brings in a normal operator"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If a second copy elsewhere in the cell fixes the defect, the missing part was something that can move, such as a protein.",
+    "options": [
+     "The plasmid gene controlled the operon on the chromosome, so its product moved between them.",
+     "Right: FenR is a protein that spreads through the cell. It is trans-acting.",
+     "The chromosome stays. The cell now has both.",
+     "P1 carries <i>fenR</i> and nothing else."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-7",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Neither plasmid restores control in m2. Which conclusion fits?",
+   "stimulus": "bacterial-operons-s2",
+   "options": [
+    "The changed part acts on its own DNA alone",
+    "The changed part is a protein that both plasmids fail to make",
+    "Plasmids are the wrong tool for testing this strain",
+    "The operator needs the sugar in order to bind FenR"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An operator is a place, not a product. A good copy on another DNA molecule does nothing for the broken one.",
+    "options": [
+     "Right: P2 has a normal operator, but it cannot help the genes on the chromosome. The operator is cis-acting.",
+     "Both plasmids carry a good <i>fenR</i>, and P1 fixed m1.",
+     "The same plasmid P1 worked in m1. The method is fine.",
+     "The sugar removes FenR. Here FenR has no site to hold in either condition."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-8",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "specific",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict the missing row, m3 with P1. This cell makes normal FenR and FenR that ignores the sugar.",
+   "stimulus": "bacterial-operons-s2",
+   "why": {
+    "correct": "Normal FenR lets go, and the altered FenR takes its place. So this mutation wins even when a good gene is present."
+   },
+   "specific": {
+    "frame": "With the sugar present, activity is ___, because the ___ stays on the operator.",
+    "slots": {
+     "a": {
+      "label": "Activity",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would need every operator to be free. The FenR that ignores the sugar still sits there."
+      }
+     },
+     "b": {
+      "label": "What stays bound",
+      "options": [
+       "FenR that ignores the sugar",
+       "normal FenR",
+       "sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Normal FenR binds the sugar and lets go.",
+       "2": "The sugar binds FenR, not the DNA."
+      }
+     }
+    },
+    "model": "With the sugar present, activity is low, because the FenR that ignores the sugar stays on the operator."
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-9",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which condition leaves the operator free but CAP off the DNA in the normal strain?",
+   "stimulus": "bacterial-operons-s3",
+   "options": [
+    "Neither sugar",
+    "Glucose",
+    "Lactose",
+    "Glucose and lactose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take the two switches one at a time. Lactose controls the repressor protein. Glucose controls CAP.",
+    "options": [
+     "Glucose is scarce, so CAP is on. With no lactose, the operator is covered.",
+     "With no lactose the repressor protein stays on the operator.",
+     "Here the operator is free, and CAP is on the DNA too. That gives the highest level.",
+     "Right: lactose frees the operator, and glucose keeps CAP away."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-10",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With lactose as the sole sugar, how many times does CAP raise transcription? Compare the two strains.",
+   "stimulus": "bacterial-operons-s3",
+   "why": {
+    "correct": "With CAP the level is 100 and without it 3: $\\frac{100}{3} = 33$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      100,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That compares lactose with no sugar in one strain, so two switches change at once. Compare the strains in the lactose row."
+     },
+     {
+      "value": 97,
+      "why": "That is the difference. Divide to get \"how many times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-11",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the advantage to the cell of needing both switches?",
+   "stimulus": "bacterial-operons-s3",
+   "options": [
+    "It makes the enzymes even when lactose is absent",
+    "It can break down glucose with the same enzymes",
+    "It saves energy while glucose is there",
+    "It can keep the operator covered day and night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The operon answers two questions: is lactose here, and is it worth using now?",
+    "options": [
+     "Without lactose the level stays at 1.",
+     "The <i>lac</i> enzymes work on lactose. Glucose has its own pathway.",
+     "Right: glucose is easier to use. With both sugars the level is 3, not 100.",
+     "Then lactose could never be used."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-12",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The <i>trp</i> operon codes for enzymes that make the amino acid tryptophan. Its repressor protein binds the operator only when it holds tryptophan. What happens when a cell is moved to broth rich in tryptophan?",
+   "options": [
+    "The operon turns on, because tryptophan is an inducer",
+    "It turns off, because tryptophan is a corepressor",
+    "The operon turns on, because more enzymes are needed",
+    "Nothing changes, because the operon has no operator"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sugar operons are off until the food arrives. Operons that build something are on until the product piles up.",
+    "options": [
+     "An inducer removes a repressor protein. Tryptophan helps this one bind.",
+     "Right: the end product shuts down its own pathway.",
+     "The cell already has the product, so it needs fewer enzymes.",
+     "The repressor protein binds an operator, just as in the <i>lac</i> operon."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-13",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "IPTG binds the <i>lac</i> repressor protein as lactose products do, but the cell cannot break it down. What do you expect after adding IPTG to cells growing without glucose? Select all that apply.",
+   "options": [
+    "The operator is freed",
+    "The <i>lac</i> enzymes digest the IPTG",
+    "The operon stays on for as long as IPTG is there",
+    "The operon gets shut off after a few minutes by its own enzymes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "An inducer that is not used up gives a steady signal. That is why labs like it.",
+    "options": [
+     "Right: the repressor protein changes shape and lets go.",
+     "Not right: that is the useful difference. IPTG is not broken down.",
+     "Right: its level does not fall, so the signal is steady.",
+     "Not right: that can happen with lactose, which the enzymes use up."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-14",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation in a bacterium leaves an operon off under every condition. Which single change could do this? Select all that apply.",
+   "options": [
+    "A repressor protein that can no longer bind DNA",
+    "An operator that the repressor protein no longer recognizes",
+    "A promoter that RNA polymerase no longer recognizes",
+    "An inducer that binds the repressor protein more tightly"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask what each change does to RNA polymerase. Can it bind, and is its way clear?",
+    "options": [
+     "Not right: that leaves the operon on.",
+     "Not right: the operon would be on in all conditions.",
+     "Right: with no place to start, no other switch matters.",
+     "Not right: that would turn the operon on more easily."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-15",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bacterium makes an amino acid with an operon that works like <i>trp</i>. In one strain the operon stays on, even in broth full of the amino acid. Adding a plasmid with the normal repressor gene switches it off. What is broken?",
+   "options": [
+    "The operator of the operon on the chromosome",
+    "The amino acid is not getting into the cells",
+    "The repressor protein",
+    "The promoter, which has become too strong for control"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always on in the presence of the corepressor means no control. The plasmid test says the lost part is a protein.",
+    "options": [
+     "A new repressor protein could not use a broken operator, so the plasmid would not help.",
+     "Then a second repressor gene would make no difference.",
+     "Right: a good copy from the plasmid fixes it, so the missing part is one that moves.",
+     "A changed promoter is part of its own DNA. A plasmid gene would not repair it."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-16",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What part of the cell does a repressor protein touch when it does its job?",
+   "options": [
+    "The start codon of the mRNA",
+    "The active site of the enzyme it controls",
+    "The ribosome that reads the operon",
+    "A short stretch of DNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Its shape fits the bases of the operator, much as a key fits a lock.",
+    "options": [
+     "That is where translation begins. Repressor proteins act before any mRNA is made.",
+     "It controls how much enzyme is made, not how the enzyme works.",
+     "Ribosomes come later, once there is mRNA.",
+     "Right: the operator, close to the promoter."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-17",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strain with a measured enzyme gives 1,850 units with an inducer and 45 units without it. A blank tube with no cells reads 5 units, and this belongs to every reading. Write the setup for how many times the inducer raises activity. Then give the number.",
+   "why": {
+    "correct": "Take the blank from each reading first: $\\frac{1850 - 5}{45 - 5} = \\frac{1845}{40} = 46$ times."
+   },
+   "setup": {
+    "answer": "(1850 - 5) / (45 - 5)",
+    "mistakes": [
+     {
+      "expr": "(1850 - 5) / 45",
+      "why": "The blank is in both readings, so subtract it from both."
+     },
+     {
+      "expr": "(1850 - 45) / 5",
+      "why": "That divides the rise by the blank. Divide the corrected high reading by the corrected low one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1850,
+         5
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         45,
+         5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "cel-bacterial-operons-18",
+   "unit": "controlling-genes",
+   "topic": "bacterial-operons",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One operon has three genes for enzymes. Each mRNA made from it lasts long enough for 20 ribosomes to translate each coding region. How many enzyme molecules, of all three kinds together, come from 5 of these mRNAs?",
+   "why": {
+    "correct": "$5 \\times 3 \\times 20 = 300$ molecules, 100 of each kind."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      3,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is one kind of enzyme. Every mRNA carries all three coding regions."
+     },
+     {
+      "value": 60,
+      "why": "That is from one mRNA. There are 5."
+     }
+    ]
+   }
+  }
+ ]
+}

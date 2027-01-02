@@ -1,0 +1,182 @@
+{
+ "id": "frq-a-quiet-year-at-the-ferry-office",
+ "type": "problem",
+ "points": 9,
+ "title": "A quiet year at the ferry office",
+ "units": [
+  "middle-adulthood"
+ ],
+ "topics": [
+  "midlife-health",
+  "midlife-intelligence",
+  "expertise-work",
+  "midlife-family"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways to plan a timetable",
+  "invented": true,
+  "text": "A ferry company tests 60 planners on two tasks. In the first they plan a timetable for its own harbor. In the second they plan one for an imaginary harbor with rules nobody knows. The score is the number of errors, so lower is better. The company also asks about strain at work. Hedvig, 54, plans timetables and has done so for 25 years. She says: \"Mornings I see to my father, evenings to my daughter, who is 15. The work itself I like. But since the new system came, I may not change a thing in the plan. I wake at four. The captains used to be friends. Now I just want them off the phone.\"",
+  "table": {
+   "caption": "Average number of errors (invented data for practice)",
+   "cols": [
+    "Planners",
+    "Own harbor",
+    "Imaginary harbor"
+   ],
+   "rows": [
+    [
+     "Aged 25 to 35, about 3 years of experience",
+     "9.0",
+     "12.0"
+    ],
+    [
+     "Aged 50 to 60, about 24 years of experience",
+     "6.0",
+     "15.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Compare the two age groups on each task. Name the kind of intelligence that explains each result.",
+   "rubric": [
+    {
+     "point": "Own harbor: the older group makes fewer errors (6.0 against 9.0), which fits crystallized intelligence (or expertise).",
+     "accept": [
+      "knowledge from experience",
+      "crystallized"
+     ]
+    },
+    {
+     "point": "Imaginary harbor: the older group makes more errors (15.0 against 12.0), which fits fluid intelligence.",
+     "accept": [
+      "new problem, no knowledge helps",
+      "fluid"
+     ]
+    }
+   ],
+   "sample": "In their own harbor the older planners make 3 errors fewer. They use knowledge that they have collected, which is crystallized intelligence. In the imaginary harbor they make 3 errors more. Nothing they know helps there, so fluid intelligence decides, and it declines slowly from early adulthood."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent does the older group make fewer errors than the younger group in their own harbor? Then explain why one may not conclude that errors of a person fall by this percent from 30 to 55.",
+   "rubric": [
+    {
+     "point": "(9.0 − 6.0)/9.0 = 33%.",
+     "accept": [
+      "one third fewer",
+      "33.3%"
+     ]
+    },
+    {
+     "point": "The two groups are different people, tested once: cohort or selection may play a part (for example, weak planners have left the job).",
+     "accept": [
+      "cross-sectional",
+      "those who did badly have left",
+      "different cohorts"
+     ]
+    }
+   ],
+   "sample": "(9.0 − 6.0)/9.0 = 33% fewer errors. But the same people were not followed. The groups differ in cohort and training, and planners who made many errors may have left the company long ago.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         9.0,
+         6.0
+        ]
+       },
+       9.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           9.0,
+           6.0
+          ]
+         },
+         6.0
+        ]
+       },
+       "why": "Divide by the errors of the younger group, 9.0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Name two signs of burnout in Hedvig's words, and one condition at work that may have led to it. Quote or describe her words for each.",
+   "rubric": [
+    {
+     "point": "One sign, for example exhaustion or poor recovery: \"I wake at four.\"",
+     "accept": [
+      "bad sleep",
+      "exhaustion"
+     ]
+    },
+    {
+     "point": "A second sign: distance from the people at work, \"I just want them off the phone.\"",
+     "accept": [
+      "cynicism",
+      "she keeps away from the captains"
+     ]
+    },
+    {
+     "point": "A condition: loss of control, \"I may not change a thing in the plan.\"",
+     "accept": [
+      "no say over her work",
+      "the new system"
+     ]
+    }
+   ],
+   "sample": "She wakes at four, which points to exhaustion. The captains used to be friends, and now she keeps them away: this is the distance part. A likely cause is that she has lost control, since she may no longer change anything in the plan."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name Hedvig's situation in her family, and suggest one step that the company could take. Say why it goes to the source and not just to the signs.",
+   "rubric": [
+    {
+     "point": "Sandwich generation: she cares for her father and for her daughter.",
+     "accept": [
+      "cares in both directions"
+     ]
+    },
+    {
+     "point": "A step that changes load or control, with a reason: for example let planners change the plan, or flexible morning hours, because this removes a cause and does not just teach her to bear it.",
+     "accept": [
+      "give back a say over the timetable",
+      "flexible hours",
+      "share the work"
+     ]
+    }
+   ],
+   "sample": "She belongs to the sandwich generation. The company could let experienced planners correct the plan again. This gives back control, which is one of the causes, while a course on relaxing would leave the cause in place."
+  }
+ ]
+}

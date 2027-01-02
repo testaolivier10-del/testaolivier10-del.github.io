@@ -1,0 +1,72 @@
+{
+ "topic": "vdj-gene-segments",
+ "hook": "Your genome has about 20,000 protein-coding genes. Your B cells can make many millions of different antibodies. So there cannot be one gene for each antibody. What you inherit is a kit of parts, and each B cell builds its own gene from it.",
+ "prereq": [
+  {
+   "q": "Which part of an antibody touches the antigen?",
+   "options": [
+    "The variable regions of both chains",
+    "The constant regions of the heavy chains",
+    "The hinge between the two arms"
+   ],
+   "correct": 0,
+   "why": "The variable regions form the binding site.",
+   "review": "antibody-structure"
+  },
+  {
+   "q": "How many different antigen receptors does one lymphocyte carry?",
+   "options": [
+    "Copies of one kind",
+    "One of each kind the body can make",
+    "A new kind after each infection"
+   ],
+   "correct": 0,
+   "why": "One cell, one kind of receptor. That is what clonal selection works on.",
+   "review": "clonal-selection"
+  }
+ ],
+ "figure": {
+  "figure": "vdj-gene-segments-heavy",
+  "caption": "One B cell joins V2, D2 and J1. The rest of the kit is left over or lost."
+ },
+ "chain": [
+  {
+   "cause": "You inherit V, D and J segments that lie far apart",
+   "effect": "no cell can read a complete receptor gene from this DNA"
+  },
+  {
+   "cause": "A developing B cell picks one segment of each kind and joins them",
+   "effect": "the DNA of that cell is changed for good"
+  },
+  {
+   "cause": "The gene is copied, and splicing connects the constant region",
+   "effect": "the cell can make a complete chain"
+  },
+  {
+   "cause": "Another B cell picks other segments",
+   "effect": "it makes a different receptor from the same inherited kit"
+  }
+ ],
+ "ideas": [
+  "Heavy chain: V, D and J. Light chain, kappa or lambda: V and J.",
+  "V, D and J are joined in the <b>DNA</b>. The constant region is connected in the <b>RNA</b>.",
+  "Choices inside a chain multiply. Kappa and lambda totals add, because a light chain is one or the other.",
+  "DNA between the joined segments is cut out. DNA outside them stays.",
+  "The third loop of the binding site, CDR3, is coded where the segments meet."
+ ],
+ "misconception": {
+  "wrong": "Each antibody has its own gene in the genome.",
+  "right": "You inherit segments. Each developing lymphocyte builds its own receptor gene by joining a few of them."
+ },
+ "check": [
+  "imm-vdj-gene-segments-1",
+  "imm-vdj-gene-segments-2",
+  "imm-vdj-gene-segments-3",
+  "imm-vdj-gene-segments-6",
+  "imm-vdj-gene-segments-7",
+  "imm-vdj-gene-segments-10",
+  "imm-vdj-gene-segments-11",
+  "imm-vdj-gene-segments-14"
+ ],
+ "summary": "Antigen receptor genes come in pieces. A developing lymphocyte joins one V, one D (in heavy chains) and one J segment in its DNA, and splicing later adds the constant region to the message. The change is permanent and belongs to that cell and its descendants. A small inherited kit can therefore give a very large number of receptors."
+}

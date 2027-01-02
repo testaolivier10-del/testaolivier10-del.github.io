@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Null and alternative… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A clinic changes its booking system. Last year the mean wait was 42 minutes. In a sample of this month's visits, the mean is 39 minutes.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/null-alternative.html">
+<meta property="og:title" content="Null and alternative… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A clinic changes its booking system. Last year the mean wait was 42 minutes. In a sample of this month's visits, the mean is 39 minutes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/null-alternative.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/null-alternative.html#reading",
+      "name": "Null and alternative hypotheses, one-sided and two-sided",
+      "url": "https://levlprep.com/biostatistics/notes/null-alternative.html",
+      "description": "A clinic changes its booking system. Last year the mean wait was 42 minutes. In a sample of this month's visits, the mean is 39 minutes.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "null and alternative hypotheses one-sided and two-sided explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hypothesis testing",
+          "item": "https://levlprep.com/biostatistics/chapters/hypothesis-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Null and alternative hypotheses, one-sided and two-sided: notes",
+          "item": "https://levlprep.com/biostatistics/notes/null-alternative.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="null-alternative" data-unit="hypothesis-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hypothesis-tests.html">Hypothesis testing</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Null and alternative hypotheses, one-sided and two-sided: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.1</p>
+<h1 class="deck bk-title" id="r3Title">Null and alternative hypotheses, <span>one-sided and two-sided</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=null-alternative">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/null-alternative.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="null-alternative">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+    <a class="bk-toc-chap" href="../chapters/hypothesis-tests.html"><span class="bk-toc-chap-n">8</span><span><b>Hypothesis testing</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="hypothesis-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="null-alternative"><a href="#main" aria-current="page"><span class="bk-toc-n">8.1</span>Null and alternative hypotheses, one-sided and two-sided</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-null-hypothesis-nothing-is-going">The null hypothesis: nothing is going on</a><a href="#the-alternative-hypothesis-something-is">The alternative hypothesis: something is</a><a href="#comparing-two-groups">Comparing two groups</a><a href="#one-side-or-two">One side or two?</a><a href="#neither-hypothesis-is-what-you-saw">Neither hypothesis is what you saw</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="p-value-meaning"><a href="p-value-meaning.html"><span class="bk-toc-n">8.2</span>What a p-value is</a></li><li data-toc-t="significance-critical-values"><a href="significance-critical-values.html"><span class="bk-toc-n">8.3</span>Significance levels and critical values</a></li><li data-toc-t="one-proportion-tests"><a href="one-proportion-tests.html"><span class="bk-toc-n">8.4</span>The binomial test and the z-test for a proportion</a></li><li data-toc-t="type-i-type-ii"><a href="type-i-type-ii.html"><span class="bk-toc-n">8.5</span>Type I and Type II errors</a></li><li data-toc-t="statistical-power"><a href="statistical-power.html"><span class="bk-toc-n">8.6</span>Statistical power</a></li><li data-toc-t="tests-match-intervals"><a href="tests-match-intervals.html"><span class="bk-toc-n">8.7</span>How tests and confidence intervals agree</a></li><li data-toc-t="p-value-misreadings"><a href="p-value-misreadings.html"><span class="bk-toc-n">8.8</span>What a p-value does not tell you</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A clinic changes its booking system. Last year the mean wait was 42 minutes. In a <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> of this month's visits, the mean is 39 minutes. Did the new system change anything, or did this sample just happen to come out low? Samples vary, as you saw in <a class="gl" href="../notes/sampling-distribution-idea.html" data-c="sampling-distribution">Sampling distributions</a>, so both are possible. A <b><span class="gl" tabindex="0" data-c="hypothesis-test">hypothesis test</span></b> is a method for weighing them.</p>
+<p>A test does not begin with the data. It begins with two claims about the <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a>.</p>
+
+<h2 id="the-null-hypothesis-nothing-is-going">The null hypothesis: nothing is going on</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="null-hypothesis">null hypothesis</span></b>, written <i>H</i><sub>0</sub> ("H naught" or "H zero"), says that the <a class="gl" href="../notes/populations-parameters.html" data-c="parameter">parameter</a> has one exact value. That value usually means no change, no difference or no effect. For the clinic, it says that the mean wait of <i>all</i> visits under the new system is still 42 minutes:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>μ</mi><mo>=</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">H_0: \mu = 42</annotation></semantics></math></p>
+<p>The number in it, 42, is the <b><span class="gl" tabindex="0" data-c="null-value">null value</span></b>. It comes from outside the new sample: from past records, a legal limit, a theory, or plain chance.</p>
+<p>Why start from "nothing is going on"? Because it is exact. If the mean is still 42, you can work out what samples should look like. "The wait has changed" does not say by how much, so it makes no single prediction that you could compare with your data.</p>
+
+<h2 id="the-alternative-hypothesis-something-is">The alternative hypothesis: something is</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="alternative-hypothesis">alternative hypothesis</span></b>, <i>H</i><sub>A</sub>, says that the null hypothesis is wrong. Some books write <i>H</i><sub>a</sub> or <i>H</i><sub>1</sub>. They mean the same. There are three forms:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>The question says</th><th>Alternative</th><th>Name</th></tr></thead>
+<tbody>
+<tr><th>changed, different, affected</th><td><math class="bst-m"><semantics><mrow><mi>μ</mi><mo>≠</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">\mu \ne 42</annotation></semantics></math></td><td>two-sided (two-tailed)</td></tr>
+<tr><th>longer, more, above</th><td><math class="bst-m"><semantics><mrow><mi>μ</mi><mo>&gt;</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">\mu &gt; 42</annotation></semantics></math></td><td>one-sided (one-tailed)</td></tr>
+<tr><th>shorter, less, below</th><td><math class="bst-m"><semantics><mrow><mi>μ</mi><mo>&lt;</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">\mu &lt; 42</annotation></semantics></math></td><td>one-sided (one-tailed)</td></tr>
+</tbody>
+</table></div>
+<figure id="fig-dir"  class="bst-figure"><div class="bst-figimg" data-fig="null-alternative-directions"><img src="../figures/null-alternative-directions.svg" alt="Three number lines, each with the null value marked in the middle. For the question &quot;Is it different?&quot; values on both sides count, a two-sided test. For &quot;Is it larger?&quot; the values to the right count, and for &quot;Is it smaller?&quot; the values to the left count, both one-sided tests." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> In a two-sided test, results on both sides of the null value count as evidence. In a one-sided test, one side does. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: from a question to two hypotheses.</b> Usually 30% of a hospital's patients need help with their insulin pen after one lesson. A nurse writes a new leaflet and asks whether the share is now lower. Write the hypotheses.</p>
+<p><b>1. Name the parameter.</b> Let <i>p</i> be the proportion of all patients taught with the new leaflet who need help.</p>
+<p><b>2. Find the null value.</b> No change means that <i>p</i> is still 0.30.</p>
+<p><b>3. Look for a direction.</b> "Lower" names one.</p>
+<p><b>4. Write both.</b> <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">H_0: p = 0.30</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">H_A: p &lt; 0.30</annotation></semantics></math>. This is a <span class="gl" tabindex="0" data-c="one-sided-test">one-sided test</span>.</p>
+<p><b>5. Check.</b> Both are about <i>p</i>, the population. Neither mentions a sample result.</p>
+</div>
+
+<h2 id="comparing-two-groups">Comparing two groups</h2>
+<p>Many studies compare groups and have no past value. The null value then comes from the way you compare. If the groups are the same, their difference is 0 and their ratio is 1.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Comparison</th><th>Null value</th></tr></thead>
+<tbody>
+<tr><th>Difference of two means</th><td>0</td></tr>
+<tr><th>Risk difference</th><td>0</td></tr>
+<tr><th>Risk ratio</th><td>1</td></tr>
+<tr><th>Odds ratio</th><td>1</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: two groups.</b> Tadpoles grow in warm or in cool tanks. Does temperature affect their mean length at 30 days?</p>
+<p><b>1. Parameters.</b> <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\mu_W</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">\mu_C</annotation></semantics></math> are the mean lengths of all such tadpoles in warm and in cool water.</p>
+<p><b>2. Null hypothesis.</b> Temperature makes no difference: <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>μ</mi><mi>W</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0: \mu_W - \mu_C = 0</annotation></semantics></math>. You may also write <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mi>W</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">\mu_W = \mu_C</annotation></semantics></math>.</p>
+<p><b>3. Direction.</b> "Affect" has none, so <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><msub><mi>μ</mi><mi>W</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>C</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_A: \mu_W - \mu_C \ne 0</annotation></semantics></math>. This is a <span class="gl" tabindex="0" data-c="two-sided-test">two-sided test</span>.</p>
+</div>
+
+<h2 id="one-side-or-two">One side or two?</h2>
+<p>Use a two-sided test unless you have a good reason not to. That is what most research papers in biology and health do. A one-sided test is fair when both of these hold:</p>
+<ul>
+<li>The question has one direction. "Is the lake over the limit?" is such a question, because a lake far below the limit leads to the same action as one just at the limit.</li>
+<li>You chose the direction before you saw any data.</li>
+</ul>
+<p>The second point matters most. Suppose that you look at the results, see that they are high, and then write "more than". Had they been low, you would have written "less than". You were really looking both ways, so the test should too. The next topic shows what this does to the numbers.</p>
+
+<h2 id="neither-hypothesis-is-what-you-saw">Neither hypothesis is what you saw</h2>
+<p>Hypotheses are about the population. "The sample mean was 39" is not a hypothesis, because you already know it. That is why they use population symbols such as <math class="bst-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math>, not <math class="bst-m"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover></mrow><annotation encoding="application/x-tex">\bar{x}</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math>.</p>
+<p>It also helps to know what a test cannot do. It never proves the null hypothesis. It only asks whether the data are hard to square with it.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Putting the researcher's hope in the null hypothesis.</b> The null hypothesis has the equals sign. What the study hopes to show usually goes in the alternative.</li>
+<li><b>Using a sample value as the null value.</b> The null value was there before the sample.</li>
+<li><b>Using 0 for a ratio.</b> Equal risks give a ratio of 1.</li>
+<li><b>Worrying about ≤.</b> Some classes write <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>μ</mi><mo>≤</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">H_0: \mu \le 42</annotation></semantics></math> beside <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><mi>μ</mi><mo>&gt;</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">H_A: \mu &gt; 42</annotation></semantics></math>. The calculation uses 42 either way, so follow your own class.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:null-alternative">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="sample-size-precision.html"><span>&larr; Previous topic</span><b>Sample size for a margin of error</b></a><a class="tb-chapter-link next" href="p-value-meaning.html"><span>Next topic &rarr;</span><b>What a p-value is</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/null-alternative.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:null-alternative">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

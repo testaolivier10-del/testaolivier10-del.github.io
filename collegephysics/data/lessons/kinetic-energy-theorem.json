@@ -1,0 +1,72 @@
+{
+ "topic": "kinetic-energy-theorem",
+ "hook": "One driver goes 20 m/s and one goes 25 m/s. Both see a stopped truck and brake at the same place. The first stops with meters to spare. The second is still doing 12 m/s at the truck. A small difference in speed is a large difference in energy.",
+ "prereq": [
+  {
+   "q": "A 30 N net force pushes a cart 4.0 m in the direction of the force. How much net work is done?",
+   "options": [
+    "120 J",
+    "7.5 J",
+    "34 J"
+   ],
+   "correct": 0,
+   "why": "W = Fd = (30 N)(4.0 m).",
+   "review": "work-by-force"
+  },
+  {
+   "q": "What does a net force do to an object?",
+   "options": [
+    "It accelerates it",
+    "It keeps it moving steadily",
+    "It gives it a fixed speed"
+   ],
+   "correct": 0,
+   "why": "a = F/m.",
+   "review": "newtons-second-law"
+  }
+ ],
+ "figure": {
+  "figure": "kinetic-energy-theorem-stopping",
+  "caption": "Kinetic energy goes as the square of the speed, and so does the distance to stop."
+ },
+ "chain": [
+  {
+   "cause": "A net force acts through a distance",
+   "effect": "it does net work"
+  },
+  {
+   "cause": "Positive net work",
+   "effect": "kinetic energy and speed go up"
+  },
+  {
+   "cause": "Negative net work",
+   "effect": "kinetic energy and speed go down"
+  },
+  {
+   "cause": "Speed doubles",
+   "effect": "kinetic energy becomes four times larger"
+  }
+ ],
+ "ideas": [
+  "<b>Kinetic energy:</b> $K = \\frac{1}{2}mv^2$. It is a scalar and never negative.",
+  "<b>Work-energy theorem:</b> $W_{net} = \\frac{1}{2}mv^2 - \\frac{1}{2}mv_0^2$.",
+  "Use it when a problem gives forces, distances and speeds, and no time.",
+  "<b>Stopping:</b> $Fd = \\frac{1}{2}mv^2$. More distance means less force.",
+  "Add energies, never speeds."
+ ],
+ "misconception": {
+  "wrong": "Twice the speed means twice the energy and twice the stopping distance.",
+  "right": "Both go as the square of the speed. Twice the speed means four times the energy and four times the distance with the same brakes."
+ },
+ "check": [
+  "cph-kinetic-energy-theorem-1",
+  "cph-kinetic-energy-theorem-2",
+  "cph-kinetic-energy-theorem-3",
+  "cph-kinetic-energy-theorem-6",
+  "cph-kinetic-energy-theorem-7",
+  "cph-kinetic-energy-theorem-8",
+  "cph-kinetic-energy-theorem-14",
+  "cph-kinetic-energy-theorem-15"
+ ],
+ "summary": "Kinetic energy is ½mv². The net work on an object equals the change in its kinetic energy. The theorem links force, distance and speed without the time, and it works for changing forces too, because the work is an area."
+}

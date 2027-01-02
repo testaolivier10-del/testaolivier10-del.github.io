@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z-scores and areas under… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/z-scores-normal-areas.html">
+<meta property="og:title" content="Z-scores and areas under… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/z-scores-normal-areas.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/z-scores-normal-areas.html#lesson",
+      "name": "Z-scores and areas under the normal curve",
+      "url": "https://levlprep.com/biostatistics/lessons/z-scores-normal-areas.html",
+      "description": "A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "z-score"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "standard normal distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "normal table"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "inverse normal"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability distributions",
+          "item": "https://levlprep.com/biostatistics/chapters/distributions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Z-scores and areas under the normal curve",
+          "item": "https://levlprep.com/biostatistics/lessons/z-scores-normal-areas.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="z-scores-normal-areas" data-unit="distributions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/distributions.html">Probability distributions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Z-scores and areas under the normal curve</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/random-variable-mean-variance.html" data-toc-t="random-variable-mean-variance"><span class="tb-toc-tick"></span>Random variables and expected value</a><a class="tb-toc-topic" href="../lessons/binomial-probabilities.html" data-toc-t="binomial-probabilities"><span class="tb-toc-tick"></span>The binomial distribution</a><a class="tb-toc-topic" href="../lessons/poisson-counts.html" data-toc-t="poisson-counts"><span class="tb-toc-tick"></span>The Poisson distribution</a><a class="tb-toc-topic" href="../lessons/geometric-hypergeometric.html" data-toc-t="geometric-hypergeometric"><span class="tb-toc-tick"></span>Geometric and hypergeometric distributions</a><a class="tb-toc-topic" href="../lessons/normal-curve.html" data-toc-t="normal-curve"><span class="tb-toc-tick"></span>The normal distribution and density curves</a><a class="tb-toc-topic on" href="../lessons/z-scores-normal-areas.html" data-toc-t="z-scores-normal-areas" aria-current="page"><span class="tb-toc-tick"></span>Z-scores and areas under the normal curve</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Sampling distributions" data-next-unit="estimation">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 6 · Topic 6.6</div>
+    <h1>Z-scores and areas under the normal curve</h1>
+    <p class="lede">A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 6 · Probability distributions</p>
+    <p class="bst-ls-links"><a href="../chapters/distributions.html">&larr; Back to the chapter</a><a href="../notes/z-scores-normal-areas.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A fox weighs 7.5 kg, and a mouse weighs 27 g. Which one is unusually heavy for its kind? Kilograms and grams cannot tell you. The number of standard deviations can.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/normal-curve.html">The normal distribution and density curves</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="z-scores-normal-areas-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> For a normal distribution, how much of the area lies above the mean?</p><ol class="bst-opts"><li>50%</li><li>68%</li><li>It depends on the standard deviation</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The curve is symmetric, so half lies on each side.</p><ul><li><b>Correct:</b> 50%: </li><li>68%: </li><li>It depends on the standard deviation: </li></ul></details></div><div class="bst-q" data-qid="z-scores-normal-areas-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Ninety percent of a group lie below a value. Which percentile is it?</p><ol class="bst-opts"><li>The 90th</li><li>The 10th</li><li>The 45th</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A percentile is named after the part below it.</p><ul><li><b>Correct:</b> The 90th: </li><li>The 10th: </li><li>The 45th: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="z-score-two-scales"><img src="../figures/z-score-two-scales.svg" alt="A normal curve of fox body mass with a mean of 6.2 kg and a standard deviation of 0.9 kg. Under the axis in kilograms runs a second axis with z-scores from −3 to 3. The area above 7.5 kg, a z-score of 1.44, is shaded and equals 0.074." width="640" height="448" loading="lazy" decoding="async"></div><figcaption>Read the same point on two scales: in kilograms, and in standard <a class="gl" href="../notes/standard-deviation-variance.html" data-c="deviation-from-mean">deviations from the mean</a>. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">You subtract the mean</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you know how far a value is from the center</span></li><li><span class="bst-cause">You divide by the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a></span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the distance has no unit, and values of any kind can be compared</span></li><li><span class="bst-cause">The variable is normal</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">its <span class="gl" tabindex="0" data-c="z-score">z-scores</span> follow the <span class="gl" tabindex="0" data-c="standard-normal">standard normal curve</span>, and one table gives each area</span></li><li><span class="bst-cause">You start from an area and read the table backward</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you find the z-score, and from it the value</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{x - \mu}{\sigma}</annotation></semantics></math> and back again <math class="bst-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>z</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">x = \mu + z\sigma</annotation></semantics></math>.</li><li>Below: the table value. Above: 1 − table value. Between: the larger minus the smaller.</li><li>Worth knowing: 1.28 (90% below), 1.645 (95% below), 1.96 (97.5% below).</li><li>Sketch the curve and shade before you calculate.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> Turning values into z-scores makes them <a class="gl" href="../notes/normal-curve.html" data-c="normal-distribution">normally distributed</a>.</p><p class="bst-right"><b>What actually happens:</b> A z-score changes the scale, not the shape. Normal areas work only if the variable was close to normal to begin with.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-z-scores-normal-areas-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does a z-score of −1.5 tell you?</p><ol class="bst-opts"><li>The value is 1.5 units below the mean</li><li>The value is below zero</li><li>The value is 1.5 standard deviations below the mean</li><li>The value is at the lowest 1.5% of the distribution</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A z-score has no unit. That makes it handy for comparing different kinds of values.</p><ul><li>The value is 1.5 units below the mean: The unit of a z-score is one standard deviation, not one gram or one meter.</li><li>The value is below zero: The minus sign means below the mean. The value itself may be positive.</li><li><b>Correct:</b> The value is 1.5 standard deviations below the mean: Right: the sign gives the side, and the size gives the distance.</li><li>The value is at the lowest 1.5% of the distribution: For a normal distribution it is at about the lowest 6.7%.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="z-scores-normal-areas-s1" aria-labelledby="stim-z-scores-normal-areas-s1"><p class="bst-stim-k">Data</p><h3 id="stim-z-scores-normal-areas-s1">Widths of gull eggs</h3><div class="bst-stim-text">The width of a gull's eggs is close to a normal distribution with a mean of 48.0 mm and a standard deviation of 1.6 mm.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Egg width (invented data for practice)"><table class="bst-data"><caption>Egg width (invented data for practice)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value (mm)</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>48.0</td></tr><tr><th scope="row">Standard deviation</th><td>1.6</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-z-scores-normal-areas-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is the z-score of an egg that is 50.4 mm wide?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>50.4</mn><mo>−</mo><mn>48.0</mn></mrow><mn>1.6</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{50.4 - 48.0}{1.6}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>2.4</mn><mn>1.6</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2.4}{1.6}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">= 1.5</annotation></semantics></math>.</p><ul><li>Answer: 1.5</li></ul></details></div><div class="bst-q" data-qid="bst-z-scores-normal-areas-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What proportion of eggs is wider than 50.4 mm?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The area to the left of <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">z = 1.5</annotation></semantics></math> is 0.9332. The area to the right is <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.9332</mn><mo>=</mo><mn>0.0668</mn></mrow><annotation encoding="application/x-tex">1 - 0.9332 = 0.0668</annotation></semantics></math>.</p><ul><li>Answer: 0.06681</li></ul></details></div><div class="bst-q" data-qid="bst-z-scores-normal-areas-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> What proportion of eggs is between 46.4 and 50.4 mm wide?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The z-scores are −1 and 1.5. The areas to their left are 0.1587 and 0.9332, and <math class="bst-m"><semantics><mrow><mn>0.9332</mn><mo>−</mo><mn>0.1587</mn><mo>=</mo><mn>0.7745</mn></mrow><annotation encoding="application/x-tex">0.9332 - 0.1587 = 0.7745</annotation></semantics></math>.</p><ul><li>Answer: 0.7745</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="z-scores-normal-areas-s2" aria-labelledby="stim-z-scores-normal-areas-s2"><p class="bst-stim-k">Data</p><h3 id="stim-z-scores-normal-areas-s2">Checkup of a newborn foal</h3><div class="bst-stim-text">A vet compares a foal with healthy foals of the same age and breed. Each measurement is close to normal in healthy foals.</div><div class="table-wrap" tabindex="0" role="region" aria-label="One foal and the reference values (invented data for practice)"><table class="bst-data"><caption>One foal and the reference values (invented data for practice)</caption><thead><tr><th scope="col">Measurement</th><th scope="col">This foal</th><th scope="col">Mean</th><th scope="col">Standard deviation</th></tr></thead><tbody><tr><th scope="row">Weight</th><td>58 kg</td><td>50 kg</td><td>5 kg</td></tr><tr><th scope="row">Shoulder height</th><td>104 cm</td><td>100 cm</td><td>2.5 cm</td></tr><tr><th scope="row">Body temperature</th><td>37.7 °C</td><td>38.3 °C</td><td>0.25 °C</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-z-scores-normal-areas-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> Which measurement is the most unusual for a healthy foal?</p><ol class="bst-opts"><li>Body temperature</li><li>Weight</li><li>Shoulder height</li><li>Weight and height together</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Kilograms, centimeters and degrees cannot be compared. Z-scores can.</p><ul><li><b>Correct:</b> Body temperature: Right: its z-score is −2.4, the furthest from 0.</li><li>Weight: 8 kg sounds like a lot, but it is a z-score of 1.6.</li><li>Shoulder height: 4 cm above the mean is also a z-score of 1.6.</li><li>Weight and height together: Both have a z-score of 1.6, less extreme than −2.4.</li></ul></details></div><div class="bst-q" data-qid="bst-z-scores-normal-areas-7"><p class="bst-q-stem"><span class="bst-q-n">6.</span> What proportion of healthy foals weigh less than this foal?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>58</mn><mo>−</mo><mn>50</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">z = \frac{58 - 50}{5} = 1.6</annotation></semantics></math>, and the area to the left is 0.945. The foal is at about the 95th percentile.</p><ul><li>Answer: 0.9452</li></ul></details></div></div><div class="bst-q" data-qid="bst-z-scores-normal-areas-14"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A normal table gives the area to the left of <i>z</i>. It says 0.8413 for <i>z</i> = 1.00. Which statements follow? Select all that apply.</p><ol class="bst-opts"><li>About 15.9% of the area lies above z = 1.00</li><li>About 84.1% of the area lies below z = −1.00</li><li>About 34.1% of the area lies between z = 0 and z = 1.00</li><li>About 84.1% of the area lies between z = −1.00 and z = 1.00</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The curve is symmetric and its left half is 0.5. One table entry gives you many areas.</p><ul><li><b>Correct:</b> About 15.9% of the area lies above z = 1.00: Right: 1 − 0.8413.</li><li>About 84.1% of the area lies below z = −1.00: By symmetry, 84.1% lies <i>above</i> −1.00, and 15.9% below it.</li><li><b>Correct:</b> About 34.1% of the area lies between z = 0 and z = 1.00: Right: 0.8413 − 0.5.</li><li>About 84.1% of the area lies between z = −1.00 and z = 1.00: That is 0.8413 − 0.1587 = 0.683.</li></ul></details></div><div class="bst-q" data-qid="bst-z-scores-normal-areas-15"><p class="bst-q-stem"><span class="bst-q-n">8.</span> The middle 80% of a normal distribution lies between −<i>z</i> and <i>z</i>. What is <i>z</i>?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>If 80% lie in the middle, 10% lie in each tail. So 90% lie to the left of <i>z</i>, and <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.28</mn></mrow><annotation encoding="application/x-tex">z = 1.28</annotation></semantics></math>.</p><ul><li>Answer: 1.282</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units. For a normal variable, z-scores follow the standard normal curve, and a table or a program turns them into areas. Going backward, an area gives a z-score, and the value is the mean plus z standard deviations.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="sampling-distribution-idea.html">Sampling distributions &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/normal-curve.html">Back: The normal distribution and density curves (6.5)</a></li><li><a href="sampling-distribution-idea.html">Next: Sampling distributions (7.1)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="sampling-distribution-idea.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:z-scores-normal-areas">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"z-scores-normal-areas","unit":"distributions","free":false,"prereq":[{"id":"z-scores-normal-areas-pre-1","type":"single","unit":"distributions","topic":"z-scores-normal-areas","q":"For a normal distribution, how much of the area lies above the mean?","options":["50%","68%","It depends on the standard deviation"],"correct":0,"why":{"correct":"The curve is symmetric, so half lies on each side.","options":["","",""]},"reviewHref":"../notes/normal-curve.html","reviewTitle":"The normal distribution and density curves"},{"id":"z-scores-normal-areas-pre-2","type":"single","unit":"distributions","topic":"z-scores-normal-areas","q":"Ninety percent of a group lie below a value. Which percentile is it?","options":["The 90th","The 10th","The 45th"],"correct":0,"why":{"correct":"A percentile is named after the part below it.","options":["","",""]},"reviewHref":"../notes/quartiles-box-plots.html","reviewTitle":"Quartiles, percentiles and box plots"}],"check":[{"id":"bst-z-scores-normal-areas-1","type":"single","unit":"distributions","topic":"z-scores-normal-areas","practice":"1","level":"recall","diff":1,"q":"What does a z-score of −1.5 tell you?","options":["The value is 1.5 units below the mean","The value is below zero","The value is 1.5 standard deviations below the mean","The value is at the lowest 1.5% of the distribution"],"correct":2,"why":{"correct":"A z-score has no unit. That makes it handy for comparing different kinds of values.","options":["The unit of a z-score is one standard deviation, not one gram or one meter.","The minus sign means below the mean. The value itself may be positive.","Right: the sign gives the side, and the size gives the distance.","For a normal distribution it is at about the lowest 6.7%."]}},{"id":"bst-z-scores-normal-areas-2","type":"numeric","unit":"distributions","topic":"z-scores-normal-areas","practice":"2","level":"apply","diff":1,"stimulus":"z-scores-normal-areas-s1","q":"What is the z-score of an egg that is 50.4 mm wide?","numeric":{"from":{"fn":"zscore","args":[50.4,48,1.6]},"prob":false,"tol":0.01,"mistakes":[{"value":2.4,"why":"That is the distance in mm. Divide it by the standard deviation."},{"value":-1.5,"why":"Take the value minus the mean. This egg is wider than the mean, so the sign is plus."}],"answer":1.5},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>z\u003c/mi>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">z\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmn>50.4\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>48.0\u003c/mn>\u003c/mrow>\u003cmn>1.6\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= \\frac{50.4 - 48.0}{1.6}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmfrac>\u003cmn>2.4\u003c/mn>\u003cmn>1.6\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= \\frac{2.4}{1.6}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>1.5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 1.5\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-z-scores-normal-areas-3","type":"numeric","unit":"distributions","topic":"z-scores-normal-areas","practice":"2","level":"apply","diff":2,"stimulus":"z-scores-normal-areas-s1","q":"What proportion of eggs is wider than 50.4 mm?","numeric":{"from":{"fn":"sub","args":[1,{"fn":"normCdf","args":[50.4,48,1.6]}]},"prob":true,"tol":0.0015,"mistakes":[{"from":{"fn":"normCdf","args":[50.4,48,1.6]},"why":"That is the proportion of \u003ci>narrower\u003c/i> eggs. Most tables give the area to the left.","value":0.933192798731}],"answer":0.066807201269},"why":{"correct":"The area to the left of \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>z\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1.5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">z = 1.5\u003c/annotation>\u003c/semantics>\u003c/math> is 0.9332. The area to the right is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.9332\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.0668\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1 - 0.9332 = 0.0668\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-z-scores-normal-areas-4","type":"numeric","unit":"distributions","topic":"z-scores-normal-areas","practice":"2","level":"apply","diff":2,"stimulus":"z-scores-normal-areas-s1","q":"What proportion of eggs is between 46.4 and 50.4 mm wide?","numeric":{"from":{"fn":"sub","args":[{"fn":"normCdf","args":[50.4,48,1.6]},{"fn":"normCdf","args":[46.4,48,1.6]}]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"normCdf","args":[50.4,48,1.6]},"why":"That also counts the eggs below 46.4 mm. Subtract them.","value":0.933192798731},{"from":{"fn":"add","args":[{"fn":"normCdf","args":[50.4,48,1.6]},{"fn":"normCdf","args":[46.4,48,1.6]}]},"why":"Subtract the two left areas. A proportion cannot be above 1.","value":1.09184805266}],"answer":0.7745375448},"why":{"correct":"The z-scores are −1 and 1.5. The areas to their left are 0.1587 and 0.9332, and \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.9332\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.1587\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.7745\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.9332 - 0.1587 = 0.7745\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-z-scores-normal-areas-6","type":"single","unit":"distributions","topic":"z-scores-normal-areas","practice":"5","level":"apply","diff":2,"stimulus":"z-scores-normal-areas-s2","q":"Which measurement is the most unusual for a healthy foal?","options":["Body temperature","Weight","Shoulder height","Weight and height together"],"correct":0,"why":{"correct":"Kilograms, centimeters and degrees cannot be compared. Z-scores can.","options":["Right: its z-score is −2.4, the furthest from 0.","8 kg sounds like a lot, but it is a z-score of 1.6.","4 cm above the mean is also a z-score of 1.6.","Both have a z-score of 1.6, less extreme than −2.4."]}},{"id":"bst-z-scores-normal-areas-7","type":"numeric","unit":"distributions","topic":"z-scores-normal-areas","practice":"5","level":"apply","diff":2,"stimulus":"z-scores-normal-areas-s2","q":"What proportion of healthy foals weigh less than this foal?","numeric":{"from":{"fn":"normCdf","args":[58,50,5]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"sub","args":[1,{"fn":"normCdf","args":[58,50,5]}]},"why":"That is the proportion that weigh more.","value":0.0547992917}],"answer":0.9452007083},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>z\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmn>58\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>50\u003c/mn>\u003c/mrow>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>1.6\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">z = \\frac{58 - 50}{5} = 1.6\u003c/annotation>\u003c/semantics>\u003c/math>, and the area to the left is 0.945. The foal is at about the 95th percentile."}},{"id":"bst-z-scores-normal-areas-14","type":"multi","unit":"distributions","topic":"z-scores-normal-areas","practice":"5","level":"analyze","diff":2,"q":"A normal table gives the area to the left of \u003ci>z\u003c/i>. It says 0.8413 for \u003ci>z\u003c/i> = 1.00. Which statements follow? Select all that apply.","options":["About 15.9% of the area lies above z = 1.00","About 84.1% of the area lies below z = −1.00","About 34.1% of the area lies between z = 0 and z = 1.00","About 84.1% of the area lies between z = −1.00 and z = 1.00"],"correct":[0,2],"why":{"correct":"The curve is symmetric and its left half is 0.5. One table entry gives you many areas.","options":["Right: 1 − 0.8413.","By symmetry, 84.1% lies \u003ci>above\u003c/i> −1.00, and 15.9% below it.","Right: 0.8413 − 0.5.","That is 0.8413 − 0.1587 = 0.683."]}},{"id":"bst-z-scores-normal-areas-15","type":"numeric","unit":"distributions","topic":"z-scores-normal-areas","practice":"2","level":"apply","diff":2,"q":"The middle 80% of a normal distribution lies between −\u003ci>z\u003c/i> and \u003ci>z\u003c/i>. What is \u003ci>z\u003c/i>?","numeric":{"from":{"fn":"invNorm","args":[0.9]},"prob":false,"tol":0.01,"mistakes":[{"from":{"fn":"invNorm","args":[0.8]},"why":"That z-score has 80% to its left. The middle 80% leaves just 10% above it.","value":0.841621233573}],"answer":1.28155156554},"why":{"correct":"If 80% lie in the middle, 10% lie in each tail. So 90% lie to the left of \u003ci>z\u003c/i>, and \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>z\u003c/mi>\u003cmo>=\u003c/mo>\u003cmn>1.28\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">z = 1.28\u003c/annotation>\u003c/semantics>\u003c/math>."}}],"stimuli":{"z-scores-normal-areas-s1":{"kind":"quantitative","title":"Widths of gull eggs","html":"\u003cdiv class=\"bst-stim-text\">The width of a gull's eggs is close to a normal distribution with a mean of 48.0 mm and a standard deviation of 1.6 mm.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Egg width (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Egg width (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quantity\u003c/th>\u003cth scope=\"col\">Value (mm)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Mean\u003c/th>\u003ctd>48.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Standard deviation\u003c/th>\u003ctd>1.6\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"z-scores-normal-areas-s2":{"kind":"quantitative","title":"Checkup of a newborn foal","html":"\u003cdiv class=\"bst-stim-text\">A vet compares a foal with healthy foals of the same age and breed. Each measurement is close to normal in healthy foals.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"One foal and the reference values (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>One foal and the reference values (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Measurement\u003c/th>\u003cth scope=\"col\">This foal\u003c/th>\u003cth scope=\"col\">Mean\u003c/th>\u003cth scope=\"col\">Standard deviation\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Weight\u003c/th>\u003ctd>58 kg\u003c/td>\u003ctd>50 kg\u003c/td>\u003ctd>5 kg\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Shoulder height\u003c/th>\u003ctd>104 cm\u003c/td>\u003ctd>100 cm\u003c/td>\u003ctd>2.5 cm\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Body temperature\u003c/th>\u003ctd>37.7 °C\u003c/td>\u003ctd>38.3 °C\u003c/td>\u003ctd>0.25 °C\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

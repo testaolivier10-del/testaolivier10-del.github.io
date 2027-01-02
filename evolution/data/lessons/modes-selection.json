@@ -1,0 +1,71 @@
+{
+ "topic": "modes-selection",
+ "hook": "A fly larva in a small gall is killed by a wasp. In a large gall it is eaten by a bird. In a middle-sized gall it has a good chance. Two enemies, each pushing one way, hold gall size in the middle.",
+ "prereq": [
+  {
+   "q": "What is the selection differential?",
+   "options": [
+    "Mean of the selected minus the mean before",
+    "Mean of the offspring minus the mean of the parents",
+    "The number that died"
+   ],
+   "correct": 0,
+   "why": "It shows how far selection moved the mean within a generation.",
+   "review": "measuring-selection"
+  },
+  {
+   "q": "Fourteen of 20 long-legged toads lived, and 32 of 80 short-legged ones. Who did better?",
+   "options": [
+    "The long-legged ones",
+    "The short-legged ones",
+    "Both the same"
+   ],
+   "correct": 0,
+   "why": "70% against 40%. Use rates, not counts.",
+   "review": "measuring-selection"
+  }
+ ],
+ "figure": {
+  "figure": "modes-selection-shapes",
+  "caption": "Top row: who does well. Bottom row: what is left of the population."
+ },
+ "chain": [
+  {
+   "cause": "Fitness rises toward one end",
+   "effect": "the mean moves that way: directional"
+  },
+  {
+   "cause": "Fitness is highest in the middle",
+   "effect": "the spread shrinks and the mean stays: stabilizing"
+  },
+  {
+   "cause": "Fitness is lowest in the middle",
+   "effect": "the spread grows: disruptive"
+  },
+  {
+   "cause": "The surroundings change",
+   "effect": "the shape can change, and so can the mode"
+  }
+ ],
+ "ideas": [
+  "Name the mode from fitness by trait value, not from the shape of the population.",
+  "Check two numbers: the mean for direction, the variance for spread.",
+  "Stabilizing selection is often two opposite pressures added together.",
+  "No change in the mean does not mean no selection."
+ ],
+ "misconception": {
+  "wrong": "If a trait stays the same for a long time, there is no selection on it.",
+  "right": "Stabilizing selection can be strong and leave the mean in place, because it removes both extremes in every generation."
+ },
+ "check": [
+  "evo-modes-selection-1",
+  "evo-modes-selection-2",
+  "evo-modes-selection-3",
+  "evo-modes-selection-5",
+  "evo-modes-selection-6",
+  "evo-modes-selection-7",
+  "evo-modes-selection-12",
+  "evo-modes-selection-13"
+ ],
+ "summary": "The mode of selection is the shape of fitness across a trait. Directional selection moves the mean, stabilizing selection narrows the spread, and disruptive selection widens it. To tell which one acts, work out survival or offspring for each trait value and look at the shape."
+}

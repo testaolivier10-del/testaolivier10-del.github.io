@@ -1,0 +1,72 @@
+{
+ "topic": "torque",
+ "hook": "Try to push a heavy gate open close to its hinges. It hardly moves. Push at the far edge with one hand, and it swings. The force can be the same. What changed is where it acts, and physics has one quantity that holds both.",
+ "prereq": [
+  {
+   "q": "A 50 N force acts at 30° to a rod. How large is the part of the force perpendicular to the rod?",
+   "options": [
+    "25 N",
+    "43 N",
+    "50 N"
+   ],
+   "correct": 0,
+   "why": "The perpendicular part is 50 sin 30°.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "A wheel has a positive angular velocity and a negative angular acceleration. What is it doing?",
+   "options": [
+    "Slowing down",
+    "Speeding up",
+    "Turning at a steady rate"
+   ],
+   "correct": 0,
+   "why": "The signs are opposite.",
+   "review": "rotational-kinematics"
+  }
+ ],
+ "figure": {
+  "figure": "torque-pedal",
+  "caption": "The push is the same. The lever arm, and so the torque, is not."
+ },
+ "chain": [
+  {
+   "cause": "A force acts off the axis",
+   "effect": "it has a lever arm"
+  },
+  {
+   "cause": "The force and the lever arm are both larger",
+   "effect": "the turning effect, the torque, is larger"
+  },
+  {
+   "cause": "The line of the force passes through the axis",
+   "effect": "the lever arm is zero and so is the torque"
+  },
+  {
+   "cause": "Several torques act",
+   "effect": "their signed sum, the net torque, decides how the turning changes"
+  }
+ ],
+ "ideas": [
+  "<b>Torque:</b> $\\tau = rF\\sin\\theta$, with θ between the force and the line from the axis.",
+  "<b>The same with a lever arm:</b> $\\tau = F \\times$ (perpendicular distance from the axis to the line of the force).",
+  "<b>Weight:</b> it acts at the center of mass, straight down. Its lever arm is a horizontal distance.",
+  "<b>Signs:</b> counterclockwise +, clockwise −, unless a problem says otherwise.",
+  "<b>Unit:</b> N·m. Never write J for a torque."
+ ],
+ "misconception": {
+  "wrong": "A bigger force always turns an object better than a smaller one.",
+  "right": "A small force with a long lever arm can beat a large one. A force whose line passes through the axis gives no torque, however large it is."
+ },
+ "check": [
+  "cph-torque-1",
+  "cph-torque-2",
+  "cph-torque-3",
+  "cph-torque-6",
+  "cph-torque-9",
+  "cph-torque-10",
+  "cph-torque-13",
+  "cph-torque-16"
+ ],
+ "summary": "Torque is what turns things. It is the force times the shortest distance from the axis to the line of the force, τ = rF sin θ. Choose an axis, find each torque, give it a sign and add. Weight acts at the center of mass."
+}

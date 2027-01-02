@@ -518,6 +518,33 @@
      "forbid": []
     }
    }
+  },
+  {
+   "id": "stat-conditional-probability-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "conditional-probability",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A disease affects 2% of people. A test is positive for 95% of those who have it and for 10% of those who do not. A random person tests positive. What is the probability that the person has the disease? Give three decimal places.",
+   "numeric": {
+    "answer": 0.16239316239316237,
+    "kind": "prob",
+    "mistakes": [
+     {
+      "value": 0.95,
+      "why": "That is $P(\\text{positive} \\mid \\text{disease})$. The question reverses the condition."
+     },
+     {
+      "value": 0.019,
+      "why": "That is $P(\\text{disease and positive})$. Divide by $P(\\text{positive}) = 0.117$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$P(\\text{positive}) = 0.02(0.95) + 0.98(0.10) = 0.019 + 0.098 = 0.117$. $P(\\text{disease} \\mid \\text{positive}) = \\frac{0.019}{0.117} \\approx 0.162$. Most positives come from the much larger healthy group."
+   }
   }
  ]
 }

@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "innate-immunity-inflammation-s1": {
+   "kind": "quantitative",
+   "title": "Crystals in a knee",
+   "text": "A man wakes up with a hot, swollen knee. Tiny crystals of uric acid have formed in the joint, as happens in gout. No bacteria grow from the fluid. White cells in the fluid are counted three times. Those that are not neutrophils are mostly monocytes and macrophages.",
+   "invented": true,
+   "table": {
+    "caption": "White cells in the fluid of the knee (invented data for practice)",
+    "cols": [
+     "Time",
+     "White cells per µL",
+     "Neutrophils"
+    ],
+    "rows": [
+     [
+      "12 hours",
+      "40,000",
+      "92%"
+     ],
+     [
+      "Day 3",
+      "12,000",
+      "45%"
+     ],
+     [
+      "Day 7",
+      "1,500",
+      "6%"
+     ]
+    ]
+   }
+  },
+  "innate-immunity-inflammation-s2": {
+   "kind": "quantitative",
+   "title": "Where the neutrophils are",
+   "text": "The table gives the neutrophils of a healthy adult with 5.0 L of blood. In small vessels about half of the neutrophils in the blood stick loosely to the wall, and a blood sample misses these.",
+   "invented": true,
+   "table": {
+    "caption": "A neutrophil budget (invented data for practice)",
+    "cols": [
+     "Place",
+     "Neutrophils"
+    ],
+    "rows": [
+     [
+      "Flowing in the blood",
+      "2.0 × 10<sup>10</sup>"
+     ],
+     [
+      "Holding on to vessel walls",
+      "2.0 × 10<sup>10</sup>"
+     ],
+     [
+      "Finished cells waiting in the marrow",
+      "6.0 × 10<sup>11</sup>"
+     ],
+     [
+      "Released from the marrow each day",
+      "1.0 × 10<sup>11</sup>"
+     ]
+    ]
+   }
+  },
+  "innate-immunity-inflammation-s3": {
+   "kind": "quantitative",
+   "title": "Four blood counts",
+   "text": "Four adults come to a clinic. White cells are counted and sorted. CRP is C-reactive protein from the liver.",
+   "invented": true,
+   "table": {
+    "caption": "Blood counts (invented data for practice)",
+    "cols": [
+     "Person",
+     "White cells per µL",
+     "Neutrophils",
+     "Lymphocytes",
+     "Eosinophils",
+     "CRP (mg/L)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "4,500 to 11,000",
+      "40 to 60%",
+      "20 to 40%",
+      "1 to 4%",
+      "below 5"
+     ],
+     [
+      "Hugo",
+      "17,500",
+      "86%",
+      "9%",
+      "0%",
+      "180"
+     ],
+     [
+      "Iris",
+      "5,200",
+      "31%",
+      "58%",
+      "2%",
+      "8"
+     ],
+     [
+      "Jon",
+      "9,000",
+      "48%",
+      "30%",
+      "16%",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-innate-immunity-inflammation-1",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the receptors of innate immunity recognize?",
+   "options": [
+    "One exact shape on a single strain of a microbe",
+    "The antibodies that a person made as a child",
+    "Structures that whole groups of microbes share",
+    "The proteins on healthy cells of the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A limited set of receptors, the same in each cell of a type, covers a wide range of microbes. That is why this defense is ready at once.",
+    "options": [
+     "That kind of recognition belongs to lymphocytes, the subject of the next topics.",
+     "Innate receptors work without any earlier contact.",
+     "Right: a piece of bacterial wall, for example, is found on thousands of species.",
+     "A response to healthy cells would harm the body."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-2",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement fits the counts?",
+   "stimulus": "innate-immunity-inflammation-s1",
+   "options": [
+    "Neutrophils come first, and other cells take over later",
+    "Neutrophils turn into macrophages after some days",
+    "The other white cells fall together with the neutrophils",
+    "Neutrophils divide in the joint until day three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The wave of neutrophils from the blood is quick and short. Monocytes follow, become macrophages and stay longer.",
+    "options": [
+     "Right: neutrophils make up 92% at first and just 6% on day 7.",
+     "Neutrophils come from the marrow. The change that does happen is from monocytes to macrophages.",
+     "The other cells rise at first, from 3,200 to 6,600 per µL.",
+     "Neutrophils do not divide. They arrive from the blood and die within a day or two."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-3",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The total count falls from 12 hours to day 3. By what factor does the number of cells that are not neutrophils change in the same time?",
+   "stimulus": "innate-immunity-inflammation-s1",
+   "why": {
+    "correct": "At 12 hours 8% of 40,000 is 3,200 per µL. On day 3, 55% of 12,000 is 6,600 per µL. 6,600/3,200 = 2.1, so they doubled while the total fell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12000,
+        0.55
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        40000,
+        0.08
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That is the change in all white cells. Find the number of the others first: share times total."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        55,
+        8
+       ]
+      },
+      "why": "That compares the shares. The total has changed as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-4",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There are no bacteria in the knee. What most likely starts the inflammation?",
+   "stimulus": "innate-immunity-inflammation-s1",
+   "options": [
+    "New antibodies, made against the knee overnight",
+    "Fibrin threads that form a clot in the joint",
+    "Red cells that burst and spill hemoglobin",
+    "Resident macrophages that detect the crystals"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Inflammation is an answer to harm of many kinds, and not to microbes alone.",
+    "options": [
+     "Making a new antibody takes days, and none is needed here.",
+     "Platelets and fibrin close an injured vessel. They do not detect crystals.",
+     "Nothing in the case points to broken red cells.",
+     "Right: macrophages in the joint swallow crystals and release interleukin-1, and this calls the neutrophils."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-5",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose a drug taken the evening before keeps neutrophils from following a chemical trail. What would you expect at 12 hours?",
+   "stimulus": "innate-immunity-inflammation-s1",
+   "options": [
+    "Few neutrophils in the blood and few in the joint",
+    "Many neutrophils in the blood and few in the joint",
+    "Few neutrophils in the blood and many in the joint",
+    "Many neutrophils in the blood and many in the joint"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Neutrophils have to be called, and they have to find the way.",
+    "options": [
+     "The drug does not act on the marrow, which supplies the blood.",
+     "Right: the supply is there, but the cells do not follow the signal out of the vessel and to the crystals.",
+     "Without a trail they would not gather in the joint.",
+     "That is what happens without the drug."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-6",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What neutrophil count per µL does a blood sample show? (5.0 L = 5.0 × 10<sup>6</sup> µL.)",
+   "stimulus": "innate-immunity-inflammation-s2",
+   "why": {
+    "correct": "A sample holds just the flowing cells: 2.0 × 10<sup>10</sup> / 5.0 × 10<sup>6</sup> = 4,000 per µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20000000000.0,
+      5000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 40,
+    "mistakes": [
+     {
+      "value": 8000,
+      "why": "That includes the cells on the walls, and a sample misses them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-7",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hours does a neutrophil spend in the blood on average, flowing or on the wall? Use turnover time = amount / flow.",
+   "stimulus": "innate-immunity-inflammation-s2",
+   "why": {
+    "correct": "(2.0 + 2.0) × 10<sup>10</sup> / 1.0 × 10<sup>11</sup> a day = 0.40 day = 9.6 hours. Then it moves into a tissue."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          20000000000.0,
+          20000000000.0
+         ]
+        },
+        100000000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "Count both groups in the blood, not just the flowing cells."
+     },
+     {
+      "value": 0.4,
+      "why": "That is in days. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-8",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a hard sprint of two minutes the count is 7,500 per µL. The person is well. What explains it best?",
+   "stimulus": "innate-immunity-inflammation-s2",
+   "options": [
+    "The marrow has made new neutrophils during the run",
+    "Neutrophils on the vessel walls were swept into the flow",
+    "Bacteria have entered the blood through the lungs",
+    "Water has left the plasma, so the cells are packed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high count is not proof of infection. It can come from a shift between two places.",
+    "options": [
+     "Making one takes about a week or more.",
+     "Right: faster blood and epinephrine loosen them, and now the sample catches them.",
+     "The person is well, and a response to infection takes hours.",
+     "Two minutes of running change the plasma volume by some percent, not by half."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-9",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a severe infection release from the marrow rises to 5 times the usual rate. If no new cells were finished, how many hours would the waiting cells last?",
+   "stimulus": "innate-immunity-inflammation-s2",
+   "why": {
+    "correct": "Release is 5.0 × 10<sup>11</sup> a day. 6.0 × 10<sup>11</sup> / 5.0 × 10<sup>11</sup> = 1.2 days = 29 hours. After that young forms are sent out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        600000000000.0,
+        500000000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 144,
+      "why": "That is at the usual rate. Release is 5 times faster."
+     },
+     {
+      "value": 1.2,
+      "why": "That is in days. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-10",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who most likely has a bacterial pneumonia?",
+   "stimulus": "innate-immunity-inflammation-s3",
+   "options": [
+    "Hugo",
+    "Iris",
+    "Jon",
+    "Iris and Jon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Counts are clues, not proof. A doctor puts them together with the story and other tests.",
+    "options": [
+     "Right: many neutrophils and a very high CRP are typical of a serious bacterial infection.",
+     "Her neutrophils are few and her CRP is low. A viral infection fits better.",
+     "Many eosinophils point to an allergy or a worm.",
+     "Neither has the pattern of many neutrophils and a high CRP."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-11",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The usual number of lymphocytes is about 1,000 to 4,800 per µL. Write the setup for the lymphocytes per µL of Hugo. Then give the number.",
+   "stimulus": "innate-immunity-inflammation-s3",
+   "why": {
+    "correct": "17,500 × 0.09 = 1,575 per µL. The share is low, but the number is in the usual range. It looks low because neutrophils were added."
+   },
+   "setup": {
+    "answer": "17500*0.09",
+    "mistakes": [
+     {
+      "expr": "17500*(1-0.09)",
+      "why": "That is the number of all the other white cells."
+     },
+     {
+      "expr": "17500*0.86",
+      "why": "That is the number of neutrophils."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       17500,
+       0.09
+      ]
+     },
+     "prob": false,
+     "tol": 10
+    }
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-12",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Eating less iron does not explain why the plasma iron of Hugo is low during his illness. What does?",
+   "stimulus": "innate-immunity-inflammation-s3",
+   "options": [
+    "Neutrophils use up the iron when they multiply",
+    "Bacteria have taken the iron out of the whole body",
+    "A fever breaks down the transferrin in the plasma",
+    "Interleukin-6 raises the release of hepcidin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same signal raises CRP and hepcidin. In the short run hiding iron helps. Over months it causes anemia.",
+    "options": [
+     "They do not multiply in the tissue, and the marrow recycles iron.",
+     "Their number is far too small to hold several grams.",
+     "A temperature of 39 or 40 °C does not destroy it.",
+     "Right: ferroportin is removed, and iron stays in macrophages, away from bacteria."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-13",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People who lack complement protein C3 have more severe bacterial infections than people who lack C5. Why?",
+   "options": [
+    "C3 is made in the marrow and C5 in the liver",
+    "C5 marks bacteria, which matters less than a pore",
+    "Without C5 bacteria can still be marked for phagocytes",
+    "Without C5 the liver makes more antibodies instead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Marking is the most useful of the three effects against most bacteria.",
+    "options": [
+     "Both come mostly from the liver, and the place does not matter here.",
+     "It is the other way around. C3b marks, and C5b starts the pore.",
+     "Right: C3b forms before C5 is needed. Without C3 there is no mark, no call and no pore.",
+     "The liver does not make antibodies."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-14",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell in the airway is infected with a virus and releases interferon. What is the main effect?",
+   "options": [
+    "The virus in that cell is cut into pieces",
+    "Cells next to it get ready to block the virus",
+    "Neutrophils take up the virus from the blood",
+    "The infected cell pumps out the virus and heals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sender gains little. The neighbors gain time.",
+    "options": [
+     "Interferon acts through receptors on cells. It does not cut virus.",
+     "Right: by way of JAK and STAT they make proteins that stop viral copying.",
+     "The signal is local, and neutrophils mainly fight bacteria.",
+     "Most infected cells are lost."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-15",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "C-reactive protein (CRP) has a half-life in plasma of about 19 hours. It stands at 160 mg/L when the cause of an inflammation is removed, and the liver stops making extra. What is it 57 hours later, in mg/L?",
+   "why": {
+    "correct": "57/19 = 3 half-lives: 160 to 80 to 40 to 20 mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      160,
+      57,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        3
+       ]
+      },
+      "why": "Three half-lives divide by 2 three times, which is 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-16",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ibuprofen blocks the enzyme that makes prostaglandins. Which effect follows?",
+   "options": [
+    "Interferon is no longer released by infected cells",
+    "A raised set point for temperature goes back down",
+    "Complement can no longer coat the microbes",
+    "Toll-like receptors no longer bind bacterial wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pain and redness ease as well, because prostaglandins widen vessels and make pain fibers more sensitive.",
+    "options": [
+     "Interferon is a protein made from a gene. This drug does not touch it.",
+     "Right: a prostaglandin raises the set point in the hypothalamus. Less of it, less fever.",
+     "Complement is a set of plasma proteins that activate each other.",
+     "The receptors still work. A signal further down the line is weaker."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-17",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs of inflammation come from vessels that widen and leak? Select all that apply.",
+   "options": [
+    "Redness",
+    "Shivering",
+    "Pus",
+    "Swelling"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Heat belongs here too, since more warm blood reaches the skin. The fourth classic sign, pain, comes from signals such as bradykinin and prostaglandins, and from pressure on nerve endings.",
+    "options": [
+     "Right: more blood fills the small vessels.",
+     "Not right: muscles shiver when the set point for temperature rises.",
+     "Not right: pus is mostly dead neutrophils and debris.",
+     "Right: plasma and its proteins move into the tissue."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-18",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about natural killer cells is right? Select all that apply.",
+   "options": [
+    "They swallow bacteria and digest them",
+    "They need a week of training for each new virus",
+    "They make a sick body cell kill itself",
+    "They release the histamine that opens vessels"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Natural killer cells look for body cells in trouble. Phagocytes look for the microbes themselves.",
+    "options": [
+     "Not right: that is the work of neutrophils and macrophages.",
+     "Not right: they are ready at once, as part of innate immunity.",
+     "Right: they deliver proteins that start the death program of the cell.",
+     "Not right: histamine comes from mast cells and basophils."
+    ]
+   }
+  }
+ ]
+}

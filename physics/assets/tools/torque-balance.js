@@ -304,7 +304,7 @@
         '<linearGradient id="' + gid + 'wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-wall1"/><stop offset="1" class="tb2-wall2"/></linearGradient></defs>';
     }
     function wallArt(W, H, y){
-      var out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#' + gid + 'wall)"/>';
+      var out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#' + gid + 'wall)"/>' + window.LevlFx.art.lab(W, H, { win: 0.05, shelf: 0.8 });
       for(var yy = 40; yy < y - 10; yy += 58) out += '<line class="tb2-tile" x1="0" x2="' + W + '" y1="' + yy + '" y2="' + yy + '"/>';
       return out;
     }

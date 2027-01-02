@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "peptide-charge-s1": {
+   "kind": "quantitative",
+   "title": "The charged groups of one peptide",
+   "text": "The peptide is Glu–Ala–Lys–His–Gly–Arg, or EAKHGR. Alanine and glycine have no group to count.",
+   "source": "Typical values for groups in a chain, rounded",
+   "table": {
+    "caption": "Ionizable groups of EAKHGR",
+    "cols": [
+     "Group",
+     "p<i>K</i><sub>a</sub>",
+     "Charge with its proton"
+    ],
+    "rows": [
+     [
+      "C-terminus (Arg)",
+      "3.3",
+      "0"
+     ],
+     [
+      "Side chain of Glu",
+      "4.2",
+      "0"
+     ],
+     [
+      "Side chain of His",
+      "6.0",
+      "+1"
+     ],
+     [
+      "N-terminus (Glu)",
+      "8.0",
+      "+1"
+     ],
+     [
+      "Side chain of Lys",
+      "10.5",
+      "+1"
+     ],
+     [
+      "Side chain of Arg",
+      "12.5",
+      "+1"
+     ]
+    ]
+   }
+  },
+  "peptide-charge-s2": {
+   "kind": "quantitative",
+   "title": "Three peptides, three charges",
+   "text": "All three peptides are in the same solution at pH 7.0.",
+   "invented": true,
+   "table": {
+    "caption": "Sequences in one-letter code (invented data for practice)",
+    "cols": [
+     "Peptide",
+     "Sequence"
+    ],
+    "rows": [
+     [
+      "1",
+      "DDGE"
+     ],
+     [
+      "2",
+      "KARG"
+     ],
+     [
+      "3",
+      "ASGL"
+     ]
+    ]
+   }
+  },
+  "peptide-charge-s3": {
+   "kind": "quantitative",
+   "title": "One protein from four species",
+   "text": "Ten positions of the same protein are lined up.",
+   "invented": true,
+   "table": {
+    "caption": "Part of a protein in four species (invented data for practice)",
+    "cols": [
+     "Species",
+     "Positions 1 to 10"
+    ],
+    "rows": [
+     [
+      "Frog",
+      "M K D L H G E V S T"
+     ],
+     [
+      "Trout",
+      "M R D L H G D V S A"
+     ],
+     [
+      "Shrew",
+      "M K D I H G E I T T"
+     ],
+     [
+      "Beetle",
+      "L R D V H G Q L S K"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-peptide-charge-1",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which groups can carry a charge when an amino acid is in the middle of a chain?",
+   "options": [
+    "Its α-amino group and its α-carboxyl group",
+    "Its α-carboxyl group and its side chain",
+    "The N–H and the C=O of the backbone",
+    "Its side chain, if that one is ionizable"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count one amino end, one carboxyl end and the ionizable side chains.",
+    "options": [
+     "Both are used up in peptide bonds. They are free only at the two ends of the chain.",
+     "The α-carboxyl group is part of a peptide bond.",
+     "A peptide group has no charge near pH 7.",
+     "Right: the shared groups are tied up in peptide bonds."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-2",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the charge of the peptide when every group holds its proton?",
+   "stimulus": "peptide-charge-s1",
+   "options": [
+    "+6",
+    "+2",
+    "+4",
+    "0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Acid groups are 0 with the proton. Amine groups are +1.",
+    "options": [
+     "Six groups are listed, but the two acids are 0 when they hold their protons.",
+     "Lysine and arginine are +2. The N-terminus and histidine add two more.",
+     "Right: N-terminus, histidine, lysine and arginine are +1 each.",
+     "At very low pH the four amine groups are all positive."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-3",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the average charge at pH 7.0? Give the sign.",
+   "stimulus": "peptide-charge-s1",
+   "why": {
+    "correct": "C-terminus and Glu: −2. Lys and Arg: +2. The N-terminus is one unit below its p<i>K</i><sub>a</sub>: +0.91. His is one unit above its p<i>K</i><sub>a</sub>: +0.09. The total is +1.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "netCharge",
+     "args": [
+      7.0,
+      [
+       3.3,
+       4.2
+      ],
+      [
+       8.0,
+       10.5,
+       6.0,
+       12.5
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Histidine is only about 9% charged at pH 7.0. Do not count it as +1."
+     },
+     {
+      "value": 0,
+      "why": "The N-terminus is still about 91% charged at pH 7.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-4",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the pI of the peptide?",
+   "stimulus": "peptide-charge-s1",
+   "why": {
+    "correct": "Start at +4 and take protons off in order: +3 after 3.3, +2 after 4.2, +1 after 6.0, 0 after 8.0 and −1 after 10.5. The zero form lies between 8.0 and 10.5: $\\frac{8.0 + 10.5}{2} = 9.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pI",
+     "args": [
+      8.0,
+      10.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pI",
+       "args": [
+        6.0,
+        8.0
+       ]
+      },
+      "why": "Between 6.0 and 8.0 the charge is +1. One more proton has to come off."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        3.3,
+        4.2,
+        6.0,
+        8.0,
+        10.5,
+        12.5
+       ]
+      },
+      "why": "Do not average the whole list. Use the two values around the zero form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-5",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemist caps the N-terminus with an acetyl group, which turns it into an amide. What happens to the charge at pH 7.0?",
+   "stimulus": "peptide-charge-s1",
+   "options": [
+    "It falls by about 0.9",
+    "It rises by about 0.9",
+    "It falls by about 2.0",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what the group carried before, and what it carries after.",
+    "options": [
+     "Right: the amino end carried +0.91, and an amide has no charge.",
+     "The change removes a positive group, so the charge goes down.",
+     "Only one group is changed, and it carried less than one full charge.",
+     "An amide does not pick up a proton at pH 7. The positive charge is lost."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-6",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average charge of peptide 1? Use 3.3 and 8.0 for the ends. Give the sign, and round to one decimal place.",
+   "stimulus": "peptide-charge-s2",
+   "why": {
+    "correct": "Two Asp, one Glu and the C-terminus: −4. The N-terminus: +0.9. The total is −3.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "netCharge",
+     "args": [
+      7.0,
+      [
+       3.3,
+       3.7,
+       3.7,
+       4.2
+      ],
+      [
+       8.0
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "That leaves out the N-terminus, which is mostly positive at pH 7.0."
+     },
+     {
+      "value": -2.1,
+      "why": "Count the C-terminus too. It is an acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-7",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mixture is poured over beads with a negative surface. Which peptide holds on best?",
+   "stimulus": "peptide-charge-s2",
+   "options": [
+    "Peptide 1",
+    "Peptide 2",
+    "Peptide 3",
+    "Peptides 1 and 3 equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Opposite charges attract. Find the most positive peptide.",
+    "options": [
+     "It is strongly negative, so the beads push it away.",
+     "Right: lysine, arginine and the N-terminus outweigh the one negative end.",
+     "Its two ends nearly cancel, so there is little to hold it.",
+     "One is strongly negative and the other is close to zero."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-8",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Put the three in order of pI, lowest first.",
+   "stimulus": "peptide-charge-s2",
+   "options": [
+    "2, 3, 1",
+    "3, 1, 2",
+    "1, 2, 3",
+    "1, 3, 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many acidic residues: low pI. Many basic residues: high pI.",
+    "options": [
+     "That is the order from highest to lowest.",
+     "Peptide 1 is full of acids, so its pI is the lowest.",
+     "Peptide 2 is full of bases, so its pI is the highest.",
+     "Right: acids give a low pI, bases a high one, and a peptide with neither is in between."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-9",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sequence identity between frog and beetle over these ten positions, in percent?",
+   "stimulus": "peptide-charge-s3",
+   "why": {
+    "correct": "Positions 3, 5, 6 and 9 match (D, H, G, S): 4 out of 10 is 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the percent that differ."
+     },
+     {
+      "value": 30,
+      "why": "Three positions match in all four species. Frog and beetle also share the S at position 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-10",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which positions most likely do a job that no other residue can do?",
+   "stimulus": "peptide-charge-s3",
+   "options": [
+    "1, 2 and 4",
+    "8, 9 and 10",
+    "3, 5 and 6",
+    "2, 7 and 9"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a position has stayed the same over hundreds of millions of years, changes there were probably harmful.",
+    "options": [
+     "These positions vary between species.",
+     "These positions vary, and position 10 varies most.",
+     "Right: D, H and G are the same in all four species.",
+     "Each of these has changed in at least one species."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-11",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do positions 2 and 4 have in common?",
+   "stimulus": "peptide-charge-s3",
+   "options": [
+    "The residue changes, but its character stays",
+    "The residue is the same in the four species",
+    "The residue changes to one of opposite charge",
+    "The residue is one that can form disulfide bonds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such a position needs a kind of side chain, and not one exact residue.",
+    "options": [
+     "Right: position 2 is K or R, both positive. Position 4 is L, I or V, all oily.",
+     "Position 2 is K or R, and position 4 is L, I or V.",
+     "No change of charge happens at either position.",
+     "Neither position has a cysteine."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-12",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein chain has a mass of 48 kDa. One residue averages 110 Da. Write the setup for the approximate number of residues. Then give the number.",
+   "why": {
+    "correct": "$\\frac{48000}{110} = 436$, so about 440 residues."
+   },
+   "setup": {
+    "answer": "48000/110",
+    "mistakes": [
+     {
+      "expr": "48/110",
+      "why": "Use the same unit on top and bottom: 48 kDa is 48000 Da."
+     },
+     {
+      "expr": "48000*110",
+      "why": "Divide the mass of the chain by the mass of one residue."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       48000,
+       110
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-peptide-charge-13",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A folded protein has 31 Asp and Glu residues and 24 Lys and Arg residues. Treat the ends as canceling, and leave out His. What is its approximate charge at pH 7? Give the sign.",
+   "why": {
+    "correct": "Positive minus negative: 24 − 31 = −7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      31
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "The acids outnumber the bases, so the charge is negative."
+     },
+     {
+      "value": 55,
+      "why": "Opposite charges cancel. Subtract, do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-14",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The α-amino group has a p<i>K</i><sub>a</sub> of about 9.5 in a free amino acid and about 8.0 at the end of a chain. Why is it lower in the chain?",
+   "options": [
+    "The chain is larger, and large molecules hold their protons less tightly",
+    "The nearby COO<sup>−</sup> is gone, so NH<sub>3</sub><sup>+</sup> is less stable than before",
+    "The peptide bond takes the proton from the amino group",
+    "The amino group is now part of an amide, so it is a weaker base"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take away a negative neighbor, and a positive group lets go of its proton more easily.",
+    "options": [
+     "Size does not set a p<i>K</i><sub>a</sub>. Close neighbors do.",
+     "Right: in the free amino acid the negative neighbor helped hold the proton.",
+     "The peptide bond is not a base near pH 7.",
+     "The amino group at the end of the chain is free. It is not an amide."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-15",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein has many more lysines and arginines than aspartates and glutamates. Complete the statement.",
+   "why": {
+    "correct": "The proteins that pack DNA in your cells are of this kind."
+   },
+   "specific": {
+    "frame": "Its pI is ___. At pH 7 its charge is ___. It will tend to bind to molecules that are ___, such as DNA.",
+    "slots": {
+     "a": {
+      "label": "pI",
+      "options": [
+       "above 7",
+       "below 7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits a protein with more acidic residues."
+      }
+     },
+     "b": {
+      "label": "Charge at pH 7",
+      "options": [
+       "positive",
+       "negative",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lysine and arginine are positive at pH 7.",
+       "2": "That would need equal numbers of positive and negative groups."
+      }
+     },
+     "c": {
+      "label": "Partner",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Like charges push each other apart."
+      }
+     }
+    },
+    "model": "Its pI is above 7. At pH 7 its charge is positive. It will tend to bind to molecules that are negative, such as DNA."
+   }
+  },
+  {
+   "id": "bch-peptide-charge-16",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make a peptide more negative at pH 7? Select all that apply.",
+   "options": [
+    "Replacing an aspartate with an asparagine",
+    "Replacing a lysine with a glutamine",
+    "Replacing a glutamate with an aspartate",
+    "Replacing a serine with a lysine"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Losing a plus and gaining a minus both make the total more negative.",
+    "options": [
+     "Not right: this removes a negative charge.",
+     "Right: a positive charge is lost, so the total goes down by one.",
+     "Not right: both are −1 at pH 7.",
+     "Not right: this adds a positive charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-charge-17",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-charge",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one form of a protein, a glutamate on the surface is replaced by a lysine. By how much does the charge at pH 7 change? Give the sign.",
+   "why": {
+    "correct": "Glutamate is −1 and lysine is +1. Going from −1 to +1 is a change of +2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      -1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That counts only the gain of the plus. The minus of glutamate is lost as well."
+     },
+     {
+      "value": -2,
+      "why": "The protein loses a minus and gains a plus, so it becomes more positive."
+     }
+    ]
+   }
+  }
+ ]
+}

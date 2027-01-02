@@ -246,7 +246,7 @@
     /* ---------------------------------------------------- the patient and what is drawn on him (image px) */
     var FIGS = null;
     function figure(c){
-      var F = FIGS && FIGS.figs['adult-front'], u = [], h = [], on = [];
+      var F = FIGS && FIGS.figs[c.scene === 'garage' ? 'adult.tee-gold' : 'adultold.shirt'], u = [], h = [], on = [];
       defs.innerHTML = '<clipPath id="fx2-sc"><rect x="' + G.sc.x + '" y="' + G.sc.y + '" width="' + G.sc.w + '" height="' + G.sc.h + '" rx="' + (G.wide ? 16 : 12) + '"/></clipPath>' +
         '<radialGradient id="fx2-poolg"><stop offset="0" stop-color="#7A0A06"/><stop offset=".75" stop-color="#9E1209"/><stop offset="1" stop-color="#B5190E"/></radialGradient>' +
         '<linearGradient id="fx2-blg" x1="0" x2="1"><stop offset="0" stop-color="#7C5E96"/><stop offset=".45" stop-color="#9677B2"/><stop offset="1" stop-color="#7A5C94"/></linearGradient>' +
@@ -276,17 +276,18 @@
       if(F){
         h.push('<path class="fx2-shadow" d="' + F.outline + '" transform="translate(-12 10)"/>');
         h.push('<image href="' + FIGS.url(F) + '" x="0" y="0" width="' + F.w + '" height="' + F.h + '"/>');
-        // clothes, clipped to the body: work trousers and a T-shirt (the fall); trousers and a shirt that the EMT
-        // opens before CPR (the arrest)
-        var cl = [];
-        if(c.scene === 'garage') cl.push('<path class="fx2-cl fx2-tee" d="M0 168L480 168L480 300L380 300L380 520L100 520L100 300L0 300Z"/>' +
-          '<path class="fx2-cl fx2-work" d="M100 520L380 520L386 1130L240 1130L240 700L230 709L214 697L198 710L182 698L166 709L150 698L134 709L118 699L100 706Z"/>');
-        else cl.push('<path class="fx2-cl fx2-pants" d="M100 540L380 540L386 1140L94 1140Z"/><g class="fx2-shirt"><path class="fx2-cl fx2-blue" d="M0 168L480 168L480 560L0 560Z"/><path class="fx2-placket" d="M240 214L240 556"/></g>');
-        h.push('<g clip-path="url(#fx2-body)"><path class="fx2-paleo" d="' + F.outline + '"/><path class="fx2-grayo" d="' + F.outline + '"/>' + cl.join('') +
-          '<ellipse class="fx2-fpale" cx="240" cy="80" rx="44" ry="70"/><ellipse class="fx2-fgray" cx="240" cy="80" rx="44" ry="70"/></g>');
-        h.push(c.scene === 'garage' ? '<path class="fx2-hair" d="M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z"/>'
-          : '<path class="fx2-hair is-gray" d="M200 60C200 40 210 22 222 18C230 30 250 30 258 18C270 22 280 40 280 60C272 46 262 40 240 40C218 40 208 46 200 60Z"/>');
-        h.push(PD.face('fx2-', 240, 77, 1));
+        // the skin's colour: over his face, neck and hands, and (once the shirt is open) over the chest under it
+        var P = PD.person('fx2-', F), tint = '<path class="fx2-paleo" d="' + F.outline + '"/><path class="fx2-grayo" d="' + F.outline + '"/>';
+        if(c.scene !== 'garage'){
+          // the arrest: his chest lies under the shirt, which the EMT opens before CPR; the trousers stay
+          var B0 = FIGS.figs['adultold.base'], up = 'M-60 -60H540V506H-60Z';
+          h.pop();
+          h.push('<defs><clipPath id="fx2-up"><path d="' + up + '"/></clipPath><clipPath id="fx2-low"><path d="M-60 506H540V1260H-60Z"/></clipPath><clipPath id="fx2-bskin"><path d="' + B0.skinOutline + '"/></clipPath></defs>',
+            '<g clip-path="url(#fx2-up)"><image href="' + FIGS.url(B0) + '" x="0" y="0" width="' + B0.w + '" height="' + B0.h + '"/><g clip-path="url(#fx2-bskin)">' + tint + '</g></g>',
+            '<g clip-path="url(#fx2-low)"><image href="' + FIGS.url(F) + '" x="0" y="0" width="' + F.w + '" height="' + F.h + '"/></g>',
+            '<g class="fx2-shirt"><g clip-path="url(#fx2-up)"><image href="' + FIGS.url(F) + '" x="0" y="0" width="' + F.w + '" height="' + F.h + '"/></g></g>');
+        }
+        h.push('<defs><clipPath id="fx2-skin"><path d="' + F.skinOutline + '"/></clipPath></defs>' + P.under + '<g clip-path="url(#fx2-skin)">' + tint + '</g>' + P.over);
       }
       // on him: each effect its own group, shown by state (paintFx)
       if(c.id === 'primary'){
@@ -339,10 +340,8 @@
       var pool = gCam.querySelector('.fx2-pool');
       if(pool){ pool.style.transform = 'scale(' + (0.55 + 0.45 * f.pool).toFixed(3) + ')'; }
       cls('.fx2-jets', f.bleed === 'spurt'); cls('.fx2-wound', f.bleed !== 'none');
-      var pa = gCam.querySelector('.fx2-paleo'); if(pa) pa.style.opacity = [0, 0.3, 0.45, 0.58][Math.min(3, f.pale)];
-      var gr = gCam.querySelector('.fx2-grayo'); if(gr) gr.style.opacity = [0, 0.28, 0.4, 0.5][Math.min(3, f.gray)];
-      var fp = gCam.querySelector('.fx2-fpale'); if(fp) fp.style.opacity = [0, 0.3, 0.42, 0.52][Math.min(3, f.pale)];
-      var fg = gCam.querySelector('.fx2-fgray'); if(fg) fg.style.opacity = [0, 0.4, 0.52, 0.62][Math.min(3, f.gray)];
+      gCam.querySelectorAll('.fx2-paleo').forEach(function(e){ e.style.opacity = [0, 0.3, 0.45, 0.58][Math.min(3, f.pale)]; });
+      gCam.querySelectorAll('.fx2-grayo').forEach(function(e){ e.style.opacity = [0, 0.28, 0.4, 0.5][Math.min(3, f.gray)]; });
       cls('.fx2-lips', f.blue || f.gray > 0); cls('.fx2-sweat', f.sweat);
       cls('.fx2-tq', f.tq); cls('.fx2-snore', f.snore); cls('.fx2-jaw', f.jaw);
       cls('.fx2-rise', f.chest === 'rise'); cls('.fx2-gasp', f.chest === 'gasp');
@@ -708,7 +707,7 @@
     }
     function loadFig(){
       if(!window.LevlBodyFigs) return;
-      window.LevlBodyFigs.load('body', function(F){ if(!F || FIGS) return; FIGS = F; if(G){ figure(C()); props(C()); } });
+      window.LevlBodyFigs.load('people/flow', function(F){ if(!F || FIGS) return; FIGS = F; if(G){ figure(C()); props(C()); } });
     }
     var rt = null;
     if(window.ResizeObserver) new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(function(){ var w = box.clientWidth, h = box.clientHeight; if(!G || Math.abs(w - G.W) > 1 || Math.abs(h - G.H) > 1) draw(); }, 60); }).observe(box);
@@ -750,7 +749,7 @@
       '<li><b>Shock advised?</b> The AED reads the rhythm. Shock advised: everyone clear, one shock, then compressions at once for 2 minutes until the AED checks again. No shock advised: compressions at once.</li></ul>' +
       '<p>Explore leaves out the second rhythm check, naloxone for a suspected opioid overdose and the other eight protocols. Every protocol, with Build it and Drill me, is in <button type="button" class="tk2-link fx2-ref-test">Test yourself</button>.</p>' +
       '<p class="fx2-ref-p"><button type="button" class="tk2-how fx2-ref-how">Show me how</button></p>' +
-      '<p class="fx2-ref-s">The patients are made up for practice. Body figure derived from BodyParts3D, © 2008 Life Science Integrated Database Center, CC BY-SA 2.1 Japan. General, widely taught sequences, not scored sheets. For exam study only. Follow your local protocols and medical direction.</p>';
+      '<p class="fx2-ref-s">The patients are made up for practice. The people are rendered from the MakeHuman model (CC0). General, widely taught sequences, not scored sheets. For exam study only. Follow your local protocols and medical direction.</p>';
     ref.querySelector('.fx2-ref-how').addEventListener('click', function(){ if(studio){ if(studio.kit2 && studio.kit2.mode() !== 'explore') studio.kit2.go('explore'); if(studio.close) studio.close(); } setTimeout(startTour, 60); });
     ref.querySelector('.fx2-ref-test').addEventListener('click', function(){ if(studio && studio.kit2){ if(studio.close) studio.close(); studio.kit2.go('quiz'); } });
 

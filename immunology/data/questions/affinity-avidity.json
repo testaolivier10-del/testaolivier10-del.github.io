@@ -1,0 +1,815 @@
+{
+ "stimuli": {
+  "affinity-avidity-s1": {
+   "kind": "quantitative",
+   "title": "Two chambers and a sieve",
+   "text": "A chamber is split by a sheet with tiny holes. A small hapten passes through, and antibody does not. One side holds Fab pieces with 100 nM of binding sites. The hapten moves until its <b>free</b> concentration is equal on both sides. Then the lab measures the free hapten and the hapten held by antibody.",
+   "invented": true,
+   "table": {
+    "caption": "Hapten held by 100 nM of sites (invented data for practice)",
+    "cols": [
+     "Free hapten (nM)",
+     "Bound hapten (nM)"
+    ],
+    "rows": [
+     [
+      "5",
+      "20"
+     ],
+     [
+      "20",
+      "50"
+     ],
+     [
+      "80",
+      "80"
+     ],
+     [
+      "380",
+      "95"
+     ]
+    ]
+   }
+  },
+  "affinity-avidity-s2": {
+   "kind": "quantitative",
+   "title": "On fast, off slowly",
+   "text": "A lab measures how fast three antibodies attach to a protein and how fast they let go. The rate constant for attaching is <i>k</i><sub>on</sub>, and the one for letting go is <i>k</i><sub>off</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "Rates of binding (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "<i>k</i><sub>on</sub> (per M per s)",
+     "<i>k</i><sub>off</sub> (per s)"
+    ],
+    "rows": [
+     [
+      "P",
+      "2 × 10<sup>5</sup>",
+      "4 × 10<sup>−4</sup>"
+     ],
+     [
+      "Q",
+      "4 × 10<sup>5</sup>",
+      "4 × 10<sup>−2</sup>"
+     ],
+     [
+      "S",
+      "5 × 10<sup>4</sup>",
+      "1 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  },
+  "affinity-avidity-s3": {
+   "kind": "quantitative",
+   "title": "One arm, two arms, ten arms",
+   "text": "The same variable regions are built into three molecules: a Fab, a whole IgG and a molecule with ten arms. Each is tested on a surface with single copies of a sugar far apart, and on a surface crowded with copies. The value is the concentration at which half of the maximum is bound.",
+   "invented": true,
+   "table": {
+    "caption": "Concentration for half of the maximum binding (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Copies far apart (nM)",
+     "Copies crowded (nM)"
+    ],
+    "rows": [
+     [
+      "Fab",
+      "200",
+      "200"
+     ],
+     [
+      "IgG",
+      "190",
+      "2.5"
+     ],
+     [
+      "Ten arms",
+      "195",
+      "0.05"
+     ]
+    ]
+   }
+  },
+  "affinity-avidity-s4": {
+   "kind": "quantitative",
+   "title": "An antivenom and its neighbors",
+   "text": "Horses get small, safe doses of a toxin from snake 1. One of their antibodies is tested on related toxins from three other snakes. Its epitope covers 14 amino acids.",
+   "invented": true,
+   "table": {
+    "caption": "One antibody and four toxins (invented data for practice)",
+    "cols": [
+     "Toxin from",
+     "Amino acids of the epitope that match",
+     "<i>K</i><sub>d</sub> (nM)"
+    ],
+    "rows": [
+     [
+      "Snake 1",
+      "14 of 14",
+      "1"
+     ],
+     [
+      "Snake 2",
+      "13 of 14",
+      "4"
+     ],
+     [
+      "Snake 3",
+      "9 of 14",
+      "600"
+     ],
+     [
+      "Snake 4",
+      "3 of 14",
+      "no binding found"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-affinity-avidity-1",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does affinity measure?",
+   "options": [
+    "How many antigens an antibody can bind",
+    "How strongly a whole antibody holds a cell",
+    "How many binding sites an antibody has",
+    "How strongly one site holds one epitope"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Affinity is about a single contact. Avidity is about all the contacts together.",
+    "options": [
+     "That is about specificity and cross-reactivity.",
+     "Several sites at once give avidity.",
+     "That is its valence.",
+     "Right: one binding site, one epitope."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-2",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the <i>K</i><sub>d</sub> of this antibody for the hapten, in nM?",
+   "stimulus": "affinity-avidity-s1",
+   "why": {
+    "correct": "Half of the 100 nM of sites are filled when 50 nM is bound. That happens at 20 nM of free hapten, so <i>K</i><sub>d</sub> = 20 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          80
+         ]
+        }
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the amount bound at the halfway point. The <i>K</i><sub>d</sub> is the free concentration that gives it."
+     },
+     {
+      "value": 100,
+      "why": "That is the concentration of sites, which the lab chose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-3",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the sites would be filled at 60 nM of free hapten?",
+   "stimulus": "affinity-avidity-s1",
+   "why": {
+    "correct": "$\\frac{60}{60 + 20} = 0.75$, so 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        60,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is halfway between the values at 20 and 80 nM. The curve bends, so use the equation."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        80
+       ]
+      },
+      "why": "That is the empty share. Put the free hapten on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-4",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the second row, what is the total concentration of hapten on the side that holds the antibody, in nM?",
+   "stimulus": "affinity-avidity-s1",
+   "why": {
+    "correct": "Free hapten is equal on both sides, 20 nM. The antibody side holds another 50 nM that is bound: $20 + 50 = 70$ nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      20,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the bound part alone. Free hapten is on this side too."
+     },
+     {
+      "value": 20,
+      "why": "That is the free part, and it is the total on the other side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-5",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second antibody has a <i>K</i><sub>d</sub> of 2 nM for the same hapten. Which statement is right?",
+   "stimulus": "affinity-avidity-s1",
+   "options": [
+    "It fills half of its sites at a tenth of the hapten",
+    "It needs ten times more hapten to fill half its sites",
+    "It can hold ten times more hapten on each of its sites",
+    "It holds half as much when the hapten is plentiful"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A low <i>K</i><sub>d</sub> means high affinity.",
+    "options": [
+     "Right: 2 nM instead of 20 nM. It binds ten times more tightly.",
+     "A higher <i>K</i><sub>d</sub> would mean that. This one is lower.",
+     "One site holds one hapten, whatever the affinity.",
+     "With plenty of hapten both antibodies fill up."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-6",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the <i>K</i><sub>d</sub> of antibody Q, in nM?",
+   "stimulus": "affinity-avidity-s2",
+   "why": {
+    "correct": "$K_d = \\frac{k_{off}}{k_{on}} = \\frac{4 \\times 10^{-2}}{4 \\times 10^{5}} = 1 \\times 10^{-7}$ M, which is 100 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "kdFromRates",
+       "args": [
+        0.04,
+        400000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000.0,
+        {
+         "fn": "kdFromRates",
+         "args": [
+          0.0004,
+          200000.0
+         ]
+        }
+       ]
+      },
+      "why": "That is antibody P. Use the second row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-7",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "P and S have the same <i>K</i><sub>d</sub>, 2 nM. How do they differ?",
+   "stimulus": "affinity-avidity-s2",
+   "options": [
+    "S fills more of its sites at 2 nM of protein",
+    "S has more binding sites on each molecule",
+    "S attaches faster and lets go sooner",
+    "S attaches more slowly and stays on longer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The <i>K</i><sub>d</sub> is a ratio, so different pairs of rates can give the same value.",
+    "options": [
+     "Equal <i>K</i><sub>d</sub> values mean that both fill half at 2 nM.",
+     "The rates say nothing about the number of sites.",
+     "Read the exponents. Both rates of S are lower.",
+     "Right: both of its rates are a quarter of those of P, so the ratio is the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-8",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Antibody S has filled its target, and all free antibody is washed away. After how many hours has half of it let go? (Half-time = ln 2 ÷ <i>k</i><sub>off</sub>.)",
+   "stimulus": "affinity-avidity-s2",
+   "why": {
+    "correct": "$\\frac{0.693}{1 \\times 10^{-4}} = 6930$ s, which is 1.9 hours. Antibody P would take a quarter of that time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        0.0001
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        0.0001
+       ]
+      },
+      "why": "That is in seconds. Divide by 3,600 for hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-9",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On the crowded surface, how many times better does the IgG bind than the Fab?",
+   "stimulus": "affinity-avidity-s3",
+   "why": {
+    "correct": "$\\frac{200}{2.5} = 80$ times, with exactly the same binding sites."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      200,
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "It has twice as many sites, but the gain is far more than double."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        200,
+        2.5
+       ]
+      },
+      "why": "That is a difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-10",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the IgG gain nothing when the copies are far apart?",
+   "stimulus": "affinity-avidity-s3",
+   "options": [
+    "Its two arms bind two different epitopes",
+    "Its stem pushes away from the surface",
+    "Its affinity for the sugar has become lower",
+    "Its second arm finds no copy within reach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Avidity needs several sites and several epitopes close together.",
+    "options": [
+     "Both arms are identical.",
+     "The same stem is present on the crowded surface, where the IgG binds well.",
+     "Affinity belongs to the site, and the sites are the same in both tests.",
+     "Right: with one arm bound, it behaves like a Fab."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-11",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The ten-armed molecule is mixed with single, free sugar molecules in water. How tightly does each arm hold its sugar?",
+   "stimulus": "affinity-avidity-s3",
+   "options": [
+    "About as tightly as a Fab, near 200 nM",
+    "About ten times as tightly as one Fab",
+    "Far less tightly than a Fab, near 2,000 nM",
+    "About as tightly as on the crowded surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Affinity is unchanged. What was gained on the surface was avidity.",
+    "options": [
+     "Right: free sugars are not linked, so each arm acts for itself.",
+     "Ten arms hold ten separate sugars. Each hold is no stronger.",
+     "Each site is the same as the one on the Fab, so its grip is the same too.",
+     "That value comes from many arms holding one surface."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-12",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a wound there is 10 nM of free toxin from snake 3. What percentage of the antibody sites would hold it?",
+   "stimulus": "affinity-avidity-s4",
+   "why": {
+    "correct": "$\\frac{10}{10 + 600} = 0.016$, or 1.6%. For the toxin of snake 1 it would be $\\frac{10}{11} = 91\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        10,
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          10,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That is for the toxin of snake 1. Use 600 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-13",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the table?",
+   "stimulus": "affinity-avidity-s4",
+   "options": [
+    "It binds the snakes that are closest in body size",
+    "It is specific, so it binds the toxin of snake 1 alone",
+    "It cross-reacts usefully with the toxin of snake 4",
+    "It cross-reacts usefully with the toxin of snake 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cross-reactivity is a matter of degree. Similar epitopes are held almost as well, and distant ones weakly or not at all.",
+    "options": [
+     "Nothing in the table is about body size. The shape of the epitope decides.",
+     "It also holds the toxin of snake 2, just four times less tightly.",
+     "No binding to that toxin was found. Just 3 of the 14 amino acids match.",
+     "Right: 4 nM is still a tight grip."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-14",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would make one antivenom work against bites of all four snakes?",
+   "stimulus": "affinity-avidity-s4",
+   "options": [
+    "Fab pieces cut from the same antibody",
+    "An antibody with an even lower <i>K</i><sub>d</sub> for toxin 1",
+    "A mix of antibodies raised with all four toxins",
+    "A higher dose of the same antibody"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real antivenoms are often made in this way, with the venoms of several local snakes.",
+    "options": [
+     "The binding sites stay the same.",
+     "A better fit for toxin 1 does not promise a fit for the others.",
+     "Right: each toxin is then covered by antibodies that fit it well.",
+     "More antibody cannot help against the toxin of snake 4, which it does not bind."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-15",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A site has a <i>K</i><sub>d</sub> of 3 nM. What free antigen concentration, in nM, fills 90% of the sites?",
+   "why": {
+    "correct": "Set $\\frac{L}{L + 3} = 0.90$. Then $L = 9 \\times 3 = 27$ nM. For any site, 90% filled takes 9 times the $K_d$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "At the $K_d$ itself half of the sites are filled."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        3
+       ]
+      },
+      "why": "Ten times the $K_d$ gives $\\frac{30}{33} = 91\\%$. Close, but 90% takes nine times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-16",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose each arm of an IgG on a bacterium is unbound 2% of the time, independently of the other arm. For what percentage of the time are both arms unbound at once?",
+   "why": {
+    "correct": "\"Both\" means multiply: $0.02 \\times 0.02 = 0.0004$, which is 0.04%. An antibody leaves when both arms are off together, so two arms hold far longer than one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        0.02,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You added the two chances. For both at the same time, multiply."
+     },
+     {
+      "value": 1,
+      "why": "Half of 2% would mean that two arms are just twice as good."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-17",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of substances would you expect to be cross-reactive for one antibody? Select all that apply.",
+   "options": [
+    "Two bacteria whose coats end in the same sugar",
+    "Two toxins taken from the same bacterium",
+    "Two viruses that infect the same organ",
+    "Two proteins of the same size and mass"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Ask one question: do they show the same or a similar epitope?",
+    "options": [
+     "A shared epitope is the clearest cause of cross-reactivity.",
+     "One species can make toxins that have nothing in common.",
+     "The organ does not tell you whether their surface proteins look alike.",
+     "Size says nothing about the shape of an epitope."
+    ]
+   }
+  },
+  {
+   "id": "imm-affinity-avidity-18",
+   "unit": "antibodies-complement",
+   "topic": "affinity-avidity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An antibody has a weak grip at each site but ten sites, and it holds a bacterium firmly. Complete the statement.",
+   "why": {
+    "correct": "Many weak contacts can add up to a firm hold."
+   },
+   "specific": {
+    "frame": "Its affinity is ___, its valence is ___ and its avidity for the bacterium is ___.",
+    "slots": {
+     "a": {
+      "label": "One site",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The question says that each site has a weak grip."
+      }
+     },
+     "b": {
+      "label": "Number of sites",
+      "options": [
+       "ten",
+       "one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Count the binding sites on the whole molecule."
+      }
+     },
+     "c": {
+      "label": "Total hold",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It holds the bacterium firmly, because many weak contacts act together."
+      }
+     }
+    },
+    "model": "Its affinity is low, its valence is ten and its avidity for the bacterium is high."
+   }
+  }
+ ]
+}

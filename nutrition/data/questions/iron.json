@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "iron-s1": {
+   "kind": "quantitative",
+   "title": "Two dinners, one amount of iron",
+   "text": "Both dinners hold 5 mg of iron. Researchers trace what enters the blood of volunteers with small stores.",
+   "invented": true,
+   "table": {
+    "caption": "Iron absorbed from two dinners (invented data for practice)",
+    "cols": [
+     "Dinner",
+     "Heme iron (mg)",
+     "Share absorbed",
+     "Nonheme iron (mg)",
+     "Share absorbed"
+    ],
+    "rows": [
+     [
+      "Lamb with rice",
+      "1.5",
+      "24%",
+      "3.5",
+      "8%"
+     ],
+     [
+      "Lentils with rice",
+      "0",
+      "",
+      "5.0",
+      "5%"
+     ]
+    ]
+   }
+  },
+  "iron-s2": {
+   "kind": "quantitative",
+   "title": "A day in the life of iron",
+   "text": "Average amounts in a healthy adult man.",
+   "source": "General physiology, typical adult values",
+   "table": {
+    "caption": "Iron in the body of an adult man (typical round values)",
+    "cols": [
+     "Where",
+     "Iron"
+    ],
+    "rows": [
+     [
+      "Hemoglobin in red blood cells",
+      "2,500 mg"
+     ],
+     [
+      "Stores in liver, spleen and marrow",
+      "1,000 mg"
+     ],
+     [
+      "Myoglobin and enzymes",
+      "400 mg"
+     ],
+     [
+      "Recycled from old red blood cells each day",
+      "22 mg"
+     ],
+     [
+      "Absorbed from food each day",
+      "1 mg"
+     ],
+     [
+      "Lost with skin, gut cells and sweat each day",
+      "1 mg"
+     ]
+    ]
+   }
+  },
+  "iron-s3": {
+   "kind": "quantitative",
+   "title": "Three volunteers and one hormone",
+   "text": "Each takes the same iron dose.",
+   "invented": true,
+   "table": {
+    "caption": "Stores, hepcidin and absorption (invented data for practice)",
+    "cols": [
+     "Volunteer",
+     "Ferritin in blood",
+     "Hepcidin",
+     "Share of the dose absorbed"
+    ],
+    "rows": [
+     [
+      "Ada, gives blood often",
+      "low",
+      "low",
+      "28%"
+     ],
+     [
+      "Bo, average stores",
+      "normal",
+      "normal",
+      "11%"
+     ],
+     [
+      "Cy, has an infection with fever",
+      "high",
+      "high",
+      "3%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-iron-1",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of iron are absorbed from the dinner with lamb?",
+   "stimulus": "iron-s1",
+   "why": {
+    "correct": "Heme iron: $1.5 \\times 0.24 = 0.36$ mg. Nonheme iron: $3.5 \\times 0.08 = 0.28$ mg. Together 0.64 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "absorbed",
+       "args": [
+        1.5,
+        24
+       ]
+      },
+      {
+       "fn": "absorbed",
+       "args": [
+        3.5,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        1.5,
+        24
+       ]
+      },
+      "why": "That is the heme part alone. Add the nonheme part."
+     },
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        5,
+        24
+       ]
+      },
+      "why": "Only 1.5 mg of the iron is heme iron. Work out the two forms one by one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-2",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milligrams are absorbed from the dinner with lentils?",
+   "stimulus": "iron-s1",
+   "why": {
+    "correct": "$5.0 \\times 0.05 = 0.25$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "absorbed",
+     "args": [
+      5,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        5,
+        24
+       ]
+      },
+      "why": "Lentils have no heme iron. Use 5%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-3",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nonheme iron is absorbed at 8% in one dinner and at 5% in the other. What explains this?",
+   "stimulus": "iron-s1",
+   "options": [
+    "The lamb turned nonheme iron into heme iron",
+    "Rice blocks iron from lentils but not from lamb",
+    "The volunteers who ate lentils had full stores",
+    "Meat in a meal helps nonheme iron too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heme iron is hardly touched by the rest of the meal. Nonheme iron is.",
+    "options": [
+     "The gut does not build heme rings around food iron.",
+     "Both dinners have rice.",
+     "The text says that their stores were small.",
+     "Right: and lentils bring phytate, which holds it back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-4",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lemon juice and raw red pepper are added to the lentils. What happens to the 5%?",
+   "stimulus": "iron-s1",
+   "options": [
+    "It falls",
+    "It stays at 5%, since vitamin C acts on heme iron and this dinner has no meat",
+    "It rises",
+    "It drops to 0%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The vitamin C has to be in the same meal.",
+    "options": [
+     "Vitamin C helps nonheme iron.",
+     "Vitamin C acts on nonheme iron.",
+     "Right: vitamin C keeps nonheme iron in a form that is absorbed.",
+     "Nothing in lemon or pepper binds all of the iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-5",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the iron in this body is in hemoglobin? Leave out the daily flows.",
+   "stimulus": "iron-s2",
+   "why": {
+    "correct": "Total: $2500 + 1000 + 400 = 3900$ mg. $\\frac{2500}{3900} \\times 100 = 64\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2500,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2500,
+          1000
+         ]
+        },
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2500,
+        3500
+       ]
+      },
+      "why": "Add the 400 mg in myoglobin and enzymes to the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-6",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does most of the iron for new red blood cells come from?",
+   "stimulus": "iron-s2",
+   "options": [
+    "Breakfast and dinner",
+    "Old red blood cells",
+    "Myoglobin of resting muscle, which is taken apart overnight",
+    "Iron in the lungs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The body is a careful recycler, because iron is hard to get.",
+    "options": [
+     "Food brings about 1 mg a day.",
+     "Right: 22 mg a day are recycled, and 1 mg comes from food.",
+     "Muscle keeps its myoglobin.",
+     "The lungs bring oxygen, not iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-7",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A healthy man takes in much more iron from food for a month. What keeps the iron in his body steady?",
+   "stimulus": "iron-s2",
+   "options": [
+    "The kidneys clear the extra",
+    "The gut lets less in",
+    "The lungs breathe it out",
+    "He sweats it out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "There is no organ that throws iron out. The control sits at the entrance.",
+    "options": [
+     "Very little iron leaves with urine.",
+     "Right: hepcidin rises and closes the exit of the gut cells.",
+     "Iron is not a gas.",
+     "Sweat carries tiny amounts, and it does not rise to match."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-8",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the first two rows show?",
+   "stimulus": "iron-s3",
+   "options": [
+    "Low stores go with a high share absorbed",
+    "Low stores go with a low share absorbed",
+    "A high ferritin level means that a person eats much meat",
+    "Hepcidin carries iron through the blood, so more of it brings more iron to the tissues"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ferritin tells about stores, hepcidin about the door.",
+    "options": [
+     "Right: little hepcidin leaves the exit open.",
+     "Ada has low stores and absorbs the most.",
+     "The table says nothing about food.",
+     "Transferrin carries iron. Hepcidin closes the door."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-9",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might it be useful that hepcidin rises during an infection?",
+   "stimulus": "iron-s3",
+   "options": [
+    "Iron lowers fever",
+    "A sick person has no use for red blood cells",
+    "White blood cells are made of iron",
+    "Many germs need iron, and less of it in blood slows them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the infection or inflammation lasts for months, this trick can itself lead to a shortage in the blood.",
+    "options": [
+     "Iron has no such effect.",
+     "They are needed as much as before.",
+     "They need some iron for enzymes, but they are not built from it.",
+     "Right: this is the usual explanation."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-10",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cy's doctor wants to know whether his iron stores are full. Why is ferritin hard to read in his case?",
+   "stimulus": "iron-s3",
+   "options": [
+    "It is measured in the liver",
+    "It is found in meat eaters and is missing in people who eat plants",
+    "It rises with infection, whatever the stores",
+    "It falls to zero with fever"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doctors then look at other tests as well or wait until the infection is over.",
+    "options": [
+     "A blood test is enough.",
+     "All people make ferritin.",
+     "Right: inflammation alone lifts ferritin.",
+     "It goes up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-11",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of iron?",
+   "options": [
+    "Making bones hard",
+    "Keeping water in the blood",
+    "Holding oxygen in hemoglobin",
+    "Clotting blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Iron also works in myoglobin, in the electron transport chain and in many enzymes.",
+    "options": [
+     "That is the job of calcium and phosphorus.",
+     "Sodium and albumin do that.",
+     "Right: each hemoglobin carries four iron atoms.",
+     "Clotting depends on proteins, vitamin K and calcium."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-12",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The RDA of iron for people who eat no meat is 1.8 times the usual value. Write the calculation for a vegetarian woman of 30, whose usual RDA is 18 mg.",
+   "why": {
+    "correct": "$18 \\times 1.8 = 32.4$ mg a day, since nonheme iron is absorbed less well."
+   },
+   "setup": {
+    "answer": "18 * 1.8",
+    "mistakes": [
+     {
+      "expr": "8 * 1.8",
+      "why": "8 mg is the RDA of men and of women after 50."
+     },
+     {
+      "expr": "18 + 1.8",
+      "why": "1.8 is a factor. Multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       18,
+       1.8
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-iron-13",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the RDA 18 mg for women of 19 to 50 and 8 mg for men?",
+   "options": [
+    "Women have more muscle",
+    "Monthly blood loss takes iron with it",
+    "Women hardly absorb heme iron, so they depend on the poorly absorbed form",
+    "Men make iron in the liver"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In pregnancy the RDA is 27 mg, for the growing blood volume and the baby.",
+    "options": [
+     "On average they have less.",
+     "Right: after menopause the RDA for women falls to 8 mg as well.",
+     "They absorb both forms.",
+     "No one can make an element."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-14",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which foods hold heme iron? Select all that apply.",
+   "options": [
+    "Beef",
+    "Sardines",
+    "Lentils",
+    "Fortified cereal"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Heme comes from hemoglobin and myoglobin, so from animal tissue.",
+    "options": [
+     "Right: about half of the iron in red meat is heme iron.",
+     "Right: fish has heme, though less than red meat.",
+     "Not right: plants hold nonheme iron.",
+     "Not right: the added iron is nonheme iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-15",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these lower the absorption of nonheme iron from a meal? Select all that apply.",
+   "options": [
+    "Black tea with the meal",
+    "Orange slices with the meal",
+    "A little fish in the dish",
+    "Small iron stores"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Phytate in bran and a lot of calcium in the same meal lower it as well.",
+    "options": [
+     "Right: its plant compounds bind iron.",
+     "Not right: vitamin C raises it.",
+     "Not right: fish helps nonheme iron along.",
+     "Not right: then a larger share is absorbed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-16",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Spinach is the best source of iron there is.\" What is the fairest answer?",
+   "options": [
+    "It holds iron, but little of it is absorbed",
+    "It holds no iron",
+    "It beats meat, because plants hold heme iron",
+    "It is right, since spinach is green and iron makes plants green in the way that it makes blood red"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It still is a good food, and lemon juice helps.",
+    "options": [
+     "Right: 3 mg in half a cup, all nonheme iron, held back by plant compounds.",
+     "Half a cup of cooked spinach has about 3 mg.",
+     "Plants hold nonheme iron.",
+     "The green comes from chlorophyll, which has magnesium in its center."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-17",
+   "unit": "trace-minerals",
+   "topic": "iron",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Runners train for weeks at 3,000 m of altitude. The air holds less oxygen, and the body makes more red blood cells. What happens to iron?",
+   "options": [
+    "Iron is no longer needed",
+    "Hepcidin rises to its highest level",
+    "Iron replaces oxygen in the muscles",
+    "More iron is needed for hemoglobin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why teams check iron before such a stay.",
+    "options": [
+     "More red blood cells need more iron.",
+     "It falls, so that more iron can come in.",
+     "Iron holds oxygen. It does not replace it.",
+     "Right: stores are used, and the gut absorbs a larger share."
+    ]
+   }
+  }
+ ]
+}

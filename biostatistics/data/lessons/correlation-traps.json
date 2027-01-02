@@ -1,0 +1,71 @@
+{
+ "topic": "correlation-traps",
+ "hook": "A clinic picks the 40 people with the worst headaches out of 400. A month later they have two days less on average. No one treated them. What happened?",
+ "prereq": [
+  {
+   "q": "What does a correlation of 0.6 between two months mean?",
+   "options": [
+    "High values tend to stay high, with much scatter",
+    "60% of the people stay the same",
+    "Month 1 causes month 2"
+   ],
+   "correct": 0,
+   "why": "Far from 0 but also far from 1: a loose pattern.",
+   "review": "correlation-coefficient-r"
+  },
+  {
+   "q": "What is the ecological fallacy?",
+   "options": [
+    "Reading group results as if they held for single people",
+    "Leaving animals out of a study",
+    "Taking a small sample from a large area"
+   ],
+   "correct": 0,
+   "why": "Groups and persons can follow different patterns.",
+   "review": "cohort-case-control"
+  }
+ ],
+ "figure": {
+  "figure": "correlation-traps-regression",
+  "caption": "The red points were picked for a bad month 1. In month 2 their average lies closer to 10."
+ },
+ "chain": [
+  {
+   "cause": "A value is partly stable and partly luck",
+   "effect": "the correlation between two months is below 1"
+  },
+  {
+   "cause": "You pick the units with the most extreme first values",
+   "effect": "you also pick those with extreme luck"
+  },
+  {
+   "cause": "Luck is drawn anew the second time",
+   "effect": "the average moves toward the mean without any treatment"
+  },
+  {
+   "cause": "A control group picked in the same way moves too",
+   "effect": "the difference between the groups shows the real effect"
+  }
+ ],
+ "ideas": [
+  "One outlier, two mixed groups or a trend in time can make a correlation out of nothing.",
+  "A restricted range pushes <i>r</i> toward 0. Averages push it away from 0.",
+  "Expected second value: mean + <i>r</i> × (first value − mean), if both times have the same mean and spread.",
+  "Before and after in an extreme group needs a control group."
+ ],
+ "misconception": {
+  "wrong": "If the worst patients improve, the treatment works.",
+  "right": "The worst patients improve on average even without treatment. Compare them with an untreated group picked in the same way."
+ },
+ "check": [
+  "bst-correlation-traps-1",
+  "bst-correlation-traps-2",
+  "bst-correlation-traps-3",
+  "bst-correlation-traps-5",
+  "bst-correlation-traps-9",
+  "bst-correlation-traps-14",
+  "bst-correlation-traps-16",
+  "bst-correlation-traps-17"
+ ],
+ "summary": "A correlation can be made by an outlier, by mixed groups, by a shared trend or by averaging, and it can be hidden by a restricted range. Units picked for extreme values come back toward the mean by themselves. A plot and a control group protect you."
+}

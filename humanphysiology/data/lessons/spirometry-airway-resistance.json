@@ -1,0 +1,72 @@
+{
+ "topic": "spirometry-airway-resistance",
+ "hook": "Blow out as hard as you can until nothing more comes. More than a liter of air is still in your lungs, and no effort will move it.",
+ "prereq": [
+  {
+   "q": "Where is the resting volume of the lungs, with all breathing muscles relaxed?",
+   "options": [
+    "Where lung recoil equals the outward pull of the chest wall",
+    "Where the lungs are empty of air",
+    "Where alveolar pressure is well below the atmosphere"
+   ],
+   "correct": 0,
+   "why": "Two springs pull against each other and settle at a balance.",
+   "review": "ventilation-pressures"
+  },
+  {
+   "q": "The radius of a tube halves. What happens to its resistance?",
+   "options": [
+    "It rises 16 times",
+    "It doubles",
+    "It rises 4 times"
+   ],
+   "correct": 0,
+   "why": "Resistance goes as 1/r<sup>4</sup>, and 2<sup>4</sup> is 16.",
+   "review": "blood-flow-resistance"
+  }
+ ],
+ "figure": {
+  "figure": "spirometry-airway-resistance-forced",
+  "caption": "Look at the dots at 1 second and at where each curve ends."
+ },
+ "chain": [
+  {
+   "cause": "Airways narrow",
+   "effect": "resistance rises with the fourth power of the radius"
+  },
+  {
+   "cause": "Air leaves slowly",
+   "effect": "FEV1 falls more than FVC, so the ratio drops: obstructive"
+  },
+  {
+   "cause": "Lungs are stiff or cannot expand",
+   "effect": "total capacity and FVC fall, but air leaves fast: restrictive"
+  },
+  {
+   "cause": "Air is still inside when the next breath starts",
+   "effect": "functional residual capacity climbs"
+  }
+ ],
+ "ideas": [
+  "VC = TV + inspiratory reserve + expiratory reserve. TLC = VC + RV. FRC = ERV + RV.",
+  "A spirometer cannot find RV, FRC or TLC. Use helium dilution or a body box.",
+  "<b>Obstructive:</b> low FEV<sub>1</sub>/FVC. <b>Restrictive:</b> low TLC with a ratio that is not low.",
+  "Most airway resistance is in medium bronchi. The smallest airways are many, in parallel.",
+  "Pushing harder does not speed up most of a forced breath out: the airways get squeezed."
+ ],
+ "misconception": {
+  "wrong": "A low FEV<sub>1</sub> means obstructed airways.",
+  "right": "A small lung also has a low FEV<sub>1</sub>. Compare it with the FVC: only a low ratio points to obstruction."
+ },
+ "check": [
+  "hph-spirometry-airway-resistance-1",
+  "hph-spirometry-airway-resistance-2",
+  "hph-spirometry-airway-resistance-4",
+  "hph-spirometry-airway-resistance-6",
+  "hph-spirometry-airway-resistance-9",
+  "hph-spirometry-airway-resistance-10",
+  "hph-spirometry-airway-resistance-14",
+  "hph-spirometry-airway-resistance-17"
+ ],
+ "summary": "Lung volumes run from the residual volume to the total capacity, with quiet breathing in between. A forced breath out gives FEV<sub>1</sub> and FVC. A low ratio means narrow airways, and a low total capacity means small or stiff lungs. Resistance depends on radius to the fourth power, and most of it lies in the medium bronchi."
+}

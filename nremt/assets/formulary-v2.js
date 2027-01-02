@@ -12,6 +12,7 @@
 (function(){
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', PD = window.NremtPatientDraw, FG = window.NremtFigure, D = window.NremtFormularyGen;
+  if(FG) FG.use('formulary');
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function f1(v){ return (Math.round(v * 10) / 10).toString(); }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
@@ -19,7 +20,7 @@
   /* ---- the scenes: one patient per drug, the findings that change the call ---------------------------------------- */
   var V = function(hr, sbp, dbp, spo2, rr, glu){ var v = { hr: hr, sbp: sbp, dbp: dbp, spo2: spo2, rr: rr }; if(glu != null) v.glu = glu; return v; };
   var SC = {
-    oxygen: { fig: 'female-front', hair: ['#9A948E', true], top: '#7B9EC0', bot: '#C9D3DC', who: 'Woman, 70', what: 'pneumonia', vit: V(102, 132, 80, 89, 26), face: { eyes: 'open', sweat: 1 }, dev: 'o2',
+    oxygen: { fig: 'femaleold.flilac', who: 'Woman, 70', what: 'pneumonia', vit: V(102, 132, 80, 89, 26), face: { eyes: 'open', sweat: 1 }, dev: 'o2',
       cause: ['SpO₂ 89%', 'hypoxia', 'Give, titrate to 94 to 98%'],
       give: { site: 'face', vit: V(96, 130, 78, 94, 22), act: 'Raises her oxygen', side: 'Dries the nose', cause: ['Cannula on', 'SpO₂ 89 → 94%', 'Side effect: dry nose'] },
       finds: [
@@ -28,7 +29,7 @@
           cause: ['Carbon monoxide', 'SpO₂ reads falsely high', 'Give, high flow'], gv: { vit: V(92, 128, 78, 99, 18), cause: ['Non-rebreather on', 'high flow whatever SpO₂ reads', 'Transport'] } },
         { id: 'copd', chip: 'Known COPD', give: true, who: 'Woman, 70 · COPD', tag: 'COPD: lower target', dose: 'Titrate to 88 to 92%', vit: V(100, 134, 82, 86, 26),
           cause: ['Known COPD', 'lower target', 'Give, titrate to 88 to 92%'], gv: { vit: V(94, 132, 80, 90, 22), cause: ['Cannula on', 'SpO₂ 86 → 90%', 'Inside 88 to 92%'] } } ] },
-    aspirin: { fig: 'adult-front', hair: ['#4A3A2E', false], top: '#5F7F6E', bot: '#3E4F66', who: 'Man, 58', what: 'chest pain', vit: V(96, 138, 88, 97, 18), face: { eyes: 'open', sweat: 1, pale: 1 }, dev: 'asa',
+    aspirin: { fig: 'adultold.shirt-tan', who: 'Man, 58', what: 'chest pain', vit: V(96, 138, 88, 97, 18), face: { eyes: 'open', sweat: 1, pale: 1 }, dev: 'asa',
       cause: ['Cardiac chest pain', 'swallows, no allergy', 'Give 162 to 325 mg'],
       give: { site: 'mouth', act: 'Stops the clot growing', side: 'Upset stomach', cause: ['4 × 81 mg chewed', 'clot stops growing', 'Side effect: upset stomach'] },
       finds: [
@@ -37,7 +38,7 @@
         { id: 'young', chip: 'Age 15', give: false, who: 'Boy, 15', tag: 'Age 15', cause: ['Age 15', 'risk of Reye’s syndrome', 'Hold'] },
         { id: 'swallow', chip: 'Can’t swallow', give: false, face: { eyes: 'closed', sweat: 1, pale: 1 }, tag: 'Responds to pain only', cause: ['Can’t swallow safely', 'nothing by mouth', 'Hold'] },
         { id: 'daily', chip: 'Took 81 mg today', give: true, prop: 'bottle81', tag: 'Daily 81 mg taken', cause: ['81 mg this morning', 'not a treatment dose', 'Give, per protocol'] } ] },
-    nitro: { fig: 'adult-front', hair: ['#6A6A6A', false], top: '#8C5A4A', bot: '#3E4F66', who: 'Man, 64', what: 'chest pain', vit: V(84, 148, 90, 97, 18), face: { eyes: 'open', sweat: 1 }, dev: 'ntg', devTag: 'His own',
+    nitro: { fig: 'adultold.flannel', who: 'Man, 64', what: 'chest pain', vit: V(84, 148, 90, 97, 18), face: { eyes: 'open', sweat: 1 }, dev: 'ntg', devTag: 'His own',
       cause: ['His own nitro', 'BP 148, no ED drug', 'Assist 0.4 mg'],
       give: { site: 'mouth', vit: V(90, 134, 84, 97, 18), act: 'Widens the veins', side: 'Headache, lower BP', cause: ['0.4 mg under the tongue', 'BP 148 → 134', 'Side effect: headache'] },
       finds: [
@@ -46,35 +47,35 @@
         { id: 'max', chip: '3 doses taken', give: false, devTag: '3 of 3 taken', tag: 'Three tablets taken', cause: ['3 doses taken', 'maximum reached', 'Hold'] },
         { id: 'notown', chip: 'Wife’s nitro', give: false, devTag: 'Rx: his wife', tag: 'Prescribed to his wife', cause: ['His wife’s nitro', 'assist only his own', 'Hold'] },
         { id: 'head', chip: 'Head injury', give: false, prop: 'bruise', tag: 'Head injury', cause: ['Head injury', 'contraindicated', 'Hold'] } ] },
-    glucose: { fig: 'adult-front', hair: ['#2F2A26', false], top: '#C49A3A', bot: '#4A4A52', who: 'Man, 45', what: 'diabetic, confused', vit: V(104, 128, 80, 98, 18, 48), face: { eyes: 'open', sweat: 1, pale: 1 }, dev: 'glu',
+    glucose: { fig: 'adult.tee-gold', who: 'Man, 45', what: 'diabetic, confused', vit: V(104, 128, 80, 98, 18, 48), face: { eyes: 'open', sweat: 1, pale: 1 }, dev: 'glu',
       cause: ['Glucose 48, confused', 'swallows on command', 'Give one tube'],
       give: { site: 'cheek', vit: V(92, 126, 80, 98, 16, 96), face: { eyes: 'open' }, act: 'Sugar rises in minutes', side: 'Reassess often', cause: ['One tube, cheek and gum', 'minutes later 48 → 96', 'Reassess'] },
       finds: [
         { id: 'unresp', chip: 'Responds to pain', give: false, face: { eyes: 'closed', sweat: 1, pale: 1 }, tag: 'No swallow on command', cause: ['Responds only to pain', 'can’t swallow safely', 'Hold'] },
         { id: 'drowsy', chip: 'Drowsy mid dose', give: false, face: { eyes: 'half', sweat: 1, pale: 1 }, tag: 'Drifting off', cause: ['Drowsy while you give it', 'stop, protect the airway', 'Hold'] } ] },
-    epi: { fig: 'female-front', hair: ['#3B2A20', true], top: '#B65A7A', bot: '#3E4F66', who: 'Woman, 34', what: 'ate peanuts', vit: V(118, 96, 60, 93, 26), face: { eyes: 'open', sweat: 1, hives: 1, swell: 1 }, dev: 'epi',
+    epi: { fig: 'female.frose', who: 'Woman, 34', what: 'ate peanuts', vit: V(118, 96, 60, 93, 26), face: { eyes: 'open', sweat: 1, hives: 1, swell: 1 }, dev: 'epi',
       cause: ['Hives and a tight throat', 'two body systems', 'Give 0.3 mg'],
       give: { site: 'thigh', vit: V(132, 118, 72, 96, 22), face: { eyes: 'open', hives: 1 }, act: 'Opens airway, raises BP', side: 'Fast heart, shaky', cause: ['0.3 mg, lateral thigh', 'BP 96 → 118', 'Side effect: HR 118 → 132'] },
       finds: [
         { id: 'skin', chip: 'Hives only', give: false, vit: V(96, 124, 78, 98, 16), face: { eyes: 'open', hives: 1 }, tag: 'Breathing easy, voice normal', cause: ['Hives only', 'allergic reaction, not anaphylaxis', 'Hold, reassess'] },
         { id: 'heart', chip: 'Age 72, heart disease', give: true, who: 'Woman, 72 · heart disease', hair: ['#B9B3AC', true], tag: 'A caution, not a reason', cause: ['Heart disease', 'a caution only', 'Give 0.3 mg'] },
-        { id: 'child', chip: 'Child, 20 kg', give: true, fig: 'child-front', who: 'Girl, 6 · 20 kg', hair: ['#6B4A2E', true], top: '#E08A3C', vit: V(138, 86, 54, 93, 32), dose: '0.15 mg, lateral thigh', tag: 'Under 30 kg: 0.15 mg',
+        { id: 'child', chip: 'Child, 20 kg', give: true, fig: 'girl.ktee', who: 'Girl, 6 · 20 kg', vit: V(138, 86, 54, 93, 32), dose: '0.15 mg, lateral thigh', tag: 'Under 30 kg: 0.15 mg',
           cause: ['Child, 20 kg', 'under about 30 kg', 'Give 0.15 mg'], gv: { vit: V(150, 98, 60, 96, 26), cause: ['0.15 mg, lateral thigh', 'BP 86 → 98', 'Side effect: HR 138 → 150'] } } ] },
-    naloxone: { fig: 'adult-front', hair: ['#2B2B2B', false], top: '#555A60', bot: '#2E3B52', who: 'Man, 30', what: 'needle nearby', vit: V(58, 108, 68, 82, 4), face: { eyes: 'closed', pin: 1, blue: 1 }, bvm: 1, dev: 'nal',
+    naloxone: { fig: 'adult.hoodie', who: 'Man, 30', what: 'needle nearby', vit: V(58, 108, 68, 82, 4), face: { eyes: 'closed', pin: 1, blue: 1 }, bvm: 1, dev: 'nal',
       cause: ['RR 4, pinpoint pupils', 'ventilate first', 'Give 4 mg in the nose'],
       give: { site: 'nose', vit: V(96, 128, 80, 95, 14), face: { eyes: 'open' }, act: 'Reverses the opioid', side: 'Withdrawal, agitated', cause: ['4 mg into one nostril', 'RR 4 → 14', 'Side effect: withdrawal'] },
       finds: [
         { id: 'breathing', chip: 'Breathing 16', give: false, vit: V(76, 122, 78, 97, 16), face: { eyes: 'half', pin: 1 }, bvm: 0, tag: 'Drowsy but talking', cause: ['Breathing 16, talking', 'the indication is breathing', 'Hold'] },
         { id: 'nose', chip: 'Bloody nose', give: true, prop: 'nosebleed', bvm: 0, dev: 'nalai', dose: 'IM auto-injector, if carried', tag: 'Nose lining damaged', cause: ['Bloody nose', 'spray may not absorb', 'Ventilate; IM if carried'],
           gv: { site: 'thigh', cause: ['Auto-injector, thigh', 'RR 4 → 14', 'Side effect: withdrawal'] } } ] },
-    albuterol: { fig: 'female-front', hair: ['#5A3B2A', true], top: '#4F7FB5', bot: '#3E4F66', who: 'Woman, 24', what: 'asthma, wheezing', vit: V(108, 126, 78, 93, 26), face: { eyes: 'open', sweat: 1 }, dev: 'alb', devTag: 'Her own',
+    albuterol: { fig: 'female.fjeans', who: 'Woman, 24', what: 'asthma, wheezing', vit: V(108, 126, 78, 93, 26), face: { eyes: 'open', sweat: 1 }, dev: 'alb', devTag: 'Her own',
       cause: ['Wheezing, her own inhaler', 'follows instructions', 'Assist 2 puffs'],
       give: { site: 'mouth', vit: V(118, 126, 78, 96, 20), act: 'Opens the small airways', side: 'Fast heart, jittery', cause: ['2 puffs with a spacer', 'SpO₂ 93 → 96%', 'Side effect: HR 108 → 118'] },
       finds: [
         { id: 'notown', chip: 'Friend’s inhaler', give: false, devTag: 'Rx: a friend', tag: 'Not prescribed to her', cause: ['A friend’s inhaler', 'not prescribed to her', 'Hold'] },
         { id: 'tired', chip: 'Too tired', give: false, vit: V(124, 122, 76, 88, 30), face: { eyes: 'half', sweat: 1 }, tag: 'One word at a time', cause: ['Can’t follow the steps', 'can’t use an inhaler', 'Hold, support breathing'] },
         { id: 'maint', chip: 'Only Advair', give: false, dev: 'adv', dose: 'Advair, daily use', tag: 'Daily maintenance inhaler', cause: ['Only a daily inhaler', 'not for an attack', 'Hold'] } ] },
-    charcoal: { fig: 'adult-front', hair: ['#7A5A3A', false], top: '#3E6E62', bot: '#3E4F66', who: 'Man, 40', what: 'swallowed pills', vit: V(92, 132, 84, 98, 16), face: { eyes: 'open' }, dev: 'char', prop0: 'radio', tag0: 'Order: give charcoal',
+    charcoal: { fig: 'adult.tee', who: 'Man, 40', what: 'swallowed pills', vit: V(92, 132, 84, 98, 16), face: { eyes: 'open' }, dev: 'char', prop0: 'radio', tag0: 'Order: give charcoal',
       cause: ['Pills 30 min ago', 'alert, ordered', 'Give as ordered'],
       give: { site: 'mouth', act: 'Binds pills in the gut', side: 'Black stools, vomiting', cause: ['Drinks it', 'binds the poison', 'Side effect: black stools'] },
       finds: [
@@ -194,7 +195,7 @@
         '<rect class="fx2-tray" x="' + f1(G.rx - 8) + '" y="' + f1(G.top - 6) + '" width="' + f1(G.rw + 16) + '" height="' + f1(colH + 12) + '" rx="14"/>';
       var fg = FG.fig(x.fig);
       if(!fg){ gFig.innerHTML = ''; gOv.innerHTML = ''; if(!St.loading){ St.loading = 1; FG.load(function(){ St.loading = 0; if(FG.fig(now(St.given).fig)) draw(); }); } return; }
-      var r = FG.svg('fx2', x.fig, { top: x.top, bot: x.bot, hair: x.hair, over: overPatient(FG.measure(fg, /child/.test(x.fig))) });
+      var r = FG.svg('fx2', x.fig, { over: overPatient(FG.measure(fg, /girl/.test(x.fig))) });
       Fx = { M: r.M };
       // the patient stays on the stretcher: clipped to the mattress, and a sheet over the legs above the kit
       var mx = G.cx - 280 * G.k, mw2 = 560 * G.k, sheetY = G.cy + (560 - 415) * G.k;
@@ -408,7 +409,7 @@
       function step(now2){ var p = Math.min(1, (now2 - t0) / dur); put(p < 1 ? 1 - Math.pow(1 - p, 3) : 1); if(p < 1) tweenId = requestAnimationFrame(step); else { tweenId = 0; busy--; } }
       tweenId = requestAnimationFrame(step);
     }
-    function x2child(){ var f = F(); return f && f.fig === 'child-front'; }
+    function x2child(){ var f = F(); return f && f.fig === 'girl.ktee'; }
 
     /* ---- the controls ---- */
     function setDrug(d, user){

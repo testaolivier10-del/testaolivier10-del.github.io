@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partial Slopes Lab — Calculus | LevlPrep</title>
+<meta name="description" content="See partial derivatives as two slopes at one spot: drag a hiker over a hill, read the contour map, lay a tangent plane, then practice.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/tools/partial-slopes-lab.html">
+<meta property="og:title" content="Partial Slopes Lab — Calculus | LevlPrep">
+<meta property="og:description" content="See partial derivatives as two slopes at one spot: drag a hiker over a hill, read the contour map, lay a tangent plane, then practice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/tools/partial-slopes-lab.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/collegecalculus/tools/partial-slopes-lab.html#tool",
+      "name": "Partial Slopes Lab",
+      "url": "https://levlprep.com/collegecalculus/tools/partial-slopes-lab.html",
+      "description": "See partial derivatives as two slopes at one spot: drag a hiker over a hill, read the contour map, lay a tangent plane, then practice.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".ccl-app-mount"
+      },
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/collegecalculus/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Partial Slopes Lab",
+          "item": "https://levlprep.com/collegecalculus/tools/partial-slopes-lab.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ccl" data-app="tool-partial-slopes-lab">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell ccl-app">
+  <nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Partial Slopes Lab</span></nav>
+  <header class="hero ccl-hero"><div class="eyebrow">Calculus trainer</div><h1>Partial Slopes Lab</h1><p class="lede">Walk east or north over a landscape and feel its two slopes.</p></header>
+  <div id="app" class="ccl-app-mount" data-slug="partial-slopes-lab" data-src="../assets/tool-data/partial-slopes-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Stand on a landscape and look in two directions. To the east only x changes, to the north only y. Each way has its own slope, and these two slopes are the partial derivatives.</p><h2 class="tool-about-h">How the tool works it out</h2><p><b>The slopes.</b> Each landscape has a formula. Its two partial derivatives are worked out exactly and read at the spot where the hiker stands.</p><p><b>The side views.</b> The land is cut along the path through the hiker, once from west to east and once from south to north. The plank is the tangent line there.</p><p><b>The map.</b> Each line joins places of the same height. From one line to the next the height changes by the same amount.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/first-partial-derivatives.html">A first look at partial derivatives</a></p></details></div>
+</main>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="tool:partial-slopes-lab">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/ccl-tools.css">
+<link rel="stylesheet" href="../assets/tools/ccl-quiz.css">
+<link rel="stylesheet" href="../assets/tools/partial-slopes-lab.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<link rel="stylesheet" href="../../assets/course/scene-fx.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/course/scene-fx.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.CclSection = 'tools'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-expr.js" defer></script>
+<script src="../assets/ccl-cas.js" defer></script>
+<script src="../assets/ccl-math.js" defer></script>
+<script src="../assets/ccl-calc.js" defer></script>
+<script src="../assets/ccl-grade.js" defer></script>
+<script src="../assets/ccl-questions.js" defer></script>
+<script src="../assets/tools/ccl-tool-math.js" defer></script>
+<script src="../assets/tools/math/partial-slopes-lab.js" defer></script>
+<script src="../assets/tools/ccl-tools.js" defer></script>
+<script src="../assets/tools/ccl-plot.js" defer></script>
+<script src="../assets/tools/ccl-quiz.js" defer></script>
+<script src="../assets/tools/ccl-solid.js" defer></script>
+<script src="../assets/tools/partial-slopes-lab.js" defer></script>
+</body>
+</html>

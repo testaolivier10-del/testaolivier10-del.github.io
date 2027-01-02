@@ -1,0 +1,72 @@
+{
+ "topic": "bond-enthalpy-length",
+ "hook": "When a match burns, bonds break and bonds form. Breaking costs energy, every time. The flame is hot because the new bonds repay more than the old ones cost. With one small table you can estimate the balance for almost any gas reaction.",
+ "prereq": [
+  {
+   "q": "What is the sign of Δ<i>H</i> for an exothermic reaction?",
+   "options": [
+    "Negative",
+    "Positive",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "The system gives heat to the surroundings.",
+   "review": "enthalpy-reactions"
+  },
+  {
+   "q": "How many shared pairs does each N–O link in NO<sub>3</sub><sup>−</sup> have on average?",
+   "options": [
+    "1.33",
+    "1",
+    "2"
+   ],
+   "correct": 0,
+   "why": "Four pairs over three links.",
+   "review": "resonance-formal-charge"
+  }
+ ],
+ "figure": {
+  "figure": "bond-enthalpy-length-ladder",
+  "caption": "Climb to break the old bonds, then drop as the new ones form. The difference is the enthalpy change."
+ },
+ "chain": [
+  {
+   "cause": "Bonds in the reactants break",
+   "effect": "energy is taken in"
+  },
+  {
+   "cause": "Bonds in the products form",
+   "effect": "energy is released"
+  },
+  {
+   "cause": "More is released than taken in",
+   "effect": "the reaction is exothermic"
+  },
+  {
+   "cause": "More pairs are shared between two atoms",
+   "effect": "the bond is shorter and stronger"
+  }
+ ],
+ "ideas": [
+  "Δ<i>H</i> ≈ bonds broken − bonds formed. Note the order.",
+  "Bond enthalpies are positive: breaking always costs.",
+  "Draw the Lewis structures first and count every bond.",
+  "Higher bond order: shorter and stronger. Larger atoms: longer and usually weaker.",
+  "Values are averages for gases. Expect errors of a few percent or more."
+ ],
+ "misconception": {
+  "wrong": "Energy is stored in bonds and released when they break.",
+  "right": "Breaking a bond always takes energy. Energy is released when stronger bonds form."
+ },
+ "check": [
+  "gch-bond-enthalpy-length-1",
+  "gch-bond-enthalpy-length-2",
+  "gch-bond-enthalpy-length-3",
+  "gch-bond-enthalpy-length-5",
+  "gch-bond-enthalpy-length-6",
+  "gch-bond-enthalpy-length-11",
+  "gch-bond-enthalpy-length-14",
+  "gch-bond-enthalpy-length-15"
+ ],
+ "summary": "To estimate a reaction enthalpy, add the bond enthalpies of the bonds you break and subtract those you form. Bond order links the picture to the numbers: more shared pairs mean a shorter, stronger bond."
+}

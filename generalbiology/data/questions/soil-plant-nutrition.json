@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "soil-plant-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "One element at a time",
+   "text": "Tomato plants grow for five weeks with their roots in mineral solutions. One solution is complete. Each of the others lacks one element.",
+   "invented": true,
+   "table": {
+    "caption": "Tomatoes after five weeks (invented data for practice)",
+    "cols": [
+     "Solution",
+     "Dry mass (g)",
+     "What the leaves look like"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "24.0",
+      "All green"
+     ],
+     [
+      "No nitrogen",
+      "4.8",
+      "Old leaves yellow, young leaves pale green"
+     ],
+     [
+      "No magnesium",
+      "10.8",
+      "Old leaves yellow between green veins"
+     ],
+     [
+      "No iron",
+      "9.6",
+      "Young leaves yellow, old leaves green"
+     ]
+    ]
+   }
+  },
+  "soil-plant-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Rain on three soils",
+   "text": "Columns of soil get the same dose of fertilizer: 100 mg of potassium as K<sup>+</sup> and 100 mg of nitrogen as nitrate, NO<sub>3</sub><sup>−</sup>. Then water equal to a heavy rain is poured through, and what runs out at the bottom is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Minerals washed out (invented data for practice)",
+    "cols": [
+     "Soil",
+     "K⁺ washed out (mg)",
+     "Nitrate N washed out (mg)"
+    ],
+    "rows": [
+     [
+      "Sand",
+      "62",
+      "90"
+     ],
+     [
+      "Loam",
+      "14",
+      "71"
+     ],
+     [
+      "Clay",
+      "5",
+      "58"
+     ]
+    ]
+   }
+  },
+  "soil-plant-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Clover with and without partners",
+   "text": "White clover is sown in clean sand with every mineral but nitrogen. Some pots get nodule bacteria, some get nitrate, and some get both. After eight weeks the shoots are dried and the nodules counted.",
+   "invented": true,
+   "table": {
+    "caption": "Clover after eight weeks (invented data for practice)",
+    "cols": [
+     "Added",
+     "Shoot dry mass (g)",
+     "Nodules on each plant"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "0.6",
+      "0"
+     ],
+     [
+      "Bacteria",
+      "4.2",
+      "55"
+     ],
+     [
+      "Nitrate",
+      "4.8",
+      "0"
+     ],
+     [
+      "Bacteria and nitrate",
+      "4.9",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-soil-plant-nutrition-1",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does most of the dry mass of a tree come from?",
+   "options": [
+    "Minerals in the soil",
+    "CO<sub>2</sub> in the air",
+    "Water that stays in the wood",
+    "Humus that the roots take up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tree is built mostly from air. That is why a pot does not empty of soil as the plant grows.",
+    "options": [
+     "They make up a few percent of the dry mass.",
+     "Right: carbon and oxygen from CO<sub>2</sub> make up most of it. Hydrogen comes from water.",
+     "Dry mass is what is left when the water is gone.",
+     "Roots take up ions, not pieces of dead matter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-2",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the bacteria in a root nodule give the plant?",
+   "options": [
+    "Sugar",
+    "Water from deep in the soil",
+    "Usable nitrogen",
+    "Oxygen for its roots"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plants stand in air that is 78% N<sub>2</sub> and cannot use it by themselves.",
+    "options": [
+     "It goes the other way: the plant feeds the bacteria.",
+     "The nodules do not reach for water.",
+     "Right: they turn N<sub>2</sub> into ammonia.",
+     "The nodule keeps free O<sub>2</sub> low, since it harms the enzyme that fixes nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-3",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the full dry mass did the plants without nitrogen reach?",
+   "stimulus": "soil-plant-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{4.8}{24.0} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4.8,
+        24
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is how much smaller they were."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-4",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without nitrogen the old leaves turn yellow first. Without iron it is the young ones. What explains this?",
+   "stimulus": "soil-plant-nutrition-s1",
+   "options": [
+    "A plant can move nitrogen out of old leaves, but iron stays where it was built in",
+    "Old leaves need nitrogen for their chlorophyll, and young leaves do not",
+    "Iron reaches young leaves in the phloem, and nitrogen reaches old leaves in the air",
+    "Young leaves have used up the iron by the time the old ones form"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Where a leaf turns yellow is a clue to what is missing. Movable elements show in old leaves.",
+    "options": [
+     "Right: so a shortage of nitrogen is passed on to old leaves, and a shortage of iron hits new ones.",
+     "All green leaves need both elements to make chlorophyll.",
+     "No plant leaf takes N<sub>2</sub> from the air to use it.",
+     "Old leaves formed first."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-5",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a lack of magnesium turn leaves yellow?",
+   "stimulus": "soil-plant-nutrition-s1",
+   "options": [
+    "Magnesium is a yellow pigment that shows when it is gone",
+    "Magnesium makes up the wax that keeps leaves green",
+    "Magnesium carries CO<sub>2</sub> into the leaf",
+    "Magnesium sits at the center of each chlorophyll"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It also helps many enzymes that use ATP, so the plant loses more than its color.",
+    "options": [
+     "It is an ion with no color of its own.",
+     "Wax has no magnesium in it.",
+     "CO<sub>2</sub> comes in by diffusion.",
+     "Right: with less of it there is less chlorophyll, and yellow carotenoids show."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-6",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes this a good test of whether an element is essential?",
+   "stimulus": "soil-plant-nutrition-s1",
+   "options": [
+    "The plants were grown for as long as five weeks",
+    "Each solution lacks just one element",
+    "Tomatoes grow faster than most other crops do",
+    "The solutions hold more minerals than soil does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why such tests use water and not soil. Nobody knows all that is in a handful of soil.",
+    "options": [
+     "Time matters, but it does not single out one element.",
+     "Right: so a difference in growth can be put down to that element.",
+     "That is handy. It is not what makes the test fair.",
+     "Then nobody could tell which mineral mattered."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-7",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much of the potassium stayed in the loam, in mg?",
+   "stimulus": "soil-plant-nutrition-s2",
+   "why": {
+    "correct": "100 − 14 = 86 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is what washed out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-8",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does clay hold on to K<sup>+</sup> better than sand does?",
+   "stimulus": "soil-plant-nutrition-s2",
+   "options": [
+    "Clay lets no water pass",
+    "Clay particles are larger and trap the ions",
+    "Clay has a large, negative surface",
+    "Clay turns K<sup>+</sup> into uncharged potassium metal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small particles have a large surface for their volume. You have seen that rule in cells.",
+    "options": [
+     "Water did pass, and it carried out more than half of the nitrate.",
+     "Clay has the smallest particles of all.",
+     "Right: positive ions stick to it. Sand has little surface and little charge.",
+     "Potassium metal reacts with water and is not found in soil."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-9",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In all three soils more nitrate than potassium washed out. Why?",
+   "stimulus": "soil-plant-nutrition-s2",
+   "options": [
+    "Nitrate is negative, like the soil particles",
+    "Nitrate is heavier, so gravity pulls it out faster",
+    "Potassium does not dissolve in the rain water that is poured in",
+    "More nitrate than potassium was added to each soil"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why nitrogen is so easy to lose from fields, and why it ends up in streams and wells.",
+    "options": [
+     "Right: like charges repel, so nitrate stays in the water and leaves with it.",
+     "Dissolved ions move with the water. Their mass matters little.",
+     "It does. In sand most of it washed out.",
+     "The dose was 100 mg of each."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-10",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as heavy are the shoots with bacteria as those with nothing added?",
+   "stimulus": "soil-plant-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{4.2}{0.6} = 7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.2,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is the difference in grams. \"Times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-11",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clover with nitrate has very few nodules, even with the bacteria there. What is the best explanation?",
+   "stimulus": "soil-plant-nutrition-s3",
+   "options": [
+    "Nitrate killed the bacteria and also the roots",
+    "A plant with enough nitrogen forms few nodules",
+    "The bacteria used up the nitrate before the roots could",
+    "Nodules need a soil that has some clay in it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fixing one N<sub>2</sub> costs 16 ATP or more. Taking up nitrate is cheaper when it is there.",
+    "options": [
+     "The roots fed the heaviest plants in the trial.",
+     "Right: the partners cost sugar, so the plant invests in them when it has to.",
+     "The plants with nitrate grew very well, so they got it.",
+     "All pots had sand, and 55 nodules formed on the plants with bacteria alone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-12",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A farmer grows corn after a year of clover that was plowed into the soil. What should happen, compared with corn after corn?",
+   "stimulus": "soil-plant-nutrition-s3",
+   "options": [
+    "The corn will form nodules, as the clover did",
+    "The corn will need more fertilizer, since clover used up the soil",
+    "The corn will grow the same, since the clover is gone",
+    "The corn will need less nitrogen fertilizer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Farmers used this long before anyone knew about the bacteria.",
+    "options": [
+     "Corn does not form nodules with these bacteria.",
+     "Clover brought nitrogen in from the air.",
+     "What it built is still in the soil and breaks down there.",
+     "Right: as the clover decays, its nitrogen is released as ammonium and nitrate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-13",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field stays under water for two weeks after a flood. The crop wilts and dies, with water all around it. What is the most likely cause?",
+   "options": [
+    "The roots took up so much water that their cells burst",
+    "The flood water had too much solute for osmosis to work",
+    "The water filled the air spaces, and the root cells ran short of O<sub>2</sub>",
+    "The clay in the soil held the water too tightly for the roots to draw it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Roots breathe. That is why loose, crumbly soil matters as much as rich soil.",
+    "options": [
+     "Plant cells have walls and do not burst in fresh water.",
+     "River water has very little solute.",
+     "Right: without respiration the roots cannot make enough ATP to take up ions, and they die.",
+     "Flooded soil holds its water loosely. There is far more than clay can bind."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-14",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are micronutrients for a plant? Select all that apply.",
+   "options": [
+    "Nitrogen",
+    "Iron",
+    "Zinc",
+    "Potassium"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "“Micro” is about the amount. The plant dies just as surely without them.",
+    "options": [
+     "It is needed in large amounts, for proteins, DNA and chlorophyll.",
+     "Right: a trace is enough. It sits in proteins that pass electrons.",
+     "Right: some enzymes and other proteins need a trace of it.",
+     "It is needed in large amounts. It moves guard cells, among other things."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-15",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Venus flytrap has green leaves and grows in a wet, acidic bog. What does it gain from catching insects? Select all that apply.",
+   "options": [
+    "Nitrogen and other minerals that the bog lacks",
+    "Most of its carbon and energy",
+    "Water, which is scarce in a bog"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Meat is its fertilizer, not its fuel.",
+    "options": [
+     "Right: it digests insect protein for the nitrogen.",
+     "It photosynthesizes. Its leaves are green.",
+     "A bog is soaked."
+    ]
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-16",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first number on a bag of fertilizer is the percentage of nitrogen by mass. A gardener needs 1.2 kg of nitrogen. The bag says 15-5-10. Set up the kilograms of fertilizer to spread.",
+   "why": {
+    "correct": "$\\frac{1.2}{0.15} = 8$ kg. Check: 15% of 8 kg is 1.2 kg."
+   },
+   "setup": {
+    "answer": "1.2/0.15",
+    "mistakes": [
+     {
+      "expr": "1.2*0.15",
+      "why": "That gives less than 1.2 kg of fertilizer, which could not hold 1.2 kg of nitrogen. Divide."
+     },
+     {
+      "expr": "1.2/(0.15+0.05+0.10)",
+      "why": "Just the first number is nitrogen."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.2,
+       0.15
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gbi-soil-plant-nutrition-17",
+   "unit": "plant-form-transport",
+   "topic": "soil-plant-nutrition",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the swap at a root hair.",
+   "why": {
+    "correct": "One positive charge goes on as another comes off."
+   },
+   "specific": {
+    "frame": "A root pumps out ___, which take the place of positive ions on ___. The freed ions, such as ___, dissolve and are taken up.",
+    "slots": {
+     "a": {
+      "label": "From the root",
+      "options": [
+       "H<sup>+</sup> ions",
+       "electrons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Roots do not pump out electrons to do this."
+      }
+     },
+     "b": {
+      "label": "Surface",
+      "options": [
+       "clay and humus",
+       "grains of sand"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sand holds few ions."
+      }
+     },
+     "c": {
+      "label": "Ions set free",
+      "options": [
+       "K<sup>+</sup> and Ca<sup>2+</sup>",
+       "NO<sub>3</sub><sup>−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nitrate is negative and does not stick to the particles."
+      }
+     }
+    },
+    "model": "A root pumps out H⁺ ions, which take the place of positive ions on clay and humus. The freed ions, such as K⁺ and Ca²⁺, dissolve and are taken up."
+   }
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "id": "frq-gene-to-protein-glowworm-thread",
+ "type": "problem",
+ "points": 10,
+ "title": "A gene for a sticky thread",
+ "units": [
+  "gene-to-protein"
+ ],
+ "topics": [
+  "transcription-basics",
+  "rna-splicing-processing",
+  "translation-ribosomes",
+  "gene-mutations"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "visual",
+  "title": "A shortened gene from a glowworm larva",
+  "figure": "central-dogma-code-table",
+  "text": "The larva of a cave glowworm hangs sticky threads from the roof to catch insects. Here is a gene for a very short peptide, invented for this problem. The coding strand is shown, and the intron has been cut down to 12 bases:<br><b>Exon 1:</b> 5′-TTGCATGCATGGC<br><b>Intron:</b> GTAAGTTAACAG<br><b>Exon 2:</b> AAATGCTAAGC-3′<br>Use the table of the genetic code."
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the finished mRNA that this stretch gives after splicing, with its ends labeled. (Leave out the cap and the tail.) Then say which strand RNA polymerase read, the one shown or its partner.",
+   "rubric": [
+    {
+     "point": "mRNA: 5′-UUGCAUGCAUGGCAAAUGCUAAGC-3′, with U for T and without the intron.",
+     "accept": [
+      "exon 1 and exon 2 joined, written with U"
+     ]
+    },
+    {
+     "point": "RNA polymerase read the partner of the strand shown. That one is the template.",
+     "accept": [
+      "the strand shown is the coding strand",
+      "the strand that is not shown"
+     ]
+    }
+   ],
+   "sample": "The RNA has the same order as the coding strand, with U for T: 5′-UUGCAUGCAUGGC-3′ from exon 1 and 5′-AAAUGCUAAGC-3′ from exon 2. Joined: 5′-UUGCAUGCAUGGCAAAUGCUAAGC-3′. RNA polymerase read the other strand, the template."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give the order of the amino acids in the peptide. Say how you chose where to begin.",
+   "rubric": [
+    {
+     "point": "Begin at the first AUG, which sets the reading frame.",
+     "accept": [
+      "the start codon"
+     ]
+    },
+    {
+     "point": "Met-His-Gly-Lys-Cys.",
+     "accept": [
+      "stops at UAA"
+     ]
+    }
+   ],
+   "sample": "Reading begins at the first AUG, after UUGC. The codons are AUG CAU GGC AAA UGC UAA, which gives Met-His-Gly-Lys-Cys and then stop."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In mutant 1 the first G of the intron has become A, and the intron stays in the mRNA. Give the new peptide, and explain why the protein ends where it does.",
+   "rubric": [
+    {
+     "point": "Met-His-Gly-Ile-Ser.",
+     "accept": [
+      "AUG CAU GGC AUA AGU UAA"
+     ]
+    },
+    {
+     "point": "The ribosome reads the intron as codons and meets a stop codon, UAA, in the frame.",
+     "accept": [
+      "the intron contains UAA in frame"
+     ]
+    }
+   ],
+   "sample": "The mRNA now reads AUG CAU GGC AUA AGU UAA… The intron is read as codons: AUA is isoleucine and AGU is serine. The next codon is UAA, so the ribosome stops. The peptide is Met-His-Gly-Ile-Ser, and lysine and cysteine are lost."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Mutant 2 has TGT in place of TGC in exon 2. Mutant 3 has TGA there. Name each kind of mutation and compare their effects.",
+   "rubric": [
+    {
+     "point": "Mutant 2 is silent: UGC and UGU both stand for cysteine, so the peptide does not change.",
+     "accept": [
+      "no change in the amino acid"
+     ]
+    },
+    {
+     "point": "Mutant 3 is a nonsense mutation: UGA is a stop codon, so the peptide ends after lysine.",
+     "accept": [
+      "Met-His-Gly-Lys"
+     ]
+    }
+   ],
+   "sample": "In mutant 2 the codon changes from UGC to UGU, and both mean cysteine. The mutation is silent. In mutant 3 it becomes UGA, a stop codon. That is a nonsense mutation, and the peptide is one amino acid shorter: Met-His-Gly-Lys."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The real intron is much longer, and the whole gene has 14,400 bases. RNA polymerase copies 40 bases per second. How many minutes does one RNA take? The larva needs a lot of this peptide quickly. Explain one way in which it can make more without a faster enzyme.",
+   "rubric": [
+    {
+     "point": "14,400 ÷ 40 = 360 seconds = 6 minutes.",
+     "accept": [
+      "6 min"
+     ]
+    },
+    {
+     "point": "More polymerases can start one behind the other, or many ribosomes can read each mRNA at once.",
+     "accept": [
+      "a stronger promoter",
+      "polyribosomes",
+      "more copies of mRNA"
+     ]
+    }
+   ],
+   "sample": "14,400 ÷ 40 = 360 seconds, or 6 minutes. The cell can start copying more often, so that many polymerases follow each other along the gene. Many ribosomes can also read each mRNA at the same time.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         14400,
+         40
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "mistakes": [
+      {
+       "value": 360,
+       "why": "That is in seconds. Divide by 60."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         14400,
+         60
+        ]
+       },
+       "why": "Divide by the speed, 40 bases per second, and then by 60."
+      }
+     ],
+     "unit": "min",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}

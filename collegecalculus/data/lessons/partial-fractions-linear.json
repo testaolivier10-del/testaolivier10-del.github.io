@@ -1,0 +1,71 @@
+{
+ "topic": "partial-fractions-linear",
+ "hook": "In school you learned to add fractions: find a common denominator, multiply, collect. Now you run the film backward. You get the finished sum and look for the simple fractions it was made of. For integrals that is worth a lot, because the simple ones are all in your table.",
+ "prereq": [
+  {
+   "q": "What is $\\int \\frac{3}{x - 7}\\,dx$?",
+   "options": [
+    "$3\\ln|x - 7| + C$",
+    "$-\\frac{3}{(x - 7)^2} + C$",
+    "$\\ln|3x - 7| + C$"
+   ],
+   "correct": 0,
+   "why": "With $u = x - 7$ it is $3\\int \\frac{1}{u}\\,du$.",
+   "review": "u-substitution"
+  },
+  {
+   "q": "What are the zeros of $x^2 - x - 12$?",
+   "options": [
+    "4 and −3",
+    "−4 and 3",
+    "6 and −2"
+   ],
+   "correct": 0,
+   "why": "$x^2 - x - 12 = (x - 4)(x + 3)$.",
+   "review": "function-families"
+  }
+ ],
+ "figure": {
+  "figure": "partial-fractions-linear-sum",
+  "caption": "The thick curve looks hard to integrate. But at each x its height is the sum of the two thin curves, and those lead to logarithms."
+ },
+ "chain": [
+  {
+   "cause": "Compare the degrees",
+   "effect": "divide first if the top is not smaller"
+  },
+  {
+   "cause": "Factor the denominator",
+   "effect": "you see which fractions you need"
+  },
+  {
+   "cause": "Find the constants",
+   "effect": "put in the zeros of the factors"
+  },
+  {
+   "cause": "Integrate piece by piece",
+   "effect": "logarithms, and powers for repeated factors"
+  }
+ ],
+ "ideas": [
+  "Partial fractions work for quotients of polynomials.",
+  "Each linear factor gets a constant over it. A repeated factor gets one for each power.",
+  "Put the zeros of the factors into the equation. Most constants come out at once.",
+  "$\\int \\frac{A}{x - r}\\,dx = A\\ln|x - r| + C$, and for higher powers use the reverse power rule."
+ ],
+ "misconception": {
+  "wrong": "$\\int \\frac{1}{(x - 1)(x + 2)}\\,dx = \\ln|(x - 1)(x + 2)| + C$.",
+  "right": "A logarithm of the whole denominator needs the derivative of the denominator on top. Here you must split first, and the answer is $\\frac{1}{3}\\ln|x - 1| - \\frac{1}{3}\\ln|x + 2| + C$."
+ },
+ "check": [
+  "ccl-partial-fractions-linear-9",
+  "ccl-partial-fractions-linear-5",
+  "ccl-partial-fractions-linear-6",
+  "ccl-partial-fractions-linear-7",
+  "ccl-partial-fractions-linear-8",
+  "ccl-partial-fractions-linear-10",
+  "ccl-partial-fractions-linear-12",
+  "ccl-partial-fractions-linear-17"
+ ],
+ "summary": "To integrate a quotient of polynomials, first divide if the degree on top is not smaller. Factor the denominator, write a constant over each linear factor and over each power of a repeated one, and find the constants from the zeros. Then integrate: first powers give logarithms, higher powers give the reverse power rule."
+}

@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "tree-support-s1": {
+   "kind": "visual",
+   "title": "A tree with numbers on it",
+   "text": "The tree shows six snakes. The number at each branch point is bootstrap support in percent, from 1,000 replicates of 3,200 DNA sites.",
+   "invented": true,
+   "figure": "tree-support-snakes"
+  },
+  "tree-support-s2": {
+   "kind": "quantitative",
+   "title": "Making replicates",
+   "text": "A student has an alignment of 8 sites and makes three bootstrap replicates by drawing 8 site numbers at random, with replacement.",
+   "invented": true,
+   "table": {
+    "caption": "Three replicates (invented data for practice)",
+    "cols": [
+     "Replicate",
+     "Sites drawn",
+     "Clade X + Y found?"
+    ],
+    "rows": [
+     [
+      "1",
+      "3, 7, 1, 1, 5, 8, 2, 7",
+      "Yes"
+     ],
+     [
+      "2",
+      "4, 4, 6, 2, 8, 1, 4, 3",
+      "No"
+     ],
+     [
+      "3",
+      "5, 1, 7, 3, 3, 6, 1, 2",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "tree-support-s3": {
+   "kind": "quantitative",
+   "title": "One gene says one thing, another says another",
+   "text": "For three species, researchers built a separate tree for each of 600 genes.",
+   "invented": true,
+   "table": {
+    "caption": "Trees from 600 genes (invented data for practice)",
+    "cols": [
+     "Gene tree",
+     "Number of genes"
+    ],
+    "rows": [
+     [
+      "((X,Y),Z)",
+      "420"
+     ],
+     [
+      "((X,Z),Y)",
+      "92"
+     ],
+     [
+      "((Y,Z),X)",
+      "88"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-tree-support-1",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the 98 mean?",
+   "stimulus": "tree-support-s1",
+   "options": [
+    "The clade beyond that point has a 98% chance of being real",
+    "The species beyond that point match at 98% of the sites",
+    "The species beyond that point split 98 million years ago",
+    "The clade beyond that point is in 98% of the replicates"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Always ask what the number on a tree is: bootstrap, posterior, age or length.",
+    "options": [
+     "It is not a probability that the clade is true. It is a measure of how steady the result is.",
+     "That would be a percent identity.",
+     "The tree has no time scale.",
+     "Right: the support belongs to the clade, not to the branch point as a date or a distance."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-2",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the snakes is least certain?",
+   "stimulus": "tree-support-s1",
+   "options": [
+    "Q and R are sisters",
+    "S and T are sisters",
+    "P lies outside the other species in the tinted clade",
+    "S, T and U form a clade"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the clade that makes the statement true and read its number.",
+    "options": [
+     "That clade has 98% support.",
+     "Right: that clade came up in just 46% of the replicates.",
+     "The clade that leaves it out has 91% support.",
+     "That clade has 88% support."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-3",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A careful author collapses every clade with support below 70%. What does the part with S, T and U look like then?",
+   "stimulus": "tree-support-s1",
+   "options": [
+    "A polytomy of S, T and U",
+    "S and U as sisters, with T outside",
+    "S, T and U spread over the tree",
+    "A branch with S, T and U removed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Collapsing a weak branch says \"not known\" and nothing more.",
+    "options": [
+     "Right: the three still form a clade, and the order inside it is left open.",
+     "Weak support for one pair is not support for another.",
+     "Their clade has 88% and stays.",
+     "Species are kept. The weak branch point goes."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-4",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 1,000 replicate trees did <i>not</i> contain the clade of S and T?",
+   "stimulus": "tree-support-s1",
+   "why": {
+    "correct": "$1000 \\times (1 - 0.46) = 540$. In more than half of the replicates, S or T was joined with something else."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.46
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 460,
+      "why": "That is the number of trees that did contain it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-5",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which site was drawn three times in replicate 2? Give its number.",
+   "stimulus": "tree-support-s2",
+   "why": {
+    "correct": "Site 4 appears three times. Drawing with replacement means that a site can come up more than once, and others are left out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "max",
+     "args": [
+      4,
+      4,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Site 1 came up once in replicate 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-6",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sites 1, 3 and 7 are the ones that support X + Y. What is the chance that a replicate of 8 draws contains <i>none</i> of the three, in percent?",
+   "stimulus": "tree-support-s2",
+   "why": {
+    "correct": "Each draw misses the three with chance $\\frac{5}{8}$. Eight draws all miss with chance $(\\frac{5}{8})^8 = 0.023$, which is 2.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5,
+          8
+         ]
+        },
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          5,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance for one draw. There are eight."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            3,
+            8
+           ]
+          },
+          8
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that every draw hits one of the three sites."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-7",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the procedure imitate?",
+   "stimulus": "tree-support-s2",
+   "options": [
+    "Collecting new species for the same tree",
+    "Letting the DNA change for a longer time",
+    "Collecting new data sets like this one",
+    "Testing trees against the fossil record"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It asks: had I sampled other sites of the same kind, would I have found the same clade?",
+    "options": [
+     "The taxa stay the same. The sites are drawn again.",
+     "No new changes are made. Old sites are drawn again.",
+     "Right: if a clade depends on one or two sites, it will often be missing from the replicates.",
+     "Fossils play no part in it."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-8",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the genes disagree with the most common tree?",
+   "stimulus": "tree-support-s3",
+   "why": {
+    "correct": "$\\frac{92 + 88}{600} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          92,
+          88
+         ]
+        },
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          420,
+          600
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that agrees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-9",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do two rarer trees at almost equal numbers suggest?",
+   "stimulus": "tree-support-s3",
+   "options": [
+    "Breeding between the ancestors of X and Z",
+    "Incomplete lineage sorting",
+    "A mistake in the species names of 180 samples",
+    "A species tree in which X, Y and Z split at one time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal: random sorting. Unequal: something is passing genes between one pair.",
+    "options": [
+     "Then the tree that pairs X with Z should be clearly more common than the other rare one.",
+     "Right: when old gene copies are sorted at random, neither of the two wrong pairs is favored.",
+     "Swapped names would affect each gene in the same way.",
+     "Then the three trees would be about equally common."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-10",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Theory gives the share of genes that match the species tree as $1 - \\frac{2}{3} e^{-T}$, where <i>T</i> is the time between the two splits in units of 2<i>N</i> generations. What share do you expect for <i>T</i> = 1.0?",
+   "stimulus": "tree-support-s3",
+   "why": {
+    "correct": "$1 - \\frac{2}{3} e^{-1} = 1 - 0.667 \\times 0.368 = 0.755$, so about 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        },
+        {
+         "fn": "exp",
+         "args": [
+          -1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        },
+        {
+         "fn": "exp",
+         "args": [
+          -1
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that disagrees. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-11",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a gene tree?",
+   "options": [
+    "The history of the whole set of genes in one organism",
+    "A tree that is built from body traits",
+    "A tree that shows which genes are switched on",
+    "The history of the copies of one gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A species tree is about populations. A gene tree is about one stretch of DNA inside them.",
+    "options": [
+     "Each gene has its own tree.",
+     "That is a tree from morphology.",
+     "That has to do with gene activity, not descent.",
+     "Right: it may differ from the history of the species."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-12",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study with 4 million DNA sites gives 100% bootstrap support to a clade of two fast-changing parasites. Another study, with a better model, breaks up the clade with 100% support. How can both reach 100%?",
+   "options": [
+    "Support of 100% proves both, so there are two true trees",
+    "Support is lower for long sequences than for short ones",
+    "Support shows that the data are consistent, not that the method is right",
+    "Support has no meaning when species change fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More data cures random error. It does not cure bias.",
+    "options": [
+     "The species split in one order.",
+     "It usually rises with more sites.",
+     "Right: with enough sites, a systematic error is repeated in every replicate.",
+     "The number means the same thing in both. What differs is the model."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-13",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps help when two lineages may be joined by long-branch attraction? Select all that apply.",
+   "options": [
+    "Adding relatives that split the long branches",
+    "Using a model that allows sites to change more than once",
+    "Adding more sites of the same fast-changing kind",
+    "Raising the number of bootstrap replicates"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Bias needs better sampling of taxa or a better model.",
+    "options": [
+     "Right: chance matches are easier to recognize when a branch is broken up.",
+     "Right: then chance matches are expected and count for less.",
+     "Not helpful: it can make the wrong answer look firmer.",
+     "Not helpful: it makes the percentage more exact and leaves the bias."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-14",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Support for one clade is 72% in a bootstrap analysis and 0.99 as a posterior probability. What is the best reading?",
+   "options": [
+    "The two measure different things, and posteriors are often higher",
+    "One of the programs has an error, since they should agree",
+    "The clade is certain, since the higher value is the right one",
+    "The clade is false, since 72% is below 95%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bootstrap: how steady is the result under new samples of sites? Posterior: how probable is the clade under this model and prior?",
+    "options": [
+     "Right: report both, and do not treat 0.99 as if it were a bootstrap value.",
+     "They answer different questions.",
+     "A posterior can be too confident if the model is poor.",
+     "A bootstrap of 72% is moderate support, not evidence against."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-15",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For three species, 800 genes are studied. Random sorting alone would give each of the two wrong pairings the same share. If 560 genes match the species tree, how many genes do you expect for each wrong pairing?",
+   "why": {
+    "correct": "$800 - 560 = 240$ genes disagree, and they split evenly: $\\frac{240}{2} = 120$ each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        560
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is both wrong pairings together. Share them out evenly."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-16",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which case should gene trees disagree most often?",
+   "options": [
+    "Small populations and two splits close together in time",
+    "Large populations and two splits far apart in time",
+    "Small populations and two splits far apart in time",
+    "Large populations and two splits close together in time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What counts is the time between the splits measured against the size of the population.",
+    "options": [
+     "Small populations lose old versions quickly.",
+     "There is plenty of time to sort out between the splits.",
+     "Both conditions favor agreement.",
+     "Right: old gene versions last longer in large populations and have little time to sort out."
+    ]
+   }
+  },
+  {
+   "id": "evo-tree-support-17",
+   "unit": "phylogenetic-trees",
+   "topic": "tree-support",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Steady is not the same as right."
+   },
+   "specific": {
+    "frame": "Random error shrinks when you add ___. Systematic error comes from ___. A bootstrap can reveal ___.",
+    "slots": {
+     "a": {
+      "label": "Cure for random error",
+      "options": [
+       "more sites",
+       "more replicates"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Replicates measure the error. They do not add data."
+      }
+     },
+     "b": {
+      "label": "Source of systematic error",
+      "options": [
+       "a method that does not suit the data",
+       "a small number of sites"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few sites cause random error."
+      }
+     },
+     "c": {
+      "label": "What the bootstrap shows",
+      "options": [
+       "random error",
+       "systematic error"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each replicate repeats a bias, so support stays high."
+      }
+     }
+    },
+    "model": "Random error shrinks when you add more sites. Systematic error comes from a method that does not suit the data. A bootstrap can reveal random error."
+   }
+  }
+ ]
+}

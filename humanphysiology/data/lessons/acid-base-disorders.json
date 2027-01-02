@@ -1,0 +1,72 @@
+{
+ "topic": "acid-base-disorders",
+ "hook": "Two people arrive at a hospital breathing fast and hard. One is having a panic attack. The other has untreated diabetes. In the first, fast breathing is the problem. In the second, it is keeping the person alive. A drop of arterial blood tells them apart.",
+ "prereq": [
+  {
+   "q": "Which two values set the pH in the Henderson-Hasselbalch equation?",
+   "options": [
+    "HCO<sub>3</sub><sup>−</sup> and P<sub>CO2</sub>",
+    "Na<sup>+</sup> and Cl<sup>−</sup>",
+    "P<sub>O2</sub> and hemoglobin"
+   ],
+   "correct": 0,
+   "why": "pH goes with the ratio of the two.",
+   "review": "buffers-henderson-hasselbalch"
+  },
+  {
+   "q": "How long do the kidneys need to raise acid excretion fully?",
+   "options": [
+    "Several days",
+    "Several minutes",
+    "Several months"
+   ],
+   "correct": 0,
+   "why": "The enzymes that make ammonium have to be built first.",
+   "review": "renal-acid-excretion"
+  }
+ ],
+ "figure": {
+  "figure": "acid-base-disorders-map",
+  "caption": "Start at the black dot. In which direction does each disorder go?"
+ },
+ "chain": [
+  {
+   "cause": "Something changes bicarbonate or P<sub>CO2</sub>",
+   "effect": "the ratio changes and the pH moves"
+  },
+  {
+   "cause": "The other organ answers",
+   "effect": "it moves the second value in the same direction as the first"
+  },
+  {
+   "cause": "The ratio comes part of the way back",
+   "effect": "pH is closer to normal, but not quite there"
+  },
+  {
+   "cause": "If the second value does not fit the rule",
+   "effect": "a second disorder is present"
+  }
+ ],
+ "ideas": [
+  "<b>Step 1:</b> pH. Low: acidosis. High: alkalosis.",
+  "<b>Step 2:</b> Which value explains it? HCO<sub>3</sub><sup>−</sup>: metabolic. P<sub>CO2</sub>: respiratory.",
+  "<b>Step 3:</b> Is the answer as large as expected? In metabolic acidosis: P<sub>CO2</sub> = 1.5 × HCO<sub>3</sub><sup>−</sup> + 8 (± 2).",
+  "<b>Step 4:</b> In metabolic acidosis: anion gap = Na<sup>+</sup> − Cl<sup>−</sup> − HCO<sub>3</sub><sup>−</sup>. High: a new acid. Normal: base was lost.",
+  "Lungs answer in minutes to hours, kidneys in days."
+ ],
+ "misconception": {
+  "wrong": "A normal pH means that there is no acid-base disorder.",
+  "right": "Two disorders can cancel each other in the pH. Look at bicarbonate and P<sub>CO2</sub> as well."
+ },
+ "check": [
+  "hph-acid-base-disorders-1",
+  "hph-acid-base-disorders-2",
+  "hph-acid-base-disorders-3",
+  "hph-acid-base-disorders-5",
+  "hph-acid-base-disorders-6",
+  "hph-acid-base-disorders-7",
+  "hph-acid-base-disorders-13",
+  "hph-acid-base-disorders-15"
+ ],
+ "summary": "Read a blood gas in a fixed order: pH, then the value that explains it, then whether the other value has answered as expected, then the anion gap. Metabolic disorders start with bicarbonate, respiratory ones with CO<sub>2</sub>. Compensation helps but does not reach 7.40, and a misfit points to a second disorder."
+}

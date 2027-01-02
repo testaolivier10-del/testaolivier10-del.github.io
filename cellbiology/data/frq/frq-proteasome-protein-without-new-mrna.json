@@ -1,0 +1,212 @@
+{
+ "id": "frq-proteasome-protein-without-new-mrna",
+ "type": "problem",
+ "points": 10,
+ "title": "A protein that rises without new mRNA",
+ "units": [
+  "translation-proteins"
+ ],
+ "topics": [
+  "proteasome",
+  "ribosome-cycle",
+  "translation-inhibitors"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Protein Z before and after a stress signal",
+  "invented": true,
+  "text": "When cells receive a stress signal, the amount of protein Z rises. To find out at which step this happens, five things are measured in cells without and with the signal. New Z is measured as radioactivity that enters protein Z during a pulse of 3 minutes.",
+  "table": {
+   "caption": "Protein Z with and without the signal (invented data for practice)",
+   "cols": [
+    "Measured",
+    "Without signal",
+    "With signal"
+   ],
+   "rows": [
+    [
+     "mRNA for Z (copies per cell)",
+     "40",
+     "42"
+    ],
+    [
+     "Share of this mRNA in polysomes (%)",
+     "74",
+     "75"
+    ],
+    [
+     "New Z in a 3-minute pulse (counts)",
+     "300",
+     "310"
+    ],
+    [
+     "Half-life of Z (min)",
+     "15",
+     "90"
+    ],
+    [
+     "Level of Z (relative)",
+     "1.0",
+     "6.2"
+    ],
+    [
+     "Level of Z with a proteasome inhibitor (relative)",
+     "6.4",
+     "6.5"
+    ],
+    [
+     "Z with ubiquitin chains, with the inhibitor (relative)",
+     "100",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which rows show that the signal acts neither on transcription nor on translation? Explain.",
+   "rubric": [
+    {
+     "point": "The mRNA level hardly changes (40 and 42), so more mRNA is not the cause.",
+     "accept": [
+      "mRNA is about equal"
+     ]
+    },
+    {
+     "point": "The share in polysomes and the counts in the pulse hardly change (74 and 75%, 300 and 310), so Z is made at about the same rate.",
+     "accept": [
+      "the rate of making is the same"
+     ]
+    }
+   ],
+   "sample": "The mRNA level is about the same, 40 and 42 copies, so the signal does not work by making or keeping more mRNA. The share of the mRNA in polysomes and the label that enters Z in 3 minutes are also about the same. So the cells make Z equally fast with and without the signal."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use the pulse counts and the half-lives to predict how many times the level of Z should rise. Compare your number with the table.",
+   "rubric": [
+    {
+     "point": "Level is proportional to rate of making × half-life: (310 × 90)/(300 × 15).",
+     "accept": [
+      "multiplies the ratio of rates by the ratio of half-lives"
+     ]
+    },
+    {
+     "point": "6.2 times, which matches the measured level.",
+     "accept": [
+      "about 6 times, in agreement with the table"
+     ]
+    }
+   ],
+   "sample": "At a steady level the amount is proportional to the rate of making times the half-life. $\\frac{310 \\times 90}{300 \\times 15} = 6.2$. The measured rise is also 6.2 times, so the longer half-life explains it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         310,
+         90
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         300,
+         15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         310,
+         300
+        ]
+       },
+       "why": "That is the change in the rate of making alone. Multiply by the change in half-life as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "With a proteasome inhibitor, the level of Z is the same with and without the signal. What does this tell you?",
+   "rubric": [
+    {
+     "point": "Without the signal, Z is destroyed by the proteasome: the inhibitor raises it 6.4 times.",
+     "accept": [
+      "Z is a target of the proteasome"
+     ]
+    },
+    {
+     "point": "The signal works by slowing this destruction. Once destruction is blocked, the signal has nothing left to change.",
+     "accept": [
+      "signal and inhibitor act on the same route"
+     ]
+    }
+   ],
+   "sample": "Without the signal, blocking the proteasome raises Z 6.4 times, so the proteasome normally destroys Z. With the signal, the inhibitor adds almost nothing (6.2 to 6.5). The signal must act on the same route: it has already slowed the destruction of Z."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use the last row to decide whether the signal blocks the tagging of Z or the proteasome itself.",
+   "rubric": [
+    {
+     "point": "It blocks the tagging: with the signal almost no Z carries ubiquitin chains, 3 against 100.",
+     "accept": [
+      "ubiquitin is no longer joined to Z"
+     ]
+    },
+    {
+     "point": "If the signal blocked the proteasome, tagged Z would still be made and would build up.",
+     "accept": [
+      "tagged Z would be high if the later step were blocked"
+     ]
+    }
+   ],
+   "sample": "The signal blocks the tagging. With the inhibitor present, tagged Z builds up in cells without the signal (100), but there is almost none with it (3). If the signal had blocked the proteasome, tagging would go on and tagged Z would be just as high."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "You suspect that a phosphate added to serine 20 of Z hides it from its ubiquitin ligase. Describe one experiment to test this and give the result you expect if you are right.",
+   "rubric": [
+    {
+     "point": "A change of serine 20 to an amino acid that cannot take a phosphate, such as alanine, tested with and without the signal.",
+     "accept": [
+      "an S20A mutant",
+      "a change to an acidic amino acid that imitates the phosphate, tested without the signal"
+     ]
+    },
+    {
+     "point": "Expected result: the changed Z keeps its short half-life and stays tagged even with the signal (or, with an acidic amino acid, it is long-lived even without the signal).",
+     "accept": [
+      "a result that fits the chosen experiment"
+     ]
+    }
+   ],
+   "sample": "Change serine 20 to alanine, which cannot take a phosphate, and measure the half-life with and without the signal, next to usual Z. If the idea is right, usual Z goes from 15 to 90 minutes with the signal, and the changed Z stays near 15 minutes and keeps its ubiquitin chains."
+  }
+ ]
+}

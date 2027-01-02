@@ -1,0 +1,61 @@
+<p>Two children sit on two equal swings. One has twice the mass of the other. Pull both back a little and let go. They swing side by side, in step, for minutes. Their mass does not matter. The length of the ropes does.</p>
+
+<h2>What pulls the bob back</h2>
+<p>A <b>simple pendulum</b> is a small heavy bob on a light string of length $L$. Two forces act on it: the tension and the weight. The tension points along the string, so it can neither speed the bob up nor slow it down. Split the weight into two parts, as on a slope.</p>
+<figure id="fig-forces" data-fig="pendulum-forces"><figcaption>The part <i>mg</i> sin θ points along the path, back to the middle. It is the restoring force.</figcaption></figure>
+<p>The restoring force is $F = -mg\sin\theta$. That is not quite proportional to the displacement. But for a small angle in radians, $\sin\theta$ is almost the same number as $\theta$. This is the <b>small-angle approximation</b>.</p>
+<table class="compare">
+<thead><tr><th>Angle</th><th>θ in radians</th><th>sin θ</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><th>5°</th><td>0.0873</td><td>0.0872</td><td>0.1%</td></tr>
+<tr><th>15°</th><td>0.262</td><td>0.259</td><td>1.2%</td></tr>
+<tr><th>30°</th><td>0.524</td><td>0.500</td><td>4.7%</td></tr>
+<tr><th>60°</th><td>1.047</td><td>0.866</td><td>21%</td></tr>
+</tbody>
+</table>
+<p>The distance along the arc is $x = L\theta$, so for small swings</p>
+<p>$$F = -mg\theta = -\frac{mg}{L}x$$</p>
+<p>This has the form $F = -kx$, with $k = \frac{mg}{L}$. Put that into the period of a mass on a spring and the mass cancels:</p>
+<p>$$T = 2\pi\sqrt{\frac{m}{k}} = 2\pi\sqrt{\frac{L}{g}}$$</p>
+
+<h2>What the formula says</h2>
+<figure id="fig-length" data-fig="pendulum-period-length"><figcaption>Four times the length doubles the period: compare 0.25 m and 1 m.</figcaption></figure>
+<p>A pendulum one meter long takes about 2 s for a full cycle. The bob's mass is absent for the same reason that heavy and light stones fall together: more weight, but also more inertia. The amplitude is absent too, as long as the swing stays small. At 15° the true period is 0.4% longer than the formula says. At 60° it is 7% longer.</p>
+<div class="worked">
+<p><b>Worked problem: how high is the ceiling?</b> A chandelier hangs from the ceiling of a tall hall. A draft makes it sway, and a visitor counts 8 full cycles in 47.0 s. How long is its chain? Treat it as a simple pendulum.</p>
+<p><b>1. Period.</b> $T = \frac{47.0\text{ s}}{8} = 5.88\text{ s}$.</p>
+<p><b>2. Solve for the length.</b> Square both sides: $T^2 = \frac{4\pi^2 L}{g}$, so $L = \frac{gT^2}{4\pi^2}$.</p>
+<p><b>3. Numbers.</b> $L = \frac{(9.80\text{ m/s}^2)(5.88\text{ s})^2}{39.48} = 8.57\text{ m}$.</p>
+<p><b>4. Why count 8 cycles?</b> A reaction time of 0.2 s spoils a single period by 3%. Spread over 8 cycles it hardly matters.</p>
+</div>
+
+<h2>Speed at the bottom</h2>
+<p>For the speed, use energy. A bob released from rest at angle $\theta$ drops by</p>
+<p>$$h = L - L\cos\theta$$</p>
+<p>and reaches the bottom with $v = \sqrt{2gh}$. This works for any angle, small or large. The tension does no work, because it is always at right angles to the path.</p>
+
+<p>At the bottom the bob also moves on a circle of radius $L$. The net force there points up, toward the pivot, and equals $\frac{mv^2}{L}$. So the tension is $mg + \frac{mv^2}{L}$, more than the weight. A rope that can just hold you at rest may snap when you swing on it.</p>
+
+<h2>Solid objects that swing</h2>
+<p>A leg is not a point on a string. Its mass is spread out along its length. Such a <b>physical pendulum</b> swings around a pivot under the torque of its weight. That torque acts at the center of mass, a distance $d$ from the pivot. Using $\tau = I\alpha$ in place of $F = ma$ gives</p>
+<p>$$T = 2\pi\sqrt{\frac{I}{mgd}}$$</p>
+<p>Here $I$ is the moment of inertia about the pivot. For a point mass, $I = mL^2$ and $d = L$, and the first formula comes back.</p>
+<div class="worked">
+<p><b>Worked problem: a swinging sign.</b> A uniform wooden board 0.90 m long hangs from a nail at its top edge and sways in the wind. Compare its period with that of a simple pendulum of the same length.</p>
+<p><b>1. Moment of inertia.</b> A thin rod about its end: $I = \frac{1}{3}mL^2$. The center of mass is at $d = \frac{L}{2}$.</p>
+<p><b>2. Put them in.</b> $T = 2\pi\sqrt{\frac{\frac{1}{3}mL^2}{mg\frac{L}{2}}} = 2\pi\sqrt{\frac{2L}{3g}}$. The mass cancels again.</p>
+<p><b>3. Numbers.</b> $T = 2\pi\sqrt{\frac{2(0.90\text{ m})}{3(9.80\text{ m/s}^2)}} = 1.55\text{ s}$.</p>
+<p><b>4. Compare.</b> A bob on a 0.90 m string takes 1.90 s. The board is faster because most of its mass is nearer to the nail.</p>
+</div>
+<p>Runners use this. Bending the knee brings the mass of the leg closer to the hip. The moment of inertia falls, and the leg comes forward faster with less effort.</p>
+
+<p>A period can also reveal a moment of inertia that would be hard to calculate. Hang the object, time the swing, and solve for $I$. Labs do this with tools, bats and artificial limbs.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting the mass of the bob into the formula.</b> It cancels.</li>
+<li><b>Measuring the string alone.</b> $L$ goes from the pivot to the center of the bob.</li>
+<li><b>Counting half cycles.</b> One period is there <i>and</i> back.</li>
+<li><b>Forgetting to square.</b> $L$ and $g$ are linked to $T^2$ and $4\pi^2$.</li>
+<li><b>Using $L\sin\theta$ for the drop.</b> The drop is $L - L\cos\theta$.</li>
+</ul>

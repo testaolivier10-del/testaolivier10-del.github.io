@@ -186,7 +186,7 @@
       var g = G;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.querySelector('defs').innerHTML = defs();
-      var bg = '<rect width="' + W + '" height="' + g.gy + '" fill="url(#cl2-wall)"/><rect y="' + g.gy + '" width="' + W + '" height="' + (H - g.gy) + '" fill="url(#cl2-bench)"/><line class="cl2-edge" x1="0" x2="' + W + '" y1="' + (g.gy + 0.5) + '" y2="' + (g.gy + 0.5) + '"/>';
+      var bg = '<rect width="' + W + '" height="' + g.gy + '" fill="url(#cl2-wall)"/>' + window.LevlFx.art.lab(W, g.gy, { win: 0.06, shelf: 0.78 }) + '<rect y="' + g.gy + '" width="' + W + '" height="' + (H - g.gy) + '" fill="url(#cl2-bench)"/>' + window.LevlFx.art.grain(W, g.gy, H) + '<line class="cl2-edge" x1="0" x2="' + W + '" y1="' + (g.gy + 0.5) + '" y2="' + (g.gy + 0.5) + '"/>';
       // the air track: an aluminium beam on two feet, a row of air holes, end stops
       var x0 = X(0), x1 = X(trackLen()), th = g.ph ? 12 : 16;
       bg += '<rect class="cl2-foot" x="' + n(x0 + 20) + '" y="' + n(g.ty + th) + '" width="10" height="' + n(g.gy - g.ty - th) + '"/><rect class="cl2-foot" x="' + n(x1 - 30) + '" y="' + n(g.ty + th) + '" width="10" height="' + n(g.gy - g.ty - th) + '"/>';

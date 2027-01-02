@@ -1,0 +1,872 @@
+{
+ "stimuli": {
+  "log-rank-s1": {
+   "kind": "quantitative",
+   "title": "A coating for catheters",
+   "text": "Twenty patients who need a catheter get a coated or a plain one by lot, 10 of each. The event is an infection. The table shows each week in which at least one infection began.",
+   "invented": true,
+   "table": {
+    "caption": "Infections in two groups of 10 patients (invented data for practice)",
+    "cols": [
+     "Week",
+     "Coated: infected / at risk",
+     "Plain: infected / at risk",
+     "Expected in the coated group"
+    ],
+    "rows": [
+     [
+      "1",
+      "0 / 10",
+      "2 / 10",
+      "1.00"
+     ],
+     [
+      "3",
+      "1 / 10",
+      "1 / 8",
+      "1.11"
+     ],
+     [
+      "4",
+      "0 / 9",
+      "2 / 6",
+      "1.20"
+     ],
+     [
+      "6",
+      "1 / 8",
+      "1 / 4",
+      "?"
+     ],
+     [
+      "9",
+      "0 / 7",
+      "1 / 3",
+      "0.70"
+     ]
+    ]
+   }
+  },
+  "log-rank-s2": {
+   "kind": "quantitative",
+   "title": "Two drugs against seizures",
+   "text": "In a trial, 300 people who had a first seizure are randomly assigned to one of two drugs. The event is a second seizure. The output reads: log-rank chi-square = 7.9, df = 1, p = 0.005.",
+   "invented": true,
+   "table": {
+    "caption": "Log-rank output for two drugs (invented data for practice)",
+    "cols": [
+     "Group",
+     "Patients",
+     "Second seizures: observed",
+     "Second seizures: expected"
+    ],
+    "rows": [
+     [
+      "Drug 1",
+      "150",
+      "40",
+      "54.1"
+     ],
+     [
+      "Drug 2",
+      "150",
+      "62",
+      "47.9"
+     ],
+     [
+      "Total",
+      "300",
+      "102",
+      "102.0"
+     ]
+    ]
+   }
+  },
+  "log-rank-s3": {
+   "kind": "visual",
+   "title": "Knife or pill",
+   "text": "Patients with a disease of the main artery are randomly assigned to surgery or to a drug. The graph shows the survival curves (invented and simplified).",
+   "invented": true,
+   "figure": "log-rank-crossing"
+  }
+ },
+ "items": [
+  {
+   "id": "bst-log-rank-1",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the expected number of infections in the coated group in week 6.",
+   "stimulus": "log-rank-s1",
+   "why": {
+    "correct": "There are 2 infections among $8 + 4 = 12$ patients. The coated group has $\\frac{8}{12}$ of those at risk, so $2 \\times \\frac{8}{12} = 1.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        8
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That splits the infections evenly. Split them in proportion to the numbers at risk."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        12
+       ]
+      },
+      "why": "Multiply this share by the 2 infections of the week."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-2",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the total expected number of infections in the coated group.",
+   "stimulus": "log-rank-s1",
+   "why": {
+    "correct": "$1.00 + 1.11 + 1.20 + 1.33 + 0.70 = 5.34$. Only 2 were observed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "logrank",
+     "args": [
+      [
+       [
+        0,
+        10,
+        2,
+        10
+       ],
+       [
+        1,
+        10,
+        1,
+        8
+       ],
+       [
+        0,
+        9,
+        2,
+        6
+       ],
+       [
+        1,
+        8,
+        1,
+        4
+       ],
+       [
+        0,
+        7,
+        1,
+        3
+       ]
+      ]
+     ],
+     "pick": "E"
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4.01,
+      "why": "Add the value for week 6 as well."
+     },
+     {
+      "value": 4.5,
+      "why": "Half of the 9 infections would be right if the groups had equal numbers at risk each time. The coated group soon has more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-3",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many infections are expected in the plain group?",
+   "stimulus": "log-rank-s1",
+   "why": {
+    "correct": "All expected values add up to all observed ones: $9 - 5.34 = 3.66$. In fact 7 were observed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9,
+      {
+       "fn": "logrank",
+       "args": [
+        [
+         [
+          0,
+          10,
+          2,
+          10
+         ],
+         [
+          1,
+          10,
+          1,
+          8
+         ],
+         [
+          0,
+          9,
+          2,
+          6
+         ],
+         [
+          1,
+          8,
+          1,
+          4
+         ],
+         [
+          0,
+          7,
+          1,
+          3
+         ]
+        ]
+       ],
+       "pick": "E"
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the observed number."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        10,
+        {
+         "fn": "logrank",
+         "args": [
+          [
+           [
+            0,
+            10,
+            2,
+            10
+           ],
+           [
+            1,
+            10,
+            1,
+            8
+           ],
+           [
+            0,
+            9,
+            2,
+            6
+           ],
+           [
+            1,
+            8,
+            1,
+            4
+           ],
+           [
+            0,
+            7,
+            1,
+            3
+           ]
+          ]
+         ],
+         "pick": "E"
+        }
+       ]
+      },
+      "why": "Start from the 9 infections, not from the 10 patients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-4",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The variance of the difference is 2.00. Write the setup for the log-rank chi-square from the coated group (observed 2, expected 5.34). Then give its value.",
+   "stimulus": "log-rank-s1",
+   "why": {
+    "correct": "$\\frac{(-3.34)^2}{2.00} = 5.58$. With 1 degree of freedom p = 0.018, so the coated catheters stay free of infection longer."
+   },
+   "setup": {
+    "answer": "(2 - 5.34)^2 / 2.00",
+    "mistakes": [
+     {
+      "expr": "(2 - 5.34) / 2.00",
+      "why": "Square the difference."
+     },
+     {
+      "expr": "(2 - 5.34)^2 / 5.34",
+      "why": "That is one part of a simpler version. Here the variance is given, so divide by it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           2,
+           5.34
+          ]
+         },
+         2
+        ]
+       },
+       2.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-log-rank-5",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence reports the result fairly?",
+   "stimulus": "log-rank-s1",
+   "options": [
+    "The coating cuts the risk of infection by 98.2%",
+    "Patients with a coated catheter do not get infected",
+    "The coating works, and the chance that this is wrong is 1.8%",
+    "Infections came later and less often with the coating (p = 0.018)"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With 20 patients, the size of the benefit is very uncertain. Add an estimate with an interval.",
+    "options": [
+     "The p-value of 0.018 says nothing of the kind.",
+     "Two of the ten did.",
+     "The p-value is worked out as if the coating made no difference.",
+     "Right: direction and evidence, with no claim about the size."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-6",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some books use a simpler sum, (O − E)²/E over the groups. What does it give here?",
+   "stimulus": "log-rank-s2",
+   "why": {
+    "correct": "$\\frac{14.1^2}{54.1} + \\frac{14.1^2}{47.9} = 3.67 + 4.15 = 7.83$. It comes out a little smaller than the program's 7.9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            40,
+            54.1
+           ]
+          },
+          2
+         ]
+        },
+        54.1
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            62,
+            47.9
+           ]
+          },
+          2
+         ]
+        },
+        47.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            40,
+            54.1
+           ]
+          },
+          2
+         ]
+        },
+        54.1
+       ]
+      },
+      "why": "That is the part of drug 1. Add the part of drug 2."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          14.1,
+          54.1
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          14.1,
+          47.9
+         ]
+        }
+       ]
+      },
+      "why": "Square the differences first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-7",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best conclusion?",
+   "stimulus": "log-rank-s2",
+   "options": [
+    "Drug 1 prevents a second seizure in 27% of the patients who take it",
+    "People on drug 1 went longer without a second seizure",
+    "Drug 2 causes seizures, since 62 is more than 47.9",
+    "The median time without a seizure is 7.9 months longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Name the direction from observed against expected. For the size, give medians or a ratio with an interval.",
+    "options": [
+     "27% of the patients on drug 1 had one, and some left early.",
+     "Right: fewer events than expected, and a small p-value in a randomized trial.",
+     "Drug 2 may just work less well. There was no group without a drug.",
+     "7.9 is a chi-square. The test does not measure the size of the difference."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-8",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why not compare 40 of 150 with 62 of 150 in an ordinary chi-square test?",
+   "stimulus": "log-rank-s2",
+   "options": [
+    "The counts of seizures are too small for a chi-square test",
+    "A chi-square test needs groups of different sizes, and these are equal",
+    "It ignores the time of a seizure and the length of the watch",
+    "The two groups were assigned by lot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If everyone is watched for the same fixed time and nobody leaves, the simple comparison is fine.",
+    "options": [
+     "They are large enough.",
+     "It works with equal groups as well.",
+     "Right: a person who left after a month counts the same as one watched for years.",
+     "That would be no obstacle."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-9",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A third drug is added, with 150 more patients. How many degrees of freedom does the log-rank test for all three groups have?",
+   "stimulus": "log-rank-s2",
+   "why": {
+    "correct": "Number of groups − 1 = 2. A small p-value would say that at least one group differs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Subtract 1 from the number of groups."
+     },
+     {
+      "value": 448,
+      "why": "The sample size does not set the degrees of freedom here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-10",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the curves show at 6 months and at 24 months?",
+   "stimulus": "log-rank-s3",
+   "options": [
+    "Surgery is ahead at both times",
+    "The drug is ahead at both times",
+    "Surgery is ahead at first and the drug later",
+    "The drug is ahead at first and surgery later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read both curves at the same time point before you judge.",
+    "options": [
+     "At 6 months the drug group is at 0.90 and the surgery group at 0.74.",
+     "At 24 months the drug group has fallen to 0.50.",
+     "It is the other way around.",
+     "Right: the operation has an early risk, and those who get past it do well."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-11",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points is survival higher after surgery at 24 months?",
+   "stimulus": "log-rank-s3",
+   "why": {
+    "correct": "Surgery 70%, drug 50%: a difference of 20 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        0.7,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -16,
+      "why": "That is the difference at 6 months."
+     },
+     {
+      "value": 40,
+      "why": "That is a ratio, 0.70/0.50, less 1. Subtract the percentages."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-12",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the median survival time in the drug group, in months?",
+   "stimulus": "log-rank-s3",
+   "why": {
+    "correct": "The curve falls to 0.50 with the step at 23 months. After surgery the median is not reached."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 1.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is where the two curves cross."
+     },
+     {
+      "value": 18,
+      "why": "That is half of the time axis. Look for the height 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-13",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A log-rank test of such data can give a large p-value although the curves clearly differ. Why?",
+   "stimulus": "log-rank-s3",
+   "options": [
+    "Early and late differences have opposite signs and cancel",
+    "The test uses just the last point of each curve",
+    "Curves that cross have too few events for a test of this kind",
+    "The test compares the medians, which are close here"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The log-rank test is at its best when one group has the higher risk throughout, by about the same factor.",
+    "options": [
+     "Right: it adds O − E over all event times, with the sign.",
+     "It uses each event time.",
+     "The number of events has nothing to do with crossing.",
+     "It does not use medians. And one of the two is not reached."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-14",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the null hypothesis of the log-rank test?",
+   "options": [
+    "The two groups have the same number of events",
+    "The two groups have the same median survival time in the population",
+    "The two groups have the same survival function",
+    "No event is linked to the time since the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a statement about the whole curve in the population.",
+    "options": [
+     "Unequal groups would have unequal numbers even if they are alike.",
+     "Curves with the same median can differ elsewhere.",
+     "Right: the risk of the event is the same at each time.",
+     "The risk may change with time. It is the same change in both groups."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-15",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On one day of a trial, 3 patients relapse. Just before, 30 patients of group 1 and 20 of group 2 were at risk. How many of these relapses are expected in group 1?",
+   "why": {
+    "correct": "$3 \\times \\frac{30}{50} = 1.8$. An expected number need not be a whole number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        30
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The groups are not equally large at this time."
+     },
+     {
+      "value": 1.2,
+      "why": "That is the expected number for group 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-16",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would make a log-rank comparison of two hospitals misleading? Select all that apply.",
+   "options": [
+    "One hospital starts the clock at the diagnosis, the other at the operation",
+    "The two hospitals have different numbers of patients",
+    "One hospital loses the sickest patients from follow-up",
+    "Some patients are still alive when the study ends"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The test also does not adjust for age or stage. For that, stratify the test or use the regression of the next topic.",
+    "options": [
+     "Right: then the times do not mean the same thing.",
+     "The expected numbers take care of that.",
+     "Right: this censoring is informative.",
+     "That is ordinary censoring."
+    ]
+   }
+  },
+  {
+   "id": "bst-log-rank-17",
+   "unit": "survival-analysis",
+   "topic": "log-rank",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study of 90 patients, group 1 has 18 relapses where 25.2 are expected, and group 2 has 30 where 22.8 are expected. The log-rank chi-square is 4.4 with p = 0.036. Complete the report.",
+   "why": {
+    "correct": "Add the medians or a ratio with an interval to the report."
+   },
+   "specific": {
+    "frame": "Group 1 had ___ relapses than expected. At α = 0.05 the difference between the curves is ___. The test itself ___ how large the difference is.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "fewer",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "18 is less than 25.2."
+      }
+     },
+     "b": {
+      "label": "Decision",
+      "options": [
+       "statistically significant",
+       "not statistically significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p = 0.036 is below 0.05."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "does not say",
+       "measures"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A chi-square mixes the size of a difference with the number of events."
+      }
+     }
+    },
+    "model": "Group 1 had fewer relapses than expected. At α = 0.05 the difference between the curves is statistically significant. The test itself does not say how large the difference is."
+   }
+  }
+ ]
+}

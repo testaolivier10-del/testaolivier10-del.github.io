@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha, beta and gamma diversity — Ecology Lesson | LevlPrep</title>
+<meta name="description" content="Alpha diversity is what one site holds, gamma what a region holds, and beta how much the sites differ.">
+<link rel="canonical" href="https://levlprep.com/ecology/lessons/alpha-beta-gamma-diversity.html">
+<meta property="og:title" content="Alpha, beta and gamma diversity — Ecology Lesson | LevlPrep">
+<meta property="og:description" content="Alpha diversity is what one site holds, gamma what a region holds, and beta how much the sites differ.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/lessons/alpha-beta-gamma-diversity.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/lessons/alpha-beta-gamma-diversity.html#lesson",
+      "name": "Alpha, beta and gamma diversity",
+      "url": "https://levlprep.com/ecology/lessons/alpha-beta-gamma-diversity.html",
+      "description": "Alpha diversity is what one site holds, gamma what a region holds, and beta how much the sites differ.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".eco-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "alpha diversity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "beta diversity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gamma diversity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Jaccard index"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Sørensen index"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Bray-Curtis dissimilarity"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Communities and species diversity",
+          "item": "https://levlprep.com/ecology/chapters/community-diversity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Alpha, beta and gamma diversity",
+          "item": "https://levlprep.com/ecology/lessons/alpha-beta-gamma-diversity.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="alpha-beta-gamma-diversity" data-unit="community-diversity">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="ecology">
+<section class="band short r3-lband" aria-label="Ecology: Learn"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/community-diversity.html">Communities and species diversity</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Alpha, beta and gamma diversity</span></nav>
+<p class="issue">Ecology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="ecology">
+<button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail eco-nav-ref" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="eco-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 115 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ecology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Ecology and how ecologists work</span><span class="tb-toc-count" data-toc-ch="ecology-science">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#climate-soils"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Climate and soils</span><span class="tb-toc-count" data-toc-ch="climate-soils">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#biomes-waters"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Biomes and aquatic systems</span><span class="tb-toc-count" data-toc-ch="biomes-waters">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coping-environment"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Living with heat, water and light</span><span class="tb-toc-count" data-toc-ch="coping-environment">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evolution-behavior"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Evolution and behavioral ecology</span><span class="tb-toc-count" data-toc-ch="evolution-behavior">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distribution-abundance"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Where organisms live and how many</span><span class="tb-toc-count" data-toc-ch="distribution-abundance">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#population-growth"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Population growth</span><span class="tb-toc-count" data-toc-ch="population-growth">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#life-tables-histories"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Life tables and life histories</span><span class="tb-toc-count" data-toc-ch="life-tables-histories">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#populations-space-risk"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Populations in space, at risk and in use</span><span class="tb-toc-count" data-toc-ch="populations-space-risk">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#competition-species"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Competition between species</span><span class="tb-toc-count" data-toc-ch="competition-species">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#predation-herbivory"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Predation and herbivory</span><span class="tb-toc-count" data-toc-ch="predation-herbivory">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#parasites-mutualists"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Parasites, disease and mutualism</span><span class="tb-toc-count" data-toc-ch="parasites-mutualists">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#community-diversity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Communities and species diversity</span><span class="tb-toc-count" data-toc-ch="community-diversity">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/community-structure.html" data-toc-t="community-structure"><span class="tb-toc-tick"></span>What a community is</a><a class="tb-toc-topic" href="../lessons/species-richness-rarefaction.html" data-toc-t="species-richness-rarefaction"><span class="tb-toc-tick"></span>Species richness and rarefaction</a><a class="tb-toc-topic" href="../lessons/diversity-indices.html" data-toc-t="diversity-indices"><span class="tb-toc-tick"></span>Shannon and Simpson diversity indices</a><a class="tb-toc-topic" href="../lessons/rank-abundance-curves.html" data-toc-t="rank-abundance-curves"><span class="tb-toc-tick"></span>Rank abundance curves</a><a class="tb-toc-topic on" href="../lessons/alpha-beta-gamma-diversity.html" data-toc-t="alpha-beta-gamma-diversity" aria-current="page"><span class="tb-toc-tick"></span>Alpha, beta and gamma diversity</a><a class="tb-toc-topic" href="../lessons/community-assembly.html" data-toc-t="community-assembly"><span class="tb-toc-tick"></span>Community assembly and neutral theory</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#food-webs-energy"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Food webs and energy flow</span><span class="tb-toc-count" data-toc-ch="food-webs-energy">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#disturbance-succession"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Disturbance and succession</span><span class="tb-toc-count" data-toc-ch="disturbance-succession">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#biogeography-landscapes"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Biogeography and landscape ecology</span><span class="tb-toc-count" data-toc-ch="biogeography-landscapes">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nutrient-cycles"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nutrient cycles</span><span class="tb-toc-count" data-toc-ch="nutrient-cycles">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#global-change"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Global change</span><span class="tb-toc-count" data-toc-ch="global-change">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#conservation-ecology"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Conservation and restoration</span><span class="tb-toc-count" data-toc-ch="conservation-ecology">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="eco-ls cx-ls eco-stepped" data-course="ecology" data-next-title="Community assembly and neutral theory" data-next-unit="community-diversity">
+  <main id="main" class="eco-ls-main eco-lesson ls-main">
+  <header class="eco-ls-hero">
+    <div class="eyebrow">Chapter 13 · Topic 13.5</div>
+    <h1>Alpha, beta and gamma diversity</h1>
+    <p class="lede">Alpha diversity is what one site holds, gamma what a region holds, and beta how much the sites differ.</p>
+    <p class="eco-tags eco-nav-ref"><span class="eco-tag">Calculate or use a model</span><span class="eco-tag">Interpret data</span></p>
+  </header>
+  <aside class="eco-ls-rail eco-nav-ref" aria-label="Lesson parts">
+    <p class="eco-ls-k cx-ls-k">Chapter 13 · Communities and species diversity</p>
+    <p class="eco-ls-links"><a href="../chapters/community-diversity.html">&larr; Back to the chapter</a><a href="../notes/alpha-beta-gamma-diversity.html">Read the notes</a></p>
+    <div class="eco-ls-prog cx-ls-prog"><div class="eco-ls-track"><div class="eco-ls-fill"></div></div><span class="eco-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="eco-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="eco-ls-card">
+  <section class="eco-part eco-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="eco-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="eco-step-body eco-hook">You are proud of your garden: 48 kinds of wild plants, eight more than seventy years ago. Your neighbor says the same. So does everyone in the city. Yet the city as a whole has lost 80 kinds of plants. Nobody has miscounted. How can each part gain while the whole loses?</div>
+  </section>
+  <section class="eco-part eco-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="eco-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="eco-step-body"><nav class="eco-nav-ref" aria-label="Earlier topics"><ul class="eco-links"><li><a href="../notes/community-structure.html">What a community is</a></li><li><a href="../notes/species-richness-rarefaction.html">Species richness and rarefaction</a></li><li><a href="../notes/diversity-indices.html">Shannon and Simpson diversity indices</a></li></ul></nav></div>
+  </section>
+  <section class="eco-part eco-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="eco-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="eco-step-body"><div class="eco-qs" data-set="prereq"><div class="eco-q" data-qid="alpha-beta-gamma-diversity-pre-1"><p class="eco-q-stem"><span class="eco-q-n">1.</span> What is species richness?</p><ol class="eco-opts"><li>The number of species</li><li>The number of individuals</li><li>The share of the most common species</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>It is the simplest measure of diversity.</p><ul><li><b>Correct:</b> The number of species: </li><li>The number of individuals: </li><li>The share of the most common species: </li></ul></details></div><div class="eco-q" data-qid="alpha-beta-gamma-diversity-pre-2"><p class="eco-q-stem"><span class="eco-q-n">2.</span> What is species composition?</p><ol class="eco-opts"><li>Which species are there</li><li>How many species are there</li><li>How even the shares are</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>Two sites can have equal richness and different composition.</p><ul><li><b>Correct:</b> Which species are there: </li><li>How many species are there: </li><li>How even the shares are: </li></ul></details></div></div></div>
+  </section>
+  <section class="eco-part eco-step" id="figure" aria-labelledby="h-figure">
+    <p class="eco-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="eco-step-body"><figure class="eco-figure eco-lesson-fig"><div class="eco-figimg" data-fig="beta-two-regions"><img src="../figures/beta-two-regions.svg" alt="Each region has three sites with three species. In region 1 the sites share most species, so gamma is 4 and beta 1.33. In region 2 no species is shared, so gamma is 9 and beta 3. Species are drawn as colored shapes." width="640" height="413" loading="lazy" decoding="async"></div><figcaption>Each site has three species in both regions. Count the species of the whole region. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="eco-part eco-step" id="chain" aria-labelledby="h-chain">
+    <p class="eco-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="eco-step-body"><ol class="eco-chain"><li><span class="eco-cause">Conditions differ from site to site</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">different species live there, and <span class="gl" tabindex="0" data-c="beta-diversity">beta diversity</span> is high</span></li><li><span class="eco-cause">Sites are far apart or cut off</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">species cannot spread, and lists differ even more</span></li><li><span class="eco-cause">People carry the same species everywhere</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">lists become alike, and beta diversity falls</span></li><li><span class="eco-cause">Beta falls</span><span class="eco-arrow" aria-hidden="true">→</span><span class="eco-effect">a region can lose species while single sites gain</span></li></ol></div>
+  </section>
+  <section class="eco-part eco-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="eco-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="eco-step-body"><ul class="eco-ideas"><li>Alpha: one site. Gamma: the whole region. Beta: the difference between sites.</li><li>Beta as a ratio: gamma/alpha, from 1 (all alike) to the number of sites (nothing shared). Some classes use gamma − alpha.</li><li>Jaccard: shared/all. Sørensen: 2 × shared/sum of both lists. Both are similarities.</li><li><span class="gl" tabindex="0" data-c="bray-curtis">Bray-Curtis</span> uses abundances and is a dissimilarity: 0 is alike, 1 is nothing shared.</li></ul></div>
+  </section>
+  <section class="eco-part eco-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="eco-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="eco-step-body eco-misconception"><p class="eco-wrong"><b>The wrong idea:</b> <span class="gl" tabindex="0" data-c="gamma-diversity">Gamma diversity</span> is the sum of the alpha diversities.</p><p class="eco-right"><b>What actually happens:</b> A species found at several sites counts once in gamma. The sum is right just when no species is shared.</p></div>
+  </section>
+  <section class="eco-part eco-step" id="check" aria-labelledby="h-check">
+    <p class="eco-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="eco-step-body"><p class="eco-hint">Anything you miss goes into your review queue.</p><div class="eco-qs" data-set="check"><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-1"><p class="eco-q-stem"><span class="eco-q-n">1.</span> What does beta diversity describe?</p><ol class="eco-opts"><li>The number of species in the whole region</li><li>The number of species at a typical site</li><li>How evenly individuals are shared at one site</li><li>How much the species differ among sites</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>Alpha is within a site, beta is between sites, gamma is the whole.</p><ul><li>The number of species in the whole region: That is gamma diversity.</li><li>The number of species at a typical site: That is alpha diversity.</li><li>How evenly individuals are shared at one site: That is evenness.</li><li><b>Correct:</b> How much the species differ among sites: Right: it links the diversity of a site to that of the region.</li></ul></details></div><div class="eco-set"><section class="eco-stim" data-stim="alpha-beta-gamma-diversity-s1" aria-labelledby="stim-alpha-beta-gamma-diversity-s1"><p class="eco-stim-k">Data</p><h3 id="stim-alpha-beta-gamma-diversity-s1">Ferns in four ravines</h3><div class="eco-stim-text">Botanists list the ferns of four ravines in one range of hills. Letters stand for species.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Ferns by ravine (invented data for practice)"><table class="eco-data"><caption>Ferns by ravine (invented data for practice)</caption><thead><tr><th scope="col">Ravine</th><th scope="col">Ferns found</th></tr></thead><tbody><tr><th scope="row">Birch</th><td>a, b, c, d, e</td></tr><tr><th scope="row">Otter</th><td>a, b, c, f</td></tr><tr><th scope="row">Stone</th><td>a, g, h</td></tr><tr><th scope="row">Mill</th><td>a, b, d, i</td></tr></tbody></table></div><p class="eco-small eco-stim-src">Data made up for practice.</p></section><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-3"><p class="eco-q-stem"><span class="eco-q-n">2.</span> What is the beta diversity of the hills, as gamma divided by average alpha?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p>All ravines together have the species a to i, so gamma is 9. <math class="eco-m"><semantics><mrow><mi>β</mi><mo>=</mo><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>=</mo><mn>2.25</mn></mrow><annotation encoding="application/x-tex">\beta = \frac{9}{4} = 2.25</annotation></semantics></math>.</p><ul><li>Answer: 2.25</li></ul></details></div><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-4"><p class="eco-q-stem"><span class="eco-q-n">3.</span> What is the Jaccard index of the ravines Birch and Otter?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p>Shared: a, b and c. Found in either: a, b, c, d, e and f. So <math class="eco-m"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">J = \frac{3}{6} = 0.50</annotation></semantics></math>.</p><ul><li>Answer: 0.5</li></ul></details></div></div><div class="eco-set"><section class="eco-stim" data-stim="alpha-beta-gamma-diversity-s3" aria-labelledby="stim-alpha-beta-gamma-diversity-s3"><p class="eco-stim-k">Data</p><h3 id="stim-alpha-beta-gamma-diversity-s3">Gardens then and now</h3><div class="eco-stim-text">The wild plants of 60 gardens spread over a large city were listed in 1950 and again in 2020.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Wild plants in city gardens (invented data for practice)"><table class="eco-data"><caption>Wild plants in city gardens (invented data for practice)</caption><thead><tr><th scope="col">Year</th><th scope="col">Average species per garden</th><th scope="col">Species in all gardens</th></tr></thead><tbody><tr><th scope="row">1950</th><td>40</td><td>200</td></tr><tr><th scope="row">2020</th><td>48</td><td>120</td></tr></tbody></table></div><p class="eco-small eco-stim-src">Data made up for practice.</p></section><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-9"><p class="eco-q-stem"><span class="eco-q-n">4.</span> What was beta diversity (gamma over alpha) in 1950?</p><p class="eco-small">Type a number.</p><details class="eco-q-key"><summary>Show the answer</summary><p><math class="eco-m"><semantics><mrow><mfrac><mn>200</mn><mn>40</mn></mfrac><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\frac{200}{40} = 5</annotation></semantics></math>. The city was as varied as five gardens that share no species.</p><ul><li>Answer: 5</li></ul></details></div><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-10"><p class="eco-q-stem"><span class="eco-q-n">5.</span> By what percent did beta diversity fall from 1950 to 2020?</p><p class="eco-small">Type a number, then its unit (%).</p><details class="eco-q-key"><summary>Show the answer</summary><p>In 2020 it is <math class="eco-m"><semantics><mrow><mfrac><mn>120</mn><mn>48</mn></mfrac><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">\frac{120}{48} = 2.5</annotation></semantics></math>. The fall is <math class="eco-m"><semantics><mrow><mfrac><mrow><mn>5</mn><mo>−</mo><mn>2.5</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>50</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{5 - 2.5}{5} = 50\%</annotation></semantics></math>.</p><ul><li>Answer: 50%</li></ul></details></div><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-11"><p class="eco-q-stem"><span class="eco-q-n">6.</span> What happened to the gardens?</p><ol class="eco-opts"><li>Each garden lost species, and so the city did too</li><li>Each garden gained species, and so the city did too</li><li>Gardens gained widespread species and lost special ones, so they became alike</li><li>Nothing changed on the whole, since gains and losses balance</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>A person who watches a single garden would report good news.</p><ul><li>Each garden lost species, and so the city did too: The average garden gained eight species.</li><li>Each garden gained species, and so the city did too: The city as a whole lost 80 species.</li><li><b>Correct:</b> Gardens gained widespread species and lost special ones, so they became alike: Right: local lists grow while the regional list shrinks.</li><li>Nothing changed on the whole, since gains and losses balance: Beta diversity was cut in half.</li></ul></details></div></div><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-15"><p class="eco-q-stem"><span class="eco-q-n">7.</span> A region has an average alpha of 30 and a beta (ratio) of 4. A new trade road carries the same 10 weeds to each site, and no species is lost. None of the weeds lived in the region before. What happens to beta?</p><ol class="eco-opts"><li>It falls, since each site gains the same species</li><li>It rises, since the region has more species</li><li>It stays at 4, since no species is lost</li><li>It rises to 14, since 10 species are added</li></ol><details class="eco-q-key"><summary>Show the answer</summary><p>Sites become more alike even without a single loss.</p><ul><li><b>Correct:</b> It falls, since each site gains the same species: Right: gamma goes from 120 to 130 and alpha from 30 to 40, so beta drops from 4 to 3.25.</li><li>It rises, since the region has more species: Gamma rises by 10, but alpha does so too, and that is a much larger change for alpha.</li><li>It stays at 4, since no species is lost: Beta depends on alpha as well as on gamma.</li><li>It rises to 14, since 10 species are added: Beta is a ratio. You cannot add species to it.</li></ul></details></div><div class="eco-q" data-qid="eco-alpha-beta-gamma-diversity-17"><p class="eco-q-stem"><span class="eco-q-n">8.</span> Complete the statement about a study of forest insects.</p><p class="eco-small">Fill in each blank.</p><details class="eco-q-key"><summary>Show the answer</summary><p>High local richness does not mean that each site has its own species.</p><ul><li>A complete answer: Beta diversity was low, and the number of species in the whole region is much smaller than you would guess, since the lists overlap.</li></ul></details></div></div></div>
+  </section>
+  <section class="eco-part eco-step" id="summary" aria-labelledby="h-summary">
+    <p class="eco-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="eco-step-body"><span class="gl" tabindex="0" data-c="alpha-diversity">Alpha diversity</span> is what one site holds, gamma what a region holds, and beta how much the sites differ. Beta is high where conditions vary or species cannot spread. Similarity indices compare two lists. For conservation, sites with different species matter more than several rich sites that are all alike.</div>
+  </section>
+  <section class="eco-part eco-step" id="next" aria-labelledby="h-next">
+    <p class="eco-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="eco-step-body"><nav class="eco-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="community-assembly.html">Community assembly and neutral theory &rarr;</a></p></nav></div>
+  </section>
+  <section class="eco-part eco-step" id="connections" aria-labelledby="h-connections">
+    <p class="eco-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="eco-step-body"><ul class="eco-links eco-nav-ref"><li><a href="../notes/species-richness-rarefaction.html">Back: Species richness and rarefaction (13.2)</a></li><li><a href="../notes/diversity-indices.html">Back: Shannon and Simpson diversity indices (13.3)</a></li><li><a href="community-assembly.html">Next: Community assembly and neutral theory (13.6)</a></li></ul></div>
+  </section>
+    <div class="eco-ls-actions eco-nav-ref"><button type="button" class="eco-ls-back">&larr; Previous</button><button type="button" class="eco-ls-go">Continue &rarr;</button><a class="eco-ls-go" hidden href="community-assembly.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.eco-ls'),p=s&&s.querySelectorAll('.eco-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.eco-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('ecology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="lesson:alpha-beta-gamma-diversity">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="eco-page-data">{"topic":"alpha-beta-gamma-diversity","unit":"community-diversity","free":false,"prereq":[{"id":"alpha-beta-gamma-diversity-pre-1","type":"single","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","q":"What is species richness?","options":["The number of species","The number of individuals","The share of the most common species"],"correct":0,"why":{"correct":"It is the simplest measure of diversity.","options":["","",""]},"reviewHref":"../notes/species-richness-rarefaction.html","reviewTitle":"Species richness and rarefaction"},{"id":"alpha-beta-gamma-diversity-pre-2","type":"single","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","q":"What is species composition?","options":["Which species are there","How many species are there","How even the shares are"],"correct":0,"why":{"correct":"Two sites can have equal richness and different composition.","options":["","",""]},"reviewHref":"../notes/community-structure.html","reviewTitle":"What a community is"}],"check":[{"id":"eco-alpha-beta-gamma-diversity-1","type":"single","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"1","level":"recall","diff":1,"q":"What does beta diversity describe?","options":["The number of species in the whole region","The number of species at a typical site","How evenly individuals are shared at one site","How much the species differ among sites"],"correct":3,"why":{"correct":"Alpha is within a site, beta is between sites, gamma is the whole.","options":["That is gamma diversity.","That is alpha diversity.","That is evenness.","Right: it links the diversity of a site to that of the region."]}},{"id":"eco-alpha-beta-gamma-diversity-3","type":"numeric","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"2","level":"apply","diff":2,"stimulus":"alpha-beta-gamma-diversity-s1","q":"What is the beta diversity of the hills, as gamma divided by average alpha?","numeric":{"from":{"fn":"betaWhittaker","args":[9,{"fn":"mean","args":[[5,4,3,4]]}]},"prob":false,"tol":0.02,"mistakes":[{"value":4,"why":"You added up the lists to 16 and divided by 4. A species found in several ravines counts once in gamma."},{"from":{"fn":"sub","args":[9,4]},"why":"That is the difference, the additive version. The question asks for the ratio.","value":5}],"answer":2.25},"why":{"correct":"All ravines together have the species a to i, so gamma is 9. \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmi>β\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>9\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>2.25\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\beta = \\frac{9}{4} = 2.25\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"eco-alpha-beta-gamma-diversity-4","type":"numeric","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"2","level":"apply","diff":2,"stimulus":"alpha-beta-gamma-diversity-s1","q":"What is the Jaccard index of the ravines Birch and Otter?","numeric":{"from":{"fn":"jaccard","args":[3,5,4]},"prob":false,"tol":0.006,"mistakes":[{"from":{"fn":"div","args":[3,9]},"why":"You divided by 5 + 4 = 9, which counts the shared species twice.","value":0.333333333333},{"from":{"fn":"sorensen","args":[3,5,4]},"why":"That is the Sørensen index, \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>3\u003c/mn>\u003c/mrow>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{2 \\times 3}{5 + 4}\u003c/annotation>\u003c/semantics>\u003c/math>.","value":0.666666666667}],"answer":0.5},"why":{"correct":"Shared: a, b and c. Found in either: a, b, c, d, e and f. So \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmi>J\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>3\u003c/mn>\u003cmn>6\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.50\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">J = \\frac{3}{6} = 0.50\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"eco-alpha-beta-gamma-diversity-9","type":"numeric","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"2","level":"apply","diff":1,"stimulus":"alpha-beta-gamma-diversity-s3","q":"What was beta diversity (gamma over alpha) in 1950?","numeric":{"from":{"fn":"betaWhittaker","args":[200,40]},"prob":false,"tol":0.05,"mistakes":[{"from":{"fn":"sub","args":[200,40]},"why":"That is the difference. Divide instead.","value":160}],"answer":5},"why":{"correct":"\u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>200\u003c/mn>\u003cmn>40\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{200}{40} = 5\u003c/annotation>\u003c/semantics>\u003c/math>. The city was as varied as five gardens that share no species."}},{"id":"eco-alpha-beta-gamma-diversity-10","type":"numeric","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"3","level":"apply","diff":2,"stimulus":"alpha-beta-gamma-diversity-s3","q":"By what percent did beta diversity fall from 1950 to 2020?","numeric":{"from":{"fn":"pct","args":[{"fn":"sub","args":[5,2.5]},5]},"prob":false,"unit":"%","askUnit":false,"tol":0.6,"mistakes":[{"value":40,"why":"That is the fall in the number of species in all gardens, from 200 to 120."}],"answer":50},"why":{"correct":"In 2020 it is \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>120\u003c/mn>\u003cmn>48\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>2.5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{120}{48} = 2.5\u003c/annotation>\u003c/semantics>\u003c/math>. The fall is \u003cmath class=\"eco-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>2.5\u003c/mn>\u003c/mrow>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>50\u003c/mn>\u003cmo>%\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{5 - 2.5}{5} = 50\\%\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"eco-alpha-beta-gamma-diversity-11","type":"single","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"3","level":"analyze","diff":2,"stimulus":"alpha-beta-gamma-diversity-s3","q":"What happened to the gardens?","options":["Each garden lost species, and so the city did too","Each garden gained species, and so the city did too","Gardens gained widespread species and lost special ones, so they became alike","Nothing changed on the whole, since gains and losses balance"],"correct":2,"why":{"correct":"A person who watches a single garden would report good news.","options":["The average garden gained eight species.","The city as a whole lost 80 species.","Right: local lists grow while the regional list shrinks.","Beta diversity was cut in half."]}},{"id":"eco-alpha-beta-gamma-diversity-15","type":"single","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"5","level":"analyze","diff":2,"q":"A region has an average alpha of 30 and a beta (ratio) of 4. A new trade road carries the same 10 weeds to each site, and no species is lost. None of the weeds lived in the region before. What happens to beta?","options":["It falls, since each site gains the same species","It rises, since the region has more species","It stays at 4, since no species is lost","It rises to 14, since 10 species are added"],"correct":0,"why":{"correct":"Sites become more alike even without a single loss.","options":["Right: gamma goes from 120 to 130 and alpha from 30 to 40, so beta drops from 4 to 3.25.","Gamma rises by 10, but alpha does so too, and that is a much larger change for alpha.","Beta depends on alpha as well as on gamma.","Beta is a ratio. You cannot add species to it."]}},{"id":"eco-alpha-beta-gamma-diversity-17","type":"specific","unit":"community-diversity","topic":"alpha-beta-gamma-diversity","practice":"1","level":"apply","diff":2,"q":"Complete the statement about a study of forest insects.","specific":{"frame":"In 2007, Vojtech Novotny and colleagues compared plant-eating insects across 75,000 km² of lowland rainforest in Papua New Guinea. Most of about 500 species were found over wide areas. So beta diversity was ___, and the number of species in the whole region is ___ than you would guess by adding up the sites, since the lists ___.","slots":{"a":{"label":"Beta diversity","options":["low","high"],"correct":0,"why":{"1":"High beta would mean that distant sites have different species."}},"b":{"label":"Regional total","options":["much smaller","much larger"],"correct":0,"why":{"1":"Shared species are counted once in the total."}},"c":{"label":"Reason","options":["overlap","differ"],"correct":0,"why":{"1":"They have many species in common."}}},"model":"Beta diversity was low, and the number of species in the whole region is much smaller than you would guess, since the lists overlap."},"why":{"correct":"High local richness does not mean that each site has its own species."}}],"stimuli":{"alpha-beta-gamma-diversity-s1":{"kind":"quantitative","title":"Ferns in four ravines","html":"\u003cdiv class=\"eco-stim-text\">Botanists list the ferns of four ravines in one range of hills. Letters stand for species.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Ferns by ravine (invented data for practice)\">\u003ctable class=\"eco-data\">\u003ccaption>Ferns by ravine (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Ravine\u003c/th>\u003cth scope=\"col\">Ferns found\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Birch\u003c/th>\u003ctd>a, b, c, d, e\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Otter\u003c/th>\u003ctd>a, b, c, f\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Stone\u003c/th>\u003ctd>a, g, h\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Mill\u003c/th>\u003ctd>a, b, d, i\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"eco-small eco-stim-src\">Data made up for practice.\u003c/p>"},"alpha-beta-gamma-diversity-s3":{"kind":"quantitative","title":"Gardens then and now","html":"\u003cdiv class=\"eco-stim-text\">The wild plants of 60 gardens spread over a large city were listed in 1950 and again in 2020.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Wild plants in city gardens (invented data for practice)\">\u003ctable class=\"eco-data\">\u003ccaption>Wild plants in city gardens (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Year\u003c/th>\u003cth scope=\"col\">Average species per garden\u003c/th>\u003cth scope=\"col\">Species in all gardens\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1950\u003c/th>\u003ctd>40\u003c/td>\u003ctd>200\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2020\u003c/th>\u003ctd>48\u003c/td>\u003ctd>120\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"eco-small eco-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-expr.js" defer></script>
+<script src="../assets/eco-math.js" defer></script>
+<script src="../assets/eco-calc.js" defer></script>
+<script src="../assets/eco-grade.js" defer></script>
+<script src="../assets/eco-questions.js" defer></script>
+<script src="../assets/eco-lesson.js" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+</body>
+</html>

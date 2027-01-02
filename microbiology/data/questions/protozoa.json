@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "protozoa-s1": {
+   "kind": "quantitative",
+   "title": "A stream and a small water plant",
+   "text": "A town draws drinking water from a stream below pasture land. The plant filters the water and then adds chlorine. The laboratory counts protozoan cysts in 10 L samples taken on the same morning.",
+   "invented": true,
+   "table": {
+    "caption": "Cyst counts (invented data for practice)",
+    "cols": [
+     "Sampling point",
+     "Cysts per 10 L"
+    ],
+    "rows": [
+     [
+      "Stream, above the pasture",
+      "4"
+     ],
+     [
+      "Stream, at the plant intake",
+      "250"
+     ],
+     [
+      "After filtration",
+      "5"
+     ],
+     [
+      "After chlorination",
+      "5"
+     ]
+    ]
+   }
+  },
+  "protozoa-s2": {
+   "kind": "quantitative",
+   "title": "Four patients at a clinic",
+   "text": "Four people come to a clinic with diarrhea after a camping trip. A laboratory examines a stool sample from each.",
+   "invented": true,
+   "table": {
+    "caption": "Stool findings (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What the microscope shows",
+     "Days of illness so far"
+    ],
+    "rows": [
+     [
+      "A",
+      "pear-shaped cells with flagella, moving",
+      "6"
+     ],
+     [
+      "B",
+      "oval cysts with thick walls, not moving",
+      "9"
+     ],
+     [
+      "C",
+      "large cells crawling with blunt bulges, red blood cells inside them",
+      "5"
+     ],
+     [
+      "D",
+      "no protozoa; rod-shaped bacteria only",
+      "2"
+     ]
+    ]
+   }
+  },
+  "protozoa-s3": {
+   "kind": "quantitative",
+   "title": "A blood film",
+   "text": "A traveler returns with fever and chills. A drop of blood is spread, stained and examined. The laboratory counts how many of the red blood cells carry a parasite inside them, and the patient has 5.0 × 10<sup>6</sup> red blood cells in each microliter of blood.",
+   "invented": true,
+   "table": {
+    "caption": "Parasite counts on a stained film (invented data for practice)",
+    "cols": [
+     "Day",
+     "Red cells counted",
+     "Red cells with a parasite"
+    ],
+    "rows": [
+     [
+      "1",
+      "2,000",
+      "24"
+     ],
+     [
+      "2",
+      "2,000",
+      "66"
+     ],
+     [
+      "3, on treatment",
+      "2,000",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-protozoa-1",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the cysts arriving at the intake does the filter remove?",
+   "stimulus": "protozoa-s1",
+   "why": {
+    "correct": "The filter takes 250 down to 5, so it removes 245 of 250 cysts: $\\frac{245}{250} \\times 100 = 98\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        250,
+        5
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        250
+       ]
+      },
+      "why": "That is the share that got through. The question asks for the share removed, which is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-2",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many cysts are left in each liter of water leaving the plant?",
+   "stimulus": "protozoa-s1",
+   "why": {
+    "correct": "Five cysts in a 10 L sample is $\\frac{5}{10} = 0.5$ cysts per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "cysts/L",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the count in the whole 10 L sample. Divide by the volume to get a count per liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-3",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chlorination changed the count by nothing at all. What is the most reasonable reading of that result?",
+   "stimulus": "protozoa-s1",
+   "options": [
+    "The cyst wall stands up to a drinking water dose of chlorine",
+    "The laboratory counted the same sample twice by mistake",
+    "Chlorine killed the cysts, and a dead cyst is no longer counted by the laboratory",
+    "The chlorine was added at the wrong point, after the sample had been taken"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The count is a count of particles. Chlorine killing bacteria does not show up as a drop in the number of cyst walls.",
+    "options": [
+     "Right: several waterborne protozoa form cysts that shrug off ordinary chlorination, which is why filtration carries the load.",
+     "A repeat would also match the filtration figure, which it does. Nothing points to a mix-up.",
+     "A count under the microscope picks up cysts whether or not they can still infect anyone.",
+     "The sample was taken after chlorination, which is what the row is labeled."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-4",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The count at the intake is far higher than the count above the pasture. What does that comparison point to?",
+   "stimulus": "protozoa-s1",
+   "options": [
+    "The stream makes cysts on its own as it flows",
+    "Something along that stretch is adding cysts to the water",
+    "The laboratory method needs water that has already been filtered, so the intake figure is unreliable",
+    "Cysts multiply in cold stream water during the night"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where a count jumps between two sampling points, look for what enters the water in between.",
+    "options": [
+     "A stream is water. Cysts come from an animal or a person that shed them.",
+     "Right: the rise happens between the two sampling points, so the source lies between them.",
+     "Both samples were handled in the same way, and the method found cysts in each of them.",
+     "A cyst neither feeds nor divides. Only the feeding stage multiplies, and that happens in a host."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-5",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which patient's sample shows the feeding stage of an amoeba?",
+   "stimulus": "protozoa-s2",
+   "options": [
+    "Patient A",
+    "Patient B",
+    "Patient C",
+    "Patient D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An amoeba that has engulfed red blood cells is also telling you that it has damaged the gut lining.",
+    "options": [
+     "Those cells swim with flagella. Crawling on bulges of cytoplasm is what marks an amoeba.",
+     "Cysts are the resting stage, and they do not crawl or feed.",
+     "Right: crawling on blunt bulges of cytoplasm is movement on pseudopods, and this cell is feeding.",
+     "This sample held no protozoa of any kind."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-6",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient B has been ill longest and passes only cysts. Why does that make this patient a particular concern for the rest of the camp?",
+   "stimulus": "protozoa-s2",
+   "options": [
+    "Cysts cause worse symptoms than the feeding stage does",
+    "A person passing cysts is no longer carrying any feeding cells",
+    "Washing hands removes feeding cells from the skin but leaves cysts behind on it",
+    "Cysts survive outside the body and reach other people through water or hands"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The stage that makes a person ill and the stage that spreads the infection are usually not the same stage.",
+    "options": [
+     "Symptoms come from the feeding stage in the gut, not from the resting stage being passed.",
+     "Feeding cells are usually still present in the gut while cysts are being formed and passed.",
+     "Washing removes both stages, and it is the usual way to break the chain.",
+     "Right: the resting stage is built to last outside a host, which is exactly what spreads it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-7",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patient D has watery diarrhea and no protozoa in the sample. Which conclusion is sound?",
+   "stimulus": "protozoa-s2",
+   "options": [
+    "Another cause is possible, and one negative sample does not rule out a protozoan",
+    "A protozoan has been ruled out, since the sample was examined properly",
+    "The rod-shaped bacteria seen in the sample are the cause of the illness",
+    "The illness has lasted too few days for a microbe of any kind to be found in a sample"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Protozoa are shed in waves. Three samples on three days are a common request for exactly this reason.",
+    "options": [
+     "Right: shedding comes and goes, so a single sample is weak evidence either way.",
+     "Shedding is irregular. Laboratories usually ask for samples on separate days for that reason.",
+     "Rod-shaped bacteria live in every healthy gut. Seeing them says nothing.",
+     "Two days is long enough for most causes of diarrhea to show up."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-8",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the parasitemia on day 1, as a percentage?",
+   "stimulus": "protozoa-s3",
+   "why": {
+    "correct": "$\\frac{24}{2000} \\times 100 = 1.2\\%$ of the red cells carry a parasite."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the raw count of infected cells. A percentage compares it with the 2,000 cells counted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-9",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of infected red cells in a microliter of blood on day 1, then give the number.",
+   "stimulus": "protozoa-s3",
+   "why": {
+    "correct": "The share infected is $\\frac{24}{2000} = 0.012$, and $0.012 \\times 5.0 \\times 10^6 = 6.0 \\times 10^4$ infected cells in each microliter."
+   },
+   "setup": {
+    "answer": "24 / 2000 * 5.0e6",
+    "mistakes": [
+     {
+      "expr": "24 * 5.0e6",
+      "why": "That treats every counted cell as a microliter of blood. Turn the count into a fraction of the 2,000 cells first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         24,
+         2000
+        ]
+       },
+       5000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-protozoa-10",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor did the parasitemia rise between day 1 and day 2?",
+   "stimulus": "protozoa-s3",
+   "why": {
+    "correct": "The counts are out of the same 2,000 cells, so the factor is $\\frac{66}{24} = 2.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      66,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        66,
+        24
+       ]
+      },
+      "why": "That is the rise in the number of cells counted. A factor is a ratio, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-11",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three days of counts, taken together, tell the team treating this patient?",
+   "stimulus": "protozoa-s3",
+   "options": [
+    "The parasites were cleared from the blood within a day of the first count",
+    "The infection grew before treatment and is falling once treatment began",
+    "A different number of red cells was counted each day, so the three days do not line up",
+    "The patient is no longer infected and can stop treatment on day 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Repeating the same count on the same number of cells is what turns a snapshot into a trend.",
+    "options": [
+     "The count rose on day 2, and on day 3 it was still above zero.",
+     "Right: a rise from 24 to 66 and then a fall to 8 is the pattern in the counts.",
+     "Each day the count was out of 2,000 red cells, which is what makes the days comparable.",
+     "Parasites were still present on day 3, and stopping early is how an infection returns."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-12",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which description fits a protozoan?",
+   "options": [
+    "A many-celled animal that lives in the gut of a host",
+    "A single cell with no nucleus that feeds on dissolved material",
+    "A single eukaryotic cell that takes in organic food",
+    "A single cell that builds its food from light energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Protozoa are grouped by how they live rather than by one branch of the family tree.",
+    "options": [
+     "That describes a different group of parasites, not a protozoan.",
+     "A protozoan is a eukaryote, so it does have a nucleus.",
+     "Right: one cell, a nucleus, and food taken in rather than made.",
+     "That describes a different group of microbes, which this chapter meets later."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-13",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An amoeba is placed in a drop of pond water with bacteria in it. What do you expect to see over the next few minutes?",
+   "options": [
+    "The cell spins in place, driven by a flagellum at one end",
+    "The cell stays where it is and takes up dissolved material through its surface instead",
+    "The cell swims in a straight line, beating rows of short hairs",
+    "The cell pushes out bulges, crawls forward and surrounds bacteria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same pseudopod does the moving and the feeding.",
+    "options": [
+     "An amoeba has no flagellum. It changes shape to move.",
+     "Amoebae do take up dissolved material, but they also crawl and engulf particles.",
+     "Rows of short beating hairs belong to a different group of protozoa.",
+     "Right: those bulges are pseudopods, used both to crawl and to engulf food."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-14",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a protozoan that spreads through drinking water need a cyst stage, while one that spreads directly from host to host in body fluids does not?",
+   "options": [
+    "Water offers no food and no shelter during the journey between hosts",
+    "Water is colder than a host, and a cyst wall keeps the cell warm",
+    "Cysts swim better than feeding cells do, so they travel further downstream",
+    "Feeding cells are larger, so a filter at the water plant would catch them anyway"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A stage in the life cycle usually matches a gap the microbe has to cross.",
+    "options": [
+     "Right: the cyst wall is what gets the microbe across that gap alive.",
+     "A cyst does not keep anything warm. It protects against drying and chemicals.",
+     "A cyst does not swim at all. It drifts.",
+     "The route through water, not the filter at the end of it, is what the cyst stage answers."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-15",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A protozoan is found in a patient's gut. Which findings would support the idea that this species spreads by the fecal-oral route? Select all that apply.",
+   "options": [
+    "Cysts are passed in the stool of infected people",
+    "The parasite grows well at 25 °C in the laboratory",
+    "Outbreaks follow drinking water that has been contaminated with sewage",
+    "Patients have fever as well as diarrhea"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Evidence for a route means evidence about how the microbe leaves one host and reaches the next.",
+    "options": [
+     "Right: that is the stage leaving the body, and it leaves by that route.",
+     "Growth in a laboratory flask says nothing about how it gets from person to person.",
+     "Right: that is the route itself, traced from one end to the other.",
+     "Fever is common to many infections and points at no particular route."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-16",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A camper filters stream water through a filter rated to hold back particles larger than 1 micrometer, and drinks it without boiling. A cyst is about 10 micrometers across. What has this done to the risk?",
+   "options": [
+    "Nothing, because cysts pass through any portable filter",
+    "It removes cysts, though viruses are far smaller and may still get through",
+    "It removes cysts and everything else, so the water is sterile",
+    "It makes the water less safe, since filtering concentrates the parasites in it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Match the pore size to the size of what you are trying to stop.",
+    "options": [
+     "A 1 micrometer rating is well below the size of these cysts.",
+     "Right: a 1 micrometer pore stops a 10 micrometer cyst, but it is no barrier to something a hundred times smaller.",
+     "A filter rated at 1 micrometer lets much smaller particles through.",
+     "The parasites stay on the filter. What passes through has fewer of them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-17",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has a protozoan infection of the gut. Complete the account.",
+   "why": {
+    "correct": "Name the feeding stage, then the surviving stage, then what water treatment does to it."
+   },
+   "specific": {
+    "frame": "The stage multiplying in the gut and causing symptoms is the ___. The stage passed in the stool and able to survive in water is the ___. Chlorination of drinking water is ___ against that stage.",
+    "slots": {
+     "a": {
+      "label": "Active stage",
+      "options": [
+       "trophozoite",
+       "cyst",
+       "spore"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cyst neither feeds nor multiplies.",
+       "2": "Spores are a fungal and bacterial stage, not the feeding form here."
+      }
+     },
+     "b": {
+      "label": "Surviving stage",
+      "options": [
+       "cyst",
+       "trophozoite",
+       "bud"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The feeding stage dies quickly outside the body.",
+       "2": "Budding belongs to yeasts."
+      }
+     },
+     "c": {
+      "label": "Chlorine",
+      "options": [
+       "often not enough on its own",
+       "reliable at ordinary doses",
+       "harmful to the patient"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Several waterborne cysts stand up to the doses used for drinking water.",
+       "2": "The question is about treating water, not treating people."
+      }
+     }
+    },
+    "model": "The stage multiplying in the gut is the trophozoite. The stage passed in the stool is the cyst. Chlorination is often not enough on its own against that stage."
+   }
+  },
+  {
+   "id": "mbi-protozoa-18",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about apicomplexans follow from the fact that they live inside the cells or tissues of other organisms? Select all that apply.",
+   "options": [
+    "They have the largest cells of any protozoan group",
+    "A patient's own cells can be where the parasite grows, which limits what a drug can safely attack",
+    "They swim quickly between hosts using a crown of flagella",
+    "They can be grown on a plate of ordinary nutrient medium like most bacteria"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Living inside a host cell shapes both the diagnosis, which looks inside cells, and the treatment, which has to get there.",
+    "options": [
+     "Size is not what this group is defined by, and many of its members are small.",
+     "Right: a target inside a human cell is harder to reach without harming the patient.",
+     "Members of this group have no such crown, and the journey between hosts is made another way.",
+     "A parasite that lives inside cells usually needs host cells to grow in."
+    ]
+   }
+  },
+  {
+   "id": "mbi-protozoa-19",
+   "unit": "eukaryotic-microbes",
+   "topic": "protozoa",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A laboratory report says a patient has a parasitemia of 3%. What does that mean?",
+   "options": [
+    "Three of every hundred red blood cells carry a parasite",
+    "Three percent of the patient's blood volume is parasites",
+    "The parasite count has risen by three percent since the last film",
+    "Three percent of the parasites in the blood are still alive"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Because it is a share of a counted number of cells, two films are comparable even when the laboratory counts different volumes.",
+    "options": [
+     "Right: parasitemia is the share of red cells that are infected.",
+     "The measure counts cells, not volume.",
+     "It is a level, not a change between two films.",
+     "The count makes no claim about which parasites are alive."
+    ]
+   }
+  }
+ ]
+}

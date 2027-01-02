@@ -1,0 +1,226 @@
+{
+ "id": "frq-animal-behavior-digger-bee-nest",
+ "type": "problem",
+ "points": 10,
+ "title": "A bee that shares a tunnel",
+ "units": [
+  "animal-behavior"
+ ],
+ "topics": [
+  "innate-learned-behavior",
+  "foraging-mating-behavior",
+  "altruism-social-behavior"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two sisters and one tunnel",
+  "text": "In a ground-nesting bee, a female can dig a nest of her own or join a sister and guard the entrance. Guards lay no eggs. In this species males and females are both diploid, unlike in real bees, so that full sisters have r = 0.5. A flower patch lies 300 m away. For each trip the bees bring home a load of pollen.",
+  "table": {
+   "caption": "What each choice brings in one season (invented data for practice)",
+   "cols": [
+    "Choice",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Nest alone",
+     "0.9 surviving young"
+    ],
+    [
+     "Sister nests without a guard",
+     "1.6 surviving young"
+    ],
+    [
+     "Sister nests with a guard",
+     "3.8 surviving young"
+    ],
+    [
+     "Clover trip",
+     "30 J of pollen in 6 min"
+    ],
+    [
+     "Thistle trip",
+     "64 J of pollen in 16 min"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does a clover trip bring per minute, and what does a thistle trip bring? Which one does optimal foraging predict?",
+   "rubric": [
+    {
+     "point": "5 J/min for clover and 4 J/min for thistle.",
+     "accept": [
+      "30/6 = 5",
+      "64/16 = 4"
+     ]
+    },
+    {
+     "point": "Clover, because it brings more energy per minute, although a thistle load is larger.",
+     "accept": [
+      "clover"
+     ]
+    }
+   ],
+   "sample": "Clover: $\\frac{30}{6} = 5$ J per minute. Thistle: $\\frac{64}{16} = 4$ J per minute. The model predicts clover. The larger load of the thistle does not make up for the longer trip.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       30,
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         64,
+         16
+        ]
+       },
+       "why": "That is the thistle trip. Enter the clover trip."
+      },
+      {
+       "value": 30,
+       "why": "That is the energy per trip. Divide by the minutes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "In meadows where crab spiders hide in the clover, many bees go to thistles instead. Explain how this fits the model.",
+   "rubric": [
+    {
+     "point": "The danger of being caught is a cost. It can outweigh the extra 1 J per minute.",
+     "accept": [
+      "predation risk is a cost",
+      "trade-off"
+     ]
+    }
+   ],
+   "sample": "Danger is a cost of foraging too. If spiders catch bees on clover, 1 J more per minute may not be worth the risk."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "A bee that guards for her full sister gives up her own nest. Find B and C, and use Hamilton’s rule to decide whether guarding can spread. Show your work. Enter rB in the box.",
+   "rubric": [
+    {
+     "point": "B = 3.8 − 1.6 = 2.2 and C = 0.9.",
+     "accept": [
+      "2.2 and 0.9"
+     ]
+    },
+    {
+     "point": "rB = 0.5 × 2.2 = 1.1.",
+     "accept": [
+      "1.1"
+     ]
+    },
+    {
+     "point": "1.1 is greater than 0.9, so guarding can spread.",
+     "accept": [
+      "rB > C"
+     ]
+    }
+   ],
+   "sample": "B counts the extra young: $3.8 - 1.6 = 2.2$. C is 0.9. With $r = 0.5$, $rB = 0.5 \\times 2.2 = 1.1$. This is more than 0.9, so alleles for guarding can spread.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.5,
+       {
+        "fn": "sub",
+        "args": [
+         3.8,
+         1.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.5,
+         3.8
+        ]
+       },
+       "why": "B is just the extra young. Subtract the 1.6 that live without a guard."
+      },
+      {
+       "value": 2.2,
+       "why": "That is B. Multiply by r."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In dry years most lone females fail, and a lone nest brings 0.3 young. Would you expect more or fewer guards? Would a guard for a half-sister pay in such a year? (Use the same B.)",
+   "rubric": [
+    {
+     "point": "More, because C is smaller.",
+     "accept": [
+      "cost falls"
+     ]
+    },
+    {
+     "point": "Yes: 0.25 × 2.2 = 0.55, which is more than 0.3.",
+     "accept": [
+      "0.55 > 0.3"
+     ]
+    }
+   ],
+   "sample": "More guards, because the cost C falls to 0.3. For a half-sister $rB = 0.25 \\times 2.2 = 0.55$, which is still more than 0.3, so it would pay."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Guards attack every beetle model at the entrance, even on their first day and even if they were raised alone. Is this behavior innate or learned? Name one further test that could show that learning plays a part too.",
+   "rubric": [
+    {
+     "point": "Innate: it appears without practice or a model.",
+     "accept": [
+      "no model or practice"
+     ]
+    },
+    {
+     "point": "For example: present a harmless model again and again and see whether the attacks fade (habituation), then show a new one.",
+     "accept": [
+      "a test that compares the same guards before and after experience"
+     ]
+    }
+   ],
+   "sample": "It is innate, since it appears in guards that had neither practice nor a model. To look for learning, show the same harmless model many times. If the attacks fade but a new model is attacked at once, the guards have habituated."
+  }
+ ]
+}

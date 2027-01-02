@@ -1,0 +1,65 @@
+<p>Tape on the skin can cause a red, itchy patch. Ninety people wear a strip of the old tape on one arm and a strip of a new tape on the other, with a coin toss for the arm. After two days, 31 react to the old tape and 20 to the new one (invented data). Is the new tape kinder to the skin?</p>
+
+<h2>Why the usual test is wrong</h2>
+<p>You might compare 31 of 90 with 20 of 90. But these are not two groups of 90. They are the same 90 people, and someone with sensitive skin is likely to react to both. The answers come in pairs. This is the yes or no version of the problem that the paired t-test solves for measurements.</p>
+<p>So put <i>people</i> into the table, not answers:</p>
+<table class="compare">
+<thead><tr><th></th><th>Old tape: reaction</th><th>Old tape: none</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>New tape: reaction</th><td>14</td><td>6</td><td>20</td></tr>
+<tr><th>New tape: none</th><td>17</td><td>53</td><td>70</td></tr>
+<tr><th>Total</th><td>31</td><td>59</td><td>90</td></tr>
+</tbody>
+</table>
+<p>Check: the table adds up to 90 people. If yours adds up to 180, you have counted answers.</p>
+
+<h2>Only the disagreements count</h2>
+<p>The 14 people who react to both tapes and the 53 who react to neither are <b>concordant pairs</b>. They treat the tapes alike. The others are <b>discordant pairs</b>: 17 react to the old tape only, and 6 to the new tape only.</p>
+<figure id="fig-tapes" data-fig="mcnemar-two-tapes"><figcaption>The question comes down to two cells: 17 against 6.</figcaption></figure>
+<p>If the tapes were equally irritating, each discordant person would be like a coin toss: old or new, 50 to 50. We would expect the 23 discordant people to split about evenly, 11.5 and 11.5. <b>McNemar's test</b> is a goodness-of-fit test of that even split. Call the two discordant counts <i>b</i> and <i>c</i>. The formula becomes very short:</p>
+<p>$$\chi^2 = \frac{(b - c)^2}{b + c} \qquad \text{df} = 1$$</p>
+<div class="worked">
+<p><b>Worked problem: two tapes.</b> Test at α = 0.05 whether the tapes differ.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the proportion of people who react is the same for both tapes. <i>H</i><sub>A</sub>: it differs.</p>
+<p><b>2. Conditions.</b> The pairs are independent of each other: 90 different people. There are 23 discordant pairs.</p>
+<p><b>3. Statistic.</b> $\frac{(17 - 6)^2}{17 + 6} = \frac{121}{23} = 5.26$.</p>
+<p><b>4. Decision.</b> The critical value is 3.841, and p = 0.022. Reject.</p>
+<p><b>5. Exact check.</b> With 23 tosses of a fair coin, 6 or fewer of one side has a chance of 0.0173. Doubled: p = 0.035. The same decision.</p>
+<p><b>6. Size.</b> 34% react to the old tape and 22% to the new one. The difference is $\frac{17 - 6}{90} = 12$ percentage points, with a 95% interval from 2 to 22.</p>
+<p><b>7. Conclusion.</b> The new tape causes fewer reactions. A coin toss chose the arm, so the tape is a fair explanation. Two days say nothing about wearing it for weeks.</p>
+</div>
+<p>The interval in step 6 uses the standard error $\frac{1}{n}\sqrt{b + c - \frac{(b - c)^2}{n}}$, where <i>n</i> is the number of pairs. Most people leave this to software.</p>
+<p>What would the wrong test have said? An ordinary chi-square of 31 and 59 against 20 and 70 gives 3.31 and p = 0.069. Ignoring the pairs would have hidden the difference here.</p>
+
+<h2>Exact, corrected or plain?</h2>
+<p>Three versions are in use, and software differs in which one it prints.</p>
+<table class="compare">
+<thead><tr><th>Version</th><th>Formula</th><th>Tapes</th></tr></thead>
+<tbody>
+<tr><th>Plain</th><td>$\frac{(b - c)^2}{b + c}$</td><td>p = 0.022</td></tr>
+<tr><th>With continuity correction</th><td>$\frac{(|b - c| - 1)^2}{b + c}$</td><td>p = 0.037</td></tr>
+<tr><th>Exact</th><td>binomial test with p = 0.5 on <i>b</i> + <i>c</i> pairs</td><td>p = 0.035</td></tr>
+</tbody>
+</table>
+<p>With fewer than about 25 discordant pairs, use the exact version. Note that the rule looks at the discordant pairs, not at all pairs. The exact version is the sign test applied to yes or no pairs.</p>
+
+<h2>Matched cases and controls</h2>
+<p>In a matched case-control study, each case has a partner of the same age and sex, for example, without the disease. The pairs are analyzed in the same way. The <b>matched-pairs odds ratio</b> is $\frac{b}{c}$, not the cross product.</p>
+<div class="worked">
+<p><b>Worked problem: horses with colic.</b> Each of 120 horses with colic is matched to a healthy horse from the same stable. The question is whether the hay was changed in the week before. In 26 pairs just the horse with colic had new hay, in 11 pairs just the healthy horse, in 30 pairs both, and in 53 neither.</p>
+<p><b>1. Discordant pairs.</b> <i>b</i> = 26 and <i>c</i> = 11.</p>
+<p><b>2. Test.</b> $\chi^2 = \frac{15^2}{37} = 6.08$, and p = 0.014. Reject.</p>
+<p><b>3. Odds ratio.</b> $\frac{26}{11} = 2.4$. With a standard error of the log of $\sqrt{\frac{1}{26} + \frac{1}{11}} = 0.36$, the 95% interval runs from 1.2 to 4.8.</p>
+<p><b>4. Conclusion.</b> A change of hay is associated with about 2.4 times the odds of colic. Matching by stable takes care of differences between stables. Differences between horses in one stable remain.</p>
+</div>
+
+<h2>What if there are more than two?</h2>
+<p>For three or more conditions with yes or no answers from the same people, Cochran's Q test extends the idea. For answers in more than two categories there are versions of McNemar's test, often called Bowker's or Stuart-Maxwell. You will rarely need them by hand.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting answers instead of pairs.</b> The grand total has to be the number of pairs.</li>
+<li><b>Using the wrong cells.</b> Compare "yes, no" with "no, yes". Do not compare "yes, yes" with "no, no".</li>
+<li><b>Reading a large p-value as agreement.</b> The two answers can disagree often and still split evenly. Agreement needs its own measure.</li>
+<li><b>Trusting before and after without a control group.</b> Things change on their own.</li>
+</ul>

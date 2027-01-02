@@ -1,0 +1,57 @@
+<p>Honeybees in one region take 38 minutes for a mean foraging trip. In a new orchard, 64 timed trips have a mean of 41.3 minutes. The standard deviation is known to be 12 minutes (invented numbers). One student runs a test. Another builds a confidence interval. Will they agree?</p>
+
+<h2>Two routes from the same numbers</h2>
+<div class="worked">
+<p><b>Worked problem: test and interval side by side.</b> Test at α = 0.05 whether the orchard mean differs from 38 minutes, and find the 95% confidence interval.</p>
+<p><b>1. Standard error, for both.</b> $\frac{12}{\sqrt{64}} = 1.5$ minutes.</p>
+<p><b>2. Test.</b> $z = \frac{41.3 - 38}{1.5} = 2.20$, and the two-sided p-value is 0.028. Reject 38.</p>
+<p><b>3. Interval.</b> $41.3 \pm 1.96 \times 1.5$ gives 38.4 to 44.2 minutes. It leaves out 38.</p>
+<p><b>4. Compare.</b> They agree. The interval also says how much longer the trips are: between 0.4 and 6.2 minutes.</p>
+</div>
+<p>This is no accident. The test asks whether 38 and 41.3 are more than 1.96 standard errors apart. The interval reaches 1.96 standard errors to each side of 41.3. These are the same question.</p>
+
+<h2>The rule</h2>
+<p>A two-sided test at level α rejects a null value exactly when the matching confidence interval leaves it out. This is called the <b>duality of tests and intervals</b>. The two levels add up to 1:</p>
+<table class="compare">
+<thead><tr><th>Confidence interval</th><th>Matching two-sided test</th></tr></thead>
+<tbody>
+<tr><th>90%</th><td>α = 0.10</td></tr>
+<tr><th>95%</th><td>α = 0.05</td></tr>
+<tr><th>99%</th><td>α = 0.01</td></tr>
+</tbody>
+</table>
+<p>You can turn this around. Test 36, 37, 38 and so on, and keep each null value that is <i>not</i> rejected. The values that you keep form the confidence interval. Building an interval this way is called <b>inverting a test</b>.</p>
+<figure id="fig-curve" data-fig="tests-intervals-p-curve"><figcaption>The bee data. The null value 38 lies just outside the interval, so its p-value is just below 0.05.</figcaption></figure>
+<p>This gives a useful way to read an interval: it holds the values that fit the data reasonably well. Values near the middle fit best, and values near the ends fit less well.</p>
+
+<h2>Reading a test off an interval</h2>
+<p>Papers often print an interval and no p-value. Ask where the null value lies.</p>
+<div class="worked">
+<p><b>Worked problem: two risk ratios.</b> Trial 1 of a mouthwash finds a risk ratio of 0.88 for gum disease, with a 95% interval from 0.80 to 0.97. Trial 2 of another mouthwash finds 0.70, with an interval from 0.44 to 1.12. Which results are significant at 0.05, and what do they tell you?</p>
+<p><b>1. Null value.</b> For a ratio it is 1.</p>
+<p><b>2. Trial 1.</b> 1 lies outside, so p is below 0.05. The mouthwash seems to help, by somewhere between 3% and 20%.</p>
+<p><b>3. Trial 2.</b> 1 lies inside, so p is above 0.05. The data fit anything from less than half the risk to a slightly higher one.</p>
+<p><b>4. Compare.</b> Trial 2 does not show that its mouthwash fails. It shows that the trial was too small to tell.</p>
+</div>
+<p>That last step is where intervals earn their place. "Not significant" can mean "the effect is close to nothing" or "we have no idea". A narrow interval around the null value says the first. A wide one says the second.</p>
+
+<h2>One-sided tests</h2>
+<p>A one-sided test at 0.05 keeps all 5% in one tail. It matches a <b>one-sided confidence bound</b>, an interval with just one end. For the bees and "longer than 38", the lower 95% bound is $41.3 - 1.645 \times 1.5 = 38.8$ minutes. It lies above 38, so the one-sided test rejects 38. You can get the same bound from the lower end of an ordinary 90% interval, because that one leaves 5% on each side.</p>
+
+<h2>Where the match is not perfect</h2>
+<p>For a mean, test and interval use the same standard error, so they agree every time. For a proportion the usual formulas differ. The z-test puts the null value in the standard error, and the interval puts the sample proportion there. If the null value sits near the edge of the interval, one can say yes and the other no. That is rare, and it means that the evidence is on the border.</p>
+
+<h2>Do not compare two groups by overlap</h2>
+<p>Suppose that two separate groups have means of 10 and 13, each with a standard error of 1. Their 95% intervals are 8.0 to 12.0 and 11.0 to 15.0. They overlap. But the difference is 3, with a standard error of 1.41 and an interval from 0.2 to 5.8. That leaves out 0, so p is below 0.05 (it is 0.034).</p>
+<ul>
+<li>No overlap of the two 95% intervals: the difference is significant at 0.05.</li>
+<li>Some overlap: you cannot tell. Look at the interval for the difference.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Checking for 0 in the interval of a ratio.</b> Check for 1.</li>
+<li><b>Mixing levels.</b> A 95% interval does not answer a test at 0.01.</li>
+<li><b>Reading "contains the null value" as "no effect".</b> It contains other values too.</li>
+<li><b>Checking whether the sample mean lies inside.</b> It does by design. Check the null value.</li>
+</ul>

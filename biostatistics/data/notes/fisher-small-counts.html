@@ -1,0 +1,65 @@
+<p>Fifteen dogs with an ear infection are treated at a clinic. Eight, chosen at random, get new drops, and seven get the old ones. With the new drops 7 heal within a week, with the old ones 2 (invented data).</p>
+<table class="compare">
+<thead><tr><th>Drops</th><th>Healed</th><th>Not healed</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>New</th><td>7</td><td>1</td><td>8</td></tr>
+<tr><th>Old</th><td>2</td><td>5</td><td>7</td></tr>
+<tr><th>Total</th><td>9</td><td>6</td><td>15</td></tr>
+</tbody>
+</table>
+<p>That looks like a clear win. But the expected counts are 4.8, 3.2, 4.2 and 2.8, all below 5. The chi-square curve is an approximation for large counts, and here it can mislead.</p>
+
+<h2>Think of it as dealing cards</h2>
+<p>Suppose that the drops make no difference. Then 9 of these 15 dogs would have healed anyway. Write "healed" on 9 cards and "not healed" on 6, shuffle, and deal 8 cards to the group with new drops. How often do 7 or more of these 8 say "healed"?</p>
+<p>You know this situation: drawing without replacement, the hypergeometric distribution. The number of ways to deal <i>a</i> healed cards to the new drops is a product of two combinations, and you divide by all possible deals:</p>
+<p>$$P(a) = \frac{\binom{8}{a}\binom{7}{9 - a}}{\binom{15}{9}}$$</p>
+<p>The totals of the table, its <b>margins</b>, stay fixed. Once you know one cell, the totals give you the other three.</p>
+<div class="worked">
+<p><b>Worked problem: ear drops.</b> Find the two-sided p-value.</p>
+<p><b>1. All deals.</b> There are 5,005 ways to choose which 9 of the 15 dogs heal.</p>
+<p><b>2. The observed table.</b> 7 healed among the 8: $8 \times 21 = 168$ ways. $P = \frac{168}{5005} = 0.0336$.</p>
+<p><b>3. More extreme, same side.</b> 8 of 8: $1 \times 7 = 7$ ways, 0.0014.</p>
+<p><b>4. The other side.</b> Look for tables that are no more likely than the observed one. With 2 healed: $28 \times 1 = 28$ ways, 0.0056. With 3 healed: 392 ways, more likely than 168, so it does not count.</p>
+<p><b>5. Add.</b> $\frac{168 + 7 + 28}{5005} = \frac{203}{5005} = 0.041$.</p>
+<p><b>6. Conclusion.</b> At α = 0.05 reject. More dogs heal with the new drops than chance would explain. With 15 dogs, how <i>much</i> better they are is still very uncertain.</p>
+</div>
+<figure id="fig-dogs" data-fig="fisher-exact-dogs"><figcaption>Seven possible tables. The p-value is the sum of the red bars.</figcaption></figure>
+<p>This is <b>Fisher's exact test</b>. It works for any sample size. For large counts the numbers get huge, but that is work for a computer.</p>
+
+<h2>When are counts too small for chi-square?</h2>
+<p>The usual rule looks at <i>expected</i> counts:</p>
+<ul>
+<li>In a two-by-two table, all four should be at least 5.</li>
+<li>In a larger table, at most 20% may be below 5, and none below 1. This is often called Cochran's rule. Some classes ask for 5 in each cell of any table.</li>
+</ul>
+<p>To check quickly, multiply the smallest row total by the smallest column total and divide by the grand total. That is the smallest expected count.</p>
+<div class="worked">
+<p><b>Worked problem: which test?</b> Of 12 newts from a clean pond, 0 have a deformed leg. Of 11 newts from a pond near a road, 4 do. Which test fits, and what does it say?</p>
+<p><b>1. Smallest expected count.</b> $\frac{11 \times 4}{23} = 1.9$. Too small for chi-square.</p>
+<p><b>2. Fisher.</b> All 4 deformed newts are in the second group. The chance of that is $\frac{330}{8855} = 0.037$.</p>
+<p><b>3. Other side.</b> The opposite table, all 4 in the first group, has $\frac{495}{8855} = 0.056$. That is more likely than the observed table, so it is not added. The two-sided p is 0.037.</p>
+<p><b>4. Conclusion.</b> The evidence points to more deformed legs near the road, in these two ponds. One pond of each kind cannot show that the road is the reason.</p>
+</div>
+
+<h2>Two-sided, but how?</h2>
+<p>In the newt example you could also double the one-sided p-value and get 0.075. Both methods are in use. Most programs add up the tables that are no more likely than the observed one. For a one-sided test there is just one way. If a result hangs on this choice, say so.</p>
+
+<h2>Chi-square, corrected or exact?</h2>
+<table class="compare">
+<thead><tr><th>Method</th><th>p-value</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Chi-square, no correction</th><td>approximate</td><td>all expected counts at least 5</td></tr>
+<tr><th>Chi-square with Yates's correction</th><td>approximate, larger</td><td>an old stand-in for the exact test</td></tr>
+<tr><th>Fisher's exact test</th><td>exact, for fixed totals</td><td>small counts, and safe for any two-by-two table</td></tr>
+</tbody>
+</table>
+<p>Fisher's exact test has a cost. Few tables are possible in a small study, so the p-value moves in jumps, and the true Type I error rate is usually below the 5% you planned. The test is careful, and it can miss real effects. Some statisticians prefer other exact methods for this reason. A version for larger tables exists too, sometimes under the name Freeman-Halton.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Judging by the total.</b> 200 bats with 6 cases still give expected counts of 3.</li>
+<li><b>Judging by observed counts.</b> A 0 in a cell is no reason to avoid chi-square if the expected counts are large.</li>
+<li><b>Giving the probability of the observed table as the p-value.</b> Add the more extreme tables.</li>
+<li><b>Reading "exact" as "certain".</b> A small study stays a small study.</li>
+<li><b>Using it for paired data.</b> Pairs need their own test, two topics from here.</li>
+</ul>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>…ANOVA compares variances — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A gardener wants to keep slugs off the lettuce. She builds a strip of crushed eggshell, a strip of gravel and a strip of copper tape.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/anova-idea.html">
+<meta property="og:title" content="…ANOVA compares variances — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A gardener wants to keep slugs off the lettuce. She builds a strip of crushed eggshell, a strip of gravel and a strip of copper tape.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/anova-idea.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/anova-idea.html#reading",
+      "name": "Why ANOVA compares variances",
+      "url": "https://levlprep.com/biostatistics/notes/anova-idea.html",
+      "description": "A gardener wants to keep slugs off the lettuce. She builds a strip of crushed eggshell, a strip of gravel and a strip of copper tape.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "why anova compares variances explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Analysis of variance",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-one-way.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Why ANOVA compares variances: notes",
+          "item": "https://levlprep.com/biostatistics/notes/anova-idea.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="anova-idea" data-unit="anova-one-way">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-one-way.html">Analysis of variance</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Why ANOVA compares variances: notes</span></nav>
+<p class="issue">Chapter 12 <i></i> Topic 12.1</p>
+<h1 class="deck bk-title" id="r3Title">Why ANOVA <span>compares variances</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=anova-idea">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/anova-idea.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="anova-idea">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 12 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/categorical-tests.html"><span class="bk-toc-n">11</span>Counts and categories</a>
+    <a class="bk-toc-chap" href="../chapters/anova-one-way.html"><span class="bk-toc-chap-n">12</span><span><b>Analysis of variance</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="anova-one-way"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="anova-idea"><a href="#main" aria-current="page"><span class="bk-toc-n">12.1</span>Why ANOVA compares variances</a><div class="bk-toc-onpage"><p>On this page</p><a href="#why-not-run-several-t-tests">Why not run several t-tests?</a><a href="#means-are-judged-against-scatter">Means are judged against scatter</a><a href="#two-estimates-of-one-variance">Two estimates of one variance</a><a href="#what-makes-f-large">What makes F large?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="anova-table-f"><a href="anova-table-f.html"><span class="bk-toc-n">12.2</span>The one-way ANOVA table and F-test</a></li><li data-toc-t="anova-assumptions"><a href="anova-assumptions.html"><span class="bk-toc-n">12.3</span>ANOVA assumptions and how much is explained</a></li><li data-toc-t="multiple-testing"><a href="multiple-testing.html"><span class="bk-toc-n">12.4</span>Multiple testing: Bonferroni, Holm and false discovery rate</a></li><li data-toc-t="post-hoc-planned"><a href="post-hoc-planned.html"><span class="bk-toc-n">12.5</span>Post hoc tests, Tukey and planned comparisons</a></li><li data-toc-t="kruskal-wallis"><a href="kruskal-wallis.html"><span class="bk-toc-n">12.6</span>The Kruskal-Wallis test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/anova-several-factors.html"><span class="bk-toc-n">13</span>Blocks and two factors</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A gardener wants to keep slugs off the lettuce. She builds a strip of crushed eggshell, a strip of gravel and a strip of copper tape. She times 12 slugs, 4 on each barrier, <a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">assigned at random</a>. The mean crossing times are 6, 8 and 13 minutes (invented data). Do the barriers differ, or did copper just get the slow slugs?</p>
+<p>A <a class="gl" href="../notes/two-sample-t-pooled.html" data-c="two-sample-t-test">two-sample t-test</a> handles two groups. Here there are three. This chapter is about <b><span class="gl" tabindex="0" data-c="analysis-of-variance">analysis of variance</span></b>, or ANOVA, which compares any number of means in one test. It is called <b>one-way</b> ANOVA when a single factor, such as the barrier, defines the groups.</p>
+
+<h2 id="why-not-run-several-t-tests">Why not run several t-tests?</h2>
+<p>You could test each pair: eggshell against gravel, eggshell against copper, gravel against copper. The trouble is the false alarms. Each test at α = 0.05 has a 5% risk of a <a class="gl" href="../notes/type-i-type-ii.html" data-c="type-i-error">Type I error</a> when its <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a> is true. Three tests give three chances to be fooled. If they were independent, the risk of at least one false alarm would be <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.95</mn><mn>3</mn></msup><mo>=</mo><mn>0.14</mn></mrow><annotation encoding="application/x-tex">1 - 0.95^3 = 0.14</annotation></semantics></math>. With ten groups there are 45 pairs, and a false alarm is more likely than not.</p>
+<p>ANOVA asks one question, once:</p>
+<ul>
+<li><math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math>: all the <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> means are equal, <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mu_1 = \mu_2 = \mu_3</annotation></semantics></math>.</li>
+<li><math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">H_A</annotation></semantics></math>: at least one population mean differs from another.</li>
+</ul>
+<p>The alternative does not say that <i>all</i> the means differ. One odd group is enough.</p>
+
+<h2 id="means-are-judged-against-scatter">Means are judged against scatter</h2>
+<figure id="fig-same"  class="bst-figure"><div class="bst-figimg" data-fig="anova-idea-same-means"><img src="../figures/anova-idea-same-means.svg" alt="Two panels of dots show how many minutes slugs took to cross eggshell, gravel and copper. In both panels the group means are 6, 8 and 13 minutes. In the top panel the dots lie close to their means and the F ratio is 26. In the bottom panel the dots are spread widely and overlap, and the F ratio is 1.9." width="640" height="506" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two versions of the slug study. The group means are the same. The scatter inside the groups is not. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In the top panel, slugs on the same barrier take about the same time. Gaps of several minutes between the means stand out. In the bottom panel, slugs on the same barrier differ by 10 minutes or more. With scatter like that, four slugs could easily give means of 6, 8 and 13 by luck.</p>
+<p>So there are two kinds of variation to look at:</p>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="variation-within-groups">Variation within groups</span>:</b> how far the values lie from the mean of their own group. The barrier is the same for all of them, so this shows ordinary differences between slugs.</li>
+<li><b><span class="gl" tabindex="0" data-c="variation-between-groups">Variation between groups</span>:</b> how far the group means lie from the <b><span class="gl" tabindex="0" data-c="grand-mean">grand mean</span></b>, the mean of all the values. This contains chance, plus the effect of the barrier if there is one.</li>
+</ul>
+
+<h2 id="two-estimates-of-one-variance">Two estimates of one variance</h2>
+<p>Here is the clever part. Suppose that the null hypothesis is true and all groups have the same spread. Then the data give two separate estimates of the same thing, the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> <math class="bst-m"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math> of a single slug.</p>
+<p><b>From inside the groups.</b> Average the group variances. This is the <a class="gl" href="../notes/two-sample-t-pooled.html" data-c="pooled-variance">pooled variance</a> from the two-sample t-test, now with more than two groups. (With unequal group sizes it is a <a class="gl" href="../notes/mean-median-mode.html" data-c="weighted-mean">weighted average</a>.)</p>
+<p><b>From the group means.</b> A mean of <i>n</i> values has variance <math class="bst-m"><semantics><mrow><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sigma^2}{n}</annotation></semantics></math>. That is the <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a>, squared. So <i>n</i> times the variance of the means estimates <math class="bst-m"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math> too, as long as nothing but chance separates the means.</p>
+<p>Divide the second <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> by the first and you have the <b>F ratio</b>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mtext>variance estimated from the group means</mtext><mtext>variance estimated inside the groups</mtext></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{\text{variance estimated from the group means}}{\text{variance estimated inside the groups}}</annotation></semantics></math></p>
+<p>If the null hypothesis is true, top and bottom estimate the same variance and F lands near 1. If the population means differ, the top grows and the bottom does not. That is why a test about <i>means</i> is named after <i>variance</i>.</p>
+
+<div class="worked">
+<p><b>Worked problem: the slugs.</b> The times are eggshell 4, 6, 7, 7; gravel 7, 8, 8, 9; copper 11, 12, 14, 15 minutes. Find F.</p>
+<p><b>1. Group means.</b> 6, 8 and 13. The grand mean is <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>6</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>13</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\frac{6 + 8 + 13}{3} = 9</annotation></semantics></math>.</p>
+<p><b>2. Inside the groups.</b> The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="sum-of-squares">sums of squares</a> are 6, 2 and 10. Divide each by <math class="bst-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4 - 1 = 3</annotation></semantics></math> to get the variances 2.00, 0.67 and 3.33. Their average is 2.00.</p>
+<p><b>3. From the means.</b> The variance of the means is <math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>6</mn><mo>−</mo><mn>9</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mn>9</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>13</mn><mo>−</mo><mn>9</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(6 - 9)^2 + (8 - 9)^2 + (13 - 9)^2}{3 - 1}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>26</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{26}{2}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">= 13</annotation></semantics></math>. Times 4 slugs: 52.</p>
+<p><b>4. Ratio.</b> <math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mn>52</mn><mn>2.00</mn></mfrac><mo>=</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">F = \frac{52}{2.00} = 26</annotation></semantics></math>.</p>
+<p><b>5. Reading.</b> The means are far more spread out than the scatter among slugs can explain. Chance alone is a poor explanation, so at least one barrier probably has a different mean.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: the same means, more scatter.</b> In the bottom panel the times are 1, 4, 8, 11; 2, 6, 10, 14; and 6, 11, 15, 20. Find F again.</p>
+<p><b>1. From the means.</b> They are still 6, 8 and 13, so the top is still 52.</p>
+<p><b>2. Inside the groups.</b> The sums of squares are 58, 80 and 106. The variances are 19.3, 26.7 and 35.3, and their average is 27.1.</p>
+<p><b>3. Ratio.</b> <math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mn>52</mn><mn>27.1</mn></mfrac><mo>=</mo><mn>1.9</mn></mrow><annotation encoding="application/x-tex">F = \frac{52}{27.1} = 1.9</annotation></semantics></math>.</p>
+<p><b>4. Reading.</b> Chance produces a ratio like this quite often (p = 0.20). The study does not show that the barriers differ. It does not show that they are equal either: with such variable slugs, 12 are too few to tell.</p>
+</div>
+
+<h2 id="what-makes-f-large">What makes F large?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Change</th><th>Top of F</th><th>Bottom of F</th><th>F</th></tr></thead>
+<tbody>
+<tr><th>Population means farther apart</th><td>larger</td><td>same</td><td>larger</td></tr>
+<tr><th>More scatter inside groups</th><td>a little larger, from chance</td><td>larger</td><td>smaller, if the means really differ</td></tr>
+<tr><th>More units in each group</th><td>larger, if the means really differ</td><td>about the same</td><td>larger, if the means really differ</td></tr>
+<tr><th>New units, such as seconds for minutes</th><td colspan="2">both change by the same factor</td><td>same</td></tr>
+</tbody>
+</table></div>
+<p>So a large F is not the same as a large effect. A tiny difference gives a large F when the groups are big enough. The next topic turns F into a <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Thinking that ANOVA compares the spreads of the groups.</b> Its question is about means. It even assumes that the spreads are about equal.</li>
+<li><b>Expecting F = 0 when nothing is going on.</b> <a class="gl" href="../notes/populations-parameters.html" data-c="sample">Sample</a> means always differ a little. With no effect, F is near 1.</li>
+<li><b>Forgetting the group size.</b> The top is <i>n</i> times the variance of the means.</li>
+<li><b>Using the scatter of all the values together</b> as the bottom. That includes the gaps between groups. Measure each value from its own group mean.</li>
+<li><b>Reading a small p-value as "every group is different".</b> It says that at least one mean differs from another.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:anova-idea">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="simpson-mantel-haenszel.html"><span>&larr; Previous topic</span><b>Simpson's paradox and the Mantel-Haenszel test</b></a><a class="tb-chapter-link next" href="anova-table-f.html"><span>Next topic &rarr;</span><b>The one-way ANOVA table and F-test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/anova-idea.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:anova-idea">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

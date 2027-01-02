@@ -1,0 +1,236 @@
+{
+ "id": "frq-pregnancy-two-blood-tests-in-week-thirty",
+ "type": "problem",
+ "points": 10,
+ "title": "Two blood tests in week thirty",
+ "units": [
+  "pregnancy-infancy-nutrition"
+ ],
+ "topics": [
+  "pregnancy-needs",
+  "pregnancy-concerns"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A postal worker and a potter",
+  "invented": true,
+  "text": "Samira delivers mail and Joelle makes pots. Both are 31, pregnant with one baby, and in week 30. Both eat about 2,300 kcal a day. The line for anemia in the third trimester is a hemoglobin of 11 g per dL.",
+  "table": {
+   "caption": "Findings in week 30 (invented data for practice)",
+   "cols": [
+    "",
+    "Samira",
+    "Joelle"
+   ],
+   "rows": [
+    [
+     "Hemoglobin before pregnancy (g per dL)",
+     "13.4",
+     "13.0"
+    ],
+    [
+     "Hemoglobin now (g per dL)",
+     "11.5",
+     "9.6"
+    ],
+    [
+     "Blood volume before and now (L)",
+     "4.4 and 6.2",
+     "4.5 and 6.3"
+    ],
+    [
+     "Ferritin (mcg per L)",
+     "38",
+     "6"
+    ],
+    [
+     "Red blood cells",
+     "usual size",
+     "small and pale"
+    ],
+    [
+     "Iron from food (mg a day)",
+     "21",
+     "12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the total hemoglobin in grams that Samira has before pregnancy and now. One liter is 10 dL. Type the amount she has now to check it.",
+   "rubric": [
+    {
+     "point": "Before: $44 \\times 13.4 = 590$ g.",
+     "accept": [
+      "589.6 g"
+     ]
+    },
+    {
+     "point": "Now: $62 \\times 11.5 = 713$ g.",
+     "accept": [
+      "713 g"
+     ]
+    }
+   ],
+   "sample": "Before pregnancy she had $44 \\times 13.4 = 590$ g. Now she has $62 \\times 11.5 = 713$ g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       62,
+       11.5
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         6.2,
+         11.5
+        ]
+       },
+       "why": "The hemoglobin is given for 1 dL. Turn 6.2 L into 62 dL first."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         44,
+         13.4
+        ]
+       },
+       "why": "That is the amount before pregnancy. Type the amount now."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Samira worries because her value fell from 13.4 to 11.5. Explain why this is no sign of illness.",
+   "rubric": [
+    {
+     "point": "Plasma grows faster than the number of red blood cells, so each deciliter holds less hemoglobin: hemodilution.",
+     "accept": [
+      "the blood is thinner because plasma leads"
+     ]
+    },
+    {
+     "point": "She has more hemoglobin in all, her ferritin is fine, and she is above 11.",
+     "accept": [
+      "ferritin of 38 shows stores",
+      "she has 123 g more"
+     ]
+    }
+   ],
+   "sample": "In pregnancy the plasma grows more than the red blood cells, so the blood gets thinner. She has more hemoglobin in all than before, her stores are fine and her value is above the line of 11."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "What is different in Joelle? Name the condition and three findings that support it.",
+   "rubric": [
+    {
+     "point": "Iron-deficiency anemia.",
+     "accept": [
+      "anemia from lack of iron"
+     ]
+    },
+    {
+     "point": "Hemoglobin of 9.6 is below 11, and ferritin of 6 shows empty stores.",
+     "accept": [
+      "low hemoglobin and low ferritin"
+     ]
+    },
+    {
+     "point": "Her red blood cells are small and pale.",
+     "accept": [
+      "microcytic cells"
+     ]
+    }
+   ],
+   "sample": "Joelle has iron-deficiency anemia. Her hemoglobin is below 11, her ferritin shows empty stores, and her red blood cells are small and pale."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The RDA for iron in pregnancy is 27 mg. What percent of it does Joelle get from food? Why does \"eat a little more of the same\" not solve her problem?",
+   "rubric": [
+    {
+     "point": "$\\frac{12}{27} \\times 100 = 44\\%$.",
+     "accept": [
+      "44%"
+     ]
+    },
+    {
+     "point": "To reach 27 mg with the same foods she would need more than twice the energy, over 5,000 kcal.",
+     "accept": [
+      "27/12 = 2.25 times the food",
+      "the diet has too little iron per calorie"
+     ]
+    }
+   ],
+   "sample": "She gets $\\frac{12}{27} \\times 100 = 44\\%$. With the same foods she would need 2.25 times as much, or about 5,200 kcal a day. She needs food with more iron per calorie, and treatment by her clinician.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       12,
+       27
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         21,
+         27
+        ]
+       },
+       "why": "That is the iron of Samira. Joelle gets 12 mg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A week later Joelle has a strong headache and a blood pressure of 160/104. Is this explained by her anemia? What should happen?",
+   "rubric": [
+    {
+     "point": "No. New high blood pressure after week 20 with a headache points to preeclampsia, and she needs a hospital the same day.",
+     "accept": [
+      "preeclampsia, emergency"
+     ]
+    }
+   ],
+   "sample": "Anemia does not raise the blood pressure like this. New high pressure after week 20 with a strong headache points to preeclampsia. It is an emergency, and she needs care the same day."
+  }
+ ]
+}

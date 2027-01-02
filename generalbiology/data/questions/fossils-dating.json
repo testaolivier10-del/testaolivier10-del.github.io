@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "fossils-dating-s1": {
+   "kind": "visual",
+   "title": "Three cliffs",
+   "text": "Layers with the same fossils are of about the same age. The ash in cliffs 1 and 3 comes from one eruption, 214 million years ago. No layer has been turned over.",
+   "invented": true,
+   "figure": "fossils-dating-cliffs"
+  },
+  "fossils-dating-s2": {
+   "kind": "quantitative",
+   "title": "Two samples in a lab",
+   "text": "A lab measures how much of a radioactive isotope is left. None was added or lost in other ways.",
+   "invented": true,
+   "table": {
+    "caption": "Two samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Isotope",
+     "Half-life",
+     "Share left"
+    ],
+    "rows": [
+     [
+      "Charcoal from an old fire",
+      "carbon-14",
+      "5,730 years",
+      "6.25%"
+     ],
+     [
+      "Lava under a layer with microbe fossils",
+      "potassium-40",
+      "1.25 billion years",
+      "50%"
+     ]
+    ]
+   }
+  },
+  "fossils-dating-s3": {
+   "kind": "quantitative",
+   "title": "Who becomes a fossil?",
+   "text": "A team listed the animals that live in a bay. Then it searched the mud and young rock of the same bay for their remains.",
+   "invented": true,
+   "table": {
+    "caption": "Living species and remains (invented data for practice)",
+    "cols": [
+     "Animals",
+     "Species alive in the bay",
+     "Of these, found as remains"
+    ],
+    "rows": [
+     [
+      "Clams and snails",
+      "60",
+      "51"
+     ],
+     [
+      "Crabs and shrimps",
+      "40",
+      "10"
+     ],
+     [
+      "Worms",
+      "75",
+      "3"
+     ],
+     [
+      "Jellyfish",
+      "15",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fossils-dating-1",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these fossils is the oldest?",
+   "stimulus": "fossils-dating-s1",
+   "options": [
+    "Spiral shells",
+    "Fish",
+    "Leaves",
+    "Clams"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chain the cliffs together. Cliff 3 reaches back furthest.",
+    "options": [
+     "They lie above the fish, so they are the youngest.",
+     "They lie above the ash.",
+     "They lie below the ash but above the clams, in cliff 3.",
+     "Right: in cliff 3 they are under the leaves, and the leaves are under the ash."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-2",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you know about the age of the fish in cliff 2, where there is no ash?",
+   "stimulus": "fossils-dating-s1",
+   "options": [
+    "They are younger than 214 million years",
+    "They are older than 214 million years",
+    "They are 214 million years old, like the ash",
+    "Nothing, because cliff 2 has no ash"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A shared fossil carries a date from one place to another.",
+    "options": [
+     "Right: in cliff 1 the same fish lie above the ash.",
+     "That holds for the leaves and the clams.",
+     "They lie above the ash, so they were buried later.",
+     "The fish link cliff 2 to cliff 1, which has ash."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-3",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these can you tell from the cliffs and the date of the ash? Select all that apply.",
+   "stimulus": "fossils-dating-s1",
+   "options": [
+    "The leaves are older than 214 million years",
+    "The clams are about 220 million years old",
+    "The clams lived before the spiral shells",
+    "The fish lived for as long as it took their layer to form, and no longer"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One date gives a limit. For a range you need a second one.",
+    "options": [
+     "Right: they lie under the ash in two cliffs.",
+     "Not right: they are older than the ash, but there is no date below them.",
+     "Right: the order is clams, leaves, ash, fish, spiral shells.",
+     "Not right: a species can live before and after the layer in which it is found."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-4",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many half-lives have passed in the charcoal?",
+   "stimulus": "fossils-dating-s2",
+   "why": {
+    "correct": "100% → 50% → 25% → 12.5% → 6.25%: 4 half-lives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          0.0625
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Count the arrows, not the values. The first value, 100%, is the start."
+     },
+     {
+      "value": 16,
+      "why": "1/16 is left, but it takes four halvings to get there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-5",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the age of the charcoal in years. Then give the number.",
+   "stimulus": "fossils-dating-s2",
+   "why": {
+    "correct": "Four half-lives: $4 \\times 5{,}730 = 22{,}920$ years."
+   },
+   "setup": {
+    "answer": "4 * 5730",
+    "mistakes": [
+     {
+      "expr": "5730 / (2 * 2)",
+      "why": "Each half-life adds 5,730 years. Multiply."
+     },
+     {
+      "expr": "0.0625 * 5730",
+      "why": "The share left is not the number of half-lives."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       4,
+       5730
+      ]
+     },
+     "prob": false,
+     "tol": 20
+    }
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-6",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the lava tell about the microbe fossils above it?",
+   "stimulus": "fossils-dating-s2",
+   "options": [
+    "They are exactly 1.25 billion years old",
+    "They are older than 1.25 billion years",
+    "They are at most 1.25 billion years old",
+    "They have no date, since they hold no potassium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To close the range, look for a second lava or ash layer above the fossils.",
+    "options": [
+     "The lava has this age. The layer above was laid down later.",
+     "Then they would have to lie under the lava.",
+     "Right: the lava was there first.",
+     "They are dated by the rock around them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-7",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A friend wants to date a dinosaur bone, about 70 million years old, with carbon-14. Why will that fail?",
+   "stimulus": "fossils-dating-s2",
+   "options": [
+    "Dinosaurs had no carbon in their bones",
+    "No carbon-14 is left to measure after so long",
+    "The half-life of carbon-14 was different then",
+    "Carbon-14 is found in plants and not in animals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seventy million years are over 12,000 half-lives. Pick an isotope with a half-life that fits the age.",
+    "options": [
+     "All living things contain carbon.",
+     "Right: thousands of half-lives have passed. Carbon-14 is of use up to about 50,000 years.",
+     "Half-lives do not change with time.",
+     "Animals get it by eating plants or other animals."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-8",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the clam and snail species left remains?",
+   "stimulus": "fossils-dating-s3",
+   "why": {
+    "correct": "$\\frac{51}{60} = 0.85$, or 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      51,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        60
+       ]
+      },
+      "why": "That is the share that is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-9",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the pattern best?",
+   "stimulus": "fossils-dating-s3",
+   "options": [
+    "Hard parts last, and soft bodies rot",
+    "Clams are older than worms",
+    "The bay has more clams than worms",
+    "Worms and jellyfish live in deeper water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is one of the ways in which the fossil record is uneven.",
+    "options": [
+     "Right: shells do well, crusts less well, worms and jellyfish hardly at all.",
+     "All of these animals live in the bay today.",
+     "There are more species of worms, and few were found.",
+     "The table says nothing of depth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-10",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A scientist finds rock with many shells and no worms, and says that no worms lived there. What is the best answer?",
+   "stimulus": "fossils-dating-s3",
+   "options": [
+    "Right, because the rock would show them",
+    "Right, because worms came after clams",
+    "Wrong, because worms live everywhere",
+    "Unsafe, as worms seldom leave a trace"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Burrows and tracks may help. They are fossils too.",
+    "options": [
+     "In this bay 72 of 75 kinds of worms left nothing.",
+     "The table cannot show that, and it does not matter for the claim.",
+     "That is no evidence for this place.",
+     "Right: a lack of fossils is weak evidence for soft animals."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-11",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "What makes a species a good index fossil? Select all that apply.",
+   "options": [
+    "It lived in many parts of the world",
+    "It existed for a short span of time",
+    "It is still alive today",
+    "It lived in one small valley"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Wide in space, narrow in time, easy to spot.",
+    "options": [
+     "Right: so it can link distant places.",
+     "Right: so its layer has a narrow age.",
+     "Not right: such a species would mark any age up to now.",
+     "Not right: then it could not link distant layers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-12",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Squeeze Earth’s 4,540 million years into one year of 365 days. The large dinosaurs died out 66 million years ago. How many days before the end of the year is that?",
+   "why": {
+    "correct": "$365 \\times \\frac{66}{4540} = 5.3$ days. The large dinosaurs vanish on December 26."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      365,
+      {
+       "fn": "div",
+       "args": [
+        66,
+        4540
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        365,
+        {
+         "fn": "div",
+         "args": [
+          4474,
+          4540
+         ]
+        }
+       ]
+      },
+      "why": "That is the day of the year, counted from January 1. The question asks for days before the end."
+     },
+     {
+      "value": 66,
+      "why": "One day stands for about 12 million years, not for one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-13",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which place would a dead animal most likely become a fossil?",
+   "options": [
+    "On a dry mountain top, in wind and sun",
+    "On the floor of a warm, humid forest",
+    "Under mud at the mouth of a river",
+    "On a rocky shore with strong waves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fast burial and little oxygen keep the remains.",
+    "options": [
+     "Wind, sun and scavengers break a body up, and rock there is being worn away.",
+     "Insects, fungi and bacteria take it apart within months.",
+     "Right: it is covered fast, and layers keep piling up.",
+     "Waves grind the remains to pieces."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-14",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A geologist finds a stack in which the layers lie in the order 5, 4, 3, 2, 1 from the bottom up. In ten other places nearby the same layers lie in the order 1, 2, 3, 4, 5 from the bottom up. What is the best conclusion? Select all that apply.",
+   "options": [
+    "The rule that deeper means older is false",
+    "This stack was turned over by movements of the ground",
+    "Layer 5 formed before layer 1 in this one place",
+    "Fossils cannot help to settle this"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Compare several places before you read a stack.",
+    "options": [
+     "Not right: it holds for layers that were not disturbed.",
+     "Right: strong folding can do that.",
+     "Not right: the same layers formed in the same order nearby.",
+     "Not right: they would show the reversed order too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-15",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crystal of volcanic ash holds 25% of its first potassium-40 (half-life 1.25 billion years). How many billion years old is the ash?",
+   "why": {
+    "correct": "100% → 50% → 25% is two half-lives: $2 \\times 1.25 = 2.5$ billion years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "After one half-life, 50% would be left."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        1.25
+       ]
+      },
+      "why": "A quarter is left after two halvings, not after four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-16",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two layers, one in Morocco and one in Canada, hold the same short-lived species of coiled shell. What follows?",
+   "options": [
+    "The two layers formed in the same sea on the same day",
+    "The two layers are of about the same age",
+    "The two layers are of the same thickness",
+    "The two layers have the same isotopes in them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is what index fossils are for.",
+    "options": [
+     "A species lives for a long time, often a million years or more.",
+     "Right: the species was alive for just a short stretch of Earth’s history.",
+     "Thickness depends on how fast mud settled in each place.",
+     "Fossils say nothing on that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-17",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Say which method fits the question.",
+   "why": {
+    "correct": "Order, years and matching are three different jobs."
+   },
+   "specific": {
+    "frame": "“Is this fish older than that one, two layers up?” ___. “How many years old is this ash?” ___. “Is this layer in France as old as that one in Peru?” ___.",
+    "slots": {
+     "a": {
+      "label": "Older or younger",
+      "options": [
+       "relative dating",
+       "radiometric dating"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No years are asked for. The order of the layers is enough."
+      }
+     },
+     "b": {
+      "label": "How many years",
+      "options": [
+       "radiometric dating",
+       "index fossils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They match layers. They give no years on their own."
+      }
+     },
+     "c": {
+      "label": "Same age in two places",
+      "options": [
+       "index fossils",
+       "counting the layers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number of layers differs from place to place."
+      }
+     }
+    },
+    "model": "The first needs relative dating, the second radiometric dating, and the third index fossils."
+   }
+  },
+  {
+   "id": "gbi-fossils-dating-18",
+   "unit": "history-of-life",
+   "topic": "fossils-dating",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Tiktaalik</i> is a fish of about 375 million years ago with scales, gills, a flat head and strong fins with wrist-like bones. Why is it called a transitional fossil?",
+   "options": [
+    "It is the direct ancestor of the animals with four limbs that live today",
+    "It mixes older fish traits with newer traits of land animals",
+    "It was changing while it lived",
+    "It is halfway between living fish and living frogs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Transitional describes the mix of traits, not a direct line of descent.",
+    "options": [
+     "Nobody can show that. It may be a side branch near that line.",
+     "Right: it shows what animals near this change looked like.",
+     "Individuals do not evolve. Populations do.",
+     "Living species are at the tips. Neither is the starting point or the goal."
+    ]
+   }
+  }
+ ]
+}

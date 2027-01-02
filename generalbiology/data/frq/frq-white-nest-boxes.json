@@ -1,0 +1,192 @@
+{
+ "id": "frq-white-nest-boxes",
+ "type": "problem",
+ "points": 10,
+ "title": "White paint on nest boxes",
+ "units": [
+  "science-of-life"
+ ],
+ "topics": [
+  "hypotheses-experiments",
+  "graphs-error-bars",
+  "characteristics-of-life"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Nest boxes in the sun",
+  "invented": true,
+  "text": "A wildlife group worries that chicks in wooden nest boxes overheat in summer. It puts up 32 boxes of one design along the south side of a wood. A coin is flipped for each box: 16 are painted white and 16 are left as bare wood. At 3 p.m. on one sunny day the temperature inside each empty box is measured.",
+  "table": {
+   "caption": "Temperature inside the boxes at 3 p.m. (invented data for practice)",
+   "cols": [
+    "Boxes",
+    "Number",
+    "Mean temperature (°C)",
+    "Standard deviation (°C)"
+   ],
+   "rows": [
+    [
+     "White",
+     "16",
+     "31.0",
+     "2.0"
+    ],
+    [
+     "Bare wood",
+     "16",
+     "35.0",
+     "3.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the independent variable and the dependent variable.",
+   "rubric": [
+    {
+     "point": "Independent variable: the color of the box (white paint or bare wood).",
+     "accept": [
+      "whether the box is painted"
+     ]
+    },
+    {
+     "point": "Dependent variable: the temperature inside the box.",
+     "accept": [
+      "temperature at 3 p.m."
+     ]
+    }
+   ],
+   "sample": "The independent variable is whether the box is painted white. The dependent variable is the temperature inside the box at 3 p.m."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name one variable that the group kept the same, and explain why it flipped a coin for each box.",
+   "rubric": [
+    {
+     "point": "One controlled variable: box design, side of the wood, time of day or day of measurement.",
+     "accept": [
+      "all boxes empty",
+      "same wood"
+     ]
+    },
+    {
+     "point": "The coin spreads unknown differences, such as shade from a branch, over both groups by chance.",
+     "accept": [
+      "random assignment avoids bias",
+      "so that sunny places do not all go to one group"
+     ]
+    }
+   ],
+   "sample": "All boxes had the same design and were measured at the same time. The coin assigns boxes at random, so hidden differences such as shade or wind are likely to be spread over both groups and cannot easily explain the result."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Calculate the standard error of the mean for each group. Then give the 95% confidence interval for each, using the mean plus or minus two standard errors. (The box below checks the standard error for bare wood.)",
+   "rubric": [
+    {
+     "point": "Standard errors: 2.0 ÷ 4 = 0.50 °C for white and 3.0 ÷ 4 = 0.75 °C for bare wood.",
+     "accept": [
+      "divides each standard deviation by the square root of 16"
+     ]
+    },
+    {
+     "point": "White: 30.0 to 32.0 °C.",
+     "accept": [
+      "31.0 ± 1.0"
+     ]
+    },
+    {
+     "point": "Bare wood: 33.5 to 36.5 °C.",
+     "accept": [
+      "35.0 ± 1.5"
+     ]
+    }
+   ],
+   "sample": "√16 = 4. White: 2.0 ÷ 4 = 0.50 °C, so the interval is 31.0 ± 1.0, or 30.0 to 32.0 °C. Bare wood: 3.0 ÷ 4 = 0.75 °C, so it is 35.0 ± 1.5, or 33.5 to 36.5 °C.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3,
+       {
+        "fn": "sqrt",
+        "args": [
+         16
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         3,
+         16
+        ]
+       },
+       "why": "That divides by 16. Divide by the square root of 16, which is 4."
+      },
+      {
+       "value": 3,
+       "why": "That is the standard deviation. Divide it by 4."
+      }
+     ],
+     "unit": "°C",
+     "askUnit": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What do the two intervals tell you? State a conclusion in the words of the study.",
+   "rubric": [
+    {
+     "point": "The intervals do not overlap, so the difference between the means is probably not due to chance.",
+     "accept": [
+      "the means probably differ"
+     ]
+    },
+    {
+     "point": "White boxes were cooler (by about 4 °C) than bare boxes on this day, which supports the idea that white paint keeps boxes cooler.",
+     "accept": [
+      "white paint lowers the temperature",
+      "supports, not proves"
+     ]
+    }
+   ],
+   "sample": "The intervals do not overlap, so chance is an unlikely reason for the gap. The data support the hypothesis that white paint keeps nest boxes cooler: on this sunny afternoon they were about 4 °C cooler on average."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A member writes: \"This proves that white boxes save chicks.\" Give one reason why the study does not show this.",
+   "rubric": [
+    {
+     "point": "Survival of chicks was not measured, or the boxes were empty, or it was one day in one place.",
+     "accept": [
+      "needs a study with chicks",
+      "birds might avoid white boxes",
+      "warm birds can cool themselves by panting"
+     ]
+    }
+   ],
+   "sample": "The boxes were empty and the group measured temperature, not survival. It would have to count how many chicks live in white and in bare boxes."
+  }
+ ]
+}

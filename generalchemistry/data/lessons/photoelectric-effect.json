@@ -1,0 +1,72 @@
+{
+ "topic": "photoelectric-effect",
+ "hook": "A dim violet lamp can do something that the brightest red floodlight cannot: knock electrons out of a piece of potassium. This small fact ended the idea that light is nothing more than a wave.",
+ "prereq": [
+  {
+   "q": "Which photon carries more energy?",
+   "options": [
+    "One at 400 nm",
+    "One at 650 nm",
+    "They are equal"
+   ],
+   "correct": 0,
+   "why": "<i>E</i> = <i>hc</i>/λ, so the shorter wavelength carries more.",
+   "review": "light-energy"
+  },
+  {
+   "q": "What does brighter light of the same color have more of?",
+   "options": [
+    "Photons per second",
+    "Energy in each photon",
+    "Speed"
+   ],
+   "correct": 0,
+   "why": "Color fixes the energy of each photon.",
+   "review": "light-energy"
+  }
+ ],
+ "figure": {
+  "figure": "photoelectric-effect-plate",
+  "caption": "Each electron takes in one photon. A photon that is too small frees nothing."
+ },
+ "chain": [
+  {
+   "cause": "An electron in a metal absorbs one photon",
+   "effect": "it gains exactly <i>h</i>ν"
+  },
+  {
+   "cause": "Leaving the metal costs the work function, Φ",
+   "effect": "a photon with less than Φ frees nothing"
+  },
+  {
+   "cause": "The photon has more than Φ",
+   "effect": "the extra becomes kinetic energy: <i>E</i><sub>k</sub> = <i>h</i>ν − Φ"
+  },
+  {
+   "cause": "More photons arrive each second",
+   "effect": "more electrons leave, each with the same greatest energy"
+  }
+ ],
+ "ideas": [
+  "<i>h</i>ν = Φ + <i>E</i><sub>k</sub>. The photon pays the exit fee first, and the rest is motion.",
+  "Threshold: <i>h</i>ν<sub>0</sub> = Φ, or λ<sub>0</sub> = <i>hc</i>/Φ. Longer wavelengths do nothing.",
+  "Brightness sets how many electrons leave. Frequency sets how fast they go.",
+  "A graph of <i>E</i><sub>k</sub> against ν is a straight line with slope <i>h</i> for every metal.",
+  "1 eV = 1.602 × 10<sup>−19</sup> J."
+ ],
+ "misconception": {
+  "wrong": "Bright enough red light will free electrons sooner or later.",
+  "right": "Each electron absorbs a single photon. If one photon is too small, a trillion of the same kind are too small as well."
+ },
+ "check": [
+  "gch-photoelectric-effect-1",
+  "gch-photoelectric-effect-2",
+  "gch-photoelectric-effect-3",
+  "gch-photoelectric-effect-6",
+  "gch-photoelectric-effect-8",
+  "gch-photoelectric-effect-9",
+  "gch-photoelectric-effect-10",
+  "gch-photoelectric-effect-12"
+ ],
+ "summary": "Light frees electrons from a metal only when each photon has at least the work function. Anything above that becomes the kinetic energy of the electron. More light means more electrons, and higher frequency means faster ones."
+}

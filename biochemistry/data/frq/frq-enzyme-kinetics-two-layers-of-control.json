@@ -1,0 +1,216 @@
+{
+ "id": "frq-enzyme-kinetics-two-layers-of-control",
+ "type": "problem",
+ "points": 8,
+ "title": "One enzyme, two layers of control",
+ "units": [
+  "enzyme-kinetics"
+ ],
+ "topics": [
+  "enzyme-allostery",
+  "covalent-regulation",
+  "irreversible-inhibition"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A phosphate that moves the curve",
+  "invented": true,
+  "text": "An enzyme has an S-shaped curve with a Hill coefficient of 2.0. Its rate is <i>v</i><sub>0</sub> = <i>V</i><sub>max</sub>[S]<sup>2</sup>/(<i>K</i><sub>0.5</sub><sup>2</sup> + [S]<sup>2</sup>). A phosphate on Ser 41 changes <i>K</i><sub>0.5</sub> and leaves <i>V</i><sub>max</sub> alone. In the cell [S] is 3.0 mM. After a hormone signal, a kinase adds the phosphate with a rate constant of 0.60 min<sup>−1</sup> and a phosphatase removes it with 0.20 min<sup>−1</sup>.",
+  "table": {
+   "caption": "The two forms of the enzyme (invented data for practice)",
+   "cols": [
+    "Form",
+    "<i>K</i><sub>0.5</sub> (mM)",
+    "<i>V</i><sub>max</sub> (units)"
+   ],
+   "rows": [
+    [
+     "Without phosphate",
+     "9.0",
+     "100"
+    ],
+    [
+     "With phosphate on Ser 41",
+     "3.0",
+     "100"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the rate of each form in the cell. What type of effect does the phosphate have?",
+   "rubric": [
+    {
+     "point": "10 units without phosphate and 50 units with it.",
+     "accept": [
+      "both values within 1 unit"
+     ]
+    },
+    {
+     "point": "A K-type effect: <i>K</i><sub>0.5</sub> changes and <i>V</i><sub>max</sub> does not.",
+     "accept": [
+      "\"it moves the curve sideways\""
+     ]
+    }
+   ],
+   "sample": "Without: $\\frac{100 \\times 9.0}{81 + 9.0} = 10$ units. With: $\\frac{100 \\times 9.0}{9.0 + 9.0} = 50$ units. The phosphate shifts the curve sideways to a lower <i>K</i><sub>0.5</sub>, which is a K-type effect.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "hill",
+        "args": [
+         3,
+         9,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "units",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "That leaves out the squares. The Hill coefficient is 2.0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the enzyme carries the phosphate after the signal, once the level is steady?",
+   "rubric": [
+    {
+     "point": "Sets adding equal to removing: 0.60 × (share without) = 0.20 × (share with).",
+     "accept": [
+      "the formula 0.60/(0.60 + 0.20)"
+     ]
+    },
+    {
+     "point": "75%.",
+     "accept": [
+      "0.75"
+     ]
+    }
+   ],
+   "sample": "At the steady level the two rates are equal: 0.60 × (1 − <i>f</i>) = 0.20 × <i>f</i>. So $f = \\frac{0.60}{0.80} = 75\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       0.6,
+       {
+        "fn": "add",
+        "args": [
+         0.6,
+         0.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "That is the share without phosphate."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What is the average rate for the whole population of enzyme after the signal?",
+   "rubric": [
+    {
+     "point": "Weighs each form by its share: 0.75 × 50 + 0.25 × 10.",
+     "accept": [
+      "a sum that uses your own values from parts a and b"
+     ]
+    },
+    {
+     "point": "40 units.",
+     "accept": [
+      "39 to 41 units"
+     ]
+    }
+   ],
+   "sample": "0.75 × 50 + 0.25 × 10 = 37.5 + 2.5 = 40 units, four times the rate with no phosphate.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.75,
+         50
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.25,
+         10
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "units",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That is the plain average of 10 and 50. Three quarters of the enzyme carries the phosphate."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A cell makes a mutant with Ser 41 changed to Ala. Predict its rate at 3.0 mM after the signal, and at 90 mM. Explain both.",
+   "rubric": [
+    {
+     "point": "About 10 units at 3.0 mM: Ala has no OH, so the kinase cannot act.",
+     "accept": [
+      "\"the same as the form without phosphate\""
+     ]
+    },
+    {
+     "point": "About 99 units at 90 mM: <i>V</i><sub>max</sub> is unchanged, and 90 mM is ten times <i>K</i><sub>0.5</sub>.",
+     "accept": [
+      "close to 100 units, with the reason"
+     ]
+    }
+   ],
+   "sample": "Ala has no OH group to carry a phosphate, so the mutant stays in the first form: about 10 units at 3.0 mM. At 90 mM the substrate makes up for the high <i>K</i><sub>0.5</sub>: $\\frac{100 \\times 8100}{81 + 8100} = 99$ units."
+  }
+ ]
+}

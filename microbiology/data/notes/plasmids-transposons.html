@@ -1,0 +1,58 @@
+<p>A chromosome holds what a bacterium needs every day. Much of what makes one strain different from another sits on DNA that comes and goes: plasmids, which travel between cells, and transposons, which jump from place to place inside one.</p>
+
+<h2>What a plasmid carries</h2>
+<p>A plasmid is copied separately from the chromosome, so it must have its own origin, the site where copying starts. Everything else is optional. Some plasmids carry genes for using an unusual food, for poisons that kill rival bacteria, or for resistance to antibiotics. The last kind is an <b>R plasmid</b>.</p>
+<figure id="fig-map" data-fig="r-plasmid-map"><figcaption>An R plasmid that can transfer itself. The two resistance genes sit inside a transposon.</figcaption></figure>
+<p>A <b>conjugative plasmid</b> has the genes for a pilus and for its own transfer. Such plasmids are large, often 50 kb or more. Smaller ones lack these genes, but many can still ride along when a conjugative plasmid is in the same cell.</p>
+
+<h2>How plasmids are kept, or lost</h2>
+<p>The usual number of copies in a cell is the <b>copy number</b>. The F plasmid has one or two copies per chromosome. Some small plasmids have dozens. That number decides how a plasmid survives cell division.</p>
+<p>Suppose nothing guides the copies. Each goes to one daughter or the other, like a coin toss. With <i>n</i> copies, the chance that one particular daughter gets none is (1/2)<sup><i>n</i></sup>, and the chance that either one does is twice that.</p>
+<div class="worked">
+<p><b>Worked problem: can chance do the job?</b> Compare a plasmid with 3 copies at division and one with 20.</p>
+<p><b>1. Three copies:</b> $2 \times (1/2)^3 = 1/4$. A quarter of all divisions would give a cell without the plasmid.</p>
+<p><b>2. Twenty copies:</b> $2 \times (1/2)^{20}$ is about 2 in a million.</p>
+<p><b>3. Meaning:</b> with many copies, chance is good enough. With few copies, a plasmid needs help.</p>
+</div>
+<p>The help is a set of proteins that places copies at both ends of the cell before it divides. Some plasmids add a harsher tool: a long-lasting poison and a short-lived antidote. A daughter without the plasmid cannot make more antidote and dies.</p>
+
+<h2>The price of a plasmid</h2>
+<p>Copying DNA and making its proteins takes energy. A cell with a plasmid often grows a little more slowly. In broth without the antibiotic, cells that have lost the plasmid slowly take over. Add the antibiotic, and the plasmid is worth far more than it costs.</p>
+<p>The cost can shrink over time as mutations smooth the partnership. That is one reason why resistance does not simply vanish when a drug is no longer used. Another is that several resistance genes often share a plasmid, so using any one of the drugs keeps them all.</p>
+
+<h2>Transposons: DNA that jumps</h2>
+<p>A <b>transposon</b> is a stretch of DNA that can move to a new place. Barbara McClintock first found such elements in corn in the 1940s. The simplest kind in bacteria is an <b>insertion sequence</b>. It has two parts:</p>
+<ul>
+<li>the gene for <b>transposase</b>, the enzyme that does the moving</li>
+<li>an <b>inverted repeat</b> at each end, a short sequence that the transposase recognizes</li>
+</ul>
+<p>Larger transposons carry extra genes, often for resistance. Sometimes two insertion sequences sit on either side of a gene and move it along with them.</p>
+<figure id="fig-jump" data-fig="transposon-jump"><figcaption>The staggered cut is why a short piece of the target ends up on both sides.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: read the footprints.</b> One strand of a gene reads CCAGT ATGCA GGTTC before a jump. Afterward it reads CCAGT ATGCA [1,300 bp] ATGCA GGTTC. The left end of the new piece reads 5′-GGTTAC. What happened?</p>
+<p><b>1. Target repeat:</b> ATGCA stands on both sides, so the cuts were 5 bp apart.</p>
+<p><b>2. Added length:</b> 1,300 + 5 = 1,305 bp.</p>
+<p><b>3. The right end:</b> an inverted repeat is the reverse complement. Pair GGTTAC to get CCAATG, and read it backward: GTAACC.</p>
+<p><b>4. Size:</b> 1,300 bp is enough for a transposase gene and little more. This is an insertion sequence.</p>
+</div>
+<p>Some transposons cut themselves out and move. Others copy themselves, so the old place keeps one. Either way, a jump into a gene usually breaks it.</p>
+
+<h2>How the two work together</h2>
+<table class="compare">
+<thead><tr><th></th><th>Plasmid</th><th>Transposon</th></tr></thead>
+<tbody>
+<tr><th>Is copied by itself?</th><td>yes, from its own origin</td><td>no, it is copied with the DNA around it</td></tr>
+<tr><th>Moves</th><td>from cell to cell</td><td>from place to place within a cell</td></tr>
+<tr><th>Needs</th><td>contact, or uptake as loose DNA</td><td>transposase and its two ends</td></tr>
+<tr><th>Must always have</th><td>an origin</td><td>two ends that a transposase recognizes</td></tr>
+</tbody>
+</table>
+<p>A resistance gene in a transposon can jump from a chromosome to a plasmid. The plasmid then takes it to another species. There it can jump again. Repeat this in many cells, add selection by antibiotics, and plasmids with five or more resistance genes are no surprise.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that a transposon jumps between cells.</b> It needs a plasmid, a phage or loose DNA for that trip.</li>
+<li><b>Writing the inverted repeat as the same letters.</b> On one strand, the far end is the reverse complement.</li>
+<li><b>Forgetting the second daughter.</b> The chance that <i>either</i> daughter is empty is twice the chance for one of them.</li>
+<li><b>Saying that an antibiotic creates the plasmid.</b> It favors cells that already have it.</li>
+</ul>

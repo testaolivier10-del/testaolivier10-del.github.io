@@ -1,0 +1,71 @@
+{
+ "topic": "two-way-anova",
+ "hook": "Water fleas have more young when it is warm, and more when there is plenty of food. You could run one study on warmth and another on food. Or you could run a single study with the same number of animals, answer both questions, and learn something that neither study could show.",
+ "prereq": [
+  {
+   "q": "What is a treatment combination in a factorial design?",
+   "options": [
+    "One level of each factor, given together",
+    "Two levels of the same factor",
+    "A treatment that is followed by a control"
+   ],
+   "correct": 0,
+   "why": "Two temperatures and two foods make four combinations.",
+   "review": "blocking-factorial-designs"
+  },
+  {
+   "q": "What does the mean square within groups estimate?",
+   "options": [
+    "The variance of units treated alike",
+    "The gap between the largest and smallest mean",
+    "The effect of the treatment"
+   ],
+   "correct": 0,
+   "why": "In a two-way ANOVA the cells are the groups.",
+   "review": "anova-table-f"
+  }
+ ],
+ "figure": {
+  "figure": "two-way-anova-grid",
+  "caption": "Compare the margins to see main effects. The cells show whether one factor changes the effect of the other."
+ },
+ "chain": [
+  {
+   "cause": "Each unit gets a level of both factors",
+   "effect": "the same data answer a question about each factor"
+  },
+  {
+   "cause": "You average over the other factor",
+   "effect": "the marginal means show the two main effects"
+  },
+  {
+   "cause": "Something is left between the cells after both main effects",
+   "effect": "that is the interaction"
+  },
+  {
+   "cause": "Units in the same cell were treated alike",
+   "effect": "their scatter is the bottom of all three F ratios"
+  }
+ ],
+ "ideas": [
+  "$SS_{total} = SS_A + SS_B + SS_{A \\times B} + SS_{within}$.",
+  "Degrees of freedom: $a - 1$, $b - 1$, $(a - 1)(b - 1)$ and $ab(n - 1)$.",
+  "Each F divides its mean square by the mean square within cells.",
+  "Read the interaction first. If there is no sign of one, report the main effects."
+ ],
+ "misconception": {
+  "wrong": "A two-way ANOVA is just two one-way ANOVAs on the same data.",
+  "right": "It also tests the <b>interaction</b>, and it takes the effect of the second factor out of the scatter."
+ },
+ "check": [
+  "bst-two-way-anova-1",
+  "bst-two-way-anova-3",
+  "bst-two-way-anova-4",
+  "bst-two-way-anova-5",
+  "bst-two-way-anova-7",
+  "bst-two-way-anova-8",
+  "bst-two-way-anova-13",
+  "bst-two-way-anova-14"
+ ],
+ "summary": "A two-way ANOVA analyzes two factors at once. Marginal means show the main effect of each factor, and what is left between the cells is the interaction. All three are judged against the scatter within cells. Read the interaction first, because it tells you whether the averages in the margins make sense."
+}

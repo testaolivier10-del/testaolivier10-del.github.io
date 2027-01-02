@@ -1,0 +1,61 @@
+<p>Drop a coin into a mug and step back until the rim just hides it. Now have a friend pour in water. The coin comes into view, although neither the coin nor your eye has moved. Light from the coin now reaches you around a corner. This bending at a surface is <b>refraction</b>.</p>
+
+<h2>Light has a speed in each material</h2>
+<p>In vacuum light travels at $c = 3.00 \times 10^8\ \text{m/s}$. In water and glass it is slower. The <b>index of refraction</b> says by what factor:</p>
+<p>$$n = \frac{c}{v}$$</p>
+<p>It has no unit, and it is never below 1 for ordinary materials.</p>
+<table class="compare">
+<thead><tr><th>Material</th><th>Index <i>n</i></th></tr></thead>
+<tbody>
+<tr><th>vacuum</th><td>1 exactly</td></tr>
+<tr><th>air</th><td>1.0003, so we use 1.00</td></tr>
+<tr><th>water</th><td>1.333</td></tr>
+<tr><th>ethanol</th><td>1.361</td></tr>
+<tr><th>glycerol</th><td>1.473</td></tr>
+<tr><th>crown glass (windows, lenses)</th><td>about 1.52</td></tr>
+<tr><th>diamond</th><td>2.417</td></tr>
+</tbody>
+</table>
+<p>When light enters water, its frequency stays the same: every crest that arrives also goes on. Since $v = f\lambda$, a lower speed means a shorter wavelength, $\lambda_n = \frac{\lambda}{n}$.</p>
+
+<h2>Why a change of speed bends the ray</h2>
+<p>Think of a row of people who walk arm in arm from a parking lot onto a muddy field, at a slant. Those who reach the mud first slow down first. The row swings around, and its direction of travel turns toward the normal of the edge. A light wave does the same. If the row arrives head on, everyone slows at the same moment, and nothing turns.</p>
+
+<h2>Snell's law</h2>
+<p>Measure both angles from the normal. $\theta_1$ is the angle of incidence, and the angle inside the second material, $\theta_2$, is the <b>angle of refraction</b>. <b>Snell's law</b> connects them:</p>
+<p>$$n_1\sin\theta_1 = n_2\sin\theta_2$$</p>
+<figure id="fig-two" data-fig="refraction-snell-water-diamond"><figcaption>One ray, two materials. Both angles come from Snell's law.</figcaption></figure>
+<p>Before you calculate, decide which way the ray must bend. The larger index goes with the smaller angle.</p>
+<div class="worked">
+<p><b>Worked problem: light into an eye drop.</b> A ray in air strikes a flat film of eye gel, $n = 1.34$, at 40.0° to the <i>surface</i>. What is its direction inside, and how fast does the light travel there?</p>
+<p><b>1. Angle from the normal.</b> $\theta_1 = 90.0° - 40.0° = 50.0°$.</p>
+<p><b>2. Snell's law.</b> $\sin\theta_2 = \frac{1.00\sin 50.0°}{1.34} = 0.572$.</p>
+<p><b>3. Angle.</b> $\theta_2 = \sin^{-1}(0.572) = 34.9°$ from the normal. It is smaller than 50°, as it should be in a slower material.</p>
+<p><b>4. Speed.</b> $v = \frac{c}{n} = \frac{3.00 \times 10^8\ \text{m/s}}{1.34} = 2.24 \times 10^8\ \text{m/s}$.</p>
+</div>
+
+<h2>Several layers</h2>
+<p>If the layers are flat and parallel, go through them one by one. The product $n\sin\theta$ is the same in each. So a ray that passes through a window comes out in the direction in which it went in, just shifted a little to the side. The glass does not change the angle at the end.</p>
+
+<p>If the index changes little by little, the ray bends in a smooth curve. On a hot day the air just above a road is warmer and thinner than the air higher up, and its index is slightly smaller. Light from the sky that comes down at a grazing angle curves up again before it touches the ground. Your eye traces it straight back to the road and sees a patch of sky there. It looks like a puddle. That is a mirage, and you can photograph it, because real light enters the camera.</p>
+
+<h2>Things under water look too shallow</h2>
+<p>Light from a fish bends away from the normal as it leaves the water. Your eye follows it straight back, to a point above the fish.</p>
+<figure id="fig-depth" data-fig="refraction-snell-apparent-depth"><figcaption>Two rays, calculated with Snell's law. The eye sees the fish where the dashed lines meet.</figcaption></figure>
+<p>From straight above, the angles are small, and sines and tangents are nearly equal. Then Snell's law gives a simple result for the <b>apparent depth</b> $d'$ of something at a depth $d$, seen from air:</p>
+<p>$$d' = \frac{d}{n}$$</p>
+<p>A pool 2.0 m deep looks 1.5 m deep. Seen at a slant it looks shallower still. That is why a pool can look safe to stand in when it is not.</p>
+<div class="worked">
+<p><b>Worked problem: the thickness of a cover glass.</b> A microscope is focused on a scratch on top of a slide. A cover glass is laid over the scratch, and the microscope must be raised by 0.058 mm to bring the scratch back into focus. The glass has $n = 1.52$. How thick is it?</p>
+<p><b>1. What happened.</b> Seen through a glass of thickness $t$, the scratch seems to lie at a depth $\frac{t}{n}$ under its top. So it seems to have moved up by $t - \frac{t}{n}$.</p>
+<p><b>2. Solve.</b> $t\left(1 - \frac{1}{1.52}\right) = 0.342\,t = 0.058\ \text{mm}$, so $t = 0.17\ \text{mm}$.</p>
+<p><b>3. Check.</b> Common cover glasses are 0.17 mm thick.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing angles instead of sines.</b> $\frac{50°}{1.333}$ is not the answer.</li>
+<li><b>Using the angle from the surface.</b> Subtract it from 90° first.</li>
+<li><b>Swapping the indices.</b> Each $n$ stays with the angle in its own material.</li>
+<li><b>Changing the frequency.</b> It is the speed and the wavelength that change. Green light stays green for a diver.</li>
+</ul>

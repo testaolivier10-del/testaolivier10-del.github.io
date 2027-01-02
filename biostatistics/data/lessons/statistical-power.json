@@ -1,0 +1,71 @@
+{
+ "topic": "statistical-power",
+ "hook": "A team spends two years and a lot of money, and the result is \"not significant\". Did the treatment fail, or was the study too small to see it? You can work out the odds before the first patient is enrolled.",
+ "prereq": [
+  {
+   "q": "What is β?",
+   "options": [
+    "The chance of missing a real effect",
+    "The chance of a false alarm",
+    "The cutoff for the p-value"
+   ],
+   "correct": 0,
+   "why": "β is the Type II error rate, for an effect of a stated size.",
+   "review": "type-i-type-ii"
+  },
+  {
+   "q": "You collect 4 times as much data. What happens to the standard error of the mean?",
+   "options": [
+    "It halves",
+    "It is divided by 4",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "It falls with the square root of <i>n</i>.",
+   "review": "standard-error-bars"
+  }
+ ],
+ "figure": {
+  "figure": "statistical-power-sample-size",
+  "caption": "The green area is the power. The true gain is 5 seconds in both panels."
+ },
+ "chain": [
+  {
+   "cause": "You collect more data, or measure more precisely",
+   "effect": "the standard error shrinks"
+  },
+  {
+   "cause": "Both curves get narrower",
+   "effect": "they overlap less"
+  },
+  {
+   "cause": "Less of the true curve falls short of the cutoff",
+   "effect": "β falls"
+  },
+  {
+   "cause": "Power is 1 − β",
+   "effect": "a real effect is found more often"
+  }
+ ],
+ "ideas": [
+  "Power is the chance of rejecting when a stated effect is real.",
+  "Two steps: find the cutoff with the <b>null</b> value, then find the area beyond it with the <b>true</b> value.",
+  "Power rises with a larger effect, more data, less scatter and a larger α.",
+  "Many plans aim for 0.80 or 0.90."
+ ],
+ "misconception": {
+  "wrong": "The trial was not significant, so the treatment does not work.",
+  "right": "First ask what power the trial had. With a power of 0.35 it would miss a real effect 65% of the time."
+ },
+ "check": [
+  "bst-statistical-power-1",
+  "bst-statistical-power-2",
+  "bst-statistical-power-3",
+  "bst-statistical-power-4",
+  "bst-statistical-power-6",
+  "bst-statistical-power-7",
+  "bst-statistical-power-10",
+  "bst-statistical-power-14"
+ ],
+ "summary": "Statistical power is the chance that a study finds an effect of a stated size, if it is there. Find the cutoff under the null hypothesis, then the area beyond it under the true value. Power grows with the effect, the sample size and the precision, and with a larger α. A study with low power says little when it finds nothing."
+}

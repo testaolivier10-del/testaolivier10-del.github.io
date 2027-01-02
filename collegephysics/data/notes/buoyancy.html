@@ -1,0 +1,55 @@
+<p>A person who weighs 725 N sits on a chair that hangs from a scale. The chair is lowered into a pool until the head is under. The scale now reads 33 N. The person has lost no weight. Something else holds up the other 692 N.</p>
+
+<h2>Where the push comes from</h2>
+<p>Pressure grows with depth. So water pushes harder on the bottom of an object than on its top. The sideways pushes cancel. What is left is a net upward force, the <b>buoyant force</b>, $F_B$.</p>
+<figure id="fig-pressure" data-fig="buoyancy-pressure"><figcaption>The arrows are longer where the water is deeper. The difference between bottom and top is the buoyant force.</figcaption></figure>
+<p>For a block of height $H$ and area $A$, the difference in pressure is $\rho gH$. So $F_B = \rho gHA = \rho gV$. That is the weight of a volume $V$ of water. The depth has dropped out.</p>
+
+<h2>Archimedes' principle</h2>
+<p>The result holds for any shape. The buoyant force equals the weight of the fluid that the object pushes aside, the <b>displaced fluid</b>:</p>
+<p>$$F_B = \rho_{fluid}\,V_{displaced}\,g$$</p>
+<p>To see why, think of the same shape made of water, at rest inside the lake. The water around it holds it up exactly, so it pushes with that weight. Put a statue in the same place, and the water around it pushes just as before.</p>
+<p>Two warnings. The density is that of the fluid, not of the object. The volume is the part below the surface, which may be less than the whole object.</p>
+
+<h2>Sink, hover or float</h2>
+<table class="compare">
+<thead><tr><th>Average density of the object</th><th>Fully under water</th><th>At rest in the end</th></tr></thead>
+<tbody>
+<tr><td>Larger than the fluid</td><td>F<sub>B</sub> is less than mg</td><td>On the bottom, F<sub>B</sub> + F<sub>N</sub> = mg</td></tr>
+<tr><td>Equal to the fluid</td><td>F<sub>B</sub> equals mg</td><td>Hovers at any depth</td></tr>
+<tr><td>Smaller than the fluid</td><td>F<sub>B</sub> is more than mg</td><td>Floats, partly above, F<sub>B</sub> = mg</td></tr>
+</tbody>
+</table>
+<p>For a floating object, set the two weights equal: $\rho_{object}V = \rho_{fluid}V_{below}$. So the fraction below the surface is the ratio of the densities:</p>
+<p>$$\frac{V_{below}}{V} = \frac{\rho_{object}}{\rho_{fluid}}$$</p>
+<figure id="fig-raft" data-fig="buoyancy-raft"><figcaption>Pine has 52% of the density of water, so 52% of the raft is below the surface.</figcaption></figure>
+<p>A steel ship floats because it is mostly air. Its average density, with the air inside the hull, is below that of water. Let water in, and the average density goes up until the ship sinks.</p>
+<p>To solve a problem, treat $F_B$ as one more force. Draw the free-body diagram with the weight, the buoyant force and any string, scale or ground. Then use $\Sigma F = 0$ for an object at rest, or $\Sigma F = ma$ if it accelerates. Drag comes in once it moves.</p>
+<div class="worked">
+<p><b>Worked problem: a buoy on a chain.</b> A hollow buoy has a volume of 0.180 m³ and a mass of 45.0 kg. A chain holds it fully under seawater (1025 kg/m³). Find the pull of the chain. How much of the buoy would be under water if the chain broke?</p>
+<p><b>1. Buoyant force.</b> $F_B = (1025\text{ kg/m}^3)(0.180\text{ m}^3)(9.80\text{ m/s}^2) = 1810\text{ N}$.</p>
+<p><b>2. Forces, up positive.</b> The weight, 441 N, and the chain pull down: $1810 - 441 - F_T = 0$. $F_T = 1370\text{ N}$.</p>
+<p><b>3. Floating free.</b> The density of the buoy is $\frac{45.0\text{ kg}}{0.180\text{ m}^3} = 250\text{ kg/m}^3$. The fraction below is $\frac{250}{1025} = 0.24$.</p>
+</div>
+
+<h2>Weighing in water</h2>
+<p>Hang an object from a scale and lower it into water. The scale reads less, by $F_B$. This reading is called the <b>apparent weight</b> in the fluid. It gives the volume of an object of any shape, and so its density.</p>
+<div class="worked">
+<p><b>Worked problem: is the ring gold?</b> A ring weighs 0.1470 N in air and 0.1369 N in water. Pure gold has a density of 19,300 kg/m³. Is it gold?</p>
+<p><b>1. Buoyant force.</b> $0.1470\text{ N} - 0.1369\text{ N} = 0.0101\text{ N}$.</p>
+<p><b>2. A short cut.</b> Weight and buoyant force both contain the volume and $g$: $\frac{mg}{F_B} = \frac{\rho_{ring}}{\rho_{water}}$.</p>
+<p><b>3. Density.</b> $\rho_{ring} = \frac{0.1470}{0.0101}(1000\text{ kg/m}^3) = 14{,}600\text{ kg/m}^3$.</p>
+<p><b>4. Answer.</b> It is not pure gold. An alloy of three quarters gold would have about 15,000 kg/m³, so it could be close to that.</p>
+</div>
+<p>The same method measures body fat. Fat is less dense than muscle and bone, so a person with more fat displaces more water for each kilogram.</p>
+
+<h2>Balloons</h2>
+<p>Air is a fluid too. It pushes up on you with a little less than 1 N, which you never notice. A balloon is large and light, so for it the push matters. The lift left for the load is the weight of the displaced air minus the weight of the gas inside. As the balloon rises, the air around it gets thinner and pushes less. A balloon with a stretchy skin grows as it rises, until it bursts.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the density of the object in $F_B$.</b></li>
+<li><b>Using the whole volume of an object that floats.</b> Just the part below the surface counts.</li>
+<li><b>Making the buoyant force grow with depth.</b> It stays the same once the object is fully under.</li>
+<li><b>Setting $F_B = mg$ for something on the bottom.</b> The ground also pushes up.</li>
+</ul>

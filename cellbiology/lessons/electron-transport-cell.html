@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>…the proton gradient — Cell and Molecular Biology | LevlPrep</title>
+<meta name="description" content="The electron transport chain passes electrons from NADH to oxygen and pumps protons out of the matrix.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/lessons/electron-transport-cell.html">
+<meta property="og:title" content="…the proton gradient — Cell and Molecular Biology | LevlPrep">
+<meta property="og:description" content="The electron transport chain passes electrons from NADH to oxygen and pumps protons out of the matrix.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/lessons/electron-transport-cell.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/lessons/electron-transport-cell.html#lesson",
+      "name": "Electron transport and the proton gradient",
+      "url": "https://levlprep.com/cellbiology/lessons/electron-transport-cell.html",
+      "description": "The electron transport chain passes electrons from NADH to oxygen and pumps protons out of the matrix.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".cel-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "electron transport chain"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "ubiquinone"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "cytochrome c"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "proton-motive force"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "ATP synthase"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "chemiosmosis"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "uncoupler"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "rotenone"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mitochondria and chloroplasts",
+          "item": "https://levlprep.com/cellbiology/chapters/energy-organelles.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Electron transport and the proton gradient",
+          "item": "https://levlprep.com/cellbiology/lessons/electron-transport-cell.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="electron-transport-cell" data-unit="energy-organelles">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="cellbiology">
+<section class="band short r3-lband" aria-label="Cell and Molecular Biology: Learn"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/energy-organelles.html">Mitochondria and chloroplasts</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Electron transport and the proton gradient</span></nav>
+<p class="issue">Cell and Molecular Biology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="cellbiology">
+<button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail cel-nav-ref" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="cel-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 88 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-and-methods"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Cells and how we study them</span><span class="tb-toc-count" data-toc-ch="cells-and-methods">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecules-of-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">The molecules cells are made of</span><span class="tb-toc-count" data-toc-ch="molecules-of-cells">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosomes-chromatin"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Chromosomes and chromatin</span><span class="tb-toc-count" data-toc-ch="chromosomes-chromatin">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-replication-repair"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">DNA replication and repair</span><span class="tb-toc-count" data-toc-ch="dna-replication-repair">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transcription-rna"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Transcription and RNA processing</span><span class="tb-toc-count" data-toc-ch="transcription-rna">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#translation-proteins"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Translation and the life of a protein</span><span class="tb-toc-count" data-toc-ch="translation-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-genes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling gene expression</span><span class="tb-toc-count" data-toc-ch="controlling-genes">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-techniques"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Molecular biology techniques</span><span class="tb-toc-count" data-toc-ch="molecular-techniques">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Membranes and transport</span><span class="tb-toc-count" data-toc-ch="membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-sorting"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Compartments and protein sorting</span><span class="tb-toc-count" data-toc-ch="protein-sorting">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vesicle-traffic"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Vesicle traffic</span><span class="tb-toc-count" data-toc-ch="vesicle-traffic">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#energy-organelles"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Mitochondria and chloroplasts</span><span class="tb-toc-count" data-toc-ch="energy-organelles">0/4</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/mitochondria-structure.html" data-toc-t="mitochondria-structure"><span class="tb-toc-tick"></span>Mitochondria</a><a class="tb-toc-topic on" href="../lessons/electron-transport-cell.html" data-toc-t="electron-transport-cell" aria-current="page"><span class="tb-toc-tick"></span>Electron transport and the proton gradient</a><a class="tb-toc-topic" href="../lessons/chloroplast-function.html" data-toc-t="chloroplast-function"><span class="tb-toc-tick"></span>Chloroplasts</a><a class="tb-toc-topic" href="../lessons/organelle-genomes.html" data-toc-t="organelle-genomes"><span class="tb-toc-tick"></span>Organelle genomes and dynamics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytoskeleton"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">The cytoskeleton and movement</span><span class="tb-toc-count" data-toc-ch="cytoskeleton">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-signaling"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Cell signaling</span><span class="tb-toc-count" data-toc-ch="cell-signaling">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-division-death"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">The cell cycle, division and death</span><span class="tb-toc-count" data-toc-ch="cell-division-death">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-in-tissues"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Cells in tissues and cancer</span><span class="tb-toc-count" data-toc-ch="cells-in-tissues">0/5</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="cel-ls cx-ls cel-stepped" data-course="cellbiology" data-next-title="Chloroplasts" data-next-unit="energy-organelles">
+  <main id="main" class="cel-ls-main cel-lesson ls-main">
+  <header class="cel-ls-hero">
+    <div class="eyebrow">Chapter 12 · Topic 12.2</div>
+    <h1>Electron transport and the proton gradient</h1>
+    <p class="lede">The electron transport chain passes electrons from NADH to oxygen and pumps protons out of the matrix.</p>
+    <p class="cel-tags cel-nav-ref"><span class="cel-tag">Explain a concept</span><span class="cel-tag">Trace a process</span></p>
+  </header>
+  <aside class="cel-ls-rail cel-nav-ref" aria-label="Lesson parts">
+    <p class="cel-ls-k cx-ls-k">Chapter 12 · Mitochondria and chloroplasts</p>
+    <p class="cel-ls-links"><a href="../chapters/energy-organelles.html">&larr; Back to the chapter</a><a href="../notes/electron-transport-cell.html">Read the notes</a></p>
+    <div class="cel-ls-prog cx-ls-prog"><div class="cel-ls-track"><div class="cel-ls-fill"></div></div><span class="cel-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="cel-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="cel-ls-card">
+  <section class="cel-part cel-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="cel-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="cel-step-body cel-hook">In 1961 Peter Mitchell proposed that cells link the burning of food to the making of ATP by nothing more than protons on one side of a membrane. Many experts did not believe it. The tests that changed their minds are the ones in this topic.</div>
+  </section>
+  <section class="cel-part cel-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="cel-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Earlier topics"><ul class="cel-links"><li><a href="../notes/mitochondria-structure.html">Mitochondria</a></li></ul></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="cel-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="cel-step-body"><div class="cel-qs" data-set="prereq"><div class="cel-q" data-qid="electron-transport-cell-pre-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> Which mitochondrial membrane can hold a gradient of protons?</p><ol class="cel-opts"><li>The inner one</li><li>The outer one</li><li>Both equally well</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>The outer membrane is full of porins.</p><ul><li><b>Correct:</b> The inner one: </li><li>The outer one: </li><li>Both equally well: </li></ul></details></div><div class="cel-q" data-qid="electron-transport-cell-pre-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> The inside of a membrane is negative. Which way does the voltage pull a proton?</p><ol class="cel-opts"><li>Inward</li><li>Outward</li><li>Neither way</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>A proton is positive, so a negative inside attracts it.</p><ul><li><b>Correct:</b> Inward: </li><li>Outward: </li><li>Neither way: </li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="figure" aria-labelledby="h-figure">
+    <p class="cel-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="cel-step-body"><figure class="cel-figure cel-lesson-fig"><div class="cel-figimg" data-fig="electron-transport-cell-chain"><img src="../figures/electron-transport-cell-chain.svg" alt="The inner mitochondrial membrane with complexes I, II, III and IV and ATP synthase. Red arrows show electrons from NADH passing complex I, ubiquinone, complex III, cytochrome c and complex IV to oxygen, which becomes water. Blue arrows show protons pumped out by complexes I, III and IV and flowing back into the matrix through ATP synthase, which turns ADP into ATP." width="640" height="483" loading="lazy" decoding="async"></div><figcaption>Red: electrons. Blue: protons. The two flows meet only through the gradient. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="cel-part cel-step" id="chain" aria-labelledby="h-chain">
+    <p class="cel-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="cel-step-body"><ol class="cel-chain"><li><span class="cel-cause">Electrons pass from <a class="gl" href="../notes/mitochondria-structure.html" data-c="nadh-carrier">NADH</a> to oxygen</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">complexes I, III and IV pump protons out of the matrix</span></li><li><span class="cel-cause">Protons collect outside</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">a voltage and a pH difference build up: the <span class="gl" tabindex="0" data-c="proton-motive-force">proton-motive force</span></span></li><li><span class="cel-cause">Protons flow back through <span class="gl" tabindex="0" data-c="atp-synthase">ATP synthase</span></span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">a rotor turns and ATP is made</span></li><li><span class="cel-cause">No ADP, or a blocked synthase</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">the gradient gets too steep, and electron flow slows down</span></li></ol></div>
+  </section>
+  <section class="cel-part cel-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="cel-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="cel-step-body"><ul class="cel-ideas"><li><b>Order:</b> I or II, <span class="gl" tabindex="0" data-c="ubiquinone">ubiquinone</span>, III, <span class="gl" tabindex="0" data-c="cytochrome-c">cytochrome c</span>, IV, oxygen.</li><li><b>Pumps:</b> I, III and IV. Complex II does not pump.</li><li>The voltage gives most of the proton-motive force and the pH gives the rest.</li><li><b>Oligomycin</b> blocks the synthase: oxygen use falls. An <b><span class="gl" tabindex="0" data-c="uncoupler">uncoupler</span></b> opens a leak: oxygen use rises, ATP falls.</li><li>To find a block, feed in electrons before and after it.</li></ul></div>
+  </section>
+  <section class="cel-part cel-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="cel-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="cel-step-body cel-misconception"><p class="cel-wrong"><b>The wrong idea:</b> If <a class="gl" href="../notes/cell-types.html" data-c="mitochondrion">mitochondria</a> use a lot of oxygen, they must be making a lot of ATP.</p><p class="cel-right"><b>What actually happens:</b> Oxygen use shows electron flow. With an uncoupler the flow is at its fastest while hardly any ATP is made.</p></div>
+  </section>
+  <section class="cel-part cel-step" id="check" aria-labelledby="h-check">
+    <p class="cel-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="cel-step-body"><p class="cel-hint">Anything you miss goes into your review queue.</p><div class="cel-qs" data-set="check"><div class="cel-set"><section class="cel-stim" data-stim="electron-transport-cell-s1" aria-labelledby="stim-electron-transport-cell-s1"><p class="cel-stim-k">Data</p><h3 id="stim-electron-transport-cell-s1">Reading an oxygen electrode</h3><div class="cel-stim-text">Mitochondria sit in a sealed, stirred chamber with fuel and phosphate. An electrode follows the oxygen. Additions are made one after another, and each stays in the chamber.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Oxygen use after each addition (invented data for practice)"><table class="cel-data"><caption>Oxygen use after each addition (invented data for practice)</caption><thead><tr><th scope="col">Step</th><th scope="col">Added</th><th scope="col">Oxygen use (nmol/min per mg)</th></tr></thead><tbody><tr><th scope="row">1</th><td>Fuel only</td><td>14</td></tr><tr><th scope="row">2</th><td>ADP</td><td>98</td></tr><tr><th scope="row">3</th><td>Oligomycin</td><td>15</td></tr><tr><th scope="row">4</th><td>An uncoupler</td><td>126</td></tr><tr><th scope="row">5</th><td>Cyanide</td><td>2</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-electron-transport-cell-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> How many times does oxygen use rise when ADP is added?</p><p class="cel-small">Type a number.</p><details class="cel-q-key"><summary>Show the answer</summary><p><math class="cel-m"><semantics><mrow><mfrac><mn>98</mn><mn>14</mn></mfrac><mo>=</mo><mn>7.0</mn></mrow><annotation encoding="application/x-tex">\frac{98}{14} = 7.0</annotation></semantics></math> times. A high ratio shows that the inner membrane is tight.</p><ul><li>Answer: 7</li></ul></details></div><div class="cel-q" data-qid="cel-electron-transport-cell-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> Oligomycin blocks ATP synthase and not the electron transport chain. Why does oxygen use fall in step 3?</p><ol class="cel-opts"><li>Oligomycin takes the place of oxygen at complex IV</li><li>Protons cannot flow back, so pumping slows</li><li>The matrix runs out of fuel once ATP is made</li><li>ADP is pumped out and carries the oxygen away</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Electron flow and ATP synthesis are tied through the gradient. Hold one and the other slows.</p><ul><li>Oligomycin takes the place of oxygen at complex IV: In step 4 oxygen use is high again with oligomycin still there.</li><li><b>Correct:</b> Protons cannot flow back, so pumping slows: Right: the gradient gets so steep that the pumps stall, and electrons stall with them.</li><li>The matrix runs out of fuel once ATP is made: Fuel was not used up: step 4 is the fastest of all.</li><li>ADP is pumped out and carries the oxygen away: Oxygen is not carried by ADP.</li></ul></details></div><div class="cel-q" data-qid="cel-electron-transport-cell-3"><p class="cel-q-stem"><span class="cel-q-n">3.</span> How much ATP is made during step 4, compared with step 2?</p><ol class="cel-opts"><li>More, because oxygen use is higher</li><li>The same, because the amount of fuel has not changed</li><li>A little less, because some ADP is used up</li><li>Almost none, since protons skip the synthase</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Fast oxygen use shows that electrons are flowing. It does not show that ATP is being made.</p><ul><li>More, because oxygen use is higher: Higher oxygen use usually means more ATP, but not when protons take a shortcut.</li><li>The same, because the amount of fuel has not changed: The same fuel can be burned with or without making ATP.</li><li>A little less, because some ADP is used up: ATP synthase is blocked, and the gradient is gone as well.</li><li><b>Correct:</b> Almost none, since protons skip the synthase: Right: the uncoupler lets them leak back, and the energy leaves as heat.</li></ul></details></div></div><div class="cel-set"><section class="cel-stim" data-stim="electron-transport-cell-s2" aria-labelledby="stim-electron-transport-cell-s2"><p class="cel-stim-k">Data</p><h3 id="stim-electron-transport-cell-s2">Where is the block?</h3><div class="cel-stim-text">Mitochondria are given one of three sources of electrons. Source 1 feeds complex I through NADH. Source 2 feeds complex II. Source 3 is a dye that hands electrons straight to cytochrome c. The table shows oxygen use as a percent of the rate without inhibitor.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Oxygen use with three electron sources (invented data for practice)"><table class="cel-data"><caption>Oxygen use with three electron sources (invented data for practice)</caption><thead><tr><th scope="col">Inhibitor</th><th scope="col">Source 1</th><th scope="col">Source 2</th><th scope="col">Source 3</th></tr></thead><tbody><tr><th scope="row">Rotenone</th><td>3</td><td>98</td><td>99</td></tr><tr><th scope="row">Antimycin</th><td>2</td><td>4</td><td>96</td></tr><tr><th scope="row">Cyanide</th><td>1</td><td>2</td><td>3</td></tr><tr><th scope="row">Compound K</th><td>4</td><td>5</td><td>97</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-electron-transport-cell-5"><p class="cel-q-stem"><span class="cel-q-n">4.</span> Where does compound K act?</p><ol class="cel-opts"><li>At complex I</li><li>At complex II, before ubiquinone</li><li>At or near complex III</li><li>At complex IV</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Look for the first point after which electrons still get through.</p><ul><li>At complex I: Then source 2 would still work, as it does with rotenone.</li><li>At complex II, before ubiquinone: Then source 1 would still work.</li><li><b>Correct:</b> At or near complex III: Right: both sources that pass complex III fail, and the one that enters after it works.</li><li>At complex IV: Then the dye would fail as well.</li></ul></details></div><div class="cel-q" data-qid="cel-electron-transport-cell-6"><p class="cel-q-stem"><span class="cel-q-n">5.</span> Mitochondria are treated with rotenone. Which source of electrons brings back a proton gradient?</p><ol class="cel-opts"><li>Source 1, since NADH holds the most energy</li><li>Source 2, since its electrons go on to complexes III and IV</li><li>Source 1 and source 2 equally, since both end on oxygen</li><li>Source 1 with a double dose of NADH</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Entering after the block saves the rest of the chain. Less is pumped for each pair of electrons, because complex I is skipped.</p><ul><li>Source 1, since NADH holds the most energy: Its electrons enter at complex I, which is blocked.</li><li><b>Correct:</b> Source 2, since its electrons go on to complexes III and IV: Right: these two still pump, although complex I does not.</li><li>Source 1 and source 2 equally, since both end on oxygen: Source 1 cannot pass its electrons on, so none of them reach oxygen.</li><li>Source 1 with a double dose of NADH: More NADH does not open a blocked complex.</li></ul></details></div></div><div class="cel-q" data-qid="cel-electron-transport-cell-12"><p class="cel-q-stem"><span class="cel-q-n">6.</span> The matrix of a cell is at pH 7.8 and the intermembrane space at pH 7.0. The matrix is 150 mV more negative. What is the free energy change for moving 1 mol of protons into the matrix, in kJ/mol, at 37 °C?</p><p class="cel-small">Type a number, then its unit (kJ/mol).</p><details class="cel-q-key"><summary>Show the answer</summary><p>pH part: <math class="cel-m"><semantics><mrow><mi>R</mi><mi>T</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7.8</mn></mrow></msup><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7.0</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">RT \ln\frac{10^{-7.8}}{10^{-7.0}}</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>2.58</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.84</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2.58 \times (-1.84)</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4.8</mn></mrow><annotation encoding="application/x-tex">= -4.8</annotation></semantics></math> kJ/mol. Voltage part: <math class="cel-m"><semantics><mrow><mn>96.5</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.150</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>14.5</mn></mrow><annotation encoding="application/x-tex">96.5 \times (-0.150) = -14.5</annotation></semantics></math> kJ/mol. Together −19.2 kJ/mol.</p><ul><li>Answer: -19.22 kJ/mol</li></ul></details></div><div class="cel-q" data-qid="cel-electron-transport-cell-13"><p class="cel-q-stem"><span class="cel-q-n">7.</span> Making 1 mol of ATP in this cell takes 52 kJ. Each mole of protons that flows in gives 19 kJ. What is the smallest average number of protons needed for each ATP?</p><p class="cel-small">Type a number.</p><details class="cel-q-key"><summary>Show the answer</summary><p><math class="cel-m"><semantics><mrow><mfrac><mn>52</mn><mn>19</mn></mfrac><mo>=</mo><mn>2.7</mn></mrow><annotation encoding="application/x-tex">\frac{52}{19} = 2.7</annotation></semantics></math>. The number does not have to be whole, because a full turn of the rotor makes 3 ATP.</p><ul><li>Answer: 2.737</li></ul></details></div><div class="cel-q" data-qid="cel-electron-transport-cell-14"><p class="cel-q-stem"><span class="cel-q-n">8.</span> Follow the energy.</p><p class="cel-small">Fill in each blank.</p><details class="cel-q-key"><summary>Show the answer</summary><p>Electrons, then protons, then ATP.</p><ul><li>A complete answer: Electrons from NADH end up on oxygen. Their energy pumps protons from the matrix into the intermembrane space. Protons flow back through ATP synthase, which makes ATP.</li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="summary" aria-labelledby="h-summary">
+    <p class="cel-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="cel-step-body">The <span class="gl" tabindex="0" data-c="electron-transport-chain">electron transport chain</span> passes electrons from NADH to oxygen and pumps protons out of the matrix. The proton-motive force that builds up drives ATP synthase. Inhibitors, uncouplers and artificial membranes all point to the same link between the two: the gradient itself.</div>
+  </section>
+  <section class="cel-part cel-step" id="next" aria-labelledby="h-next">
+    <p class="cel-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="chloroplast-function.html">Chloroplasts &rarr;</a></p></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="connections" aria-labelledby="h-connections">
+    <p class="cel-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="cel-step-body"><ul class="cel-links cel-nav-ref"><li><a href="../notes/mitochondria-structure.html">Back: Mitochondria (12.1)</a></li><li><a href="chloroplast-function.html">Next: Chloroplasts (12.3)</a></li></ul></div>
+  </section>
+    <div class="cel-ls-actions cel-nav-ref"><button type="button" class="cel-ls-back">&larr; Previous</button><button type="button" class="cel-ls-go">Continue &rarr;</button><a class="cel-ls-go" hidden href="chloroplast-function.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.cel-ls'),p=s&&s.querySelectorAll('.cel-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.cel-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('cellbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="lesson:electron-transport-cell">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="cel-page-data">{"topic":"electron-transport-cell","unit":"energy-organelles","free":false,"prereq":[{"id":"electron-transport-cell-pre-1","type":"single","unit":"energy-organelles","topic":"electron-transport-cell","q":"Which mitochondrial membrane can hold a gradient of protons?","options":["The inner one","The outer one","Both equally well"],"correct":0,"why":{"correct":"The outer membrane is full of porins.","options":["","",""]},"reviewHref":"../notes/mitochondria-structure.html","reviewTitle":"Mitochondria"},{"id":"electron-transport-cell-pre-2","type":"single","unit":"energy-organelles","topic":"electron-transport-cell","q":"The inside of a membrane is negative. Which way does the voltage pull a proton?","options":["Inward","Outward","Neither way"],"correct":0,"why":{"correct":"A proton is positive, so a negative inside attracts it.","options":["","",""]},"reviewHref":"../notes/membrane-potential.html","reviewTitle":"Membrane potential"}],"check":[{"id":"cel-electron-transport-cell-1","type":"numeric","unit":"energy-organelles","topic":"electron-transport-cell","practice":"4","level":"apply","diff":1,"stimulus":"electron-transport-cell-s1","q":"How many times does oxygen use rise when ADP is added?","numeric":{"from":{"fn":"div","args":[98,14]},"prob":false,"tol":0.1,"mistakes":[{"value":84,"why":"That is the difference in rate. The question asks for a ratio."}],"answer":7},"why":{"correct":"\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>98\u003c/mn>\u003cmn>14\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>7.0\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{98}{14} = 7.0\u003c/annotation>\u003c/semantics>\u003c/math> times. A high ratio shows that the inner membrane is tight."}},{"id":"cel-electron-transport-cell-2","type":"single","unit":"energy-organelles","topic":"electron-transport-cell","practice":"3","level":"analyze","diff":2,"stimulus":"electron-transport-cell-s1","q":"Oligomycin blocks ATP synthase and not the electron transport chain. Why does oxygen use fall in step 3?","options":["Oligomycin takes the place of oxygen at complex IV","Protons cannot flow back, so pumping slows","The matrix runs out of fuel once ATP is made","ADP is pumped out and carries the oxygen away"],"correct":1,"why":{"correct":"Electron flow and ATP synthesis are tied through the gradient. Hold one and the other slows.","options":["In step 4 oxygen use is high again with oligomycin still there.","Right: the gradient gets so steep that the pumps stall, and electrons stall with them.","Fuel was not used up: step 4 is the fastest of all.","Oxygen is not carried by ADP."]}},{"id":"cel-electron-transport-cell-3","type":"single","unit":"energy-organelles","topic":"electron-transport-cell","practice":"6","level":"analyze","diff":2,"stimulus":"electron-transport-cell-s1","q":"How much ATP is made during step 4, compared with step 2?","options":["More, because oxygen use is higher","The same, because the amount of fuel has not changed","A little less, because some ADP is used up","Almost none, since protons skip the synthase"],"correct":3,"why":{"correct":"Fast oxygen use shows that electrons are flowing. It does not show that ATP is being made.","options":["Higher oxygen use usually means more ATP, but not when protons take a shortcut.","The same fuel can be burned with or without making ATP.","ATP synthase is blocked, and the gradient is gone as well.","Right: the uncoupler lets them leak back, and the energy leaves as heat."]}},{"id":"cel-electron-transport-cell-5","type":"single","unit":"energy-organelles","topic":"electron-transport-cell","practice":"5","level":"apply","diff":2,"stimulus":"electron-transport-cell-s2","q":"Where does compound K act?","options":["At complex I","At complex II, before ubiquinone","At or near complex III","At complex IV"],"correct":2,"why":{"correct":"Look for the first point after which electrons still get through.","options":["Then source 2 would still work, as it does with rotenone.","Then source 1 would still work.","Right: both sources that pass complex III fail, and the one that enters after it works.","Then the dye would fail as well."]}},{"id":"cel-electron-transport-cell-6","type":"single","unit":"energy-organelles","topic":"electron-transport-cell","practice":"6","level":"apply","diff":2,"stimulus":"electron-transport-cell-s2","q":"Mitochondria are treated with rotenone. Which source of electrons brings back a proton gradient?","options":["Source 1, since NADH holds the most energy","Source 2, since its electrons go on to complexes III and IV","Source 1 and source 2 equally, since both end on oxygen","Source 1 with a double dose of NADH"],"correct":1,"why":{"correct":"Entering after the block saves the rest of the chain. Less is pumped for each pair of electrons, because complex I is skipped.","options":["Its electrons enter at complex I, which is blocked.","Right: these two still pump, although complex I does not.","Source 1 cannot pass its electrons on, so none of them reach oxygen.","More NADH does not open a blocked complex."]}},{"id":"cel-electron-transport-cell-12","type":"numeric","unit":"energy-organelles","topic":"electron-transport-cell","practice":"4","level":"apply","diff":3,"q":"The matrix of a cell is at pH 7.8 and the intermembrane space at pH 7.0. The matrix is 150 mV more negative. What is the free energy change for moving 1 mol of protons into the matrix, in kJ/mol, at 37 °C?","numeric":{"from":{"fn":"transportDG","args":[{"fn":"hFromPh","args":[7.8]},{"fn":"hFromPh","args":[7]},1,-0.15,310.15]},"prob":false,"unit":"kJ/mol","askUnit":false,"tol":0.3,"mistakes":[{"from":{"fn":"transportDG","args":[{"fn":"hFromPh","args":[7.8]},{"fn":"hFromPh","args":[7]},0,0,310.15]},"why":"That is the pH part alone. The voltage pulls protons in as well.","value":-4.75019727568},{"from":{"fn":"mul","args":[96.485,-0.15]},"why":"That is the voltage part alone. The pH difference adds to it.","value":-14.47275}],"answer":-19.2229970937},"why":{"correct":"pH part: \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmi>R\u003c/mi>\u003cmi>T\u003c/mi>\u003cmi>ln\u003c/mi>\u003cmo lspace=\"0\" rspace=\"0.1667em\">&#x2061;\u003c/mo>\u003cmfrac>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>7.8\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>7.0\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">RT \\ln\\frac{10^{-7.8}}{10^{-7.0}}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>2.58\u003c/mn>\u003cmo>×\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>1.84\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 2.58 \\times (-1.84)\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>4.8\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= -4.8\u003c/annotation>\u003c/semantics>\u003c/math> kJ/mol. Voltage part: \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmn>96.5\u003c/mn>\u003cmo>×\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>0.150\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>14.5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">96.5 \\times (-0.150) = -14.5\u003c/annotation>\u003c/semantics>\u003c/math> kJ/mol. Together −19.2 kJ/mol."}},{"id":"cel-electron-transport-cell-13","type":"numeric","unit":"energy-organelles","topic":"electron-transport-cell","practice":"4","level":"apply","diff":2,"q":"Making 1 mol of ATP in this cell takes 52 kJ. Each mole of protons that flows in gives 19 kJ. What is the smallest average number of protons needed for each ATP?","numeric":{"from":{"fn":"div","args":[52,19]},"prob":false,"tol":0.06,"mistakes":[{"from":{"fn":"div","args":[19,52]},"why":"That is upside down. Divide the need by what one proton gives.","value":0.365384615385}],"answer":2.73684210526},"why":{"correct":"\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>52\u003c/mn>\u003cmn>19\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>2.7\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{52}{19} = 2.7\u003c/annotation>\u003c/semantics>\u003c/math>. The number does not have to be whole, because a full turn of the rotor makes 3 ATP."}},{"id":"cel-electron-transport-cell-14","type":"specific","unit":"energy-organelles","topic":"electron-transport-cell","practice":"3","level":"recall","diff":1,"q":"Follow the energy.","specific":{"frame":"Electrons from NADH end up on ___. Their energy pumps protons from the matrix into the ___. Protons flow back through ___, which makes ATP.","slots":{"a":{"label":"Final place of the electrons","options":["oxygen","ATP"],"correct":0,"why":{"1":"ATP receives energy, not these electrons."}},"b":{"label":"Where protons go","options":["intermembrane space","matrix"],"correct":0,"why":{"1":"That is where they come from."}},"c":{"label":"The way back","options":["ATP synthase","complex IV","porins"],"correct":0,"why":{"1":"Complex IV pumps protons out.","2":"Porins are in the outer membrane."}}},"model":"Electrons from NADH end up on oxygen. Their energy pumps protons from the matrix into the intermembrane space. Protons flow back through ATP synthase, which makes ATP."},"why":{"correct":"Electrons, then protons, then ATP."}}],"stimuli":{"electron-transport-cell-s1":{"kind":"quantitative","title":"Reading an oxygen electrode","html":"\u003cdiv class=\"cel-stim-text\">Mitochondria sit in a sealed, stirred chamber with fuel and phosphate. An electrode follows the oxygen. Additions are made one after another, and each stays in the chamber.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Oxygen use after each addition (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Oxygen use after each addition (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Step\u003c/th>\u003cth scope=\"col\">Added\u003c/th>\u003cth scope=\"col\">Oxygen use (nmol/min per mg)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>Fuel only\u003c/td>\u003ctd>14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>ADP\u003c/td>\u003ctd>98\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>Oligomycin\u003c/td>\u003ctd>15\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>An uncoupler\u003c/td>\u003ctd>126\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>Cyanide\u003c/td>\u003ctd>2\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"},"electron-transport-cell-s2":{"kind":"quantitative","title":"Where is the block?","html":"\u003cdiv class=\"cel-stim-text\">Mitochondria are given one of three sources of electrons. Source 1 feeds complex I through NADH. Source 2 feeds complex II. Source 3 is a dye that hands electrons straight to cytochrome c. The table shows oxygen use as a percent of the rate without inhibitor.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Oxygen use with three electron sources (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Oxygen use with three electron sources (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Inhibitor\u003c/th>\u003cth scope=\"col\">Source 1\u003c/th>\u003cth scope=\"col\">Source 2\u003c/th>\u003cth scope=\"col\">Source 3\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Rotenone\u003c/th>\u003ctd>3\u003c/td>\u003ctd>98\u003c/td>\u003ctd>99\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Antimycin\u003c/th>\u003ctd>2\u003c/td>\u003ctd>4\u003c/td>\u003ctd>96\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Cyanide\u003c/th>\u003ctd>1\u003c/td>\u003ctd>2\u003c/td>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Compound K\u003c/th>\u003ctd>4\u003c/td>\u003ctd>5\u003c/td>\u003ctd>97\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-expr.js" defer></script>
+<script src="../assets/cel-math.js" defer></script>
+<script src="../assets/cel-calc.js" defer></script>
+<script src="../assets/cel-grade.js" defer></script>
+<script src="../assets/cel-questions.js" defer></script>
+<script src="../assets/cel-lesson.js" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+</body>
+</html>

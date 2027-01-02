@@ -1,0 +1,62 @@
+<p>Ice melts in your hand. Perfume spreads through a room. A hot pan cools on the counter. You have never seen any of these run backward. The first law has no objection to it, because energy would be conserved either way. Something else must give events their direction.</p>
+
+<h2>Spontaneous: a word about direction</h2>
+<p>A <b>spontaneous process</b> can go on by itself under the conditions given, without steady outside help. Its reverse is nonspontaneous: it happens only while something drives it. A battery charger, for example, drives a reaction that would not run by itself.</p>
+<p>Two warnings:</p>
+<ul>
+<li><b>Spontaneous does not mean fast.</b> Iron rusts over years. Paper in air could burn at any time, but at room temperature it needs a flame to begin.</li>
+<li><b>Spontaneous does not mean exothermic.</b> Many such changes give off heat. But ice melts at 25 °C, and it takes in heat.</li>
+</ul>
+
+<h2>Counting the ways</h2>
+<p>Take six gas atoms and two joined bulbs. Each atom is in one or the other, so there are 2<sup>6</sup> = 64 arrangements. We call each one a <b>microstate</b>. All 64 are equally likely.</p>
+<figure id="fig-bulbs" data-fig="spontaneity-entropy-bulbs"><figcaption>Only one microstate has all six atoms on the left. Twenty have three on each side.</figcaption></figure>
+<p>So you see three and three far more often than six and none. Not because anything pushes the atoms apart. There are simply more ways to do it. With 100 atoms, the chance of all being on the left is 1 in 10<sup>30</sup>. With a mole of atoms, it is as good as never.</p>
+
+<h2>Entropy</h2>
+<p><b>Entropy</b>, <i>S</i>, puts this count on a useful scale. Ludwig Boltzmann found the link:</p>
+<p>$$S = k \ln W$$</p>
+<p>Here <i>W</i> is the number of microstates and <i>k</i> is the <b>Boltzmann constant</b>, 1.381 × 10<sup>−23</sup> J/K. More ways, more entropy. The log makes entropies add up: double the sample and <i>W</i> is squared, but <i>S</i> just doubles.</p>
+<p>Entropy is a state function. So Δ<i>S</i> = <i>S</i>(final) − <i>S</i>(initial), whatever the route.</p>
+<div class="worked">
+<p><b>Worked problem: twice the space.</b> One mole of an ideal gas doubles its volume at constant temperature. What is Δ<i>S</i>?</p>
+<p><b>1. Count.</b> Each particle now has twice as many places to be. For <i>N</i> particles, <i>W</i> grows by a factor of 2<sup><i>N</i></sup>.</p>
+<p><b>2. Put it in.</b> $\Delta S = k \ln 2^N = Nk \ln 2$</p>
+<p><b>3. For a mole.</b> <i>N</i><sub>A</sub> × <i>k</i> is the gas constant, 8.314 J/(mol K). So $\Delta S = 1\ \text{mol} \times 8.314\ \text{J/(mol K)} \times \ln 2 = 5.76\ \text{J/K}$.</p>
+<p><b>4. In general.</b> $\Delta S = nR \ln\frac{V_2}{V_1}$ for an ideal gas at constant temperature.</p>
+</div>
+
+<h2>Will entropy rise or fall?</h2>
+<p>You can often tell without numbers. Ask whether the particles have gained or lost freedom.</p>
+<figure id="fig-phases" data-fig="spontaneity-entropy-phases"><figcaption>From liquid to gas is by far the bigger step.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Change</th><th>Δ<i>S</i> of the system</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>Melting, boiling</th><td>positive</td><td>Particles move more freely</td></tr>
+<tr><th>More moles of gas form</th><td>positive</td><td>More particles, each with a lot of space</td></tr>
+<tr><th>A gas expands</th><td>positive</td><td>More places for each particle</td></tr>
+<tr><th>A substance is heated</th><td>positive</td><td>Energy can be spread in more ways</td></tr>
+<tr><th>Most solids dissolve</th><td>positive</td><td>Ions or molecules leave the crystal</td></tr>
+<tr><th>A gas dissolves in water</th><td>negative</td><td>Particles lose space</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: predict the sign.</b> What is the sign of Δ<i>S</i> for CaO(s) + SO<sub>3</sub>(g) → CaSO<sub>4</sub>(s) and for 2N<sub>2</sub>O(g) → 2N<sub>2</sub>(g) + O<sub>2</sub>(g)?</p>
+<p><b>1. Count gas particles.</b> In the first, 1 mol of gas becomes 0. In the second, 2 mol become 3.</p>
+<p><b>2. Decide.</b> The first is negative, the second positive.</p>
+<p><b>3. When the gas count does not change,</b> as in H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g), Δ<i>S</i> is small, and you need numbers to find its sign.</p>
+</div>
+
+<h2>The second law</h2>
+<p>Water freezes at −10 °C by itself, and its entropy falls. How can that be? Look at the surroundings. Freezing gives off heat. The heat spreads through the air, and the entropy of the air rises by more than the water lost.</p>
+<p>The <b>second law of thermodynamics</b> looks at both together. In any spontaneous process, the entropy of the universe goes up:</p>
+<p>$$\Delta S_{univ} = \Delta S_{sys} + \Delta S_{surr} > 0$$</p>
+<p>When the sum is zero, the system is at equilibrium. If it would be negative, the process runs the other way.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Judging by the system alone.</b> Its entropy may fall. The total may not.</li>
+<li><b>Reading "spontaneous" as "sudden".</b> It is about direction, not speed.</li>
+<li><b>Calling entropy mess.</b> It counts arrangements. A tidy desk has the same chemistry as a messy one.</li>
+<li><b>Using log in place of ln.</b> The equation has the natural log.</li>
+</ul>

@@ -1,0 +1,72 @@
+{
+ "topic": "replication-fidelity",
+ "hook": "Each time one of your cells divides, it types out about 12 billion letters. Its enzyme picks a wrong one roughly once in 100,000, which would mean 120,000 typing errors each time. The finished copy has only a handful.",
+ "prereq": [
+  {
+   "q": "At which end does DNA polymerase add nucleotides?",
+   "options": [
+    "The 3′ end",
+    "The 5′ end",
+    "Either end"
+   ],
+   "correct": 0,
+   "why": "A wrong nucleotide is therefore at the 3′ end, where it can be cut off again.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "What is a tandem repeat?",
+   "options": [
+    "A short unit repeated end to end",
+    "A gene with two copies",
+    "A pair of chromosomes"
+   ],
+   "correct": 0,
+   "why": "Polymerase tends to slip on such repeats, so they reveal faulty repair.",
+   "review": "genome-organization"
+  }
+ ],
+ "figure": {
+  "figure": "replication-fidelity-proofreading",
+  "caption": "A mispaired end does not fit the adding site, so it slips over to the cutting site."
+ },
+ "chain": [
+  {
+   "cause": "Polymerase picks the nucleotide that fits",
+   "effect": "about 1 error in 100,000 is made"
+  },
+  {
+   "cause": "A mispaired end stalls and is cut off",
+   "effect": "proofreading removes about 99 in 100 of the errors"
+  },
+  {
+   "cause": "Proteins behind the fork find the mispairs that are left",
+   "effect": "mismatch repair fixes about 99 in 100 of those"
+  },
+  {
+   "cause": "If one of the steps is lost",
+   "effect": "the mutation rate rises a hundredfold or more"
+  }
+ ],
+ "ideas": [
+  "Three steps in a row: choose, <b>proofread</b>, <b>mismatch repair</b>. Their effects multiply.",
+  "Proofreading cuts from the 3′ end, using a second site in the polymerase.",
+  "Mismatch repair must cut the <i>new</i> strand. <i>E. coli</i> tells it by missing methyl tags. Our cells use breaks in the new strand.",
+  "A <b>mutator</b> has lost one of the steps and gains mutations quickly.",
+  "<b>Microsatellite instability</b> is a sign of lost mismatch repair."
+ ],
+ "misconception": {
+  "wrong": "Mismatch repair can tell which base is wrong by looking at the pair.",
+  "right": "G opposite T is wrong, but either could be the mistake. The cell needs to know which strand is new."
+ },
+ "check": [
+  "cel-replication-fidelity-1",
+  "cel-replication-fidelity-2",
+  "cel-replication-fidelity-3",
+  "cel-replication-fidelity-5",
+  "cel-replication-fidelity-6",
+  "cel-replication-fidelity-9",
+  "cel-replication-fidelity-10",
+  "cel-replication-fidelity-13"
+ ],
+ "summary": "Copying is accurate because three steps follow one another: polymerase picks well, cuts off most of its errors, and mismatch repair catches most of the rest on the new strand. Losing one step multiplies the mutation rate."
+}

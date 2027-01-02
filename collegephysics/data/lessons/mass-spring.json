@@ -1,0 +1,71 @@
+{
+ "topic": "mass-spring",
+ "hook": "Astronauts cannot use a bathroom scale. In orbit the scale would read zero. So they sit on a chair with a spring, let it swing back and forth, and time it. The slower the swing, the more mass they have.",
+ "prereq": [
+  {
+   "q": "How much energy is stored in a spring with k = 200 N/m, stretched by 0.10 m?",
+   "options": [
+    "1.0 J",
+    "2.0 J",
+    "20 J"
+   ],
+   "correct": 0,
+   "why": "½kx² = ½(200)(0.10)².",
+   "review": "potential-energy"
+  },
+  {
+   "q": "An oscillator makes 4 cycles in a second. What is ω?",
+   "options": [
+    "25 rad/s",
+    "4 rad/s",
+    "0.25 rad/s"
+   ],
+   "correct": 0,
+   "why": "ω = 2πf = 2π(4).",
+   "review": "simple-harmonic-motion"
+  }
+ ],
+ "figure": {
+  "figure": "spring-three-positions",
+  "caption": "The force is largest at the ends and zero in the middle. The speed is the other way around."
+ },
+ "chain": [
+  {
+   "cause": "A spring pulls with F = −kx",
+   "effect": "the motion is simple harmonic, with ω = √(k/m)"
+  },
+  {
+   "cause": "More mass on the same spring",
+   "effect": "smaller accelerations and a longer period"
+  },
+  {
+   "cause": "A stiffer spring",
+   "effect": "larger accelerations and a shorter period"
+  },
+  {
+   "cause": "No friction",
+   "effect": "energy moves between spring and block, and the total stays ½kA²"
+  }
+ ],
+ "ideas": [
+  "<b>Period:</b> $T = 2\\pi\\sqrt{\\frac{m}{k}}$. Neither amplitude nor gravity appears.",
+  "<b>Energy:</b> $\\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}kA^2$.",
+  "<b>Hanging spring:</b> same period. The center is the point where the object would hang at rest.",
+  "<b>Springs side by side:</b> add the spring constants."
+ ],
+ "misconception": {
+  "wrong": "A larger pull gives a longer period.",
+  "right": "A larger amplitude means a longer path and a larger force. The speeds grow in step, so the period is the same."
+ },
+ "check": [
+  "cph-mass-spring-1",
+  "cph-mass-spring-2",
+  "cph-mass-spring-3",
+  "cph-mass-spring-5",
+  "cph-mass-spring-9",
+  "cph-mass-spring-11",
+  "cph-mass-spring-14",
+  "cph-mass-spring-15"
+ ],
+ "summary": "A mass on a spring moves in simple harmonic motion with T = 2π√(m/k). Four times the mass doubles the period. Energy goes back and forth between spring and motion, and the total ½kA² gives the speed at any place. Gravity shifts the center of a hanging spring but not its period."
+}

@@ -1,0 +1,753 @@
+{
+ "stimuli": {
+  "hemostasis-clotting-s1": {
+   "kind": "quantitative",
+   "title": "Four people, three tests",
+   "text": "Prothrombin time (PT) starts clotting with tissue factor. Partial thromboplastin time (aPTT) starts it by contact, through factors XII, XI, IX and VIII. Both then need X, V, II and fibrinogen.",
+   "invented": true,
+   "table": {
+    "caption": "Clotting tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "PT (s)",
+     "aPTT (s)",
+     "Platelets (per µL)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "11 to 13.5",
+      "25 to 35",
+      "150,000 to 450,000"
+     ],
+     [
+      "Ada",
+      "12",
+      "78",
+      "260,000"
+     ],
+     [
+      "Bo",
+      "31",
+      "33",
+      "240,000"
+     ],
+     [
+      "Cy",
+      "26",
+      "61",
+      "230,000"
+     ],
+     [
+      "Dot",
+      "12",
+      "29",
+      "18,000"
+     ]
+    ]
+   }
+  },
+  "hemostasis-clotting-s2": {
+   "kind": "quantitative",
+   "title": "A dose of factor VIII",
+   "text": "A man with severe hemophilia A has less than 1% of the usual factor VIII. He gets a dose at time 0.",
+   "invented": true,
+   "table": {
+    "caption": "Factor VIII after one dose (invented data for practice)",
+    "cols": [
+     "Hours after the dose",
+     "Factor VIII (% of usual)"
+    ],
+    "rows": [
+     [
+      "0",
+      "88"
+     ],
+     [
+      "11",
+      "44"
+     ],
+     [
+      "22",
+      "22"
+     ],
+     [
+      "33",
+      "11"
+     ],
+     [
+      "55",
+      "?"
+     ]
+    ]
+   }
+  },
+  "hemostasis-clotting-s3": {
+   "kind": "quantitative",
+   "title": "Clots in test tubes",
+   "text": "Plasma without cells is placed in five tubes at 37 °C. Tissue factor (with lipid) is added to all of them. Citrate binds calcium ions.",
+   "invented": true,
+   "table": {
+    "caption": "Five tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Also added",
+     "Time to clot",
+     "After one hour"
+    ],
+    "rows": [
+     [
+      "1",
+      "Calcium",
+      "12 s",
+      "Clot is firm"
+     ],
+     [
+      "2",
+      "Citrate",
+      "No clot",
+      "Liquid"
+     ],
+     [
+      "3",
+      "Calcium and heparin",
+      "No clot in 5 min",
+      "Liquid"
+     ],
+     [
+      "4",
+      "Calcium and heparin, in plasma without antithrombin",
+      "12 s",
+      "Clot is firm"
+     ],
+     [
+      "5",
+      "Calcium and tPA",
+      "12 s",
+      "Clot has dissolved"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-hemostasis-clotting-1",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "A knife cuts a small vessel in a finger. What do platelets stick to first?",
+   "options": [
+    "Threads of fibrin in the plasma",
+    "Collagen in the wall that the cut lays bare",
+    "Red blood cells near the cut",
+    "The healthy cells that line the vessel around it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Platelets pass collagen only when the lining is torn. That makes the start local.",
+    "options": [
+     "Fibrin forms later and ties the plug together.",
+     "Right: von Willebrand factor on the collagen catches them.",
+     "Red cells are caught in the clot later. They do not hold platelets.",
+     "These cells release signals that keep platelets away."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-2",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which factor could be missing in Ada?",
+   "stimulus": "hemostasis-clotting-s1",
+   "options": [
+    "Factor VII",
+    "Factor X",
+    "Fibrinogen",
+    "Factor VIII"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find the part of the chain that the long test uses and the normal test does not.",
+    "options": [
+     "That would lengthen the PT, which is normal.",
+     "Both tests need factor X, so both would be long.",
+     "Both tests end with fibrin, so both would be long.",
+     "Right: it belongs to the contact start, and just the aPTT is long."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-3",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bo has a long PT and a normal aPTT. The result fits a lack of which factor?",
+   "stimulus": "hemostasis-clotting-s1",
+   "options": [
+    "Factor VII",
+    "Factor IX",
+    "Factor V",
+    "Prothrombin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Factor VII also has the shortest life of the clotting proteins. So the PT is the first to change when the liver makes too little.",
+    "options": [
+     "Right: it is used in the tissue factor start and in no other part.",
+     "That lengthens the aPTT.",
+     "Both tests share factor V.",
+     "Both tests share prothrombin, which is factor II."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-4",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cy has a blocked bile duct, and fat is poorly absorbed. What links this to the long PT and aPTT?",
+   "stimulus": "hemostasis-clotting-s1",
+   "options": [
+    "Platelets need fat for their granules",
+    "Fibrinogen is a kind of fat, and it is now missing too",
+    "Vitamin K comes in with fat, and four factors need it",
+    "Bile activates tissue factor in the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One vitamin, four factors, both tests. If the liver itself fails, the pattern looks much the same.",
+    "options": [
+     "The platelet count is normal, and neither test measures platelets.",
+     "Fibrinogen is a protein made by the liver.",
+     "Right: II, VII, IX and X sit in both starts and in the shared path.",
+     "Bile does not enter the blood vessels as a clotting signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-5",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of bleeding do you expect in Dot?",
+   "stimulus": "hemostasis-clotting-s1",
+   "options": [
+    "Slow bleeding into the knees days after a fall",
+    "Many tiny red dots in the skin and bleeding gums",
+    "No unusual bleeding, as both times are normal",
+    "Clots in the veins of the legs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Platelet problems show at once and at the surface. Factor problems show later and deep inside.",
+    "options": [
+     "Deep bleeding into joints is typical when a clotting factor is missing.",
+     "Right: platelets seal the small leaks of daily life, and there are too few.",
+     "Neither test counts platelets, and 18,000 per µL is very low.",
+     "Too few platelets lead to bleeding, not to clots."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-6",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Factor VIII in the plasma of Ada is 4% of the usual level. Her plasma is mixed with an equal volume of ordinary plasma (100%). What is the level in the mixture, in percent?",
+   "stimulus": "hemostasis-clotting-s1",
+   "why": {
+    "correct": "(4 + 100)/2 = 52%. That is enough for a normal aPTT, so the test corrects. A missing factor is replaced by mixing. A blocking antibody is not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      4,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 104,
+      "why": "The volume has doubled, so take the mean of the two."
+     },
+     {
+      "value": 50,
+      "why": "Close, but her own plasma adds a little: (4 + 100)/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-7",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of factor VIII here, in hours?",
+   "stimulus": "hemostasis-clotting-s2",
+   "why": {
+    "correct": "88 to 44 to 22 to 11 is three halvings in 33 hours: 33/3 = 11 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      33,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "In 22 hours it halves twice, from 88 to 22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-8",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What level do you expect at 55 hours, in percent?",
+   "stimulus": "hemostasis-clotting-s2",
+   "why": {
+    "correct": "55/11 = 5 half-lives. 88/2<sup>5</sup> = 88/32 = 2.75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      88,
+      55,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        88,
+        5
+       ]
+      },
+      "why": "Each half-life halves the level. Five of them divide it by 32."
+     },
+     {
+      "value": 5.5,
+      "why": "That is the level after 4 half-lives, at 44 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-9",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new dose is planned when the level reaches 3%. How many hours after the first dose is that?",
+   "stimulus": "hemostasis-clotting-s2",
+   "why": {
+    "correct": "Number of half-lives: ln(88/3)/ln 2 = 3.379/0.693 = 4.87. Times 11 hours: 54 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      11,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            88,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            88,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the number of half-lives. Multiply by 11 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-10",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Factor VIII holds factor IXa and factor X close together on a platelet. A newer drug is an antibody that binds IXa with one arm and X with the other. Why can it help this man?",
+   "stimulus": "hemostasis-clotting-s2",
+   "options": [
+    "It does the job of factor VIII as a holder",
+    "It makes his liver produce factor VIII",
+    "It cuts fibrinogen in place of thrombin",
+    "It protects the clot from plasmin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Factor VIII is a helper, not an enzyme. A helper can be replaced by something with the same shape of grip.",
+    "options": [
+     "Right: IXa can activate X again, although factor VIII is still missing.",
+     "The gene is still faulty. The drug replaces a function, not the protein.",
+     "The drug is no enzyme. It brings an enzyme and its target together.",
+     "It acts early in the chain, before any fibrin is there."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-11",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does comparing tubes 3 and 4 show?",
+   "stimulus": "hemostasis-clotting-s3",
+   "options": [
+    "Heparin binds the calcium ions in the plasma",
+    "Heparin dissolves fibrin when it has formed",
+    "Antithrombin is needed for a clot to form",
+    "Heparin works through antithrombin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A drug can act by speeding up a brake the body already has.",
+    "options": [
+     "Then tube 4 would not clot either.",
+     "No fibrin formed in tube 3, so there was nothing to dissolve.",
+     "Tube 4 has none and clots in 12 seconds.",
+     "Right: without that protein, heparin makes no difference."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-12",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plasma without plasminogen is used for tube 5. What happens?",
+   "stimulus": "hemostasis-clotting-s3",
+   "options": [
+    "No clot forms at any time",
+    "The clot forms and dissolves sooner",
+    "The clot forms and stays firm",
+    "The clot forms after five minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "tPA is not the scissors. It makes the scissors.",
+    "options": [
+     "Plasminogen has no part in making fibrin.",
+     "tPA has nothing to act on, so nothing cuts the fibrin.",
+     "Right: tPA works by turning plasminogen into plasmin, and that is missing.",
+     "The start of clotting is the same as before."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-13",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tubes for some blood tests contain citrate. What must the lab do to run a clotting test on that blood?",
+   "stimulus": "hemostasis-clotting-s3",
+   "options": [
+    "Add platelets, since citrate destroys them",
+    "Add calcium, since citrate holds it",
+    "Add fibrin, since citrate dissolves it",
+    "Add heparin, since citrate blocks it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the body the calcium level never falls low enough to stop clotting. In a tube it can.",
+    "options": [
+     "Citrate takes away calcium ions. It leaves the cells whole.",
+     "Right: several steps of the chain need calcium ions to sit on lipid surfaces.",
+     "No fibrin has formed, and citrate does not dissolve any.",
+     "Heparin would stop the clotting the lab wants to time."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-14",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Aspirin blocks an enzyme in platelets for good, and platelets cannot make a new one. They live for 10 days, and a tenth is replaced each day. What percent of the platelets work normally 4 days after a single dose that hit them all?",
+   "why": {
+    "correct": "Four tenths have been replaced by new platelets: 40%. The effect lasts far longer than the drug itself, which is gone within hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the share still blocked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-15",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The INR makes prothrombin times comparable between labs: INR = (PT of the patient / mean normal PT)<sup>ISI</sup>. A patient has a PT of 27 s, the normal mean is 12 s, and the ISI of the reagent is 1.1. Write the setup for the INR. Then give the number.",
+   "why": {
+    "correct": "27/12 = 2.25, and 2.25<sup>1.1</sup> = 2.44. Clotting takes more than twice as long as usual."
+   },
+   "setup": {
+    "answer": "(27/12)^1.1",
+    "mistakes": [
+     {
+      "expr": "(12/27)^1.1",
+      "why": "The time of the patient goes on top."
+     },
+     {
+      "expr": "27/12*1.1",
+      "why": "The ISI is an exponent, not a factor."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         27,
+         12
+        ]
+       },
+       1.1
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-16",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these keep a clot from growing along the whole vessel? Select all that apply.",
+   "options": [
+    "Von Willebrand factor in the plasma",
+    "Antithrombin in the plasma",
+    "Nitric oxide from the healthy lining",
+    "Thromboxane from active platelets"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Start signals sit at the injury. Stop signals sit everywhere else.",
+    "options": [
+     "Not right: it helps platelets stick.",
+     "Right: it switches off thrombin that drifts away from the plug.",
+     "Right: it keeps platelets quiet beside the injury.",
+     "Not right: it calls in more platelets."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-17",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change makes a clot in a deep leg vein more likely? Select all that apply.",
+   "options": [
+    "A lack of factor IX",
+    "Walking around once an hour",
+    "Extra plasmin in the blood",
+    "Lying still for a week after surgery"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Three things favor thrombosis: slow blood, an injured wall, and blood that clots too easily.",
+    "options": [
+     "Not right: that is hemophilia B, with a tendency to bleed.",
+     "Not right: working muscles keep the blood moving.",
+     "Not right: plasmin cuts fibrin.",
+     "Right: blood moves slowly, and the operation has injured tissue."
+    ]
+   }
+  },
+  {
+   "id": "hph-hemostasis-clotting-18",
+   "unit": "blood-immunity",
+   "topic": "hemostasis-clotting",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the last steps of the chain.",
+   "why": {
+    "correct": "Names ending in \"ogen\" or starting with \"pro\" are mostly inactive forms that wait in the plasma."
+   },
+   "specific": {
+    "frame": "Factor Xa turns prothrombin into ___. This enzyme cuts ___ into threads. Later, ___ cuts the threads apart.",
+    "slots": {
+     "a": {
+      "label": "Enzyme made by Xa",
+      "options": [
+       "thrombin",
+       "plasmin",
+       "tissue factor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plasmin comes from plasminogen and takes clots apart.",
+       "2": "Tissue factor starts the chain. It is not made in it."
+      }
+     },
+     "b": {
+      "label": "What is cut",
+      "options": [
+       "fibrinogen",
+       "collagen",
+       "vitamin K"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Collagen is in the vessel wall and stays there.",
+       "2": "Vitamin K is used in the liver when factors are made."
+      }
+     },
+     "c": {
+      "label": "Clean up",
+      "options": [
+       "plasmin",
+       "factor XIII",
+       "antithrombin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Factor XIII links the threads and makes them stronger.",
+       "2": "Antithrombin stops new thrombin. It does not cut threads."
+      }
+     }
+    },
+    "model": "Factor Xa turns prothrombin into thrombin. This enzyme cuts fibrinogen into threads. Later, plasmin cuts the threads apart."
+   }
+  }
+ ]
+}

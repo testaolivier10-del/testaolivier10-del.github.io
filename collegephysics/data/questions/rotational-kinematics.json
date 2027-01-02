@@ -1,0 +1,1407 @@
+{
+ "stimuli": {
+  "rotational-kinematics-s1": {
+   "kind": "visual",
+   "title": "A wind turbine through one gust",
+   "text": "A turbine starts from rest, runs at a steady rate and is then stopped by its brake. The graph shows its angular velocity, with the direction of turning as positive. Each blade is 45.0 m long, measured from the axis.",
+   "invented": true,
+   "figure": "rotational-kinematics-turbine"
+  },
+  "rotational-kinematics-s2": {
+   "kind": "quantitative",
+   "title": "A potter's wheel runs down",
+   "text": "A potter's wheel turns at 180 rpm when the motor is switched off. It makes 14.0 more turns and stops. Take the angular acceleration as constant and the direction of turning as positive. Two drops of glaze stuck to the wheel turn with it.",
+   "invented": true,
+   "table": {
+    "caption": "Two drops on the wheel (invented data for practice)",
+    "cols": [
+     "Drop",
+     "Distance from the axis (m)"
+    ],
+    "rows": [
+     [
+      "Inner drop",
+      "0.050"
+     ],
+     [
+      "Outer drop",
+      "0.150"
+     ]
+    ]
+   }
+  },
+  "rotational-kinematics-s3": {
+   "kind": "quantitative",
+   "title": "A knee that straightens",
+   "text": "In a movement lab, a seated person straightens the knee. A sensor records the angle that the lower leg has turned from its starting position. The leg starts from rest.",
+   "invented": true,
+   "table": {
+    "caption": "Angle of the lower leg (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Angle turned (degrees)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0.10",
+      "5.0"
+     ],
+     [
+      "0.20",
+      "20.0"
+     ],
+     [
+      "0.30",
+      "45.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-rotational-kinematics-1",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A record of radius 15 cm turns at a steady rate. Which quantity is the same for a point near the center and a point on the rim?",
+   "options": [
+    "The speed",
+    "The distance traveled in one turn",
+    "The centripetal acceleration",
+    "The angular velocity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A rigid object has one angular velocity. Speeds differ from point to point.",
+    "options": [
+     "The rim travels a longer circle in the same time, so it is faster.",
+     "That is the length of the circle, 2πr, which grows with r.",
+     "It is rω², so it grows with the distance from the center.",
+     "Right: both turn through the same angle in the same time."
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-2",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angular acceleration while the turbine slows down, in rad/s²? Include the sign.",
+   "stimulus": "rotational-kinematics-s1",
+   "why": {
+    "correct": "The slope of the graph is the angular acceleration: $\\alpha = \\frac{\\Delta\\omega}{\\Delta t} = \\frac{0 - 1.6\\text{ rad/s}}{120\\text{ s} - 100\\text{ s}} = -0.080\\text{ rad/s}^2$. The minus sign says that it slows down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        1.6
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.6,
+        40
+       ]
+      },
+      "why": "That is the slope of the first part, while it speeds up."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1.6,
+        120
+       ]
+      },
+      "why": "Divide by the 20 s that the braking takes, not by the clock time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.6,
+        20
+       ]
+      },
+      "why": "The angular velocity goes down, so the slope is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-3",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Through how many revolutions does the turbine turn from 0 to 120 s?",
+   "stimulus": "rotational-kinematics-s1",
+   "why": {
+    "correct": "The area under the graph is the angle: $\\frac{1}{2}(40\\text{ s})(1.6\\text{ rad/s}) + (60\\text{ s})(1.6\\text{ rad/s}) + \\frac{1}{2}(20\\text{ s})(1.6\\text{ rad/s}) = 32 + 96 + 16 = 144\\text{ rad}$. Then $\\frac{144\\text{ rad}}{2\\pi\\text{ rad/rev}} = 22.9\\text{ rev}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.5,
+              40
+             ]
+            },
+            1.6
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            1.6
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            20
+           ]
+          },
+          1.6
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.141592653589793
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "rev",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        144,
+        1
+       ]
+      },
+      "why": "That is the angle in radians. One revolution is 2π rad."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          120,
+          1.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        }
+       ]
+      },
+      "why": "It did not run at 1.6 rad/s the whole time. Use the area under the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-4",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the tip of a blade move while the turbine runs at its steady rate, in m/s?",
+   "stimulus": "rotational-kinematics-s1",
+   "why": {
+    "correct": "$v = r\\omega = (45.0\\text{ m})(1.6\\text{ rad/s}) = 72\\text{ m/s}$. That is 260 km/h, at a rate that looks slow from the ground."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      45,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          45,
+          1.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        }
+       ]
+      },
+      "why": "The rate is already in radians per second, so no 2π is needed."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.6,
+        1
+       ]
+      },
+      "why": "That is the angular velocity. Multiply by the distance from the axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-5",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the acceleration of the blade tip at t = 80 s?",
+   "stimulus": "rotational-kinematics-s1",
+   "options": [
+    "Zero, because ω is constant",
+    "72 m/s², along the circle",
+    "115 m/s², toward the axis",
+    "115 m/s², away from the axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$a_c = r\\omega^2 = (45.0\\text{ m})(1.6\\text{ rad/s})^2 = 115\\text{ m/s}^2$.",
+    "options": [
+     "The angular acceleration is zero. The tip still moves on a circle.",
+     "That number is the speed. Along the circle the acceleration is zero here.",
+     "Right: ω is steady, so there is just the centripetal part, rω².",
+     "The size is right. The direction is toward the center."
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-6",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angular acceleration of the wheel, in rad/s²? Include the sign.",
+   "stimulus": "rotational-kinematics-s2",
+   "why": {
+    "correct": "Time is not known, so use $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$ with $\\omega = 0$. $\\omega_0 = 180 \\times \\frac{2\\pi}{60\\text{ s}} = 18.85\\text{ rad/s}$ and $\\Delta\\theta = 14.0 \\times 2\\pi = 88.0\\text{ rad}$. $\\alpha = \\frac{-(18.85\\text{ rad/s})^2}{2(88.0\\text{ rad})} = -2.02\\text{ rad/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The wheel slows down while it turns the positive way, so α is negative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  180,
+                  2
+                 ]
+                },
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            14
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The angle has to be in radians: 14.0 turns are 88.0 rad."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  180,
+                  2
+                 ]
+                },
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Do not lose the 2 in $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-7",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many turns has the wheel made since the switch-off when it has slowed to 90 rpm?",
+   "stimulus": "rotational-kinematics-s2",
+   "why": {
+    "correct": "From $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$, the angle goes with the drop in $\\omega^2$. At half the rate, $\\omega^2$ has lost $1 - \\left(\\frac{1}{2}\\right)^2 = \\frac{3}{4}$ of its value. So the wheel has made $\\frac{3}{4}(14.0) = 10.5$ turns. The slower half of the run takes as long, but it holds just 3.5 turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            90,
+            180
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "turns",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.5
+       ]
+      },
+      "why": "Half the rate comes after half the <i>time</i>. The turns go with ω²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.25
+       ]
+      },
+      "why": "That is the number of turns still to come."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-8",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the outer drop move when the wheel turns at 90 rpm, in m/s?",
+   "stimulus": "rotational-kinematics-s2",
+   "why": {
+    "correct": "$\\omega = 90 \\times \\frac{2\\pi}{60\\text{ s}} = 9.42\\text{ rad/s}$. $v = r\\omega = (0.150\\text{ m})(9.42\\text{ rad/s}) = 1.41\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.15,
+            90
+           ]
+          },
+          2
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.05,
+              90
+             ]
+            },
+            2
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is the speed of the inner drop. The outer one is three times as far from the axis."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.15,
+        90
+       ]
+      },
+      "why": "Change 90 rpm to rad/s first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-9",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The acceleration of a drop has a part toward the axis and a part along the circle. At what angular velocity are the two parts equally large, in rad/s?",
+   "stimulus": "rotational-kinematics-s2",
+   "why": {
+    "correct": "Toward the axis: $a_c = r\\omega^2$. Along the circle: $a_t = r|\\alpha|$. They are equal when $\\omega^2 = |\\alpha|$, so $\\omega = \\sqrt{2.02} = 1.42\\text{ rad/s}$. The radius cancels, so it happens for both drops at the same moment, just before the wheel stops."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Set $r\\omega^2$ equal to $r|\\alpha|$ and take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  {
+                   "fn": "mul",
+                   "args": [
+                    180,
+                    2
+                   ]
+                  },
+                  3.141592653589793
+                 ]
+                },
+                60
+               ]
+              },
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  14,
+                  2
+                 ]
+                },
+                3.141592653589793
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          0.15
+         ]
+        }
+       ]
+      },
+      "why": "The distance from the axis is in both parts, so it cancels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-10",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average angular velocity from 0 to 0.30 s, in rad/s?",
+   "stimulus": "rotational-kinematics-s3",
+   "why": {
+    "correct": "$45.0° \\times \\frac{\\pi\\text{ rad}}{180°} = 0.785\\text{ rad}$. $\\omega_{avg} = \\frac{0.785\\text{ rad}}{0.30\\text{ s}} = 2.62\\text{ rad/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          45,
+          3.141592653589793
+         ]
+        },
+        180
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        0.3
+       ]
+      },
+      "why": "That is in degrees per second. Change degrees to radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-11",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data say about the motion of the leg?",
+   "stimulus": "rotational-kinematics-s3",
+   "options": [
+    "The angular velocity is constant",
+    "The angular acceleration grows with time",
+    "The leg slows down near the end",
+    "The angular acceleration is constant"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From rest, $\\Delta\\theta = \\frac{1}{2}\\alpha t^2$. Twice the time gives four times the angle.",
+    "options": [
+     "Then the angle would grow by equal steps. The steps are 5, 15 and 25 degrees.",
+     "The steps grow by the same 10° each time, so the acceleration stays the same.",
+     "The last step is the largest one.",
+     "Right: the angle grows as the square of the time, 5.0° × 1, 4 and 9."
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-12",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the angular acceleration in rad/s². Use the value at 0.30 s. Then give the number.",
+   "stimulus": "rotational-kinematics-s3",
+   "why": {
+    "correct": "From rest, $\\Delta\\theta = \\frac{1}{2}\\alpha t^2$, so $\\alpha = \\frac{2\\Delta\\theta}{t^2} = \\frac{2(0.785\\text{ rad})}{(0.30\\text{ s})^2} = 17.5\\text{ rad/s}^2$."
+   },
+   "setup": {
+    "answer": "2*45*pi/180/0.30^2",
+    "mistakes": [
+     {
+      "expr": "45*pi/180/0.30^2",
+      "why": "The equation is Δθ = ½αt². Solving for α gives a 2 on top."
+     },
+     {
+      "expr": "2*45/0.30^2",
+      "why": "This is in degrees per second squared. Multiply by π/180."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             45
+            ]
+           },
+           3.141592653589793
+          ]
+         },
+         180
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         0.3,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "rad/s²",
+     "rel": 0.029,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-13",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ankle is 0.40 m from the knee. How fast does it move at t = 0.30 s, in m/s?",
+   "stimulus": "rotational-kinematics-s3",
+   "why": {
+    "correct": "$\\omega = \\alpha t = (17.5\\text{ rad/s}^2)(0.30\\text{ s}) = 5.24\\text{ rad/s}$, twice the average. $v = r\\omega = (0.40\\text{ m})(5.24\\text{ rad/s}) = 2.09\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.4,
+              2
+             ]
+            },
+            45
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        180
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.4,
+              45
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          180
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "That uses the average angular velocity. At the end it is twice as large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-14",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "An ultracentrifuge rotor turns at 42,000 rpm. What is its angular velocity in rad/s?",
+   "why": {
+    "correct": "$\\omega = 42{,}000\\ \\frac{\\text{rev}}{\\text{min}} \\times \\frac{2\\pi\\text{ rad}}{1\\text{ rev}} \\times \\frac{1\\text{ min}}{60\\text{ s}} = 4400\\text{ rad/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          42000,
+          2
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        42000,
+        60
+       ]
+      },
+      "why": "That is revolutions per second. Each revolution is 2π radians."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          42000,
+          2
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      "why": "That is radians per minute. Divide by 60 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-15",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mouse runs in a wheel of radius 6.5 cm. A counter reads 3100 revolutions in one night. How far did the mouse run, in km?",
+   "why": {
+    "correct": "The wheel turns through $3100 \\times 2\\pi = 1.95 \\times 10^4\\text{ rad}$. The rim, and the mouse on it, covers $s = r\\theta = (0.065\\text{ m})(1.95 \\times 10^4\\text{ rad}) = 1270\\text{ m} = 1.27\\text{ km}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.065,
+            3100
+           ]
+          },
+          2
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "rel": 0.0298,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.065,
+          3100
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Turns have to become radians before you multiply by the radius."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.065,
+            3100
+           ]
+          },
+          2
+         ]
+        },
+        3.141592653589793
+       ]
+      },
+      "why": "That is in meters. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-16",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pedals of a bicycle turn a front gear of radius 9.0 cm. A chain joins it to a rear gear of radius 4.5 cm. How do the two gears compare?",
+   "options": [
+    "Same rim speed; the rear gear has twice the angular velocity",
+    "Same angular velocity; the front gear has twice the rim speed",
+    "Same rim speed; the rear gear has half the angular velocity",
+    "Same angular velocity and the same rim speed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parts joined by a chain share v. Parts fixed to one axle share ω.",
+    "options": [
+     "Right: the chain moves at one speed, and ω = v/r.",
+     "The gears are not fixed to each other. The chain is what they share.",
+     "A smaller gear has to turn faster to keep up with the chain.",
+     "With different radii, both cannot match."
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-17",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A disk turns counterclockwise, which is positive, and slows down steadily. Which statements are right? Select all that apply.",
+   "options": [
+    "Points near the axis slow down with a larger angular acceleration",
+    "Its angular velocity is positive",
+    "Its angular acceleration is negative",
+    "A point on its rim has zero acceleration"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The sign of α alone does not tell you whether an object slows down. Compare it with the sign of ω.",
+    "options": [
+     "Not right: the whole disk shares one angular acceleration.",
+     "Right: it still turns counterclockwise.",
+     "Right: ω gets smaller, so its change is negative.",
+     "Not right: the point turns and slows, so both parts of its acceleration are present."
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-18",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wheel starts from rest and has a constant angular acceleration. You let it run for twice as long. Complete the statement.",
+   "why": {
+    "correct": "The equations are those of motion on a line, with θ, ω and α in place of x, v and a."
+   },
+   "specific": {
+    "frame": "The final angular velocity becomes ___ as large. The angle it turns through becomes ___ as large. The centripetal acceleration of a point on the rim at the end becomes ___ as large.",
+    "slots": {
+     "a": {
+      "label": "Final angular velocity",
+      "options": [
+       "twice",
+       "four times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ω = αt has the time to the first power."
+      }
+     },
+     "b": {
+      "label": "Angle",
+      "options": [
+       "four times",
+       "twice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Δθ = ½αt² has the square of the time."
+      }
+     },
+     "c": {
+      "label": "Centripetal acceleration at the end",
+      "options": [
+       "four times",
+       "twice",
+       "sixteen times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It goes as ω², and ω has doubled.",
+       "2": "ω doubles, and just ω is squared."
+      }
+     }
+    },
+    "model": "The final angular velocity becomes twice as large. The angle it turns through becomes four times as large. The centripetal acceleration of a point on the rim at the end becomes four times as large."
+   }
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area in polar coordinates — Calculus Notes | LevlPrep</title>
+<meta name="description" content="For the area under y = f(x) you cut the region into thin upright strips.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/polar-area.html">
+<meta property="og:title" content="Area in polar coordinates — Calculus Notes | LevlPrep">
+<meta property="og:description" content="For the area under y = f(x) you cut the region into thin upright strips.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/polar-area.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/polar-area.html#reading",
+      "name": "Area in polar coordinates",
+      "url": "https://levlprep.com/collegecalculus/notes/polar-area.html",
+      "description": "For the area under y = f(x) you cut the region into thin upright strips.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "area in polar coordinates explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Parametric and polar curves",
+          "item": "https://levlprep.com/collegecalculus/chapters/parametric-polar.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Area in polar coordinates: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/polar-area.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="polar-area" data-unit="parametric-polar">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/parametric-polar.html">Parametric and polar curves</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Area in polar coordinates: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.7</p>
+<h1 class="deck bk-title" id="r3Title">Area <span>in polar coordinates</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=polar-area">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/polar-area.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="polar-area">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+    <a class="bk-toc-chap" href="../chapters/parametric-polar.html"><span class="bk-toc-chap-n">19</span><span><b>Parametric and polar curves</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="parametric-polar"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parametric-curves"><a href="parametric-curves.html"><span class="bk-toc-n">19.1</span>Parametric curves</a></li><li data-toc-t="parametric-calculus"><a href="parametric-calculus.html"><span class="bk-toc-n">19.2</span>Slopes and areas of parametric curves</a></li><li data-toc-t="parametric-length"><a href="parametric-length.html"><span class="bk-toc-n">19.3</span>Length and speed of parametric curves</a></li><li data-toc-t="polar-coordinates"><a href="polar-coordinates.html"><span class="bk-toc-n">19.4</span>Polar coordinates</a></li><li data-toc-t="polar-graphs"><a href="polar-graphs.html"><span class="bk-toc-n">19.5</span>Graphing polar curves</a></li><li data-toc-t="polar-tangents"><a href="polar-tangents.html"><span class="bk-toc-n">19.6</span>Tangents to polar curves</a></li><li class="current" data-toc-t="polar-area"><a href="#main" aria-current="page"><span class="bk-toc-n">19.7</span>Area in polar coordinates</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-slice-of-pizza">A slice of pizza</a><a href="#the-limits-are-the-hard-part">The limits are the hard part</a><a href="#between-two-curves">Between two curves</a><a href="#common-points-that-hide">Common points that hide</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="polar-length"><a href="polar-length.html"><span class="bk-toc-n">19.8</span>Length of polar curves</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>For the area under <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math> you cut the region into thin upright strips. For a <a class="gl" href="../notes/polar-graphs.html" data-c="polar-curve">polar curve</a> the natural question is different: how large is the region between the pole and the curve, as you turn from one angle to another? Upright strips do not fit. Slices do.</p>
+
+<h2 id="a-slice-of-pizza">A slice of pizza</h2>
+<p>A <b>sector</b> is a piece of a disk between two radii. The whole disk has the area <math class="ccl-m"><semantics><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi r^2</annotation></semantics></math> and the angle <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>. A sector with the angle <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> gets the share <math class="ccl-m"><semantics><mrow><mfrac><mi>θ</mi><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\theta}{2\pi}</annotation></semantics></math>, so its area is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>θ</mi><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>⋅</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>r</mi><mn>2</mn></msup><mi>θ</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\frac{\theta}{2\pi} \cdot \pi r^2 = \frac{1}{2}r^2\theta.</annotation></semantics></math></p>
+<p>The angle has to be in radians.</p>
+<p>Now take the region between the pole and the curve <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = f(\theta)</annotation></semantics></math>, from <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\theta = \alpha</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\theta = \beta</annotation></semantics></math>. Cut it into thin slices with the angle <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math>. In a thin slice <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> hardly changes, so the slice is nearly a sector with the area <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2}f(\theta)^2\,d\theta</annotation></semantics></math>. The slices add up to a <a class="gl" href="../notes/area-riemann-sums.html" data-c="riemann-sum">Riemann sum</a>, and in the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> you get</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>α</mi><mi>β</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>θ</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">A = \frac{1}{2}\int_{\alpha}^{\beta} f(\theta)^2\,d\theta.</annotation></semantics></math></p>
+<figure id="fig-sectors"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-area-sectors"><img src="../figures/polar-area-sectors.svg" alt="The region between the pole and a polar curve is filled with nine thin sectors like the slices of a pizza. Each has its own radius. One of them is darker." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The region is filled with thin sectors. Each one has its own radius. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The formula holds if <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> and <math class="ccl-m"><semantics><mrow><mi>β</mi><mo>−</mo><mi>α</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\beta - \alpha \le 2\pi</annotation></semantics></math>, and if no part of the region is covered twice. Because of the square, negative values of <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> do no harm.</p>
+<div class="worked">
+<p><b>Worked problem: the area of a <a class="gl" href="../notes/polar-graphs.html" data-c="cardioid">cardioid</a>.</b> Find the area inside <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = a(1 + \cos\theta)</annotation></semantics></math>.</p>
+<p><b>1. Limits:</b> the curve is run once for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le \theta \le 2\pi</annotation></semantics></math>.</p>
+<p><b>2. Square:</b> <math class="ccl-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= a^2(1 + 2\cos\theta + \cos^2\theta)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>a</mi><mn>2</mn></msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mi>θ</mi></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= a^2\left(\frac{3}{2} + 2\cos\theta + \frac{1}{2}\cos 2\theta\right)</annotation></semantics></math>.</p>
+<p><b>3. Integrate:</b> over a full turn the cosine parts give 0. <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>a</mi><mn>2</mn></msup><mo>⋅</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">= \frac{1}{2}a^2 \cdot \frac{3}{2} \cdot 2\pi</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>π</mi><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \frac{3}{2}\pi a^2</annotation></semantics></math>.</p>
+<p><b>4. Compare:</b> the cardioid reaches from the pole to <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math>. The disk with the radius <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math> has <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>π</mi><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4\pi a^2</annotation></semantics></math>. The cardioid fills three eighths of it, which looks right in a drawing.</p>
+</div>
+
+<h2 id="the-limits-are-the-hard-part">The limits are the hard part</h2>
+<p>The integrals here are seldom difficult. The question is where to start and where to stop. For one <a class="gl" href="../notes/polar-graphs.html" data-c="rose-curve">petal</a> or one loop, find two neighboring zeros of <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. The rose <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>3</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = \cos 3\theta</annotation></semantics></math> is 0 at <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">-\frac{\pi}{6}</annotation></semantics></math> and at <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{6}</annotation></semantics></math>, and in between lies one petal. For a whole curve, find out when it is complete. <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 2\cos\theta</annotation></semantics></math> is done after <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>, not after <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>.</p>
+<p>Symmetry helps too. Take half a petal and double it. Then one limit is often 0.</p>
+
+<h2 id="between-two-curves">Between two curves</h2>
+<p>If a region lies between an inner curve <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = g(\theta)</annotation></semantics></math> and an outer curve <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = f(\theta)</annotation></semantics></math>, subtract the inner slices from the outer ones:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>α</mi><mi>β</mi></msubsup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><mi>θ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mo fence="true" stretchy="true">)</mo></mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">A = \frac{1}{2}\int_{\alpha}^{\beta} \left(f(\theta)^2 - g(\theta)^2\right)d\theta</annotation></semantics></math></p>
+<p>It is the difference of the squares, as with <a class="gl" href="../notes/disk-washer.html" data-c="washer-method">washers</a>, and not the square of the difference.</p>
+<figure id="fig-pond"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-area-pond"><img src="../figures/polar-area-pond.svg" alt="A circle with radius 3 around the pole and an egg-like curve r equals 4 plus 2 cosine theta. They cross at two points to the left of the pole, one above and one below the axis. A thin moon-shaped part of the disk on the left lies outside the other curve and is shaded." width="640" height="576" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> In the shaded part the circle is the outer curve. To the right of the crossings the roles are swapped. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: inside a cardioid, outside a circle.</b> Find the area inside <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 2 + 2\sin\theta</annotation></semantics></math> and outside <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r = 3</annotation></semantics></math>.</p>
+<p><b>1. Crossings:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2 + 2\sin\theta = 3</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\sin\theta = \frac{1}{2}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\theta = \frac{\pi}{6}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{5\pi}{6}</annotation></semantics></math>. Between them the cardioid is outside.</p>
+<p><b>2. <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">Integrand</a>:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">(2 + 2\sin\theta)^2 - 9</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">= 4</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>8</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">+ 8\sin\theta</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>4</mn><msup><mi>sin</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">+ 4\sin^2\theta - 9</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= -3</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>8</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">+ 8\sin\theta - 2\cos 2\theta</annotation></semantics></math>.</p>
+<p><b>3. Use symmetry:</b> integrate from <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{6}</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{2}</annotation></semantics></math> and double it. The 2 cancels the <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mrow><mo fence="true" stretchy="true">[</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mi>θ</mi><mo>−</mo><mn>8</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mi>θ</mi></mrow><mo fence="true" stretchy="true">]</mo></mrow><mrow><mi>π</mi><mo>/</mo><mn>6</mn></mrow><mrow><mi>π</mi><mo>/</mo><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">= \left[-3\theta - 8\cos\theta - \sin 2\theta\right]_{\pi/6}^{\pi/2}</annotation></semantics></math>.</p>
+<p><b>4. Insert:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>−</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>−</mo><mn>4</mn><msqrt><mn>3</mn></msqrt><mo>−</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">-\frac{3\pi}{2} - \left(-\frac{\pi}{2} - 4\sqrt{3} - \frac{\sqrt{3}}{2}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>9</mn><msqrt><mn>3</mn></msqrt></mrow><mn>2</mn></mfrac><mo>−</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">= \frac{9\sqrt{3}}{2} - \pi</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>4.65</mn></mrow><annotation encoding="application/x-tex">\approx 4.65</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="common-points-that-hide">Common points that hide</h2>
+<p>In <a class="gl" href="../notes/polar-coordinates.html" data-c="converting-polar-coordinates">rectangular coordinates</a>, two curves meet where their equations agree. In <a class="gl" href="../notes/polar-coordinates.html" data-c="polar-coordinates">polar coordinates</a> that is not the whole truth, because a point has many pairs <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(r, \theta)</annotation></semantics></math>. Two curves can reach the same point with different pairs. Then the equation <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(\theta) = g(\theta)</annotation></semantics></math> does not find it.</p>
+<p>The usual case is the pole. One curve may be there at <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta = 0</annotation></semantics></math> and the other at <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\theta = \frac{\pi}{2}</annotation></semantics></math>. Both pass through it, but never at the same angle. So check for each curve whether <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r = 0</annotation></semantics></math> occurs. Beyond that, a drawing shows whether you have all common points.</p>
+<p>This also matters for a region that lies <i>inside both</i> curves. Then you often have to split the area: up to the crossing one curve is the limit, after it the other. Draw a ray from the pole, let it turn, and ask at each angle which curve it hits first.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math>.</b> Test with a circle: you want <math class="ccl-m"><semantics><mrow><mi>π</mi><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi a^2</annotation></semantics></math>.</li>
+<li><b>Forgetting to square.</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>r</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\int r\,d\theta</annotation></semantics></math> is not an area.</li>
+<li><b><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>R</mi><mo>−</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(R - r)^2</annotation></semantics></math> instead of <math class="ccl-m"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2 - r^2</annotation></semantics></math>.</b> Think of a washer.</li>
+<li><b>Counting twice.</b> Check when the curve is complete.</li>
+<li><b>Losing the pole.</b> It can be a common point although no equation says so.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-area">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="polar-tangents.html"><span>&larr; Previous topic</span><b>Tangents to polar curves</b></a><a class="tb-chapter-link next" href="polar-length.html"><span>Next topic &rarr;</span><b>Length of polar curves</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/polar-area.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-area">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

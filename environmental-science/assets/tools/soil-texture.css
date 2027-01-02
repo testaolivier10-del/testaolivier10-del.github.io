@@ -211,3 +211,8 @@
 .stv .tk2-cz.is-hz-B{--cz:#9A5A36;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-C{--cz:#8C8474;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-R{--cz:#646A70;--cz-ink:var(--ink);}
 @media (prefers-reduced-motion: reduce){ .stv-soil,.stv-can{transition:opacity .2s;} .stv-dripl.is-on{animation:none;} }
 .stv-fg{will-change:transform;pointer-events:none;}
+
+/* 2026-12-27, the look (docs/scene-fx.md) */
+.stv-block{fill:#fff;stroke:#1E2227;stroke-width:3;stroke-linejoin:round;}
+.stv-seep{fill:none;stroke:#8FD0F2;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 25;stroke-opacity:.9;}
+.stv-gsand:not(.is-off){fill:url(#stv-sandg);}

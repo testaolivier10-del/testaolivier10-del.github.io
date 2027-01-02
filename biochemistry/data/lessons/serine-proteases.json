@@ -1,0 +1,76 @@
+{
+ "topic": "serine-proteases",
+ "hook": "A peptide bond left alone in water lasts for hundreds of years. The chymotrypsin in your small intestine cuts one in about a hundredth of a second, with an everyday side chain, serine, that hardly reacts anywhere else.",
+ "prereq": [
+  {
+   "q": "What is a nucleophile?",
+   "options": [
+    "An atom that offers an electron pair",
+    "An atom that takes a proton away",
+    "An atom that carries a positive charge"
+   ],
+   "correct": 0,
+   "why": "It attacks atoms that are short of electrons, such as the carbon of C=O.",
+   "review": "catalytic-strategies"
+  },
+  {
+   "q": "Where is an intermediate on an energy diagram?",
+   "options": [
+    "In a dip between two peaks",
+    "On top of the highest peak",
+    "At the level of the product"
+   ],
+   "correct": 0,
+   "why": "An intermediate is a real molecule, so it sits in a dip.",
+   "review": "transition-state"
+  }
+ ],
+ "figure": {
+  "figure": "serine-proteases-steps",
+  "caption": "Serine attacks first. Water attacks second."
+ },
+ "chain": [
+  {
+   "cause": "The side chain slides into the pocket",
+   "effect": "the bond to be cut lies next to Ser"
+  },
+  {
+   "cause": "His takes the proton from Ser",
+   "effect": "Ser attacks the C=O carbon"
+  },
+  {
+   "cause": "The oxygen turns negative",
+   "effect": "the oxyanion hole holds it"
+  },
+  {
+   "cause": "The C–N bond breaks",
+   "effect": "the amine half leaves and the acyl-enzyme stays"
+  },
+  {
+   "cause": "Water attacks the same carbon",
+   "effect": "the acid half leaves and Ser is free"
+  }
+ ],
+ "ideas": [
+  "<b>Catalytic triad:</b> Asp holds His, His moves the proton, Ser attacks.",
+  "<b>Oxyanion hole:</b> N–H groups steady the negative oxygen.",
+  "<b>Acyl-enzyme:</b> half of the substrate is bonded to Ser until water frees it.",
+  "<b>Specificity pocket:</b> trypsin cuts after Lys and Arg, chymotrypsin after Phe, Tyr and Trp, elastase after small residues.",
+  "A <b>burst</b> of one product per site shows that a later step is slow."
+ ],
+ "misconception": {
+  "wrong": "Serine is a strong nucleophile, so any serine could do this.",
+  "right": "A normal serine OH is a poor nucleophile. It becomes strong here because His takes its proton as it attacks."
+ },
+ "check": [
+  "bch-serine-proteases-1",
+  "bch-serine-proteases-2",
+  "bch-serine-proteases-3",
+  "bch-serine-proteases-5",
+  "bch-serine-proteases-12",
+  "bch-serine-proteases-16",
+  "bch-serine-proteases-17",
+  "bch-serine-proteases-19"
+ ],
+ "summary": "A serine protease holds one side chain of the peptide in a pocket, then lets a serine attack the bond next to it. Histidine moves the protons, aspartate holds the histidine and the oxyanion hole steadies the negative oxygen. Half of the peptide leaves, the other half waits on the serine, and water sets it free."
+}

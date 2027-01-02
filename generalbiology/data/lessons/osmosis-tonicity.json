@@ -1,0 +1,71 @@
+{
+ "topic": "osmosis-tonicity",
+ "hook": "Slice a cucumber, sprinkle on salt, and wait ten minutes. A pool of water appears on the plate, and the slices bend like rubber. Nothing squeezed them. Very little of the salt even went in.",
+ "prereq": [
+  {
+   "q": "A substance diffuses down its concentration gradient. What does that mean?",
+   "options": [
+    "It moves from where there is more of it to where there is less",
+    "It moves from where there is less of it to where there is more",
+    "It sinks to the bottom"
+   ],
+   "correct": 0,
+   "why": "Random motion carries more particles away from the crowded place.",
+   "review": "diffusion-channels"
+  },
+  {
+   "q": "What does 0.10 M sucrose mean?",
+   "options": [
+    "0.10 mole of sucrose in each liter of solution",
+    "0.10 gram of sucrose in each liter of solution",
+    "10 moles of sucrose in each liter of solution"
+   ],
+   "correct": 0,
+   "why": "Molarity is moles of solute per liter of solution.",
+   "review": "solutions-concentration"
+  }
+ ],
+ "figure": {
+  "figure": "osmosis-tonicity-cells",
+  "caption": "Six cells. Find the solute first, then follow the water."
+ },
+ "chain": [
+  {
+   "cause": "More solute on one side",
+   "effect": "less free water on that side"
+  },
+  {
+   "cause": "Water crosses at random, both ways",
+   "effect": "more arrives at the side with more solute than leaves it"
+  },
+  {
+   "cause": "An animal cell gains or loses water",
+   "effect": "it swells or shrinks"
+  },
+  {
+   "cause": "A plant cell gains water",
+   "effect": "it presses on its wall and becomes firm"
+  }
+ ],
+ "ideas": [
+  "Water moves <b>toward</b> the side with more particles that cannot cross.",
+  "Count particles: 0.1 M NaCl has 0.2 osmoles per liter.",
+  "<b>Hyper</b>tonic: cell shrinks. <b>Hypo</b>tonic: cell swells. <b>Iso</b>tonic: no change.",
+  "Animal cells do best in isotonic fluid. Plant cells do best in hypotonic fluid."
+ ],
+ "misconception": {
+  "wrong": "Water moves toward the hypotonic side, because hypo sounds like low.",
+  "right": "The words describe solute. Low solute means plenty of free water, so water leaves the hypotonic side."
+ },
+ "check": [
+  "gbi-osmosis-tonicity-1",
+  "gbi-osmosis-tonicity-3",
+  "gbi-osmosis-tonicity-4",
+  "gbi-osmosis-tonicity-5",
+  "gbi-osmosis-tonicity-7",
+  "gbi-osmosis-tonicity-8",
+  "gbi-osmosis-tonicity-10",
+  "gbi-osmosis-tonicity-17"
+ ],
+ "summary": "Osmosis is the net movement of water across a membrane toward more solute. Tonicity says what a solution does to a cell: hypertonic shrinks it, hypotonic swells it, isotonic leaves it alone. A wall lets plant cells use that swelling to stand firm."
+}

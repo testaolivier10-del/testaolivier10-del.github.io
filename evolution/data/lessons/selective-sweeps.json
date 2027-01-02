@@ -1,0 +1,71 @@
+{
+ "topic": "selective-sweeps",
+ "hook": "Look along the DNA of a malaria parasite from Thailand. Base after base, individuals differ. Then comes a stretch of about 200,000 bases in which they are all nearly the same. In the middle lies the gene for resistance to a drug. How does selection on one gene wipe out its whole neighborhood?",
+ "prereq": [
+  {
+   "q": "A new mutation arises. Which alleles does it sit beside?",
+   "options": [
+    "those of the one chromosome on which it arose",
+    "a random mix from the population",
+    "none"
+   ],
+   "correct": 0,
+   "why": "So it starts in full association with its neighbors.",
+   "review": "linkage-disequilibrium"
+  },
+  {
+   "q": "What breaks up such associations?",
+   "options": [
+    "recombination",
+    "drift",
+    "mutation of the marker names"
+   ],
+   "correct": 0,
+   "why": "Each generation, a share $r$ is broken.",
+   "review": "linkage-disequilibrium"
+  }
+ ],
+ "figure": {
+  "figure": "selective-sweeps-haplotypes",
+  "caption": "On the right, look at the shared stretch around the orange dot. What has happened farther out?"
+ },
+ "chain": [
+  {
+   "cause": "A favored allele arises on one chromosome",
+   "effect": "it is tied to that chromosome's neighbors"
+  },
+  {
+   "cause": "It rises quickly",
+   "effect": "the neighbors rise with it"
+  },
+  {
+   "cause": "Other versions of the region are lost",
+   "effect": "variation drops to near zero around it"
+  },
+  {
+   "cause": "Recombination cuts in from both sides",
+   "effect": "the farther away, the more variation survives"
+  }
+ ],
+ "ideas": [
+  "Share still tied after $t$ generations: $(1 - r)^t$.",
+  "Fast rise or low recombination: wide valley. Slow rise: narrow valley.",
+  "One haplotype: hard sweep. Several: soft sweep.",
+  "A valley at one place suggests a sweep. Low variation everywhere suggests a small population."
+ ],
+ "misconception": {
+  "wrong": "All alleles that became common fast were favored by selection.",
+  "right": "Some just sat beside the right neighbor. The valley shows the region, and more work is needed to find the cause."
+ },
+ "check": [
+  "evo-selective-sweeps-1",
+  "evo-selective-sweeps-2",
+  "evo-selective-sweeps-3",
+  "evo-selective-sweeps-5",
+  "evo-selective-sweeps-7",
+  "evo-selective-sweeps-8",
+  "evo-selective-sweeps-11",
+  "evo-selective-sweeps-13"
+ ],
+ "summary": "A favored allele that rises fast drags its neighborhood along and leaves a valley in the variation. The width of the valley tells how fast it rose compared with recombination. A single haplotype means one origin, and several mean that the allele was there before or arose more than once. Compare any valley with the rest of the genome before you call it a sweep."
+}

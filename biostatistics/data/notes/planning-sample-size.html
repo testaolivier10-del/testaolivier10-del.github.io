@@ -1,0 +1,68 @@
+<p>Some people stop breathing for short moments while they sleep. A dentist wants to test a mouthguard that may reduce these pauses. Patients will be assigned at random to the mouthguard or to a dummy. How many are needed? "As many as possible" is not an answer, because patients, time and money run out. "Thirty, as usual" is not one either.</p>
+
+<h2>Four numbers, tied together</h2>
+<p>A <b>power analysis</b> links four quantities. Fix three, and the fourth follows.</p>
+<table class="compare">
+<thead><tr><th>Quantity</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><th>δ, the difference to find</th><td>The smallest one that would matter, from people who know the field</td></tr>
+<tr><th>σ, the standard deviation</th><td>Earlier studies, or a small pilot study</td></tr>
+<tr><th>α and the power</th><td>Your choice. Common ones: 0.05, two-sided, with 0.80 or 0.90</td></tr>
+<tr><th>n, the size of each group</th><td>The formula below</td></tr>
+</tbody>
+</table>
+<p>δ is the Greek letter delta. The dentist's plan: δ = 5 pauses an hour, σ = 12, α = 0.05 and a power of 0.80 (invented numbers).</p>
+
+<h2>The formula for two groups</h2>
+<p>From Statistical power you know the picture. The cutoff lies 1.96 standard errors from 0. For a power of 0.80, the true difference must lie another 0.842 standard errors beyond the cutoff, because 80% of a normal curve lies above the point 0.842 standard deviations below its mean. So δ must be $1.96 + 0.842 = 2.80$ standard errors. The standard error of the difference is $\sigma\sqrt{2/n}$. Solve for n:</p>
+<p>$$n = 2 \left(\frac{(z_{\alpha/2} + z_{\beta}) \, \sigma}{\delta}\right)^2 \text{ in each group}$$</p>
+<table class="compare">
+<thead><tr><th>Two-sided α = 0.05 and power</th><th>$z_{\alpha/2} + z_{\beta}$</th></tr></thead>
+<tbody>
+<tr><th>0.80</th><td>1.960 + 0.842 = 2.80</td></tr>
+<tr><th>0.90</th><td>1.960 + 1.282 = 3.24</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: the mouthguard trial.</b> Find the group size, and allow for 15% of the patients to leave.</p>
+<p><b>1. Put in the numbers.</b> $n = 2 \left(\frac{2.80 \times 12}{5}\right)^2 = 2 \times 6.72^2 = 90.3$.</p>
+<p><b>2. Round up.</b> 91 patients per group. Rounding down would leave the power just below 0.80.</p>
+<p><b>3. Dropouts.</b> 85% of those enrolled must be 91, so enroll $\frac{91}{0.85} = 107.1$, or 108 per group.</p>
+<p><b>4. Total.</b> 216 patients.</p>
+</div>
+<p>Software uses the t distribution in place of <i>z</i> and says 92 in place of 91. A difference of one or two is normal, and both answers are fine.</p>
+<figure id="fig-curves" data-fig="planning-power-curves"><figcaption>Power of the mouthguard trial for three true differences, in pauses an hour.</figcaption></figure>
+
+<h2>What drives the number</h2>
+<ul>
+<li><b>The difference.</b> It is squared. Half the difference needs 4 times the patients.</li>
+<li><b>The scatter.</b> Also squared. If you cut σ by a third, you need less than half the patients. Better instruments and more uniform units pay off.</li>
+<li><b>The power.</b> Going from 0.80 to 0.90 costs about a third more.</li>
+</ul>
+<p>A quick check: with $d = \frac{\delta}{\sigma}$, you need about $\frac{16}{d^2}$ units per group for a power of 0.80. For d = 0.5 that is 64.</p>
+
+<h2>One sample or pairs</h2>
+<p>With one sample, or with one difference per pair, there is no second group. The factor 2 drops out: $n = \left(\frac{(z_{\alpha/2} + z_{\beta}) \, \sigma}{\delta}\right)^2$. For pairs, σ is the standard deviation of the <i>differences</i>, and n counts pairs.</p>
+<div class="worked">
+<p><b>Worked problem: sun and shade on the same tree.</b> A botanist will compare one sun leaf and one shade leaf on each tree. Differences in thickness should have a standard deviation of 5 µm, and a mean difference of 2 µm matters. How many trees give a power of 0.80?</p>
+<p><b>1. Put in the numbers.</b> $n = \left(\frac{2.80 \times 5}{2}\right)^2 = 7.0^2 = 49$.</p>
+<p><b>2. Add a margin.</b> With 2.802 in place of 2.80 the answer is 49.06, so 50 trees. Software, with the t distribution, says 52.</p>
+<p><b>3. Read it.</b> 50 trees give 100 leaves, but the sample size is 50.</p>
+</div>
+
+<h2>When n is fixed</h2>
+<p>Often the budget decides. Then turn the formula around and find the <b>minimum detectable difference</b>:</p>
+<p>$$\delta = (z_{\alpha/2} + z_{\beta}) \, \sigma \sqrt{\frac{2}{n}}$$</p>
+<p>With 30 patients per group, the dentist could detect $2.80 \times 12 \times \sqrt{\frac{2}{30}} = 8.7$ pauses an hour. If 5 pauses matter, a study of this size will probably miss them. It is better to know that now. The dentist can find a partner clinic, measure each patient with both devices in a crossover trial, or not start.</p>
+
+<h2>Why committees ask for it</h2>
+<p>A study that is too small puts people or animals to trouble for an answer that it cannot give. A study that is far too large exposes more of them than the question needs. For other designs the idea is the same with another formula. For a comparison of proportions, for example, the scatter comes from the proportions themselves.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading n as the total.</b> The formula gives the size of <i>each</i> group.</li>
+<li><b>Adding 15% for 15% dropouts.</b> Divide by 0.85.</li>
+<li><b>Planning for the effect you hope for.</b> Plan for the smallest one that matters.</li>
+<li><b>Trusting a tiny pilot study.</b> With 8 people, <i>s</i> can be far off. Plan with a value on the high side.</li>
+<li><b>Mixing this up with a sample size for a margin of error.</b> That one, from an earlier chapter, has no power in it.</li>
+</ul>

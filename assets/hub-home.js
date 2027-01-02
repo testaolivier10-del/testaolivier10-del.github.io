@@ -21,6 +21,22 @@
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', status: 'live' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', status: 'live' },
     { key: 'genetics', name: 'Genetics', path: '/genetics/', status: 'live' },
+    { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', status: 'live' },
+    { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', status: 'live' },
+    { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', status: 'live' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', status: 'live' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', status: 'live' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/', status: 'live' },
+    { key: 'generalbiology', name: 'General Biology', path: '/generalbiology/', status: 'live' },
+    { key: 'biostatistics', name: 'Biostatistics', path: '/biostatistics/', status: 'live' },
+    { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/', status: 'live' },
+    { key: 'ecology', name: 'Ecology', path: '/ecology/', status: 'live' },
+    { key: 'immunology', name: 'Immunology', path: '/immunology/', status: 'live' },
+    { key: 'collegecalculus', name: 'Calculus', path: '/collegecalculus/', status: 'live' },
+    { key: 'intropsychology', name: 'Introductory Psychology', path: '/intropsychology/', status: 'live' },
+    { key: 'sociology', name: 'Sociology', path: '/sociology/', status: 'live' },
+    { key: 'developmentalpsychology', name: 'Developmental Psychology', path: '/developmentalpsychology/', status: 'live' },
+    { key: 'nutrition', name: 'Nutrition', path: '/nutrition/', status: 'live' },
   ];
   // courses:end
   function json(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }

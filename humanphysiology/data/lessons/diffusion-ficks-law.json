@@ -1,0 +1,71 @@
+{
+ "topic": "diffusion-ficks-law",
+ "hook": "A drop of oxygen-rich blood passes within a hair's width of nearly every living cell you own. It has to. Over that distance oxygen arrives in under a second. Over one centimeter, the same molecule would need more than half a day.",
+ "prereq": [
+  {
+   "q": "A tube carries fluid from high to low pressure. What happens to the flow if the pressure difference doubles?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Flow is the driving difference divided by the resistance. Diffusion follows the same pattern.",
+   "review": "gradients-flow-resistance"
+  },
+  {
+   "q": "Which fluid bathes cells directly?",
+   "options": [
+    "Interstitial fluid",
+    "Plasma",
+    "The fluid inside other cells"
+   ],
+   "correct": 0,
+   "why": "Everything that a cell takes in or gives off crosses the interstitial fluid.",
+   "review": "body-fluid-compartments"
+  }
+ ],
+ "figure": {
+  "figure": "diffusion-ficks-law-panels",
+  "caption": "The arrows are drawn to scale: rate follows area and concentration difference, and falls with thickness."
+ },
+ "chain": [
+  {
+   "cause": "Particles move at random",
+   "effect": "more leave the crowded side than return"
+  },
+  {
+   "cause": "The net flux runs down the gradient",
+   "effect": "it slows as the difference shrinks"
+  },
+  {
+   "cause": "A large, thin surface",
+   "effect": "speeds the rate up"
+  },
+  {
+   "cause": "A longer path",
+   "effect": "slows the rate, and the time grows with distance squared"
+  }
+ ],
+ "ideas": [
+  "<b>Fick's law:</b> $J = D \\times A \\times \\frac{\\Delta C}{\\Delta x}$.",
+  "For a membrane, D, thickness and lipid solubility are packed into one number, permeability: $J = P \\times A \\times \\Delta C$.",
+  "Small, uncharged, lipid-soluble molecules cross bilayers well. Ions hardly cross at all.",
+  "Time to spread is about $\\frac{x^2}{2D}$: ten times the distance takes 100 times as long."
+ ],
+ "misconception": {
+  "wrong": "Particles diffuse because they want to spread out, and they stop once the two sides are equal.",
+  "right": "Each particle moves at random. At equal concentrations they still cross both ways at equal rates, so the net flux is zero."
+ },
+ "check": [
+  "hph-diffusion-ficks-law-1",
+  "hph-diffusion-ficks-law-2",
+  "hph-diffusion-ficks-law-3",
+  "hph-diffusion-ficks-law-9",
+  "hph-diffusion-ficks-law-10",
+  "hph-diffusion-ficks-law-11",
+  "hph-diffusion-ficks-law-13",
+  "hph-diffusion-ficks-law-15"
+ ],
+ "summary": "Diffusion is random motion with a net movement down a gradient. Its rate rises with area, concentration difference and permeability, and falls with distance. Because the time grows with the square of the distance, diffusion serves cells well only when a capillary is close."
+}

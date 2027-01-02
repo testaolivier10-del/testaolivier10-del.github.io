@@ -485,7 +485,8 @@ FIGURES.push({
     s += text(590, 576, 'trans-but-2-ene', { cls: 'fg-tag' });
     s += text(708, 484, 'the two', { cls: 'fg-sm' });
     s += text(708, 500, 'new H end up', { cls: 'fg-sm' });
-    s += text(708, 516, 'on opposite sides', { cls: 'fg-sm' });
+    s += text(708, 516, 'on opposite', { cls: 'fg-sm' });
+    s += text(708, 532, 'sides', { cls: 'fg-sm' });
     return s;
   },
   caption: 'Follow the methyls: the radical in row 2 can take either shape, and the anion in row 3 locks in the one it was given.',

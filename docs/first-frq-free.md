@@ -1,6 +1,6 @@
 # The first free-response question is free (2026-12-24)
 
-Status file. **Waiting for the owner's yes: this changes what is free.** Not merged until then.
+Approved by the owner and live since 2026-12-24 (PR #299).
 
 - Why: Dec 14 to 24, 7 of the 9 times a real visitor met a Premium card (PostHog `premium-limit-hit`) it was on a
   free-response page, three of them people ChatGPT had just sent to that exact question. None bought or answered.

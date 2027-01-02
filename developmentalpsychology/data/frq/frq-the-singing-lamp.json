@@ -1,0 +1,217 @@
+{
+ "id": "frq-the-singing-lamp",
+ "type": "problem",
+ "points": 10,
+ "title": "The singing lamp: what does a nine-month-old know?",
+ "units": [
+  "infancy-cognitive"
+ ],
+ "topics": [
+  "object-permanence",
+  "infant-learning-memory",
+  "language-environment"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The singing lamp",
+  "invented": true,
+  "text": "A team works with 40 babies of 9 months. A small lamp that sings a tune is shown until the babies look less. Then it goes under a basket. In test 1 the basket is lifted to show the lamp (possible) or an empty floor (impossible). In test 2 the lamp is hidden twice under a left basket and then, in plain view, under a right one. The babies may reach at once or after 6 seconds.",
+  "table": {
+   "caption": "Results for 40 babies (invented data for practice)",
+   "cols": [
+    "Measure",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Look at the lamp, 1st showing",
+     "18 s"
+    ],
+    [
+     "Look at the lamp, last showing",
+     "6 s"
+    ],
+    [
+     "Look when the lamp is under the lifted basket",
+     "7 s"
+    ],
+    [
+     "Look when the floor is empty",
+     "16 s"
+    ],
+    [
+     "Search under the right basket at once",
+     "30 of 40"
+    ],
+    [
+     "Search under the right basket after 6 seconds",
+     "12 of 40"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the change in looking from the first to the last showing, and say what the babies must have done for it to happen.",
+   "rubric": [
+    {
+     "point": "Habituation.",
+     "accept": [
+      "the babies habituated"
+     ]
+    },
+    {
+     "point": "They stored the lamp in memory, so it became familiar.",
+     "accept": [
+      "they learned or remembered what it looks like"
+     ]
+    }
+   ],
+   "sample": "This is habituation. Looking falls because the babies have formed a memory of the lamp and recognize it."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "In test 1, how many more seconds do the babies look at the empty floor? Explain what this suggests, using the name of the method.",
+   "rubric": [
+    {
+     "point": "16 − 7 = 9 seconds longer.",
+     "accept": [
+      "9 s"
+     ]
+    },
+    {
+     "point": "Violation of expectation: they seem to have expected the lamp to be there, so it still existed for them while hidden.",
+     "accept": [
+      "a longer look at the impossible event suggests object permanence"
+     ]
+    }
+   ],
+   "sample": "They look 16 − 7 = 9 seconds longer. In the violation-of-expectation method a longer look suggests that the event was not expected. The babies seem to have expected the hidden lamp to be there still.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       16,
+       7
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         18,
+         6
+        ]
+       },
+       "why": "That is the drop during the first showings. Compare the two outcomes of test 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A critic says, \"An empty floor is just more interesting than a lamp they are tired of.\" Describe one control condition that would test this.",
+   "rubric": [
+    {
+     "point": "Shows the empty floor and the lamp in the same way but without the hiding, or after an event that makes the empty floor possible.",
+     "accept": [
+      "the lamp is carried away in plain view first, then the empty floor is shown",
+      "the two final scenes alone, with no hiding"
+     ]
+    },
+    {
+     "point": "States what each result would mean: if babies still look longer at the floor, the critic may be right; if not, the expectation explains the first result.",
+     "accept": [
+      "links the outcome of the control to the two explanations"
+     ]
+    }
+   ],
+   "sample": "Other babies see the lamp being carried away before the basket is lifted, so that the empty floor is now possible. If they look at the floor just as long as before, the critic may be right. If the long look disappears, it came from the babies' expectation."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Find the percent of babies who search correctly at once and after 6 seconds. Name the error of those who search on the left, and explain what the drop tells us.",
+   "rubric": [
+    {
+     "point": "30/40 = 75% and 12/40 = 30%.",
+     "accept": [
+      "75% and 30%"
+     ]
+    },
+    {
+     "point": "The A-not-B error.",
+     "accept": [
+      "A-not-B"
+     ]
+    },
+    {
+     "point": "The understanding cannot vanish in 6 seconds, so memory and holding back the old habit play a part.",
+     "accept": [
+      "the task asks for memory or self-control as well as object permanence",
+      "performance falls, not competence"
+     ]
+    }
+   ],
+   "sample": "At once 30/40 = 75% are correct, after the wait 12/40 = 30%. Those who search on the left make the A-not-B error. A baby does not lose the idea of a hidden lamp in six seconds. The drop shows that memory for the new place and stopping an old habit matter too.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       12,
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         30,
+         40
+        ]
+       },
+       "why": "That is the result without a wait. The number to check is the one after 6 seconds."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "After the study a baby points at the lamp and says \"Ah!\" Write one answer that uses joint attention and invites a turn.",
+   "rubric": [
+    {
+     "point": "The answer is about the lamp, the thing the baby points at, and leaves room for a reply.",
+     "accept": [
+      "\"The lamp! It sings, doesn't it?\" followed by a pause",
+      "names what the baby looks at and then waits"
+     ]
+    }
+   ],
+   "sample": "The adult looks at the lamp too and says, \"Yes, the lamp! It sings!\" Then the adult waits for the baby to answer with a sound or gesture."
+  }
+ ]
+}

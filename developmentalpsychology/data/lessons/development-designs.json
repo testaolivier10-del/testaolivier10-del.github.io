@@ -1,0 +1,72 @@
+{
+ "topic": "development-designs",
+ "hook": "In 2005 a study finds that people of 60 read maps worse than people of 40. Twenty years later those 40-year-olds are 60, and they still read maps very well. Nobody made a mistake in the numbers. So what happened?",
+ "prereq": [
+  {
+   "q": "What is a cohort?",
+   "options": [
+    "People born around the same time",
+    "People of one family",
+    "People tested in one year"
+   ],
+   "correct": 0,
+   "why": "A cohort shares history.",
+   "review": "contexts-culture"
+  },
+  {
+   "q": "Why is a comparison of ages not a true experiment?",
+   "options": [
+    "Nobody can be assigned an age",
+    "Ages cannot be measured",
+    "It has no dependent variable"
+   ],
+   "correct": 0,
+   "why": "Without random assignment the groups may differ in other ways too.",
+   "review": "correlation-experiments-dev"
+  }
+ ],
+ "figure": {
+  "figure": "three-designs-one-table",
+  "caption": "Read a column, a row or the whole table."
+ },
+ "chain": [
+  {
+   "cause": "People of different ages are tested once",
+   "effect": "age and birth year differ together"
+  },
+  {
+   "cause": "The same people are tested again and again",
+   "effect": "change within a person becomes visible"
+  },
+  {
+   "cause": "People leave or get used to the test",
+   "effect": "the later scores can mislead"
+  },
+  {
+   "cause": "Several cohorts are followed",
+   "effect": "the effects of age and of birth year can be told apart"
+  }
+ ],
+ "ideas": [
+  "<b>Cross-sectional:</b> quick and cheap. Watch for cohort effects.",
+  "<b>Longitudinal:</b> shows change within people. Watch for attrition and practice effects.",
+  "<b>Sequential:</b> several cohorts, followed. The strongest and the slowest.",
+  "<b>Microgenetic:</b> many looks in a short time, while a skill changes.",
+  "To check a cohort effect, compare people of the same age born in different years."
+ ],
+ "misconception": {
+  "wrong": "If older people score lower in a study, then scores fall as people get older.",
+  "right": "They may have scored lower all their lives. A single snapshot cannot tell age from birth year."
+ },
+ "check": [
+  "dvp-development-designs-1",
+  "dvp-development-designs-2",
+  "dvp-development-designs-3",
+  "dvp-development-designs-4",
+  "dvp-development-designs-5",
+  "dvp-development-designs-10",
+  "dvp-development-designs-12",
+  "dvp-development-designs-13"
+ ],
+ "summary": "Cross-sectional studies compare ages at one time and can confuse age with cohort. Longitudinal studies follow the same people, and they suffer from cost, attrition and practice effects. Sequential studies follow several cohorts and can separate age from birth year. Microgenetic studies look very often while a change is happening."
+}

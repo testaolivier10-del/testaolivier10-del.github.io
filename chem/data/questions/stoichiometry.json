@@ -710,6 +710,35 @@
      "An incomplete reaction makes less product, so the percent would be below 100%."
     ]
    }
+  },
+  {
+   "id": "chem-stoichiometry-21",
+   "type": "numeric",
+   "unit": "unit-4",
+   "topic": "stoichiometry",
+   "practice": "5.F",
+   "level": "analyze",
+   "diff": 3,
+   "q": "12.0 g of carbon reacts with 24.0 g of O₂ to form a mixture of CO and CO₂, with nothing left over. How many moles of CO form? (C 12.00, O 16.00 g/mol)",
+   "numeric": {
+    "answer": 0.5,
+    "tol": 0.002,
+    "unit": "mol",
+    "sigfigs": 3,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is the moles of O₂. Set up one balance for carbon and one for oxygen atoms."
+     },
+     {
+      "value": 1,
+      "why": "That turns all the carbon into CO, which would use only 1.00 mol of oxygen atoms."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Carbon: 1.00 mol. Oxygen atoms: 24.0/16.00 = 1.50 mol. If x mol is CO, then x + 2(1.00 − x) = 1.50, so x = 0.500 mol."
+   }
   }
  ]
 }

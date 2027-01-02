@@ -1,0 +1,743 @@
+{
+ "stimuli": {
+  "indicators-buffer-capacity-s1": {
+   "kind": "quantitative",
+   "title": "A drawer full of indicators",
+   "text": "Each indicator has one color below its range, another above it, and a mixture in between.",
+   "source": "Published indicator ranges, rounded",
+   "table": {
+    "caption": "Five indicators",
+    "cols": [
+     "Indicator",
+     "Range (pH)",
+     "Color below",
+     "Color above"
+    ],
+    "rows": [
+     [
+      "Methyl orange",
+      "3.1 to 4.4",
+      "red",
+      "yellow"
+     ],
+     [
+      "Bromocresol green",
+      "3.8 to 5.4",
+      "yellow",
+      "blue"
+     ],
+     [
+      "Methyl red",
+      "4.4 to 6.2",
+      "red",
+      "yellow"
+     ],
+     [
+      "Bromothymol blue",
+      "6.0 to 7.6",
+      "yellow",
+      "blue"
+     ],
+     [
+      "Phenolphthalein",
+      "8.2 to 10.0",
+      "colorless",
+      "pink"
+     ]
+    ]
+   }
+  },
+  "indicators-buffer-capacity-s2": {
+   "kind": "visual",
+   "title": "Two acids, two indicators",
+   "text": "The two acids have equal volume and molarity. The colored bands show where each indicator changes.",
+   "invented": true,
+   "figure": "indicators-buffer-capacity-bands"
+  },
+  "indicators-buffer-capacity-s3": {
+   "kind": "quantitative",
+   "title": "Three buffers for a fish hatchery",
+   "text": "Each buffer has a volume of 1.0 L and uses the same pair, with p<i>K</i><sub>a</sub> = 7.20.",
+   "invented": true,
+   "table": {
+    "caption": "Three buffers from one pair (invented data for practice)",
+    "cols": [
+     "Buffer",
+     "Acid half (mol)",
+     "Base half (mol)",
+     "pH"
+    ],
+    "rows": [
+     [
+      "X",
+      "0.200",
+      "0.200",
+      "7.20"
+     ],
+     [
+      "Y",
+      "0.020",
+      "0.020",
+      "7.20"
+     ],
+     [
+      "Z",
+      "0.040",
+      "0.360",
+      "8.15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-indicators-buffer-capacity-1",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution turns bromocresol green blue and bromothymol blue yellow. What is its pH?",
+   "stimulus": "indicators-buffer-capacity-s1",
+   "options": [
+    "Between 3.8 and 5.4",
+    "Between 6.0 and 7.6",
+    "Between 5.4 and 6.0",
+    "Above 7.6"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each indicator gives one limit. Two together trap the pH between them.",
+    "options": [
+     "There bromocresol green would be green, a mix of yellow and blue.",
+     "There bromothymol blue would be green.",
+     "Right: blue means above 5.4, and yellow means below 6.0.",
+     "There bromothymol blue would be fully blue."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-2",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You titrate a weak acid with NaOH. The pH at the equivalence point is 8.7, and the jump runs from about 7.3 to 10.5. Which indicator fits best?",
+   "stimulus": "indicators-buffer-capacity-s1",
+   "options": [
+    "Methyl orange",
+    "Phenolphthalein",
+    "Methyl red",
+    "Bromothymol blue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The range has to lie in the steep part of the curve.",
+    "options": [
+     "It would change at pH 4, long before the equivalence point.",
+     "Right: its range lies inside the jump and includes 8.7.",
+     "It would be fully yellow at pH 6.2, still in the buffer region.",
+     "It starts to change at pH 6.0, more than a unit before the jump begins."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-3",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You titrate 0.10 M NH<sub>3</sub> with 0.10 M HCl. The equivalence point is at pH 5.3. Which indicator fits best?",
+   "stimulus": "indicators-buffer-capacity-s1",
+   "options": [
+    "Phenolphthalein",
+    "Bromothymol blue",
+    "Methyl red",
+    "Methyl orange"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A weak base with a strong acid ends below 7, so pick an indicator for the acid side.",
+    "options": [
+     "It would lose its color near pH 8 to 10, while much of the ammonia is still there.",
+     "It would be fully yellow by pH 6.0, a little too early.",
+     "Right: 5.3 is in the middle of its range, 4.4 to 6.2.",
+     "It starts to change only at pH 4.4, a little too late."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-4",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bromothymol blue has a p<i>K</i><sub>a</sub> of 7.1. At pH 6.4, what percent of its molecules are in the blue, basic form?",
+   "stimulus": "indicators-buffer-capacity-s1",
+   "why": {
+    "correct": "$\\frac{[blue]}{[yellow]} = 10^{6.4 - 7.1} = 0.20$. The blue share is $\\frac{0.20}{1.20} \\times 100\\% = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          0.7
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -0.7
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of blue to yellow. Divide by the whole, 1.20."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          {
+           "fn": "add",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              10,
+              0.7
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the yellow form. Below the p<i>K</i><sub>a</sub>, the acid form leads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-5",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you see if you used methyl orange for the acetic acid?",
+   "stimulus": "indicators-buffer-capacity-s2",
+   "options": [
+    "A sudden change at 25 mL, as for HCl",
+    "No color change at any volume",
+    "A sudden change, about 1 mL too late",
+    "A slow change over several mL, far too early"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An indicator reports its own range. It knows nothing of the equivalence point.",
+    "options": [
+     "The acetic acid curve is above the band by then.",
+     "The curve does pass through the band, only at the wrong place.",
+     "The band is crossed early, not late.",
+     "Right: the curve is in the orange band from less than 1 mL to 8 mL."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-6",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does either indicator give a good result for the HCl?",
+   "stimulus": "indicators-buffer-capacity-s2",
+   "options": [
+    "Its equivalence point lies inside both bands",
+    "A strong acid turns each indicator to the same color",
+    "The curve is steep through both bands",
+    "HCl reacts with the indicators and not with the NaOH"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The end point need not be at the exact pH of the equivalence point. It needs to be at almost the same volume.",
+    "options": [
+     "It is at pH 7.0, which lies between them.",
+     "The two have different colors. What matters is when they change.",
+     "Right: each color change is over, or begins, within a drop of 25 mL.",
+     "It reacts with the NaOH. The indicator is only a trace."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-7",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Methyl orange is fully yellow at pH 4.40. How many mL of NaOH bring the acetic acid (p<i>K</i><sub>a</sub> 4.74, 25.0 mL of 0.100 M) to that pH?",
+   "stimulus": "indicators-buffer-capacity-s2",
+   "why": {
+    "correct": "$\\frac{[A^-]}{[HA]} = 10^{4.40 - 4.74} = 0.457$. The share neutralized is $\\frac{0.457}{1.457} = 0.314$, and $0.314 \\times 25.0\\ \\text{mL} = 7.8\\ \\text{mL}$. The result would be off by about 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -0.34
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            -0.34
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the equivalence point. The color has changed long before."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -0.34
+         ]
+        }
+       ]
+      },
+      "why": "That uses the ratio as if it were the share. Divide 0.457 by 1.457."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-8",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Waste from the fish adds 0.015 mol of H<sub>3</sub>O<sup>+</sup> to each. What is the pH of buffer Y then?",
+   "stimulus": "indicators-buffer-capacity-s3",
+   "why": {
+    "correct": "Base: $0.020 - 0.015 = 0.005\\ \\text{mol}$. Acid: $0.020 + 0.015 = 0.035\\ \\text{mol}$. $pH = 7.20 + \\log\\frac{0.005}{0.035} = 6.35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      7.2,
+      0.005,
+      0.035
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        7.2,
+        0.185,
+        0.215
+       ]
+      },
+      "why": "That is buffer X, which has ten times as much of each half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-9",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the pH of buffer X fall when the same 0.015 mol is added? Give a positive number.",
+   "stimulus": "indicators-buffer-capacity-s3",
+   "why": {
+    "correct": "$\\log\\frac{0.185}{0.215} = -0.065$. The pH falls by only 0.07, against 0.85 in buffer Y."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.215,
+        0.185
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.2,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.215,
+            0.185
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the new pH. The question asks for the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-10",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which buffer can take the most added acid before its pH falls to 6.20?",
+   "stimulus": "indicators-buffer-capacity-s3",
+   "options": [
+    "Buffer X",
+    "Buffer Y",
+    "Buffer Z",
+    "Buffers X and Y equally"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At pH 6.20 the ratio of base to acid is 1 to 10. Buffer Z then has 0.036 mol of the base half, so 0.360 − 0.036 = 0.32 mol has reacted.",
+    "options": [
+     "It takes 0.16 mol. It has less of the base half than Z.",
+     "It gives way after 0.016 mol, ten times less than X.",
+     "Right: it has the most of the base half and takes 0.32 mol, about twice as much as X.",
+     "They start at the same pH, but X has ten times the moles."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-11",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which buffer is hurt most by added base?",
+   "stimulus": "indicators-buffer-capacity-s3",
+   "options": [
+    "Buffer X",
+    "Buffer Y",
+    "Buffer Z",
+    "X, Y and Z equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Against base, look at the acid half.",
+    "options": [
+     "It has ten times as much acid half as Y.",
+     "Right: it has only 0.020 mol of the acid half to use it up.",
+     "It has 0.040 mol of the acid half, twice as much as Y.",
+     "They hold different amounts of the acid half."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-12",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an acid-base indicator, chemically?",
+   "options": [
+    "A salt that glows when the acid runs out",
+    "A strong base that dissolves in alcohol",
+    "A metal ion that gains electrons at pH 7",
+    "A weak acid whose two forms differ in color"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "HIn + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + In<sup>−</sup>, with a different color on each side.",
+    "options": [
+     "It does not react to the end of the acid. It reacts to pH.",
+     "Then it would react completely and have one color.",
+     "Acid-base indicators trade protons, not electrons.",
+     "Right: the pH decides which form is in the majority."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-13",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 2.0 L buffer is 0.15 M in its acid half and 0.25 M in its base half. Write the setup for the moles of strong acid that would use up all of the base half. Then give the value.",
+   "why": {
+    "correct": "Added acid reacts with the base half only: $2.0\\ \\text{L} \\times 0.25\\ \\text{M} = 0.50\\ \\text{mol}$."
+   },
+   "setup": {
+    "answer": "2.0 * 0.25",
+    "mistakes": [
+     {
+      "expr": "2.0 * (0.15 + 0.25)",
+      "why": "The acid half does not react with added acid. Count the base half only."
+     },
+     {
+      "expr": "2.0 * 0.15",
+      "why": "That is the acid half, which guards against added base."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       0.25
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "rel": 0.02,
+     "units": [
+      "mole"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-14",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 500 mL buffer holds 0.100 mol of HA and 0.100 mol of A<sup>−</sup>. How many mL of 1.00 M NaOH can you add before the pH is 1.00 above the p<i>K</i><sub>a</sub>?",
+   "why": {
+    "correct": "At pH = p<i>K</i><sub>a</sub> + 1.00 the ratio is 10 to 1. Of the 0.200 mol in all, $\\frac{10}{11}$ is A<sup>−</sup>: 0.1818 mol. That is 0.0818 mol more than at the start, or 81.8 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          11
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That would use up all of the HA. The ratio reaches 10 before that."
+     },
+     {
+      "value": 90,
+      "why": "HA falls as A<sup>−</sup> rises. Set the ratio of the two to 10, with a total of 0.200 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-15",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An indicator has <i>K</i><sub>a</sub> = 2.0 × 10<sup>−9</sup>. At what pH are its two colors mixed equally?",
+   "why": {
+    "correct": "Equal amounts of HIn and In<sup>−</sup> mean pH = p<i>K</i><sub>a</sub> = −log(2.0 × 10<sup>−9</sup>) = 8.70."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      2e-09
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          2e-09
+         ]
+        }
+       ]
+      },
+      "why": "That is the pOH. The middle of the range is at the p<i>K</i><sub>a</sub> itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-16",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student adds 5 mL of phenolphthalein solution to the flask, not 3 drops. Why is that a problem?",
+   "options": [
+    "The dye would dilute the acid, so less base would be needed",
+    "The dye would change color at a lower pH than before",
+    "The dye is a weak acid and uses up some of the base",
+    "The dye would turn the weak acid into a strong acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A few drops hold so little dye that the base it takes does not show on the buret.",
+    "options": [
+     "Diluting a sample does not change its moles.",
+     "Its p<i>K</i><sub>a</sub> stays the same, however much there is.",
+     "Right: the result for the sample comes out too high.",
+     "The <i>K</i><sub>a</sub> of the sample does not change."
+    ]
+   }
+  },
+  {
+   "id": "gch-indicators-buffer-capacity-17",
+   "unit": "buffers-solubility",
+   "topic": "indicators-buffer-capacity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want a buffer at pH 9.0 with a high capacity. What helps? Select all that apply.",
+   "options": [
+    "Adding pure water to increase the volume",
+    "A pair with a p<i>K</i><sub>a</sub> of about 9",
+    "High concentrations of both halves",
+    "A pair with a p<i>K</i><sub>a</sub> of 7, because it is neutral",
+    "Adding NaCl"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Right place on the pH scale, and plenty of it.",
+    "options": [
+     "Not right: the moles do not change, and more volume does not add any.",
+     "Right: both halves are then present in similar amounts.",
+     "Right: there is more of each to react.",
+     "Not right: at pH 9 less than 1% of the acid half would be left.",
+     "Not right: its ions react with neither acid nor base."
+    ]
+   }
+  }
+ ]
+}

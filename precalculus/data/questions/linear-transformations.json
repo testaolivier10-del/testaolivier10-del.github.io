@@ -444,6 +444,32 @@
    "why": {
     "correct": "A dilation stretches every vector by $k$ without turning it."
    }
+  },
+  {
+   "id": "pcalc-linear-transformations-17",
+   "type": "single",
+   "unit": "unit-4",
+   "topic": "linear-transformations",
+   "practice": "1.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A linear transformation sends $\\left\\langle 1, 0 \\right\\rangle$ to $\\left\\langle 2, 1 \\right\\rangle$ and $\\left\\langle 1, 1 \\right\\rangle$ to $\\left\\langle 1, 4 \\right\\rangle$. What is the image of $\\left\\langle 0, 1 \\right\\rangle$?",
+   "options": [
+    "$\\left\\langle 1, 4 \\right\\rangle$",
+    "$\\left\\langle 1, -3 \\right\\rangle$",
+    "$\\left\\langle 3, 5 \\right\\rangle$",
+    "$\\left\\langle -1, 3 \\right\\rangle$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\left\\langle 0, 1 \\right\\rangle = \\left\\langle 1, 1 \\right\\rangle - \\left\\langle 1, 0 \\right\\rangle$, and a linear transformation keeps sums and differences. The image is $\\left\\langle 1, 4 \\right\\rangle - \\left\\langle 2, 1 \\right\\rangle = \\left\\langle -1, 3 \\right\\rangle$.",
+    "options": [
+     "That is the image of $\\left\\langle 1, 1 \\right\\rangle$, not of $\\left\\langle 0, 1 \\right\\rangle$.",
+     "This subtracts in the wrong order.",
+     "This adds the two images. Since $\\left\\langle 0, 1 \\right\\rangle = \\left\\langle 1, 1 \\right\\rangle - \\left\\langle 1, 0 \\right\\rangle$, subtract.",
+     "Correct: $\\left\\langle 1, 4 \\right\\rangle - \\left\\langle 2, 1 \\right\\rangle$."
+    ]
+   }
   }
  ]
 }

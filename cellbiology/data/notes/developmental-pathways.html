@@ -1,0 +1,53 @@
+<p>Your body has hundreds of kinds of cells and uses only a handful of pathways to build them. The same few signals shape a wing, a finger and the lining of the gut. Three of them, Wnt, Notch and Hedgehog, are short. Hardly any steps lie between the membrane and the genes. Each uses a trick worth knowing.</p>
+
+<h2>Wnt: stop throwing it away</h2>
+<p>Cells make <b>β-catenin</b> all the time and destroy it all the time. A <b>destruction complex</b>, which holds the proteins APC and axin and two kinases (GSK3 and CK1), puts phosphates on it. Then ubiquitin is added, and the proteasome takes it apart.</p>
+<p>When <b>Wnt</b> binds its receptors (Frizzled and a partner called LRP), the complex is drawn to the membrane and stops working. β-catenin builds up, enters the nucleus and turns on genes together with a DNA-binding partner.</p>
+<figure id="fig-wnt" data-fig="developmental-pathways-wnt"><figcaption>The gene for β-catenin is equally active on both sides. Only the lifetime of the protein changes.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: level from lifetime.</b> A cell makes 300 β-catenin per minute. Without Wnt, 4% of the free β-catenin is destroyed each minute. With Wnt it is 0.5%. Find both steady levels.</p>
+<p><b>1. Steady state:</b> made = destroyed, so $300 = f \times N$.</p>
+<p><b>2. Without Wnt:</b> $N = \frac{300}{0.04} = 7500$.</p>
+<p><b>3. With Wnt:</b> $N = \frac{300}{0.005} = 60000$.</p>
+<p><b>4. Compare:</b> 8 times more protein, with no change in the gene. A blot for the protein would show it. An RNA measurement would not.</p>
+</div>
+<p>The gene for APC is changed in more than 80% of tumors of the colon that arise without a family history. The complex then fails, and the cells act as if Wnt were always there.</p>
+
+<h2>Notch: cut by touch</h2>
+<p><b>Notch</b> is a receptor whose signal, Delta or a relative, sits on the membrane of the <i>neighboring</i> cell. When the two bind and pull, Notch is cut twice. The second cut, by <b>γ-secretase</b> inside the membrane, frees the inner part. It goes to the nucleus and works as a regulator of genes.</p>
+<figure id="fig-notch" data-fig="developmental-pathways-notch"><figcaption>The first cut, outside the membrane, is left out. Each Notch can be used only once.</figcaption></figure>
+<p>There is no second messenger and no amplification. One receptor gives one inner part. That suits decisions between neighbors. If active Notch makes a cell produce less Delta, a small difference between two cells grows until one has much Delta and the cells around it have little. This <b>lateral inhibition</b> spaces out nerve cells and hairs.</p>
+
+<h2>Hedgehog: block the blocker</h2>
+<p>Without a signal, <b>Patched</b> keeps <b>Smoothened</b> off. When <b>Hedgehog</b> binds Patched, Smoothened is free, and transcription factors called Gli turn on target genes. In vertebrates this takes place at the primary cilium.</p>
+<p>Two blocks in a row are easy to get wrong. Write them down as signs. Hedgehog acts on Patched with a minus, and Patched on Smoothened with a minus. Minus times minus is plus.</p>
+
+<table class="compare">
+<thead><tr><th></th><th>Wnt</th><th>Notch</th><th>Hedgehog</th></tr></thead>
+<tbody>
+<tr><th>Signal</th><td>Secreted, short range</td><td>On the next cell</td><td>Secreted, spreads over many cells</td></tr>
+<tr><th>Trick</th><td>Saves a protein</td><td>Cuts the receptor</td><td>Lifts a brake</td></tr>
+<tr><th>Enters the nucleus</th><td>β-Catenin</td><td>Inner part of Notch</td><td>Gli proteins</td></tr>
+<tr><th>Brake</th><td>Destruction complex (APC)</td><td>None of this kind</td><td>Patched</td></tr>
+<tr><th>Drug that blocks it</th><td>None in wide use yet</td><td>γ-Secretase blockers</td><td>Smoothened blockers, such as vismodegib (2012)</td></tr>
+</tbody>
+</table>
+
+<h2>Read the mutants</h2>
+<div class="worked">
+<p><b>Worked problem: will the drug work?</b> Three tumors have an active Hedgehog path. Tumor 1 makes too much Hedgehog. Tumor 2 has lost Patched. Tumor 3 has extra copies of a Gli gene. You have a drug that blocks Smoothened. Which tumors should respond?</p>
+<p><b>1. Write the path:</b> Hedgehog, Patched, Smoothened, Gli, genes.</p>
+<p><b>2. Mark the drug</b> at Smoothened.</p>
+<p><b>3. Tumor 1:</b> the fault is above the drug, so it should respond.</p>
+<p><b>4. Tumor 2:</b> also above the drug. It should respond.</p>
+<p><b>5. Tumor 3:</b> the fault lies below. Blocking Smoothened will do little.</p>
+<p><b>6. Test it.</b> Measure a target gene of Gli with and without the drug, next to a solvent control. Do not rely on tumor size alone, since a drug can also harm cells in other ways.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that Wnt turns on the gene for β-catenin.</b> It makes the protein last longer.</li>
+<li><b>Calling Patched the activator because it is the receptor.</b> It is the brake.</li>
+<li><b>Expecting Notch to signal at a distance.</b> The two cells have to touch.</li>
+<li><b>Reading APC as a complex.</b> Here APC is one protein of the destruction complex. A complex that works in dividing cells is often shortened to the same three letters and is something else.</li>
+</ul>

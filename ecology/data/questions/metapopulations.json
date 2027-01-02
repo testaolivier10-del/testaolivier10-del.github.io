@@ -1,0 +1,773 @@
+{
+ "stimuli": {
+  "metapopulations-s1": {
+   "kind": "quantitative",
+   "title": "Water beetles in forest pools",
+   "text": "A beetle lives in 200 like pools in a forest. A pool's population dies out with a rate <i>e</i> = 0.20 per year. The colonization rate is <i>c</i> = 0.50 per year. Use the Levins model, $\\frac{dP}{dt} = cP(1 - P) - eP$, where <i>P</i> is the share of pools with beetles.",
+   "invented": true,
+   "table": {
+    "caption": "Beetle pools (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Pools",
+      "200"
+     ],
+     [
+      "<i>c</i>, per year",
+      "0.50"
+     ],
+     [
+      "<i>e</i>, per year",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "metapopulations-s2": {
+   "kind": "quantitative",
+   "title": "Skippers in clearings",
+   "text": "A small butterfly lives in clearings of a pine forest. Biologists follow 160 clearings that all held skippers in the first summer and check them again one year later.",
+   "invented": true,
+   "table": {
+    "caption": "Skipper clearings (invented data for practice)",
+    "cols": [
+     "Kind of clearing",
+     "Occupied in year 1",
+     "Of these, empty in year 2"
+    ],
+    "rows": [
+     [
+      "Small, far from others",
+      "40",
+      "16"
+     ],
+     [
+      "Small, near others",
+      "40",
+      "8"
+     ],
+     [
+      "Large, far from others",
+      "40",
+      "4"
+     ],
+     [
+      "Large, near others",
+      "40",
+      "2"
+     ]
+    ]
+   }
+  },
+  "metapopulations-s3": {
+   "kind": "quantitative",
+   "title": "Thrushes in two habitats",
+   "text": "A thrush breeds inside a forest and in thin strips of trees along roads. Counts over ten years are steady in both. Marked birds give the birth and death rates.",
+   "invented": true,
+   "table": {
+    "caption": "Forest and roadside thrushes (invented data for practice)",
+    "cols": [
+     "Habitat",
+     "Birds",
+     "Young per bird per year that reach adult age",
+     "Deaths per bird per year"
+    ],
+    "rows": [
+     [
+      "Forest",
+      "400",
+      "0.60",
+      "0.45"
+     ],
+     [
+      "Road strips",
+      "300",
+      "0.25",
+      "0.45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-metapopulations-1",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a group of populations a metapopulation?",
+   "options": [
+    "They live side by side in one unbroken habitat",
+    "They live in separate patches with some movement",
+    "They belong to several species that share one patch",
+    "They live in separate patches and do not mix, even now and then"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both parts count: separate patches and some movement.",
+    "options": [
+     "That is one large population.",
+     "Right: patches can go empty and be filled again.",
+     "A metapopulation is made of one species.",
+     "Without movement they are separate populations, each on its own."
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-2",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the share of pools that hold beetles at balance. Then give the number.",
+   "stimulus": "metapopulations-s1",
+   "why": {
+    "correct": "Set $cP(1 - P) = eP$. Then $1 - P = e/c = 0.40$ and $P = 0.60$, or 120 of the 200 pools."
+   },
+   "setup": {
+    "answer": "1-0.20/0.50",
+    "mistakes": [
+     {
+      "expr": "0.50/(0.50+0.20)",
+      "why": "Set the gains equal to the losses and solve. The model has no sum of <i>c</i> and <i>e</i>."
+     },
+     {
+      "expr": "0.50-0.20",
+      "why": "Divide <i>e</i> by <i>c</i> and take the result from 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "levins",
+      "args": [
+       0.5,
+       0.2
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-metapopulations-3",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a dry spell <i>P</i> is 0.30. What is <i>dP/dt</i>, per year?",
+   "stimulus": "metapopulations-s1",
+   "why": {
+    "correct": "$0.50 \\times 0.30 \\times 0.70 - 0.20 \\times 0.30 = 0.105 - 0.060 = 0.045$ per year. More pools are gained than lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.3,
+        0.7
+       ]
+      },
+      0.06
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.105,
+      "why": "That is the gain alone. Take away the losses, <i>eP</i>."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.35,
+        0.06
+       ]
+      },
+      "why": "The gain needs all three factors: <i>c</i>, <i>P</i> and 1 − <i>P</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-4",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Half of the 200 pools are drained for good. Beetles still land at random on all 200 sites, so the gain becomes <i>cP</i>(0.50 − <i>P</i>), with <i>P</i> as a share of the 200 sites. How many pools hold beetles at the new balance?",
+   "stimulus": "metapopulations-s1",
+   "why": {
+    "correct": "$0.50 - P = e/c = 0.40$, so $P = 0.10$ and $200 \\times 0.10 = 20$ pools. There are 100 good pools left, and 80 of them are empty."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "sub",
+       "args": [
+        0.5,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pools",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That takes 60% of the 100 pools left. But many beetles now land on drained sites and die."
+     },
+     {
+      "value": 100,
+      "why": "That is the number of pools that remain, not the number in use."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-5",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the original pools must be drained to lose the beetle from the whole forest?",
+   "stimulus": "metapopulations-s1",
+   "why": {
+    "correct": "With a share <i>h</i> of the pools left, $P = h - e/c = h - 0.40$. This is 0 when $h = 0.40$, so when 60% are drained. The last 80 pools are good, yet all of them end up empty."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "The beetle goes earlier. Too few pools are left to make up for the losses."
+     },
+     {
+      "value": 40,
+      "why": "That is the share that must be left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-6",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the small, far clearings lost their skippers?",
+   "stimulus": "metapopulations-s2",
+   "why": {
+    "correct": "$16/40 = 40\\%$ in one year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        16,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of clearings. Divide by the 40 that were followed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-7",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among small clearings, those near others lost their skippers half as often. What explains this best?",
+   "stimulus": "metapopulations-s2",
+   "options": [
+    "Near clearings have more flowers",
+    "Near clearings share the same weather",
+    "Skippers from near clearings are larger",
+    "Newcomers top up a shrinking population"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A few arrivals can carry a small population through a bad year.",
+    "options": [
+     "Nothing in the data says so, and size and habitat are alike.",
+     "Shared weather would make them fail together, not less often.",
+     "The table says nothing about the butterflies themselves.",
+     "Right: this is the rescue effect."
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-8",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the risk stays the same each year. What is the chance that a large, far clearing still has its skippers after 3 years without a break?",
+   "stimulus": "metapopulations-s2",
+   "why": {
+    "correct": "It keeps them with a chance of $1 - 4/40 = 0.90$ each year, so $0.90^3 = 0.73$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.9,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "You took away 0.10 three times. Multiply the chances of lasting: 0.9 × 0.9 × 0.9."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.1,
+        3
+       ]
+      },
+      "why": "That uses the chance of loss. Use the chance of lasting, 0.90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-9",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The forest service can open one new clearing. Where will skippers most likely arrive by themselves and stay?",
+   "stimulus": "metapopulations-s2",
+   "options": [
+    "Large, near several occupied ones",
+    "Large, far beyond the known clearings",
+    "Small, close to several occupied clearings",
+    "Small, far beyond the known clearings"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Isolation acts mostly on arrival. Size acts mostly on survival.",
+    "options": [
+     "Right: near for arriving, large for lasting.",
+     "It would last if occupied, but few would find it.",
+     "It would be found soon and lost again more often.",
+     "It is hard to find and easy to lose."
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-10",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more adults does the forest make each year than it loses to death?",
+   "stimulus": "metapopulations-s3",
+   "why": {
+    "correct": "$400 \\times (0.60 - 0.45) = 60$ birds per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "sub",
+       "args": [
+        0.6,
+        0.45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "Those are the births. Take away the 180 deaths."
+     },
+     {
+      "value": 0.15,
+      "why": "That is per bird. Multiply by 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-11",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the number along the roads not fall?",
+   "stimulus": "metapopulations-s3",
+   "options": [
+    "The road strips have reached their carrying capacity",
+    "Road birds live longer than forest birds",
+    "About 60 birds a year move in from the forest",
+    "Road birds raise more young than forest birds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The strips are a sink. The forest is their source.",
+    "options": [
+     "At a carrying capacity births equal deaths. Here deaths are higher.",
+     "The death rates are the same, 0.45.",
+     "Right: this just covers the yearly loss of 300 × 0.20 = 60.",
+     "They raise fewer, 0.25 against 0.60."
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-12",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The forest is cut down, and no birds arrive on the road strips any more. If the rates there stay the same, how many birds are left on the strips after 3 years?",
+   "stimulus": "metapopulations-s3",
+   "why": {
+    "correct": "Each year the number is multiplied by $1 + 0.25 - 0.45 = 0.80$. So $300 \\times 0.80^3 = 154$ birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        0.4
+       ]
+      },
+      "why": "The loss is 20% of what is left each year, not 60 birds each year."
+     },
+     {
+      "value": 300,
+      "why": "It was steady because of the birds that came from the forest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-13",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A planner says: \"The strips hold 300 thrushes and cover much less land, so save them and cut the forest.\" What is the flaw?",
+   "stimulus": "metapopulations-s3",
+   "options": [
+    "The strips will be crowded once the forest birds arrive",
+    "A dense population may still not replace itself",
+    "Birds along roads are of less value than forest birds",
+    "Ten years of counts are too few to see a trend"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Do not judge a habitat by density alone.",
+    "options": [
+     "That may happen for a year or so, but it is not the main point.",
+     "Right: births and deaths tell which habitat keeps the species going.",
+     "The question is which place keeps the population alive.",
+     "The rates show the problem without a longer record."
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-14",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the Levins model.",
+   "why": {
+    "correct": "Even a healthy metapopulation has empty patches."
+   },
+   "specific": {
+    "frame": "The species lasts if <i>c</i> is ___ than <i>e</i>. At balance, the share of <i>empty</i> patches is ___. If patches are moved farther apart, ___ falls and fewer are occupied.",
+    "slots": {
+     "a": {
+      "label": "c compared with e",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then patches are lost faster than they can be refilled, even when nearly all are empty."
+      }
+     },
+     "b": {
+      "label": "Share of empty patches",
+      "options": [
+       "<i>e/c</i>",
+       "1 − <i>e/c</i>",
+       "<i>c</i> − <i>e</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the share of occupied patches.",
+       "2": "Set the gains equal to the losses and solve."
+      }
+     },
+     "c": {
+      "label": "What falls",
+      "options": [
+       "<i>c</i>",
+       "<i>e</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Distance makes empty patches harder to reach. It does not lower the risk of dying out."
+      }
+     }
+    },
+    "model": "The species lasts if c is larger than e. At balance, the share of empty patches is e/c. If patches are moved farther apart, c falls and fewer are occupied."
+   }
+  },
+  {
+   "id": "eco-metapopulations-15",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the Åland Islands of Finland, 464 meadows held Glanville fritillary butterflies in 1993. Just 5 of them were occupied in each year through 2010 (Hanski, 2011). What percent is that?",
+   "why": {
+    "correct": "$5/464 = 1.1\\%$. Nearly all of the others went empty at least once, yet the butterfly as a whole lasted."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        5,
+        464
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 99,
+      "why": "That is the share that was empty in at least one year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-16",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a pika on rock piles, 70% of the piles are occupied year after year, and a pile's population dies out with a rate of 0.12 per year. Find <i>c</i> in the Levins model, per year.",
+   "why": {
+    "correct": "At balance $1 - P = e/c$, so $c = \\frac{e}{1 - P} = \\frac{0.12}{0.30} = 0.40$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.12,
+        0.7
+       ]
+      },
+      "why": "Divide by the share of <i>empty</i> piles, 0.30."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.12,
+        0.7
+       ]
+      },
+      "why": "Solve $P = 1 - e/c$ for <i>c</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-17",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make it more likely that a metapopulation dies out as a whole? Select all that apply.",
+   "options": [
+    "The weather becomes more alike across the patches",
+    "Patches of new habitat are planted between the old ones",
+    "Half of the empty patches are built over, since nothing lives there",
+    "A few animals begin to move between the patches each year"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It lasts as long as empty patches are refilled at least as fast as others go empty.",
+    "options": [
+     "Right: patches then fail in the same years, and none is left to refill the others.",
+     "That makes it easier to reach empty patches.",
+     "Right: empty patches are where new populations start.",
+     "Movement is what holds a metapopulation together."
+    ]
+   }
+  },
+  {
+   "id": "eco-metapopulations-18",
+   "unit": "populations-space-risk",
+   "topic": "metapopulations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want to know whether a small salamander population in a ravine is a sink. Which data settle it best?",
+   "options": [
+    "The number of salamanders per square meter",
+    "The size of the largest salamander found there",
+    "The change in the count from one year to the next",
+    "Births, deaths and arrivals of marked animals"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Separate what the place makes from what it receives.",
+    "options": [
+     "A sink can be crowded with newcomers.",
+     "Size says nothing about births and deaths.",
+     "A sink that keeps getting newcomers can look steady.",
+     "Right: it is a sink if deaths exceed births and arrivals fill the gap."
+    ]
+   }
+  }
+ ]
+}

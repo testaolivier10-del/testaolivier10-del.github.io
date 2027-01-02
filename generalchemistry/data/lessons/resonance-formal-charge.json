@@ -1,0 +1,72 @@
+{
+ "topic": "resonance-formal-charge",
+ "hook": "Draw the nitrate ion and you have to put a double bond somewhere: top, left or right. Nature does not choose. X-rays show three identical bonds. Your drawing is fine, but it takes three of them to describe one ion.",
+ "prereq": [
+  {
+   "q": "What do you do when the central atom has only six electrons?",
+   "options": [
+    "Turn a neighbor's lone pair into a bond",
+    "Add two electrons",
+    "Remove an outer atom"
+   ],
+   "correct": 0,
+   "why": "The total number of electrons is fixed.",
+   "review": "lewis-structures"
+  },
+  {
+   "q": "Which atom pulls shared electrons harder, N or O?",
+   "options": [
+    "O",
+    "N",
+    "Both the same"
+   ],
+   "correct": 0,
+   "why": "O is 3.44 and N is 3.04.",
+   "review": "covalent-electronegativity"
+  }
+ ],
+ "figure": {
+  "figure": "resonance-formal-charge-nitrate",
+  "caption": "Three drawings with the double bond in three places. The real ion is their average."
+ },
+ "chain": [
+  {
+   "cause": "The double bond could go to any of several equal atoms",
+   "effect": "you can draw several Lewis structures"
+  },
+  {
+   "cause": "The atoms stay put and only electrons move in the drawings",
+   "effect": "the structures are resonance structures"
+  },
+  {
+   "cause": "The real particle is a blend of them",
+   "effect": "its bonds are equal, with a length in between"
+  },
+  {
+   "cause": "The electrons are spread over more atoms",
+   "effect": "the particle is lower in energy than any one drawing suggests"
+  }
+ ],
+ "ideas": [
+  "Formal charge = valence electrons − dots − lines.",
+  "Formal charges add up to the charge of the particle.",
+  "Better structures: charges near zero, negative charge on the more electronegative atom.",
+  "Resonance: same atoms in the same places, electrons drawn differently.",
+  "Average bonds per link = shared pairs ÷ links. Nitrate: 4 ÷ 3."
+ ],
+ "misconception": {
+  "wrong": "A particle with resonance flips quickly from one structure to the next.",
+  "right": "It never flips. It has one structure, the hybrid, which our lines and dots cannot show in a single drawing."
+ },
+ "check": [
+  "gch-resonance-formal-charge-1",
+  "gch-resonance-formal-charge-2",
+  "gch-resonance-formal-charge-3",
+  "gch-resonance-formal-charge-5",
+  "gch-resonance-formal-charge-6",
+  "gch-resonance-formal-charge-9",
+  "gch-resonance-formal-charge-12",
+  "gch-resonance-formal-charge-14"
+ ],
+ "summary": "Formal charge tells you which Lewis structure is best. Resonance is what you use when one drawing is not enough. The real particle is a hybrid, with bonds between those of the drawings and electrons spread over several atoms."
+}

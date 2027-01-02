@@ -1,0 +1,253 @@
+{
+ "id": "frq-seawater-tank",
+ "type": "problem",
+ "points": 10,
+ "title": "Seawater for a new tank",
+ "units": [
+  "matter-measurement"
+ ],
+ "topics": [
+  "density-temperature",
+  "dimensional-analysis",
+  "significant-figures",
+  "matter-classification"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A seawater sample",
+  "invented": true,
+  "text": "An aquarium wants to fill a new tank with artificial seawater. A technician first studies a real sample. The water is boiled off gently in a dish, and the white solid that remains is dried and weighed.",
+  "table": {
+   "caption": "Measurements on the sample (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Volume of seawater",
+     "25.00 mL"
+    ],
+    [
+     "Mass of seawater",
+     "25.62 g"
+    ],
+    [
+     "Mass of empty dish",
+     "31.874 g"
+    ],
+    [
+     "Mass of dish and dry solid",
+     "32.764 g"
+    ],
+    [
+     "Inside of the new tank",
+     "1.50 m × 80.0 cm × 60.0 cm"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 1,
+   "prompt": "Is seawater a pure substance or a mixture? Give one piece of evidence from the experiment.",
+   "rubric": [
+    {
+     "point": "It is a mixture, because it separated into water and a solid.",
+     "accept": [
+      "homogeneous mixture",
+      "two parts were separated by evaporation"
+     ]
+    }
+   ],
+   "sample": "Seawater is a homogeneous mixture. Boiling separated it into water vapor and a solid. That is a physical change, because the water and the solid were both there from the start."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the density of the seawater. Report it with the correct significant figures.",
+   "rubric": [
+    {
+     "point": "Divides mass by volume: 25.62 g / 25.00 mL.",
+     "accept": [
+      "correct setup with units"
+     ]
+    },
+    {
+     "point": "1.025 g/mL, with four significant figures.",
+     "accept": [
+      "1.025 g/cm<sup>3</sup>"
+     ]
+    }
+   ],
+   "sample": "$d = \\frac{25.62\\ \\text{g}}{25.00\\ \\text{mL}} = 1.025$ g/mL. Both numbers have four significant figures, so the answer has four.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       25.62,
+       25
+      ]
+     },
+     "prob": false,
+     "unit": "g/mL",
+     "askUnit": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         25,
+         25.62
+        ]
+       },
+       "why": "That is volume over mass. Density is mass over volume."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percent of the seawater, by mass, is dissolved solid?",
+   "rubric": [
+    {
+     "point": "Finds the solid by difference: 32.764 g − 31.874 g = 0.890 g.",
+     "accept": [
+      "0.890 g"
+     ]
+    },
+    {
+     "point": "0.890 g / 25.62 g = 3.47%.",
+     "accept": [
+      "3.5%"
+     ]
+    }
+   ],
+   "sample": "The solid is $32.764 - 31.874 = 0.890$ g. Then $\\frac{0.890\\ \\text{g}}{25.62\\ \\text{g}} \\times 100\\% = 3.47\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       0.89,
+       25.62
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         0.89,
+         24.73
+        ]
+       },
+       "why": "Divide by the mass of the seawater, 25.62 g. You divided by the water alone."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "How many kilograms of the solid are needed to fill the tank to the top with water like this sample?",
+   "rubric": [
+    {
+     "point": "Volume of the tank: 1.50 m × 0.800 m × 0.600 m = 0.720 m<sup>3</sup>, which is 720. L.",
+     "accept": [
+      "7.20 × 10<sup>5</sup> mL"
+     ]
+    },
+    {
+     "point": "Uses the sample as a conversion factor: 0.890 g of solid in each 25.00 mL.",
+     "accept": [
+      "mass of seawater, then 3.47% of it"
+     ]
+    },
+    {
+     "point": "25.6 kg.",
+     "accept": [
+      "26 kg"
+     ]
+    }
+   ],
+   "sample": "$0.720\\ \\text{m}^3 = 7.20 \\times 10^5\\ \\text{mL}$. Then $7.20 \\times 10^5\\ \\text{mL} \\times \\frac{0.890\\ \\text{g}}{25.00\\ \\text{mL}} \\times \\frac{1\\ \\text{kg}}{1000\\ \\text{g}} = 25.6$ kg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         720000,
+         0.89
+        ]
+       },
+       25000
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "askUnit": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           720000,
+           0.89
+          ]
+         },
+         25
+        ]
+       },
+       "why": "That is in grams. Divide by 1000."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The solid was weighed while still a little damp. Say which way this pushes the answer to part (d), and what kind of error it is if every sample is treated in the same way.",
+   "rubric": [
+    {
+     "point": "Trapped water adds mass, so the solid and the answer to (d) come out too high.",
+     "accept": [
+      "too large"
+     ]
+    },
+    {
+     "point": "Systematic error, which averaging more samples would not remove.",
+     "accept": [
+      "systematic"
+     ]
+    }
+   ],
+   "sample": "The water left in the solid is weighed as if it were solid, so the mass is too high and too much would be added to the tank. Every sample errs in the same direction, so this is a systematic error. Drying to a constant mass would fix it."
+  }
+ ]
+}

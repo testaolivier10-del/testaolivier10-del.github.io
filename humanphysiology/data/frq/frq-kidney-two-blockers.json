@@ -1,0 +1,143 @@
+{
+ "id": "frq-kidney-two-blockers",
+ "type": "problem",
+ "points": 9,
+ "title": "Two ways to spoil a concentrated urine",
+ "units": [
+  "kidney-physiology"
+ ],
+ "topics": [
+  "loop-of-henle-countercurrent",
+  "adh-urine-concentration"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two drugs after a dry night",
+  "invented": true,
+  "text": "Two volunteers have had nothing to drink overnight, so their ADH is high. Then Volunteer 1 takes Drug F, which blocks NKCC2, and Volunteer 2 takes Drug V, which blocks V2 receptors. Two hours later urine and plasma are tested again.",
+  "table": {
+   "caption": "Urine and plasma before and after each drug (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Urine flow (mL/min)",
+    "Urine osmolality (mOsm/kg)",
+    "Plasma osmolality (mOsm/kg)"
+   ],
+   "rows": [
+    [
+     "Before, both volunteers",
+     "0.60",
+     "980",
+     "288"
+    ],
+    [
+     "After Drug F",
+     "8.0",
+     "310",
+     "290"
+    ],
+    [
+     "After Drug V",
+     "9.0",
+     "75",
+     "292"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Calculate the free water clearance for each of the three samples.",
+   "rubric": [
+    {
+     "point": "Before: 0.60 − 980 × 0.60/288 = 0.60 − 2.04 = −1.4 mL/min.",
+     "accept": [
+      "−1.4",
+      "−1.44"
+     ]
+    },
+    {
+     "point": "After Drug F: 8.0 − 310 × 8.0/290 = 8.0 − 8.55 = −0.55 mL/min.",
+     "accept": [
+      "about −0.6"
+     ]
+    },
+    {
+     "point": "After Drug V: 9.0 − 75 × 9.0/292 = 9.0 − 2.31 = +6.7 mL/min.",
+     "accept": [
+      "+6.7",
+      "6.69"
+     ]
+    }
+   ],
+   "sample": "Before: the osmolar clearance is 980 × 0.60/288 = 2.04 mL/min, so free water is 0.60 − 2.04 = −1.4 mL/min. After Drug F: 310 × 8.0/290 = 8.55, so −0.55 mL/min. After Drug V: 75 × 9.0/292 = 2.31, so +6.7 mL/min."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Trace the steps from the block of NKCC2 to the loss of concentrated urine in Volunteer 1.",
+   "rubric": [
+    {
+     "point": "The thick ascending limb takes up less salt, so less salt goes into the medulla.",
+     "accept": [
+      "no single effect"
+     ]
+    },
+    {
+     "point": "Countercurrent multiplication fails, and the medullary osmotic gradient fades.",
+     "accept": [
+      "the medulla is no longer salty"
+     ]
+    },
+    {
+     "point": "ADH still opens water channels in the collecting duct, but there is little gradient to draw water out, so urine stays close to 300 mOsm/kg.",
+     "accept": [
+      "water has no reason to leave"
+     ]
+    }
+   ],
+   "sample": "Without NKCC2 the thick ascending limb takes little salt out of the tubule. There is no step to multiply, so the gradient in the medulla fades. ADH is high and the collecting duct has its water channels, but the tissue around it is hardly saltier than plasma. Little water leaves, and the urine stays near 300 mOsm/kg."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Volunteer 2 can make very dilute urine, and Volunteer 1 cannot. Explain the difference.",
+   "rubric": [
+    {
+     "point": "In Volunteer 2 the thick ascending limb works, so it dilutes the fluid by taking out salt without water. With no working V2 receptors the collecting duct stays closed to water, and the fluid stays dilute.",
+     "accept": [
+      "the diluting segment works and water stays in the duct"
+     ]
+    },
+    {
+     "point": "In Volunteer 1 the diluting step itself is blocked, so salt stays in the fluid.",
+     "accept": [
+      "NKCC2 is needed to dilute"
+     ]
+    }
+   ],
+   "sample": "The thick ascending limb is where the fluid gets dilute, because salt leaves and water cannot. In Volunteer 2 it works, and the collecting duct stays closed to water because ADH has no receptor to act on, so the urine stays dilute. In Volunteer 1 the drug blocks this diluting step, so the salt stays in the tubule."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Neither volunteer drinks. In which one will plasma osmolality rise faster? Give the reason.",
+   "rubric": [
+    {
+     "point": "In Volunteer 2, who loses 6.7 mL/min of free water. Volunteer 1 loses fluid with about the same osmolality as plasma.",
+     "accept": [
+      "Volunteer 2 loses pure water"
+     ]
+    }
+   ],
+   "sample": "In Volunteer 2. That person loses water without solute, 6.7 mL of free water a minute, so the plasma gets more concentrated. Volunteer 1 loses a lot of fluid too, but it is close to plasma in osmolality."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "pascal-gauge-pressure",
+ "hook": "A nurse steps lightly on a pedal and a bed with a patient in it goes up. No motor hums. The force of the foot has been made fifty times larger by nothing but oil in a tube. The same oil would slow a truck, and the same rule tells a doctor where to put the cuff on your arm.",
+ "prereq": [
+  {
+   "q": "How much does the pressure rise from the surface to 2.0 m below in fresh water?",
+   "options": [
+    "19.6 kPa",
+    "2.0 kPa",
+    "196 kPa"
+   ],
+   "correct": 0,
+   "why": "ρgh = (1000)(9.80)(2.0) Pa.",
+   "review": "density-pressure-depth"
+  },
+  {
+   "q": "A lever doubles a force. What happens to the distance?",
+   "options": [
+    "It is cut in half",
+    "It doubles",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The work is the same on both sides.",
+   "review": "levers-in-body"
+  }
+ ],
+ "figure": {
+  "figure": "pascal-gauge-pressure-press",
+  "caption": "One pressure, two areas, two forces."
+ },
+ "chain": [
+  {
+   "cause": "You push on an enclosed fluid",
+   "effect": "the pressure rises by the same amount everywhere in it"
+  },
+  {
+   "cause": "The same pressure acts on a larger area",
+   "effect": "the force is larger, and the distance is smaller"
+  },
+  {
+   "cause": "A pressure pushes on one side of a U-tube",
+   "effect": "the liquid rises on the other side until ρgh balances it"
+  },
+  {
+   "cause": "A gauge reads zero in open air",
+   "effect": "add the pressure of the air to get the absolute pressure"
+  }
+ ],
+ "ideas": [
+  "<b>Pascal's principle:</b> $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ at equal heights.",
+  "<b>Volume moved:</b> $A_1d_1 = A_2d_2$. Work in equals work out.",
+  "<b>Gauge and absolute:</b> $P_{abs} = P_{atm} + P_g$.",
+  "<b>Tubes:</b> $P_g = \\rho gh$, with h the difference in height.",
+  "<b>Units:</b> 1 atm = 101.3 kPa = 760 mmHg. 1 mmHg = 133.3 Pa."
+ ],
+ "misconception": {
+  "wrong": "A hydraulic lift creates energy, because a small force lifts a large weight.",
+  "right": "The small force has to act over a long distance. The work is the same on both sides."
+ },
+ "check": [
+  "cph-pascal-gauge-pressure-1",
+  "cph-pascal-gauge-pressure-2",
+  "cph-pascal-gauge-pressure-3",
+  "cph-pascal-gauge-pressure-6",
+  "cph-pascal-gauge-pressure-7",
+  "cph-pascal-gauge-pressure-9",
+  "cph-pascal-gauge-pressure-14",
+  "cph-pascal-gauge-pressure-15"
+ ],
+ "summary": "An enclosed fluid passes a change in pressure to all of its parts. A large piston then gets a large force. Gauges read the difference from the air. A column of liquid measures pressure by its height: ρgh."
+}

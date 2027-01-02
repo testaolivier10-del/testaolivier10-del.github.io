@@ -1,0 +1,72 @@
+{
+ "topic": "ac-circuits",
+ "hook": "Turn the dial of an old radio. Dozens of stations reach the antenna at the same time, yet you hear one. Behind the dial are a coil and a capacitor. Together they let one frequency through and hold back the rest. A coil in an MRI scanner picks out the whisper of your atoms in just the same way.",
+ "prereq": [
+  {
+   "q": "A capacitor is connected to a battery for a long time. What current flows?",
+   "options": [
+    "None",
+    "A steady one, <i>V</i>/<i>R</i>",
+    "One that keeps growing"
+   ],
+   "correct": 0,
+   "why": "Steady current stops. With AC the capacitor charges and discharges all the time, so current keeps flowing in the wires.",
+   "review": "rc-circuits"
+  },
+  {
+   "q": "What does an inductor work against?",
+   "options": [
+    "Changes of the current",
+    "A steady current",
+    "Any voltage"
+   ],
+   "correct": 0,
+   "why": "With AC the current changes all the time, so a coil always limits it.",
+   "review": "inductors"
+  }
+ ],
+ "figure": {
+  "figure": "ac-circuits-phase",
+  "caption": "Look which curve reaches its peak first in each part."
+ },
+ "chain": [
+  {
+   "cause": "The voltage alternates",
+   "effect": "current flows back and forth, even in a circuit with a capacitor"
+  },
+  {
+   "cause": "The frequency rises",
+   "effect": "the reactance of a coil grows and that of a capacitor falls"
+  },
+  {
+   "cause": "A coil and a capacitor are in series",
+   "effect": "their voltages are opposite and partly cancel"
+  },
+  {
+   "cause": "The two reactances are equal",
+   "effect": "the impedance is just <i>R</i>, and the current peaks: resonance"
+  }
+ ],
+ "ideas": [
+  "rms = peak/√2. The outlet’s 120 V is an rms value.",
+  "$X_L = 2\\pi fL$ and $X_C = \\frac{1}{2\\pi fC}$, both in ohms.",
+  "Series circuit: $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ and $I = \\frac{V}{Z}$.",
+  "Power: $P = IV\\cos\\varphi = I^2R$. Just the resistance uses energy.",
+  "Resonance: $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$."
+ ],
+ "misconception": {
+  "wrong": "Add up the ohms of <i>R</i>, <i>X<sub>L</sub></i> and <i>X<sub>C</sub></i> to get the total.",
+  "right": "Their voltages peak at different moments. Subtract the reactances from each other, then combine with <i>R</i> as in a right triangle."
+ },
+ "check": [
+  "cph-ac-circuits-1",
+  "cph-ac-circuits-2",
+  "cph-ac-circuits-3",
+  "cph-ac-circuits-6",
+  "cph-ac-circuits-7",
+  "cph-ac-circuits-8",
+  "cph-ac-circuits-9",
+  "cph-ac-circuits-17"
+ ],
+ "summary": "Alternating voltages are given as rms values, the peak divided by √2. Coils and capacitors limit an alternating current by their reactance, which depends on the frequency. In a series circuit the reactances subtract and combine with the resistance into the impedance. When they are equal the circuit is at resonance, and the current is largest."
+}

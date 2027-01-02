@@ -1,0 +1,71 @@
+{
+ "topic": "contingency-chi-square",
+ "hook": "Three painkillers, 240 patients, and the notes say \"none\", \"mild\" or \"severe\" nausea. That is nine numbers. How do you turn nine numbers into one answer?",
+ "prereq": [
+  {
+   "q": "In a goodness-of-fit test, where do large contributions to chi-square come from?",
+   "options": [
+    "Categories whose count is far from the expected count",
+    "Categories with the largest counts",
+    "Categories that were tested first"
+   ],
+   "correct": 0,
+   "why": "The gap is squared and divided by the expected count.",
+   "review": "chi-square-goodness-of-fit"
+  },
+  {
+   "q": "Two events are independent. How do you find the chance that both happen?",
+   "options": [
+    "Multiply their probabilities",
+    "Add their probabilities",
+    "Take the larger of the two"
+   ],
+   "correct": 0,
+   "why": "This rule gives the expected counts in a table.",
+   "review": "independence-multiplication-rule"
+  }
+ ],
+ "figure": {
+  "figure": "contingency-painkillers",
+  "caption": "If the drugs were alike, all tiles would meet at the dashed lines."
+ },
+ "chain": [
+  {
+   "cause": "Suppose that the two variables are not linked",
+   "effect": "each row has the same proportions as the total row"
+  },
+  {
+   "cause": "Row total times column total, divided by all units",
+   "effect": "that is the expected count of a cell"
+  },
+  {
+   "cause": "Observed counts differ from expected ones",
+   "effect": "add up (O − E)²/E over all cells"
+  },
+  {
+   "cause": "Chi-square is far out in the right tail",
+   "effect": "the variables are associated"
+  }
+ ],
+ "ideas": [
+  "Expected count = $\\frac{\\text{row total} \\times \\text{column total}}{\\text{grand total}}$",
+  "df = (rows − 1)(columns − 1), without the totals.",
+  "Independence: one sample, two variables. Homogeneity: several groups, one outcome. Same arithmetic.",
+  "Strength: percents, risk ratios or Cramér's V. Not p."
+ ],
+ "misconception": {
+  "wrong": "A large chi-square means a strong association.",
+  "right": "Chi-square grows with the number of units. A weak link in a huge sample gives a huge chi-square."
+ },
+ "check": [
+  "bst-contingency-chi-square-1",
+  "bst-contingency-chi-square-2",
+  "bst-contingency-chi-square-3",
+  "bst-contingency-chi-square-4",
+  "bst-contingency-chi-square-5",
+  "bst-contingency-chi-square-8",
+  "bst-contingency-chi-square-10",
+  "bst-contingency-chi-square-15"
+ ],
+ "summary": "A chi-square test of a contingency table compares each cell with the count expected if rows and columns were not linked. It says whether there is an association, not where, how strong or why. So describe the pattern with percents and contributions, and let the design decide about causes."
+}

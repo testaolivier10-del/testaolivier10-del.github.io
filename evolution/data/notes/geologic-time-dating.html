@@ -1,0 +1,68 @@
+<p>The history of life is a story in deep time, so it takes a calendar. Geologists built the calendar in two steps. First they worked out the order of events. A century later they learned to put numbers on it.</p>
+
+<h2>First the order</h2>
+<p>In undisturbed rock, lower layers are older. Fossils let you match layers between places. An <b>index fossil</b> is best for that: the species was common and widespread, and it lasted for a short time. If two cliffs a thousand kilometers apart hold the same index fossil, their layers are of about the same age.</p>
+<p>With these two tools geologists of the 1800s set up the periods that you still see in any museum. Nobody knew how long they had lasted.</p>
+
+<h2>Then the numbers</h2>
+<p>Radioactive atoms decay at a steady rate. The <b>half-life</b> is the time in which half of them decay. Heat, pressure and chemistry change it by next to nothing in the clocks used for rocks.</p>
+<figure id="fig-decay" data-fig="geologic-time-dating-decay"><figcaption>Each step takes the same time and removes half of what is left.</figcaption></figure>
+<p>If you know what share of the parent atoms is left, you know the time:</p>
+<p>$$t = t_{1/2} \times \frac{\ln(\text{start}/\text{left})}{\ln 2}$$</p>
+<p>The starting amount is the parent that is left plus the daughter it has made. Zircon crystals from volcanic ash are ideal. They take in uranium as they grow and shut out lead. So the lead inside comes from decay.</p>
+<div class="worked">
+<p><b>Worked problem: the age of a zircon.</b> A zircon holds 9,400 atoms of uranium-235 and 1,600 atoms of the lead it made. The half-life is 704 million years. How old is the crystal?</p>
+<p><b>1. Start:</b> 9,400 + 1,600 = 11,000 atoms.</p>
+<p><b>2. Ratio:</b> 11,000 / 9,400 = 1.170.</p>
+<p><b>3. Half-lives:</b> ln 1.170 / ln 2 = 0.157 / 0.693 = 0.227.</p>
+<p><b>4. Age:</b> 0.227 × 704 = 160 million years.</p>
+<p><b>5. Check:</b> less than a quarter of a half-life has passed, and about 15% has decayed. That fits.</p>
+</div>
+
+<h2>What can go wrong</h2>
+<p>The clock assumes a <b>closed system</b>: no parent or daughter atoms got in or out. If lead leaks from a cracked zircon, the crystal looks too young. Uranium has two isotopes with different half-lives, so each zircon carries two clocks. If they agree, nothing leaked.</p>
+<p>The clock also dates the crystal and not the layer around it. A grain in a sandstone can come from a much older mountain.</p>
+
+<h2>Dating a fossil</h2>
+<p>Most fossils cannot be dated directly. You date volcanic ash above and below them.</p>
+<figure id="fig-cliff" data-fig="geologic-time-dating-cliff"><figcaption>Invented example. The window is certain. A finer estimate assumes that mud settled at a steady rate.</figcaption></figure><div class="worked">
+<p><b>Worked problem: inside the window.</b> An ash at 0 m is 88.0 million years old and one at 50 m is 85.5 million. A fish skeleton lies at 20 m. Estimate its age.</p>
+<p><b>1. Bracket:</b> between 88.0 and 85.5 million years, whatever the rate.</p>
+<p><b>2. Rate:</b> 50 m in 2.5 million years, or 20 m per million years.</p>
+<p><b>3. Time to 20 m:</b> 20 / 20 = 1.0 million years after the lower ash.</p>
+<p><b>4. Age:</b> 88.0 − 1.0 = 87.0 million years, if the rate was steady.</p>
+</div>
+
+<h2>Choosing a clock</h2>
+<table class="compare">
+<thead><tr><th>Clock</th><th>Half-life</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Carbon-14</th><td>5,730 years</td><td>Remains of living things up to about 50,000 years</td></tr>
+<tr><th>Potassium-40</th><td>1,250 million years</td><td>Volcanic minerals, from about 100,000 years up to the oldest rocks</td></tr>
+<tr><th>Uranium-235 and uranium-238</th><td>704 and 4,468 million years</td><td>Zircons, from about 1 million years up to the oldest crystals</td></tr>
+</tbody>
+</table>
+<p>These ranges are rough, and good laboratories push them.</p>
+
+<h2>The calendar</h2>
+<p>The <b>geologic time scale</b> is kept by an international commission, which updates it as dates improve. The numbers here are from its chart of June 2026.</p>
+<table class="compare">
+<thead><tr><th>Start of</th><th>Million years ago</th><th>What marks it</th></tr></thead>
+<tbody>
+<tr><th>Earth</th><td>4,567</td><td>oldest solids of the solar system</td></tr>
+<tr><th>Cambrian period</th><td>538.8</td><td>traces of burrowing animals</td></tr>
+<tr><th>Triassic period</th><td>251.9</td><td>after the largest extinction known</td></tr>
+<tr><th>Jurassic period</th><td>201.4</td><td>after another large extinction</td></tr>
+<tr><th>Paleogene period</th><td>66.0</td><td>after the impact that ended most dinosaurs</td></tr>
+<tr><th>Quaternary period</th><td>2.58</td><td>ice ages in the north</td></tr>
+</tbody>
+</table>
+<p>The Cambrian began when almost 90% of Earth history was already over. Most of the history of life is the history of microbes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using carbon-14 on dinosaurs.</b> Nothing measurable is left after about ten half-lives.</li>
+<li><b>Treating decay as a straight line.</b> After two half-lives a quarter is left, not zero.</li>
+<li><b>Dividing parent by daughter.</b> Compare the parent that is left with the parent at the start.</li>
+<li><b>Reading "± 0.3" as doubt about the whole method.</b> It says how narrow the estimate is.</li>
+</ul>

@@ -1,0 +1,57 @@
+<p>A headache clinic asks 400 people how many days with headache they had last month. The mean is 10. It invites the 40 people with the most days, 15.3 on average, and gives them an herbal tea. The next month they average 13.3 days. The tea seems to work. But the clinic could have got the same result with no tea at all.</p>
+
+<h2>Regression toward the mean</h2>
+<p>A bad month is partly a trait and partly bad luck: a cold, poor sleep, stress at work. Pick the 40 worst, and you pick many people in an unlucky month. The next month their luck is drawn anew. Their average moves back toward 10. This is <b>regression toward the mean</b>.</p>
+<figure id="fig-rtm" data-fig="correlation-traps-regression"><figcaption>A simulation without any treatment. The black line shows how far the average of the picked group moved.</figcaption></figure>
+<p>How far does it go? If both times have the same mean and the same spread:</p>
+<p>$$\text{expected second value} = \text{mean} + r \times (\text{first value} - \text{mean})$$</p>
+<p>With <i>r</i> = 1 nothing moves. With <i>r</i> = 0 the group falls all the way back to the mean. The name comes from Francis Galton. In 1886 he reported that grown children of very tall or very short parents are, on average, about two-thirds as far from the mean as their parents.</p>
+
+<div class="worked">
+<p><b>Worked problem: the tea.</b> The correlation between two months is 0.60. What would the 40 people average without tea? What did the tea do?</p>
+<p><b>1. Distance.</b> $15.3 - 10 = 5.3$ days above the mean.</p>
+<p><b>2. Shrink it.</b> $0.60 \times 5.3 = 3.2$ days.</p>
+<p><b>3. Expected value.</b> $10 + 3.2 = 13.2$ days.</p>
+<p><b>4. Compare.</b> The clinic saw 13.3. The whole improvement of 2 days is what you expect from nothing.</p>
+<p><b>5. A better study.</b> Pick the 40 worst, assign half of them at random to the tea, and compare the two halves in month 2. Both halves regress equally, so the difference is the effect.</p>
+</div>
+<p>The pattern does not make everyone alike in the end. While the 40 worst move down, others move up into their place. It also runs backward in time: those who are worst in month 2 were less extreme in month 1.</p>
+
+<h2>Four ways to be fooled by <i>r</i></h2>
+<figure id="fig-four" data-fig="correlation-traps-four"><figcaption>The number alone would not tell you which case you have.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Trap</th><th>What it does to <i>r</i></th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>One outlier</th><td>can create or destroy a correlation</td><td>plot, check the value, report with and without it</td></tr>
+<tr><th>Mixed groups</th><td>can create it, hide it or turn the sign</td><td>color the groups, work within each one</td></tr>
+<tr><th>Restricted range</th><td>pulls <i>r</i> toward 0</td><td>study the whole range, or say which part you saw</td></tr>
+<tr><th>Averages</th><td>push <i>r</i> away from 0</td><td>do not speak about single units</td></tr>
+</tbody>
+</table>
+<p>A <b>restricted range</b> is easy to miss, because someone else did the cutting. Among trained firefighters, fitness may hardly go with success on the job. That does not mean fitness is unimportant. The unfit were turned away before the study began.</p>
+<p>A <b>correlation of averages</b> hides the scatter of the units inside each group. Mean income and mean life span of countries form a neat band. Single people scatter far more. Taking the neat band as a rule for persons is the ecological fallacy, from Cohort, case-control and cross-sectional studies.</p>
+
+<div class="worked">
+<p><b>Worked problem: one odd newt.</b> Six newts have crest heights of 3, 4, 5, 6, 7 and 8 mm and display for 5, 7, 4, 6, 7 and 5 seconds. A seventh, a giant, has a crest of 20 mm and displays for 18 seconds. How much does it matter?</p>
+<p><b>1. Without the giant.</b> <i>r</i> = 0.09. Next to nothing.</p>
+<p><b>2. With the giant.</b> <i>r</i> = 0.94, and p = 0.002.</p>
+<p><b>3. Read it.</b> The whole correlation is one animal. The other six show no trend.</p>
+<p><b>4. Report.</b> Check the giant. Is it another species? Show the plot, give both values, and measure more large newts.</p>
+</div>
+
+<h2>Correlation without a link</h2>
+<p>A <b>spurious correlation</b> joins two variables that do not affect each other. Three things make one:</p>
+<ul>
+<li><b>A third variable.</b> Ice on ponds and flu cases rise together, because both follow winter.</li>
+<li><b>Time.</b> Any two things that grow steadily over the years have a correlation near 1. Compare their yearly changes in place of their levels.</li>
+<li><b>Many tries.</b> Test 200 pairs of unrelated variables, and about 10 will have p below 0.05.</li>
+</ul>
+<p>So when you meet a correlation, go through the list from Confounding and cause: chance, reverse causation, a confounder. Then ask how the units were picked.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Crediting a treatment</b> with a change that a control group would show too.</li>
+<li><b>Explaining a comeback.</b> The worst ward in a hospital often improves the next year, and the best one gets worse. Neither needs a special reason.</li>
+<li><b>Shrinking the value and not the distance.</b> Multiply the distance from the mean by <i>r</i>.</li>
+<li><b>Deleting an outlier</b> to get a nicer number.</li>
+</ul>

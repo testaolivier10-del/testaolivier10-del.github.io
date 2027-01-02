@@ -1,0 +1,72 @@
+{
+ "topic": "complement-pathways",
+ "hook": "Your blood holds more than a gram of a protein called C3 in each liter. It does nothing, all day long. Cut it once in the right place, and within minutes a bacterium can be covered with tens of thousands of copies of its larger half.",
+ "prereq": [
+  {
+   "q": "Which antibody has the most Fc regions in one molecule?",
+   "options": [
+    "IgM",
+    "IgG",
+    "IgE"
+   ],
+   "correct": 0,
+   "why": "The ring of five units has five stems.",
+   "review": "antibody-isotypes"
+  },
+  {
+   "q": "What is an opsonin?",
+   "options": [
+    "A coat that helps phagocytes take hold",
+    "A toxin made by bacteria",
+    "A receptor on a T cell"
+   ],
+   "correct": 0,
+   "why": "Antibodies and complement proteins are the main ones.",
+   "review": "phagocytosis-killing"
+  }
+ ],
+ "figure": {
+  "figure": "complement-pathways-three",
+  "caption": "Find C3 first. Everything above leads to it, and everything later depends on it."
+ },
+ "chain": [
+  {
+   "cause": "C1q holds bound antibody, or MBL holds microbial sugars",
+   "effect": "C4 and C2 are cut and form a C3 convertase"
+  },
+  {
+   "cause": "C3b lands on a surface that does not protect itself",
+   "effect": "factor B joins and forms a second kind of C3 convertase"
+  },
+  {
+   "cause": "C3 convertases cut C3",
+   "effect": "C3b coats the microbe, and C3a floats away"
+  },
+  {
+   "cause": "One more C3b joins the enzyme",
+   "effect": "C5 is cut, and the last stage can begin"
+  }
+ ],
+ "ideas": [
+  "<b>Classical:</b> bound antibody, C1.",
+  "<b>Lectin:</b> microbial sugars, MBL.",
+  "<b>Alternative:</b> C3b itself, factors B, D and properdin. It also amplifies the others.",
+  "Small pieces are called \"a\" and float off. Large pieces are called \"b\" and mostly stick.",
+  "All paths meet at C3. After C3 they are the same."
+ ],
+ "misconception": {
+  "wrong": "Complement needs antibodies to work.",
+  "right": "One of the three pathways does. The lectin and alternative pathways work without antibody, from the first hour of an infection."
+ },
+ "check": [
+  "imm-complement-pathways-1",
+  "imm-complement-pathways-2",
+  "imm-complement-pathways-4",
+  "imm-complement-pathways-6",
+  "imm-complement-pathways-8",
+  "imm-complement-pathways-10",
+  "imm-complement-pathways-15",
+  "imm-complement-pathways-17"
+ ],
+ "summary": "Complement is a chain of blood proteins that switch each other on. The classical pathway starts with bound antibody, the lectin pathway with microbial sugars, and the alternative pathway with C3b that lands on an unprotected surface. All three build a C3 convertase. It cuts C3, C3b coats the microbe, and one more C3b makes the enzyme that cuts C5."
+}

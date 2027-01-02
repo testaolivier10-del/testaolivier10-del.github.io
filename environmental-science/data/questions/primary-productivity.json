@@ -610,6 +610,51 @@
      "Algae respire in the dark; that is what it measures."
     ]
    }
+  },
+  {
+   "id": "env-primary-productivity-17",
+   "type": "numeric",
+   "unit": "unit-1",
+   "topic": "primary-productivity",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A grassland's gross primary productivity is 20,000 kcal/m²/yr. Its plants respire 60% of that, and cattle eat 25% of the rest. How many kcal/m²/yr do the cattle eat?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20000,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.6
+         ]
+        }
+       ]
+      },
+      0.25
+     ]
+    },
+    "unit": "kcal/m²/yr",
+    "mistakes": [
+     {
+      "value": 3000,
+      "why": "That takes 25% of what the plants respired. Cattle eat from the 40% that remains."
+     },
+     {
+      "value": 5000,
+      "why": "That takes 25% of GPP. Subtract the plants' respiration first."
+     }
+    ]
+   },
+   "why": {
+    "correct": "NPP = 20,000 × 0.40 = 8,000 kcal/m²/yr. Cattle eat 25% of it: 2,000 kcal/m²/yr."
+   }
   }
  ]
 }

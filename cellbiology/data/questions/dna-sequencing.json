@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "dna-sequencing-s1": {
+   "kind": "quantitative",
+   "title": "Reading a Sanger result",
+   "text": "A DNA strand was copied with normal nucleotides and a few colored dideoxynucleotides. The copies were sorted by length. The primer is 20 bases long, and its bases are not counted here.",
+   "invented": true,
+   "table": {
+    "caption": "The shortest copies and their last base (invented data for practice)",
+    "cols": [
+     "Bases added to the primer",
+     "Color at the end"
+    ],
+    "rows": [
+     [
+      "1",
+      "A"
+     ],
+     [
+      "2",
+      "C"
+     ],
+     [
+      "3",
+      "G"
+     ],
+     [
+      "4",
+      "G"
+     ],
+     [
+      "5",
+      "T"
+     ],
+     [
+      "6",
+      "G and A, equal"
+     ],
+     [
+      "7",
+      "C"
+     ]
+    ]
+   }
+  },
+  "dna-sequencing-s2": {
+   "kind": "quantitative",
+   "title": "Counting reads at three positions",
+   "text": "A person's DNA was sequenced with short reads and compared with a reference sequence. The table shows three positions.",
+   "invented": true,
+   "table": {
+    "caption": "Reads that cover each position (invented data for practice)",
+    "cols": [
+     "Position",
+     "Base in the reference",
+     "Reads with the reference base",
+     "Reads with another base"
+    ],
+    "rows": [
+     [
+      "1",
+      "C",
+      "31",
+      "0"
+     ],
+     [
+      "2",
+      "G",
+      "16",
+      "15 with A"
+     ],
+     [
+      "3",
+      "T",
+      "30",
+      "1 with C"
+     ],
+     [
+      "4",
+      "A",
+      "1",
+      "33 with G"
+     ]
+    ]
+   }
+  },
+  "dna-sequencing-s3": {
+   "kind": "quantitative",
+   "title": "Planning a genome project",
+   "text": "A lab will sequence the genome of a lizard, 1.8 × 10<sup>9</sup> bp long. It compares two machines.",
+   "invented": true,
+   "table": {
+    "caption": "Output of two machines (invented data for practice)",
+    "cols": [
+     "Machine",
+     "Length of a read (bases)",
+     "Number of reads"
+    ],
+    "rows": [
+     [
+      "Short reads",
+      "150",
+      "360 million"
+     ],
+     [
+      "Long reads",
+      "20,000",
+      "1.8 million"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-dna-sequencing-1",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a dideoxynucleotide stop a growing DNA strand?",
+   "options": [
+    "It pairs with the wrong base of the template",
+    "It breaks the template strand",
+    "It has no 3′ OH for the next base",
+    "It destroys the DNA polymerase in the tube"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each copy that stops this way carries its last base as a label.",
+    "options": [
+     "It pairs just like the normal nucleotide. ddA goes in across from T.",
+     "The template is unharmed.",
+     "Right: the next bond forms at that OH, so without it the strand ends there.",
+     "The polymerase goes on to other strands."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-2",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sequence of the new strand after the primer, up to the fifth base?",
+   "stimulus": "dna-sequencing-s1",
+   "options": [
+    "5′ ACGGT 3′",
+    "5′ TGGCA 3′",
+    "5′ TGCCA 3′",
+    "5′ ACCGT 3′"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Short to long is 5′ to 3′ on the new strand.",
+    "options": [
+     "Right: the shortest copy ends at the first base, and each longer one adds the next.",
+     "That reads from the longest copy to the shortest. The strand grows from its 5′ end.",
+     "That is the template, read from its 3′ end. The colors belong to the new strand.",
+     "This is the template, written from its 5′ end. The colors give the new strand itself."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-3",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the template across from those five bases, written from its own 5′ end?",
+   "stimulus": "dna-sequencing-s1",
+   "options": [
+    "5′ TGCCA 3′",
+    "5′ ACGGT 3′",
+    "5′ TGGCA 3′",
+    "5′ ACCGT 3′"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Complement first, then reverse.",
+    "options": [
+     "These bases pair, but this order runs from 3′ to 5′. Turn it around.",
+     "That is the new strand.",
+     "That is the new strand written backward.",
+     "Right: the complement of ACGGT is TGCCA, read from 3′ to 5′. Turned around it is ACCGT."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-4",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At position 6 there are two colors of about equal strength. The other positions are clean. What is the best explanation?",
+   "stimulus": "dna-sequencing-s1",
+   "options": [
+    "The polymerase slipped at that place in the DNA",
+    "The person has two alleles",
+    "The gel could not separate the copies",
+    "The primer is one base too long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "DNA from a person holds two copies of most genes. Two equal peaks at one place point to a difference between them.",
+    "options": [
+     "A slip would spoil all the positions after it. Position 7 is clean.",
+     "Right: half of the DNA has G and half has A, so both copies are read at once.",
+     "Then the neighbors would be blurred as well.",
+     "That would shift the whole sequence, not one position."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-5",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best call at position 3?",
+   "stimulus": "dna-sequencing-s2",
+   "options": [
+    "The person has one T allele and one C allele",
+    "Both alleles have C",
+    "Both have T, and one read is wrong",
+    "Nothing can be said with 31 reads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why each position is read many times.",
+    "options": [
+     "Then about half of the reads would show C, not 1 of 31.",
+     "Then nearly all the reads would show C.",
+     "Right: single reads are wrong now and then. Many reads that agree outvote one that does not.",
+     "31 reads are plenty here. They agree 30 to 1."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-6",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which position does the person carry two different alleles?",
+   "stimulus": "dna-sequencing-s2",
+   "options": [
+    "Position 1",
+    "Position 2",
+    "Position 4",
+    "Position 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About 0%, 50% or 100% of the reads: these are the three patterns to look for.",
+    "options": [
+     "All 31 reads agree.",
+     "Right: 16 and 15 are close to the half and half that two alleles give.",
+     "33 of 34 reads show G, so both alleles have G. They differ from the reference, not from each other.",
+     "A single read out of 31 points to an error."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-7",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that position 2 had been covered by just 4 reads. What is the chance that all 4 come from the same allele, so that the difference is missed?",
+   "stimulus": "dna-sequencing-s2",
+   "why": {
+    "correct": "All four from one allele: $\\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16}$. It can be either allele, so double it: $\\frac{1}{8} = 0.125$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      "why": "That is the chance for one named allele. Either allele would hide the difference, so double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-8",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the reads at position 2 show A?",
+   "stimulus": "dna-sequencing-s2",
+   "why": {
+    "correct": "$\\frac{15}{16 + 15} = 48\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      15,
+      {
+       "fn": "add",
+       "args": [
+        16,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        16
+       ]
+      },
+      "why": "Divide by all the reads at the position, 31, and not by the reads with G."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-9",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the average read depth with the short reads. Then give the number. You may type 360 million as 360e6.",
+   "stimulus": "dna-sequencing-s3",
+   "why": {
+    "correct": "All reads together hold $360 \\times 10^6 \\times 150 = 5.4 \\times 10^{10}$ bases. Spread over the genome: $\\frac{5.4 \\times 10^{10}}{1.8 \\times 10^9} = 30$, written 30×."
+   },
+   "setup": {
+    "answer": "360e6 * 150 / 1.8e9",
+    "mistakes": [
+     {
+      "expr": "360e6 / (1.8e9 * 150)",
+      "why": "Each read holds 150 bases, so multiply the reads by 150. Do not divide by it."
+     },
+     {
+      "expr": "1.8e9 / (360e6 * 150)",
+      "why": "Upside down. Depth is bases read divided by bases in the genome."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         360000000.0,
+         150
+        ]
+       },
+       1800000000.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-10",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average depth with the long reads?",
+   "stimulus": "dna-sequencing-s3",
+   "why": {
+    "correct": "$\\frac{1.8 \\times 10^6 \\times 20000}{1.8 \\times 10^9} = 20$, or 20×."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1800000.0,
+        20000
+       ]
+      },
+      1800000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.001,
+      "why": "That is reads divided by bases. Multiply the reads by their length first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-11",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The genome has many copies of a 6,000 bp repeat. Why do the short reads leave a gap at each copy, even at 30×?",
+   "stimulus": "dna-sequencing-s3",
+   "options": [
+    "A read from inside fits all the copies",
+    "The repeats are not copied well by DNA polymerase",
+    "The depth of 30 is too low to cover the repeat",
+    "Short reads contain too many errors to use"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is like a puzzle with large patches of plain blue sky.",
+    "options": [
+     "Right: nothing in the read says which copy it came from, so the path through the repeat is lost.",
+     "They are copied and read like other DNA.",
+     "More of the same reads would not help. Each still fits in many places.",
+     "Short reads are quite accurate. Their length is the problem."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-12",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the long reads better at this place?",
+   "stimulus": "dna-sequencing-s3",
+   "options": [
+    "They have a greater depth",
+    "They skip the repeats",
+    "They are made from RNA",
+    "They reach unique DNA on both sides"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A read must be longer than the repeat in order to anchor it.",
+    "options": [
+     "Their depth is 20×, less than the short reads.",
+     "They read right through them.",
+     "They come from the same DNA.",
+     "Right: a read of 20,000 bases holds the whole repeat and its neighbors."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-13",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Sanger sequencing, suppose that at each T in the template 1% of the growing strands take up ddA and stop. What percent of the strands are still growing after 50 such positions?",
+   "why": {
+    "correct": "At each position 99% go on: $0.99^{50} = 0.605$, or 61%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.99,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The 1% is taken from what is left each time, so multiply 0.99 by itself 50 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-14",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone puts in far too much of the four dideoxynucleotides. What happens to the result?",
+   "options": [
+    "The copies become much longer than they normally are and run off the gel",
+    "The far part of the sequence fades",
+    "The colors no longer match the bases",
+    "Nothing, because normal nucleotides are present as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small share of stoppers is needed, so that some copies end at each position.",
+    "options": [
+     "More stops make shorter copies.",
+     "Right: nearly every strand stops early, so few copies reach the far positions.",
+     "Each color still belongs to its base.",
+     "The ratio of the two decides how soon strands stop."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-15",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab has cloned one 600 bp gene and wants to check that it has no mistakes. Which choice makes sense?",
+   "options": [
+    "Sanger sequencing from a primer next to it",
+    "A whole genome with short reads",
+    "A gel with a size ladder",
+    "Long reads at a depth of 100×"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the method to the question. One short stretch does not need millions of reads.",
+    "options": [
+     "Right: one reaction covers the whole stretch, quickly and accurately.",
+     "That would read billions of bases to check 600.",
+     "A gel shows the length. A single wrong base does not change it.",
+     "It would work, at far more cost and effort than the job needs."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-16",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of short-read sequencing but not of the Sanger method? Select all that apply.",
+   "options": [
+    "It needs a DNA polymerase",
+    "Millions of pieces are read at the same time",
+    "It uses four colors to tell the bases apart",
+    "The bases are read while each strand is being copied"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Sanger is still the usual choice for checking one short stretch, such as a cloned gene.",
+    "options": [
+     "Not right: both methods copy DNA.",
+     "Right: this is what made whole genomes affordable.",
+     "Not right: Sanger sequencing does this too.",
+     "Right: in the Sanger method, the finished copies are sorted by length."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-sequencing-17",
+   "unit": "molecular-techniques",
+   "topic": "dna-sequencing",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Reads from a bacterium are assembled. All positions are covered about 40×, except one stretch of 5,000 bp, which has 80×. What is the best explanation? Select all that apply.",
+   "options": [
+    "That stretch is missing from the genome",
+    "The reads there contain twice as many errors",
+    "The genome holds two copies of the stretch",
+    "That stretch was read from one strand"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Depth counts copies. Half the usual depth points to a loss, and twice the depth to an extra copy.",
+    "options": [
+     "Not right: then it would have no reads.",
+     "Not right: errors change bases, not the number of reads.",
+     "Right: reads from both copies are stacked on one place.",
+     "Not right: this would not double the number of reads."
+    ]
+   }
+  }
+ ]
+}

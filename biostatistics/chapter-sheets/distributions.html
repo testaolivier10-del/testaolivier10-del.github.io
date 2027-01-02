@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of probability distributions: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/distributions.html">
+<meta property="og:title" content="Chapter 6 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of probability distributions: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/distributions.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/distributions.html#sheet",
+      "name": "Probability distributions summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/distributions.html",
+      "description": "A one-page printable summary of probability distributions: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability distributions",
+          "item": "https://levlprep.com/biostatistics/chapters/distributions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/distributions.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="distributions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/distributions.html">Probability distributions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 6</p>
+    <h1>Probability distributions: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/distributions.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-random-variable-mean-variance"><h2 id="s-random-variable-mean-variance"><span>6.1</span> Random variables and expected value</h2>
+      <p>A random variable is a number that depends on chance, and its probability distribution lists the values with their probabilities. The expected value is the probability-weighted average, and the variance is the probability-weighted squared distance from it. Adding a constant shifts the mean only. For independent variables, means add and variances add.</p>
+      <ul><li>Expected value: <math class="bst-m"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">E(X) =</annotation></semantics></math> sum of <math class="bst-m"><semantics><mrow><mi>x</mi><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x \times P(x)</annotation></semantics></math>.</li><li>Variance: sum of <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x - \mu)^2 \times P(x)</annotation></semantics></math>, or mean of the squares minus the square of the mean.</li><li>For <math class="bst-m"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">a + bX</annotation></semantics></math>: mean <math class="bst-m"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">a + b\mu</annotation></semantics></math>, standard deviation <math class="bst-m"><semantics><mrow><mo stretchy="false">|</mo><mi>b</mi><mo stretchy="false">|</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">|b|\sigma</annotation></semantics></math>.</li><li>For independent X and Y, variances add, for a sum and for a difference.</li></ul>
+      <p class="bst-sheet-chain">you have the probability distribution <span aria-hidden="true">&rarr;</span> you get the expected value, the long-run average <span aria-hidden="true">&rarr;</span> you get the variance <span aria-hidden="true">&rarr;</span> their means add, and their variances add</p>
+      <dl class="bst-sheet-terms"><div><dt>random variable</dt><dd>A number whose value depends on chance, such as the number of ticks on the next deer. It is written with a capital letter, such as X.</dd></div><div><dt>probability distribution</dt><dd>All the values a random variable can take, with the probability of each. The probabilities add up to 1.</dd></div><div><dt>expected value</dt><dd>The mean of a random variable: each value times its probability, all added up. It is the average over very many repeats.</dd></div><div><dt>variance of a random variable</dt><dd>The mean squared distance of a random variable from its expected value. Its square root is the standard deviation.</dd></div><div><dt>discrete random variable</dt><dd>A random variable whose values can be listed, such as a count: 0, 1, 2 and so on.</dd></div><div><dt>continuous random variable</dt><dd>A random variable that can take any value in a range, such as a weight or a time.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-binomial-probabilities"><h2 id="s-binomial-probabilities"><span>6.2</span> The binomial distribution</h2>
+      <p>A binomial variable counts the successes in a fixed number of independent trials with the same chance of success. Its probabilities multiply the chance of one order by the number of orders. The mean is np and the standard deviation is the square root of np(1 − p). For "at least one", take 1 minus the chance of none.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X = k)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mo>!</mo></mrow></mfrac><mspace width="0.1667em"></mspace><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">= \frac{n!}{k!(n - k)!}\,p^k(1 - p)^{n - k}</annotation></semantics></math></li><li>Mean <math class="bst-m"><semantics><mrow><mi>n</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">np</annotation></semantics></math>, standard deviation <math class="bst-m"><semantics><mrow><msqrt><mrow><mi>n</mi><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{np(1 - p)}</annotation></semantics></math>.</li><li>At least one: <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">1 - (1 - p)^n</annotation></semantics></math>.</li><li>Conditions: fixed <i>n</i>, two outcomes, same <i>p</i>, independent trials.</li></ul>
+      <p class="bst-sheet-chain">one particular order has the probability p^k(1 − p)^(n − k) <span aria-hidden="true">&rarr;</span> you multiply by the number of orders, &quot;n choose k&quot; <span aria-hidden="true">&rarr;</span> you have the binomial distribution <span aria-hidden="true">&rarr;</span> you have the chance of &quot;at least&quot; or &quot;at most&quot;</p>
+      <dl class="bst-sheet-terms"><div><dt>Bernoulli trial</dt><dd>A trial with two possible outcomes, called success and failure, such as &quot;hatched&quot; or &quot;did not hatch&quot;.</dd></div><div><dt>factorial</dt><dd>The product of a whole number and all the whole numbers below it: 4! = 4 × 3 × 2 × 1 = 24. By definition 0! = 1.</dd></div><div><dt>combination (a choice without order)</dt><dd>The number of ways to choose k things from n when order does not matter: n!/(k!(n − k)!). It is read &quot;n choose k&quot;.</dd></div><div><dt>binomial distribution</dt><dd>The distribution of the number of successes in a fixed number of independent trials that all have the same chance of success.</dd></div><div><dt>cumulative probability</dt><dd>The chance that a random variable is at most a given value, such as P(X ≤ 3).</dd></div><div><dt>10% condition</dt><dd>When you draw without putting back, trials are nearly independent if the sample is less than 10% of the population.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-poisson-counts"><h2 id="s-poisson-counts"><span>6.3</span> The Poisson distribution</h2>
+      <p>The Poisson distribution gives the chance of 0, 1, 2 and more events in a stretch of time or space, when events are independent and come at a constant average rate. One number, the mean, fixes it, and the variance equals the mean. So the variance-to-mean ratio of real counts shows whether a pattern is random, clumped or even.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X = k)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msup><mi>μ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>μ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo>!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\mu^k e^{-\mu}}{k!}</annotation></semantics></math>, with <i>e</i> = 2.718.</li><li>No events: <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>μ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-\mu}</annotation></semantics></math>. At least one: <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>μ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1 - e^{-\mu}</annotation></semantics></math>.</li><li>Mean = variance = μ. Fit μ to the size of your unit.</li><li>Large <i>n</i>, small <i>p</i>: a Poisson distribution with μ = <i>np</i> stands in for the binomial.</li></ul>
+      <p class="bst-sheet-chain">each small piece of time or space has the same small chance of an event <span aria-hidden="true">&rarr;</span> the counts follow a Poisson distribution <span aria-hidden="true">&rarr;</span> there are too many empty and too many crowded units, and the variance is above the mean <span aria-hidden="true">&rarr;</span> the units are too much alike, and the variance is below the mean</p>
+      <dl class="bst-sheet-terms"><div><dt>Poisson distribution</dt><dd>The distribution of the number of events in a fixed stretch of time or space, when events happen independently and at a constant average rate. Its variance equals its mean.</dd></div><div><dt>random pattern (in space or time)</dt><dd>A pattern in which each event is as likely to fall in one place as in another, whatever the others do. Counts then follow a Poisson distribution.</dd></div><div><dt>clumped pattern</dt><dd>A pattern in which events come in groups. There are many empty units and many crowded ones, and the variance is larger than the mean.</dd></div><div><dt>evenly spaced pattern</dt><dd>A pattern in which events keep apart from each other. Counts are much alike, and the variance is smaller than the mean.</dd></div><div><dt>variance-to-mean ratio</dt><dd>The variance of counts divided by their mean: about 1 for a random pattern, above 1 for a clumped one, below 1 for an evenly spaced one.</dd></div><div><dt>Poisson approximation</dt><dd>Using a Poisson distribution with mean np in place of a binomial one. It works well when n is large and p is small.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-geometric-hypergeometric"><h2 id="s-geometric-hypergeometric"><span>6.4</span> Geometric and hypergeometric distributions</h2>
+      <p>The geometric distribution gives the number of independent trials up to the first success. Its bars shrink steadily, its mean is 1/p, and it has no memory. The hypergeometric distribution gives the number of successes in a sample drawn from a small group without putting back. For a large group it is almost the same as the binomial.</p>
+      <ul><li>Geometric: <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X = k)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>p</mi></mrow><annotation encoding="application/x-tex">= (1 - p)^{k - 1}p</annotation></semantics></math>, mean <math class="bst-m"><semantics><mrow><mn>1</mn><mo>/</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1/p</annotation></semantics></math>.</li><li>More than <i>k</i> trials needed: <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">(1 - p)^k</annotation></semantics></math>.</li><li>Hypergeometric: ways to pick the successes × ways to pick the rest / all ways to pick.</li><li>A sample below 10% of the group: use the binomial instead.</li></ul>
+      <p class="bst-sheet-chain">the number of trials varies, and its distribution is geometric <span aria-hidden="true">&rarr;</span> the bars shrink by the same factor each time <span aria-hidden="true">&rarr;</span> each draw changes the chances for the next <span aria-hidden="true">&rarr;</span> you get the hypergeometric distribution</p>
+      <dl class="bst-sheet-terms"><div><dt>geometric distribution</dt><dd>The distribution of the number of independent trials needed to get the first success. Its mean is 1/p.</dd></div><div><dt>memoryless</dt><dd>A geometric wait has no memory: after any number of failures, the chances for what comes next are the same as at the start.</dd></div><div><dt>hypergeometric distribution</dt><dd>The distribution of the number of successes when you draw from a small group without putting anything back.</dd></div><div><dt>negative binomial distribution</dt><dd>The distribution of the number of trials needed to get a chosen number of successes, such as the third. Ecologists also use it to describe clumped counts.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-normal-curve"><h2 id="s-normal-curve"><span>6.5</span> The normal distribution and density curves</h2>
+      <p>A density curve describes a measurement. The area under it between two values is a probability, and the whole area is 1. A uniform distribution is flat. A normal distribution is a symmetric bell, fixed by its mean and standard deviation, and it often fits when many small effects add up. Many real variables are not normal, so look first.</p>
+      <ul><li>Total area under a density curve: 1.</li><li>Uniform from <i>a</i> to <i>b</i>: height 1/(<i>b</i> − <i>a</i>), mean (<i>a</i> + <i>b</i>)/2.</li><li>Normal: symmetric, one peak, fixed by μ and σ.</li><li>Within 1, 2 and 3 σ of the mean: 68%, 95% and 99.7%.</li></ul>
+      <p class="bst-sheet-chain">a single exact value has a probability of 0 <span aria-hidden="true">&rarr;</span> the probability is an area under the density curve <span aria-hidden="true">&rarr;</span> the curve is often close to normal <span aria-hidden="true">&rarr;</span> the whole normal curve is fixed</p>
+      <dl class="bst-sheet-terms"><div><dt>density curve</dt><dd>A curve that describes a continuous random variable. The area under it between two values is the probability of falling between them, and the whole area is 1.</dd></div><div><dt>uniform distribution</dt><dd>A distribution that gives equal chances to equal stretches of a range. Its density curve is a flat line.</dd></div><div><dt>normal distribution</dt><dd>A symmetric, bell-shaped distribution fixed by its mean and its standard deviation. About 68%, 95% and 99.7% of its area lies within 1, 2 and 3 standard deviations of the mean.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-z-scores-normal-areas"><h2 id="s-z-scores-normal-areas"><span>6.6</span> Z-scores and areas under the normal curve</h2>
+      <p>A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units. For a normal variable, z-scores follow the standard normal curve, and a table or a program turns them into areas. Going backward, an area gives a z-score, and the value is the mean plus z standard deviations.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{x - \mu}{\sigma}</annotation></semantics></math> and back again <math class="bst-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>z</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">x = \mu + z\sigma</annotation></semantics></math>.</li><li>Below: the table value. Above: 1 − table value. Between: the larger minus the smaller.</li><li>Worth knowing: 1.28 (90% below), 1.645 (95% below), 1.96 (97.5% below).</li><li>Sketch the curve and shade before you calculate.</li></ul>
+      <p class="bst-sheet-chain">you know how far a value is from the center <span aria-hidden="true">&rarr;</span> the distance has no unit, and values of any kind can be compared <span aria-hidden="true">&rarr;</span> its z-scores follow the standard normal curve, and one table gives each area <span aria-hidden="true">&rarr;</span> you find the z-score, and from it the value</p>
+      <dl class="bst-sheet-terms"><div><dt>z-score</dt><dd>How many standard deviations a value lies above (plus) or below (minus) the mean: (value − mean)/standard deviation.</dd></div><div><dt>standard normal distribution</dt><dd>The normal distribution with a mean of 0 and a standard deviation of 1. Z-scores of any normal variable follow it.</dd></div><div><dt>normal table</dt><dd>A table that gives the area under the standard normal curve for each z-score, most often the area to the left.</dd></div><div><dt>inverse normal</dt><dd>Going backward: from a known area to the z-score, and from there to the value.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:distributions">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

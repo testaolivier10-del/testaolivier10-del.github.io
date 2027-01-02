@@ -910,6 +910,63 @@
      }
     ]
    }
+  },
+  {
+   "id": "gen-probability-multi-gene-20",
+   "type": "numeric",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Parents $Aa\\,Bb\\,Cc$ and $Aa\\,bb\\,Cc$ have a child. The genes are unlinked. What is the probability that the child shows all three dominant traits?",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              3,
+              4
+             ]
+            },
+            1
+           ]
+          },
+          2
+         ]
+        },
+        3
+       ]
+      },
+      4
+     ]
+    },
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.421875,
+      "why": "The second pair is $Bb \\times bb$, so its chance is $\\frac{1}{2}$, not $\\frac{3}{4}$."
+     },
+     {
+      "value": 0.0703125,
+      "why": "$Aa \\times Aa$ gives the dominant trait $\\frac{3}{4}$ of the time. $\\frac{1}{4}$ and $\\frac{1}{2}$ are single genotypes."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$\\frac{3}{4}$ for $A\\_$, $\\frac{1}{2}$ for $B\\_$ (from $Bb \\times bb$), and $\\frac{3}{4}$ for $C\\_$: the product is $\\frac{9}{32} \\approx 0.281$."
+   }
   }
  ]
 }

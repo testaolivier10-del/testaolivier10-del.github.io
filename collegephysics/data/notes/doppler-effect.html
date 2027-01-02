@@ -1,0 +1,58 @@
+<p>A motorcycle comes toward you, passes, and rides away. Its engine runs at the same rate all along, but you hear the pitch drop as it goes by. The rider hears no change. Something happens to the waves on their way to you.</p>
+
+<h2>A moving source</h2>
+<p>A source sends out crests at equal time steps. If it moves toward you, each crest starts from a place a little closer to you than the last one. So the crests are crowded together in front of the source and spread out behind it.</p>
+<figure id="fig-circles" data-fig="doppler-circles"><figcaption>The source moves at 42% of the speed of the wave. Each crest is a circle around the place where it began.</figcaption></figure>
+<p>The air fixes the speed of the waves. Shorter waves at the same speed mean that more of them arrive in each second. This change is the <b>Doppler effect</b>.</p>
+<p>In one period the wave runs $\frac{v}{f}$ and the source follows by $\frac{v_s}{f}$, so the wavelength ahead is $\frac{v - v_s}{f}$. The frequency you receive is the wave speed divided by this wavelength.</p>
+
+<h2>A moving observer</h2>
+<p>If <i>you</i> move toward a source at rest, the wavelength is unchanged. But you run into the crests faster, at $v + v_o$. Both cases fit in one formula:</p>
+<p>$$f' = f\frac{v \pm v_o}{v \mp v_s}$$</p>
+<p>Here $v$ is the speed of sound, $v_o$ the speed of the observer and $v_s$ the speed of the source, all measured in still air. Do not memorize the signs. Choose them with one rule: <b>coming together raises the frequency, moving apart lowers it</b>.</p>
+<table class="compare">
+<thead><tr><th>Motion</th><th>Sign to use</th><th>Frequency</th></tr></thead>
+<tbody>
+<tr><th>Source toward you</th><td>minus, below</td><td>higher</td></tr>
+<tr><th>Source away</th><td>plus, below</td><td>lower</td></tr>
+<tr><th>You toward the source</th><td>plus, on top</td><td>higher</td></tr>
+<tr><th>You away</th><td>minus, on top</td><td>lower</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: two ambulances.</b> An ambulance drives at 25.0 m/s with a 900 Hz siren. You drive behind it at 15.0 m/s in the same direction. What do you hear? Take 343 m/s for sound.</p>
+<p><b>1. Source.</b> It moves away from you, which lowers the frequency: use $343 + 25.0$ below.</p>
+<p><b>2. Observer.</b> You move toward the source, which raises it: use $343 + 15.0$ on top.</p>
+<p><b>3. Numbers.</b> $f' = (900\text{ Hz})\frac{343 + 15.0}{343 + 25.0} = 876\text{ Hz}$.</p>
+<p><b>4. Check.</b> The gap between you grows, so the answer must be below 900 Hz. It is.</p>
+</div>
+<p>If a source moves as fast as its own waves, the crests ahead of it pile up into one strong pulse, a shock wave. An airplane faster than sound drags such a shock along, and you hear it as a boom.</p>
+
+<h2>Ultrasound: seeing with echoes</h2>
+<p>Sound above 20,000 Hz is <b>ultrasound</b>. A medical probe sends a pulse of it, a few millionths of a second long, and then listens. In the <b>pulse-echo method</b> the time of an echo gives the depth of whatever sent it back:</p>
+<p>$$d = \frac{vt}{2}$$</p>
+<p>The 2 is there because the pulse goes down <i>and</i> back. Scanners assume 1540 m/s for soft tissue.</p>
+<p>What makes an echo? A change in <b>acoustic impedance</b>, $Z = \rho v$, density times speed of sound. The reflected share of the intensity is</p>
+<p>$$\left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2$$</p>
+<p>Fat and muscle differ a little, so they send back about 1%. That is ideal: an echo to see, and 99% left to go deeper. Bone sends back a large part and hides what is behind it. Air sends back nearly everything. For that reason gel fills the gap at the skin, and ultrasound cannot look through a lung full of air.</p>
+<p>Which frequency is best? Details much smaller than a wavelength are lost. At 5.0 MHz the wavelength in tissue is $\frac{1540\text{ m/s}}{5.0 \times 10^6\text{ Hz}} = 0.31\text{ mm}$. Higher frequencies show more, but tissue absorbs them faster, so they do not reach as deep.</p>
+
+<h2>Doppler ultrasound: measuring blood</h2>
+<p>Aim the beam at an artery. The red blood cells act first as moving observers and then as moving sources. Each step shifts the frequency by about the same amount, so the total shift has a factor of 2:</p>
+<p>$$\Delta f = \frac{2fv\cos\theta}{c}$$</p>
+<p>Here $v$ is the speed of the blood, $c$ the speed of sound in tissue, and θ the angle between beam and flow. Just the part of the velocity <i>along the beam</i> counts.</p>
+<figure id="fig-blood" data-fig="doppler-blood-flow"><figcaption>The cells move partly toward the probe, so the echo has a slightly higher frequency.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a baby's heartbeat.</b> A handheld monitor sends 2.0 MHz straight at the wall of a baby's heart, which moves toward it at 6.0 cm/s. Find the shift.</p>
+<p><b>1. The angle.</b> The motion is along the beam, so $\cos 0° = 1$.</p>
+<p><b>2. Numbers.</b> $\Delta f = \frac{2(2.0 \times 10^6\text{ Hz})(0.060\text{ m/s})}{1540\text{ m/s}} = 156\text{ Hz}$.</p>
+<p><b>3. Why you can hear it.</b> The echo is at 2,000,156 Hz. Mix it with the original 2,000,000 Hz and you get beats at 156 Hz, a tone that a speaker can play. That is the "whoosh" you hear.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Choosing the wrong sign.</b> Ask first: do they come together? Then the answer must be larger than $f$.</li>
+<li><b>Forgetting to halve the echo time.</b></li>
+<li><b>Dropping the 2 or the cosine</b> in the blood flow formula.</li>
+<li><b>Adding the speed of the source to the speed of sound.</b> The air alone sets the wave speed.</li>
+</ul>

@@ -1,0 +1,62 @@
+<p>Roll a ring and a solid ball down the same slope, side by side. The ball wins each time, even if the ring is heavier or larger. Both lose the same potential energy for each kilogram. But a rolling object has to pay for two things: moving along, and turning. The ring pays more for turning.</p>
+
+<h2>The energy of turning</h2>
+<p>Every small part of a turning object moves on a circle with speed $r\omega$ and has kinetic energy $\frac{1}{2}mr^2\omega^2$. Add them all. The angular velocity is the same for every part, so what is left is the sum of $mr^2$, the moment of inertia:</p>
+<p>$$K_{rot} = \frac{1}{2}I\omega^2$$</p>
+<p>This is the <b>rotational kinetic energy</b>. It is measured in joules, like any energy, and it looks like $\frac{1}{2}mv^2$ with $I$ for $m$ and $\omega$ for $v$. A conservation of energy equation has room for it: if something turns, add this term.</p>
+
+<h2>Rolling without slipping</h2>
+<p>When a wheel <b>rolls without slipping</b>, one turn carries it forward by exactly one circumference. So its center moves at</p>
+<p>$$v = R\omega$$</p>
+<figure id="fig-rolling" data-fig="rotational-energy-rolling"><figcaption>Moving along and turning add up. They double at the top and cancel at the ground.</figcaption></figure>
+<p>The point that touches the ground is at rest for an instant. So the friction there is static, and it does no work. It can turn the object without costing any energy. If the wheel skids, all this changes: the friction is kinetic, and energy is lost as heat.</p>
+<p>The kinetic energy of a rolling object has two parts. The first is the <b>translational kinetic energy</b> of the center of mass:</p>
+<p>$$K = \frac{1}{2}Mv^2 + \frac{1}{2}I\omega^2$$</p>
+
+<h2>Down a slope</h2>
+<p>Write the moment of inertia as $I = cMR^2$, with $c = 1$ for a ring, ½ for a solid cylinder and ⅖ for a solid ball. Then $\frac{1}{2}I\omega^2 = \frac{1}{2}cMv^2$, and energy conservation gives</p>
+<p>$$Mgh = \frac{1}{2}Mv^2(1 + c) \quad \Rightarrow \quad v = \sqrt{\frac{2gh}{1 + c}}$$</p>
+<p>The mass and the radius are gone. Just $c$ is left, the number that says how the mass is spread.</p>
+<figure id="fig-shares" data-fig="rotational-energy-shares"><figcaption>The energy at the bottom, split between moving along and turning. A larger share for turning means a lower speed.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a marble in a bowl.</b> A solid marble is let go near the edge of a bowl, 0.080 m above the lowest point, and rolls down without slipping. How fast is it at the lowest point? How much faster would it be without friction?</p>
+<p><b>1. Principle.</b> Mechanical energy is conserved, since static friction does no work.</p>
+<p><b>2. Rolling.</b> With $c = \frac{2}{5}$: $v = \sqrt{\frac{2(9.80\text{ m/s}^2)(0.080\text{ m})}{1.40}} = 1.06\text{ m/s}$.</p>
+<p><b>3. Sliding.</b> With $c = 0$: $v = \sqrt{2(9.80\text{ m/s}^2)(0.080\text{ m})} = 1.25\text{ m/s}$.</p>
+<p><b>4. Compare.</b> The sliding marble is 18% faster. It never starts to turn, so all its energy goes into speed.</p>
+</div>
+
+<p>The same sum explains why cyclists pay for light rims. A kilogram on the frame needs $\frac{1}{2}mv^2$. A kilogram on the rim moves along and also circles the axle at the same speed $v$, so it needs that amount twice. When a rider speeds up, mass at the rim counts double.</p>
+
+<h2>Work and power of a torque</h2>
+<p>A force that moves its point along an arc $r\Delta\theta$ does work $F r\Delta\theta$. Since $rF$ is the torque,</p>
+<p>$$W = \tau\,\Delta\theta \qquad P = \tau\omega$$</p>
+<p>The angle must be in radians. The work-energy theorem holds for turning too: the net work of the torques equals the change in $\frac{1}{2}I\omega^2$. A cyclist can reach one power in two ways, by pushing hard and turning slowly or by pushing gently and turning fast.</p>
+<div class="worked">
+<p><b>Worked problem: stopping a circular saw.</b> A saw blade has a moment of inertia of 0.0080 kg·m² and turns at 450 rad/s. After the switch is let go, a brake stops it in 60 revolutions. Find the average torque of the brake and its average power, if the stop takes 1.7 s.</p>
+<p><b>1. Energy to remove.</b> $\frac{1}{2}I\omega^2 = \frac{1}{2}(0.0080\text{ kg·m}^2)(450\text{ rad/s})^2 = 810\text{ J}$.</p>
+<p><b>2. Angle.</b> $60 \times 2\pi = 377\text{ rad}$.</p>
+<p><b>3. Torque.</b> $\tau = \frac{W}{\Delta\theta} = \frac{810\text{ J}}{377\text{ rad}} = 2.1\text{ N·m}$, against the turning.</p>
+<p><b>4. Power.</b> $\frac{810\text{ J}}{1.7\text{ s}} = 480\text{ W}$, all of it turned into thermal energy.</p>
+</div>
+
+<table class="compare">
+<thead><tr><th>Moving along</th><th>Turning</th></tr></thead>
+<tbody>
+<tr><td>mass m</td><td>moment of inertia I</td></tr>
+<tr><td>½mv²</td><td>½Iω²</td></tr>
+<tr><td>W = FΔx</td><td>W = τΔθ</td></tr>
+<tr><td>P = Fv</td><td>P = τω</td></tr>
+</tbody>
+</table>
+
+<h2>A falling rod</h2>
+<p>For an object on a hinge, such as a falling gate arm or a swinging leg, all the motion is turning. Use $\frac{1}{2}I\omega^2$ with $I$ about the hinge, and nothing else. For the potential energy, follow the center of mass. If you write $\frac{1}{2}I\omega^2$ about the hinge and then add $\frac{1}{2}Mv^2$, you count the motion of the center twice.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the energy of turning</b> for something that rolls.</li>
+<li><b>Using $v = R\omega$ for a wheel that skids.</b></li>
+<li><b>Following the tip of a rod instead of its center of mass</b> when you find the change in height.</li>
+<li><b>Putting degrees or turns into $W = \tau\,\Delta\theta$.</b></li>
+</ul>

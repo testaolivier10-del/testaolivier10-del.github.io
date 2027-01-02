@@ -1,0 +1,172 @@
+{
+ "id": "frq-quiet-car-two-countries",
+ "type": "problem",
+ "points": 8,
+ "title": "The quiet car in two countries",
+ "units": [
+  "culture"
+ ],
+ "topics": [
+  "theories-culture",
+  "values-norms",
+  "ethnocentrism-relativism"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A rail company tries quiet cars",
+  "invented": true,
+  "text": "A rail company runs trains in Norland and Sudia. In 2019 it brought quiet cars, which had worked well in Norland, to Sudia. A sign on the door asks passengers not to talk or take calls. In both countries passengers were asked whether quiet in such a car is important, and observers noted what 200 passengers did. A Norland newspaper wrote: \"People in Sudia have no manners. They talk to strangers as if they were at a family dinner.\"",
+  "table": {
+   "caption": "Quiet cars in two countries (invented data for practice)",
+   "cols": [
+    "",
+    "Norland",
+    "Sudia"
+   ],
+   "rows": [
+    [
+     "Say that quiet in this car is important",
+     "176 of 200",
+     "150 of 200"
+    ],
+    [
+     "Stayed quiet when observed",
+     "164 of 200",
+     "70 of 200"
+    ],
+    [
+     "When someone talked, others stared or said \"shh\"",
+     "most of the time",
+     "hardly ever"
+    ],
+    [
+     "When someone sat in silence beside others, they were asked if they felt unwell",
+     "hardly ever",
+     "often"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For Sudia, work out the gap in percentage points between what passengers said and what they did. Name the two sides of this gap in the language of the sociology of culture.",
+   "rubric": [
+    {
+     "point": "75% said it was important and 35% stayed quiet, a gap of 40 percentage points.",
+     "accept": [
+      "40 points"
+     ]
+    },
+    {
+     "point": "Ideal culture (what people say) and real culture (what they do).",
+     "accept": [
+      "ideal and real culture"
+     ]
+    }
+   ],
+   "sample": "In Sudia 150 of 200 is 75%, and 70 of 200 is 35%. The gap is 40 percentage points. What people say is ideal culture. What they do is real culture.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         150,
+         200
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         70,
+         200
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 80,
+       "why": "That is the difference in people. Turn both counts into percents first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use the last two rows of the table to describe the informal norm about silence among strangers in Sudia, and name one sanction that supports it.",
+   "rubric": [
+    {
+     "point": "In Sudia people sharing a car are expected to speak to each other. Silence seems odd or worrying.",
+     "accept": [
+      "talking is the norm",
+      "silence breaks a norm"
+     ]
+    },
+    {
+     "point": "A sanction: being asked whether one feels unwell.",
+     "accept": [
+      "the question about feeling unwell is a mild negative sanction"
+     ]
+    }
+   ],
+   "sample": "In Sudia the unwritten rule is to talk with the people around you. Someone who sits in silence is asked whether they feel unwell. That question is a mild, informal negative sanction. Talkers get no stares, so the sign on the door has little support."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What attitude does the newspaper sentence show? Rewrite the sentence as a cultural relativist might.",
+   "rubric": [
+    {
+     "point": "Ethnocentrism: it judges Sudia by the norms of Norland.",
+     "accept": [
+      "ethnocentric"
+     ]
+    },
+    {
+     "point": "A rewrite that states what the behavior means in Sudia, such as warmth or respect toward fellow travelers, with no ranking.",
+     "accept": [
+      "any fair description from the point of view of passengers in Sudia"
+     ]
+    }
+   ],
+   "sample": "The sentence is ethnocentric, because it takes the norms of Norland as the measure of good manners. A relativist might write: \"In Sudia it is polite to greet and talk with the people beside you. A silent stranger may seem ill or unfriendly.\""
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain what a functionalist and a conflict theorist might each ask about the quiet car. Give one question for each.",
+   "rubric": [
+    {
+     "point": "Functionalist: a question about what the custom does for social order or for a feeling of belonging, such as how silence helps strangers to share a small space.",
+     "accept": [
+      "how talk in Sudia ties passengers together"
+     ]
+    },
+    {
+     "point": "Conflict theorist: a question about interests and power, such as who asked for quiet cars and whether business travelers gain while families are pushed out.",
+     "accept": [
+      "who decides what counts as proper behavior, or who pays more for quiet"
+     ]
+    }
+   ],
+   "sample": "A functionalist might ask how silence in Norland, or talk in Sudia, helps strangers to share a small space in peace. A conflict theorist might ask who wanted quiet cars, whether business travelers gain from them, and which passengers are made to feel out of place."
+  }
+ ]
+}

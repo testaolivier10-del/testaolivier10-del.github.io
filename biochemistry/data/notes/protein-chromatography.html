@@ -1,0 +1,61 @@
+<p>Suppose you want to study one enzyme from yeast. You grow the cells, break them open and spin out the solid pieces. What is left is a <b>crude extract</b>: a cloudy soup with thousands of proteins. Yours may be one part in a thousand. How do you get it out without harming it?</p>
+<p>You use the ways in which proteins differ. They differ in charge, in size and in what they bind. Each difference gives a method.</p>
+
+<h2>A rough first step: add salt</h2>
+<p>Many purifications begin with ammonium sulfate. At high concentrations the salt ties up so much water that nonpolar patches on proteins start to stick to one another, and the proteins fall out of solution. This is <b>salting out</b>. Some proteins fall out at low salt and some need more, so you can collect the range that holds yours. The chains stay folded, and most of them dissolve again in fresh buffer.</p>
+<p>Now there is too much salt. Put the sample in a bag with tiny pores and leave it in a large volume of buffer. Salt leaves through the pores and protein cannot. This is called dialysis.</p>
+
+<h2>How a column works</h2>
+<p><b>Chromatography</b> means letting a mixture flow past a solid. In protein work the solid is a tube of small beads, called the <b>resin</b>. Proteins that interact with the beads fall behind. The liquid that drips out is collected in many small tubes. Getting a protein out of the column is called <b>elution</b>.</p>
+
+<h2>Ion exchange: sort by charge</h2>
+<p>In <b>ion-exchange chromatography</b> the beads are charged. You already know how to predict the charge of a protein: compare the pH with its pI.</p>
+<ul>
+<li>pH above the pI: the protein is negative. It sticks to positive beads, called an <b>anion exchanger</b>.</li>
+<li>pH below the pI: the protein is positive. It sticks to negative beads, called a <b>cation exchanger</b>.</li>
+</ul>
+<figure id="fig-ion" data-fig="protein-chromatography-ion"><figcaption>Positive beads hold negative proteins. When you add salt, chloride ions take their places and the proteins leave.</figcaption></figure>
+<p>To get the proteins off, raise the salt slowly. Weakly held proteins leave first, and tightly held ones need more salt. Changing the pH also works, because it changes the charge on the protein.</p>
+<div class="worked">
+<p><b>Worked problem: choose the beads.</b> Your protein has a pI of 9.3 and is stable from pH 6 to 8. The main contaminant has a pI of 6.0. Which beads and which pH would you use?</p>
+<p><b>1. Your protein's charge.</b> The whole safe range lies below 9.3, so your protein is positive in all of it.</p>
+<p><b>2. The beads.</b> Positive proteins stick to negative beads, so take a cation exchanger.</p>
+<p><b>3. The contaminant.</b> You want it to flow through, so it should be negative. That needs a pH above 6.0.</p>
+<p><b>4. Decide.</b> pH 7.5 to 8 gives the contaminant a clear negative charge and leaves yours positive. Load at low salt, wash, then raise the salt.</p>
+</div>
+
+<h2>Size exclusion: sort by size</h2>
+<p>In <b>size-exclusion chromatography</b>, also called gel filtration, nothing should stick. The beads are full of narrow pores. A small protein wanders in and out of them, so its path is long. A large protein does not fit, goes around the beads, and comes out first.</p>
+<figure id="fig-size" data-fig="protein-chromatography-size"><figcaption>Large proteins leave first because the pores are closed to them.</figcaption></figure>
+<p>Proteins of known mass tell you what each volume means. Over the working range, a plot of log(mass) against volume is close to a straight line. The volume at which the largest molecules come out is the <b>void volume</b>: the space outside the beads.</p>
+<div class="worked">
+<p><b>Worked problem: read a mass.</b> On one column a 150 kDa protein comes out at 52 mL and a 15 kDa protein at 72 mL. Yours comes out at 60 mL. How large is it?</p>
+<p><b>1. Slope.</b> From 150 to 15 kDa, log(mass) falls by 1.00 over 20 mL. That is 0.050 for each mL.</p>
+<p><b>2. Go to 60 mL.</b> That is 8 mL past the first protein, so log(mass) falls by 0.40.</p>
+<p><b>3. Undo the log.</b> $\log(150) = 2.18$, so $\log M = 1.78$ and $M = 60$ kDa.</p>
+<p><b>4. Say what it means.</b> This is the size of the folded protein with all its subunits, if it is compact. A long thin protein comes out earlier and looks heavier than it is.</p>
+</div>
+
+<h2>Affinity: sort by what it binds</h2>
+<p><b>Affinity chromatography</b> uses something only your protein does. Fix its binding partner to the beads. Your protein stays, and nearly everything else washes through. Then add free partner, or a change of conditions, to let it go.</p>
+<p>When you make a protein from cloned DNA you can add the binding part yourself. Six histidines at one end, a <b>His tag</b>, hold on to beads that carry nickel ions. Free imidazole, which looks like the histidine ring, competes for the nickel and brings the protein off.</p>
+
+<table class="compare">
+<thead><tr><th>Method</th><th>Uses</th><th>What brings the protein out</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Ion exchange</th><td>Net charge</td><td>More salt, or a new pH</td><td>Large volumes, early steps</td></tr>
+<tr><th>Size exclusion</th><td>Size and shape</td><td>Just keep the buffer flowing</td><td>A last cleaning step, or finding the size of a complex</td></tr>
+<tr><th>Affinity</th><td>Specific binding</td><td>A free competitor, or a new pH</td><td>A very large gain in one step</td></tr>
+</tbody>
+</table>
+
+<h2>Plan the order</h2>
+<p>Two steps that use the same property add little. Two that use different properties add a lot. After each column ask: in what do the proteins that remain still differ?</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Naming the exchanger after its beads.</b> An anion exchanger <i>holds</i> anions, so its beads are positive.</li>
+<li><b>Expecting small proteins first from a size-exclusion column.</b> They come out last.</li>
+<li><b>Treating the size as the mass of one chain.</b> The column sees the whole assembly.</li>
+<li><b>Forgetting the salt.</b> A sample in high salt does not bind to an ion-exchange column, however well you chose the pH.</li>
+</ul>

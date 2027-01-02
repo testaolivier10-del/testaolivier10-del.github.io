@@ -1,0 +1,72 @@
+{
+ "topic": "electron-configurations",
+ "hook": "The periodic table was drawn up decades before anyone knew what an electron was. Its odd shape, two columns on the left, six on the right and ten in between, turned out to be a map of where electrons go.",
+ "prereq": [
+  {
+   "q": "How many electrons fit in a p subshell?",
+   "options": [
+    "6",
+    "2",
+    "10"
+   ],
+   "correct": 0,
+   "why": "Three orbitals with two electrons each.",
+   "review": "quantum-numbers-orbitals"
+  },
+  {
+   "q": "What must differ between two electrons in the same orbital?",
+   "options": [
+    "Their spin",
+    "Their shell",
+    "Their charge"
+   ],
+   "correct": 0,
+   "why": "They share <i>n</i>, <i>ℓ</i> and <i>m</i><sub>ℓ</sub>, so <i>m</i><sub>s</sub> has to differ.",
+   "review": "quantum-numbers-orbitals"
+  }
+ ],
+ "figure": {
+  "figure": "electron-configurations-ladder",
+  "caption": "One box is one orbital. Fill from the bottom, one electron at a time."
+ },
+ "chain": [
+  {
+   "cause": "Electrons take the lowest energy available",
+   "effect": "subshells fill in the order 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p"
+  },
+  {
+   "cause": "An orbital holds two electrons with opposite spins",
+   "effect": "s, p, d and f subshells hold 2, 6, 10 and 14"
+  },
+  {
+   "cause": "Electrons in one subshell repel each other",
+   "effect": "they spread out before they pair"
+  },
+  {
+   "cause": "Elements in a group end in the same pattern",
+   "effect": "they have the same number of valence electrons and react alike"
+  }
+ ],
+ "ideas": [
+  "Fill low to high: read the periodic table from left to right, row by row.",
+  "Raised numbers add up to the number of electrons.",
+  "Shorthand: put the last noble gas in brackets, [Ar] 4s<sup>2</sup> 3d<sup>6</sup> for iron.",
+  "Positive ions: remove from the highest <i>n</i> first, so 4s goes before 3d.",
+  "Know two exceptions: Cr is [Ar] 4s<sup>1</sup> 3d<sup>5</sup> and Cu is [Ar] 4s<sup>1</sup> 3d<sup>10</sup>."
+ ],
+ "misconception": {
+  "wrong": "Since 4s fills before 3d, 4s electrons are the last to leave.",
+  "right": "4s electrons are in the outermost shell and leave first. Fe<sup>2+</sup> is [Ar] 3d<sup>6</sup>."
+ },
+ "check": [
+  "gch-electron-configurations-1",
+  "gch-electron-configurations-2",
+  "gch-electron-configurations-3",
+  "gch-electron-configurations-5",
+  "gch-electron-configurations-6",
+  "gch-electron-configurations-7",
+  "gch-electron-configurations-9",
+  "gch-electron-configurations-10"
+ ],
+ "summary": "Fill the lowest subshells first, put at most two electrons in an orbital, and spread them out within a subshell. The periodic table shows the order. The outermost shell holds the valence electrons, and when a metal forms an ion they are the first to go."
+}

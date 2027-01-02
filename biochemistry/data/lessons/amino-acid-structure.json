@@ -1,0 +1,72 @@
+{
+ "topic": "amino-acid-structure",
+ "hook": "Your proteins use twenty different building blocks, and all twenty share the same core. Learn that core once and only one part is left to learn for each: its side chain.",
+ "prereq": [
+  {
+   "q": "An acid has a p<i>K</i><sub>a</sub> of 2.2. Which form is most common at pH 7?",
+   "options": [
+    "The form that has lost its proton",
+    "The form that holds its proton",
+    "Equal amounts of both forms"
+   ],
+   "correct": 0,
+   "why": "The pH is far above the pKa, so the proton is mostly gone.",
+   "review": "acids-ph-pka"
+  },
+  {
+   "q": "What pulls NH<sub>3</sub><sup>+</sup> toward COO<sup>−</sup>?",
+   "options": [
+    "An ionic interaction",
+    "The hydrophobic effect",
+    "A shared pair of electrons"
+   ],
+   "correct": 0,
+   "why": "Opposite full charges attract.",
+   "review": "noncovalent-interactions"
+  }
+ ],
+ "figure": {
+  "figure": "amino-acid-structure-parts",
+  "caption": "Three of the four partners are the same. Only R changes."
+ },
+ "chain": [
+  {
+   "cause": "The α-carbon holds four groups",
+   "effect": "amino, carboxyl, hydrogen and side chain"
+  },
+  {
+   "cause": "Near pH 7 the carboxyl has lost its proton and the amino group has kept one",
+   "effect": "one minus, one plus: a zwitterion"
+  },
+  {
+   "cause": "Four different groups can be arranged in two ways",
+   "effect": "each amino acid except glycine has an L and a D form"
+  },
+  {
+   "cause": "Ribosomes build with the L form",
+   "effect": "proteins are handed, so they can tell mirror images apart"
+  }
+ ],
+ "ideas": [
+  "<b>The core:</b> NH<sub>3</sub><sup>+</sup>, COO<sup>−</sup> and H on one α-carbon. The R group is the part that varies.",
+  "<b>Free amino acid p<i>K</i><sub>a</sub> values in this course:</b> 2.2 for the carboxyl group and 9.5 for the amino group.",
+  "<b>Zwitterion:</b> two charges that add to zero.",
+  "<b>Chiral test:</b> four different groups on one carbon. Glycine fails it.",
+  "<b>L</b> names a shape. It does not tell you which way the molecule turns light."
+ ],
+ "misconception": {
+  "wrong": "At pH 7 a simple amino acid is uncharged, so it is drawn with NH<sub>2</sub> and COOH.",
+  "right": "It carries two charges, NH<sub>3</sub><sup>+</sup> and COO<sup>−</sup>, that add to zero. The form with NH<sub>2</sub> and COOH hardly exists in water at any pH."
+ },
+ "check": [
+  "bch-amino-acid-structure-1",
+  "bch-amino-acid-structure-2",
+  "bch-amino-acid-structure-3",
+  "bch-amino-acid-structure-6",
+  "bch-amino-acid-structure-7",
+  "bch-amino-acid-structure-8",
+  "bch-amino-acid-structure-14",
+  "bch-amino-acid-structure-16"
+ ],
+ "summary": "Every amino acid has an α-carbon with an amino group, a carboxyl group, a hydrogen and a side chain. Near pH 7 the first two are charged, so the molecule is a zwitterion. All but glycine are chiral, and proteins are built from the L forms."
+}

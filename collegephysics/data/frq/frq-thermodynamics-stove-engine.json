@@ -1,0 +1,463 @@
+{
+ "id": "frq-thermodynamics-stove-engine",
+ "type": "problem",
+ "points": 9,
+ "title": "An engine on a wood stove",
+ "units": [
+  "thermodynamics"
+ ],
+ "topics": [
+  "thermodynamic-processes",
+  "first-law",
+  "heat-engines",
+  "entropy-second-law"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An engine on a wood stove",
+  "invented": true,
+  "text": "A small hot air engine stands on a wood stove. In each cycle, 0.0200 mol of helium, an ideal gas of single atoms, goes through four steps. Use ΔU = Q − W, with W the work done by the gas, and R = 8.31 J/(mol·K). Step 1: it expands from 0.400 L to 0.800 L at a constant 600 K. Step 2: it cools to 320 K at constant volume. Step 3: it is squeezed back to 0.400 L at 320 K. Step 4: it warms to 600 K at constant volume.",
+  "table": {
+   "caption": "An engine on a wood stove (invented data for practice)",
+   "cols": [
+    "Step",
+    "Volume (L)",
+    "Temperature (K)"
+   ],
+   "rows": [
+    [
+     "1",
+     "0.400 to 0.800",
+     "600"
+    ],
+    [
+     "2",
+     "0.800",
+     "600 to 320"
+    ],
+    [
+     "3",
+     "0.800 to 0.400",
+     "320"
+    ],
+    [
+     "4",
+     "0.400",
+     "320 to 600"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the work done by the gas in step 1 and the heat that enters in this step.",
+   "rubric": [
+    {
+     "point": "$W = nRT\\ln 2 = 69.1\\text{ J}$.",
+     "accept": [
+      "any value from 68 to 70 J"
+     ]
+    },
+    {
+     "point": "$\\Delta U = 0$ at constant temperature, so $Q = W = 69.1\\text{ J}$.",
+     "accept": [
+      "states that U depends on T alone"
+     ]
+    }
+   ],
+   "sample": "$W = nRT\\ln\\left(\\frac{V_2}{V_1}\\right) = (0.0200)(8.31)(600)\\ln 2\\text{ J} = 69.1\\text{ J}$. The temperature is constant, so $\\Delta U = 0$ and $Q = W = 69.1\\text{ J}$ enters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.02,
+           8.31
+          ]
+         },
+         600
+        ]
+       },
+       {
+        "fn": "ln",
+        "args": [
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.02,
+           8.31
+          ]
+         },
+         600
+        ]
+       },
+       "why": "The factor ln(V₂/V₁) = 0.693 is missing."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find ΔU, W and Q for step 2, with signs.",
+   "rubric": [
+    {
+     "point": "$W = 0$, since the volume is constant.",
+     "accept": [
+      "no work"
+     ]
+    },
+    {
+     "point": "$\\Delta U = Q = \\frac{3}{2}nR\\Delta T = -69.8\\text{ J}$.",
+     "accept": [
+      "any value from −69 to −71 J"
+     ]
+    }
+   ],
+   "sample": "The volume does not change, so $W = 0$. $\\Delta U = \\frac{3}{2}nR\\Delta T = 1.5(0.0200)(8.31)(320 - 600)\\text{ J} = -69.8\\text{ J}$, and $Q = \\Delta U = -69.8\\text{ J}$: heat leaves the gas.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1.5,
+           0.02
+          ]
+         },
+         8.31
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         320,
+         600
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.5,
+             0.02
+            ]
+           },
+           8.31
+          ]
+         },
+         280
+        ]
+       },
+       "why": "The gas cools, so ΔU is negative."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2.5,
+             0.02
+            ]
+           },
+           8.31
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           320,
+           600
+          ]
+         }
+        ]
+       },
+       "why": "The factor 5/2 belongs to constant pressure."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the net work done by the gas in one cycle.",
+   "rubric": [
+    {
+     "point": "Step 3: $W = -(0.0200)(8.31)(320)\\ln 2 = -36.9\\text{ J}$. Steps 2 and 4: 0.",
+     "accept": [
+      "any value from −36 to −38 J"
+     ]
+    },
+    {
+     "point": "Net: 32.3 J.",
+     "accept": [
+      "any value from 31.5 to 33 J"
+     ]
+    }
+   ],
+   "sample": "Step 3 runs at 320 K: $W = (0.0200)(8.31)(320)\\ln\\frac{0.400}{0.800}\\text{ J} = -36.9\\text{ J}$. The two steps at constant volume add nothing. Net work: $69.1 - 36.9 = 32.3\\text{ J}$ (before rounding).",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.02,
+           8.31
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           600,
+           320
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "ln",
+        "args": [
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.02,
+             8.31
+            ]
+           },
+           {
+            "fn": "add",
+            "args": [
+             600,
+             320
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "ln",
+          "args": [
+           2
+          ]
+         }
+        ]
+       },
+       "why": "In step 3 work is done on the gas, so it counts as negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The heat that leaves in step 2 can be stored in a block of steel wool and given back in step 4. Then heat enters from the stove in step 1 alone. Find the efficiency in this ideal case and compare it with the Carnot limit.",
+   "rubric": [
+    {
+     "point": "$e = \\frac{32.3}{69.1} = 0.467$.",
+     "accept": [
+      "46.7%",
+      "any value from 0.46 to 0.475"
+     ]
+    },
+    {
+     "point": "The Carnot limit is $1 - \\frac{320}{600} = 0.467$, the same: with perfect storage this engine is as good as any can be.",
+     "accept": [
+      "equal to the limit"
+     ]
+    }
+   ],
+   "sample": "$e = \\frac{W}{Q_h} = \\frac{32.3\\text{ J}}{69.1\\text{ J}} = 0.467$. The Carnot limit is $1 - \\frac{320\\text{ K}}{600\\text{ K}} = 0.467$. The two agree.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           320,
+           600
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           100,
+           320
+          ]
+         },
+         600
+        ]
+       },
+       "why": "That is the share of the heat that is given off."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A real engine of this kind gives 9.0 J of work for each 69.1 J from the stove. By how much does the total entropy of stove (600 K) and room (320 K at the cold plate) grow in each cycle? Explain why it has to grow.",
+   "rubric": [
+    {
+     "point": "$Q_c = 69.1 - 9.0 = 60.1\\text{ J}$, and $\\Delta S = \\frac{60.1}{320} - \\frac{69.1}{600} = +0.073\\text{ J/K}$. Real processes with friction and heat flow across differences in temperature are irreversible, and they make entropy.",
+     "accept": [
+      "any value from 0.070 to 0.075 J/K with a correct reason"
+     ]
+    }
+   ],
+   "sample": "The engine returns to its start, so its own entropy does not change. The stove loses $\\frac{69.1\\text{ J}}{600\\text{ K}} = 0.115\\text{ J/K}$. The cold plate gains $\\frac{60.1\\text{ J}}{320\\text{ K}} = 0.188\\text{ J/K}$. The total grows by 0.073 J/K. Friction and heat flow across a difference in temperature are irreversible, so entropy is made.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         60.1,
+         320
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         69.1,
+         600
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J/K",
+     "rel": 0.04,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           69.1,
+           320
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           69.1,
+           600
+          ]
+         }
+        ]
+       },
+       "why": "Part of the heat became work. Just 60.1 J reaches the cold side."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

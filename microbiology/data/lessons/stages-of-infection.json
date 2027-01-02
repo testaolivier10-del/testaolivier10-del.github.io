@@ -1,0 +1,71 @@
+{
+ "topic": "stages-of-infection",
+ "hook": "Right now more bacteria live on your body than there are people on Earth, and you feel fine. A few of them, in the wrong place, could put you in bed.",
+ "prereq": [
+  {
+   "q": "Which bacteria stain purple in a Gram stain?",
+   "options": [
+    "Gram-positive bacteria",
+    "Gram-negative bacteria",
+    "Bacteria with no cell wall"
+   ],
+   "correct": 0,
+   "why": "Their thick peptidoglycan holds the crystal violet.",
+   "review": "staining"
+  },
+  {
+   "q": "A culture starts with 100 cells and doubles 5 times. How many cells are there?",
+   "options": [
+    "3,200",
+    "500",
+    "1,000"
+   ],
+   "correct": 0,
+   "why": "$100 \\times 2^5 = 3{,}200$.",
+   "review": "generation-time"
+  }
+ ],
+ "figure": {
+  "figure": "stages-of-infection-curve",
+  "caption": "The microbe comes first and the symptoms later. The gap is the incubation period."
+ },
+ "chain": [
+  {
+   "cause": "A microbe enters the body",
+   "effect": "it is present in small numbers and nothing is felt"
+  },
+  {
+   "cause": "It multiplies",
+   "effect": "the incubation period passes in silence"
+  },
+  {
+   "cause": "Damage and the body’s reaction begin",
+   "effect": "vague symptoms appear, then the typical illness"
+  },
+  {
+   "cause": "Defenses gain the upper hand",
+   "effect": "numbers fall, symptoms fade and tissue repairs"
+  }
+ ],
+ "ideas": [
+  "Colonized means living on you without damage. Disease means damage.",
+  "An opportunistic pathogen is usually harmless and causes disease when it gets a chance: a wound, weak defenses or lost competitors.",
+  "Stages in order: incubation, prodrome, illness, decline, convalescence.",
+  "People can spread a microbe before symptoms start and after symptoms end."
+ ],
+ "misconception": {
+  "wrong": "If a swab finds a disease-causing species, the person is ill from it.",
+  "right": "A swab shows that the microbe is there. Without damage or symptoms the person is colonized, not ill."
+ },
+ "check": [
+  "mbi-stages-of-infection-1",
+  "mbi-stages-of-infection-2",
+  "mbi-stages-of-infection-3",
+  "mbi-stages-of-infection-5",
+  "mbi-stages-of-infection-7",
+  "mbi-stages-of-infection-10",
+  "mbi-stages-of-infection-15",
+  "mbi-stages-of-infection-16"
+ ],
+ "summary": "Your normal microbiota lives on you without harm and keeps outsiders away. An infection with disease means damage. It runs through incubation, prodrome, illness, decline and convalescence, and the microbe is present before the first symptom and often after the last one."
+}

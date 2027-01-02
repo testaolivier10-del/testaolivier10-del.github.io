@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 11 summary sheet — Calculus Chapter Sheet | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of area and volume: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/chapter-sheets/area-volume.html">
+<meta property="og:title" content="Chapter 11 summary sheet — Calculus Chapter Sheet | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of area and volume: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/chapter-sheets/area-volume.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/chapter-sheets/area-volume.html#sheet",
+      "name": "Area and volume summary sheet",
+      "url": "https://levlprep.com/collegecalculus/chapter-sheets/area-volume.html",
+      "description": "A one-page printable summary of area and volume: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Area and volume",
+          "item": "https://levlprep.com/collegecalculus/chapters/area-volume.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/collegecalculus/chapter-sheets/area-volume.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ccl" data-unit="area-volume">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell ccl-sheet">
+  <nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/area-volume.html">Area and volume</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="ccl-sheet-head">
+    <p class="eyebrow">Chapter 11</p>
+    <h1>Area and volume: the one-page sheet</h1>
+    <div class="ccl-share ccl-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="ccl-share-btn" data-copy="https://levlprep.com/collegecalculus/chapter-sheets/area-volume.html">Copy link</button><button type="button" class="ccl-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="ccl-sheet-grid"><section class="ccl-sheet-topic" aria-labelledby="s-area-between-curves"><h2 id="s-area-between-curves"><span>11.1</span> Area between curves</h2>
+      <p>The area between two curves is a sum of thin strips. For upright strips integrate top minus bottom with respect to x. For flat strips integrate right minus left with respect to y. Find the crossing points first, sketch the region, and choose the strips that need fewer integrals.</p>
+      <ul><li>Area = ∫ (top − bottom) dx. The limits of integration are often the crossing points.</li><li>Flat strips: area = ∫ (right − left) dy, with each curve written as x in terms of y.</li><li>If the graphs cross inside the interval, split there. Otherwise parts cancel.</li><li>Between two rates the area is a difference of totals. Its unit is height unit times width unit.</li></ul>
+      <p class="ccl-sheet-chain">each strip is almost a rectangle <span aria-hidden="true">&rarr;</span> the position of the axis does not matter <span aria-hidden="true">&rarr;</span> the sum becomes an integral <span aria-hidden="true">&rarr;</span> top and bottom swap, and the integral needs a cut</p>
+      <dl class="ccl-sheet-terms"><div><dt>region between two curves</dt><dd>The set of points above one graph and below another. Its area is the integral of the upper function minus the lower one, taken between the ends of the region.</dd></div><div><dt>vertical strip</dt><dd>A thin slice of a region that stands upright. Its width is a small step in x, and its height is the top curve minus the bottom curve.</dd></div><div><dt>horizontal strip</dt><dd>A thin slice of a region that lies flat. Its thickness is a small step in y, and its length is the right curve minus the left curve.</dd></div><div><dt>integrating with respect to y</dt><dd>Adding horizontal strips. Each curve is written as x in terms of y, and the limits of integration are values of y.</dd></div><div><dt>consumer surplus</dt><dd>The amount that buyers would have been willing to pay above what they really paid. On a graph it is the area between the demand curve and the price line.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-volume-slicing"><h2 id="s-volume-slicing"><span>11.2</span> Volumes by slicing</h2>
+      <p>To find a volume, cut the solid into thin parallel slices. Write the area of one slice as a function A(x) of its place, and integrate from one end to the other. Often the slices stand on a flat base, and the edges of the base give the length of each slice. Leaning or twisting does not change the volume as long as each area stays the same.</p>
+      <ul><li>V = ∫ A(x) dx, with slices at right angles to the x-axis. For slices at right angles to the y-axis use A(y) and dy.</li><li>The base tells you one length s of each slice. The shape of the slice turns s into an area.</li><li>Square: s². Half circle on the diameter s: πs²/8. Triangle with equal sides: √3s²/4.</li><li>If you know areas from measurements and not from a formula, use a Riemann sum.</li></ul>
+      <p class="ccl-sheet-chain">each slice is almost a flat plate <span aria-hidden="true">&rarr;</span> one plate has the volume A(x) times its thickness <span aria-hidden="true">&rarr;</span> the volume is the integral of A(x) <span aria-hidden="true">&rarr;</span> their volumes are equal, however they lean or twist</p>
+      <dl class="ccl-sheet-terms"><div><dt>cross section of a solid</dt><dd>The flat face that you see if you cut straight through a solid. Its area usually changes with the place of the cut.</dd></div><div><dt>volume by slicing</dt><dd>Cut a solid into thin slices, multiply the area of each face by the thickness, and add. In the limit the volume is the integral of the area A(x).</dd></div><div><dt>base of a solid</dt><dd>The flat region on which a solid stands. Its edges tell you how wide each slice is.</dd></div><div><dt>Cavalieri's principle</dt><dd>Two solids have the same volume if they have the same height and equal cross-sectional areas at each level.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-disk-washer"><h2 id="s-disk-washer"><span>11.3</span> Disks and washers</h2>
+      <p>If you turn a region about a line, slices at right angles to that line are round. If the region touches the axis they are disks with the area πR². If there is a gap they are washers with the area πR² − πr². Measure both radii from the axis of revolution, square them, subtract, and integrate.</p>
+      <ul><li>Disk: V = π ∫ R² dx. Washer: V = π ∫ (R² − r²) dx.</li><li>A radius is a distance to the axis of revolution. For the axis y = c it is the difference between c and the curve.</li><li>Slices across a level axis use dx. Slices across an upright axis use dy, so solve for x.</li><li>Square first, then subtract. (R − r)² is something else.</li></ul>
+      <p class="ccl-sheet-chain">each point runs around a circle <span aria-hidden="true">&rarr;</span> the slice is a disk or a ring <span aria-hidden="true">&rarr;</span> you get the outer and the inner radius <span aria-hidden="true">&rarr;</span> you get the volume</p>
+      <dl class="ccl-sheet-terms"><div><dt>solid of revolution</dt><dd>The solid that you get if you turn a flat region about a line, once all the way around.</dd></div><div><dt>axis of revolution</dt><dd>The line about which a region is turned.</dd></div><div><dt>disk method</dt><dd>Volume by slicing for a solid without a hole: each slice is a full circle, so you integrate π times the radius squared.</dd></div><div><dt>washer method</dt><dd>Volume by slicing for a solid with a hole: each slice is a ring, so you integrate π times (outer radius squared minus inner radius squared).</dd></div><div><dt>outer radius</dt><dd>The distance from the axis to the far edge of the region. The inner radius is the distance to the near edge.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-cylindrical-shells"><h2 id="s-cylindrical-shells"><span>11.4</span> Cylindrical shells</h2>
+      <p>If you turn a thin strip about an axis that is parallel to it, you get a cylindrical shell. Rolled flat, it is a slab with the volume 2π · radius · height · thickness. For the y-axis the strip is upright, so you can use y = f(x) as it stands. The radius is the distance to the axis, and the height is the length of the strip.</p>
+      <ul><li>About the y-axis: V = 2π ∫ x · (top − bottom) dx.</li><li>Another upright axis changes the radius to the distance from x to that axis. The height stays the same.</li><li>About the x-axis use flat strips: V = 2π ∫ y · (right − left) dy.</li><li>Shells save you from solving y = f(x) for x.</li></ul>
+      <p class="ccl-sheet-chain">turning it makes a thin tube <span aria-hidden="true">&rarr;</span> you get a slab: 2πr long, h high, very thin <span aria-hidden="true">&rarr;</span> you get the volume</p>
+      <dl class="ccl-sheet-terms"><div><dt>cylindrical shell</dt><dd>A thin tube, like a paper roll or a tin can without its ends. You get one if you turn a thin strip about an axis that is parallel to it.</dd></div><div><dt>shell method</dt><dd>Finding the volume of a solid of revolution by adding thin tubes: integrate 2π times radius times height.</dd></div><div><dt>shell radius</dt><dd>The distance from the strip to the axis of revolution.</dd></div><div><dt>shell height</dt><dd>The length of the strip. For an upright strip it is top minus bottom.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-choosing-volume-method"><h2 id="s-choosing-volume-method"><span>11.5</span> Choosing a volume method</h2>
+      <p>First look at the region and choose strips, upright or flat, so that you need few integrals. Then look at the axis. If the strip stands at right angles to it, turning makes a disk or a washer. If it is parallel to the axis, turning makes a shell. Compare the result with a simple solid, or compute it with the second method.</p>
+      <ul><li>The region chooses the strip: take the direction that needs fewer integrals and no hard solving.</li><li>The axis chooses the method: right angle → disk or washer, parallel → shell.</li><li>A level axis: washers use dx, shells use dy. An upright axis: washers use dy, shells use dx.</li><li>Before you compute, find a simple solid that is a little larger. The answer must be smaller.</li></ul>
+      <p class="ccl-sheet-chain">you see which strips keep the same two ends <span aria-hidden="true">&rarr;</span> dx or dy is decided <span aria-hidden="true">&rarr;</span> right angle means washers, parallel means shells <span aria-hidden="true">&rarr;</span> two equal numbers are a strong check</p>
+      <dl class="ccl-sheet-terms"><div><dt>perpendicular strip</dt><dd>A thin strip of the region that points straight at the axis of revolution. If you turn it, it makes a disk or a washer.</dd></div><div><dt>parallel strip</dt><dd>A thin strip of the region that runs beside the axis of revolution. If you turn it, it makes a cylindrical shell.</dd></div><div><dt>two-method check</dt><dd>Computing the same volume once with washers and once with shells. Both have to agree, so a difference shows a mistake.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="sheet:area-volume">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

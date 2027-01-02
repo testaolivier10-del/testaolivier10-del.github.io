@@ -1,0 +1,204 @@
+{
+ "id": "frq-tissue-metabolism-night-shift",
+ "type": "problem",
+ "points": 10,
+ "title": "A night, a run and a breakfast",
+ "units": [
+  "metabolic-integration"
+ ],
+ "topics": [
+  "tissue-metabolism",
+  "fed-fasted-states",
+  "hormonal-control"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One volunteer at three times",
+  "invented": true,
+  "text": "A volunteer eats dinner at 18:00. Measurements are made at 07:00 at rest, at 07:30 near the end of an easy run, and at 09:00, one hour after a large breakfast. Leave out protein. The respiratory quotient is 1.00 for carbohydrate and 0.70 for fat.",
+  "table": {
+   "caption": "Blood and breath (invented data for practice)",
+   "cols": [
+    "Time",
+    "Insulin (µU/mL)",
+    "Free fatty acids (mM)",
+    "Blood glucose (mM)",
+    "O<sub>2</sub> used (L/min)",
+    "CO<sub>2</sub> made (L/min)"
+   ],
+   "rows": [
+    [
+     "07:00, rest",
+     "6",
+     "0.55",
+     "4.8",
+     "0.250",
+     "0.190"
+    ],
+    [
+     "07:30, running",
+     "4",
+     "0.90",
+     "4.9",
+     "2.20",
+     "1.87"
+    ],
+    [
+     "09:00, after breakfast",
+     "65",
+     "0.12",
+     "7.1",
+     "0.270",
+     "0.254"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the respiratory quotient at each of the three times.",
+   "rubric": [
+    {
+     "point": "0.76 at rest and 0.85 while running.",
+     "accept": [
+      "0.190/0.250 and 1.87/2.20"
+     ]
+    },
+    {
+     "point": "0.94 after breakfast.",
+     "accept": [
+      "0.254/0.270"
+     ]
+    }
+   ],
+   "sample": "Rest: $\\frac{0.190}{0.250} = 0.76$. Running: $\\frac{1.87}{2.20} = 0.85$. After breakfast: $\\frac{0.254}{0.270} = 0.94$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the O<sub>2</sub> goes to fat at rest at 07:00?",
+   "rubric": [
+    {
+     "point": "Places 0.76 between 0.70 and 1.00: carbohydrate is 0.06/0.30 = 20%.",
+     "accept": [
+      "a mixing equation with the right numbers"
+     ]
+    },
+    {
+     "point": "Fat is 80%.",
+     "accept": [
+      "80"
+     ]
+    }
+   ],
+   "sample": "Carbohydrate: $\\frac{0.76 - 0.70}{0.30} = 20\\%$ of the oxygen. Fat: 80%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1,
+           {
+            "fn": "div",
+            "args": [
+             0.19,
+             0.25
+            ]
+           }
+          ]
+         },
+         0.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "value": 20,
+       "why": "That is the share for carbohydrate. Fat is the rest."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Blood glucose stays near 4.8 mM all night although nothing is eaten. Name the organ and the two paths that keep it there, and the hormone that drives them.",
+   "rubric": [
+    {
+     "point": "The liver, by glycogen breakdown and gluconeogenesis.",
+     "accept": [
+      "both paths named"
+     ]
+    },
+    {
+     "point": "Glucagon, with insulin low (through cAMP and PKA).",
+     "accept": [
+      "a low insulin-to-glucagon ratio"
+     ]
+    }
+   ],
+   "sample": "The liver breaks down its glycogen and makes new glucose by gluconeogenesis. Glucagon drives both through cAMP and PKA while insulin is low."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "During the run the muscles take up more glucose although insulin has not risen. Yet blood glucose does not fall. Explain how it can stay the same.",
+   "rubric": [
+    {
+     "point": "The liver releases more glucose, driven by glucagon and epinephrine.",
+     "accept": [
+      "more glycogen breakdown in the liver"
+     ]
+    },
+    {
+     "point": "Muscles burn mostly fatty acids and their own glycogen, which saves blood glucose.",
+     "accept": [
+      "fatty acids rise to 0.90 mM"
+     ]
+    }
+   ],
+   "sample": "Epinephrine and glucagon make the liver release more glucose, about as much as the muscles take up. The muscles also burn fatty acids, which have risen to 0.90 mM, and their own glycogen."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Explain why free fatty acids fall from 0.55 to 0.12 mM after breakfast, and what this does to the fuel that muscle burns.",
+   "rubric": [
+    {
+     "point": "Insulin holds back lipolysis in adipose tissue.",
+     "accept": [
+      "insulin lowers the activity of the lipase"
+     ]
+    },
+    {
+     "point": "With fewer fatty acids and more GLUT4 at the surface, muscle burns mostly glucose, which fits the higher respiratory quotient.",
+     "accept": [
+      "RQ rises to 0.94"
+     ]
+    }
+   ],
+   "sample": "Insulin rises to 65 µU/mL and holds back lipolysis, so adipose tissue releases few fatty acids. Muscle also brings GLUT4 to the surface. It now burns mostly glucose, and the respiratory quotient goes up to 0.94."
+  }
+ ]
+}

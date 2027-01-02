@@ -1,0 +1,71 @@
+{
+ "topic": "confounding-cause",
+ "hook": "A bird club finds that nest boxes with a camera raise more chicks. Do chicks like to be filmed? Look at where the cameras hang, and the effect melts away.",
+ "prereq": [
+  {
+   "q": "What does an observational study show by itself?",
+   "options": [
+    "An association",
+    "A cause",
+    "That there is no link"
+   ],
+   "correct": 0,
+   "why": "The researchers did not set the condition, so other differences may be at work.",
+   "review": "observational-experimental"
+  },
+  {
+   "q": "In a study of whether fertilizer raises yield, what is yield?",
+   "options": [
+    "The response variable",
+    "The explanatory variable",
+    "The observational unit"
+   ],
+   "correct": 0,
+   "why": "Yield is what is measured to see the effect.",
+   "review": "variable-types"
+  }
+ ],
+ "figure": {
+  "figure": "nest-boxes-within-place",
+  "caption": "Left: all boxes together. Right: like is compared with like."
+ },
+ "chain": [
+  {
+   "cause": "Most cameras hang at the edge of the wood",
+   "effect": "the camera group is mostly edge boxes"
+  },
+  {
+   "cause": "Edge boxes do better anyway",
+   "effect": "the camera group does better overall"
+  },
+  {
+   "cause": "Someone compares all boxes at once",
+   "effect": "the effect of place looks like an effect of cameras"
+  },
+  {
+   "cause": "Boxes are compared within each place",
+   "effect": "the difference disappears"
+  }
+ ],
+ "ideas": [
+  "A <b>confounder</b> is linked to the explanatory variable <i>and</i> affects the response.",
+  "An association can come from the cause you think of, from the reverse, from a confounder, or from chance.",
+  "Compare like with like to remove a confounder that you know and measured.",
+  "A step on the path from cause to effect is not a confounder."
+ ],
+ "misconception": {
+  "wrong": "The groups differ in the response, so the thing we grouped them by must be the cause.",
+  "right": "They may differ in other ways too. List what else goes along with the groups, and ask whether it could affect the response."
+ },
+ "check": [
+  "bst-confounding-cause-2",
+  "bst-confounding-cause-3",
+  "bst-confounding-cause-4",
+  "bst-confounding-cause-8",
+  "bst-confounding-cause-11",
+  "bst-confounding-cause-13",
+  "bst-confounding-cause-14",
+  "bst-confounding-cause-16"
+ ],
+ "summary": "A confounder is linked to the explanatory variable and affects the response, so its effect passes for the effect you study. Comparing within groups that share the confounder removes it, if you know it and measured it. Check for reverse causation by asking what came first. Consistent results, a dose-response pattern, right timing and experiments all strengthen a claim about cause."
+}

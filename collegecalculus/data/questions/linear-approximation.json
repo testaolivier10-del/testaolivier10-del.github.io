@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "linear-approximation-s1": {
+   "kind": "visual",
+   "title": "Cube roots by hand",
+   "text": "The graph shows $f(x) = \\sqrt[3]{x}$ and its tangent line at the point $(8, 2)$.",
+   "invented": true,
+   "figure": "linear-approximation-cube-root"
+  },
+  "linear-approximation-s2": {
+   "kind": "quantitative",
+   "title": "A rising river",
+   "text": "A gauge reports the level of a river and how fast it is rising. No other readings are available.",
+   "invented": true,
+   "table": {
+    "caption": "A rising river (invented data for practice)",
+    "cols": [
+     "Time",
+     "Level (m)",
+     "Rate (m per hour)"
+    ],
+    "rows": [
+     [
+      "6:00",
+      "2.40",
+      "0.20"
+     ],
+     [
+      "9:00",
+      "2.85",
+      "0.10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-linear-approximation-1",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the linearization $L(x)$ of $f$ at $a = 8$.",
+   "stimulus": "linear-approximation-s1",
+   "why": {
+    "correct": "$f'(x) = \\frac{1}{3}x^{-2/3}$ and $f'(8) = \\frac{1}{3} \\cdot \\frac{1}{4} = \\frac{1}{12}$. So $L(x) = 2 + \\frac{1}{12}(x - 8)$."
+   },
+   "expr": {
+    "answer": "2+(x-8)/12",
+    "lhs": "L(x) =",
+    "domain": [
+     1,
+     20
+    ],
+    "mistakes": [
+     {
+      "expr": "2+x/12",
+      "why": "The step is $x - 8$, not $x$. At $x = 8$ the line has to give 2."
+     },
+     {
+      "expr": "2+(x-8)/3*x^(-2/3)",
+      "why": "Put 8 into the derivative. A line has one fixed slope."
+     },
+     {
+      "expr": "2+(x-8)/6",
+      "why": "$8^{-2/3} = \\frac{1}{4}$, not $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-2",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use it to estimate $\\sqrt[3]{8.3}$. Give three decimals.",
+   "stimulus": "linear-approximation-s1",
+   "why": {
+    "correct": "$2 + \\frac{0.3}{12} = 2.025$. A calculator gives 2.0247, so the estimate is off by less than 0.001."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "You used a slope near 0.3. Multiply the step 0.3 by one twelfth."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          8.3,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "The step is $8.3 - 8 = 0.3$, not 8.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-3",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The estimate is a bit too large. Would it also be too large at $x = 7.5$?",
+   "stimulus": "linear-approximation-s1",
+   "options": [
+    "No, because 7.5 is on the other side of 8",
+    "No, because the step from 8 is negative now",
+    "Yes, the line is above the curve there too",
+    "It depends on how many decimals you use"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the heights of the line and the curve at the input that you want.",
+    "options": [
+     "Look at the picture: the line is above the curve on both sides.",
+     "The sign of the step moves you along the line. It does not put the line below the curve.",
+     "Right: this curve bends down, away from its tangent line, on both sides.",
+     "Rounding does not decide where the line lies."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-4",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which input would this linearization give the worst estimate?",
+   "stimulus": "linear-approximation-s1",
+   "options": [
+    "$x = 9$",
+    "$x = 27$",
+    "$x = 7.9$",
+    "$x = 8.5$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The farther you walk along the tangent line, the more the curve has bent away from it.",
+    "options": [
+     "The step is 1. The error is about 0.003.",
+     "Right: it gives about 3.58, but $\\sqrt[3]{27} = 3$.",
+     "The step is $-0.1$. The estimate is excellent.",
+     "The step is 0.5. The estimate is very good."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-5",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the level at 7:00 from the 6:00 report, in meters.",
+   "stimulus": "linear-approximation-s2",
+   "why": {
+    "correct": "$2.40 + 0.20 \\cdot 1 = 2.60$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.4,
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2.55,
+      "why": "That uses the average rate between the two reports. Use the rate at 6:00."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the rate from 9:00. The nearest report is the one at 6:00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-6",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the level at 8:30, in meters. Use the report that is closer in time. Give two decimals.",
+   "stimulus": "linear-approximation-s2",
+   "why": {
+    "correct": "From 9:00 the step is $-0.5$ hour: $2.85 + 0.10 \\cdot (-0.5) = 2.80$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.85,
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        -0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 2.9,
+      "why": "The step goes back in time, so it is negative."
+     },
+     {
+      "value": 3.35,
+      "why": "The rate is per hour, and the step is half an hour backward. Multiply the two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-7",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bridge has to be closed at 3.00 m. By the 9:00 report, how many hours after 9:00 would that be?",
+   "stimulus": "linear-approximation-s2",
+   "why": {
+    "correct": "$2.85 + 0.10t = 3.00$ gives $t = 1.5$ hours, so at about 10:30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        2.85
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That uses the rate from 6:00. The newer report says 0.10 m per hour."
+     },
+     {
+      "value": 0.15,
+      "why": "That is how many meters are left. Divide by the rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-8",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone uses the 9:00 report to \"estimate\" the level at 6:00 and gets 2.55 m instead of 2.40 m. What does this show?",
+   "stimulus": "linear-approximation-s2",
+   "options": [
+    "One of the two reports has to be wrong",
+    "The river fell between 6:00 and 9:00",
+    "A linear approximation does not work backward in time",
+    "The rate changed too much in three hours"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A tangent line knows one rate. It is trustworthy as long as the rate hardly changes.",
+    "options": [
+     "Both can be right. The rate was not constant in between.",
+     "It rose by 45 cm.",
+     "It can: the step is then negative.",
+     "Right: it fell from 0.20 to 0.10 m per hour, so one straight line does not fit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-9",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which formula is the linearization of $f$ at $a$?",
+   "options": [
+    "$f(a) + f'(a)(x - a)$",
+    "$f(a) + f'(x)(x - a)$",
+    "$f'(a) + f(a)(x - a)$",
+    "$f(x) + f'(a)(x - a)$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the equation of the tangent line at $a$, solved for the height.",
+    "options": [
+     "Right: start at the known height and add slope times step.",
+     "The slope has to be a fixed number, taken at $a$.",
+     "Height and slope have changed places.",
+     "If you knew $f(x)$, you would not need an estimate."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-10",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the linearization of $f(x) = \\frac{1}{\\sqrt{1 + x}}$ at $a = 0$.",
+   "why": {
+    "correct": "$f'(x) = -\\frac{1}{2}(1 + x)^{-3/2}$, so $f(0) = 1$ and $f'(0) = -\\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1-x/2",
+    "lhs": "L(x) =",
+    "mistakes": [
+     {
+      "expr": "1+x/2",
+      "why": "The exponent is $-\\frac{1}{2}$, so the slope at 0 is negative."
+     },
+     {
+      "expr": "1-2x",
+      "why": "The slope is the exponent, $-\\frac{1}{2}$."
+     },
+     {
+      "expr": "-x/2",
+      "why": "Add the height $f(0) = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-11",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate $\\sqrt{49.7}$ with a tangent line at a nearby square. Give two decimals.",
+   "why": {
+    "correct": "$a = 49$, $f(49) = 7$ and $f'(49) = \\frac{1}{2 \\cdot 7} = \\frac{1}{14}$. So $7 + \\frac{0.7}{14} = 7.05$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      {
+       "fn": "div",
+       "args": [
+        0.7,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 7.1,
+      "why": "The derivative of $\\sqrt{x}$ is $\\frac{1}{2\\sqrt{x}}$. The 2 is missing."
+     },
+     {
+      "value": 7.35,
+      "why": "The slope at 49 is $\\frac{1}{14}$, not $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-12",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $1.02^8$ with the linearization of $(1 + x)^8$ at 0.",
+   "why": {
+    "correct": "$(1 + x)^k \\approx 1 + kx$, so $1 + 8 \\cdot 0.02 = 1.16$. The true value is about 1.1717."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1.1716594,
+      "why": "That is the value from a calculator. The question asks for the estimate from the tangent line."
+     },
+     {
+      "value": 8.16,
+      "why": "The height at $x = 0$ is $1^8 = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-13",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The point $(1, 2)$ lies on the curve $x^3 + y^3 = 3xy + 3$, and the slope there is $\\frac{1}{3}$. Estimate the $y$-value of the nearby point of the curve with $x = 1.06$.",
+   "why": {
+    "correct": "$2 + \\frac{1}{3} \\cdot 0.06 = 2.02$. You never need to solve the equation for $y$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        0.06,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 2.18,
+      "why": "The step is multiplied by $\\frac{1}{3}$, not divided by it."
+     },
+     {
+      "value": 2.06,
+      "why": "That would be a slope of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-14",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the small-angle approximation to estimate $\\sin 3°$. Give four decimals.",
+   "why": {
+    "correct": "First radians: $3° = \\frac{3\\pi}{180} \\approx 0.0524$. Then $\\sin x \\approx x$, so the estimate is 0.0524."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        3.141592653589793,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "$\\sin x \\approx x$ holds for radians. Convert the 3 degrees first."
+     },
+     {
+      "value": 0.9986,
+      "why": "That is the cosine of 3 degrees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-15",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You halve the step $x - a$. For a smooth curve, what usually happens to the error of the linear approximation?",
+   "options": [
+    "It drops to about half",
+    "It drops to about a quarter",
+    "It stays about the same",
+    "It drops to 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gap grows roughly like the square of the step. That is why small steps work so well.",
+    "options": [
+     "The <i>change</i> in height drops to half. The error shrinks faster.",
+     "Right. Try $x^2$ at 1: $L(1 + h) = 1 + 2h$, and the error is $h^2$.",
+     "Then the tangent line would not hug the curve.",
+     "Unless the graph is a line, a gap remains."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-16",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which estimates come from a tangent line at $x = 0$, for small $x$? Select all that apply.",
+   "options": [
+    "$\\cos x \\approx x$",
+    "$e^x \\approx 1 + x$",
+    "$\\ln(1 + x) \\approx x$",
+    "$\\sqrt{1 + x} \\approx 1 + 2x$",
+    "$\\tan x \\approx 1 + x$"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Check two numbers each time: $f(0)$ and $f'(0)$.",
+    "options": [
+     "The height at 0 is 1 and the slope is 0. The line is $y = 1$.",
+     "Right: height 1, slope 1.",
+     "Right: height 0, slope 1.",
+     "The slope at 0 is $\\frac{1}{2}$, not 2.",
+     "The slope is $\\sec^2 0 = 1$, but the height at 0 is 0. The line is $y = x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-approximation-17",
+   "unit": "derivative-applications",
+   "topic": "linear-approximation",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "See where the formula comes from.",
+   "why": {
+    "correct": "The definition of the derivative says that the first line gets as accurate as you like when $x$ is close enough to $a$."
+   },
+   "specific": {
+    "frame": "For $x$ near $a$ the slope of the secant line is close to the slope of the tangent line: {a}. Multiply by the step: {b}. Add the known height: {c}.",
+    "slots": {
+     "a": {
+      "label": "Slopes",
+      "options": [
+       "$\\frac{f(x) - f(a)}{x - a} \\approx f'(a)$",
+       "$\\frac{f(x)}{x} \\approx f'(a)$",
+       "$\\frac{f(x) - f(a)}{x - a} \\approx f'(x) - f'(a)$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A slope compares changes: change in height over change in $x$.",
+       "2": "The limit of the secant slopes is $f'(a)$ alone."
+      }
+     },
+     "b": {
+      "label": "The change",
+      "options": [
+       "$f(x) - f(a) \\approx f'(a)(x - a)$",
+       "$f(x) \\approx f'(a)(x - a)$",
+       "$f(x) - f(a) \\approx \\frac{f'(a)}{x - a}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The left side is still the change in height, not the height.",
+       "2": "You have to multiply by the step, not divide."
+      }
+     },
+     "c": {
+      "label": "The height",
+      "options": [
+       "$f(x) \\approx f(a) + f'(a)(x - a)$",
+       "$f(x) \\approx f'(a) + f(a)(x - a)$",
+       "$f(x) \\approx f(a) - f'(a)(x - a)$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Height and slope have changed places.",
+       "2": "Move $f(a)$ to the right side. The other term keeps its sign."
+      }
+     }
+    },
+    "model": "$\\frac{f(x) - f(a)}{x - a} \\approx f'(a)$ gives $f(x) \\approx f(a) + f'(a)(x - a)$."
+   }
+  }
+ ]
+}

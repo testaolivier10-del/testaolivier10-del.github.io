@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "transcription-factors-s1": {
+   "kind": "quantitative",
+   "title": "Cutting a transcription factor into parts",
+   "text": "Factor Q turns on a target gene in liver cells. Researchers put pieces of Q into cells that lack it. They checked whether each protein holds the Q site in DNA and measured the target mRNA. Factor R is a different protein with its own DNA site.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces of factor Q and target mRNA (relative units) (invented data for practice)",
+    "cols": [
+     "Protein added",
+     "Holds the Q site?",
+     "Target mRNA"
+    ],
+    "rows": [
+     [
+      "None",
+      "No",
+      "1"
+     ],
+     [
+      "Whole Q",
+      "Yes",
+      "40"
+     ],
+     [
+      "DNA-binding domain of Q",
+      "Yes",
+      "1"
+     ],
+     [
+      "Activation domain of Q",
+      "No",
+      "1"
+     ],
+     [
+      "DNA-binding domain of Q joined to the activation domain of R",
+      "Yes",
+      "36"
+     ]
+    ]
+   }
+  },
+  "transcription-factors-s2": {
+   "kind": "quantitative",
+   "title": "Moving an enhancer",
+   "text": "A 300 bp piece of DNA was suspected of being an enhancer. Researchers placed it in different positions next to a test gene, put the DNA into two cell types, and measured mRNA from the test gene.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA from the test gene (relative units) (invented data for practice)",
+    "cols": [
+     "DNA tested",
+     "Liver cells",
+     "Skin cells"
+    ],
+    "rows": [
+     [
+      "Promoter alone",
+      "2",
+      "2"
+     ],
+     [
+      "Piece just before the promoter",
+      "64",
+      "2"
+     ],
+     [
+      "Same piece, flipped",
+      "60",
+      "2"
+     ],
+     [
+      "Piece 4,000 bp after the gene",
+      "58",
+      "3"
+     ],
+     [
+      "Piece before the promoter, with its Q site changed",
+      "6",
+      "2"
+     ],
+     [
+      "Piece alone, with no promoter",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "transcription-factors-s3": {
+   "kind": "quantitative",
+   "title": "Which cells turn the gene on?",
+   "text": "A gene has sites for three factors in one enhancer. The table lists which factors four cell types contain and how much mRNA they make.",
+   "invented": true,
+   "table": {
+    "caption": "Factors and mRNA in four cell types (relative units; no factor gives 1) (invented data for practice)",
+    "cols": [
+     "Cell type",
+     "Factors present",
+     "mRNA"
+    ],
+    "rows": [
+     [
+      "1",
+      "F1",
+      "3"
+     ],
+     [
+      "2",
+      "F2",
+      "5"
+     ],
+     [
+      "3",
+      "F1 and F2",
+      "90"
+     ],
+     [
+      "4",
+      "F1, F2 and F3",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-transcription-factors-1",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does an enhancer differ from a promoter?",
+   "options": [
+    "It can work from far away and when flipped",
+    "It is made of protein, and a promoter is made of DNA",
+    "It is where RNA polymerase II starts copying the gene",
+    "It is copied into the mRNA, and a promoter is not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Enhancers hold regulatory transcription factors. Promoters hold the general factors and RNA polymerase II.",
+    "options": [
+     "Right: a promoter works at the start of its gene and in one direction.",
+     "Both are DNA. The proteins bind to them.",
+     "That is the promoter.",
+     "An enhancer does not need to be part of the mRNA to do its work."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-2",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row for the DNA-binding domain alone show?",
+   "stimulus": "transcription-factors-s1",
+   "options": [
+    "Holding the DNA is enough to turn on the gene",
+    "This piece folds badly, so it does nothing",
+    "The activation domain is the part that holds DNA",
+    "Binding alone does not raise transcription"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two jobs, two parts. The control is that this piece still binds.",
+    "options": [
+     "The piece holds the site, and the mRNA level stays at 1.",
+     "It still holds the Q site, so it must be folded well enough for that.",
+     "The table shows the reverse. The activation domain alone does not hold the site.",
+     "Right: the protein is in place, but the part that recruits help is missing."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-3",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the joined protein, part Q and part R, show?",
+   "stimulus": "transcription-factors-s1",
+   "options": [
+    "Factor R normally turns on the target of Q",
+    "The parts work as separate modules",
+    "The two factors have the same DNA site",
+    "The joined protein makes RNA polymerase itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The DNA-binding domain says where. The activation domain says what to do there. This is why you can mix them.",
+    "options": [
+     "R has its own site. It acts here because it was attached to the binding part of Q.",
+     "Right: an activation domain from another protein works when something else holds it at the right place.",
+     "R binds a different site. The Q part does the binding here.",
+     "It recruits the machinery. It does not make it."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-4",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells that contain normal Q receive a large excess of the DNA-binding domain alone. What should happen to the target mRNA?",
+   "stimulus": "transcription-factors-s1",
+   "options": [
+    "It rises above 40, because more protein holds the site",
+    "It stays at 40, because normal Q is still made",
+    "It falls, because the piece takes up the sites",
+    "It falls, because the piece cuts the DNA at the site"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A piece that binds but does nothing competes with the whole factor. Some natural repressors of transcription work this way.",
+    "options": [
+     "The extra protein holds the site but recruits nothing.",
+     "Normal Q is there, but most of the sites are taken.",
+     "Right: a silent protein sits where Q should be.",
+     "A DNA-binding domain holds DNA. It does not cut it."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-5",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the activity of whole Q does the joined protein reach? Take away the background of 1 from both.",
+   "stimulus": "transcription-factors-s1",
+   "why": {
+    "correct": "$\\frac{36 - 1}{40 - 1} = \\frac{35}{39} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        40
+       ]
+      },
+      "why": "That is a fraction that still holds the background. Subtract 1 from each value, then give a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-6",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rows show that the piece is an enhancer and not part of a promoter?",
+   "stimulus": "transcription-factors-s2",
+   "options": [
+    "The promoter alone and the changed Q site",
+    "The flipped piece and the distant piece",
+    "Skin cells with and without the piece",
+    "The piece just before the promoter, in both cell types"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Working from a distance and in either orientation is the test of an enhancer.",
+    "options": [
+     "These show that the piece and its Q site matter, but not that its position is free.",
+     "Right: it works in both directions and from 4,000 bp away on the other side.",
+     "These show that the effect depends on the cell type.",
+     "A promoter part could also work in that place."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-7",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the piece do nothing in skin cells?",
+   "stimulus": "transcription-factors-s2",
+   "options": [
+    "Skin cells threw the test DNA away",
+    "Skin cells lack the DNA sequence of the piece",
+    "Skin cells likely lack a factor that binds it",
+    "Skin cells have no RNA polymerase II"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "All your cells have nearly the same enhancers. They differ in the factors that can use them.",
+    "options": [
+     "The promoter alone gives 2 in both cell types, so the DNA is there and is copied.",
+     "The researchers added it. The sequence is present in both.",
+     "Right: the DNA is the same in each test. What differs is the set of proteins in the cell.",
+     "Then nothing would be copied, and the cells could not live."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-8",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the rise caused by the piece in liver cells is lost when the Q site is changed?",
+   "stimulus": "transcription-factors-s2",
+   "why": {
+    "correct": "The piece raises mRNA from 2 to 64, a rise of 62. With the site changed, the level falls from 64 to 6, a loss of 58. $\\frac{58}{62} = 94\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        58,
+        64
+       ]
+      },
+      "why": "Divide by the rise that the piece caused, 64 − 2, not by the whole level."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        64
+       ]
+      },
+      "why": "That is the share that remains. The question asks for the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-9",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the use of the row \"piece alone, with no promoter\"?",
+   "stimulus": "transcription-factors-s2",
+   "options": [
+    "It shows that the piece cannot start transcription itself",
+    "It shows that the piece was put into the cells",
+    "It shows that liver cells and skin cells are alike",
+    "It shows that the gene needs no enhancer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without this control, someone could say that the piece is simply a strong promoter.",
+    "options": [
+     "Right: an enhancer raises what a promoter starts. With no promoter there is nothing to raise.",
+     "A reading of 0 does not tell you whether the DNA got in.",
+     "They differ strongly in the rows with a promoter.",
+     "The gene needs one for a high level, as the first two rows show."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-10",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If F1 and F2 each simply added their own effect to the base level of 1, what mRNA level would cell type 3 have?",
+   "stimulus": "transcription-factors-s3",
+   "why": {
+    "correct": "F1 adds 2 and F2 adds 4: 1 + 2 + 4 = 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That adds 3 and 5 and counts the base level twice. Add the two rises to a single base level."
+     },
+     {
+      "value": 15,
+      "why": "That multiplies 3 by 5. The question asks for simple adding."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-11",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The real level in cell type 3 is 90. What does that suggest about F1 and F2?",
+   "stimulus": "transcription-factors-s3",
+   "options": [
+    "They compete for the same binding site",
+    "One of them does nearly the whole job",
+    "They cancel each other out",
+    "They help each other"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The effect is much larger than the sum. This makes a gene act like an AND switch: both factors, or almost nothing.",
+    "options": [
+     "Competition would give less than the sum, not far more.",
+     "Alone they reach 3 and 5.",
+     "The level is far above either one alone.",
+     "Right: for example, they may hold a coactivator together that neither holds well alone."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-12",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is F3 most likely to be?",
+   "stimulus": "transcription-factors-s3",
+   "options": [
+    "An activator that works together with F1",
+    "A factor that lowers transcription",
+    "A general factor needed at most promoters",
+    "An enzyme that copies the gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare rows that differ in one thing. Here that is 3 and 4.",
+    "options": [
+     "Adding it lowered the level from 90 to 4.",
+     "Right: it is the one difference between cell types 3 and 4, and the mRNA falls.",
+     "Cell type 3 has no F3 and makes the most mRNA.",
+     "More copying would raise the level."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-13",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A transcription factor recognizes one exact 8 bp sequence. If the four bases were equally common and in random order, how many times would you expect the sequence in 3.2 × 10<sup>9</sup> bp, reading one strand? Write the setup, then give the number. You may type 3.2e9.",
+   "why": {
+    "correct": "Each position matches 1 time in 4, so the sequence turns up once in $4^8 = 65,536$ bp. That gives $\\frac{3.2 \\times 10^9}{65536} = 49,000$ times."
+   },
+   "setup": {
+    "answer": "3.2e9 / 4^8",
+    "mistakes": [
+     {
+      "expr": "3.2e9 / 8^4",
+      "why": "The base of the power is the number of choices, 4. The exponent is the length, 8."
+     },
+     {
+      "expr": "3.2e9 / (4 * 8)",
+      "why": "The chances multiply, position by position: 4 × 4 × 4, eight times over."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3200000000.0,
+       {
+        "fn": "pow",
+        "args": [
+         4,
+         8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "cel-transcription-factors-14",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A factor with about 49,000 possible sites in the genome sits on just 3,000 of them in liver cells. What best explains this?",
+   "options": [
+    "Most of the sites have a sequence it does not recognize",
+    "The factor binds one site and then leaves the nucleus",
+    "Most sites are packed in closed chromatin",
+    "Liver cells have lost the other 46,000 sites"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A short sequence is not enough to find the right genes. Open chromatin and partner factors narrow it down.",
+    "options": [
+     "The 49,000 were counted because they match its sequence.",
+     "It would still be found at more than a few sites across many cells.",
+     "Right: a site has to be reachable. Other factors nearby also help it stay on.",
+     "Liver cells keep the whole genome."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-15",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would you expect a coactivator to do? Select all that apply.",
+   "options": [
+    "Recognize a specific 8 bp DNA sequence",
+    "Add acetyl groups to histones near a promoter",
+    "Replace RNA polymerase II as the copying enzyme",
+    "Link a bound factor to the general machinery at the promoter"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Coactivators arrive by holding on to an activation domain.",
+    "options": [
+     "Not right: that is the job of a regulatory transcription factor.",
+     "Right: some coactivators loosen chromatin this way.",
+     "Not right: it helps the polymerase and does not replace it.",
+     "Right: the Mediator complex does this."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-16",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has unusually short limbs. The coding sequence of a limb gene is normal, but its mRNA is missing from the growing limb. It is present in the brain. Which change could explain all of this? Select all that apply.",
+   "options": [
+    "A deletion of the promoter of the gene",
+    "A deletion of an enhancer used in the limb",
+    "A stop codon early in the coding sequence",
+    "Loss of a general transcription factor"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Genes often have separate enhancers for separate tissues. Losing one of them affects a single place.",
+    "options": [
+     "Not right: the brain needs the promoter as well, and it makes the mRNA.",
+     "Right: one tissue loses the gene, and the others keep it.",
+     "Not right: the coding sequence is normal.",
+     "Not right: nearly every gene in every tissue would suffer."
+    ]
+   }
+  },
+  {
+   "id": "cel-transcription-factors-17",
+   "unit": "controlling-genes",
+   "topic": "transcription-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A steroid hormone enters a cell and binds its receptor. The receptor moves into the nucleus and binds certain enhancers. In which case would the hormone do nothing to a gene?",
+   "options": [
+    "The enhancer of the gene lies far from its promoter",
+    "The enhancer of the gene has no site for the receptor",
+    "The gene already has some mRNA",
+    "The gene is on a different chromosome from the receptor gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The hormone controls the factor. The DNA decides which genes listen.",
+    "options": [
+     "Enhancers work from a distance.",
+     "Right: the receptor is a regulatory transcription factor, and it needs its sequence.",
+     "The hormone could still raise or lower the level.",
+     "The receptor is a protein, so it can reach genes on any chromosome."
+    ]
+   }
+  }
+ ]
+}

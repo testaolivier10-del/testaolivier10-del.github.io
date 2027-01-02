@@ -1,0 +1,60 @@
+<p>Dune grass seems to stay short where the wind is strong. You want to test this, and the program offers a long menu of tests. Which one? That depends less on the grass than on how you set up the study.</p>
+
+<h2>Three questions</h2>
+<ol>
+<li><b>What is the outcome?</b> A number (height), an ordered rating (poor, fair, good), a category (flowered or not), or the time until something happens?</li>
+<li><b>What are you comparing?</b> One group with a fixed value, two groups, three or more, or does the explanatory variable run along a scale?</li>
+<li><b>Are the values linked?</b> Two values are linked if they share a person, a plant, a litter or a place.</li>
+</ol>
+<figure id="fig-shapes" data-fig="choosing-four-data-shapes"><figcaption>Does wind stunt dune grass? Four studies of the same question. In the pictures, higher means taller grass (invented data).</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: one question, four tests.</b> Name a test for each study of the grass.</p>
+<p><b>1. Heights in 25 calm plots and 25 windy ones.</b> Numerical outcome, two groups, not linked: a two-sample t-test, best in Welch's version.</p>
+<p><b>2. Heights in front of and behind each of 20 fences.</b> The two heights at one fence are linked: a paired t-test on 20 differences.</p>
+<p><b>3. Height and measured wind speed at 50 plots.</b> The explanatory variable is a number: linear regression.</p>
+<p><b>4. Flowered or not, in 40 calm and 40 windy plots.</b> Counts in a two-by-two table: a chi-square test, or a z-test for two proportions.</p>
+<p>Each of them is right for its own data and wrong for the other three.</p>
+</div>
+
+<h2>The chart</h2>
+<p>A <b>test selection chart</b> puts the answers together. All of these methods have had their own topic.</p>
+<table class="compare">
+<thead><tr><th>You compare</th><th>Numerical outcome</th><th>Ordinal, or skewed with small n</th><th>Yes or no outcome</th></tr></thead>
+<tbody>
+<tr><th>One group with a value</th><td>one-sample t</td><td>sign or signed-rank test</td><td>binomial test, z-test for a proportion</td></tr>
+<tr><th>Two independent groups</th><td>two-sample t (Welch or pooled)</td><td>Mann-Whitney</td><td>chi-square, two-proportion z, Fisher</td></tr>
+<tr><th>Two linked values</th><td>paired t</td><td>signed-rank test</td><td>McNemar</td></tr>
+<tr><th>Three or more independent groups</th><td>one-way ANOVA</td><td>Kruskal-Wallis</td><td>chi-square</td></tr>
+<tr><th>Three or more linked values</th><td>repeated measures or block ANOVA</td><td>Friedman</td><td>Cochran's Q (not in this course)</td></tr>
+<tr><th>A numerical explanatory variable</th><td>correlation, linear regression</td><td>Spearman</td><td>logistic regression</td></tr>
+<tr><th>Several explanatory variables</th><td>multiple regression, ANCOVA, two-way ANOVA</td><td>(special methods)</td><td>logistic regression</td></tr>
+</tbody>
+</table>
+<p>Two outcomes have a home of their own. A <b>time to an event</b>, with some people who have not had it yet, needs Kaplan-Meier curves, the log-rank test or Cox regression. <b>Counts compared with a theory</b>, such as a 3 : 1 ratio, need the goodness-of-fit test.</p>
+
+<h2>What counts as one?</h2>
+<p>The <b>unit of analysis</b> is the thing that counts as one. It is usually the thing that was sampled or got the treatment on its own. If you measure 10 blades of grass in each of 50 plots, you have 500 heights and 50 units. Either take the mean of each plot first, or use a model with a random effect for the plot.</p>
+<div class="worked">
+<p><b>Worked problem: from a messy description to a test.</b> A clinic tries three exercise programs for stiff knees. 54 patients are assigned at random, 18 to each program. After six weeks a therapist measures how far each knee bends, twice, in degrees. Plan the analysis.</p>
+<p><b>1. Outcome.</b> An angle, so numerical.</p>
+<p><b>2. Comparison.</b> Three groups of different patients: one-way ANOVA.</p>
+<p><b>3. Units.</b> The two readings of a knee are linked. Average them. There are 54 units, so the F-test has 2 and 51 degrees of freedom.</p>
+<p><b>4. Conditions.</b> Look at the residuals and the three spreads. Backup: Welch's ANOVA if the spreads differ, Kruskal-Wallis if there is strong skew.</p>
+<p><b>5. Afterward.</b> If F is significant, Tukey's method shows which programs differ, with intervals for the differences.</p>
+</div>
+
+<h2>Write it down first</h2>
+<p>A <b>statistical analysis plan</b> puts those five steps on paper before the data are seen. It names one main outcome, the test, α, and what will happen if a condition fails or values are missing. With a plan, nobody can say that you tried tests until one worked. With no plan, you may not notice that you did.</p>
+
+<h2>When two answers are right</h2>
+<p>Often more than one test is fine. Your class may teach the pooled t-test, and another one Welch's. For a two-by-two table, the two-proportion z-test and the chi-square test without a correction give the same two-sided p-value, since $z^2 = \chi^2$. Tests that answer the same question usually agree. If they do not, look at the data: an outlier or a tiny sample is often the reason.</p>
+<p>And a test is not always what you need. "How much taller?" asks for a confidence interval. "What height do we expect at 6 m/s?" asks for a regression line and a prediction interval.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting values, not units.</b> Three readings of one sample are one unit.</li>
+<li><b>Missing a pair.</b> "Before and after", "left and right" and "littermates" are the signals.</li>
+<li><b>Cutting a number into two classes.</b> "Old" and "young" hold less than the age.</li>
+<li><b>Running many t-tests</b> where one ANOVA asks the question.</li>
+<li><b>Using a t-test on waiting times</b> when some are not finished.</li>
+</ul>

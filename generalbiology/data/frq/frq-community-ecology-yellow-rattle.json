@@ -1,0 +1,195 @@
+{
+ "id": "frq-community-ecology-yellow-rattle",
+ "type": "problem",
+ "points": 10,
+ "title": "A thief that makes a meadow richer",
+ "units": [
+  "community-ecology"
+ ],
+ "topics": [
+  "competition-niche",
+  "mutualism-parasitism",
+  "food-webs-keystone-species",
+  "succession-island-biogeography"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A meadow with and without yellow rattle",
+  "text": "Yellow rattle is a small annual plant. Its roots grow into the roots of grasses and take water and minerals from them. A farmer sows it in 10 plots of a meadow and leaves 10 others without it. All plots are mown once a year. After five years the farmer measures the share of the ground that each of the other four species covers. Yellow rattle itself makes up 4% of the plant mass where it was sown.",
+  "table": {
+   "caption": "Share of the four species after five years (invented data for practice)",
+   "cols": [
+    "Species",
+    "Without yellow rattle (%)",
+    "With yellow rattle (%)"
+   ],
+   "rows": [
+    [
+     "tall grass",
+     "85",
+     "40"
+    ],
+    [
+     "clover",
+     "5",
+     "20"
+    ],
+    [
+     "oxeye daisy",
+     "5",
+     "20"
+    ],
+    [
+     "knapweed",
+     "5",
+     "20"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the interaction between yellow rattle and the grass, and give its signs. Explain each sign with the text.",
+   "rubric": [
+    {
+     "point": "Parasitism, +/−.",
+     "accept": [
+      "parasite and host",
+      "yellow rattle is a parasite of the grass"
+     ]
+    },
+    {
+     "point": "The rattle gains water and minerals, and the grass loses them.",
+     "accept": [
+      "one takes from the roots of the other"
+     ]
+    }
+   ],
+   "sample": "This is parasitism, +/−. Yellow rattle gains water and minerals through the roots of the grass (+). The grass loses them and grows less (−)."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Calculate the Shannon index <i>H</i> = −Σ <i>p</i> ln <i>p</i> for the plots with yellow rattle. The value for the plots without it is 0.59. Is the difference due to richness or to evenness?",
+   "rubric": [
+    {
+     "point": "Uses the shares 0.40, 0.20, 0.20 and 0.20 in the formula.",
+     "accept": [
+      "0.4 ln 0.4 + 3 × 0.2 ln 0.2"
+     ]
+    },
+    {
+     "point": "H = 1.33.",
+     "accept": [
+      "1.3"
+     ]
+    },
+    {
+     "point": "Evenness: both kinds of plots have the same four species.",
+     "accept": [
+      "the richness is 4 in both",
+      "the shares are more alike"
+     ]
+    }
+   ],
+   "sample": "$H = -(0.40 \\ln 0.40 + 3 \\times 0.20 \\ln 0.20) = 0.367 + 0.966 = 1.33$. Of the four species that were measured, all four grow in both kinds of plots, so the richness is the same. The shares are more alike with yellow rattle, so the difference is due to evenness.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "shannon",
+      "args": [
+       [
+        40,
+        20,
+        20,
+        20
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "shannon",
+          "args": [
+           [
+            40,
+            20,
+            20,
+            20
+           ]
+          ]
+         },
+         2.302585
+        ]
+       },
+       "why": "You used log base 10. Here ln is the natural log."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Explain how a plant that harms the grass can help clover, daisy and knapweed. Then say why ecologists may call yellow rattle a keystone species.",
+   "rubric": [
+    {
+     "point": "Without it, the tall grass is the best competitor and takes most of the light or space.",
+     "accept": [
+      "competitive exclusion is under way",
+      "the grass shades the others"
+     ]
+    },
+    {
+     "point": "Weakening the grass leaves light, space or minerals to the weaker competitors.",
+     "accept": [
+      "it lowers competition",
+      "more resources are left for the others"
+     ]
+    },
+    {
+     "point": "Its effect is large although it is only 4% of the mass.",
+     "accept": [
+      "large effect for its small mass"
+     ]
+    }
+   ],
+   "sample": "The tall grass is the best competitor. Without yellow rattle it covers 85% of the ground and takes most of the light. Yellow rattle weakens the grass, so more light and space are left for clover, daisy and knapweed. It is only 4% of the plant mass, but it changes the whole community, and that is what makes a keystone species."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The farmer stops mowing for 30 years. Predict how the community changes. Name this kind of change and say how you know which kind it is.",
+   "rubric": [
+    {
+     "point": "Shrubs and then trees grow up and shade out the meadow plants.",
+     "accept": [
+      "it turns into bushes and forest",
+      "taller, slower plants take over"
+     ]
+    },
+    {
+     "point": "Secondary succession, because the soil is still there.",
+     "accept": [
+      "soil, seeds and roots are left"
+     ]
+    }
+   ],
+   "sample": "Without mowing, shrubs and later trees grow up and shade the meadow plants, which become rare. This is secondary succession, because the soil and many seeds and roots are already there."
+  }
+ ]
+}

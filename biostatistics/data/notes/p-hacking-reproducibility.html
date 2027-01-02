@@ -1,0 +1,59 @@
+<p>A student measures the sleep of 60 people who drink cherry juice or water. The hours of sleep do not differ. But the time to fall asleep? No. The number of times awake? No. In people over 30? No. In women over 30? p = 0.04! The poster says: "Cherry juice helps women over 30 sleep." What is wrong here, if each number is correct?</p>
+
+<h2>Too many paths</h2>
+<p>A p-value answers this question: how often would <i>this analysis</i> give a result so extreme, if there were no effect? It assumes one analysis, chosen in advance. If you would have reported any of ten results, the right question is how often <i>at least one of ten</i> would come out. From Multiple testing you know that this is far more often than 5%.</p>
+<p><b>p-hacking</b> means trying different analyses until one is significant, and then reporting that one as if it had been the plan. It has many forms:</p>
+<table class="compare">
+<thead><tr><th>What people do</th><th>Why it misleads</th></tr></thead>
+<tbody>
+<tr><th>Measure many outcomes, report one</th><td>Each outcome is a new chance for a false alarm. Leaving the others out is <b>selective reporting</b>.</td></tr>
+<tr><th>Look at p, add units, look again</th><td>This is <b>optional stopping</b>. With four looks, about 12% false alarms, not 5%.</td></tr>
+<tr><th>Remove "outliers" after seeing p</th><td>The ones removed tend to be those that hurt.</td></tr>
+<tr><th>Split into subgroups</th><td>Some group will look special by chance.</td></tr>
+<tr><th>Change the hypothesis to fit</th><td><b>HARKing</b>: hypothesizing after the results are known.</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: count the paths.</b> The student had 4 sleep outcomes, 2 ways to treat people who slept badly in the first night (keep them or not), and 3 groups (all, over 30, women over 30). Suppose that cherry juice does nothing. How many false alarms should we expect if all analyses are run?</p>
+<p><b>1. Number of analyses.</b> $4 \times 2 \times 3 = 24$.</p>
+<p><b>2. Expected false alarms.</b> $24 \times 0.05 = 1.2$.</p>
+<p><b>3. Read it.</b> Finding one p-value below 0.05 is just what "no effect" predicts. The 24 results are linked, so the chance of at least one is hard to work out, but the expected number is 1.2 all the same.</p>
+</div>
+<p>Most of this is not fraud. Each choice looks sensible when you make it. The trouble is that you make it after you have seen where it leads.</p>
+
+<h2>The drawer</h2>
+<p>Selection goes on after the study is finished. Significant results are written up and accepted more often. The others stay in a drawer. This is <b>publication bias</b>, and it does something odd to the size of effects.</p>
+<div class="worked">
+<p><b>Worked problem: the filter.</b> Ear drops shorten an earache by 2.0 days in truth. Many small clinics test them, and each study has a standard error of 1.5 days. What do the significant studies report?</p>
+<p><b>1. Cutoff.</b> A two-sided z-test at α = 0.05 needs an estimate of at least $1.96 \times 1.5 = 2.94$ days.</p>
+<p><b>2. Compare.</b> The true effect is 2.0. A clinic that happens to find exactly the truth has a result that is not significant.</p>
+<p><b>3. Read it.</b> Each significant study in favor of the drops claims 2.94 days or more, at least 47% too much. If just these are published, no amount of careful reading will reveal the 2.0.</p>
+</div>
+<figure id="fig-filter" data-fig="phacking-significance-filter"><figcaption>Each dot is one study. The studies were honest. The filter was not.</figcaption></figure>
+<p>That is why a first, small, exciting study is so often followed by smaller effects. In 2015 a large team published repeats of 100 studies from three psychology journals. 97% of the original studies had been significant. Of the repeats, 36% were. (Source: Open Science Collaboration, Science, 2015.) Not each of the others was a false alarm: a repeat can miss a real effect too.</p>
+
+<h2>Two kinds of check</h2>
+<ul>
+<li><b>Same data, same steps.</b> Can someone else get your numbers? This is what <b>reproducible research</b> asks for. It needs the raw data, a list of what the columns mean, and a script with each step.</li>
+<li><b>New data.</b> Does the finding hold when someone does the study again? That is a <b>replication study</b>.</li>
+</ul>
+<p>Some fields swap the two words, so check which one an author means. An analysis can be reproducible and still wrong: the same mistake gives the same number twice.</p>
+
+<h2>What helps</h2>
+<ul>
+<li><b>Preregistration.</b> Put the hypothesis, the sample size, the main outcome and the analysis plan in a public record with a date, before you collect data. For clinical trials, many medical journals have asked for this since 2005.</li>
+<li><b>Label the rest as exploratory.</b> You may still look around. Say that you did, and treat what you find as an idea for the next study.</li>
+<li><b>Report it all.</b> Name all outcomes, all exclusions and all groups, with estimates and intervals.</li>
+<li><b>Keep the raw data untouched.</b> Make changes in a script, not by hand in the table. Then each step can be seen and undone.</li>
+<li><b>Share data and code</b>, as far as the privacy of the people in the study allows.</li>
+<li><b>Plan enough units.</b> Studies with high power miss less and overstate less.</li>
+</ul>
+<p>As a reader, ask four questions. How many outcomes were measured? Was there a plan with a date? Is the p-value just under 0.05 in a small study? Has anyone repeated it?</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling exploring bad.</b> Looking around is how ideas start. Testing an idea on the data that gave it to you is the mistake.</li>
+<li><b>Thinking that a preregistered study must be right.</b> It can still have a poor design.</li>
+<li><b>Reading "failed to replicate" as "proved false".</b> Compare the two estimates and their intervals.</li>
+<li><b>Fixing it with a smaller α alone.</b> With enough paths, 0.01 can be reached too.</li>
+</ul>

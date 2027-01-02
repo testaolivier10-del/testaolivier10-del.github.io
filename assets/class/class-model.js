@@ -58,9 +58,25 @@
                  unitWord: 'Chapter', bank: 'ochem/assets/practice-bank-core.json' },
     anp:       { dir: 'anatomy-physiology', name: 'Anatomy & Physiology', cur: 'anatomy-physiology/assets/anp-curriculum.js', g: 'AnpCurriculum', ap: false, frq: false,
                  unitWord: 'Chapter' },
-    genetics:  { dir: 'genetics', name: 'Genetics', cur: 'genetics/assets/gen-curriculum.js', g: 'GenCurriculum', ap: false, unitWord: 'Chapter' }
+    genetics:  { dir: 'genetics', name: 'Genetics', cur: 'genetics/assets/gen-curriculum.js', g: 'GenCurriculum', ap: false, unitWord: 'Chapter' },
+    biochemistry: { dir: 'biochemistry', name: 'Biochemistry', cur: 'biochemistry/assets/bch-curriculum.js', g: 'BchCurriculum', ap: false, unitWord: 'Chapter' },
+    microbiology: { dir: 'microbiology', name: 'Microbiology', cur: 'microbiology/assets/mbi-curriculum.js', g: 'MbiCurriculum', ap: false, unitWord: 'Chapter' },
+    cellbiology: { dir: 'cellbiology', name: 'Cell and Molecular Biology', cur: 'cellbiology/assets/cel-curriculum.js', g: 'CelCurriculum', ap: false, unitWord: 'Chapter' },
+    generalchemistry: { dir: 'generalchemistry', name: 'General Chemistry', cur: 'generalchemistry/assets/gch-curriculum.js', g: 'GchCurriculum', ap: false, unitWord: 'Chapter' },
+    collegephysics: { dir: 'collegephysics', name: 'College Physics', cur: 'collegephysics/assets/cph-curriculum.js', g: 'CphCurriculum', ap: false, unitWord: 'Chapter' },
+    evolution: { dir: 'evolution', name: 'Evolution', cur: 'evolution/assets/evo-curriculum.js', g: 'EvoCurriculum', ap: false, unitWord: 'Chapter' },
+    generalbiology: { dir: 'generalbiology', name: 'General Biology', cur: 'generalbiology/assets/gbi-curriculum.js', g: 'GbiCurriculum', ap: false, unitWord: 'Chapter' },
+    biostatistics: { dir: 'biostatistics', name: 'Biostatistics', cur: 'biostatistics/assets/bst-curriculum.js', g: 'BstCurriculum', ap: false, unitWord: 'Chapter' },
+    humanphysiology: { dir: 'humanphysiology', name: 'Human Physiology', cur: 'humanphysiology/assets/hph-curriculum.js', g: 'HphCurriculum', ap: false, unitWord: 'Chapter' },
+    ecology: { dir: 'ecology', name: 'Ecology', cur: 'ecology/assets/eco-curriculum.js', g: 'EcoCurriculum', ap: false, unitWord: 'Chapter' },
+    immunology: { dir: 'immunology', name: 'Immunology', cur: 'immunology/assets/imm-curriculum.js', g: 'ImmCurriculum', ap: false, unitWord: 'Chapter' },
+    collegecalculus: { dir: 'collegecalculus', name: 'Calculus', cur: 'collegecalculus/assets/ccl-curriculum.js', g: 'CclCurriculum', ap: false, unitWord: 'Chapter' },
+    intropsychology: { dir: 'intropsychology', name: 'Introductory Psychology', cur: 'intropsychology/assets/ips-curriculum.js', g: 'IpsCurriculum', ap: false, unitWord: 'Chapter' },
+    sociology: { dir: 'sociology', name: 'Sociology', cur: 'sociology/assets/sgy-curriculum.js', g: 'SgyCurriculum', ap: false, unitWord: 'Chapter' },
+    developmentalpsychology: { dir: 'developmentalpsychology', name: 'Developmental Psychology', cur: 'developmentalpsychology/assets/dvp-curriculum.js', g: 'DvpCurriculum', ap: false, unitWord: 'Chapter' },
+    nutrition: { dir: 'nutrition', name: 'Nutrition', cur: 'nutrition/assets/ntr-curriculum.js', g: 'NtrCurriculum', ap: false, unitWord: 'Chapter' }
   };
-  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics'];
+  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology', 'collegecalculus', 'intropsychology', 'sociology', 'developmentalpsychology', 'nutrition'];
 
   function readJson(get, k){ try{ var v = JSON.parse(get(k) || 'null'); return v && typeof v === 'object' ? v : null; }catch(e){ return null; } }
   function isAp(course){ var C = COURSES[course]; return !!C && C.ap !== false; }

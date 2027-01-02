@@ -1,0 +1,72 @@
+{
+ "topic": "protein-sequencing",
+ "hook": "A mass spectrometer can weigh a protein so exactly that it notices when two cysteines have joined and lost two hydrogen atoms. From the same machine you can read the order of the amino acids.",
+ "prereq": [
+  {
+   "q": "Which end of a peptide has a free amino group?",
+   "options": [
+    "The end written on the left",
+    "The end written on the right",
+    "Both ends"
+   ],
+   "correct": 0,
+   "why": "Sequences are written from the amino end to the carboxyl end.",
+   "review": "peptide-bond"
+  },
+  {
+   "q": "Which side chains are positive at pH 7?",
+   "options": [
+    "Lysine and arginine",
+    "Aspartate and glutamate",
+    "Leucine and valine"
+   ],
+   "correct": 0,
+   "why": "Trypsin finds these two and cuts after them.",
+   "review": "amino-acid-side-chains"
+  }
+ ],
+ "figure": {
+  "figure": "protein-sequencing-overlap",
+  "caption": "Pieces from one enzyme bridge the cuts made by the other."
+ },
+ "chain": [
+  {
+   "cause": "Cut the protein with a protease that knows its site",
+   "effect": "you get short pieces with ends you can predict"
+  },
+  {
+   "cause": "Weigh the pieces, or read them from one end",
+   "effect": "you know what each piece is"
+  },
+  {
+   "cause": "Cut a second sample at other sites",
+   "effect": "the new pieces overlap the first ones"
+  },
+  {
+   "cause": "Line up the overlaps",
+   "effect": "the order of the whole chain appears"
+  }
+ ],
+ "ideas": [
+  "<b>Trypsin</b> cuts after K and R, but not before P.",
+  "<b>Edman degradation</b> reads from the amino end, one residue in each round, for about 50 rounds at best.",
+  "A mass spectrometer measures <i>m/z</i>. Mass = z × (<i>m/z</i> − 1.007).",
+  "Gaps between fragments of the same series are <b>residue masses</b>.",
+  "Leucine and isoleucine have the same mass, so mass alone does not tell them apart."
+ ],
+ "misconception": {
+  "wrong": "The peak at the largest <i>m/z</i> is the mass of the protein.",
+  "right": "Each peak is a mass divided by a charge. Work out the charge first, then the mass."
+ },
+ "check": [
+  "bch-protein-sequencing-1",
+  "bch-protein-sequencing-2",
+  "bch-protein-sequencing-5",
+  "bch-protein-sequencing-6",
+  "bch-protein-sequencing-9",
+  "bch-protein-sequencing-10",
+  "bch-protein-sequencing-14",
+  "bch-protein-sequencing-17"
+ ],
+ "summary": "Cut a chain with enzymes that have known sites, read or weigh the pieces, and use overlaps to order them. Mass spectrometry gives exact masses, shows added groups, and spells out short sequences from the gaps between fragments."
+}

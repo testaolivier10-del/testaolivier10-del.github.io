@@ -1,0 +1,18 @@
+{
+ "slug": "outbreak-lab",
+ "kind": "simulator",
+ "topic": "epidemiology-measures",
+ "intro": "<p>A town of 100 people and one visitor who brings an infection. Go round by round, see whom each case meets, and find out how many people have to be protected before an outbreak stops growing.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>One round.</b> Every case meets each other person closely enough to pass it on with the same small chance, so that it meets R<sub>0</sub> people on average. Then it recovers and is immune. This is a classic chain model, called Reed-Frost.</p><p><b>Luck.</b> Every outbreak is drawn at random. “200 outbreaks” repeats the same setting 200 times.</p><p><b>R now.</b> It is R<sub>0</sub> times the share of people who can still catch it, times the share of meetings that isolation does not stop.</p>",
+ "contexts": [
+  { "id": "attack", "types": ["attack"], "topic": "epidemiology-measures" },
+  { "id": "time", "types": ["time"], "topic": "epidemiology-measures" },
+  { "id": "chain", "types": ["chain"], "topic": "transmission" },
+  { "id": "reff", "types": ["reff"], "topic": "epidemiology-measures" },
+  { "id": "herd", "types": ["herd"], "topic": "vaccines" },
+  { "id": "cover", "types": ["cover"], "topic": "vaccines" },
+  { "id": "town", "types": ["town"], "topic": "vaccines" },
+  { "id": "runs", "types": ["runs"], "topic": "epidemiology-measures" }
+ ]
+}

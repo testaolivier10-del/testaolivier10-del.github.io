@@ -1,0 +1,72 @@
+{
+ "topic": "inclined-planes",
+ "hook": "Buildings in the United States may not make a new public wheelchair ramp steeper than 1 in 12. That is under 5 degrees and looks like nothing. Roll a chair up it and you feel every degree. A small angle already hands you a real share of the weight.",
+ "prereq": [
+  {
+   "q": "A 10 N force points 30° above the +x axis. What is its x component?",
+   "options": [
+    "8.7 N",
+    "5.0 N",
+    "10 N"
+   ],
+   "correct": 0,
+   "why": "The part next to the angle uses the cosine: 10 cos 30° = 8.7 N.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "A box slides on a level floor. Which formula gives the friction on it?",
+   "options": [
+    "$f_k = \\mu_k F_N$",
+    "$f_k = \\mu_s F_N$",
+    "$f_k = \\mu_k v$"
+   ],
+   "correct": 0,
+   "why": "Sliding surfaces have kinetic friction, which depends on the normal force.",
+   "review": "friction"
+  }
+ ],
+ "figure": {
+  "figure": "inclined-planes-weight-split",
+  "caption": "The weight does not change. We only describe it with two parts that fit the slope."
+ },
+ "chain": [
+  {
+   "cause": "The surface tilts by θ",
+   "effect": "the weight splits into mg sin θ along it and mg cos θ into it"
+  },
+  {
+   "cause": "The slope pushes back",
+   "effect": "the normal force equals mg cos θ, less than mg"
+  },
+  {
+   "cause": "The normal force falls",
+   "effect": "the largest friction falls too"
+  },
+  {
+   "cause": "mg sin θ passes the largest friction",
+   "effect": "the object slides"
+  }
+ ],
+ "ideas": [
+  "<b>Along the slope:</b> $mg\\sin\\theta$. <b>Into the slope:</b> $mg\\cos\\theta$.",
+  "<b>Normal force:</b> $F_N = mg\\cos\\theta$ if no other force has a part perpendicular to the slope.",
+  "<b>No friction:</b> $a = g\\sin\\theta$. <b>Sliding down with friction:</b> $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$.",
+  "<b>Sliding up:</b> friction points down the slope, so both terms slow the object.",
+  "<b>Starts to slide at</b> $\\tan\\theta = \\mu_s$, the angle of repose. The mass cancels."
+ ],
+ "misconception": {
+  "wrong": "The normal force on a slope equals the weight.",
+  "right": "The slope holds up only the part of the weight that presses into it, mg cos θ. The rest of the weight pulls along the slope."
+ },
+ "check": [
+  "cph-inclined-planes-2",
+  "cph-inclined-planes-3",
+  "cph-inclined-planes-6",
+  "cph-inclined-planes-7",
+  "cph-inclined-planes-9",
+  "cph-inclined-planes-10",
+  "cph-inclined-planes-14",
+  "cph-inclined-planes-16"
+ ],
+ "summary": "Tilt the axes so that x runs along the slope. The weight splits into mg sin θ along it and mg cos θ into it. The normal force balances the second part, and it sets the friction. An object starts to slide when tan θ passes μ<sub>s</sub>, whatever its mass."
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Implicit differentiation — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Up to now every function came with y alone on one side. Nature is not always so tidy.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/implicit-differentiation.html">
+<meta property="og:title" content="Implicit differentiation — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Up to now every function came with y alone on one side. Nature is not always so tidy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/implicit-differentiation.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/implicit-differentiation.html#reading",
+      "name": "Implicit differentiation",
+      "url": "https://levlprep.com/collegecalculus/notes/implicit-differentiation.html",
+      "description": "Up to now every function came with y alone on one side. Nature is not always so tidy.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "implicit differentiation explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Implicit, inverse and logarithmic derivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/more-derivatives.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Implicit differentiation: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/implicit-differentiation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="implicit-differentiation" data-unit="more-derivatives">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/more-derivatives.html">Implicit, inverse and logarithmic derivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Implicit differentiation: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.1</p>
+<h1 class="deck bk-title" id="r3Title">Implicit <span>differentiation</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=implicit-differentiation">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/implicit-differentiation.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="implicit-differentiation">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-rules.html"><span class="bk-toc-n">5</span>Derivative rules</a>
+    <a class="bk-toc-chap" href="../chapters/more-derivatives.html"><span class="bk-toc-chap-n">6</span><span><b>Implicit, inverse and logarithmic derivatives</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="more-derivatives"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="implicit-differentiation"><a href="#main" aria-current="page"><span class="bk-toc-n">6.1</span>Implicit differentiation</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-ways-to-give-a-curve">Two ways to give a curve</a><a href="#the-one-new-habit">The one new habit</a><a href="#the-method">The method</a><a href="#horizontal-and-vertical-tangent-lines">Horizontal and vertical tangent lines</a><a href="#second-derivatives">Second derivatives</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="log-derivatives"><a href="log-derivatives.html"><span class="bk-toc-n">6.2</span>Derivatives of logarithms and other bases</a></li><li data-toc-t="logarithmic-differentiation"><a href="logarithmic-differentiation.html"><span class="bk-toc-n">6.3</span>Logarithmic differentiation</a></li><li data-toc-t="inverse-function-derivatives"><a href="inverse-function-derivatives.html"><span class="bk-toc-n">6.4</span>Derivatives of inverse functions</a></li><li data-toc-t="inverse-trig-derivatives"><a href="inverse-trig-derivatives.html"><span class="bk-toc-n">6.5</span>Derivatives of inverse trig functions</a></li><li data-toc-t="hyperbolic-functions"><a href="hyperbolic-functions.html"><span class="bk-toc-n">6.6</span>Hyperbolic functions</a></li><li data-toc-t="inverse-hyperbolic-functions"><a href="inverse-hyperbolic-functions.html"><span class="bk-toc-n">6.7</span>Inverse hyperbolic functions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Up to now every <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> came with <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> alone on one side. Nature is not always so tidy. A price and the demand for tickets, or the pressure and the volume of a gas, may be tied together in one equation that is hard or impossible to solve. You can still find the slope, and it takes a single new habit.</p>
+
+<h2 id="two-ways-to-give-a-curve">Two ways to give a curve</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="explicit-equation">explicit equation</span></b> has <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> alone, as in <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 3x^2 + 1</annotation></semantics></math>. An <b><span class="gl" tabindex="0" data-c="implicit-equation">implicit equation</span></b> just links the two letters, as in</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>y</mi><mn>3</mn></msup><mo>=</mo><mn>3</mn><mi>x</mi><mi>y</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x^3 + y^3 = 3xy + 3</annotation></semantics></math></p>
+<p>Try to solve that for <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and you will soon give up. Yet it has a perfectly smooth graph. The dashed line <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">x = 1.5</annotation></semantics></math> in the picture meets it three times, so the whole curve is not the graph of one function. But look at a short piece near <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2)</annotation></semantics></math>. That piece passes the <a class="gl" href="../notes/function-basics.html" data-c="vertical-line-test">vertical line test</a>. On it, <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> is a function of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, even though we have no formula for it.</p>
+<figure id="fig-curve"  class="ccl-figure"><div class="ccl-figimg" data-fig="implicit-differentiation-curve"><img src="../figures/implicit-differentiation-curve.svg" alt="A smooth curve that comes down from the upper left, bulges out near the point 2, 2 and leaves to the lower right. An orange line touches it at the point 1, 2. A dashed vertical line at x equals 1.5 meets the curve three times." width="640" height="624" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Near <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2)</annotation></semantics></math> the curve is the graph of some function. The orange line has its slope there. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-one-new-habit">The one new habit</h2>
+<p>Treat <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> as a function of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> that you do not know. Then <math class="ccl-m"><semantics><mrow><msup><mi>y</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">y^3</annotation></semantics></math> is a <a class="gl" href="../notes/transform-combine.html" data-c="composite-function">composite function</a>: <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> is inside and the cube is outside. The <a class="gl" href="../notes/chain-rule.html" data-c="chain-rule">chain rule</a> gives</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo fence="true" stretchy="true">(</mo><msup><mi>y</mi><mn>3</mn></msup><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left(y^3\right) = 3y^2 \cdot \frac{dy}{dx}</annotation></semantics></math></p>
+<p>Compare this with <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo fence="true" stretchy="true">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left(x^3\right) = 3x^2</annotation></semantics></math>. Really the same thing happens there, but the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of the inside is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{dx}{dx} = 1</annotation></semantics></math> and you do not see it. For <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> the inside derivative is the very thing we want, so it stays.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Term</th><th>Derivative with respect to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></th><th>Rule</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">x^5</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">5x^4</annotation></semantics></math></td><td><a class="gl" href="../notes/power-sum-rules.html" data-c="power-rule">power rule</a></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>y</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">y^5</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mn>5</mn><msup><mi>y</mi><mn>4</mn></msup><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">5y^4\frac{dy}{dx}</annotation></semantics></math></td><td>chain rule</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\sin y</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi><mspace width="0.1667em"></mspace><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\cos y\,\frac{dy}{dx}</annotation></semantics></math></td><td>chain rule</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>y</mi><mo>+</mo><mi>x</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">y + x\frac{dy}{dx}</annotation></semantics></math></td><td><a class="gl" href="../notes/product-rule.html" data-c="product-rule">product rule</a></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mn>12</mn></mrow><annotation encoding="application/x-tex">12</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></td><td>constant</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="the-method">The method</h2>
+<p><b><span class="gl" tabindex="0" data-c="implicit-differentiation">Implicit differentiation</span></b> has four steps.</p>
+<ol>
+<li><a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiate</a> both sides with respect to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. Each term with a <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> in it gets a factor <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>.</li>
+<li>Bring the terms with <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math> to one side and the rest to the other.</li>
+<li>Factor out <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>.</li>
+<li>Divide.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: the curve in the picture.</b> Find the slope of <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>y</mi><mn>3</mn></msup><mo>=</mo><mn>3</mn><mi>x</mi><mi>y</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x^3 + y^3 = 3xy + 3</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2)</annotation></semantics></math>.</p>
+<p><b>0. Is the point on the curve?</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">1 + 8 = 9</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">3 \cdot 2 + 3 = 9</annotation></semantics></math>. Yes.</p>
+<p><b>1. Differentiate:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">3x^2 + 3y^2\frac{dy}{dx}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mi>y</mi><mo>+</mo><mn>3</mn><mi>x</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= 3y + 3x\frac{dy}{dx}</annotation></semantics></math>. The product <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">3xy</annotation></semantics></math> gave two terms, and the 3 at the end gave 0.</p>
+<p><b>2. Collect:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>−</mo><mn>3</mn><mi>x</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">3y^2\frac{dy}{dx} - 3x\frac{dy}{dx}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mi>y</mi><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 3y - 3x^2</annotation></semantics></math>.</p>
+<p><b>3. Factor and divide:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>y</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{y - x^2}{y^2 - x}</annotation></semantics></math>.</p>
+<p><b>4. Put in the point:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{2 - 1}{4 - 1} = \frac{1}{3}</annotation></semantics></math>. The orange line does climb one unit for every three.</p>
+</div>
+<p>The answer holds both <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. That is normal. For one <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> the curve may have several points, and you need <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> to say which one you mean. If you want just the slope at a point, you may put the numbers in right after step 1. That saves algebra.</p>
+<p><b>Conditions:</b> the method takes for granted that near the point <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> really is a <a class="gl" href="../notes/differentiability.html" data-c="differentiable">differentiable</a> function of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. A theorem from more advanced courses says that this is so for the usual equations, as long as the bottom of the slope formula is not 0. Where the bottom is 0 and the top is not, the <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a> is vertical. Where both are 0, the formula says nothing, and the curve may cross itself or have a sharp point there.</p>
+
+<h2 id="horizontal-and-vertical-tangent-lines">Horizontal and vertical tangent lines</h2>
+<figure id="fig-oval"  class="ccl-figure"><div class="ccl-figimg" data-fig="implicit-differentiation-oval"><img src="../figures/implicit-differentiation-oval.svg" alt="A tall oval centered at the origin that leans to the right. Four points are marked: P at 2, 1; Q at 2, 3; R at 1, 3; S at 1, negative 1." width="640" height="640" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> For this oval <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>y</mi><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \frac{y - 2x}{y - x}</annotation></semantics></math>. The top decides where it is level, the bottom where it is vertical. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Set the top of the formula to 0 for a level tangent line. You get a condition such as <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y = 2x</annotation></semantics></math>, which is not yet a point. Put it back into the equation of the curve to find the points.</p>
+
+<h2 id="second-derivatives">Second derivatives</h2>
+<p>Differentiate the formula for <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math> once more. Again <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> depends on <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math> shows up again, and you can replace it by the formula you have.</p>
+<div class="worked">
+<p><b>Worked problem: twice around an oval.</b> Find <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^2y}{dx^2}</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">x^2 + 4y^2 = 40</annotation></semantics></math>.</p>
+<p><b>1. First derivative:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>8</mn><mi>y</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2x + 8y\frac{dy}{dx} = 0</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>x</mi><mrow><mn>4</mn><mi>y</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = -\frac{x}{4y}</annotation></semantics></math>.</p>
+<p><b>2. <a class="gl" href="../notes/quotient-rule.html" data-c="quotient-rule">Quotient rule</a>:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^2y}{dx^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mn>1</mn><mo>⋅</mo><mn>4</mn><mi>y</mi><mo>−</mo><mi>x</mi><mo>⋅</mo><mn>4</mn><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><mrow><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= -\frac{1 \cdot 4y - x \cdot 4\frac{dy}{dx}}{16y^2}</annotation></semantics></math>.</p>
+<p><b>3. Replace the slope:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mn>4</mn><mi>y</mi><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mfrac></mrow><mrow><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">-\frac{4y + \frac{x^2}{y}}{16y^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mn>4</mn><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>16</mn><msup><mi>y</mi><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= -\frac{4y^2 + x^2}{16y^3}</annotation></semantics></math>.</p>
+<p><b>4. Use the curve:</b> on it <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">x^2 + 4y^2 = 40</annotation></semantics></math>, so the answer is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>40</mn><mrow><mn>16</mn><msup><mi>y</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>5</mn><mrow><mn>2</mn><msup><mi>y</mi><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">-\frac{40}{16y^3} = -\frac{5}{2y^3}</annotation></semantics></math>.</p>
+</div>
+<p>Step 4 is worth looking for. The top often turns out to be the left side of the equation you started with.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Leaving out <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>.</b> Every term with a <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> needs it.</li>
+<li><b>Treating <math class="ccl-m"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> as one letter.</b> It is a product, so it gives two terms.</li>
+<li><b>Forgetting the right side.</b> A constant there turns into 0. If it stays 40, all that follows is wrong.</li>
+<li><b>Putting numbers in too early.</b> Differentiate first. A curve with <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math> filled in is no longer a curve.</li>
+<li><b>Using a point that is not on the curve.</b> The formula will not complain.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:implicit-differentiation">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="higher-derivatives.html"><span>&larr; Previous topic</span><b>Higher derivatives and motion</b></a><a class="tb-chapter-link next" href="log-derivatives.html"><span>Next topic &rarr;</span><b>Derivatives of logarithms and other bases</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/implicit-differentiation.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:implicit-differentiation">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

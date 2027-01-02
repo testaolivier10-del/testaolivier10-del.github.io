@@ -1,0 +1,207 @@
+{
+ "id": "frq-two-way-anova-mulch-and-snow",
+ "type": "problem",
+ "points": 10,
+ "title": "Mulch, snow and sprouting bulbs",
+ "units": [
+  "anova-several-factors"
+ ],
+ "topics": [
+  "two-way-anova",
+  "interaction-effects"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Bulbs under snow",
+  "invented": true,
+  "text": "A botanist plants the same number of wild onion bulbs in each of 36 plots. Lots decide which plots get a layer of mulch, and which plots have their snow removed all winter. There are 9 plots for each combination. The response for a plot is the percentage of its bulbs that sprout in spring. The standard deviation is 6 in every cell. Use α = 0.05. The critical value of F for 1 and 32 degrees of freedom is 4.15.",
+  "table": {
+   "caption": "Mean percentage of bulbs that sprout, 9 plots per cell (invented data for practice)",
+   "cols": [
+    "",
+    "Snow left",
+    "Snow removed",
+    "Mean"
+   ],
+   "rows": [
+    [
+     "No mulch",
+     "42",
+     "40",
+     "41"
+    ],
+    [
+     "Mulch",
+     "58",
+     "44",
+     "51"
+    ],
+    [
+     "Mean",
+     "50",
+     "42",
+     "46"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the two factors and their levels. Then explain why 9 plots per combination are better than one.",
+   "rubric": [
+    {
+     "point": "Factors: mulch (no, yes) and snow (left, removed).",
+     "accept": [
+      "a 2 × 2 factorial design"
+     ]
+    },
+    {
+     "point": "With several plots per cell there is scatter within cells, so the interaction can be tested.",
+     "accept": [
+      "one plot per cell leaves no degrees of freedom within cells"
+     ]
+    }
+   ],
+   "sample": "The factors are mulch, with the levels no mulch and mulch, and snow, with the levels left and removed. With one plot in each cell there would be no scatter within cells, and nothing to judge the interaction against. Nine plots per cell give 4 × 8 = 32 degrees of freedom for that."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find F for the main effect of mulch.",
+   "rubric": [
+    {
+     "point": "SS for mulch is $18[(41 - 46)^2 + (51 - 46)^2] = 900$, with 1 degree of freedom.",
+     "accept": [
+      "MS = 900"
+     ]
+    },
+    {
+     "point": "The mean square within cells is $6^2 = 36$.",
+     "accept": [
+      "36 with 32 df"
+     ]
+    },
+    {
+     "point": "F = 25.",
+     "accept": [
+      "24.9 to 25.1"
+     ]
+    }
+   ],
+   "sample": "Each mulch mean covers 18 plots, so $SS = 18(25 + 25) = 900$ with 1 degree of freedom. The mean square within cells is the common variance, $6^2 = 36$. $F = \\frac{900}{36} = 25$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       900,
+       36
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         450,
+         36
+        ]
+       },
+       "why": "Each mulch mean covers two cells, so multiply by 18 plots, not 9."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         900,
+         6
+        ]
+       },
+       "why": "Divide by the variance, 36, not by the standard deviation."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Measure the interaction as the effect of mulch with snow removed minus the effect of mulch with snow left. Its standard error is 4 points. Test it.",
+   "rubric": [
+    {
+     "point": "The simple effects of mulch are 16 points with snow and 4 points without.",
+     "accept": [
+      "58 − 42 and 44 − 40"
+     ]
+    },
+    {
+     "point": "The difference of differences is $4 - 16 = -12$ points.",
+     "accept": [
+      "12 with the order explained"
+     ]
+    },
+    {
+     "point": "$t = \\frac{-12}{4} = -3$, or F = 9, which is beyond 4.15, so the interaction is significant.",
+     "accept": [
+      "p = 0.005"
+     ]
+    }
+   ],
+   "sample": "With snow left, mulch adds $58 - 42 = 16$ points. With snow removed it adds $44 - 40 = 4$. The difference of differences is $4 - 16 = -12$ points. $t = \\frac{-12}{4} = -3.0$ with 32 degrees of freedom, and $F = t^2 = 9$. This is beyond the critical value of 4.15, so reject: the data show an interaction.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       4,
+       16
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 20,
+       "why": "Subtract the two simple effects. Do not add them."
+      },
+      {
+       "value": 12,
+       "why": "Take the effect with snow removed minus the effect with snow left: 4 − 16."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A gardener reads \"mulch adds 10 points\". Explain what is misleading about that sentence, and write a better one.",
+   "rubric": [
+    {
+     "point": "10 is the average of two different effects, and the interaction is clear, so it fits neither case.",
+     "accept": [
+      "main effect averages over snow"
+     ]
+    },
+    {
+     "point": "A better sentence gives the two simple effects: about 16 points under snow and about 4 points without snow.",
+     "accept": [
+      "mulch helps much more when snow stays"
+     ]
+    }
+   ],
+   "sample": "Ten points is the main effect, an average of 16 and 4. Since mulch and snow interact, that average describes neither winter. Better: \"In these plots, mulch raised sprouting by about 16 points where the snow stayed, and by just about 4 points where it was removed.\""
+  }
+ ]
+}

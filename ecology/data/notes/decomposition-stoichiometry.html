@@ -1,0 +1,59 @@
+<p>Every fall an oak drops thousands of leaves. If nothing removed them, a forest would be buried to its branches within a few hundred years. Instead a thin brown layer lies on the ground. Somebody eats as fast as the trees deliver.</p>
+
+<h2>What happens to a dead leaf</h2>
+<ol>
+<li><b>Rain</b> washes out sugars and potassium within weeks.</li>
+<li><b>Animals</b> such as woodlice, millipedes and earthworms shred it. That gives microbes more surface.</li>
+<li><b>Fungi and bacteria</b> digest cellulose, respire the carbon and build their own cells.</li>
+<li><b>Lignin</b> is left, and few besides some fungi can break it down. Part of the rest becomes humus.</li>
+</ol>
+
+<h2>Measuring the speed</h2>
+<p>The classic tool is the <b>litterbag</b>. You weigh dry leaves, put them in mesh bags, lay them out and weigh what is left later. The loss mostly follows an exponential curve:</p>
+<p>$$X = X_0 e^{-kt}$$</p>
+<p><i>X</i><sub>0</sub> is the mass at the start, <i>X</i> the mass after time <i>t</i>, and <i>k</i> the <b>decomposition constant</b>, per year.</p>
+<figure id="fig-decay" data-fig="litter-decay-curves"><figcaption>Computed curves for three values of <i>k</i>.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how long does a birch leaf last?</b> Of 8.0 g of birch leaves, 4.4 g are left after 1.5 years. Find <i>k</i> and the time until half is gone.</p>
+<p><b>1. Constant:</b> <i>k</i> = ln(8.0/4.4)/1.5 = 0.598/1.5 = 0.40 per year.</p>
+<p><b>2. Half gone:</b> ln 2/<i>k</i> = 0.693/0.40 = 1.7 years.</p>
+<p><b>3. Check:</b> after 1.5 years 55% was left, so a little more than 1.5 years makes sense.</p>
+</div>
+<p>There is a second way. If the litter layer stays the same over the years, then <i>k</i> = litterfall/litter layer. It is one over the residence time.</p>
+
+<h2>What sets the speed?</h2>
+<table class="compare">
+<thead><tr><th>Factor</th><th>Faster</th><th>Slower</th></tr></thead>
+<tbody>
+<tr><td>Temperature</td><td>Warm</td><td>Cold</td></tr>
+<tr><td>Water and oxygen</td><td>Moist and airy</td><td>Dry, or flooded</td></tr>
+<tr><td>Nitrogen in the litter</td><td>High (alder, clover)</td><td>Low (straw, wood)</td></tr>
+<tr><td>Lignin and tannins</td><td>Little</td><td>Much</td></tr>
+<tr><td>Soil animals</td><td>Many</td><td>Few</td></tr>
+</tbody>
+</table>
+<p>Climate explains most of the difference between regions. Within one place the ratio of lignin to nitrogen is a good predictor. This makes a feedback: plants on poor soil often have tough leaves with little nitrogen. These rot slowly, and the soil stays poor.</p>
+
+<h2>Release or uptake?</h2>
+<p>Microbes need carbon and nitrogen in fixed shares. They respire much of the carbon they eat. So their food can have more carbon per nitrogen than their bodies, up to a <b>critical C:N ratio</b>. Above it they take nitrogen from the soil (immobilization). Below it they release it (mineralization).</p>
+<figure id="fig-cn" data-fig="critical-cn-microbes"><figcaption>Computed for microbes with a C:N ratio of 8 that keep one third of their carbon.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: straw in the soil.</b> Straw with 200 g of carbon and a C:N ratio of 80 is dug in. The microbes have a C:N ratio of 10 and keep 40% of the carbon. Do they release nitrogen?</p>
+<p><b>1. Critical ratio:</b> 10/0.40 = 25. Straw has 80, so they will take nitrogen up.</p>
+<p><b>2. Need:</b> 0.40 × 200 = 80 g of carbon go into cells, which need 80/10 = 8 g of nitrogen.</p>
+<p><b>3. Supply:</b> 200/80 = 2.5 g.</p>
+<p><b>4. Taken from the soil:</b> 8 − 2.5 = 5.5 g. It returns later, when the microbes die or are eaten.</p>
+</div>
+<p>Books give critical ratios from about 20 to 30, because microbes differ in how much carbon they keep. Values are by mass here. By atoms they are higher by a factor of 14/12.</p>
+
+<h2>Ratios everywhere</h2>
+<p><b>Ecological stoichiometry</b> applies this to all organisms. In the 1930s Alfred Redfield noticed that sea plankton has about 106 atoms of carbon and 16 of nitrogen for each atom of phosphorus, and that deep sea water has nitrogen and phosphorus in nearly the same ratio. This <b>Redfield ratio</b> is an average. Single species and places depart from it.</p>
+<p>Plants and algae are flexible. In strong light with little phosphorus they fill up with carbon. Animals are not flexible: a water flea stays near 80 atoms of carbon per phosphorus. When its food goes above a <b>threshold elemental ratio</b>, for many water fleas somewhere between 200 and 300, phosphorus limits growth and not energy. The flea then holds on to phosphorus and gives off nitrogen. So the animals of a lake can change which nutrient its algae lack.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading <i>k</i> as the share lost in a year.</b> With <i>k</i> = 1.2, 70% is lost, not 120%.</li>
+<li><b>Thinking that high C:N means much nitrogen.</b> It means little.</li>
+<li><b>Mixing ratios by mass and by atoms.</b> Say which one you use.</li>
+<li><b>Expecting compost with wood chips to feed plants at once.</b> At first it does the opposite.</li>
+</ul>

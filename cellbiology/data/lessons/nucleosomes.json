@@ -1,0 +1,72 @@
+{
+ "topic": "nucleosomes",
+ "hook": "Each of your cells packs about 2 meters of DNA into a nucleus roughly 6 µm across, and it can still find and read any gene. The first step of that packing was found by cutting nuclei with an enzyme and seeing a pattern nobody had put there.",
+ "prereq": [
+  {
+   "q": "What gives the outside of a DNA double helix its negative charge?",
+   "options": [
+    "The phosphate groups",
+    "The bases",
+    "The sugars"
+   ],
+   "correct": 0,
+   "why": "Each phosphate in the backbone carries a negative charge, so positive proteins stick to DNA.",
+   "review": "nucleic-acid-structure"
+  },
+  {
+   "q": "Which side chains are positively charged in a cell?",
+   "options": [
+    "Lysine and arginine",
+    "Leucine and valine",
+    "Aspartate and glutamate"
+   ],
+   "correct": 0,
+   "why": "Histones are full of lysine and arginine.",
+   "review": "protein-shape"
+  }
+ ],
+ "figure": {
+  "figure": "nucleosomes-beads",
+  "caption": "DNA on the core is shielded. DNA in the linker is open to the nuclease."
+ },
+ "chain": [
+  {
+   "cause": "Histones are positively charged and DNA is negative",
+   "effect": "DNA winds almost twice around eight histones"
+  },
+  {
+   "cause": "The histones shield about 147 bp",
+   "effect": "a nuclease cuts the linker between cores first"
+  },
+  {
+   "cause": "The cores sit at regular intervals",
+   "effect": "a short cut gives a ladder with even steps"
+  },
+  {
+   "cause": "Cohesin and condensin pull the string of beads into loops",
+   "effect": "a chromosome can be packed thousands of times shorter"
+  }
+ ],
+ "ideas": [
+  "A <b>nucleosome</b> is about 147 bp of DNA around two each of H2A, H2B, H3 and H4.",
+  "Repeat length = core (147 bp) + linker. It is often 160 to 210 bp, depending on the cell type.",
+  "<b>Histone H1</b> binds outside the core and helps nucleosomes pack together.",
+  "High salt screens the charges, so histones come off. H1 leaves first.",
+  "<b>Cohesin</b> makes loops in cells that are not dividing. <b>Condensin</b> compacts chromosomes for division."
+ ],
+ "misconception": {
+  "wrong": "The even ladder means that the nuclease cuts at a special sequence every 200 bp or so.",
+  "right": "The same enzyme cuts bare DNA everywhere. The spacing comes from the histones, which shield the DNA between cuts."
+ },
+ "check": [
+  "cel-nucleosomes-1",
+  "cel-nucleosomes-2",
+  "cel-nucleosomes-3",
+  "cel-nucleosomes-5",
+  "cel-nucleosomes-6",
+  "cel-nucleosomes-10",
+  "cel-nucleosomes-13",
+  "cel-nucleosomes-14"
+ ],
+ "summary": "DNA winds around eight histones to form nucleosomes, joined by linker DNA. A nuclease cuts the linker first, so nuclei give a ladder while bare DNA gives a smear. Histone H1 and loop-forming complexes pack the beads further."
+}

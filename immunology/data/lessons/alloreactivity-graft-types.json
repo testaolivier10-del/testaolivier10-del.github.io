@@ -1,0 +1,72 @@
+{
+ "topic": "alloreactivity-graft-types",
+ "hook": "Your body holds back from attacking about thirty trillion of your own cells. Move a few of them, a patch of skin, onto another person, and within two weeks they are gone. The odd part is not that T cells attack. It is how many of them join in.",
+ "prereq": [
+  {
+   "q": "What does the thymus test T cells against?",
+   "options": [
+    "The MHC types of the person",
+    "The MHC types of all people",
+    "Bacterial antigens"
+   ],
+   "correct": 0,
+   "why": "It can test against what is there, and nothing else.",
+   "review": "positive-selection"
+  },
+  {
+   "q": "How many HLA haplotypes does a child share with each parent?",
+   "options": [
+    "One",
+    "Two",
+    "None"
+   ],
+   "correct": 0,
+   "why": "One comes from each parent.",
+   "review": "hla-genetics"
+  }
+ ],
+ "figure": {
+  "figure": "graft-types-mice",
+  "caption": "Look at the graft first, then ask what the recipient knows as self."
+ },
+ "chain": [
+  {
+   "cause": "An organ from another person carries other MHC types",
+   "effect": "these surfaces were not there when the T cells were tested"
+  },
+  {
+   "cause": "Many T cells bind foreign MHC directly",
+   "effect": "up to several in a hundred answer, instead of one in many thousands"
+  },
+  {
+   "cause": "Recipient cells also take up donor proteins",
+   "effect": "peptides of them are shown on the own MHC, for years"
+  },
+  {
+   "cause": "T cells and B cells form memory",
+   "effect": "a second graft with the same types is rejected faster"
+  }
+ ],
+ "ideas": [
+  "<b>Auto:</b> self. <b>Iso:</b> identical twin. <b>Allo:</b> same species. <b>Xeno:</b> other species.",
+  "A graft is attacked if it carries something that the recipient lacks.",
+  "<b>Direct:</b> whole donor MHC on donor cells. <b>Indirect:</b> donor peptides on own MHC.",
+  "Minor antigens can cause rejection even when HLA matches.",
+  "Second-set rejection is faster and specific: memory at work."
+ ],
+ "misconception": {
+  "wrong": "If a mother can give a graft to her child, the child can give one to her with the same result.",
+  "right": "Each has one haplotype that the other lacks, so both directions carry foreign HLA. In F<sub>1</sub> mice of inbred strains one direction is accepted and the other is not. Always check what the graft carries."
+ },
+ "check": [
+  "imm-alloreactivity-graft-types-1",
+  "imm-alloreactivity-graft-types-2",
+  "imm-alloreactivity-graft-types-3",
+  "imm-alloreactivity-graft-types-6",
+  "imm-alloreactivity-graft-types-7",
+  "imm-alloreactivity-graft-types-9",
+  "imm-alloreactivity-graft-types-12",
+  "imm-alloreactivity-graft-types-13"
+ ],
+ "summary": "Grafts are named by how donor and recipient are related: autograft, isograft, allograft and xenograft. A graft is rejected if it carries molecules that the recipient lacks, above all MHC. T cells see them directly on donor cells or indirectly as peptides on their own MHC. A very large share of T cells reacts to foreign MHC. Minor antigens add to this. Memory makes a second graft with the same types fail faster."
+}

@@ -1,0 +1,939 @@
+{
+ "stimuli": {
+  "total-internal-reflection-s1": {
+   "kind": "quantitative",
+   "title": "Fibers in an endoscope",
+   "text": "An endoscope carries an image out of the body through thousands of thin glass fibers. Each has a core and a coat of a different glass around it.",
+   "invented": true,
+   "table": {
+    "caption": "One fiber (invented data for practice)",
+    "cols": [
+     "Part",
+     "Index of refraction"
+    ],
+    "rows": [
+     [
+      "Core",
+      "1.62"
+     ],
+     [
+      "Coat (cladding)",
+      "1.52"
+     ],
+     [
+      "Air",
+      "1.00"
+     ]
+    ]
+   }
+  },
+  "total-internal-reflection-s2": {
+   "kind": "quantitative",
+   "title": "What makes a stone sparkle?",
+   "text": "A cut stone sparkles if light that enters the top is totally reflected at the back faces and comes out at the top again.",
+   "source": "Standard index tables; critical angles calculated",
+   "table": {
+    "caption": "Three clear materials",
+    "cols": [
+     "Material",
+     "Index of refraction",
+     "Critical angle in air"
+    ],
+    "rows": [
+     [
+      "Diamond",
+      "2.417",
+      "24.4°"
+     ],
+     [
+      "Cubic zirconia",
+      "2.16",
+      "?"
+     ],
+     [
+      "Glass",
+      "1.52",
+      "41.1°"
+     ]
+    ]
+   }
+  },
+  "total-internal-reflection-s3": {
+   "kind": "quantitative",
+   "title": "Splitting light in dense glass",
+   "text": "A thin ray of white light in air strikes a flat block of SF11, a dense glass, at 60.0° from the normal.",
+   "source": "Schott data sheet for SF11, rounded",
+   "table": {
+    "caption": "Index of SF11 glass",
+    "cols": [
+     "Color",
+     "Wavelength (nm)",
+     "Index of refraction"
+    ],
+    "rows": [
+     [
+      "Red",
+      "656.3",
+      "1.776"
+     ],
+     [
+      "Blue",
+      "486.1",
+      "1.806"
+     ],
+     [
+      "Violet",
+      "404.7",
+      "1.842"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-total-internal-reflection-1",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which case is light totally reflected inside a material?",
+   "options": [
+    "It meets the polished surface of a metal, at a large angle",
+    "It goes from a faster toward a slower material, close to the normal",
+    "It goes from a slower toward a faster material, close to the normal",
+    "It goes from a slower toward a faster one, past the critical angle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two conditions: the larger index first, and an angle that is large enough.",
+    "options": [
+     "Metals reflect at each angle, but they take in part of the light. This effect needs no metal.",
+     "Then it bends toward the normal and passes through.",
+     "Close to the normal it still gets out.",
+     "Right: past that angle Snell's law has no solution, and all the light stays inside."
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-2",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the critical angle at the boundary between core and cladding, in degrees?",
+   "stimulus": "total-internal-reflection-s1",
+   "why": {
+    "correct": "$\\sin\\theta_c = \\frac{n_2}{n_1} = \\frac{1.52}{1.62} = 0.938$, so $\\theta_c = 69.8°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.52,
+        1.62
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.0,
+          1.62
+         ]
+        }
+       ]
+      },
+      "why": "That is the critical angle for a bare core in air. Here the core touches the cladding."
+     },
+     {
+      "from": {
+       "fn": "acos",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.52,
+          1.62
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle from the surface. Angles count from the normal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-3",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A ray enters the flat end of the core from air at 25.0° from the axis of the fiber. At what angle from the normal does it strike the side wall of the core, in degrees?",
+   "stimulus": "total-internal-reflection-s1",
+   "why": {
+    "correct": "At the end face: $\\sin\\theta = \\frac{\\sin 25.0°}{1.62} = 0.261$, so the ray runs at 15.1° to the axis. The normal of the side wall is at a right angle to the axis, so the angle there is 90° − 15.1° = 74.9°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            25.0
+           ]
+          },
+          1.62
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            25.0
+           ]
+          },
+          1.62
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle from the axis. The normal of the side wall is at 90° to the axis."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        25.0
+       ]
+      },
+      "why": "The ray first bends at the end face."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-4",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Is this ray carried along the fiber?",
+   "stimulus": "total-internal-reflection-s1",
+   "options": [
+    "Yes, 74.9° is more than the critical angle of 69.8°",
+    "Yes, since each ray that enters the core stays in it",
+    "No, 74.9° is more than the critical angle of 69.8°",
+    "No, 25.0° is less than the critical angle of 69.8°"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the angle at the wall, not the one at the end face, with the critical angle.",
+    "options": [
+     "Right: it is totally reflected each time it meets the wall.",
+     "A ray that enters at too steep a slant meets the wall below the critical angle and leaks out.",
+     "Beyond the critical angle no light gets out. That is what keeps the ray inside.",
+     "The critical angle belongs to the side wall. The ray does not meet that wall at 25.0°."
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-5",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the largest angle from the axis at which light from air can enter and still be guided, in degrees?",
+   "stimulus": "total-internal-reflection-s1",
+   "why": {
+    "correct": "At the limit the ray meets the wall at 69.8°, so it runs at 90° − 69.8° = 20.2° to the axis. Then $\\sin\\theta_{air} = 1.62\\sin 20.2° = 0.560$, and the angle is 34.1°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.62,
+        {
+         "fn": "sin",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            90,
+            {
+             "fn": "asin",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                1.52,
+                1.62
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1.52,
+            1.62
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle inside the core. The ray bent as it entered from air."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-6",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the critical angle of cubic zirconia in air, in degrees?",
+   "stimulus": "total-internal-reflection-s2",
+   "why": {
+    "correct": "$\\theta_c = \\sin^{-1}\\left(\\frac{1.00}{2.16}\\right) = 27.6°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2.16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            2.16
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle from the surface. The critical angle counts from the normal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-7",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Inside each stone, light strikes a back face at 35° from the normal. What happens?",
+   "stimulus": "total-internal-reflection-s2",
+   "options": [
+    "It gets out of each of the three",
+    "It gets out of the glass and stays in the other two",
+    "It gets out of the diamond and stays in the other two",
+    "It stays in each of the three"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small critical angle traps more light. That is why glass copies look dull.",
+    "options": [
+     "Past the critical angle light cannot get out. That is so in two of the stones.",
+     "Right: 35° is below 41.1° but above 24.4° and 27.6°.",
+     "Diamond has the smallest critical angle, so it holds light best.",
+     "For glass 35° is below the critical angle, so most of the light passes out."
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-8",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the critical angle of diamond under water (<i>n</i> = 1.333), in degrees?",
+   "stimulus": "total-internal-reflection-s2",
+   "why": {
+    "correct": "$\\theta_c = \\sin^{-1}\\left(\\frac{1.333}{2.417}\\right) = 33.5°$. It is larger than in air, so a diamond sparkles less in water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.333,
+        2.417
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          2.417
+         ]
+        }
+       ]
+      },
+      "why": "That is the value in air. Outside there is now water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-9",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angle between the red and the violet ray inside the glass, in degrees?",
+   "stimulus": "total-internal-reflection-s3",
+   "why": {
+    "correct": "Red: $\\sin^{-1}\\left(\\frac{\\sin 60.0°}{1.776}\\right) = 29.19°$. Violet: $\\sin^{-1}\\left(\\frac{\\sin 60.0°}{1.842}\\right) = 28.04°$. The difference is 1.15°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            60.0
+           ]
+          },
+          1.776
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            60.0
+           ]
+          },
+          1.842
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            60.0
+           ]
+          },
+          1.776
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle of the red ray from the normal. Subtract the angle of the violet one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-10",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which color travels fastest in this glass?",
+   "stimulus": "total-internal-reflection-s3",
+   "options": [
+    "Violet",
+    "Blue",
+    "Red",
+    "They are equally fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In vacuum all colors have the same speed.",
+    "options": [
+     "It has the largest index, so it is the slowest.",
+     "Its index is larger than that of red, so it is slower than red.",
+     "Right: <i>v</i> = <i>c</i>/<i>n</i>, and red has the smallest index.",
+     "That holds in vacuum. In glass the index depends on the color."
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-11",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the critical angle for violet light at the surface from this glass to air, in degrees?",
+   "stimulus": "total-internal-reflection-s3",
+   "why": {
+    "correct": "$\\theta_c = \\sin^{-1}\\left(\\frac{1.00}{1.842}\\right) = 32.9°$. For red it is 34.3°, so red gets out at angles where violet no longer does."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        1.842
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.35,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          1.776
+         ]
+        }
+       ]
+      },
+      "why": "That is the value for red light."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-12",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lamp sits at the bottom of a calm pool, 1.80 m below the surface. The water has <i>n</i> = 1.333. Seen from above, light comes out through a bright circle on the surface. What is its radius, in m?",
+   "why": {
+    "correct": "Light gets out up to the critical angle, $\\theta_c = \\sin^{-1}\\frac{1}{1.333} = 48.6°$. The radius is $(1.80\\ \\text{m})\\tan 48.6° = 2.04\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.8,
+      {
+       "fn": "tan",
+       "args": [
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1.333
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.0237,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        1.333
+       ]
+      },
+      "why": "That is the apparent depth. Here you need the angle at which light stops getting out."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        {
+         "fn": "tan",
+         "args": [
+          {
+           "fn": "asin",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1,
+              1.333
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The depth is the side next to the angle, and the radius is opposite to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-13",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drop of liquid lies on the flat face of a glass block with <i>n</i> = 1.720. Light inside the glass is totally reflected at the drop when its angle of incidence is 57.0° or more. Write the setup for the index of the liquid. Then give the number.",
+   "why": {
+    "correct": "At the critical angle $n_1\\sin\\theta_c = n_2\\sin 90° = n_2$, so $n_2 = 1.720\\sin 57.0° = 1.443$. Instruments that measure sugar in fruit juice work this way."
+   },
+   "setup": {
+    "answer": "1.720 * sin(57.0)",
+    "mistakes": [
+     {
+      "expr": "1.720 / sin(57.0)",
+      "why": "That gives an index above that of the glass. Then there would be no total reflection."
+     },
+     {
+      "expr": "sin(57.0) / 1.720",
+      "why": "Solve sin θ<sub>c</sub> = n<sub>2</sub>/n<sub>1</sub> for n<sub>2</sub>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.72,
+       {
+        "fn": "sin",
+        "args": [
+         57.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.008
+    }
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-14",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A network cable holds a glass fiber that is 12.0 km long. Its core has <i>n</i> = 1.47. How long does a pulse of light need for a straight run along the axis, in microseconds (10<sup>−6</sup> s)? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$v = \\frac{c}{n} = 2.04 \\times 10^8\\ \\text{m/s}$, and $t = \\frac{1.20 \\times 10^4\\ \\text{m}}{2.04 \\times 10^8\\ \\text{m/s}} = 5.88 \\times 10^{-5}\\ \\text{s} = 58.8\\ \\text{μs}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12000.0,
+          1.47
+         ]
+        },
+        300000000.0
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "μs",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12000.0,
+          300000000.0
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "That is the time in vacuum. In the glass light is slower by the factor 1.47."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-15",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light in water meets the surface to the air at 55° from the normal. The critical angle is 48.6°. Which statements are right? Select all that apply.",
+   "options": [
+    "Part of the light leaves the water",
+    "The surface acts like a perfect mirror",
+    "The reflected ray makes 48.6° with the normal",
+    "A layer of oil on top, slower for light than water, lets it out of the water"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Total reflection depends on the two materials that touch.",
+    "options": [
+     "Past the critical angle the reflection is complete.",
+     "Right: all of the light is reflected.",
+     "The law of reflection still holds: it leaves at 55°.",
+     "Right: into a slower material a ray can go at each angle. It then meets the top of the oil."
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-16",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a shower, with the Sun low behind you, a colored bow stands in the falling drops. What does the sunlight do in the drops to make it?",
+   "options": [
+    "It bends a little differently for each color, and reflects inside",
+    "It takes on the colors that are dissolved in the rain water",
+    "It reflects off the front of the drops, as off a mirror",
+    "It loses its red part inside the drops"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dispersion separates the colors. The reflection sends them back toward you.",
+    "options": [
+     "Right: it bends on the way in and out, and reflects once at the back of the drop.",
+     "Water in drops this small has no color of its own.",
+     "Reflection sends all colors the same way, so white stays white.",
+     "Red is part of the bow, on its outer edge."
+    ]
+   }
+  },
+  {
+   "id": "cph-total-internal-reflection-17",
+   "unit": "geometric-optics",
+   "topic": "total-internal-reflection",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "White light enters a glass prism. Complete the statement.",
+   "why": {
+    "correct": "Short waves are slowed a little more than long ones in glass and water."
+   },
+   "specific": {
+    "frame": "The light that bends most is ___, because for this color the index of glass is ___ and the speed is ___.",
+    "slots": {
+     "a": {
+      "label": "Color",
+      "options": [
+       "violet",
+       "red",
+       "yellow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Red has the smallest index in glass, so it bends least.",
+       "2": "Yellow lies in the middle."
+      }
+     },
+     "b": {
+      "label": "Index",
+      "options": [
+       "largest",
+       "smallest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A small index means little bending."
+      }
+     },
+     "c": {
+      "label": "Speed",
+      "options": [
+       "lowest",
+       "highest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A large index means a low speed: v = c/n."
+      }
+     }
+    },
+    "model": "The light that bends most is violet, because for this color the index of glass is largest and the speed is lowest."
+   }
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "id": "frq-raked-beach",
+ "type": "problem",
+ "points": 10,
+ "title": "A raked beach",
+ "units": [
+  "community-diversity"
+ ],
+ "topics": [
+  "species-richness-rarefaction",
+  "diversity-indices",
+  "rank-abundance-curves",
+  "alpha-beta-gamma-diversity",
+  "community-assembly"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Life in the seaweed line",
+  "invented": true,
+  "text": "Seaweed washes up along a sandy shore. One beach is left alone. The next one is raked by a tractor each morning in summer. In August the same number of cups is sunk into both beaches for one night, and the small animals are counted.",
+  "table": {
+   "caption": "Animals in the cups (invented data for practice)",
+   "cols": [
+    "Animal",
+    "Beach left alone",
+    "Raked beach"
+   ],
+   "rows": [
+    [
+     "Sandhopper",
+     "40",
+     "54"
+    ],
+    [
+     "Kelp fly",
+     "25",
+     "3"
+    ],
+    [
+     "Rove beetle",
+     "15",
+     "2"
+    ],
+    [
+     "Beach woodlouse",
+     "12",
+     "1"
+    ],
+    [
+     "Earwig",
+     "5",
+     "0"
+    ],
+    [
+     "False scorpion",
+     "3",
+     "0"
+    ],
+    [
+     "Total",
+     "100",
+     "60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many species does each beach have? A visitor says that the difference could come from the smaller catch on the raked beach. What calculation would answer the visitor, and to what size?",
+   "rubric": [
+    {
+     "point": "Six species on the beach left alone and four on the raked beach.",
+     "accept": [
+      "6 and 4"
+     ]
+    },
+    {
+     "point": "Rarefy the sample of 100 animals to 60 animals and compare the expected number of species with 4.",
+     "accept": [
+      "rarefaction to the size of the smaller sample"
+     ]
+    }
+   ],
+   "sample": "The beach left alone has 6 species and the raked beach has 4. The visitor has a point, since larger samples find more species. Rarefaction shows how many species you would expect in 60 animals from the beach left alone. That number can be compared with 4."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find Simpson's 1 − <i>D</i>, with <i>D</i> as the sum of <i>p</i>², for both beaches. (The number checked here is the one for the beach left alone.)",
+   "rubric": [
+    {
+     "point": "Beach left alone: <i>D</i> = 0.263, so 1 − <i>D</i> = 0.74.",
+     "accept": [
+      "0.73 to 0.75",
+      "0.745 with the formula for small samples, if it is named"
+     ]
+    },
+    {
+     "point": "Raked beach: <i>D</i> = 0.814, so 1 − <i>D</i> = 0.19.",
+     "accept": [
+      "0.18 to 0.20"
+     ]
+    }
+   ],
+   "sample": "Beach left alone: 0.40² + 0.25² + 0.15² + 0.12² + 0.05² + 0.03² = 0.263, so 1 − <i>D</i> = 0.74. Raked beach: 0.90² + 0.05² + 0.033² + 0.017² = 0.814, so 1 − <i>D</i> = 0.19.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "simpsonIndex",
+      "args": [
+       [
+        40,
+        25,
+        15,
+        12,
+        5,
+        3
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 0.2628,
+       "why": "That is <i>D</i>. Take it from 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe how the rank abundance curve of the raked beach differs from that of the other beach. Say what each difference means.",
+   "rubric": [
+    {
+     "point": "It is shorter (it ends at rank 4, not 6): lower richness.",
+     "accept": [
+      "fewer ranks, fewer species"
+     ]
+    },
+    {
+     "point": "It is steeper (it starts at 90% and falls to 5%): lower evenness, one species has most of the animals.",
+     "accept": [
+      "falls faster, less even"
+     ]
+    }
+   ],
+   "sample": "The curve of the raked beach ends at rank 4 and not at rank 6, which means fewer species. It is also much steeper: rank 1 has 90% and rank 2 just 5%, against 40% and 25%. So the animals are shared much less evenly."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the Bray-Curtis dissimilarity of the two samples. Why does it say more here than a comparison of the two species lists?",
+   "rubric": [
+    {
+     "point": "$\\frac{14 + 22 + 13 + 11 + 5 + 3}{160} = \\frac{68}{160} = 0.43$.",
+     "accept": [
+      "0.42 to 0.43"
+     ]
+    },
+    {
+     "point": "It uses the numbers: four species occur on both beaches, but three of them are far rarer on the raked one. The lists show presence alone.",
+     "accept": [
+      "lists ignore abundance"
+     ]
+    }
+   ],
+   "sample": "The differences add up to 68 and there are 160 animals in all, so the dissimilarity is 0.43. The lists share 4 of 6 species and look fairly alike. The counts show that flies, beetles and woodlice are nearly gone from the raked beach.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "brayCurtis",
+      "args": [
+       [
+        40,
+        25,
+        15,
+        12,
+        5,
+        3
+       ],
+       [
+        54,
+        3,
+        2,
+        1,
+        0,
+        0
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "value": 0.68,
+       "why": "You divided by 100. Divide by the animals of both beaches, 160."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The town concludes that raking filters out most species. Name one other explanation, and describe a study that could tell them apart.",
+   "rubric": [
+    {
+     "point": "Another difference between the two beaches (sand, waves, visitors, position) or chance could be the cause, since there is just one beach of each kind.",
+     "accept": [
+      "no replication",
+      "the beaches may have differed before raking"
+     ]
+    },
+    {
+     "point": "Pick several beaches or stretches, choose by lot which are raked, and compare them with stretches left alone, best with counts before raking starts.",
+     "accept": [
+      "replicated random treatment with controls",
+      "a before and after comparison with controls"
+     ]
+    }
+   ],
+   "sample": "There is one beach of each kind, so any other difference between them, such as coarser sand or more visitors, could explain the result. A better study takes ten stretches of beach, counts the animals, picks five by lot for raking, and counts again after some weeks."
+  }
+ ]
+}

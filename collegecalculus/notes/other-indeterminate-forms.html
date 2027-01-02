@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Other indeterminate forms — Calculus Notes | LevlPrep</title>
+<meta name="description" content="L'Hôpital's rule needs a quotient. But two forces can also pull against each other in a product, in a difference or in a power.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/other-indeterminate-forms.html">
+<meta property="og:title" content="Other indeterminate forms — Calculus Notes | LevlPrep">
+<meta property="og:description" content="L'Hôpital's rule needs a quotient. But two forces can also pull against each other in a product, in a difference or in a power.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/other-indeterminate-forms.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/other-indeterminate-forms.html#reading",
+      "name": "Other indeterminate forms",
+      "url": "https://levlprep.com/collegecalculus/notes/other-indeterminate-forms.html",
+      "description": "L'Hôpital's rule needs a quotient. But two forces can also pull against each other in a product, in a difference or in a power.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "other indeterminate forms explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What derivatives say about a graph",
+          "item": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Other indeterminate forms: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/other-indeterminate-forms.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="other-indeterminate-forms" data-unit="graph-behavior">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graph-behavior.html">What derivatives say about a graph</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Other indeterminate forms: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.7</p>
+<h1 class="deck bk-title" id="r3Title">Other indeterminate <span>forms</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=other-indeterminate-forms">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/other-indeterminate-forms.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="other-indeterminate-forms">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+    <a class="bk-toc-chap" href="../chapters/graph-behavior.html"><span class="bk-toc-chap-n">8</span><span><b>What derivatives say about a graph</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="graph-behavior"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="extreme-values"><a href="extreme-values.html"><span class="bk-toc-n">8.1</span>Extreme values and critical numbers</a></li><li data-toc-t="mean-value-theorem"><a href="mean-value-theorem.html"><span class="bk-toc-n">8.2</span>Rolle's theorem and the mean value theorem</a></li><li data-toc-t="first-derivative-test"><a href="first-derivative-test.html"><span class="bk-toc-n">8.3</span>Increasing, decreasing and the first derivative test</a></li><li data-toc-t="concavity-second-test"><a href="concavity-second-test.html"><span class="bk-toc-n">8.4</span>Concavity and the second derivative test</a></li><li data-toc-t="curve-sketching"><a href="curve-sketching.html"><span class="bk-toc-n">8.5</span>Curve sketching</a></li><li data-toc-t="lhospital-rule"><a href="lhospital-rule.html"><span class="bk-toc-n">8.6</span>L'Hôpital's rule</a></li><li class="current" data-toc-t="other-indeterminate-forms"><a href="#main" aria-current="page"><span class="bk-toc-n">8.7</span>Other indeterminate forms</a><div class="bk-toc-onpage"><p>On this page</p><a href="#products">Products</a><a href="#differences">Differences</a><a href="#powers">Powers</a><a href="#the-number-e-as-a-limit">The number e as a limit</a><a href="#forms-that-only-look-dangerous">Forms that only look dangerous</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p><a class="gl" href="../notes/lhospital-rule.html" data-c="lhospitals-rule">L'Hôpital's rule</a> needs a quotient. But two forces can also pull against each other in a product, in a difference or in a power. The plan is the same each time: rewrite until there is a quotient of the form <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><mn>0</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0}{0}</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mfrac><mi mathvariant="normal">∞</mi><mi mathvariant="normal">∞</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\infty}{\infty}</annotation></semantics></math>.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Form</th><th>Name</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mn>0</mn><mo>⋅</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">0 \cdot \infty</annotation></semantics></math></th><td>product</td><td>put one factor on the bottom as its reciprocal</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty - \infty</annotation></semantics></math></th><td>difference</td><td>combine into one fraction, factor, or use a <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> law</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mn>1</mn><mi mathvariant="normal">∞</mi></msup></mrow><annotation encoding="application/x-tex">1^\infty</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mn>0</mn><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">0^0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi mathvariant="normal">∞</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">\infty^0</annotation></semantics></math></th><td>power</td><td>take the logarithm first</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="products">Products</h2>
+<p>In an <b><span class="gl" tabindex="0" data-c="indeterminate-product">indeterminate product</span></b> one factor goes to 0 and the other grows without end. Use <math class="ccl-m"><semantics><mrow><mi>f</mi><mo>⋅</mo><mi>g</mi><mo>=</mo><mfrac><mi>f</mi><mrow><mn>1</mn><mo>/</mo><mi>g</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f \cdot g = \frac{f}{1/g}</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mfrac><mi>g</mi><mrow><mn>1</mn><mo>/</mo><mi>f</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{g}{1/f}</annotation></semantics></math>. Pick the version that is easy to <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a>. With a logarithm in the product, that means leaving the logarithm on top.</p>
+<div class="worked">
+<p><b>Worked problem: a product, and a sketch that needs it.</b> Find <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\lim_{x \to 0^+} x\ln x</annotation></semantics></math> and sketch <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = x\ln x</annotation></semantics></math>.</p>
+<p><b>1. Form:</b> <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">0 \cdot (-\infty)</annotation></semantics></math>. Write it as <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mrow><mn>1</mn><mo>/</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln x}{1/x}</annotation></semantics></math>, which has the form <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{-\infty}{\infty}</annotation></semantics></math>.</p>
+<p><b>2. Rule:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>/</mo><mi>x</mi></mrow><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>/</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{1/x}{-1/x^2} = -x</annotation></semantics></math>, which goes to 0. So the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> is 0.</p>
+<p><b>3. Sketch:</b> the <a class="gl" href="../notes/function-basics.html" data-c="domain">domain</a> is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>. The graph starts at a hole at the origin. <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f'(x) = \ln x + 1</annotation></semantics></math> is 0 at <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>e</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{e}</annotation></semantics></math>, with a change from negative to positive. The lowest point is <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mi>e</mi></mfrac><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mi>e</mi></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(\frac{1}{e}, -\frac{1}{e}\right)</annotation></semantics></math>. <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f''(x) = \frac{1}{x} \gt 0</annotation></semantics></math>, so the graph is a cup.</p>
+<p><b>4. Detail:</b> near 0 the slope <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ln x + 1</annotation></semantics></math> goes to <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>, so the graph leaves the origin straight down.</p>
+</div>
+<figure id="fig-xlnx"  class="ccl-figure"><div class="ccl-figimg" data-fig="other-indeterminate-forms-x-ln-x"><img src="../figures/other-indeterminate-forms-x-ln-x.svg" alt="The graph starts at an open dot at the origin, drops steeply, reaches its lowest point at (1/e, −1/e), passes (1, 0) and rises. It is concave up everywhere." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Without the limit in step 2 you would not know where the left end is. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="differences">Differences</h2>
+<p>In an <b><span class="gl" tabindex="0" data-c="indeterminate-difference">indeterminate difference</span></b> two terms grow without end and are subtracted. Whether something is left depends on the details, so make one term out of two.</p>
+<div class="worked">
+<p><b>Worked problem: two fractions.</b> Find <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{\ln(1 + x)}\right)</annotation></semantics></math>.</p>
+<p><b>1. Form:</b> both fractions go to <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math>. Combine them: <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln(1 + x) - x}{x\ln(1 + x)}</annotation></semantics></math>, form <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><mn>0</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0}{0}</annotation></semantics></math>.</p>
+<p><b>2. First step:</b> the top becomes <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></mfrac><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{1}{1 + x} - 1</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{-x}{1 + x}</annotation></semantics></math>. The bottom becomes <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\ln(1 + x) + \frac{x}{1 + x}</annotation></semantics></math>.</p>
+<p><b>3. Simplify:</b> multiply both by <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1 + x</annotation></semantics></math>. The quotient is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{-x}{(1 + x)\ln(1 + x) + x}</annotation></semantics></math>, again <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><mn>0</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0}{0}</annotation></semantics></math>.</p>
+<p><b>4. Second step:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{-1}{\ln(1 + x) + 1 + 1}</annotation></semantics></math>, which goes to <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">-\frac{1}{2}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="powers">Powers</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="indeterminate-power">indeterminate power</span></b> has a variable base and a variable exponent. You met such functions in <a class="gl" href="../notes/logarithmic-differentiation.html" data-c="logarithmic-differentiation">logarithmic differentiation</a>, and the same trick works here. To find the limit of <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">y = f(x)^{g(x)}</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) \gt 0</annotation></semantics></math>:</p>
+<ol>
+<li>Take the logarithm: <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln y = g(x)\ln f(x)</annotation></semantics></math>. That is a product.</li>
+<li>Find its limit <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>.</li>
+<li>Go back: <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> goes to <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>L</mi></msup></mrow><annotation encoding="application/x-tex">e^L</annotation></semantics></math>.</li>
+</ol>
+<p>The third step is allowed because <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>. It is also the step that people forget.</p>
+<div class="worked">
+<p><b>Worked problem: two powers.</b> Find <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msup><mi>x</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">\lim_{x \to 0^+} x^x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>5</mn><mi>x</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mo>/</mo><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lim_{x \to 0^+} (1 + 5x)^{1/x}</annotation></semantics></math>.</p>
+<p><b>1. First power:</b> the form is <math class="ccl-m"><semantics><mrow><msup><mn>0</mn><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">0^0</annotation></semantics></math>. The logarithm is <math class="ccl-m"><semantics><mrow><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\ln x</annotation></semantics></math>, which goes to 0 as we just saw. So <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">x^x</annotation></semantics></math> goes to <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^0 = 1</annotation></semantics></math>.</p>
+<p><b>2. Second power:</b> the form is <math class="ccl-m"><semantics><mrow><msup><mn>1</mn><mi mathvariant="normal">∞</mi></msup></mrow><annotation encoding="application/x-tex">1^\infty</annotation></semantics></math>. The logarithm is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>5</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln(1 + 5x)}{x}</annotation></semantics></math>, form <math class="ccl-m"><semantics><mrow><mfrac><mn>0</mn><mn>0</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0}{0}</annotation></semantics></math>. The rule gives <math class="ccl-m"><semantics><mrow><mfrac><mn>5</mn><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{5}{1 + 5x}</annotation></semantics></math>, which goes to 5. So the limit is <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">e^5</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="the-number-e-as-a-limit">The number e as a limit</h2>
+<p>Take the last calculation with <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> in place of 5 and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">x = \frac{1}{n}</annotation></semantics></math>. You get</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mi>a</mi><mi>n</mi></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mi>e</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} \left(1 + \frac{a}{n}\right)^n = e^a</annotation></semantics></math></p>
+<p>With <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a = 1</annotation></semantics></math> this is <b><span class="gl" tabindex="0" data-c="e-as-a-limit">e as a limit</span></b>. Think of a yearly interest rate <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> that is split into <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> payments. As the payments get more frequent, the yearly factor does not explode. It approaches <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">e^a</annotation></semantics></math>. The same limit shows up in chance: a rare event that has <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> tries with a chance of <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n}</annotation></semantics></math> each stays away with a chance near <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-1}</annotation></semantics></math>, about 37%.</p>
+
+<h2 id="forms-that-only-look-dangerous">Forms that only look dangerous</h2>
+<p><math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi><mo>+</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty + \infty</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi><mo>⋅</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty \cdot \infty</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mn>0</mn><mi mathvariant="normal">∞</mi></msup></mrow><annotation encoding="application/x-tex">0^\infty</annotation></semantics></math> are not <a class="gl" href="../notes/algebraic-limits.html" data-c="indeterminate-form">indeterminate</a>. Their two parts pull the same way. <math class="ccl-m"><semantics><mrow><msup><mn>0</mn><mi mathvariant="normal">∞</mi></msup></mrow><annotation encoding="application/x-tex">0^\infty</annotation></semantics></math> gives 0: a tiny number, multiplied by itself again and again, gets tinier. If you are not sure about a power, take its logarithm and look.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using the rule on a product.</b> There is no such rule. Make a quotient first.</li>
+<li><b>Stopping at the logarithm.</b> If <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\ln y</annotation></semantics></math> goes to 3, then <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> goes to <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">e^3</annotation></semantics></math>.</li>
+<li><b>Saying that <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty - \infty</annotation></semantics></math> is 0.</b> <math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>x</mi></mrow></msqrt><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sqrt{x^2 + 6x} - x</annotation></semantics></math> goes to 3, as you saw with <a class="gl" href="../notes/algebraic-limits.html" data-c="conjugate">conjugates</a>.</li>
+<li><b>Letting one part arrive early.</b> Base and exponent move together.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:other-indeterminate-forms">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="lhospital-rule.html"><span>&larr; Previous topic</span><b>L'Hôpital's rule</b></a><a class="tb-chapter-link next" href="optimization-geometry.html"><span>Next topic &rarr;</span><b>Optimization problems</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/other-indeterminate-forms.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:other-indeterminate-forms">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

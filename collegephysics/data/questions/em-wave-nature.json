@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "em-wave-nature-s1": {
+   "kind": "quantitative",
+   "title": "A wave frozen in time",
+   "text": "The graph shows the electric field of a radio wave along a line at one moment. The wave travels to the right through air, which hardly slows it. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "invented": true,
+   "figure": "em-wave-nature-snapshot"
+  },
+  "em-wave-nature-s2": {
+   "kind": "quantitative",
+   "title": "How long does a signal take?",
+   "text": "Radio signals and light travel at the same speed. The table gives some distances from the Earth, rounded. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "source": "NASA fact sheets and mission pages, values rounded; the distance to Mars changes from day to day",
+   "table": {
+    "caption": "How long does a signal take?",
+    "cols": [
+     "Target",
+     "Distance (m)"
+    ],
+    "rows": [
+     [
+      "The Moon",
+      "3.84 × 10<sup>8</sup>"
+     ],
+     [
+      "Mars, on a certain day",
+      "2.2 × 10<sup>11</sup>"
+     ],
+     [
+      "The Sun",
+      "1.50 × 10<sup>11</sup>"
+     ],
+     [
+      "Proxima Centauri, the nearest star after the Sun",
+      "4.0 × 10<sup>16</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-em-wave-nature-1",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What moves back and forth in an electromagnetic wave?",
+   "options": [
+    "Tiny particles of the air that it passes through",
+    "Electrons that travel along with the wave",
+    "The strengths of an electric and a magnetic field",
+    "The space between the source and the receiver"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At each point the two fields grow, shrink and reverse, over and over.",
+    "options": [
+     "That is a sound wave. An electromagnetic wave needs no air.",
+     "The wave carries no electrons with it.",
+     "Right: nothing material has to move.",
+     "Space stays put. The fields in it change."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-2",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of the wave, in MHz?",
+   "stimulus": "em-wave-nature-s1",
+   "why": {
+    "correct": "The pattern repeats every 3.0 m, so λ = 3.0 m. $f = \\frac{c}{\\lambda} = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{3.0\\ \\text{m}} = 1.0 \\times 10^8$ Hz, or 100 MHz. That is an FM radio station."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        300000000.0,
+        3.0
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "MHz",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          300000000.0,
+          1.5
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "From one zero to the next is just half a wavelength."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          300000000.0,
+          6.0
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "The graph shows two full waves. One wavelength is 3.0 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-3",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the peak of its magnetic field, in nT?",
+   "stimulus": "em-wave-nature-s1",
+   "why": {
+    "correct": "$B = \\frac{E}{c} = \\frac{0.60\\ \\text{V/m}}{3.00 \\times 10^8\\ \\text{m/s}} = 2.0 \\times 10^{-9}$ T, or 2.0 nT."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.6,
+        300000000.0
+       ]
+      },
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "nT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.6,
+          300000000.0
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "Divide by <i>c</i>. The number for <i>B</i> is far smaller than the one for <i>E</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-4",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which way does the magnetic field point at P?",
+   "stimulus": "em-wave-nature-s1",
+   "options": [
+    "Into the page",
+    "Down, opposite to the electric field",
+    "To the right, along the direction of travel",
+    "Out of the page"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The open right hand works here too: thumb <i>E</i>, fingers <i>B</i>, palm toward the motion.",
+    "options": [
+     "With <i>E</i> up and <i>B</i> into the page, the wave would travel to the left.",
+     "The two fields are at right angles to each other.",
+     "Both fields are at right angles to the direction of travel.",
+     "Right: thumb up along <i>E</i>, fingers toward you along <i>B</i>, and the palm faces right, the way the wave goes."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-5",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A quarter of a period later, what is the electric field at the place of P?",
+   "stimulus": "em-wave-nature-s1",
+   "options": [
+    "0.6 V/m, still pointing up",
+    "Zero, on its way to pointing down",
+    "0.6 V/m, now pointing down",
+    "0.3 V/m, still pointing up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slide the whole curve to the right by λ/4 and read it at the old place.",
+    "options": [
+     "The peak has moved on by 0.75 m.",
+     "Right: the wave has moved a quarter wavelength to the right, and the zero from the left has arrived.",
+     "That is the field after half a period.",
+     "That value passes this place earlier, a sixth of a period after the peak."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-6",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does a signal take to reach the Moon, in seconds?",
+   "stimulus": "em-wave-nature-s2",
+   "why": {
+    "correct": "$t = \\frac{d}{c} = \\frac{3.84 \\times 10^8\\ \\text{m}}{3.00 \\times 10^8\\ \\text{m/s}} = 1.28$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      384000000.0,
+      300000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          384000000.0
+         ]
+        },
+        300000000.0
+       ]
+      },
+      "why": "That is the time there <i>and</i> back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-7",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rover on Mars sends a picture and waits for a reply. What is the shortest time it can take, in minutes?",
+   "stimulus": "em-wave-nature-s2",
+   "why": {
+    "correct": "One way: $\\frac{2.2 \\times 10^{11}\\ \\text{m}}{3.00 \\times 10^8\\ \\text{m/s}} = 733$ s. Both ways: 1470 s, or 24 min. Nobody can steer a rover by hand over that distance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          220000000000.0
+         ]
+        },
+        300000000.0
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "rel": 0.0212,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          220000000000.0,
+          300000000.0
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is one way. The reply has to come back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-8",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far away is Proxima Centauri, in light-years? (1 light-year = 9.46 × 10<sup>15</sup> m)",
+   "stimulus": "em-wave-nature-s2",
+   "why": {
+    "correct": "$\\frac{4.0 \\times 10^{16}\\ \\text{m}}{9.46 \\times 10^{15}\\ \\text{m}} = 4.2$ light-years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4e+16,
+      9460000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9460000000000000.0,
+        4e+16
+       ]
+      },
+      "why": "Divide the distance by the length of one light-year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-9",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you see when you look at that star tonight?",
+   "stimulus": "em-wave-nature-s2",
+   "options": [
+    "Light that left it a little over 4 years ago",
+    "Light that left it at the moment when you looked",
+    "Light that left it about 8 minutes ago",
+    "Light that left it about 40 years ago"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Looking far away is looking back in time.",
+    "options": [
+     "Right: a light-year is the distance that light covers in a year.",
+     "Light is fast, but it still needs time.",
+     "That is the light of the Sun.",
+     "4.2 light-years means 4.2 years of travel."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-10",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find 1/√(ε<sub>0</sub>μ<sub>0</sub>) in m/s, with ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²) and μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+   "why": {
+    "correct": "$\\varepsilon_0\\mu_0 = (8.85 \\times 10^{-12})(1.257 \\times 10^{-6}) = 1.11 \\times 10^{-17}\\ \\text{s}^2/\\text{m}^2$. Its square root is $3.33 \\times 10^{-9}$ s/m, and 1 over that is $3.0 \\times 10^8$ m/s. In the 1860s this result told James Clerk Maxwell that light is an electromagnetic wave."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8.85e-12,
+            4e-07
+           ]
+          },
+          3.141592653589793
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8.85e-12,
+            4e-07
+           ]
+          },
+          3.141592653589793
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root of the product first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-11",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Wi-Fi often uses waves of 2.45 GHz. What is their wavelength in air, in cm? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$\\lambda = \\frac{c}{f} = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{2.45 \\times 10^9\\ \\text{Hz}} = 0.122$ m, or 12.2 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        300000000.0
+       ]
+      },
+      2450000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "rel": 0.023,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          2450000000.0
+         ]
+        },
+        300000000.0
+       ]
+      },
+      "why": "Wavelength is speed divided by frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-12",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these charges sends out electromagnetic waves?",
+   "options": [
+    "An electron that sits still on a balloon",
+    "An electron that drifts through space at constant velocity",
+    "A steady current of electrons in a straight wire",
+    "An electron that swings up and down in an antenna"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Waves come from charges that accelerate.",
+    "options": [
+     "It has an electric field, but a steady one.",
+     "No acceleration, no wave.",
+     "It has a steady magnetic field, and a steady field is not a wave.",
+     "Right: its velocity keeps changing."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-13",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "On the Moon there is no air. Two astronauts stand side by side. What reaches from one to the other?",
+   "options": [
+    "Sound and radio waves, but not light",
+    "Light and radio waves, but not sound",
+    "Sound, but neither light nor radio waves",
+    "Neither light, nor radio waves, nor sound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mechanical wave needs matter. Fields can exist in empty space.",
+    "options": [
+     "Sound needs a material, and sunlight reaches the Moon easily.",
+     "Right: electromagnetic waves need no material.",
+     "It is the other way around.",
+     "They see each other in plain sunlight."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-14",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A weather radar hears the echo of a storm 0.24 ms after it sends a pulse. How far away is the storm, in km? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "The pulse goes there and back in 0.24 ms, so one way takes 0.12 ms. $d = (3.00 \\times 10^8\\ \\text{m/s})(1.2 \\times 10^{-4}\\ \\text{s}) = 3.6 \\times 10^4$ m = 36 km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          0.00024
+         ]
+        },
+        2
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          0.00024
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the path there and back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-15",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements hold for every electromagnetic wave in empty space? Select all that apply.",
+   "options": [
+    "It travels at 3.00 × 10<sup>8</sup> m/s",
+    "Its electric and magnetic fields peak together",
+    "Its fields point along the direction of travel",
+    "It has a frequency that depends on the distance from the source"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Same speed, transverse, both fields in step.",
+    "options": [
+     "Right: radio waves and X-rays alike.",
+     "Right: they are in step, and <i>E</i> = <i>cB</i> at each moment.",
+     "They are at right angles to it. The wave is transverse.",
+     "The frequency is set by the source."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-16",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wave passes from space into a block of glass, where it is slower. Its frequency stays the same. What happens to its wavelength?",
+   "options": [
+    "It gets longer",
+    "It stays the same",
+    "It becomes zero",
+    "It gets shorter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The source sets the frequency. The material sets the speed. The wavelength follows from both.",
+    "options": [
+     "A slower wave covers less distance in each cycle.",
+     "Then the frequency would have to drop with the speed.",
+     "The wave still moves, about two thirds as fast.",
+     "Right: λ = <i>v</i>/<i>f</i>, and just <i>v</i> has dropped."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-wave-nature-17",
+   "unit": "electromagnetic-waves",
+   "topic": "em-wave-nature",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The magnetic field of a wave from a phone peaks at 3.2 × 10<sup>−8</sup> T. Write the setup for the peak of its electric field in V/m. Then give the number. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$E = cB = (3.00 \\times 10^8\\ \\text{m/s})(3.2 \\times 10^{-8}\\ \\text{T}) = 9.6$ V/m."
+   },
+   "setup": {
+    "answer": "3.00*10^8 * 3.2*10^-8",
+    "mistakes": [
+     {
+      "expr": "3.2*10^-8 / (3.00*10^8)",
+      "why": "<i>E</i> is <i>c</i> times <i>B</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       300000000.0,
+       3.2e-08
+      ]
+     },
+     "prob": false,
+     "unit": "V/m",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

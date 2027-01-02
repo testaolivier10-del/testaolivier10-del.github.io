@@ -1,0 +1,183 @@
+{
+ "about": "The Ecology app pages. scripts/build-ecology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in ecology/assets/<script>, which mounts into #app. premium names the Premium feature (EcoCore gates it). tools[] are the trainers of docs/ecology-spec.md section 5: page ecology/tools/<slug>.html, script ecology/assets/tools/<slug>.js, model ecology/assets/tools/math/<slug>.js (EcoMath.<camelSlug>), content ecology/data/tools/<slug>.json, validator scripts/lib/ecology-tool-checks/<slug>.mjs, test scripts/test/ecology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; food-web-routes-lab carries none and is free. \"art\": true loads the shared animals (tools/eco-art.js).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Ecology practice problems by chapter, topic or skill: models, life tables and field data, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with models, life tables and field data.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Ecology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Ecology problems in several parts, from population models to food webs and field data, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition ecology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Ecology tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your ecology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every ecology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "food-web-routes-lab",
+   "kind": "simulator",
+   "name": "Food Web Routes Lab",
+   "title": "Food Web Routes Lab",
+   "topic": "indirect-interactions",
+   "blurb": "Make one species rare or common and follow the change along every route.",
+   "lede": "Make one species rare or common and follow the change along every route.",
+   "desc": "Follow a change through a food web: make otters, eagles or crayfish rare or common, see every route it takes, and solve problems on indirect effects.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  },
+  {
+   "slug": "crowding-lab",
+   "kind": "simulator",
+   "name": "Crowding Lab",
+   "title": "Crowding Lab",
+   "topic": "density-dependence",
+   "blurb": "Put birds on an island, change its food or nest sites, and see where numbers settle.",
+   "lede": "Put birds on an island, change its food or nest sites, and see where numbers settle.",
+   "desc": "See where carrying capacity comes from: put sparrows on an island, change food, nest sites, sickness or winters, and find K where births meet deaths.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  },
+  {
+   "slug": "pool-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Pool Lab",
+   "title": "Pool Lab",
+   "topic": "pools-fluxes-water-cycle",
+   "blurb": "Set what flows into a lake, a forest floor or the air, and see when the pool rises, holds or falls.",
+   "lede": "Set what flows into a lake, a forest floor or the air, and see when the pool rises, holds or falls.",
+   "desc": "See why a pool keeps rising while its inflow falls: set the inflow of a lake, a forest floor or the air, watch the outflow follow, and practice residence time.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  },
+  {
+   "slug": "competition-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Competition Lab",
+   "title": "Competition Lab",
+   "topic": "competition-isoclines",
+   "blurb": "Put two rival newts in one pond, move their lines, and see who stays.",
+   "lede": "Put two rival newts in one pond, move their lines, and see who stays.",
+   "desc": "See when two competing species can live together: fill a pond with two newts, drag the zero growth isoclines, and practice K, α and the four outcomes.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  },
+  {
+   "slug": "harvest-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Harvest Lab",
+   "title": "Harvest Lab",
+   "topic": "harvesting-populations",
+   "blurb": "Fish a bay by quota or by boats, send a bad year, and see which stock survives.",
+   "lede": "Fish a bay by quota or by boats, send a bad year, and see which stock survives.",
+   "desc": "See why a fixed quota has a tipping point: fish a bay, read the growth curve, survive a bad year, and practice MSY, balance points and fixed effort.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  },
+  {
+   "slug": "predator-prey-lab",
+   "kind": "simulator",
+   "name": "Predator-Prey Lab",
+   "title": "Predator-Prey Lab",
+   "topic": "predator-prey-stability",
+   "blurb": "Let hares and lynx circle, then add food or hiding places and see if the swings last.",
+   "lede": "Let hares and lynx circle, then add food or hiding places and see if the swings last.",
+   "desc": "See why predators and prey cycle: move hares and lynx on the phase plane, add food or a refuge, and practice isoclines and the paradox of enrichment.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  },
+  {
+   "slug": "life-stage-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Life Stage Lab",
+   "title": "Life Stage Lab",
+   "topic": "leslie-matrix",
+   "blurb": "Help one stage of a sea turtle’s life and see whether the decline stops.",
+   "lede": "Help one stage of a sea turtle’s life and see whether the decline stops.",
+   "desc": "See which life stage decides a population’s future: raise survival in a sea turtle matrix, watch λ, and practice projections and elasticity.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  }
+ ]
+}

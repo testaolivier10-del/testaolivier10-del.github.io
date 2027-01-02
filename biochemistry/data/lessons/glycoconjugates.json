@@ -1,0 +1,72 @@
+{
+ "topic": "glycoconjugates",
+ "hook": "A nurse checks a blood bag twice before a transfusion. What the check is about is one sugar at the end of a chain, on the surface of a red cell.",
+ "prereq": [
+  {
+   "q": "What does SDS-PAGE sort proteins by?",
+   "options": [
+    "The size of the chain",
+    "The charge at pH 7",
+    "The kind of sugar they bind"
+   ],
+   "correct": 0,
+   "why": "SDS covers the chains with charge, so size decides how far they run.",
+   "review": "protein-electrophoresis"
+  },
+  {
+   "q": "What does a glycosidic bond join?",
+   "options": [
+    "The anomeric carbon of a sugar and another molecule",
+    "Two carbon 6 atoms of two sugars",
+    "A sugar and a proton"
+   ],
+   "correct": 0,
+   "why": "The other partner can be a sugar, or a side chain of a protein.",
+   "review": "disaccharides"
+  }
+ ],
+ "figure": {
+  "figure": "glycoconjugates-surface",
+  "caption": "All the sugar chains point away from the cytosol."
+ },
+ "chain": [
+  {
+   "cause": "Enzymes in the ER and Golgi add sugars to proteins",
+   "effect": "the finished chains face the outside of the cell"
+  },
+  {
+   "cause": "Each cell type has its own set of these enzymes",
+   "effect": "its surface carries its own pattern of glycans"
+  },
+  {
+   "cause": "Other proteins, lectins, bind certain patterns",
+   "effect": "cells can recognize and hold on to each other"
+  },
+  {
+   "cause": "A single sugar is changed",
+   "effect": "a different lectin or antibody may bind"
+  }
+ ],
+ "ideas": [
+  "<b>N-linked:</b> on the nitrogen of Asn, in Asn–X–Ser/Thr (X is not Pro). Started in the ER.",
+  "<b>O-linked:</b> on the oxygen of Ser or Thr. Mostly added in the Golgi.",
+  "<b>Glycosaminoglycan:</b> a long chain of repeating two-sugar units with many negative charges.",
+  "<b>Proteoglycan:</b> a core protein with glycosaminoglycan chains.",
+  "<b>Lectins</b> read glycans. Each contact is weak, and many together are strong."
+ ],
+ "misconception": {
+  "wrong": "The sugars on a protein are written in its gene, like its amino acids.",
+  "right": "No template is copied for sugars. The enzymes a cell has, and the shape of the protein, decide what is added. So copies of one protein can carry different glycans."
+ },
+ "check": [
+  "bch-glycoconjugates-1",
+  "bch-glycoconjugates-2",
+  "bch-glycoconjugates-5",
+  "bch-glycoconjugates-6",
+  "bch-glycoconjugates-9",
+  "bch-glycoconjugates-11",
+  "bch-glycoconjugates-13",
+  "bch-glycoconjugates-15"
+ ],
+ "summary": "Sugars are attached to proteins and lipids on the outer side of the cell. N-linked glycans sit on asparagine and O-linked ones on serine or threonine. Proteoglycans carry long charged chains that hold water. Lectins and antibodies read the ends of glycans, and blood types differ in one of those end sugars."
+}

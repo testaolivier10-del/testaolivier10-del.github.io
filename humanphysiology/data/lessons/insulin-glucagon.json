@@ -1,0 +1,73 @@
+{
+ "topic": "insulin-glucagon",
+ "hook": "You can eat a bowl of rice or skip breakfast, and the sugar in your blood stays between about 70 and 140 mg/dL. Two hormones from clusters of cells smaller than a grain of sand see to that.",
+ "prereq": [
+  {
+   "q": "Which event makes a synaptic vesicle fuse with the membrane?",
+   "options": [
+    "Ca<sup>2+</sup> flows into the cell",
+    "K<sup>+</sup> flows into the cell",
+    "Cl<sup>−</sup> flows out of the cell"
+   ],
+   "correct": 0,
+   "why": "The same trigger works in hormone cells.",
+   "review": "synaptic-transmission"
+  },
+  {
+   "q": "A cell closes some of the K<sup>+</sup> channels that set its resting potential. What happens?",
+   "options": [
+    "It depolarizes",
+    "It hyperpolarizes",
+    "Its potential stays the same"
+   ],
+   "correct": 0,
+   "why": "Less K<sup>+</sup> leaves, so the inside becomes less negative.",
+   "review": "resting-potential-ghk"
+  }
+ ],
+ "figure": {
+  "figure": "insulin-glucagon-beta-cell",
+  "caption": "Follow the numbers from sugar outside to insulin outside."
+ },
+ "chain": [
+  {
+   "cause": "Plasma glucose rises",
+   "effect": "more glucose enters the beta cell and is burned"
+  },
+  {
+   "cause": "ATP in the cell rises",
+   "effect": "K<sub>ATP</sub> channels close and the cell depolarizes"
+  },
+  {
+   "cause": "Voltage-gated Ca<sup>2+</sup> channels open",
+   "effect": "vesicles release insulin into the blood"
+  },
+  {
+   "cause": "Insulin acts on muscle, fat and liver",
+   "effect": "glucose goes into cells, the liver releases less, and plasma glucose falls"
+  }
+ ],
+ "ideas": [
+  "<b>Insulin</b> stores fuel. Beta cells release it when glucose is high.",
+  "<b>Glucagon</b> has the liver release glucose. Alpha cells release it when glucose is low.",
+  "The beta cell senses glucose by burning it: ATP closes K<sub>ATP</sub> channels.",
+  "C-peptide leaves with insulin, one for one, and lasts longer.",
+  "Gut hormones make the insulin response to a meal larger. This is the incretin effect.",
+  "The liver reads the ratio of insulin to glucagon."
+ ],
+ "misconception": {
+  "wrong": "Insulin lets glucose into every cell, so without it no cell can take up sugar.",
+  "right": "Resting muscle and fat need insulin for most of their uptake. The brain, red blood cells, kidneys and the liver have carriers in place all the time."
+ },
+ "check": [
+  "hph-insulin-glucagon-1",
+  "hph-insulin-glucagon-2",
+  "hph-insulin-glucagon-5",
+  "hph-insulin-glucagon-6",
+  "hph-insulin-glucagon-8",
+  "hph-insulin-glucagon-10",
+  "hph-insulin-glucagon-13",
+  "hph-insulin-glucagon-16"
+ ],
+ "summary": "The beta cell burns glucose, and the ATP closes its K<sub>ATP</sub> channels. The cell depolarizes, Ca<sup>2+</sup> enters and insulin leaves. Insulin puts glucose into muscle and fat with GLUT4 and has the liver store it. Glucagon does the opposite in the liver. Which one wins depends on their ratio."
+}

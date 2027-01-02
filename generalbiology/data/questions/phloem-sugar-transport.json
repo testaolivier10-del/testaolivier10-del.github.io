@@ -1,0 +1,625 @@
+{
+ "stimuli": {
+  "phloem-sugar-transport-s1": {
+   "kind": "quantitative",
+   "title": "Pressure in a bean",
+   "text": "In a bean plant in the light, the solute potential and the total water potential are measured in the phloem at two places. The phloem is close to balance with the xylem beside it. The two places are 0.60 m apart.",
+   "invented": true,
+   "table": {
+    "caption": "Inside the sieve tubes (invented data for practice)",
+    "cols": [
+     "Place",
+     "Ψ (MPa)",
+     "Ψs (MPa)"
+    ],
+    "rows": [
+     [
+      "Source leaf",
+      "−0.70",
+      "−1.90"
+     ],
+     [
+      "Root tip",
+      "−0.30",
+      "−0.90"
+     ]
+    ]
+   }
+  },
+  "phloem-sugar-transport-s2": {
+   "kind": "quantitative",
+   "title": "How fast is the sap?",
+   "text": "One leaf of a squash vine is given CO<sub>2</sub> with radioactive carbon for a few minutes. Aphids, insects that feed by pushing a fine mouth tube into a single sieve tube, sit on the stem at three points. Their mouth tubes are cut off, and sap flows out. The time at which it becomes radioactive is noted.",
+   "invented": true,
+   "table": {
+    "caption": "Arrival of the label (invented data for practice)",
+    "cols": [
+     "Distance from the leaf (cm)",
+     "Time (min)"
+    ],
+    "rows": [
+     [
+      "20",
+      "32"
+     ],
+     [
+      "60",
+      "72"
+     ],
+     [
+      "110",
+      "122"
+     ]
+    ]
+   }
+  },
+  "phloem-sugar-transport-s3": {
+   "kind": "quantitative",
+   "title": "Two years in the life of a beet",
+   "text": "A sugar beet grows leaves and a thick root in its first year. In the second year it sends up a tall flower stalk. The sugar in one root is estimated at four times.",
+   "invented": true,
+   "table": {
+    "caption": "Sugar in a beet root (invented data for practice)",
+    "cols": [
+     "When",
+     "Sugar in the root (g)"
+    ],
+    "rows": [
+     [
+      "Year 1, July",
+      "20"
+     ],
+     [
+      "Year 1, October",
+      "130"
+     ],
+     [
+      "Year 2, April",
+      "115"
+     ],
+     [
+      "Year 2, June",
+      "35"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-phloem-sugar-transport-1",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a sink, in a plant?",
+   "options": [
+    "A part that makes more sugar than it uses",
+    "The lowest part of the root system",
+    "A tube through which water drains into the soil",
+    "A part that takes in more sugar than it makes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Follow the sugar: out of a source and into a sink.",
+    "options": [
+     "That is a source.",
+     "A sink is defined by sugar, not by its place. A fruit at the top of a tree is one.",
+     "Plants have no such tube.",
+     "Right: roots, buds, flowers, fruits and seeds are common ones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-2",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a sieve-tube element need a companion cell?",
+   "options": [
+    "It is dead and has to be held upright",
+    "It has lost its nucleus and ribosomes",
+    "It has no cell wall of its own",
+    "It leaks sugar unless a neighbor covers its wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tube with less inside it lets sap through more easily.",
+    "options": [
+     "It is alive. The dead tubes are in the xylem.",
+     "Right: the neighbor makes proteins for both and passes them through plasmodesmata.",
+     "It has a wall, with large pores in the end walls.",
+     "Its membrane holds the sugar in. The companion cell helps to load it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-3",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pressure potential in the sieve tube at the source, in MPa?",
+   "stimulus": "phloem-sugar-transport-s1",
+   "why": {
+    "correct": "Ψ<sub>p</sub> = Ψ − Ψ<sub>s</sub> = −0.70 − (−1.90) = 1.20 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.7,
+      -1.9
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": -2.6,
+      "why": "Subtract the solute potential. Taking away a negative number adds it."
+     },
+     {
+      "value": -1.2,
+      "why": "A full living cell pushes out, so the pressure is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-4",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pressure potential in the sieve tube at the root tip, in MPa?",
+   "stimulus": "phloem-sugar-transport-s1",
+   "why": {
+    "correct": "Ψ<sub>p</sub> = −0.30 − (−0.90) = 0.60 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.3,
+      -0.9
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": -1.2,
+      "why": "Subtract the solute potential: −0.30 + 0.90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-5",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the pressure fall for each meter of tube, in MPa per meter?",
+   "stimulus": "phloem-sugar-transport-s1",
+   "why": {
+    "correct": "$\\frac{1.20 - 0.60}{0.60} = 1.0$ MPa per meter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.6
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "MPa/m",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the whole drop. Divide by the 0.60 m between the places."
+     },
+     {
+      "value": 2,
+      "why": "Use the difference in pressure on top, not the pressure at the source."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-6",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The total water potential is lower in the leaf than in the root. How can the sap still flow from leaf to root?",
+   "stimulus": "phloem-sugar-transport-s1",
+   "options": [
+    "No membrane is crossed on the way, so pressure decides",
+    "Gravity pulls the sap down, as the leaf is above the root",
+    "Companion cells push the sap from each element to the next with ATP",
+    "Water potential does not apply to living cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At each end water crosses a membrane, so Ψ decides. Along the tube there is none, so Ψ<sub>p</sub> decides.",
+    "options": [
+     "Right: solute counts when water has to cross a membrane. In an open tube the fluid moves toward lower pressure and takes the sugar with it.",
+     "Sap also flows up to fruits and buds.",
+     "They load sugar at the ends. The flow in between needs no ATP.",
+     "It does. It sets where water enters and leaves the tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-7",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the label move between 20 cm and 110 cm, in centimeters per minute?",
+   "stimulus": "phloem-sugar-transport-s2",
+   "why": {
+    "correct": "$\\frac{110 - 20}{122 - 32} = \\frac{90}{90} = 1.0$ cm per minute, or 60 cm in an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        110,
+        20
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        122,
+        32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/min",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        110,
+        122
+       ]
+      },
+      "why": "Use the difference between the points. The first minutes went into making and loading the sugar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-8",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The label needs 32 minutes for the first 20 cm, but 40 minutes for the next 40 cm. What explains this best?",
+   "stimulus": "phloem-sugar-transport-s2",
+   "options": [
+    "The sap runs faster the farther it is from the leaf",
+    "The first aphid took more time to notice the sugar",
+    "Part of that time went into making and loading sugar",
+    "Radioactive sugar is much heavier and so it starts more slowly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A time from the start of a test often holds steps you did not mean to measure.",
+    "options": [
+     "The speed from 20 to 60 cm and from 60 to 110 cm is the same.",
+     "Its mouth tube was cut off. The sap comes out by its own pressure.",
+     "Right: at 1 cm a minute the trip of 20 cm takes 20 minutes. About 12 more went into the steps before.",
+     "Its mass differs by very little."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-9",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sap goes on dripping from the cut mouth tubes for hours. What does that show?",
+   "stimulus": "phloem-sugar-transport-s2",
+   "options": [
+    "The aphid keeps on sucking",
+    "The sap in a sieve tube is under pressure",
+    "The sap is pulled up by transpiration",
+    "The plant pumps sap into wounds to feed insects"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Xylem sap is under a pull. Phloem sap is under a push.",
+    "options": [
+     "The aphid is gone.",
+     "Right: it is pushed out, as water leaves a hole in a garden hose.",
+     "That is xylem, where a cut lets air in.",
+     "The flow comes from the pressure that was there already."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-10",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much sugar did the root gain on average each month from July to October of year 1, in g?",
+   "stimulus": "phloem-sugar-transport-s3",
+   "why": {
+    "correct": "$\\frac{130 - 20}{3} \\approx 37$ g each month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        130,
+        20
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 110,
+      "why": "That is the gain over three months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-11",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the root between April and June of year 2?",
+   "stimulus": "phloem-sugar-transport-s3",
+   "options": [
+    "A source, since it gives out sugar",
+    "A sink, since roots do not photosynthesize",
+    "A sink, since it lies below the leaves",
+    "Neither, since it is not growing in this time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One organ, two roles, at different times of the year.",
+    "options": [
+     "Right: it loses 80 g while new leaves and flowers form.",
+     "A part that stores sugar can also give it back.",
+     "Position does not decide it.",
+     "It exports sugar. That makes it a source."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-12",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which direction does the phloem carry most of the root’s sugar in May of year 2?",
+   "stimulus": "phloem-sugar-transport-s3",
+   "options": [
+    "Down, as phloem carries sap in that direction",
+    "Down, as the xylem carries sap up",
+    "In both directions in the same sieve tube",
+    "Up, from the root to the new shoot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Xylem goes up. Phloem goes from source to sink.",
+    "options": [
+     "Phloem goes from source to sink, up or down.",
+     "The two do not have to be opposite.",
+     "One tube carries sap one way at a time.",
+     "Right: the source is now at the bottom."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-13",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps of sugar transport need ATP in a plant that loads sucrose by cotransport? Select all that apply.",
+   "options": [
+    "The flow of sap along the sieve tube",
+    "Pumping H<sup>+</sup> out of the companion cell",
+    "The entry of water from the xylem"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The energy is spent at the ends. The middle is plumbing.",
+    "options": [
+     "Pressure drives it.",
+     "Right: the pump uses ATP. H<sup>+</sup> then flows back in and brings sucrose with it.",
+     "Osmosis is passive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-14",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do sieve-tube elements differ from vessel elements? Select all that apply.",
+   "options": [
+    "They are alive when they carry sap",
+    "They have lignin in thick, stiff walls",
+    "They carry water and minerals up from the soil",
+    "Their contents are under positive pressure"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A membrane is needed to hold sugar in. A dead tube could not do that.",
+    "options": [
+     "Right: they have a membrane and cytoplasm, though no nucleus.",
+     "That is true of vessel elements.",
+     "That is the work of xylem.",
+     "Right: vessels are usually under a pull."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-15",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Phloem sap holds 200 g of sucrose in each liter. A growing melon takes in 0.15 L of sap a day. Set up the grams of sucrose it receives in 10 days.",
+   "why": {
+    "correct": "$200 \\times 0.15 \\times 10 = 300$ g."
+   },
+   "setup": {
+    "answer": "200*0.15*10",
+    "mistakes": [
+     {
+      "expr": "200*0.15*1",
+      "why": "That is for one day. Multiply by 10."
+     },
+     {
+      "expr": "200/0.15*10",
+      "why": "Grams per liter times liters gives grams."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       200,
+       {
+        "fn": "mul",
+        "args": [
+         0.15,
+         10
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-16",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gardener picks off all but two of the small fruits on a young apple branch. The two that stay grow much larger than usual. Why?",
+   "options": [
+    "Each fruit makes more sugar by photosynthesis",
+    "Fewer sinks share the sugar from the same leaves",
+    "The leaves turn into sinks when fruits are removed",
+    "The branch sends its water up faster in the phloem"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fruit growers thin their trees for this reason.",
+    "options": [
+     "A young apple is green and makes a little, but most of its sugar arrives in phloem.",
+     "Right: the sources are unchanged, so each fruit gets a larger share.",
+     "Grown leaves in the light go on giving out sugar.",
+     "Water comes up in the xylem."
+    ]
+   }
+  },
+  {
+   "id": "gbi-phloem-sugar-transport-17",
+   "unit": "plant-form-transport",
+   "topic": "phloem-sugar-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemical stops the proton pumps of the companion cells in a leaf. What happens first?",
+   "options": [
+    "Water stops rising in the xylem",
+    "The roots send sugar up to the leaf",
+    "Less sugar enters the sieve tubes and their pressure falls",
+    "More sucrose leaks into the sieve tubes from cells by diffusion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Loading makes the pressure, and pressure makes the flow.",
+    "options": [
+     "Transpiration still pulls water up.",
+     "Roots hold little spare sugar, and nothing calls it up yet.",
+     "Right: with less solute, less water enters. The flow to the sinks slows.",
+     "The tube holds more sugar than the cells around it, so diffusion would go the other way."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Functions, domain and range — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Every idea in calculus is a question about a function. How fast is it changing? How much has it added up to?">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/function-basics.html">
+<meta property="og:title" content="Functions, domain and range — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Every idea in calculus is a question about a function. How fast is it changing? How much has it added up to?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/function-basics.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/function-basics.html#reading",
+      "name": "Functions, domain and range",
+      "url": "https://levlprep.com/collegecalculus/notes/function-basics.html",
+      "description": "Every idea in calculus is a question about a function. How fast is it changing? How much has it added up to?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "functions domain and range explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Functions you need",
+          "item": "https://levlprep.com/collegecalculus/chapters/functions-review.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Functions, domain and range: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/function-basics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="function-basics" data-unit="functions-review">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/functions-review.html">Functions you need</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Functions, domain and range: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.1</p>
+<h1 class="deck bk-title" id="r3Title">Functions, domain <span>and range</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=function-basics">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/function-basics.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="function-basics">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/functions-review.html"><span class="bk-toc-chap-n">1</span><span><b>Functions you need</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="functions-review"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="function-basics"><a href="#main" aria-current="page"><span class="bk-toc-n">1.1</span>Functions, domain and range</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-input-one-output">One input, one output</a><a href="#domain-and-range">Domain and range</a><a href="#putting-an-expression-into-a-function">Putting an expression into a function</a><a href="#functions-in-pieces">Functions in pieces</a><a href="#even-and-odd">Even and odd</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="function-families"><a href="function-families.html"><span class="bk-toc-n">1.2</span>Linear, polynomial, rational and power functions</a></li><li data-toc-t="transform-combine"><a href="transform-combine.html"><span class="bk-toc-n">1.3</span>Transforming and combining functions</a></li><li data-toc-t="trig-review"><a href="trig-review.html"><span class="bk-toc-n">1.4</span>Trigonometric functions</a></li><li data-toc-t="inverse-functions"><a href="inverse-functions.html"><span class="bk-toc-n">1.5</span>Inverse functions</a></li><li data-toc-t="exponentials-logs"><a href="exponentials-logs.html"><span class="bk-toc-n">1.6</span>Exponential and logarithmic functions</a></li><li data-toc-t="inverse-trig-functions"><a href="inverse-trig-functions.html"><span class="bk-toc-n">1.7</span>Inverse trigonometric functions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/limits.html"><span class="bk-toc-n">2</span>Limits</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Every idea in calculus is a question about a <span class="gl" tabindex="0" data-c="function">function</span>. How fast is it changing? How much has it added up to? So it pays to be quick and sure with functions before anything else. This page is a review, and it points out the places where later chapters trip people up.</p>
+
+<h2 id="one-input-one-output">One input, one output</h2>
+<p>Weigh a letter at the post office and the scale shows one number. Weigh it again and you get the same number. A <b>function</b> works like that: it is a rule that gives exactly one output for each allowed input. We write <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> for the output that <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> gives to the input <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>The rule can be a formula, a table, a graph or a sentence. Two inputs may share an output. For <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = x^2</annotation></semantics></math>, both 3 and −3 give 9, and that is fine. What may not happen is one input with two outputs.</p>
+<p>On a graph, the outputs for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3</annotation></semantics></math> are the heights of all the points on the vertical line through 3. So a graph shows a function when no vertical line meets it more than once. This is the <b><span class="gl" tabindex="0" data-c="vertical-line-test">vertical line test</span></b>. A full circle fails it.</p>
+
+<h2 id="domain-and-range">Domain and range</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="domain">domain</span></b> is the set of inputs the function accepts. The <b><span class="gl" tabindex="0" data-c="range">range</span></b> is the set of outputs it really produces.</p>
+<figure id="fig-shadow"  class="ccl-figure"><div class="ccl-figimg" data-fig="function-basics-domain-range"><img src="../figures/function-basics-domain-range.svg" alt="A curve that starts and ends with filled dots. A blue bar on the horizontal axis under the curve marks the domain. An orange bar on the vertical axis beside the curve marks the range, from the lowest to the highest height the curve reaches." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Read the domain along the horizontal axis and the range along the vertical one. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>When a function is given only by a formula, its domain is every real number for which the formula makes sense. With the functions of algebra, two things cause trouble:</p>
+<ul>
+<li>a denominator equal to 0,</li>
+<li>a square root (or any even root) of a negative number.</li>
+</ul>
+<p>We write domains with intervals. A square bracket includes the end and a round one leaves it out, so <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>,</mo><mn>7</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[2, 7)</annotation></semantics></math> means <math class="ccl-m"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2 \le x \lt 7</annotation></semantics></math>. The sign <math class="ccl-m"><semantics><mrow><mo>∪</mo></mrow><annotation encoding="application/x-tex">\cup</annotation></semantics></math> joins two intervals.</p>
+<div class="worked">
+<p><b>Worked problem: a domain with two conditions.</b> Find the domain of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><msqrt><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\sqrt{x + 5}}{x^2 - 9}</annotation></semantics></math>.</p>
+<p><b>1. The root:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mn>5</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x + 5 \ge 0</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x \ge -5</annotation></semantics></math>.</p>
+<p><b>2. The denominator:</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x^2 - 9 = (x - 3)(x + 3)</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x \ne 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≠</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x \ne -3</annotation></semantics></math>.</p>
+<p><b>3. Both at once:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[-5, -3) \cup (-3, 3) \cup (3, \infty)</annotation></semantics></math>.</p>
+<p><b>4. Test one input:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = -4</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mfrac><msqrt><mn>1</mn></msqrt><mn>7</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sqrt{1}}{7}</annotation></semantics></math>, which is a number. Good.</p>
+</div>
+<p>A story can shrink the domain further. The formula <math class="ccl-m"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A(w) = w(8 - w)</annotation></semantics></math> accepts any number, but if <math class="ccl-m"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math> is the width of a garden bed and <math class="ccl-m"><semantics><mrow><mn>8</mn><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">8 - w</annotation></semantics></math> its length, then only <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>w</mi><mo>&lt;</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">0 \lt w \lt 8</annotation></semantics></math> makes sense.</p>
+
+<h2 id="putting-an-expression-into-a-function">Putting an expression into a function</h2>
+<p>The input does not have to be a number. To find <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x + h)</annotation></semantics></math>, write <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x + h)</annotation></semantics></math>, with its brackets, wherever <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> stood. You will do this hundreds of times in the next chapters.</p>
+<div class="worked">
+<p><b>Worked problem: a change in output.</b> Let <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = 2x^2 - 5x</annotation></semantics></math>. Simplify <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x + h) - f(x)</annotation></semantics></math>.</p>
+<p><b>1. Replace:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x + h)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>5</mn><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2(x + h)^2 - 5(x + h)</annotation></semantics></math>.</p>
+<p><b>2. Expand:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mi>h</mi><mo>+</mo><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>−</mo><mn>5</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">2x^2 + 4xh + 2h^2 - 5x - 5h</annotation></semantics></math>.</p>
+<p><b>3. Subtract all of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2x^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>4</mn><mi>x</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">+ 4xh</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>−</mo><mn>5</mn><mi>h</mi><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">+ 2h^2 - 5x - 5h - 2x^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>5</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">+ 5x</annotation></semantics></math>.</p>
+<p><b>4. Collect:</b> <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>x</mi><mi>h</mi><mo>+</mo><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">4xh + 2h^2 - 5h</annotation></semantics></math>.</p>
+<p>Every term that is left has an <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> in it. If one of yours does not, look for a slip: when <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h = 0</annotation></semantics></math> the output has not changed, so the answer has to be 0.</p>
+</div>
+
+<h2 id="functions-in-pieces">Functions in pieces</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="piecewise-function">piecewise function</span></b> has more than one formula, and the input tells you which to use:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo stretchy="true">{</mo><mtable columnalign="left left" columnspacing="1em"><mtr><mtd><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn></mrow></mtd><mtd><mrow><mtext>if </mtext><mo>−</mo><mn>2</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>3</mn><mo>−</mo><mi>x</mi></mrow></mtd><mtd><mrow><mtext>if </mtext><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>4</mn></mrow></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(x) = \begin{cases} x^2 - 2 &amp; \text{if } -2 \le x \le 1 \\ 3 - x &amp; \text{if } 1 \lt x \le 4 \end{cases}</annotation></semantics></math></p>
+<p>Look at the input first and choose the row it belongs to. Then use that row alone. For <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(1)</annotation></semantics></math> the first row applies, so <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(1) = 1 - 2 = -1</annotation></semantics></math>.</p>
+<figure id="fig-pieces"  class="ccl-figure"><div class="ccl-figimg" data-fig="function-basics-two-piece-graph"><img src="../figures/function-basics-two-piece-graph.svg" alt="A graph on a grid. The first piece is part of a parabola from a filled dot at (negative 2, 2), down to its lowest point at (0, negative 2), and up to a filled dot at (1, negative 1). The second piece is a straight line from an open circle at (1, 2) down to a filled dot at (4, negative 1)." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The filled dot at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, -1)</annotation></semantics></math> is the value at 1. The open circle at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2)</annotation></semantics></math> shows where the line would have started. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The absolute value is the example you will meet most: <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> when <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \ge 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math> when <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \lt 0</annotation></semantics></math>. To remove the bars from <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x - 5|</annotation></semantics></math>, ask when the inside is negative. For <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x \lt 5</annotation></semantics></math> it is, so there <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">|</mo><mo>=</mo><mn>5</mn><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">|x - 5| = 5 - x</annotation></semantics></math>.</p>
+
+<h2 id="even-and-odd">Even and odd</h2>
+<p>Replace <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> by <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math> and simplify.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>You get</th><th>Name</th><th>Graph</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> again</th><td><b><span class="gl" tabindex="0" data-c="even-function">even function</span></b></td><td>mirror image in the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis</td><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^4 + 1</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-f(x)</annotation></semantics></math></th><td><b><span class="gl" tabindex="0" data-c="odd-function">odd function</span></b></td><td>same after a half turn about the origin</td><td><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^3</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math></td></tr>
+<tr><th>something else</th><td>neither</td><td>neither symmetry</td><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2 + x</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>Most functions are neither. When there is a symmetry, it halves your work: you study one side and copy the other.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Writing <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x + h)</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f(x) + h</annotation></semantics></math>.</b> The <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> changes the input. For <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> you need <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x + h)^2</annotation></semantics></math>.</li>
+<li><b>Dropping the brackets when you subtract.</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-(2x^2 - 5x)</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">-2x^2 + 5x</annotation></semantics></math>.</li>
+<li><b>Canceling and then forgetting the domain.</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^2 - 4}{x - 2}</annotation></semantics></math> equals <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x + 2</annotation></semantics></math> for every <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> except 2, where it has no value.</li>
+<li><b>Reading an open circle as a value.</b> The filled dot is the value.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:function-basics">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link next" href="function-families.html"><span>Next topic &rarr;</span><b>Linear, polynomial, rational and power functions</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/function-basics.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:function-basics">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

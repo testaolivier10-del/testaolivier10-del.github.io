@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Separable equations — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You can integrate y′ = cos x directly. You cannot integrate y′ = −0.04y² directly, because the right side contains the function you are looking for.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/separable-equations.html">
+<meta property="og:title" content="Separable equations — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You can integrate y′ = cos x directly. You cannot integrate y′ = −0.04y² directly, because the right side contains the function you are looking for.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/separable-equations.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/separable-equations.html#reading",
+      "name": "Separable equations",
+      "url": "https://levlprep.com/collegecalculus/notes/separable-equations.html",
+      "description": "You can integrate y′ = cos x directly. You cannot integrate y′ = −0.04y² directly, because the right side contains the function you are looking for.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "separable equations explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "First differential equations",
+          "item": "https://levlprep.com/collegecalculus/chapters/differential-equations.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Separable equations: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/separable-equations.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="separable-equations" data-unit="differential-equations">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/differential-equations.html">First differential equations</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Separable equations: notes</span></nav>
+<p class="issue">Chapter 15 <i></i> Topic 15.4</p>
+<h1 class="deck bk-title" id="r3Title">Separable <span>equations</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=separable-equations">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/separable-equations.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="separable-equations">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 15 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+    <a class="bk-toc-chap" href="../chapters/differential-equations.html"><span class="bk-toc-chap-n">15</span><span><b>First differential equations</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="differential-equations"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="differential-equation-solutions"><a href="differential-equation-solutions.html"><span class="bk-toc-n">15.1</span>What a differential equation is</a></li><li data-toc-t="slope-fields"><a href="slope-fields.html"><span class="bk-toc-n">15.2</span>Slope fields</a></li><li data-toc-t="eulers-method"><a href="eulers-method.html"><span class="bk-toc-n">15.3</span>Euler's method</a></li><li class="current" data-toc-t="separable-equations"><a href="#main" aria-current="page"><span class="bk-toc-n">15.4</span>Separable equations</a><div class="bk-toc-onpage"><p>On this page</p><a href="#sort-then-integrate">Sort, then integrate</a><a href="#when-a-logarithm-appears">When a logarithm appears</a><a href="#solutions-that-get-lost">Solutions that get lost</a><a href="#leave-it-implicit">Leave it implicit?</a><a href="#curves-that-cross-at-right-angles">Curves that cross at right angles</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="mixing-cooling"><a href="mixing-cooling.html"><span class="bk-toc-n">15.5</span>Mixing and cooling problems</a></li><li data-toc-t="logistic-growth"><a href="logistic-growth.html"><span class="bk-toc-n">15.6</span>Logistic growth</a></li><li data-toc-t="linear-first-order"><a href="linear-first-order.html"><span class="bk-toc-n">15.7</span>Linear first-order equations</a></li><li data-toc-t="second-order-linear"><a href="second-order-linear.html"><span class="bk-toc-n">15.8</span>Second-order linear equations</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/sequences-series.html"><span class="bk-toc-n">16</span>Sequences and series</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You can integrate <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' = \cos x</annotation></semantics></math> directly. You cannot integrate <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.04</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = -0.04y^2</annotation></semantics></math> directly, because the right side contains the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> you are looking for. But there is a way out that works for a large class of equations: sort the letters.</p>
+
+<h2 id="sort-then-integrate">Sort, then integrate</h2>
+<p>An equation is <b><span class="gl" tabindex="0" data-c="separable-equation">separable</span></b> if you can write it as a product, <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>h</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = g(x)\,h(y)</annotation></semantics></math>. The method is called <b><span class="gl" tabindex="0" data-c="separation-of-variables">separation of variables</span></b>:</p>
+<ol>
+<li><b>Sort.</b> Divide by <math class="ccl-m"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(y)</annotation></semantics></math> and multiply by <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{1}{h(y)}\,dy = g(x)\,dx</annotation></semantics></math>.</li>
+<li><b>Integrate</b> both sides. One constant is enough.</li>
+<li><b>Use the condition</b> to find the constant.</li>
+<li><b>Solve for <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></b>, if you can.</li>
+</ol>
+<p>May you treat <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> like that? The step has a solid reason. Write the equation as <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mfrac><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{1}{h(y)}y' = g(x)</annotation></semantics></math> and integrate with respect to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. On the left side the <a class="gl" href="../notes/u-substitution.html" data-c="substitution-rule">substitution rule</a> turns <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y'\,dx</annotation></semantics></math> into <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math>. So the shortcut is just a substitution.</p>
+<div class="worked">
+<p><b>Worked problem: a gliding boat.</b> The speed follows <math class="ccl-m"><semantics><mrow><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.1</mn><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v' = -0.1v^2</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">v(0) = 4</annotation></semantics></math> (meters per second). Find <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t)</annotation></semantics></math>.</p>
+<p><b>1. Sort:</b> <math class="ccl-m"><semantics><mrow><msup><mi>v</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>v</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.1</mn><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">v^{-2}\,dv = -0.1\,dt</annotation></semantics></math>.</p>
+<p><b>2. Integrate:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mi>v</mi></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.1</mn><mi>t</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">-\frac{1}{v} = -0.1t + C</annotation></semantics></math>.</p>
+<p><b>3. Condition:</b> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">-\frac{1}{4} = C</annotation></semantics></math>.</p>
+<p><b>4. Solve:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>v</mi></mfrac><mo>=</mo><mn>0.1</mn><mi>t</mi><mo>+</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\frac{1}{v} = 0.1t + 0.25</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mrow><mn>0.1</mn><mi>t</mi><mo>+</mo><mn>0.25</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{0.1t + 0.25}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>4</mn><mrow><mn>1</mn><mo>+</mo><mn>0.4</mn><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{4}{1 + 0.4t}</annotation></semantics></math>.</p>
+<p><b>5. Check:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">v'</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mn>4</mn><mo>⋅</mo><mn>0.4</mn></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>0.4</mn><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= -\frac{4 \cdot 0.4}{(1 + 0.4t)^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.6</mn><mo>⋅</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">= -1.6 \cdot \frac{v^2}{16}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.1</mn><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= -0.1v^2</annotation></semantics></math>. Good.</p>
+</div>
+<figure id="fig-boat"  class="ccl-figure"><div class="ccl-figimg" data-fig="separable-equations-boat"><img src="../figures/separable-equations-boat.svg" alt="The speed starts at 5 meters per second and falls quickly at first, then slowly. The region under the first part of the curve is shaded and labeled distance." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The same law with other numbers: start at 5 meters per second and v′ = −0.04v². <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="when-a-logarithm-appears">When a logarithm appears</h2>
+<p>For <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">y' = 3x^2y</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mi>y</mi></mfrac><mo>=</mo><mo largeop="true" movablelimits="false">∫</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{dy}{y} = \int 3x^2\,dx</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>y</mi><mo stretchy="false">|</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln|y| = x^3 + C</annotation></semantics></math>. Undo the <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a>: <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>y</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|y|</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>C</mi></mrow></msup></mrow><annotation encoding="application/x-tex">= e^{x^3 + C}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>e</mi><mi>C</mi></msup><msup><mi>e</mi><msup><mi>x</mi><mn>3</mn></msup></msup></mrow><annotation encoding="application/x-tex">= e^C e^{x^3}</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">±</mo><msup><mi>e</mi><mi>C</mi></msup><msup><mi>e</mi><msup><mi>x</mi><mn>3</mn></msup></msup></mrow><annotation encoding="application/x-tex">y = \pm e^C e^{x^3}</annotation></semantics></math>, and you may call the whole factor <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>A</mi><msup><mi>e</mi><msup><mi>x</mi><mn>3</mn></msup></msup></mrow><annotation encoding="application/x-tex">y = Ae^{x^3}</annotation></semantics></math></p>
+<p>The sum in the exponent has become a factor in front. This is a common place for a slip: the constant is no longer added.</p>
+<div class="worked">
+<p><b>Worked problem: with a condition.</b> Solve <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mrow><mi>y</mi><mo>+</mo><mn>2</mn></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">y' = \frac{y + 2}{x}</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y(3) = 4</annotation></semantics></math>.</p>
+<p><b>1. Sort and integrate:</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>y</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\int \frac{dy}{y + 2} = \int \frac{dx}{x}</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>y</mi><mo>+</mo><mn>2</mn><mo stretchy="false">|</mo><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln|y + 2| = \ln x + C</annotation></semantics></math>.</p>
+<p><b>2. Undo:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>+</mo><mn>2</mn><mo>=</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y + 2 = Ax</annotation></semantics></math>.</p>
+<p><b>3. Condition:</b> <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">4 + 2 = 3A</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A = 2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y = 2x - 2</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="solutions-that-get-lost">Solutions that get lost</h2>
+<p>When you divide by <math class="ccl-m"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(y)</annotation></semantics></math>, you assume that it is not 0. But if <math class="ccl-m"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h(c) = 0</annotation></semantics></math>, then the constant <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y = c</annotation></semantics></math> makes both sides 0, so it is a solution. Sometimes it comes back at the end: in <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>A</mi><msup><mi>e</mi><msup><mi>x</mi><mn>3</mn></msup></msup></mrow><annotation encoding="application/x-tex">y = Ae^{x^3}</annotation></semantics></math> it is the case <math class="ccl-m"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A = 0</annotation></semantics></math>. Sometimes it does not. For <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = 2xy^2</annotation></semantics></math> you find <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">y = -\frac{1}{x^2 + C}</annotation></semantics></math>, and no <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math>. That is a <b><span class="gl" tabindex="0" data-c="lost-solution">lost solution</span></b>. So before you divide, write down where <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> is 0.</p>
+
+<h2 id="leave-it-implicit">Leave it implicit?</h2>
+<p>Sometimes you cannot solve for <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. From <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>y</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(y^4 + 1)y' = x</annotation></semantics></math> follows <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>y</mi><mn>5</mn></msup><mn>5</mn></mfrac><mo>+</mo><mi>y</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\frac{y^5}{5} + y = \frac{x^2}{2} + C</annotation></semantics></math>, and that is the final answer: an implicit solution. If you take a root, choose the sign that fits the condition.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Equation</th><th>Separable?</th><th>Sorted</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>x</mi><mi>y</mi><mo>+</mo><mn>5</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y' = xy + 5x</annotation></semantics></math></th><td>yes, factor out <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>y</mi><mo>+</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{y + 5} = x\,dx</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mi>y</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y' = e^{2x - y}</annotation></semantics></math></th><td>yes, <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>⋅</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>y</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{2x} \cdot e^{-y}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>y</mi></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">e^y\,dy = e^{2x}\,dx</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>7</mn><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y' = 7 - y</annotation></semantics></math></th><td>yes, with the factor <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g(x) = 1</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mn>7</mn><mo>−</mo><mi>y</mi></mrow></mfrac><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{7 - y} = dx</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y' = x + y</annotation></semantics></math></th><td>no</td><td>a sum cannot be sorted</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="curves-that-cross-at-right-angles">Curves that cross at right angles</h2>
+<p>On a map, the steepest way uphill crosses each contour line at a right angle. A curve that meets all members of a family like that is an <b><span class="gl" tabindex="0" data-c="orthogonal-trajectory">orthogonal trajectory</span></b>. To find one, get the slope of the family without its constant, take minus one over it, and solve the new equation.</p>
+<figure id="fig-angles"  class="ccl-figure"><div class="ccl-figimg" data-fig="separable-equations-right-angles"><img src="../figures/separable-equations-right-angles.svg" alt="Green curves y = Cx cubed fan out from the origin. Orange ellipses around the origin cross each of them at a right angle. The point (3, 1) is marked on the outer ellipse." width="640" height="506" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The green curves are y = Cx³. Each orange curve crosses all of them at a right angle. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For the family <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mi>C</mi><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{C}{x}</annotation></semantics></math>, for example, <math class="ccl-m"><semantics><mrow><mi>C</mi><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">C = xy</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>C</mi><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>y</mi><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">y' = -\frac{C}{x^2} = -\frac{y}{x}</annotation></semantics></math>. The new slope is <math class="ccl-m"><semantics><mrow><mfrac><mi>x</mi><mi>y</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{x}{y}</annotation></semantics></math>. Sorting gives <math class="ccl-m"><semantics><mrow><mi>y</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y\,dy = x\,dx</annotation></semantics></math>, and the <a class="gl" href="../notes/dot-product.html" data-c="orthogonal-vectors">orthogonal</a> trajectories are <math class="ccl-m"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">y^2 - x^2 = K</annotation></semantics></math>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Adding <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> at the very end.</b> It has to go through all the later steps.</li>
+<li><b>Splitting a sum.</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y' = x + y</annotation></semantics></math> is not separable.</li>
+<li><b>Moving a factor to the wrong level.</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mi>x</mi><mi>y</mi></mfrac></mrow><annotation encoding="application/x-tex">y' = \frac{x}{y}</annotation></semantics></math> becomes <math class="ccl-m"><semantics><mrow><mi>y</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y\,dy = x\,dx</annotation></semantics></math>, not <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mi>y</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{y}</annotation></semantics></math>.</li>
+<li><b>Forgetting the inner factor.</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mn>7</mn><mo>−</mo><mi>y</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\int \frac{dy}{7 - y}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mn>7</mn><mo>−</mo><mi>y</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">= -\ln|7 - y|</annotation></semantics></math>.</li>
+<li><b>Dividing by 0 without noticing.</b></li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:separable-equations">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="eulers-method.html"><span>&larr; Previous topic</span><b>Euler's method</b></a><a class="tb-chapter-link next" href="mixing-cooling.html"><span>Next topic &rarr;</span><b>Mixing and cooling problems</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/separable-equations.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:separable-equations">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

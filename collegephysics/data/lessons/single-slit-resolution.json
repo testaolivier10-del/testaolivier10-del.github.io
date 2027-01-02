@@ -1,0 +1,72 @@
+{
+ "topic": "single-slit-resolution",
+ "hook": "On a clear night a car comes toward you on a straight road, far away. At first you see one light. Then, at some distance, it becomes two headlights. Nothing changed on the car. Your pupil is a hole a few millimeters wide, and light spreads a little when it goes through a hole.",
+ "prereq": [
+  {
+   "q": "Light of wavelength λ passes two slits a distance d apart. Where is the first bright fringe beside the center?",
+   "options": [
+    "sin θ = λ/d",
+    "sin θ = d/λ",
+    "sin θ = λ/2d"
+   ],
+   "correct": 0,
+   "why": "The path difference d sin θ must be one wavelength.",
+   "review": "double-slit"
+  },
+  {
+   "q": "What is the angular size of a 2 mm dot at a distance of 4 m?",
+   "options": [
+    "0.0005 rad",
+    "0.008 rad",
+    "2000 rad"
+   ],
+   "correct": 0,
+   "why": "Height over distance: 0.002 m / 4 m.",
+   "review": "magnifiers-microscopes"
+  }
+ ],
+ "figure": {
+  "figure": "single-slit-rayleigh",
+  "caption": "The same two points, closer and closer together. In the middle picture the center of one spot lies on the first dark ring of the other."
+ },
+ "chain": [
+  {
+   "cause": "Light passes an opening of width <i>D</i>",
+   "effect": "it spreads by an angle of about λ/<i>D</i>"
+  },
+  {
+   "cause": "Each point of a scene becomes a small spot, not a point",
+   "effect": "spots of close points overlap"
+  },
+  {
+   "cause": "The angle between two points is below 1.22λ/<i>D</i>",
+   "effect": "their spots melt into one"
+  },
+  {
+   "cause": "A wider opening or a shorter wave is used",
+   "effect": "the spots shrink, and finer detail appears"
+  }
+ ],
+ "ideas": [
+  "<b>One slit, dark:</b> $a\\sin\\theta = m\\lambda$ with $m$ = 1, 2, 3. The center is bright.",
+  "<b>Middle band:</b> from the first dark place on one side to the first on the other, about $\\frac{2\\lambda L}{a}$ wide.",
+  "<b>Round opening:</b> $\\theta_{min} = \\frac{1.22\\lambda}{D}$ in radians.",
+  "<b>Distance:</b> detail $s = \\theta_{min} \\times$ distance.",
+  "<b>Microscope:</b> $d = \\frac{0.61\\lambda}{\\text{NA}}$, at best about 0.2 μm with visible light."
+ ],
+ "misconception": {
+  "wrong": "With enough magnification a light microscope could show atoms.",
+  "right": "Atoms are about 0.2 nm apart. Visible light has wavelengths over a thousand times longer, so its spots cover thousands of atoms. More magnification shows larger spots."
+ },
+ "check": [
+  "cph-single-slit-resolution-1",
+  "cph-single-slit-resolution-2",
+  "cph-single-slit-resolution-3",
+  "cph-single-slit-resolution-4",
+  "cph-single-slit-resolution-6",
+  "cph-single-slit-resolution-7",
+  "cph-single-slit-resolution-10",
+  "cph-single-slit-resolution-17"
+ ],
+ "summary": "Light spreads when it passes an opening. Behind a slit of width a the first dark place is at sin θ = λ/a, so a narrower slit gives a wider pattern. Through a round opening, each point becomes a small spot, and two points can be told apart only if the angle between them is at least 1.22λ/D. This limit holds for eyes, telescopes and microscopes, however good their lenses are."
+}

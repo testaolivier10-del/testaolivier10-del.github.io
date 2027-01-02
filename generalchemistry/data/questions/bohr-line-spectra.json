@@ -1,0 +1,831 @@
+{
+ "stimuli": {
+  "bohr-line-spectra-s1": {
+   "kind": "quantitative",
+   "title": "Energy levels of hydrogen",
+   "text": "These are the first five energy levels of a hydrogen atom. Use <i>h</i> = 6.626 × 10<sup>−34</sup> J·s and <i>c</i> = 2.998 × 10<sup>8</sup> m/s.",
+   "source": "Calculated from the Bohr equation",
+   "table": {
+    "caption": "Hydrogen, levels 1 to 5",
+    "cols": [
+     "<i>n</i>",
+     "Energy (10<sup>−19</sup> J)"
+    ],
+    "rows": [
+     [
+      "1",
+      "−21.80"
+     ],
+     [
+      "2",
+      "−5.450"
+     ],
+     [
+      "3",
+      "−2.422"
+     ],
+     [
+      "4",
+      "−1.363"
+     ],
+     [
+      "5",
+      "−0.872"
+     ]
+    ]
+   }
+  },
+  "bohr-line-spectra-s2": {
+   "kind": "visual",
+   "title": "The spectrum of element Z",
+   "text": "The diagram shows the four lowest energy levels of an invented element. Three of the possible jumps are drawn. Use <i>h</i> = 6.626 × 10<sup>−34</sup> J·s and <i>c</i> = 2.998 × 10<sup>8</sup> m/s.",
+   "invented": true,
+   "figure": "bohr-line-spectra-element-z"
+  },
+  "bohr-line-spectra-s3": {
+   "kind": "quantitative",
+   "title": "Hot helium in a star",
+   "text": "Very hot stars contain He<sup>+</sup>, which has one electron and a nuclear charge of <i>Z</i> = 2. Its levels follow the Bohr equation with an extra factor: <i>E</i><sub><i>n</i></sub> = −2.180 × 10<sup>−18</sup> J × <i>Z</i>²/<i>n</i>².",
+   "source": "Calculated from the Bohr equation",
+   "table": {
+    "caption": "Three one-electron species",
+    "cols": [
+     "Ion or atom",
+     "<i>Z</i>",
+     "Energy of <i>n</i> = 1 (J)"
+    ],
+    "rows": [
+     [
+      "H",
+      "1",
+      "−2.180 × 10<sup>−18</sup>"
+     ],
+     [
+      "He<sup>+</sup>",
+      "2",
+      "−8.720 × 10<sup>−18</sup>"
+     ],
+     [
+      "Li<sup>2+</sup>",
+      "3",
+      "−1.962 × 10<sup>−17</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-bohr-line-spectra-1",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What wavelength, in nm, does hydrogen give off when its electron falls from <i>n</i> = 5 to <i>n</i> = 2?",
+   "stimulus": "bohr-line-spectra-s1",
+   "why": {
+    "correct": "$\\Delta E = -5.450 \\times 10^{-19} - (-0.872 \\times 10^{-19}) = -4.578 \\times 10^{-19}\\ \\text{J}$. The photon carries 4.578 × 10<sup>−19</sup> J away. $\\lambda = \\frac{1.986 \\times 10^{-25}}{4.578 \\times 10^{-19}} = 4.34 \\times 10^{-7}\\ \\text{m} = 434\\ \\text{nm}$, a violet line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "line",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "line",
+       "args": [
+        3,
+        2
+       ]
+      },
+      "why": "That is the jump from 3 to 2, the red line."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonJ",
+         "args": [
+          1
+         ]
+        },
+        5.45e-19
+       ]
+      },
+      "why": "Use the difference between two levels, not the energy of one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-2",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hydrogen atom is in the state <i>n</i> = 2. What is the longest wavelength, in nm, that can remove its electron completely?",
+   "stimulus": "bohr-line-spectra-s1",
+   "why": {
+    "correct": "A free electron at rest has energy 0. The atom needs $0 - (-5.450 \\times 10^{-19}) = 5.450 \\times 10^{-19}\\ \\text{J}$. $\\lambda = \\frac{1.986 \\times 10^{-25}}{5.450 \\times 10^{-19}} = 3.64 \\times 10^{-7}\\ \\text{m} = 364\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonJ",
+       "args": [
+        1
+       ]
+      },
+      {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "level",
+         "args": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonJ",
+         "args": [
+          1
+         ]
+        },
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "level",
+           "args": [
+            1
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is for an atom that starts at <i>n</i> = 1. This one is already at <i>n</i> = 2."
+     },
+     {
+      "from": {
+       "fn": "line",
+       "args": [
+        3,
+        2
+       ]
+      },
+      "why": "That lifts the electron to <i>n</i> = 3. To remove it, take it to an energy of 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-3",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many hydrogen atoms are lifted to <i>n</i> = 4. How many different wavelengths can they give off on the way down?",
+   "stimulus": "bohr-line-spectra-s1",
+   "why": {
+    "correct": "From 4 to 3, 2 or 1; from 3 to 2 or 1; from 2 to 1. That is $3 + 2 + 1 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That counts only the jumps that start at 4. Atoms can also stop on the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-4",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jump gives off the photon with the longest wavelength?",
+   "stimulus": "bohr-line-spectra-s1",
+   "options": [
+    "<i>n</i> = 5 to <i>n</i> = 1",
+    "<i>n</i> = 2 to <i>n</i> = 1",
+    "<i>n</i> = 5 to <i>n</i> = 4",
+    "<i>n</i> = 4 to <i>n</i> = 5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Long wavelength means low energy, so look for the smallest drop.",
+    "options": [
+     "This is the largest gap, so it gives the shortest wavelength.",
+     "The gap is 16.35 × 10<sup>−19</sup> J, which is very large.",
+     "Right: the gap is only 0.49 × 10<sup>−19</sup> J, the smallest of these.",
+     "This jump goes up, so it takes in a photon."
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-5",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What wavelength, in nm, comes from the jump from level 3 to level 1?",
+   "stimulus": "bohr-line-spectra-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{1.986 \\times 10^{-25}\\ \\text{J m}}{4.60 \\times 10^{-19}\\ \\text{J}} = 4.32 \\times 10^{-7}\\ \\text{m} = 432\\ \\text{nm}$, a violet line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonJ",
+       "args": [
+        1
+       ]
+      },
+      4.6e-19
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonJ",
+         "args": [
+          1
+         ]
+        },
+        1.7e-19
+       ]
+      },
+      "why": "That is the jump from level 3 to level 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-6",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What wavelength, in nm, comes from the jump from level 4 to level 2?",
+   "stimulus": "bohr-line-spectra-s2",
+   "why": {
+    "correct": "$\\Delta E = 6.10 - 2.90 = 3.20$, in units of 10<sup>−19</sup> J. $\\lambda = \\frac{1.986 \\times 10^{-25}}{3.20 \\times 10^{-19}} = 6.21 \\times 10^{-7}\\ \\text{m} = 621\\ \\text{nm}$, an orange line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonJ",
+       "args": [
+        1
+       ]
+      },
+      3.2e-19
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonJ",
+         "args": [
+          1
+         ]
+        },
+        6.1e-19
+       ]
+      },
+      "why": "Subtract the level where the electron lands."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-7",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "White light passes through a cool gas of element Z, with every atom in level 1. Which dark line will appear?",
+   "stimulus": "bohr-line-spectra-s2",
+   "options": [
+    "621 nm",
+    "1170 nm",
+    "432 nm",
+    "550 nm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In absorption, the jump starts from the level that the atoms are in.",
+    "options": [
+     "This needs atoms that start in level 2, and there are none here.",
+     "This is the gap between levels 2 and 3. Again, no atom starts in level 2.",
+     "Right: atoms in level 1 can absorb 4.60 × 10<sup>−19</sup> J and go to level 3.",
+     "No gap in the diagram matches 3.61 × 10<sup>−19</sup> J."
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-8",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A photon with 3.50 × 10<sup>−19</sup> J meets an atom of element Z in level 1. What happens?",
+   "stimulus": "bohr-line-spectra-s2",
+   "options": [
+    "It lifts the atom to level 2 and the rest becomes heat",
+    "It lifts the atom to a point between level 2 and level 3",
+    "It passes by, because no level lies at that energy",
+    "It lifts the atom to level 3 with help from its motion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Levels are like rungs of a ladder. You cannot stand between them.",
+    "options": [
+     "One photon is absorbed whole or not at all by such a jump.",
+     "There are no allowed energies between the levels.",
+     "Right: the atom can take in a photon only if it matches a gap.",
+     "Level 3 needs 4.60 × 10<sup>−19</sup> J, far more than this photon has."
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-9",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What wavelength, in nm, does He<sup>+</sup> give off in the jump from <i>n</i> = 4 to <i>n</i> = 3? (<i>hc</i> = 1.986 × 10<sup>−25</sup> J·m)",
+   "stimulus": "bohr-line-spectra-s3",
+   "why": {
+    "correct": "$|\\Delta E| = (2.180 \\times 10^{-18})(4)\\left(\\frac{1}{9} - \\frac{1}{16}\\right) = 4.24 \\times 10^{-19}\\ \\text{J}$. $\\lambda = \\frac{1.986 \\times 10^{-25}}{4.24 \\times 10^{-19}} = 469\\ \\text{nm}$. Astronomers use this blue line to spot very hot stars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "line",
+     "args": [
+      4,
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "line",
+       "args": [
+        4,
+        3,
+        1
+       ]
+      },
+      "why": "That is for hydrogen. Multiply the energies by <i>Z</i>² = 4."
+     },
+     {
+      "from": {
+       "fn": "line",
+       "args": [
+        4,
+        3,
+        1.4142135
+       ]
+      },
+      "why": "The factor is <i>Z</i> squared, which is 4, not 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-10",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in kJ/mol, does it take to remove the electron from He<sup>+</sup> in its ground state?",
+   "stimulus": "bohr-line-spectra-s3",
+   "why": {
+    "correct": "$8.720 \\times 10^{-18}\\ \\text{J} \\times 6.022 \\times 10^{23}\\ \\text{1/mol} = 5.25 \\times 10^6\\ \\text{J/mol} = 5250\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "level",
+         "args": [
+          1,
+          2
+         ]
+        }
+       ]
+      },
+      6.02214076e+20
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "level",
+           "args": [
+            1,
+            1
+           ]
+          }
+         ]
+        },
+        6.02214076e+20
+       ]
+      },
+      "why": "That is hydrogen. The level of He<sup>+</sup> is four times as deep."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-11",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which jump in He<sup>+</sup> gives almost exactly the same wavelength as the jump from <i>n</i> = 2 to <i>n</i> = 1 in hydrogen?",
+   "stimulus": "bohr-line-spectra-s3",
+   "options": [
+    "<i>n</i> = 4 to <i>n</i> = 2",
+    "<i>n</i> = 2 to <i>n</i> = 1",
+    "<i>n</i> = 3 to <i>n</i> = 2",
+    "<i>n</i> = 4 to <i>n</i> = 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doubling <i>Z</i> and doubling both <i>n</i> values leaves <i>Z</i>²/<i>n</i>² the same.",
+    "options": [
+     "Right: 4(1/4 − 1/16) = 3/4, the same as 1 − 1/4 for hydrogen.",
+     "That gap is four times as large as the one in hydrogen.",
+     "4(1/4 − 1/9) = 0.56, not 0.75.",
+     "4(1 − 1/16) = 3.75, five times the gap in hydrogen."
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-12",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a line spectrum tell us about the electrons in an atom?",
+   "options": [
+    "They move at a constant speed around the nucleus",
+    "They give off light steadily while they circle the nucleus",
+    "They leave the atom one at a time as it glows",
+    "They can have only certain energies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If any energy were allowed, the spectrum would be a smooth rainbow.",
+    "options": [
+     "The lines give energies. They say nothing about steady speeds.",
+     "An atom in its ground state gives off no light.",
+     "The electrons stay in the atom and move between levels.",
+     "Right: each line is the difference between two fixed levels."
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-13",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts does the Bohr model get wrong or fail to explain? Select all that apply.",
+   "options": [
+    "Electrons do not travel in circles of fixed radius",
+    "An atom gives off a photon when its electron falls",
+    "Energy levels get closer together as <i>n</i> goes up",
+    "Helium atoms have a more complex spectrum than hydrogen",
+    "Hydrogen has a line at 656 nm"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The energies for hydrogen survive. The orbits do not.",
+    "options": [
+     "Right: later work replaced orbits with regions where an electron is likely to be.",
+     "Not right: this idea from the model is still used.",
+     "Not right: the 1/<i>n</i>² in the model gives exactly this.",
+     "Right: the model works only for one electron.",
+     "Not right: the model predicts this line very well."
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-14",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For one mole of hydrogen atoms, the energy of level <i>n</i> is −1313 kJ/mol divided by <i>n</i>². Write the setup for the energy taken in, in kJ/mol, when the electrons go from <i>n</i> = 2 to <i>n</i> = 6. Then give the value.",
+   "why": {
+    "correct": "$\\Delta E = 1313\\ \\text{kJ/mol} \\times \\left(\\frac{1}{4} - \\frac{1}{36}\\right) = 292\\ \\text{kJ/mol}$. It is positive because the electrons go up."
+   },
+   "setup": {
+    "answer": "1313 * (1/2^2 - 1/6^2)",
+    "mistakes": [
+     {
+      "expr": "1313 * (1/2 - 1/6)",
+      "why": "Square each <i>n</i>. The energies go as 1/<i>n</i>²."
+     },
+     {
+      "expr": "1313 * (1/6^2 - 1/2^2)",
+      "why": "The electrons go up, so the atoms gain energy and the result is positive."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6.02214076e+20,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "level",
+          "args": [
+           6
+          ]
+         },
+         {
+          "fn": "level",
+          "args": [
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "rel": 0.02,
+     "units": [
+      "kJ/mole"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-15",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hydrogen atoms in the ground state absorb light of 102.6 nm. What is the value of <i>n</i> for the state they reach? (<i>E</i><sub><i>n</i></sub> = −2.180 × 10<sup>−18</sup> J/<i>n</i>²; <i>h</i> = 6.626 × 10<sup>−34</sup> J·s; <i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "why": {
+    "correct": "The photon brings $\\frac{1.986 \\times 10^{-25}}{1.026 \\times 10^{-7}} = 1.936 \\times 10^{-18}\\ \\text{J}$. The new energy is $-2.180 \\times 10^{-18} + 1.936 \\times 10^{-18} = -2.44 \\times 10^{-19}\\ \\text{J}$. $n^2 = \\frac{2.180 \\times 10^{-18}}{2.44 \\times 10^{-19}} = 8.9$, so <i>n</i> = 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "level",
+           "args": [
+            1
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "level",
+             "args": [
+              1
+             ]
+            },
+            {
+             "fn": "photonJ",
+             "args": [
+              102.6
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is <i>n</i> squared. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-16",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lithium flame is red because of a line at 670.8 nm. How far apart, in J, are the two energy levels involved? (<i>hc</i> = 1.986 × 10<sup>−25</sup> J·m)",
+   "why": {
+    "correct": "$\\Delta E = \\frac{hc}{\\lambda} = \\frac{1.986 \\times 10^{-25}\\ \\text{J m}}{6.708 \\times 10^{-7}\\ \\text{m}} = 2.96 \\times 10^{-19}\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "photonJ",
+     "args": [
+      670.8
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-09,
+        {
+         "fn": "photonJ",
+         "args": [
+          670.8
+         ]
+        }
+       ]
+      },
+      "why": "Use the wavelength in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-bohr-line-spectra-17",
+   "unit": "quantum-atom",
+   "topic": "bohr-line-spectra",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A hydrogen atom goes from <i>n</i> = 3 to <i>n</i> = 1. Complete the statement.",
+   "why": {
+    "correct": "Down means light out. Up means light in."
+   },
+   "specific": {
+    "frame": "The atom ___ a photon. Its energy becomes ___ negative, and it ends in ___.",
+    "slots": {
+     "a": {
+      "label": "Photon",
+      "options": [
+       "gives off",
+       "takes in"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The electron falls, so energy leaves the atom."
+      }
+     },
+     "b": {
+      "label": "Energy",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lower levels have more negative energies."
+      }
+     },
+     "c": {
+      "label": "Final state",
+      "options": [
+       "the ground state",
+       "an excited state"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>n</i> = 1 is the lowest level there is."
+      }
+     }
+    },
+    "model": "The atom gives off a photon. Its energy becomes more negative, and it ends in the ground state."
+   }
+  }
+ ]
+}

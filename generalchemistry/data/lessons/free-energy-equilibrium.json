@@ -1,0 +1,72 @@
+{
+ "topic": "free-energy-equilibrium",
+ "hook": "A reaction with a positive standard free energy change is supposed to be uphill. Yet pour pure reactants into a flask, and it will always go forward, at least a little. The key is one small circle in Δ<i>G</i>°.",
+ "prereq": [
+  {
+   "q": "What is Δ<i>G</i> at equilibrium?",
+   "options": [
+    "Zero",
+    "Negative",
+    "Equal to Δ<i>G</i>°"
+   ],
+   "correct": 0,
+   "why": "There is no push left in either direction.",
+   "review": "gibbs-free-energy"
+  },
+  {
+   "q": "<i>Q</i> is smaller than <i>K</i>. Which way does the reaction go?",
+   "options": [
+    "Forward",
+    "Backward",
+    "Neither way"
+   ],
+   "correct": 0,
+   "why": "It makes more product until <i>Q</i> equals <i>K</i>.",
+   "review": "reaction-quotient"
+  }
+ ],
+ "figure": {
+  "figure": "free-energy-equilibrium-valley",
+  "caption": "Every mixture rolls downhill to the same point."
+ },
+ "chain": [
+  {
+   "cause": "You mix substances in some amounts",
+   "effect": "<i>Q</i> takes a value, and Δ<i>G</i> = Δ<i>G</i>° + <i>RT</i> ln <i>Q</i>"
+  },
+  {
+   "cause": "Δ<i>G</i> is negative",
+   "effect": "the reaction goes forward, and <i>Q</i> grows"
+  },
+  {
+   "cause": "<i>Q</i> reaches <i>K</i>",
+   "effect": "Δ<i>G</i> is zero"
+  },
+  {
+   "cause": "Put Δ<i>G</i> = 0 and <i>Q</i> = <i>K</i> into the equation",
+   "effect": "Δ<i>G</i>° = −<i>RT</i> ln <i>K</i>"
+  }
+ ],
+ "ideas": [
+  "<b>Any mixture:</b> Δ<i>G</i> = Δ<i>G</i>° + <i>RT</i> ln <i>Q</i>. Its sign gives the direction now.",
+  "<b>At equilibrium:</b> Δ<i>G</i>° = −<i>RT</i> ln <i>K</i> and <i>K</i> = <i>e</i><sup>−Δ<i>G</i>°/<i>RT</i></sup>.",
+  "Δ<i>G</i>° &lt; 0: <i>K</i> &gt; 1. Δ<i>G</i>° &gt; 0: <i>K</i> &lt; 1.",
+  "Use <i>R</i> = 8.314 J/(mol K) = 0.008314 kJ/(mol K), <i>T</i> in kelvin, and ln.",
+  "At 298 K, each 5.7 kJ is a factor of 10 in <i>K</i>."
+ ],
+ "misconception": {
+  "wrong": "If Δ<i>G</i>° is positive, no product forms.",
+  "right": "Some product always forms from pure reactants. A positive Δ<i>G</i>° only means that equilibrium comes early, with <i>K</i> below 1."
+ },
+ "check": [
+  "gch-free-energy-equilibrium-1",
+  "gch-free-energy-equilibrium-2",
+  "gch-free-energy-equilibrium-5",
+  "gch-free-energy-equilibrium-6",
+  "gch-free-energy-equilibrium-8",
+  "gch-free-energy-equilibrium-9",
+  "gch-free-energy-equilibrium-12",
+  "gch-free-energy-equilibrium-17"
+ ],
+ "summary": "Δ<i>G</i>° is fixed and tells you where equilibrium lies, through <i>K</i>. Δ<i>G</i> depends on the mixture and tells you which way it goes now. When Δ<i>G</i> reaches zero, <i>Q</i> equals <i>K</i>."
+}

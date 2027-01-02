@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3 summary sheet — Calculus Chapter Sheet | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of continuity: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/chapter-sheets/continuity.html">
+<meta property="og:title" content="Chapter 3 summary sheet — Calculus Chapter Sheet | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of continuity: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/chapter-sheets/continuity.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/chapter-sheets/continuity.html#sheet",
+      "name": "Continuity summary sheet",
+      "url": "https://levlprep.com/collegecalculus/chapter-sheets/continuity.html",
+      "description": "A one-page printable summary of continuity: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Continuity",
+          "item": "https://levlprep.com/collegecalculus/chapters/continuity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/collegecalculus/chapter-sheets/continuity.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ccl" data-unit="continuity">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell ccl-sheet">
+  <nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/continuity.html">Continuity</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="ccl-sheet-head">
+    <p class="eyebrow">Chapter 3</p>
+    <h1>Continuity: the one-page sheet</h1>
+    <div class="ccl-share ccl-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="ccl-share-btn" data-copy="https://levlprep.com/collegecalculus/chapter-sheets/continuity.html">Copy link</button><button type="button" class="ccl-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="ccl-sheet-grid"><section class="ccl-sheet-topic" aria-labelledby="s-continuity-point"><h2 id="s-continuity-point"><span>3.1</span> Continuity at a point</h2>
+      <p>A function is continuous at a when its value, its left-hand limit and its right-hand limit are all the same number. The common functions are continuous wherever they are defined, so check denominators, domain edges and joins. On an interval with a closed end, test that end from the inside only.</p>
+      <ul><li>Continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> means <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to a} f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f(a)</annotation></semantics></math>.</li><li>Polynomials, roots, sine, cosine, exponentials and logarithms are continuous wherever they are defined. So are their sums, products, quotients and compositions.</li><li>So trouble can sit only at zeros of a denominator, edges of a domain and joins of a piecewise function.</li><li>When a function is continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, find the limit by putting in <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</li></ul>
+      <p class="ccl-sheet-chain">if there is no value, stop: not continuous <span aria-hidden="true">&rarr;</span> if the sides disagree, stop: not continuous <span aria-hidden="true">&rarr;</span> if they are equal, f is continuous at a <span aria-hidden="true">&rarr;</span> if all of them pass, f is continuous on the interval</p>
+      <dl class="ccl-sheet-terms"><div><dt>continuous at a point</dt><dd>A function f is continuous at a when f(a) exists, the limit of f(x) as x approaches a exists, and the two are the same number.</dd></div><div><dt>discontinuity</dt><dd>An input where a function is defined nearby but is not continuous.</dd></div><div><dt>one-sided continuity</dt><dd>A function is continuous from the left at a when its left-hand limit there equals f(a), and continuous from the right when its right-hand limit does.</dd></div><div><dt>continuous on an interval</dt><dd>Continuous at every point inside the interval, and at an end that belongs to the interval, continuous from the side that lies inside.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-types-discontinuity"><h2 id="s-types-discontinuity"><span>3.2</span> Types of discontinuity</h2>
+      <p>Sort a discontinuity by its one-sided limits. If they are the same number, it is removable. If they are two different numbers, it is a jump. If one is infinite, it is infinite. If the outputs swing without settling, it is oscillating. Only the removable kind can be repaired with one value.</p>
+      <ul><li>Find the two one-sided limits first. The value at the point never decides the type.</li><li>For a quotient of polynomials, factor. A factor that cancels completely from the bottom gives a hole. One that stays gives an asymptote.</li><li>To repair a hole, use the limit as the value. The result is the continuous extension.</li><li>Absolute values, rounding and piecewise rules are the usual sources of jumps.</li></ul>
+      <p class="ccl-sheet-chain">removable: one value repairs it <span aria-hidden="true">&rarr;</span> jump <span aria-hidden="true">&rarr;</span> infinite: a vertical asymptote <span aria-hidden="true">&rarr;</span> oscillating: no limit, although the function stays bounded</p>
+      <dl class="ccl-sheet-terms"><div><dt>removable discontinuity</dt><dd>A discontinuity at a where the two-sided limit exists as a number, but f(a) is missing or different. Changing one value repairs it.</dd></div><div><dt>jump discontinuity</dt><dd>A discontinuity where both one-sided limits are numbers and the two are different.</dd></div><div><dt>infinite discontinuity</dt><dd>A discontinuity where the function grows without bound, up or down, on at least one side.</dd></div><div><dt>oscillating discontinuity</dt><dd>A discontinuity where the function keeps swinging between heights as x gets close, so that it settles on no limit.</dd></div><div><dt>continuous extension</dt><dd>The function you get by filling a removable discontinuity with the value of the limit. It agrees with the old function everywhere else.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-intermediate-value-theorem"><h2 id="s-intermediate-value-theorem"><span>3.3</span> The intermediate value theorem</h2>
+      <p>If f is continuous on [a, b] , it takes each value between f(a) and f(b) . A sign change therefore traps a root, and halving the interval finds it as closely as you like. The theorem promises at least one input and says nothing when continuity is missing or the target is outside the end values.</p>
+      <ul><li>Two things to check: continuity on the closed interval, and a target between the two end values.</li><li>To solve an equation, move everything to one side and look for a sign change.</li><li>The theorem says "at least one". It does not say where, how many, or that other heights are missed.</li><li>Bisection turns the promise into a number: halve, keep the half with the sign change, repeat.</li></ul>
+      <p class="ccl-sheet-chain">its graph has no gaps between the two ends <span aria-hidden="true">&rarr;</span> the graph starts on one side of height N and ends on the other <span aria-hidden="true">&rarr;</span> f(c) = N for at least one c between a and b <span aria-hidden="true">&rarr;</span> a change of sign traps a root</p>
+      <dl class="ccl-sheet-terms"><div><dt>intermediate value theorem</dt><dd>If f is continuous on the closed interval from a to b, then f takes every value between f(a) and f(b) at some input in that interval.</dd></div><div><dt>existence theorem</dt><dd>A theorem that promises that something exists without saying where it is or how many there are.</dd></div><div><dt>bisection method</dt><dd>A way to close in on a root: cut an interval with a sign change in half, keep the half that still has a sign change, and repeat.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="sheet:continuity">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

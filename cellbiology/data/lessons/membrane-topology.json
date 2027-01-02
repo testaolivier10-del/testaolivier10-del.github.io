@@ -1,0 +1,72 @@
+{
+ "topic": "membrane-topology",
+ "hook": "Two proteins can have the same helix across the membrane and point in opposite directions. Move four lysines from one side of the helix to the other, and most copies of a protein will turn around.",
+ "prereq": [
+  {
+   "q": "Which part of a new protein gets N-linked sugars?",
+   "options": [
+    "A part that has been inside the ER",
+    "A part in the cytosol",
+    "A part in the middle of the bilayer"
+   ],
+   "correct": 0,
+   "why": "So sugars can report which side a loop is on.",
+   "review": "er-translocation"
+  },
+  {
+   "q": "About how many hydrophobic amino acids make a helix that crosses?",
+   "options": [
+    "20",
+    "5",
+    "60"
+   ],
+   "correct": 0,
+   "why": "20 times 0.15 nm is 3 nm.",
+   "review": "membrane-protein-types"
+  }
+ ],
+ "figure": {
+  "figure": "membrane-topology-four",
+  "caption": "Signals that start and stop the transfer decide how a protein sits."
+ },
+ "chain": [
+  {
+   "cause": "A signal starts transfer through the translocon",
+   "effect": "the chain passes into the ER"
+  },
+  {
+   "cause": "A stop-transfer sequence arrives",
+   "effect": "the channel opens sideways and the stretch stays in the bilayer"
+  },
+  {
+   "cause": "Start and stop signals follow one another",
+   "effect": "the chain weaves in and out"
+  },
+  {
+   "cause": "One side of a helix has more lysine and arginine",
+   "effect": "that side stays in the cytosol"
+  }
+ ],
+ "ideas": [
+  "<b>Cut signal + stop-transfer:</b> start inside the ER, end in the cytosol.",
+  "<b>Signal anchor:</b> not cut. The more positive side faces the cytosol.",
+  "Even number of crossings: both ends on the same side. Odd: opposite sides.",
+  "<b>Mapping:</b> protease finds cytosolic parts. Sugars mark parts inside the ER.",
+  "Inside the ER = outside the cell. The direction is set in the ER and kept."
+ ],
+ "misconception": {
+  "wrong": "A site without sugar proves that a loop is in the cytosol.",
+  "right": "It may be too close to the membrane or hidden in a fold. A sugar is strong evidence. A missing one needs support from another test."
+ },
+ "check": [
+  "cel-membrane-topology-1",
+  "cel-membrane-topology-2",
+  "cel-membrane-topology-3",
+  "cel-membrane-topology-4",
+  "cel-membrane-topology-5",
+  "cel-membrane-topology-7",
+  "cel-membrane-topology-8",
+  "cel-membrane-topology-13"
+ ],
+ "summary": "The path of a membrane protein is set as it is made. Signals start transfer, stop-transfer sequences end it, and positive charges stay on the cytosolic side. You read the result with proteases, which cut cytosolic parts, and with sugars, which mark parts inside the ER."
+}

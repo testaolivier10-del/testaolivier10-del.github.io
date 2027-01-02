@@ -1,0 +1,71 @@
+{
+ "topic": "relative-velocity",
+ "hook": "You sit still and read this. You also move at several hundred meters per second as Earth turns, and at 30 km per second around the Sun. Every velocity is measured from something, and that something is easy to forget.",
+ "prereq": [
+  {
+   "q": "Two vectors point at right angles, 3 m/s and 4 m/s. How long is their sum?",
+   "options": [
+    "5 m/s",
+    "7 m/s",
+    "1 m/s"
+   ],
+   "correct": 0,
+   "why": "√(3<sup>2</sup> + 4<sup>2</sup>) = 5.",
+   "review": "vector-addition"
+  },
+  {
+   "q": "A drone flies out at 18 m/s and back at 12 m/s over the same path. Its average speed is",
+   "options": [
+    "less than 15 m/s",
+    "15 m/s",
+    "more than 15 m/s"
+   ],
+   "correct": 0,
+   "why": "It spends more time on the slow leg.",
+   "review": "displacement-velocity"
+  }
+ ],
+ "figure": {
+  "figure": "relative-velocity-crosswind",
+  "caption": "The black arrow, over the ground, is the sum of the other two: through the air, plus the wind."
+ },
+ "chain": [
+  {
+   "cause": "A medium such as air or water moves",
+   "effect": "it carries everything in it along"
+  },
+  {
+   "cause": "You add the velocity through the medium and the velocity of the medium",
+   "effect": "you get the velocity over the ground, as a vector sum"
+  },
+  {
+   "cause": "The current pushes you sideways",
+   "effect": "you must aim partly against it to go straight"
+  },
+  {
+   "cause": "You subtract the velocity of the observer",
+   "effect": "you get what the observer sees"
+  }
+ ],
+ "ideas": [
+  "<i>v</i> of the fish over ground = <i>v</i> of the fish through water + <i>v</i> of the water over ground.",
+  "The inner labels match and drop out: FG = FW + WG.",
+  "Swap the two labels and the velocity changes sign: <i>v</i><sub>FW</sub> = −<i>v</i><sub>WF</sub>.",
+  "Decide which velocity is the longest side of the triangle before you use Pythagoras."
+ ],
+ "misconception": {
+  "wrong": "A current that is 2 m/s with you and then 2 m/s against you cancels out over a round trip.",
+  "right": "You spend more time going against it than with it. The round trip takes longer than in still water."
+ },
+ "check": [
+  "cph-relative-velocity-1",
+  "cph-relative-velocity-2",
+  "cph-relative-velocity-3",
+  "cph-relative-velocity-4",
+  "cph-relative-velocity-5",
+  "cph-relative-velocity-6",
+  "cph-relative-velocity-13",
+  "cph-relative-velocity-17"
+ ],
+ "summary": "Every velocity needs a frame. To go from one frame to another, add velocities as vectors, with labels that chain: object in medium plus medium over ground gives object over ground. To see what a moving observer sees, subtract the velocity of the observer. Frames that move steadily agree about accelerations."
+}

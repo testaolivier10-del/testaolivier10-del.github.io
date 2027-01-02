@@ -1,0 +1,126 @@
+{
+ "id": "frq-definite-integral-area-function",
+ "type": "problem",
+ "points": 8,
+ "title": "A function built from an area",
+ "units": [
+  "definite-integral"
+ ],
+ "topics": [
+  "ftc-part-one",
+  "ftc-part-two",
+  "substitution-definite"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": "<p>Let $f(t) = \\frac{4 - t^2}{1 + t^2}$ and $g(x) = \\int_0^x f(t)\\,dt$ for all real numbers $x$.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find $g'(x)$. Name the theorem and say why you may use it. On which interval is $g$ increasing?",
+   "rubric": [
+    {
+     "point": "$g'(x) = \\frac{4 - x^2}{1 + x^2}$ by part 1 of the fundamental theorem of calculus, since $f$ is continuous (the denominator is never 0).",
+     "accept": [
+      "second part, in books that number them the other way, with the continuity"
+     ]
+    },
+    {
+     "point": "$g'(x) \\gt 0$ for $-2 \\lt x \\lt 2$, so $g$ increases on $[-2, 2]$.",
+     "accept": [
+      "the open interval (−2, 2)"
+     ]
+    }
+   ],
+   "sample": "The denominator $1 + t^2$ is at least 1, so $f$ is continuous everywhere. By part 1 of the fundamental theorem $g'(x) = f(x) = \\frac{4 - x^2}{1 + x^2}$. The sign depends on the top, which is positive for $-2 \\lt x \\lt 2$. So $g$ increases on $[-2, 2]$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that $f(t) = \\frac{5}{1 + t^2} - 1$, and find a formula for $g(x)$ without an integral.",
+   "rubric": [
+    {
+     "point": "$\\frac{5}{1 + t^2} - 1 = \\frac{5 - 1 - t^2}{1 + t^2} = \\frac{4 - t^2}{1 + t^2}$.",
+     "accept": [
+      "long division"
+     ]
+    },
+    {
+     "point": "$g(x) = 5\\arctan x - x$.",
+     "accept": [
+      "5 tan^-1(x) − x"
+     ]
+    }
+   ],
+   "sample": "$\\frac{5}{1 + t^2} - 1 = \\frac{5 - (1 + t^2)}{1 + t^2} = \\frac{4 - t^2}{1 + t^2}$. So $g(x) = \\Big[5\\arctan t - t\\Big]_0^x = 5\\arctan x - x$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the local maximum value of $g$, exactly and rounded to two decimals.",
+   "rubric": [
+    {
+     "point": "The local maximum is at 2, since $g'$ changes from positive to negative there.",
+     "accept": [
+      "sign change at 2"
+     ]
+    },
+    {
+     "point": "$g(2) = 5\\arctan 2 - 2 \\approx 3.54$.",
+     "accept": [
+      "3.54"
+     ]
+    }
+   ],
+   "sample": "At 2 the derivative changes from positive to negative, so $g$ has a local maximum there. Its value is $g(2) = 5\\arctan 2 - 2 \\approx 3.54$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "5arctan(x)-x",
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": -3.536,
+       "why": "That is the value at −2, the local minimum."
+      },
+      {
+       "value": 2,
+       "why": "That is the input. Put it into $g$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain without the formula from part b why $\\int_{-3}^{3} g(x)\\,dx = 0$. Hint: what does the symmetry of $f$ say about $g(-x)$?",
+   "rubric": [
+    {
+     "point": "$f$ is even, so the area from $-x$ to 0 equals the area from 0 to $x$.",
+     "accept": [
+      "$f(-t) = f(t)$, used for the integral"
+     ]
+    },
+    {
+     "point": "$g(-x) = \\int_0^{-x} f(t)\\,dt = -\\int_{-x}^0 f(t)\\,dt = -g(x)$, so $g$ is odd and its integral over $[-3, 3]$ is 0.",
+     "accept": [
+      "substitution $t = -u$"
+     ]
+    }
+   ],
+   "sample": "$f(-t) = f(t)$, so $f$ is even and $\\int_{-x}^0 f(t)\\,dt = \\int_0^x f(t)\\,dt = g(x)$. Reversed limits give $g(-x) = \\int_0^{-x} f(t)\\,dt = -g(x)$. So $g$ is odd. It is also continuous, and the integral of an odd function over an interval that is symmetric about 0 is 0."
+  }
+ ]
+}

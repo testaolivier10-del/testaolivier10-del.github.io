@@ -1,0 +1,153 @@
+{
+ "id": "frq-pathway-epistasis-growth-signal",
+ "type": "problem",
+ "points": 9,
+ "title": "Placing three proteins in a growth pathway",
+ "units": [
+  "cell-signaling"
+ ],
+ "topics": [
+  "pathway-epistasis",
+  "rtk-ras-mapk",
+  "pi3k-akt"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three unknown proteins",
+  "invented": true,
+  "text": "A growth factor makes cells of a certain line divide. Null mutants are made for the proteins F, H and J, one at a time and in pairs. \"Dividing\" is the percent of cells that copy their DNA within a day.",
+  "table": {
+   "caption": "Dividing cells (invented data for practice)",
+   "cols": [
+    "Cells",
+    "No growth factor",
+    "With growth factor"
+   ],
+   "rows": [
+    [
+     "Normal",
+     "4",
+     "62"
+    ],
+    [
+     "No F",
+     "3",
+     "5"
+    ],
+    [
+     "No H",
+     "58",
+     "63"
+    ],
+    [
+     "No J",
+     "4",
+     "6"
+    ],
+    [
+     "No F, no H",
+     "57",
+     "61"
+    ],
+    [
+     "No H, no J",
+     "5",
+     "4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For each protein, say whether it promotes division or holds it back. Give the evidence for F and for H.",
+   "rubric": [
+    {
+     "point": "F and J promote division, and H holds it back.",
+     "accept": [
+      "F and J positive, H negative"
+     ]
+    },
+    {
+     "point": "Without F, cells hardly divide even with the growth factor. Without H, they divide even with no growth factor.",
+     "accept": [
+      "5% and 58%"
+     ]
+    }
+   ],
+   "sample": "F and J promote division, and H holds it back. Without F only 5% of the cells divide with the growth factor. Without H, 58% divide with no growth factor."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Put the three proteins in order. Say which double mutant gives you each step.",
+   "rubric": [
+    {
+     "point": "F acts before H, since the cells without F and H look like the cells without H.",
+     "accept": [
+      "no F, no H is like no H"
+     ]
+    },
+    {
+     "point": "H acts before J, since the cells without H and J look like the cells without J.",
+     "accept": [
+      "no H, no J is like no J"
+     ]
+    },
+    {
+     "point": "Growth factor turns on F, F blocks H, and H blocks J, which leads to division.",
+     "accept": [
+      "F, H, J with the right signs"
+     ]
+    }
+   ],
+   "sample": "The cells without F and H divide like cells without H, so H acts after F. The cells without H and J do not divide, like cells without J, so J acts after H. The path is: growth factor turns on F, F blocks H, H blocks J, and J leads to division."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why was no double mutant without F and J needed? What would you expect it to look like?",
+   "rubric": [
+    {
+     "point": "Both single mutants look the same, so the double mutant would not show the order.",
+     "accept": [
+      "the effects are not opposite"
+     ]
+    },
+    {
+     "point": "Hardly any cells divide, with or without the growth factor.",
+     "accept": [
+      "about 4 to 6%"
+     ]
+    }
+   ],
+   "sample": "Cells without F and cells without J look the same: they hardly divide. The double mutant would look like both, so it cannot tell the order. About 5% of its cells would divide, with or without the growth factor."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A tumor cell line has lost H. A drug that blocks F and a drug that blocks J are at hand. Which would you try, and which control shows that the other drug really reached its target?",
+   "rubric": [
+    {
+     "point": "The drug that blocks J, because J acts below the missing brake.",
+     "accept": [
+      "J is after H"
+     ]
+    },
+    {
+     "point": "Give the drug against F to normal cells with growth factor. They should stop dividing, which shows that the drug works.",
+     "accept": [
+      "any control in which blocking F should have an effect"
+     ]
+    }
+   ],
+   "sample": "The drug against J, because J lies below the lost brake. Blocking F does nothing when H is gone. To show that the drug against F works at all, give it to normal cells with growth factor: they should stop dividing."
+  }
+ ]
+}

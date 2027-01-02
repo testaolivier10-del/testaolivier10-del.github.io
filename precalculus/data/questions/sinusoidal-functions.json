@@ -516,6 +516,44 @@
      "False at $\\theta = 0$: $\\sin 0 = 0$ but $\\cos 0 = 1$."
     ]
    }
+  },
+  {
+   "id": "pcalc-sinusoidal-functions-17",
+   "type": "expr",
+   "unit": "unit-3",
+   "topic": "sinusoidal-functions",
+   "practice": "3.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sinusoidal function has a maximum of 9 at $x = 0$ and its next minimum of 1 at $x = 3$. Write it with cosine.",
+   "expr": {
+    "answer": "4cos(pi x/3) + 5",
+    "vars": [
+     "x"
+    ],
+    "domain": [
+     0,
+     6
+    ],
+    "lhs": "f(x) =",
+    "mistakes": [
+     {
+      "expr": "4cos(2pi x/3) + 5",
+      "why": "From a maximum to the next minimum is half a period, so the period is 6, not 3."
+     },
+     {
+      "expr": "8cos(pi x/3) + 5",
+      "why": "The amplitude is half of $9 - 1$."
+     },
+     {
+      "expr": "4cos(pi x/3) + 1",
+      "why": "The midline is halfway between 1 and 9, at 5."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Midline $\\frac{9 + 1}{2} = 5$, amplitude $\\frac{9 - 1}{2} = 4$, period $2 \\cdot 3 = 6$, so $b = \\frac{2\\pi}{6} = \\frac{\\pi}{3}$. A maximum at 0 fits cosine."
+   }
   }
  ]
 }

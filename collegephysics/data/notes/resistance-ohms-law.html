@@ -1,0 +1,56 @@
+<p>Put 6 V across a resistor and 0.30 A flows. Put 3 V across it and you get 0.15 A. Volts and amps go up and down together, and their ratio stays at 20 volts for each amp.</p>
+
+<h2>Volts for each amp</h2>
+<p>That ratio is the <b>electrical resistance</b> <i>R</i> of the object:</p>
+<p>$$R = \frac{V}{I} \qquad V = IR$$</p>
+<p>The unit is the <b>ohm</b> (Ω, the Greek letter omega): 1 Ω = 1 V/A. In this chapter <i>V</i> with no other mark is the voltage <i>across</i> the part, the difference between its two ends. The current <i>I</i> goes <i>through</i> the part.</p>
+<p>A part that is made to have a certain resistance is a <b>resistor</b>.</p>
+
+<h2>Ohm's law</h2>
+<p>You can always work out <i>V</i>/<i>I</i>. The question is whether you get the same number at every voltage. If so, the part obeys <b>Ohm's law</b>, and its graph of current against voltage is a straight line through zero. Metals do this as long as their temperature is steady.</p>
+<figure id="fig-graph" data-fig="resistance-ohms-law-graph"><figcaption>Part 1 obeys Ohm's law. Part 2, a lamp, does not: its filament heats up, and its resistance rises.</figcaption></figure>
+<p>Lamps, batteries and nerve membranes do not follow Ohm's law. For them, <i>R</i> = <i>V</i>/<i>I</i> gives the resistance at one voltage only.</p>
+
+<h2>Shape and material</h2>
+<p>A wire twice as long has twice the resistance, because electrons meet twice as many obstacles. A wire with twice the cross section has half the resistance, because there is twice the room.</p>
+<figure id="fig-shape" data-fig="resistance-ohms-law-shape"><figcaption>Three wires of the same copper.</figcaption></figure>
+<p>$$R = \frac{\rho L}{A}$$</p>
+<p>The Greek letter ρ (rho) is the <b>resistivity</b> of the material, in Ω·m. You used the same letter for density, so check which one is meant. Resistance belongs to an object. Resistivity belongs to a material.</p>
+<table class="compare">
+<thead><tr><th>Material</th><th>Resistivity at 20 °C (Ω·m)</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Copper</td><td>1.7 × 10<sup>−8</sup></td><td>Wires</td></tr>
+<tr><td>Tungsten</td><td>5.6 × 10<sup>−8</sup></td><td>Lamp filaments</td></tr>
+<tr><td>Nichrome</td><td>1.0 × 10<sup>−6</sup></td><td>Heaters</td></tr>
+<tr><td>Body fluids, roughly</td><td>1</td><td>Nerve signals</td></tr>
+<tr><td>Hard rubber</td><td>10<sup>13</sup> to 10<sup>16</sup></td><td>Protection</td></tr>
+</tbody>
+</table>
+<p>Few properties of matter cover such a range: more than 20 powers of ten from copper to rubber.</p>
+<div class="worked">
+<p><b>Worked problem: a long extension cord.</b> A cord has two copper wires, each 15 m long with a radius of 0.65 mm. A tool draws 11 A. How much voltage is lost along the cord?</p>
+<p><b>1. Length.</b> The current goes out and back, so $L = 30\ \text{m}$.</p>
+<p><b>2. Area.</b> $A = \pi(0.65 \times 10^{-3}\ \text{m})^2 = 1.33 \times 10^{-6}\ \text{m}^2$.</p>
+<p><b>3. Resistance.</b> $R = \frac{(1.72 \times 10^{-8}\ \Omega\text{·m})(30\ \text{m})}{1.33 \times 10^{-6}\ \text{m}^2} = 0.39\ \Omega$.</p>
+<p><b>4. Voltage lost.</b> $V = IR = (11\ \text{A})(0.39\ \Omega) = 4.3\ \text{V}$. From a 120 V outlet the tool gets about 116 V.</p>
+</div>
+
+<h2>Temperature</h2>
+<p>When a metal warms up, its atoms shake more and electrons bump into them more often. Over a moderate range the resistivity grows in a straight line:</p>
+<p>$$\rho = \rho_0(1 + \alpha\Delta T)$$</p>
+<p>α is the <b>temperature coefficient of resistivity</b>. For most pure metals it is near 0.004 for each °C, so 100 °C of warming adds about 40%. If you ignore the tiny change in shape, <i>R</i> follows the same equation. Silicon and similar materials do the opposite: heat frees more carriers, and they resist less.</p>
+<div class="worked">
+<p><b>Worked problem: a thermometer made of wire.</b> A platinum wire has 100.0 Ω at 0 °C and 113.7 Ω on a patient's skin. For platinum near these temperatures α = 3.9 × 10<sup>−3</sup> for each °C, measured from 0 °C. What is the temperature?</p>
+<p><b>1. Equation.</b> $113.7 = 100.0(1 + \alpha\Delta T)$, so $\alpha\Delta T = 0.137$.</p>
+<p><b>2. Solve.</b> $\Delta T = \frac{0.137}{3.9 \times 10^{-3}} = 35\ \text{°C}$.</p>
+<p><b>3. Read it.</b> Starting from 0 °C, the reading is 35 °C. With only two digits in α, the answer is good to about a degree. Real instruments use a more exact value.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using mm² as if it were m².</b> 1 mm² = 10<sup>−6</sup> m².</li>
+<li><b>Taking the slope of the wrong graph.</b> With <i>I</i> on the vertical axis, the slope is 1/<i>R</i>.</li>
+<li><b>Reading <i>V</i> = <i>IR</i> as "voltage causes resistance".</b> It does not.</li>
+<li><b>Forgetting that a cord has two wires.</b></li>
+<li><b>Mixing up current and voltage words.</b> Current goes <i>through</i>. Voltage is <i>across</i>.</li>
+</ul>

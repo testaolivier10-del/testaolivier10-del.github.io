@@ -1,0 +1,59 @@
+<p>The Glanville fritillary is an orange butterfly of dry meadows. In the Åland Islands of Finland, Ilkka Hanski and his team mapped about 4,000 small meadows and have checked them each fall since 1993. On average 600 to 800 are occupied. In a typical year about 100 populations vanish and about 100 empty meadows get a new one. A single meadow is a risky home. The network as a whole has lasted.</p>
+
+<h2>A population of populations</h2>
+<p>A <b>metapopulation</b> is a set of populations in separate patches, linked by a few individuals that move. Two events matter:</p>
+<ul>
+<li><b>Local extinction:</b> the population of one patch dies out. The species goes on elsewhere.</li>
+<li><b>Colonization:</b> movers reach an empty patch and start again.</li>
+</ul>
+<figure id="fig-years" data-fig="metapopulations-two-years"><figcaption>Eight meadows, five years apart (invented). Two were lost and two were gained.</figcaption></figure>
+<p>Small patches hold few individuals, so chance empties them more often. Patches far from others are refilled more slowly. Nearness has a second benefit. Newcomers top up a population that is about to fail. This is the <b>rescue effect</b>.</p>
+
+<h2>The Levins model</h2>
+<p>In 1969 Richard Levins wrote the simplest model of this. It does not count animals. It follows <b>patch occupancy</b>, the share <i>P</i> of suitable patches that are occupied:</p>
+<p>$$\frac{dP}{dt} = cP(1 - P) - eP$$</p>
+<p>The first part is the gain. It needs occupied patches that send out movers (<i>P</i>) and empty patches to receive them (1 − <i>P</i>). The rate <i>c</i> tells how well movers succeed. The second part is the loss, where <i>e</i> is the rate at which occupied patches go empty. Both rates are per unit of time. Some books write <i>m</i> for <i>c</i>.</p>
+<figure id="fig-levins" data-fig="metapopulations-levins-balance"><figcaption>With <i>c</i> = 0.5 and <i>e</i> = 0.2 per year. In the green area gains exceed losses.</figcaption></figure>
+<p>At balance gains equal losses, and</p>
+<p>$$P^* = 1 - \frac{e}{c}$$</p>
+<p>If <i>e</i> is as large as <i>c</i>, the answer is zero and the species is lost from all patches. Notice that <i>P</i>* is below 1 whenever patches fail at all. So a healthy metapopulation has empty patches.</p>
+<div class="worked">
+<p><b>Worked problem: tree frogs in farm ponds.</b> A district has 150 ponds. The frog has <i>c</i> = 0.45 and <i>e</i> = 0.18 per year. How many ponds are in use at balance? What if fish are put into many ponds and <i>e</i> rises to 0.36?</p>
+<p><b>1. Now:</b> <i>P</i>* = 1 − 0.18/0.45 = 1 − 0.40 = 0.60, so 90 ponds.</p>
+<p><b>2. With fish:</b> <i>P</i>* = 1 − 0.36/0.45 = 1 − 0.80 = 0.20, so 30 ponds.</p>
+<p><b>3. Read it:</b> the loss rate doubled, and the number of ponds in use fell to a third. If <i>e</i> passed 0.45, no frogs would be left.</p>
+</div>
+
+<h2>Losing patches</h2>
+<p>Suppose that a share <i>h</i> of the patches remains and the rest are destroyed. Movers still land on destroyed sites and die there. The gain becomes <i>cP</i>(<i>h</i> − <i>P</i>), and the balance is <i>P</i>* = <i>h</i> − <i>e/c</i>. The species disappears when <i>h</i> falls to <i>e/c</i>, though good patches are still there. For the frog above, that happens when 60% of the ponds are gone.</p>
+<p>The loss takes time. Right after the damage many patches still hold populations that will not last. Such delays make it easy to think that all is well.</p>
+
+<h2>Sources and sinks</h2>
+<p>The Levins model treats all patches alike. Real patches differ. In good habitat births exceed deaths. This is a <b>source population</b>, and its surplus moves out. In poor habitat deaths exceed births. This is a <b>sink population</b>. It lasts because newcomers keep coming. Ronald Pulliam made the idea widely known in 1988.</p>
+<table class="compare">
+<thead><tr><th></th><th>Source</th><th>Sink</th></tr></thead>
+<tbody>
+<tr><th>Births and deaths</th><td>Births higher</td><td>Deaths higher</td></tr>
+<tr><th>λ without movement</th><td>Above 1</td><td>Below 1</td></tr>
+<tr><th>Movers</th><td>More leave than arrive</td><td>More arrive than leave</td></tr>
+<tr><th>If cut off from others</th><td>Goes on</td><td>Shrinks to zero</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: which marsh is the source?</b> Marsh 1 holds 250 rails. Each has 0.70 young per year that reach adult age, and 0.50 of the rails die. Marsh 2 holds 500 rails, with 0.42 young and 0.52 deaths. Both counts are steady.</p>
+<p><b>1. Marsh 1:</b> 0.70 − 0.50 = +0.20 per bird. Surplus: 250 × 0.20 = 50 birds a year.</p>
+<p><b>2. Marsh 2:</b> 0.42 − 0.52 = −0.10 per bird. Shortage: 500 × 0.10 = 50 birds a year.</p>
+<p><b>3. Put together:</b> fifty birds a year must move from marsh 1 to marsh 2. The smaller population keeps the larger one alive.</p>
+</div>
+<p>Sinks are not worthless. They add to the total and may hold on when a disaster hits the source. But a plan that saves the crowded sink and gives up the source would lose both.</p>
+
+<h2>What the models leave out</h2>
+<p>A pattern in which one large patch never fails and feeds many small ones is called mainland and island. Many real cases are mixtures of this, the Levins pattern and sources with sinks. The simple models also assume that patches fail independently. If one drought hits all patches at once, the network gives little protection.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading <i>P</i> as a number of animals.</b> It is a share of patches.</li>
+<li><b>Answering with <i>e/c</i>.</b> That is the empty share.</li>
+<li><b>Calling any patchy species a metapopulation.</b> If animals cross all the time it is one population. If they never cross, the patches are on their own.</li>
+<li><b>Judging habitat by density.</b> Find births and deaths.</li>
+</ul>

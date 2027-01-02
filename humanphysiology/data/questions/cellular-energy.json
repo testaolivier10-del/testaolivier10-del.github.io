@@ -1,0 +1,888 @@
+{
+ "stimuli": {
+  "cellular-energy-s1": {
+   "kind": "quantitative",
+   "title": "How much ATP in a day?",
+   "text": "A resting adult uses about 0.25 L of oxygen per minute. For each liter of oxygen, the cells make about 0.136 kg of ATP. The whole body holds only about 0.1 kg of ATP at any moment.",
+   "source": "ATP per liter of oxygen: Buono and Kolkhorst, Advances in Physiology Education 25 (2001) 70. Other values are typical and rounded",
+   "table": {
+    "caption": "ATP bookkeeping",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Oxygen use at rest",
+      "0.25 L/min"
+     ],
+     [
+      "ATP made per liter of oxygen",
+      "0.136 kg"
+     ],
+     [
+      "ATP in the body",
+      "about 0.1 kg"
+     ]
+    ]
+   }
+  },
+  "cellular-energy-s2": {
+   "kind": "quantitative",
+   "title": "Three cells and their glucose",
+   "text": "Each of the cells uses 10 units of glucose per hour. One glucose burned completely needs 6 oxygen and gives about 30 ATP. One glucose turned into 2 lactate gives 2 ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Use of glucose, in units per hour (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Glucose used",
+     "Oxygen used",
+     "Lactate released"
+    ],
+    "rows": [
+     [
+      "Red blood cell",
+      "10",
+      "0",
+      "20"
+     ],
+     [
+      "Nerve cell",
+      "10",
+      "60",
+      "0"
+     ],
+     [
+      "Working muscle cell",
+      "10",
+      "30",
+      "10"
+     ]
+    ]
+   }
+  },
+  "cellular-energy-s3": {
+   "kind": "quantitative",
+   "title": "A tight cuff",
+   "text": "A volunteer squeezes a handgrip gently while a tight cuff stops the blood flow to the forearm for 4 minutes. Then the cuff is opened.",
+   "invented": true,
+   "table": {
+    "caption": "Forearm muscle with a cuff (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Oxygen in the muscle (% of start)",
+     "Lactate in the muscle (mM)",
+     "pH in the muscle cells"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "1",
+      "7.05"
+     ],
+     [
+      "1",
+      "40",
+      "2",
+      "7.05"
+     ],
+     [
+      "2",
+      "10",
+      "5",
+      "6.95"
+     ],
+     [
+      "4",
+      "5",
+      "14",
+      "6.70"
+     ],
+     [
+      "10 (cuff open since 4)",
+      "110",
+      "4",
+      "7.00"
+     ]
+    ]
+   }
+  },
+  "cellular-energy-s4": {
+   "kind": "quantitative",
+   "title": "Two fuels",
+   "text": "Glucose and palmitic acid, a common fatty acid, burned completely.",
+   "source": "Standard values, with 2.5 ATP for each NADH and 1.5 for each FADH2",
+   "table": {
+    "caption": "ATP from two fuels",
+    "cols": [
+     "Fuel",
+     "Molar mass (g/mol)",
+     "Oxygen per molecule",
+     "ATP per molecule"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "180",
+      "6",
+      "30"
+     ],
+     [
+      "Palmitic acid",
+      "256",
+      "23",
+      "106"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cellular-energy-1",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does most of the ATP of a nerve cell come from?",
+   "options": [
+    "From glycolysis in the cytosol",
+    "From the citric acid cycle itself",
+    "From oxidative phosphorylation in the mitochondria",
+    "From ATP that is made in the liver and arrives in the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why the brain is in danger within minutes when its oxygen supply stops.",
+    "options": [
+     "Glycolysis gives only 2 of the roughly 30 ATP from each glucose.",
+     "The cycle makes 2 ATP for each glucose. Its main product is electrons for the next stage.",
+     "Right: about nine tenths of the ATP is made there, with oxygen.",
+     "ATP is not shipped between organs. Each cell makes its own."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-2",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilograms of ATP does this person make in a day at rest?",
+   "stimulus": "cellular-energy-s1",
+   "why": {
+    "correct": "$0.25 \\times 1440 = 360$ L of oxygen a day, and $360 \\times 0.136 = 49$ kg of ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      1440,
+      0.136
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.25,
+        1440
+       ]
+      },
+      "why": "That is the oxygen in liters. Multiply by the ATP made per liter."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.25,
+        24,
+        0.136
+       ]
+      },
+      "why": "The oxygen use is per minute, and a day has 1,440 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-3",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the turnover time of the ATP at rest, in minutes?",
+   "stimulus": "cellular-energy-s1",
+   "why": {
+    "correct": "Pool divided by flow: $\\frac{0.1}{0.25 \\times 0.136} = \\frac{0.1}{0.034} = 2.9$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.1,
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        0.136
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.034,
+        0.1
+       ]
+      },
+      "why": "That is upside down. Divide the pool by the flow through it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-4",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In hard exercise the oxygen use rises to 3.0 L/min. How long would 0.1 kg of ATP last without any new ATP, in seconds?",
+   "stimulus": "cellular-energy-s1",
+   "why": {
+    "correct": "The flow is $3.0 \\times 0.136 = 0.408$ kg/min. $\\frac{0.1}{0.408} = 0.245$ min, or 15 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          0.136
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          0.136
+         ]
+        }
+       ]
+      },
+      "why": "That is in minutes. Multiply by 60."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          0.1,
+          {
+           "fn": "mul",
+           "args": [
+            0.25,
+            0.136
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the time at rest. The flow is 12 times as fast in this exercise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-5",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers say about how a cell should handle ATP?",
+   "stimulus": "cellular-energy-s1",
+   "options": [
+    "It should build up a large store for hard times",
+    "It has to match production to use all the time",
+    "It should take up ATP from the blood when it runs low",
+    "It can rest from making ATP for most of the day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ATP is like the cash in your pocket. The savings are fat and glycogen.",
+    "options": [
+     "No cell stores enough. The store would weigh as much as the person each day.",
+     "Right: with a pool this small, supply has to follow demand within seconds.",
+     "ATP hardly crosses cell membranes, and little is found in blood.",
+     "The pool would be gone in minutes even at rest."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-6",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many units of ATP per hour does the red blood cell make?",
+   "stimulus": "cellular-energy-s2",
+   "why": {
+    "correct": "It has no mitochondria. All 10 glucose go to lactate: $10 \\times 2 = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "prob": false,
+    "units": [],
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        30
+       ]
+      },
+      "why": "That needs oxygen, and this cell uses none."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        2
+       ]
+      },
+      "why": "Each glucose gives 2 ATP and 2 lactate. Count the glucose, not the lactate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-7",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many units of ATP per hour does the working muscle cell make?",
+   "stimulus": "cellular-energy-s2",
+   "why": {
+    "correct": "30 oxygen burn $\\frac{30}{6} = 5$ glucose: $5 \\times 30 = 150$ ATP. The other 5 give 10 lactate and $5 \\times 2 = 10$ ATP. Together 160."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        30
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "units": [],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        30
+       ]
+      },
+      "why": "Only half of the glucose is burned with oxygen. The other half ends as lactate."
+     },
+     {
+      "value": 150,
+      "why": "Add the ATP from the glucose that ends as lactate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-8",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the nerve cell had to make its 300 ATP without oxygen. How many units of glucose per hour would it need?",
+   "stimulus": "cellular-energy-s2",
+   "why": {
+    "correct": "$\\frac{300}{2} = 150$ units, 15 times as much as with oxygen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      2
+     ]
+    },
+    "prob": false,
+    "units": [],
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        30
+       ]
+      },
+      "why": "That is the need with oxygen. Without it one glucose gives 2 ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-9",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The muscle cell releases lactate although it is using oxygen. What does this show?",
+   "stimulus": "cellular-energy-s2",
+   "options": [
+    "Glycolysis is running faster than the mitochondria take up pyruvate",
+    "The mitochondria of the cell have stopped working",
+    "The cell turns oxygen into lactate",
+    "The cell burns fat for its energy and so it has little use for glucose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Anaerobic\" describes the reaction, which uses no oxygen. The cell around it may have plenty.",
+    "options": [
+     "Right: the surplus pyruvate becomes lactate. This does not require a lack of oxygen.",
+     "They use 30 units of oxygen per hour.",
+     "Lactate is made from pyruvate. No oxygen is needed for it.",
+     "It uses 10 units of glucose per hour."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-10",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens in the muscle between minutes 2 and 4?",
+   "stimulus": "cellular-energy-s3",
+   "options": [
+    "ATP is no longer made in the muscle, since the oxygen is nearly gone",
+    "Glucose is burned with oxygen to CO<sub>2</sub> and water",
+    "Lactate from the blood collects in the muscle",
+    "Glycolysis that ends in lactate makes more and more ATP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rising lactate without blood flow is a sign of ATP made without oxygen.",
+    "options": [
+     "The muscle still works, and the lactate shows that glycolysis is running.",
+     "That needs oxygen, and only 5 to 10% is left.",
+     "No blood is flowing. The lactate is made on the spot.",
+     "Right: lactate climbs fast once the oxygen has run low."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-11",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the hydrogen ion concentration in the muscle cells rise from the start to minute 4?",
+   "stimulus": "cellular-energy-s3",
+   "why": {
+    "correct": "$10^{7.05 - 6.70} = 10^{0.35} = 2.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.05,
+        6.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.05,
+        6.7
+       ]
+      },
+      "why": "That is the change in pH. Take 10 to this power."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.05,
+        6.7
+       ]
+      },
+      "why": "pH is a logarithm, so a ratio of pH values has no meaning."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-12",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the muscle bother to turn pyruvate into lactate? This step makes no ATP.",
+   "stimulus": "cellular-energy-s3",
+   "options": [
+    "Lactate stores the energy more safely than pyruvate",
+    "The step removes hydrogen ions and so prevents tiredness",
+    "It gives back NAD<sup>+</sup>, which glycolysis needs to go on",
+    "It provides oxygen for the mitochondria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Electrons have to go somewhere. With oxygen they go down the chain. Without it, pyruvate takes them.",
+    "options": [
+     "Storage is not the point. Much of the lactate leaves.",
+     "It does take up a hydrogen ion, but this is not what keeps ATP coming.",
+     "Right: without NAD<sup>+</sup> to take up electrons, glycolysis would stop within seconds.",
+     "No oxygen is set free in this step."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-13",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After the cuff is opened, lactate falls from 14 to 4 mM. Where does most of it go?",
+   "stimulus": "cellular-energy-s3",
+   "options": [
+    "It is lost from the body in the urine",
+    "Other tissues burn it, or the liver turns it into glucose",
+    "It stays in the muscle and causes soreness the next day",
+    "It is breathed out through the lungs as lactate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lactate is a fuel on the move, not a waste product.",
+    "options": [
+     "Hardly any lactate is lost in this way at rest.",
+     "Right: the heart, resting muscle and other tissues use it as a fuel.",
+     "Lactate is back to normal within about an hour. Soreness comes from tiny damage.",
+     "Lactate is not a gas. Its carbon leaves as CO<sub>2</sub> after it has been burned."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-14",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much ATP does one gram of palmitic acid give as one gram of glucose?",
+   "stimulus": "cellular-energy-s4",
+   "why": {
+    "correct": "Palmitic acid: $\\frac{106}{256} = 0.414$ mol per gram. Glucose: $\\frac{30}{180} = 0.167$. The ratio is $\\frac{0.414}{0.167} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        106,
+        256
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        30,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        106,
+        30
+       ]
+      },
+      "why": "That compares single molecules. For grams, divide each by its molar mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-15",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the ATP that palmitic acid gives per oxygen molecule, divided by the ATP that glucose gives per oxygen molecule. Then give the number.",
+   "stimulus": "cellular-energy-s4",
+   "why": {
+    "correct": "$\\frac{106}{23} = 4.6$ and $\\frac{30}{6} = 5.0$. The ratio is 0.92: fat gives about 8% less ATP for the same oxygen."
+   },
+   "setup": {
+    "answer": "(106 / 23) / (30 / 6)",
+    "mistakes": [
+     {
+      "expr": "(30 / 6) / (106 / 23)",
+      "why": "That is upside down. Palmitic acid goes on top."
+     },
+     {
+      "expr": "(106 * 23) / (30 * 6)",
+      "why": "ATP per oxygen is a division: ATP divided by oxygen."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         106,
+         23
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         30,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.015
+    }
+   }
+  },
+  {
+   "id": "hph-cellular-energy-16",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from the two results for how the body uses its fuels?",
+   "stimulus": "cellular-energy-s4",
+   "options": [
+    "Fat is the lighter store, and glucose is better when oxygen is short",
+    "Glucose is the lighter store, and fat is better when oxygen is short",
+    "Fat is better in both ways, so glucose serves as a mere reserve",
+    "The two are equal, so the body uses whichever comes first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In real tissue the difference in weight is larger still, because glycogen is stored with a lot of water.",
+    "options": [
+     "Right: more ATP per gram for fat, more ATP per oxygen for glucose.",
+     "It is the other way round in both parts.",
+     "For each oxygen, fat gives a little less. And fat gives no ATP without oxygen.",
+     "They differ 2.5 times by weight."
+    ]
+   }
+  },
+  {
+   "id": "hph-cellular-energy-17",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of one glucose through a cell with plenty of oxygen.",
+   "why": {
+    "correct": "The oxygen you breathe in ends up in water. The CO<sub>2</sub> you breathe out comes from your food."
+   },
+   "specific": {
+    "frame": "In the cytosol, glycolysis splits glucose into two ___. In the mitochondria, the carbon leaves as ___. The electrons pass down a chain to ___.",
+    "slots": {
+     "a": {
+      "label": "Product of glycolysis",
+      "options": [
+       "pyruvate",
+       "lactate",
+       "amino acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pyruvate becomes lactate when the electrons are not passed to the mitochondria.",
+       "2": "Those are the parts of proteins."
+      }
+     },
+     "b": {
+      "label": "Carbon leaves as",
+      "options": [
+       "carbon dioxide",
+       "water",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water holds no carbon. It forms at the end of the chain.",
+       "2": "Glucose is the start of the path."
+      }
+     },
+     "c": {
+      "label": "Electrons end up on",
+      "options": [
+       "oxygen",
+       "ATP",
+       "carbon dioxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ATP is made with the energy. It does not take up the electrons.",
+       "2": "CO<sub>2</sub> is released earlier and leaves."
+      }
+     }
+    },
+    "model": "Glycolysis splits glucose into two pyruvate. The carbon leaves as carbon dioxide. The electrons pass down a chain to oxygen, which becomes water."
+   }
+  },
+  {
+   "id": "hph-cellular-energy-18",
+   "unit": "cells-molecules",
+   "topic": "cellular-energy",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A substance makes the inner membrane of the mitochondria leaky to hydrogen ions. Oxygen and fuel are plentiful. What happens? Select all that apply.",
+   "options": [
+    "More ATP is made for each oxygen",
+    "Oxygen use goes up",
+    "More heat is released",
+    "Glycolysis slows down"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Brown fat uses a controlled leak like this to warm babies. Substances that force it on all cells have killed people by overheating.",
+    "options": [
+     "Not right: the ions flow back without driving the enzyme that makes ATP.",
+     "Right: the chain speeds up, since the gradient that held it back is gone.",
+     "Right: the energy of the fuel that is not caught in ATP becomes heat.",
+     "Not right: with less ATP, glycolysis speeds up to help."
+    ]
+   }
+  }
+ ]
+}

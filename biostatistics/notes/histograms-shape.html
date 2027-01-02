@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histograms and the shape… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A hospital measures how many days each of 100 patients stays after a hip operation. The list starts 3.5, 2.1, 9.0, 4.8. You could work out an average.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/histograms-shape.html">
+<meta property="og:title" content="Histograms and the shape… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A hospital measures how many days each of 100 patients stays after a hip operation. The list starts 3.5, 2.1, 9.0, 4.8. You could work out an average.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/histograms-shape.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/histograms-shape.html#reading",
+      "name": "Histograms and the shape of a distribution",
+      "url": "https://levlprep.com/biostatistics/notes/histograms-shape.html",
+      "description": "A hospital measures how many days each of 100 patients stays after a hip operation. The list starts 3.5, 2.1, 9.0, 4.8. You could work out an average.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "histograms and the shape of a distribution explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Graphs and summaries",
+          "item": "https://levlprep.com/biostatistics/chapters/graphs-summaries.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Histograms and the shape of a distribution: notes",
+          "item": "https://levlprep.com/biostatistics/notes/histograms-shape.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="histograms-shape" data-unit="graphs-summaries">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graphs-summaries.html">Graphs and summaries</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Histograms and the shape of a distribution: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.2</p>
+<h1 class="deck bk-title" id="r3Title">Histograms and the shape <span>of a distribution</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=histograms-shape">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/histograms-shape.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="histograms-shape">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/data-samples.html"><span class="bk-toc-n">1</span>Data and samples</a>
+    <a class="bk-toc-chap" href="../chapters/graphs-summaries.html"><span class="bk-toc-chap-n">2</span><span><b>Graphs and summaries</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="graphs-summaries"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="frequency-tables-bar-graphs"><a href="frequency-tables-bar-graphs.html"><span class="bk-toc-n">2.1</span>Frequency tables and bar graphs</a></li><li class="current" data-toc-t="histograms-shape"><a href="#main" aria-current="page"><span class="bk-toc-n">2.2</span>Histograms and the shape of a distribution</a><div class="bk-toc-onpage"><p>On this page</p><a href="#from-values-to-a-histogram">From values to a histogram</a><a href="#reading-the-shape">Reading the shape</a><a href="#the-class-width-changes-the-picture">The class width changes the picture</a><a href="#graphs-that-show-every-value">Graphs that show every value</a><a href="#what-to-do-about-an-outlier">What to do about an outlier</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="two-variable-graphs"><a href="two-variable-graphs.html"><span class="bk-toc-n">2.3</span>Graphs for two variables</a></li><li data-toc-t="misleading-graphs"><a href="misleading-graphs.html"><span class="bk-toc-n">2.4</span>Clear graphs and misleading graphs</a></li><li data-toc-t="mean-median-mode"><a href="mean-median-mode.html"><span class="bk-toc-n">2.5</span>Mean, median and mode</a></li><li data-toc-t="standard-deviation-variance"><a href="standard-deviation-variance.html"><span class="bk-toc-n">2.6</span>Standard deviation, variance and coefficient of variation</a></li><li data-toc-t="quartiles-box-plots"><a href="quartiles-box-plots.html"><span class="bk-toc-n">2.7</span>Quartiles, percentiles and box plots</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/study-design.html"><span class="bk-toc-n">3</span>Designing studies</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A hospital measures how many days each of 100 patients stays after a hip operation. The list starts 3.5, 2.1, 9.0, 4.8. You could work out an average. But first look at all the values together, because the shape of the data decides which numbers describe it well.</p>
+
+<h2 id="from-values-to-a-histogram">From values to a histogram</h2>
+<p>To draw a <b><span class="gl" tabindex="0" data-c="histogram">histogram</span></b>, cut the number line into classes of equal width, count the values in each class, and draw a bar over each class. The bars touch, because one class starts where the last one ends.</p>
+<figure id="fig-stay"  class="bst-figure"><div class="bst-figimg" data-fig="histogram-hospital-stay"><img src="../figures/histogram-hospital-stay.svg" alt="A histogram with classes 2 days wide from 0 to 18 days. The counts are 6, 34, 26, 14, 8, 5, 4, 2 and 1 patients. The tallest bar is from 2 to 4 days, and the bars get lower and lower toward long stays." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Classes 2 days wide. The tallest bar holds the 34 patients who stayed from 2 up to 4 days. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: sort values into classes.</b> Twelve crabs have shells of 41, 47, 50, 52, 53, 55, 58, 60, 61, 64, 69 and 83 mm. Use classes 10 mm wide that start at 40, and include the left edge.</p>
+<p><b>1. Classes:</b> 40 to under 50, 50 to under 60, 60 to under 70, 70 to under 80, 80 to under 90.</p>
+<p><b>2. Count:</b> 2, 5, 4, 0 and 1. The crab of 50 mm goes into the second class and the crab of 60 mm into the third.</p>
+<p><b>3. Check:</b> <math class="bst-m"><semantics><mrow><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2 + 5 + 4 + 0 + 1 = 12</annotation></semantics></math>.</p>
+<p><b>4. Describe:</b> one peak from 50 to 60 mm, and one crab of 83 mm that stands apart. Keep the empty class in the graph. The gap is part of the picture.</p>
+</div>
+
+<h2 id="reading-the-shape">Reading the shape</h2>
+<figure id="fig-shapes"  class="bst-figure"><div class="bst-figimg" data-fig="four-distribution-shapes"><img src="../figures/four-distribution-shapes.svg" alt="Four small histograms. Symmetric, hemoglobin in women: a hill with equal sides. Skewed right, days in the hospital: a peak at the left and a long tail toward large values. Skewed left, age at death: a peak at the right and a long tail toward small values. Bimodal, jaws of two kinds of males: two hills with a dip between them." width="640" height="582" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Common shapes, with variables that often look like this. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Shape</th><th>What you see</th><th>Common reason</th></tr></thead>
+<tbody>
+<tr><th>Symmetric</th><td>two halves that mirror each other</td><td>many small influences push both ways</td></tr>
+<tr><th>Skewed right</th><td>long tail toward large values</td><td>a floor, such as zero, and no ceiling</td></tr>
+<tr><th>Skewed left</th><td>long tail toward small values</td><td>a ceiling that most values come close to</td></tr>
+<tr><th>Bimodal</th><td>two peaks</td><td>two groups mixed together</td></tr>
+<tr><th>Uniform</th><td>all bars about equal</td><td>each value is about equally likely</td></tr>
+</tbody>
+</table></div>
+<p>A <span class="gl" tabindex="0" data-c="symmetric-distribution">symmetric</span> hill with one peak and thin tails is often called <b>bell-shaped</b>. A <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> with one peak is <b><span class="gl" tabindex="0" data-c="bimodal-distribution">unimodal</span></b>.</p>
+<p>The name of a <b><span class="gl" tabindex="0" data-c="skewed-distribution">skewed distribution</span></b> follows its tail. In the hospital data most patients are on the left, but the tail points right, so it is skewed right. Some books say positively skewed for right and negatively skewed for left.</p>
+<p>When you describe a distribution, cover four things: its <b>shape</b>, its <b>center</b> (where is the middle?), its <b>spread</b> (how far do the values reach?) and anything <b>unusual</b>, such as a gap or an <b><span class="gl" tabindex="0" data-c="outlier">outlier</span></b>, a value far from the rest.</p>
+
+<h2 id="the-class-width-changes-the-picture">The class width changes the picture</h2>
+<figure id="fig-width"  class="bst-figure"><div class="bst-figimg" data-fig="histogram-class-width"><img src="../figures/histogram-class-width.svg" alt="Three histograms of the same 60 jaw lengths. With classes 8 mm wide there are two equal bars and no shape. With classes 2 mm wide there are two clear peaks near 7 and 15 mm. With classes 0.5 mm wide the bars are low and ragged with gaps." width="640" height="614" loading="lazy" decoding="async"></div><figcaption><b>Figure 3.</b> The same 60 beetles three times. Just the class width differs. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>There is no single right width. Classes that are too wide hide the shape. Classes that are too narrow show noise. Between 5 and 20 classes usually works, with more classes for more data. Some books suggest about <math class="bst-m"><semantics><mrow><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{n}</annotation></semantics></math> classes, and others use Sturges' rule. Your program picks a width for you, so change it once or twice and see whether the shape holds.</p>
+<p>Keep the widths equal. If one class has to be wider, its bar must show the count <i>per unit of width</i>, so that the area of the bar, not its height, shows the count.</p>
+
+<h2 id="graphs-that-show-every-value">Graphs that show every value</h2>
+<p>A histogram loses the exact values. With small data sets you can keep them.</p>
+<ul>
+<li>A <b><span class="gl" tabindex="0" data-c="dot-plot">dot plot</span></b>, also called a strip chart, puts one dot over the number line for each value.</li>
+<li>A <b><span class="gl" tabindex="0" data-c="stem-and-leaf-plot">stem-and-leaf plot</span></b> splits each number. The last digit is the leaf and the rest is the stem.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: build a stem-and-leaf plot.</b> Nine newborn seals weigh 8.7, 9.2, 9.5, 9.5, 10.1, 10.4, 10.8, 11.0 and 13.6 kg. Draw the plot and describe it.</p>
+<p><b>1. Stems:</b> the whole kilograms, 8 to 13, one row each, with none left out.</p>
+<p><b>2. Leaves:</b> the tenths, in order.</p>
+<p>8 | 7<br>9 | 2 5 5<br>10 | 1 4 8<br>11 | 0<br>12 |<br>13 | 6</p>
+<p><b>3. Key:</b> 9 | 2 means 9.2 kg. Without a key the plot cannot be read.</p>
+<p><b>4. Describe:</b> one peak from 9 to 11 kg, and one heavy pup of 13.6 kg. Check that record.</p>
+</div>
+<p>A line that joins the tops of the bars at their middles is a <b><a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="frequency">frequency</a> polygon</b>. It is handy when two groups must share one graph.</p>
+
+<h2 id="what-to-do-about-an-outlier">What to do about an outlier</h2>
+<p>First ask whether it is a slip: a wrong unit, a swapped digit, a broken sensor. A slip that you can prove is corrected or removed, and you say so. A real value stays. The patient who stayed 17 days is exactly the one the hospital needs to know about.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Naming the skew after the hill.</b> Follow the tail.</li>
+<li><b>Leaving gaps between bars.</b> In a histogram, a gap means that no values fell there.</li>
+<li><b>Trusting the shape of 10 values.</b> A small <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> from a perfect hill can look like almost anything.</li>
+<li><b>Skipping an empty stem or class.</b> That hides the very gap that makes a value an outlier.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:histograms-shape">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="frequency-tables-bar-graphs.html"><span>&larr; Previous topic</span><b>Frequency tables and bar graphs</b></a><a class="tb-chapter-link next" href="two-variable-graphs.html"><span>Next topic &rarr;</span><b>Graphs for two variables</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/histograms-shape.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:histograms-shape">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

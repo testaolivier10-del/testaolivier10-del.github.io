@@ -707,6 +707,35 @@
    "why": {
     "correct": "Energy lost by hot water = energy gained by cold water: 50.0 × 4.18 × (80.0 − T) = 100.0 × 4.18 × (T − 20.0). So 4000 − 50.0 T = 100.0 T − 2000, 150.0 T = 6000, T = 40.0 °C."
    }
+  },
+  {
+   "id": "chem-calorimetry-21",
+   "type": "numeric",
+   "unit": "unit-6",
+   "topic": "calorimetry",
+   "practice": "5.F",
+   "level": "analyze",
+   "diff": 3,
+   "q": "50.0 g of water at 80.0 °C is poured into a cup that holds 50.0 g of water at 20.0 °C. The final temperature is 46.0 °C, not 50.0 °C. How many joules did the cup and surroundings absorb? (Water: 4.18 J/(g·°C))",
+   "numeric": {
+    "answer": 1670,
+    "tol": 10,
+    "unit": "J",
+    "sigfigs": 3,
+    "mistakes": [
+     {
+      "value": 7110,
+      "why": "That is all the energy lost by the hot water. Subtract what the cold water gained."
+     },
+     {
+      "value": 836,
+      "why": "That uses only 50.0 g. All 100.0 g of water ended 4.0 °C below 50.0 °C."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Hot water lost 50.0 × 4.18 × 34.0 = 7,106 J. Cold water gained 50.0 × 4.18 × 26.0 = 5,434 J. The difference, 1,672 J, went to the cup and surroundings: 1,670 J."
+   }
   }
  ]
 }

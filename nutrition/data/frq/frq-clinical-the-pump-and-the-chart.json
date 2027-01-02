@@ -1,0 +1,272 @@
+{
+ "id": "frq-clinical-the-pump-and-the-chart",
+ "type": "problem",
+ "points": 9,
+ "title": "The pump and the chart",
+ "units": [
+  "clinical-nutrition"
+ ],
+ "topics": [
+  "enteral-parenteral-nutrition",
+  "illness-surgery-nutrition",
+  "therapeutic-diets"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Mr. Petrov, days 1 to 4",
+  "invented": true,
+  "text": "Mr. Petrov, 66, has eaten very little for three weeks because of a tumor in his throat. His usual weight is 74.0 kg, and he now weighs 65.1 kg. His gut works. He is fed through a tube in his nose with a formula of 1.2 kcal per mL. The dietitian set a low energy goal for the first days, to be raised step by step.",
+  "table": {
+   "caption": "Feeding and blood tests (invented data for practice)",
+   "cols": [
+    "",
+    "Day 1",
+    "Day 2",
+    "Day 3",
+    "Day 4"
+   ],
+   "rows": [
+    [
+     "Energy goal (kcal)",
+     "700",
+     "900",
+     "1,100",
+     "1,300"
+    ],
+    [
+     "Formula given (mL)",
+     "560",
+     "700",
+     "1,250",
+     "not yet known"
+    ],
+    [
+     "Phosphate (mg/dL)",
+     "3.2",
+     "2.9",
+     "2.1",
+     "1.9"
+    ],
+    [
+     "C-reactive protein (mg/L)",
+     "60",
+     "58",
+     "55",
+     "54"
+    ],
+    [
+     "Albumin (g/dL)",
+     "2.9",
+     "2.9",
+     "2.8",
+     "2.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of his usual weight has he lost? Explain why the hospital chose a tube and not a vein.",
+   "rubric": [
+    {
+     "point": "$\\frac{74.0 - 65.1}{74.0} \\times 100 = 12\\%$.",
+     "accept": [
+      "12%"
+     ]
+    },
+    {
+     "point": "His gut works. The gut road keeps the lining healthy and causes fewer blood infections.",
+     "accept": [
+      "the gut works, so use it",
+      "fewer infections"
+     ]
+    }
+   ],
+   "sample": "He lost $\\frac{74.0 - 65.1}{74.0} \\times 100 = 12\\%$. The tumor blocks the throat, and the gut below it works. So formula can go into the stomach. That keeps the lining fed and avoids the blood infections that come with a central line.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         74,
+         65.1
+        ]
+       },
+       74
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           74,
+           65.1
+          ]
+         },
+         65.1
+        ]
+       },
+       "why": "Divide by his usual weight."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many kcal did he really get on day 3, and how does that compare with the goal?",
+   "rubric": [
+    {
+     "point": "$1250 \\times 1.2 = 1500$ kcal.",
+     "accept": [
+      "1,500 kcal"
+     ]
+    },
+    {
+     "point": "That is 400 kcal, or 36%, above the goal of 1,100.",
+     "accept": [
+      "more than the goal",
+      "36% above"
+     ]
+    }
+   ],
+   "sample": "He got $1250 \\times 1.2 = 1500$ kcal. The goal was 1,100, so he got 400 kcal too many, which is 36% above the goal.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1250,
+       1.2
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "tol": 5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1250,
+         1.2
+        ]
+       },
+       "why": "Each milliliter holds 1.2 kcal, so multiply."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "By how many percent did phosphate fall from day 1 to day 4? Name the condition and its grade, if more than 30% counts as severe.",
+   "rubric": [
+    {
+     "point": "$\\frac{3.2 - 1.9}{3.2} \\times 100 = 41\\%$.",
+     "accept": [
+      "41%"
+     ]
+    },
+    {
+     "point": "Refeeding syndrome, severe.",
+     "accept": [
+      "refeeding syndrome"
+     ]
+    }
+   ],
+   "sample": "It fell by $\\frac{3.2 - 1.9}{3.2} \\times 100 = 41\\%$ within five days of feeding. This is refeeding syndrome, and it is severe.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         3.2,
+         1.9
+        ]
+       },
+       3.2
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1.9,
+         3.2
+        ]
+       },
+       "why": "That is the share that is left."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain, step by step, why food made the phosphate in his blood fall.",
+   "rubric": [
+    {
+     "point": "Carbohydrate raised insulin.",
+     "accept": [
+      "insulin rises"
+     ]
+    },
+    {
+     "point": "Insulin moved phosphate into cells, which use it to make ATP and to build. The cells were empty after three weeks.",
+     "accept": [
+      "phosphate moves into cells",
+      "ATP"
+     ]
+    }
+   ],
+   "sample": "Formula brought carbohydrate, and insulin rose. Cells that had lost phosphate over three weeks began to make ATP and to build again, and they took phosphate out of the blood faster than the formula replaced it."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A student says: \"Albumin is low, so he needs more protein.\" Give one reason from the table to doubt this.",
+   "rubric": [
+    {
+     "point": "C-reactive protein is high, so inflammation lowers albumin whatever he eats.",
+     "accept": [
+      "CRP is high",
+      "inflammation"
+     ]
+    }
+   ],
+   "sample": "His C-reactive protein is about 55 to 60, which shows inflammation. In inflammation albumin leaks out of the vessels and the liver makes less of it. So a low value does not measure his protein intake."
+  }
+ ]
+}

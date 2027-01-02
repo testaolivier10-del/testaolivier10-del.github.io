@@ -1,0 +1,71 @@
+{
+ "topic": "heritability",
+ "hook": "Sons of house sparrows have black throat patches about as large as those of their fathers. It looks like a clear case of inheritance. Then researchers swapped nestlings between nests. The sons grew up to look like the males that had fed them.",
+ "prereq": [
+  {
+   "q": "What does the additive genetic variance describe?",
+   "options": [
+    "Variation due to the average effects of single alleles",
+    "Variation due to weather and food",
+    "All variation in the trait"
+   ],
+   "correct": 0,
+   "why": "It is the part that parents pass on in a predictable way.",
+   "review": "polygenic-variation"
+  },
+  {
+   "q": "Phenotypic variance is the sum of",
+   "options": [
+    "genetic and environmental variance",
+    "the mean and the standard deviation",
+    "dominance and inbreeding"
+   ],
+   "correct": 0,
+   "why": "$V_P = V_G + V_E$.",
+   "review": "polygenic-variation"
+  }
+ ],
+ "figure": {
+  "figure": "heritability-slopes",
+  "caption": "Pick a pair of parents far to the right in each plot. Where do their offspring lie?"
+ },
+ "chain": [
+  {
+   "cause": "Parents differ in alleles that affect the trait",
+   "effect": "their offspring receive half from each"
+  },
+  {
+   "cause": "Alleles act mostly by adding up",
+   "effect": "offspring lie partway between the average and their parents"
+  },
+  {
+   "cause": "How far they follow is the slope",
+   "effect": "it estimates the narrow-sense heritability"
+  },
+  {
+   "cause": "Relatives also share conditions",
+   "effect": "so swap the young or raise all alike"
+  }
+ ],
+ "ideas": [
+  "Broad sense: $H^2 = \\frac{V_G}{V_P}$. Narrow sense: $h^2 = \\frac{V_A}{V_P}$.",
+  "Slope against the average of both parents: $h^2$. Against one parent: $\\frac{1}{2}h^2$.",
+  "It belongs to one population in one set of conditions.",
+  "It says nothing about a single individual or about why two groups differ."
+ ],
+ "misconception": {
+  "wrong": "A trait with a high heritability cannot be changed by the environment.",
+  "right": "Heritability is about present differences under present conditions. New conditions can shift all individuals at once."
+ },
+ "check": [
+  "evo-heritability-1",
+  "evo-heritability-3",
+  "evo-heritability-4",
+  "evo-heritability-6",
+  "evo-heritability-7",
+  "evo-heritability-10",
+  "evo-heritability-11",
+  "evo-heritability-13"
+ ],
+ "summary": "Heritability is the share of variation that is genetic. The narrow-sense value counts just the additive part and tells how well offspring follow their parents. You can read it from a slope, provided that relatives do not also share their conditions. It is a statement about differences in one population at one time."
+}

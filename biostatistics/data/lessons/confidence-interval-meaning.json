@@ -1,0 +1,71 @@
+{
+ "topic": "confidence-interval-meaning",
+ "hook": "\"The mean is 93.\" How sure are you? \"Pretty sure\" is not an answer that a doctor, an engineer or a court can use. A confidence interval is the answer they can use, and it is also one of the most misread numbers in science.",
+ "prereq": [
+  {
+   "q": "What does the standard error of a mean tell you?",
+   "options": [
+    "How far a sample mean typically lies from the true mean",
+    "How far individuals lie from the mean",
+    "How biased the sample is"
+   ],
+   "correct": 0,
+   "why": "It is the standard deviation of the sampling distribution.",
+   "review": "standard-error-bars"
+  },
+  {
+   "q": "About what share of a normal distribution lies within 1.96 standard deviations of its mean?",
+   "options": [
+    "95%",
+    "68%",
+    "99.7%"
+   ],
+   "correct": 0,
+   "why": "The rounded version is 2 standard deviations.",
+   "review": "z-scores-normal-areas"
+  }
+ ],
+ "figure": {
+  "figure": "confidence-interval-25",
+  "caption": "The true mean stands still. The intervals jump around, and one of them misses."
+ },
+ "chain": [
+  {
+   "cause": "95% of sample means land within 1.96 standard errors of μ",
+   "effect": "μ lies within 1.96 standard errors of 95% of the sample means"
+  },
+  {
+   "cause": "You reach 1.96 standard errors to each side of your sample mean",
+   "effect": "you have an interval that captures μ in 95% of samples"
+  },
+  {
+   "cause": "You want a higher level",
+   "effect": "the multiplier grows and the interval gets wider"
+  },
+  {
+   "cause": "You collect more data",
+   "effect": "the standard error shrinks and the interval gets narrower"
+  }
+ ],
+ "ideas": [
+  "Point estimate ± multiplier × standard error.",
+  "The confidence level is the success rate of the method, over many random samples.",
+  "Say it like this: \"We are 95% confident that the mean of [population] is between [low] and [high], with units.\"",
+  "The interval covers sampling error. It does not cover bias."
+ ],
+ "misconception": {
+  "wrong": "There is a 95% chance that the true mean is in my interval, from 89.1 to 96.9.",
+  "right": "The true mean is fixed, and your interval either contains it or does not. The 95% says how often the method works."
+ },
+ "check": [
+  "bst-confidence-interval-meaning-1",
+  "bst-confidence-interval-meaning-2",
+  "bst-confidence-interval-meaning-3",
+  "bst-confidence-interval-meaning-5",
+  "bst-confidence-interval-meaning-6",
+  "bst-confidence-interval-meaning-10",
+  "bst-confidence-interval-meaning-15",
+  "bst-confidence-interval-meaning-17"
+ ],
+ "summary": "A confidence interval gives a range of plausible values for a parameter. Take the point estimate and go a multiplier times the standard error to each side. The confidence level says how often such intervals capture the parameter in the long run. More confidence makes the interval wider, and more data makes it narrower. It describes the parameter, not individuals, and it cannot repair a biased sample."
+}

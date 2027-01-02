@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "calcium-s1": {
+   "kind": "quantitative",
+   "title": "What reaches the blood",
+   "text": "The amount in a food is not the amount absorbed.",
+   "source": "NIH Office of Dietary Supplements, calcium fact sheet for health professionals",
+   "table": {
+    "caption": "Calcium in two foods and how much of it is absorbed",
+    "cols": [
+     "Food",
+     "Serving",
+     "Calcium (mg)",
+     "Share absorbed"
+    ],
+    "rows": [
+     [
+      "Milk, nonfat",
+      "1 cup",
+      "299",
+      "27%"
+     ],
+     [
+      "Spinach, boiled",
+      "1/2 cup",
+      "123",
+      "5%"
+     ]
+    ]
+   }
+  },
+  "calcium-s2": {
+   "kind": "quantitative",
+   "title": "A day without calcium",
+   "text": "Volunteers eat almost no calcium for a day. Blood is taken before and after.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and urine on a low-calcium day (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Before",
+     "After 24 hours"
+    ],
+    "rows": [
+     [
+      "Blood calcium (mg/dL)",
+      "9.4",
+      "9.3"
+     ],
+     [
+      "Parathyroid hormone (pg/mL)",
+      "30",
+      "66"
+     ],
+     [
+      "Calcium lost in urine (mg a day)",
+      "180",
+      "90"
+     ]
+    ]
+   }
+  },
+  "calcium-s3": {
+   "kind": "quantitative",
+   "title": "Two tablets",
+   "text": "A pharmacy shelf has two calcium supplements. The number on the front is the weight of the whole compound.",
+   "invented": true,
+   "table": {
+    "caption": "Two calcium tablets (invented data for practice)",
+    "cols": [
+     "Tablet",
+     "Compound",
+     "Calcium in the compound"
+    ],
+    "rows": [
+     [
+      "1",
+      "Calcium carbonate, 1,250 mg",
+      "40%"
+     ],
+     [
+      "2",
+      "Calcium citrate, 950 mg",
+      "21%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-calcium-1",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is about 99% of the calcium of the body?",
+   "options": [
+    "In the plasma of the blood",
+    "In bones and teeth",
+    "In the muscles",
+    "In the liver"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The small rest outside bone is what keeps the heart beating.",
+    "options": [
+     "Less than 1% is there, and it is tightly controlled.",
+     "Right: the skeleton is both a frame and a store.",
+     "They need calcium to pull, but hold very little.",
+     "The liver is no store of calcium."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-2",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milligrams of calcium are absorbed from the cup of milk?",
+   "stimulus": "calcium-s1",
+   "why": {
+    "correct": "$299 \\times 0.27 = 81$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      299,
+      0.27
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        299,
+        0.27
+       ]
+      },
+      "why": "You divided. A share of an amount is found by multiplying."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-3",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many 1/2 cup servings of spinach give as much absorbed calcium as 1 cup of milk? Write the calculation.",
+   "stimulus": "calcium-s1",
+   "why": {
+    "correct": "$\\frac{299 \\times 0.27}{123 \\times 0.05} = \\frac{80.7}{6.15} = 13$ servings."
+   },
+   "setup": {
+    "answer": "(299 * 0.27) / (123 * 0.05)",
+    "mistakes": [
+     {
+      "expr": "299 * 1/123",
+      "why": "That compares what is in the foods. Take the absorbed amounts."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         299,
+         0.27
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         123,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "servings",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-calcium-4",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kale and bok choy have less calcium than spinach, but a far larger share is absorbed. Why?",
+   "stimulus": "calcium-s1",
+   "options": [
+    "They have more vitamin D",
+    "They have more fiber to carry it",
+    "They hold little oxalate",
+    "They are eaten raw"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A food table shows the first step. Binding decides the second.",
+    "options": [
+     "These plants have none.",
+     "Fiber does not raise the share.",
+     "Right: in spinach, oxalate ties the calcium up.",
+     "They are absorbed well when cooked too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-5",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood calcium hardly moved. Where did the missing calcium come from?",
+   "stimulus": "calcium-s2",
+   "options": [
+    "From the muscles",
+    "From the air",
+    "From calcium made in the kidneys",
+    "Mostly from bone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The blood level is protected at the cost of bone.",
+    "options": [
+     "They hold far too little.",
+     "Calcium is not a gas.",
+     "It is an element, and no organ can make it.",
+     "Right: parathyroid hormone calls it out of the skeleton, and the kidneys hold more back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-6",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend had a normal blood calcium at a check-up and says: \"So I eat enough calcium.\" What is wrong?",
+   "stimulus": "calcium-s2",
+   "options": [
+    "The level stays normal even when intake is low",
+    "Blood calcium tells how much was eaten in the past week",
+    "A normal value means that too much was eaten",
+    "Calcium in blood is hard to measure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Intake is judged by what is eaten, and bone by a scan.",
+    "options": [
+     "Right: bone pays the difference, and the blood test does not show it.",
+     "It hardly changes with diet.",
+     "It says nothing about intake.",
+     "It is a routine test. It finds diseases of glands and kidneys."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-7",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did parathyroid hormone rise?",
+   "stimulus": "calcium-s2",
+   "why": {
+    "correct": "$\\frac{66 - 30}{30} \\times 100 = 120\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      30,
+      66
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        66,
+        30
+       ]
+      },
+      "why": "That is the new level as a percent of the old one. The rise is that minus 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-8",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much elemental calcium is in tablet 1?",
+   "stimulus": "calcium-s3",
+   "why": {
+    "correct": "$1250 \\times 0.40 = 500$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1250,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1250,
+      "why": "That is the weight of the compound. Only 40% of it is calcium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-9",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person takes a medicine that strongly lowers stomach acid. Which tablet is absorbed better, and why?",
+   "stimulus": "calcium-s3",
+   "options": [
+    "Tablet 1, since it is larger",
+    "Tablet 2, since it dissolves without much acid",
+    "Tablet 1, since it needs no acid",
+    "Both the same, since calcium is calcium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Which form suits a person is a question for a doctor or pharmacist.",
+    "options": [
+     "Size does not help when it does not dissolve.",
+     "Right: carbonate needs acid and is taken with a meal.",
+     "It is the other way round.",
+     "The partner decides how easily it dissolves."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-10",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is one dose of 1,000 mg of calcium worth less than two doses of 500 mg at different meals?",
+   "stimulus": "calcium-s3",
+   "options": [
+    "The second half of such a large dose turns into fat",
+    "Large doses are destroyed by enzymes",
+    "The stomach can hold just 500 mg",
+    "The share absorbed falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You saw the same pattern with vitamin C.",
+    "options": [
+     "Minerals do not turn into fat.",
+     "An element is not destroyed.",
+     "It holds a full meal.",
+     "Right: the active carriers are soon busy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-11",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which day comes closest to the RDA of 1,300 mg for a 16-year-old? Take 300 mg for a cup of milk or fortified soy drink, 415 for a cup of yogurt, 325 for 3 oz of sardines with bones and 25 for a cup of raw kale.",
+   "options": [
+    "Two cups of soy drink, a cup of yogurt, sardines",
+    "One cup of milk, sardines and four cups of raw kale",
+    "Three cups of milk and a cup of raw kale",
+    "Two cups of yogurt and a cup of raw kale"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reaching 1,300 mg takes several good sources in one day.",
+    "options": [
+     "Right: 600 + 415 + 325 = 1,340 mg.",
+     "That is 300 + 325 + 100 = 725 mg.",
+     "That is 900 + 25 = 925 mg.",
+     "That is 830 + 25 = 855 mg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-12",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented teenager absorbs 34% of 1,200 mg of calcium in a day and loses 180 mg of calcium in urine and sweat. How much is left for bone?",
+   "why": {
+    "correct": "Absorbed: $1200 \\times 0.34 = 408$ mg. Left: $408 - 180 = 228$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1200,
+        0.34
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1200,
+        180
+       ]
+      },
+      "why": "You counted all the calcium eaten. Take 34% of it first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-13",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tumor in one parathyroid gland makes it release too much hormone day and night. What does a doctor expect to find?",
+   "options": [
+    "Low blood calcium and strong bones",
+    "Normal blood calcium, since feedback works",
+    "High blood calcium and very dense bones",
+    "High blood calcium and thin bones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kidney stones are common too, since much calcium passes through the kidneys.",
+    "options": [
+     "The hormone does the opposite.",
+     "The tumor does not listen to feedback.",
+     "The calcium comes out of the bones.",
+     "Right: the hormone keeps the bone tap open."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-14",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the feedback loop.",
+   "why": {
+    "correct": "Bone, kidney, gut: three taps that one hormone turns."
+   },
+   "specific": {
+    "frame": "When blood calcium falls, the parathyroid glands release more ___. It takes calcium from bone, makes the kidneys ___ calcium, and helps to make calcitriol, which acts on the ___.",
+    "slots": {
+     "a": {
+      "label": "Hormone",
+      "options": [
+       "parathyroid hormone",
+       "insulin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin answers to glucose."
+      }
+     },
+     "b": {
+      "label": "The kidneys",
+      "options": [
+       "hold back",
+       "throw out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the blood level would fall further."
+      }
+     },
+     "c": {
+      "label": "Calcitriol acts on",
+      "options": [
+       "gut",
+       "lungs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They take up oxygen, not calcium."
+      }
+     }
+    },
+    "model": "When blood calcium falls, the parathyroid glands release more parathyroid hormone. It takes calcium from bone, makes the kidneys hold back calcium, and helps to make calcitriol, which acts on the gut."
+   }
+  },
+  {
+   "id": "ntr-calcium-15",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the calcium outside bone do? Select all that apply.",
+   "options": [
+    "Starts the pull of a muscle",
+    "Carries oxygen",
+    "Helps blood to clot",
+    "Supplies energy",
+    "Lets nerves pass on signals",
+    "Digests protein"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Without this 1%, the heart would soon stop. So the body guards it.",
+    "options": [
+     "Right: a burst of calcium inside the cell sets it off.",
+     "Not right: iron in hemoglobin does that.",
+     "Right: some clotting proteins work only with calcium.",
+     "Not right: minerals give no kcal.",
+     "Right: calcium entering the nerve ending releases the messenger.",
+     "Not right: enzymes do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-16",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vegan friend drinks no milk. Which foods would bring a good amount of calcium that is well absorbed? Select all that apply.",
+   "options": [
+    "Boiled spinach",
+    "Tofu made with calcium sulfate",
+    "White rice",
+    "Fortified soy drink, shaken before pouring"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Kale and bok choy add to it. Not each plant drink is fortified, so the label counts.",
+    "options": [
+     "Not right: only about 5% is absorbed.",
+     "Right: 1/2 cup of the firm kind has about 250 mg.",
+     "Not right: it has very little calcium.",
+     "Right: about 300 mg in a cup. The added calcium can settle at the bottom."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calcium-17",
+   "unit": "bone-nutrients",
+   "topic": "calcium",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In the Women's Health Initiative, women took 1,000 mg of calcium and vitamin D or a placebo for seven years. Hip bone density was slightly higher with the pills, and hip fractures did not clearly differ. What is a fair summary?",
+   "options": [
+    "Calcium is useless for the bones of older women",
+    "Calcium pills prevent hip fractures",
+    "Pills added little in women who ate enough",
+    "Calcium pills cause fractures"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The average woman in the trial already ate more than 1,000 mg a day.",
+    "options": [
+     "The skeleton is made of it, and density did rise.",
+     "That was not shown.",
+     "Right: filling a gap helps, and adding to plenty does less.",
+     "The trial did not find that."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,933 @@
+{
+ "stimuli": {
+  "statistical-power-s1": {
+   "kind": "quantitative",
+   "title": "Taller barley",
+   "text": "A known variety of barley has a mean height of 80 cm in salty soil, with a standard deviation of 10 cm. A breeder will grow 25 plants of a new line and test at α = 0.05 whether its mean is <i>greater</i> than 80 cm. Take the standard deviation as known and the sample mean as normal. Suppose that the new line is really 4 cm taller.",
+   "invented": true,
+   "table": {
+    "caption": "Plan of the barley study (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Null value",
+      "80 cm"
+     ],
+     [
+      "True mean in this scenario",
+      "84 cm"
+     ],
+     [
+      "Standard deviation",
+      "10 cm"
+     ],
+     [
+      "Plants",
+      "25"
+     ],
+     [
+      "α",
+      "0.05, one-sided"
+     ]
+    ]
+   }
+  },
+  "statistical-power-s2": {
+   "kind": "quantitative",
+   "title": "A planning table",
+   "text": "A team plans to test whether a diet raises the level of a vitamin in the blood. The standard deviation is 15 units. The table gives the power of a one-sided test at α = 0.05.",
+   "invented": true,
+   "table": {
+    "caption": "Power of the planned test (invented data for practice)",
+    "cols": [
+     "People",
+     "True rise of 3 units",
+     "True rise of 6 units",
+     "True rise of 9 units"
+    ],
+    "rows": [
+     [
+      "25",
+      "0.26",
+      "0.64",
+      "0.91"
+     ],
+     [
+      "50",
+      "0.41",
+      "0.88",
+      "above 0.99"
+     ],
+     [
+      "100",
+      "0.64",
+      "0.99",
+      "above 0.99"
+     ]
+    ]
+   }
+  },
+  "statistical-power-s3": {
+   "kind": "quantitative",
+   "title": "A small trial of a knee brace",
+   "text": "A clinic compares a knee brace with no brace in 16 patients. For the improvement that doctors care about, the trial has a power of 0.35. The result is p = 0.24.",
+   "invented": true,
+   "table": {
+    "caption": "The knee brace trial (invented data for practice)",
+    "cols": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Patients",
+      "16"
+     ],
+     [
+      "Power for the improvement that matters",
+      "0.35"
+     ],
+     [
+      "α",
+      "0.05"
+     ],
+     [
+      "p-value",
+      "0.24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-statistical-power-1",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the statistical power of a test?",
+   "options": [
+    "The chance that the null hypothesis is false, given the data",
+    "The chance of rejecting a null hypothesis that is true",
+    "The size of the effect that the study found in its sample",
+    "The chance of rejecting when a stated effect is real"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Power always goes with an effect of a stated size.",
+    "options": [
+     "No test gives the chance that a hypothesis is false.",
+     "That is the Type I error rate, α.",
+     "That is an estimate of the effect, not a chance.",
+     "Right: it is the chance of finding what is there, 1 − β."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-2",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large must the sample mean be, in cm, to reject the null hypothesis?",
+   "stimulus": "statistical-power-s1",
+   "why": {
+    "correct": "The standard error is $\\frac{10}{\\sqrt{25}} = 2$ cm. The cutoff is $80 + 1.645 \\times 2 = 83.29$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      80,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "invNorm",
+         "args": [
+          0.95,
+          0,
+          1
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        80,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "invNorm",
+           "args": [
+            0.95,
+            0,
+            1
+           ]
+          },
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That uses the standard deviation of single plants. Use the standard error of the mean, 2 cm."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        80,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "1.96 is for a two-sided test. This one is one-sided: 1.645."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-3",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the power of this study for a true mean of 84 cm? Give at least two decimal places.",
+   "stimulus": "statistical-power-s1",
+   "why": {
+    "correct": "Now use the true mean: $z = \\frac{83.29 - 84}{2} = -0.355$, and the area above it is 0.64."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "normCdf",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          80,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "invNorm",
+             "args": [
+              0.95,
+              0,
+              1
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        },
+        84,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          80,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "invNorm",
+             "args": [
+              0.95,
+              0,
+              1
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        },
+        84,
+        2
+       ]
+      },
+      "why": "That is the area below the cutoff, the chance of a miss (β). Power is the other part."
+     },
+     {
+      "value": 0.05,
+      "why": "0.05 is the chance of passing the cutoff if the true mean is 80 cm. Here it is 84 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-4",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a power of 0.64 mean here?",
+   "stimulus": "statistical-power-s1",
+   "options": [
+    "If the line is 4 cm taller, 64% of such studies would reject the null hypothesis",
+    "There is a 64% chance that the new line of barley is taller than the known variety",
+    "The new line will be taller than the known variety on 64% of the plants that are grown",
+    "If the breeder rejects the null hypothesis, there is a 36% chance that the result is wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "State the true effect first, then the share of studies.",
+    "options": [
+     "Right: it is a long-run share for a stated true effect.",
+     "Power does not give the chance that a hypothesis is true.",
+     "Power is about studies, not about plants.",
+     "36% is the chance of a miss when the true gain is 4 cm."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-5",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The breeder wants fewer false alarms and uses α = 0.01, still one-sided, so the critical value is 2.326. What is the power now for a true mean of 84 cm?",
+   "stimulus": "statistical-power-s1",
+   "why": {
+    "correct": "The cutoff moves up to $80 + 2.326 \\times 2 = 84.65$ cm. Then $z = \\frac{84.65 - 84}{2} = 0.326$, and the area above it is 0.37."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "normCdf",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          80,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "invNorm",
+             "args": [
+              0.99,
+              0,
+              1
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        },
+        84,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "normCdf",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            80,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "invNorm",
+               "args": [
+                0.95,
+                0,
+                1
+               ]
+              },
+              2
+             ]
+            }
+           ]
+          },
+          84,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the power at α = 0.05. A stricter cutoff is harder to pass."
+     },
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          80,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "invNorm",
+             "args": [
+              0.99,
+              0,
+              1
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        },
+        84,
+        2
+       ]
+      },
+      "why": "That is β, the area below the cutoff."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-6",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "The team wants a power of at least 0.80 for a true rise of 6 units. What is the smallest sample in the table that gives it?",
+   "stimulus": "statistical-power-s2",
+   "options": [
+    "25 people",
+    "50 people",
+    "100 people",
+    "More than 100 people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pick the column for the effect that matters, then go down until the power is high enough.",
+    "options": [
+     "Its power is 0.64.",
+     "Right: its power is 0.88.",
+     "That is enough, but a smaller sample is enough too.",
+     "Two of the samples in the table already reach 0.80."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-7",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the true rise is 3 units, and 40 teams each run the study with 25 people. How many of them would you expect to miss it?",
+   "stimulus": "statistical-power-s2",
+   "why": {
+    "correct": "Each has a chance of $1 - 0.26 = 0.74$ to miss it: $40 \\times 0.74 = 29.6$, about 30 teams."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.26
+       ]
+      },
+      "why": "That is the number that would find it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-8",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements fit the table? Select all that apply.",
+   "stimulus": "statistical-power-s2",
+   "options": [
+    "For a given true rise, more people mean more power",
+    "Doubling the sample doubles the power",
+    "Half the effect takes 4 times as many people for the same power",
+    "With 25 people, a rise of 9 units is found about as often as a rise of 6"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Power depends on the effect compared with the standard error. Halve the effect, and you must halve the standard error, which takes 4 times the data.",
+    "options": [
+     "Right: read down any column.",
+     "0.26 rises to 0.41, and 0.64 rises to 0.88. Neither doubles.",
+     "Right: 25 people for 6 units and 100 people for 3 units both give 0.64.",
+     "0.91 and 0.64 are far apart."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-9",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Vitamin experts say that a rise of less than 6 units would not matter for health. How does that help with the plan?",
+   "stimulus": "statistical-power-s2",
+   "options": [
+    "The team should plan for a rise of 3 units, to be on the safe side",
+    "The team should use 6 units as the null value of its test",
+    "The team can plan for 6 units, the smallest rise worth finding",
+    "The team can expect that the true rise will be 6 units"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You do not know the true effect. You can say which effects you would not want to miss.",
+    "options": [
+     "That spends money and volunteers on an effect that would not matter.",
+     "The null value is no rise, 0 units.",
+     "Right: power is chosen for the smallest effect that matters.",
+     "What matters and what is true are different questions."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-10",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion is fair?",
+   "stimulus": "statistical-power-s3",
+   "options": [
+    "The brace does not work, since the result is not significant",
+    "The brace works, but the trial was unlucky with its patients",
+    "The brace has a 35% chance of helping a patient who wears it",
+    "The trial cannot tell, since it would often miss a real benefit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No significant result from an underpowered study is not evidence of no effect.",
+    "options": [
+     "A trial like this misses the improvement 65% of the time, even when it is real.",
+     "Nothing in the result shows that the brace works.",
+     "0.35 is the chance that the trial finds a real improvement.",
+     "Right: with a power of 0.35, a large p-value says little."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-11",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the improvement is real and three clinics each run this same trial. What is the chance that at least one finds it?",
+   "stimulus": "statistical-power-s3",
+   "why": {
+    "correct": "All three miss with probability $0.65^3 = 0.275$. So at least one finds it with probability $1 - 0.275 = 0.725$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.35,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.35,
+        3
+       ]
+      },
+      "why": "Chances of separate events do not simply add. That gives 1.05, which is above 1."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.35,
+        3
+       ]
+      },
+      "why": "That is the chance that all three find it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-12",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would raise the power of the next trial, without raising α? Select all that apply.",
+   "stimulus": "statistical-power-s3",
+   "options": [
+    "More patients in each group",
+    "Using α = 0.10 and not 0.05",
+    "A rougher scale for measuring the knee",
+    "Measuring each knee more precisely"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Anything that shrinks the standard error helps.",
+    "options": [
+     "Right: the standard error shrinks.",
+     "That raises power, but it also raises the Type I error rate.",
+     "A rougher scale adds scatter, which hides the effect.",
+     "Right: less scatter also shrinks the standard error."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-13",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two studies look for the same true effect. The second has four times as many animals. Complete the statement.",
+   "why": {
+    "correct": "Sample size works through the standard error."
+   },
+   "specific": {
+    "frame": "The standard error of the second study is ___ that of the first. Its curve is ___, so its power is ___.",
+    "slots": {
+     "a": {
+      "label": "Standard error",
+      "options": [
+       "half",
+       "one quarter of",
+       "twice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The standard error falls with the square root of the sample size.",
+       "2": "More data makes it smaller."
+      }
+     },
+     "b": {
+      "label": "Shape",
+      "options": [
+       "narrower",
+       "wider"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smaller standard error means less spread."
+      }
+     },
+     "c": {
+      "label": "Power",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Narrower curves overlap less, so a real effect stands out more."
+      }
+     }
+    },
+    "model": "The standard error of the second study is half that of the first. Its curve is narrower, so its power is higher."
+   }
+  },
+  {
+   "id": "bst-statistical-power-14",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A test has β = 0.15 for a certain true effect. What is its power for that effect?",
+   "why": {
+    "correct": "$1 - 0.15 = 0.85$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.15
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.15,
+      "why": "0.15 is the chance of missing the effect. Power is the chance of finding it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-15",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the power of a test if the true value is exactly the null value?",
+   "options": [
+    "0, because there is no effect that could be found",
+    "α, the chance of rejecting when nothing is there",
+    "0.5, because the result could go either way",
+    "1 − α, the chance of getting the right answer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strictly, power is used for real effects. But the curve joins up with α where the effect shrinks to nothing.",
+    "options": [
+     "The test still rejects now and then, by chance.",
+     "Right: a power curve starts at α, not at 0.",
+     "Rejecting is rare when the null hypothesis is true.",
+     "That is the chance of <i>not</i> rejecting a true null hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-16",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many small studies with low power look for a weak true effect. Just the significant ones are published. What will the published estimates of the effect look like?",
+   "options": [
+    "Too large on average, since only big sample effects reach the cutoff",
+    "Too small on average, since small studies tend to underestimate effects",
+    "Correct on average, since each of the studies was carried out fairly and well",
+    "Close to zero on average, since a study with low power finds nothing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Low power does two kinds of harm: it misses effects, and it inflates those that it does find.",
+    "options": [
+     "Right: with a large standard error, a sample must overshoot the truth to be significant.",
+     "The estimates of the studies taken together are not off. The filter creates the bias.",
+     "Each was fair, but the published ones are not a fair sample of them.",
+     "The significant ones are the ones with large estimates."
+    ]
+   }
+  },
+  {
+   "id": "bst-statistical-power-17",
+   "unit": "hypothesis-tests",
+   "topic": "statistical-power",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Shrimp in one bay have a mean length of 30 mm, with a known standard deviation of 6 mm. A two-sided <i>z</i>-test at α = 0.05 uses 36 shrimp from a second bay. What is its power if the true mean there is 33 mm? Ignore the tiny chance of rejecting on the low side.",
+   "why": {
+    "correct": "The standard error is $\\frac{6}{\\sqrt{36}} = 1$ mm. The upper cutoff is $30 + 1.96 \\times 1 = 31.96$ mm. Then $z = \\frac{31.96 - 33}{1} = -1.04$, and the area above it is 0.85."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "normCdf",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          30,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "zCrit",
+             "args": [
+              0.95
+             ]
+            },
+            1
+           ]
+          }
+         ]
+        },
+        33,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "normCdf",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            30,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "invNorm",
+               "args": [
+                0.95,
+                0,
+                1
+               ]
+              },
+              1
+             ]
+            }
+           ]
+          },
+          33,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That uses 1.645, the one-sided critical value. A two-sided test at 0.05 uses 1.96."
+     },
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          30,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "zCrit",
+             "args": [
+              0.95
+             ]
+            },
+            1
+           ]
+          }
+         ]
+        },
+        33,
+        1
+       ]
+      },
+      "why": "That is β, the area below the cutoff."
+     }
+    ]
+   }
+  }
+ ]
+}

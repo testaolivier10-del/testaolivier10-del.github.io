@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lines and planes — Calculus Notes | LevlPrep</title>
+<meta name="description" content="In the plane, one equation in x and y of degree 1 is a line. In space, one equation of degree 1 is a plane.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/lines-planes.html">
+<meta property="og:title" content="Lines and planes — Calculus Notes | LevlPrep">
+<meta property="og:description" content="In the plane, one equation in x and y of degree 1 is a line. In space, one equation of degree 1 is a plane.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/lines-planes.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/lines-planes.html#reading",
+      "name": "Lines and planes",
+      "url": "https://levlprep.com/collegecalculus/notes/lines-planes.html",
+      "description": "In the plane, one equation in x and y of degree 1 is a line. In space, one equation of degree 1 is a plane.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "lines and planes explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Into three dimensions",
+          "item": "https://levlprep.com/collegecalculus/chapters/three-dimensions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Lines and planes: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/lines-planes.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="lines-planes" data-unit="three-dimensions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/three-dimensions.html">Into three dimensions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Lines and planes: notes</span></nav>
+<p class="issue">Chapter 21 <i></i> Topic 21.4</p>
+<h1 class="deck bk-title" id="r3Title">Lines <span>and planes</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=lines-planes">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/lines-planes.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="lines-planes">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 21 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+    <a class="bk-toc-chap" href="../chapters/three-dimensions.html"><span class="bk-toc-chap-n">21</span><span><b>Into three dimensions</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="three-dimensions"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="space-vectors"><a href="space-vectors.html"><span class="bk-toc-n">21.1</span>Points and vectors in space</a></li><li data-toc-t="dot-product"><a href="dot-product.html"><span class="bk-toc-n">21.2</span>The dot product</a></li><li data-toc-t="cross-product"><a href="cross-product.html"><span class="bk-toc-n">21.3</span>The cross product</a></li><li class="current" data-toc-t="lines-planes"><a href="#main" aria-current="page"><span class="bk-toc-n">21.4</span>Lines and planes</a><div class="bk-toc-onpage"><p>On this page</p><a href="#lines-a-point-and-a-direction">Lines: a point and a direction</a><a href="#planes-a-point-and-a-normal">Planes: a point and a normal vector</a><a href="#lines-and-planes-together">Lines and planes together</a><a href="#distance-from-a-plane">Distance from a plane</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="quadric-surfaces"><a href="quadric-surfaces.html"><span class="bk-toc-n">21.5</span>Surfaces in space</a></li><li data-toc-t="space-curves"><a href="space-curves.html"><span class="bk-toc-n">21.6</span>Space curves</a></li><li data-toc-t="curvature"><a href="curvature.html"><span class="bk-toc-n">21.7</span>Arc length and curvature</a></li><li data-toc-t="first-partial-derivatives"><a href="first-partial-derivatives.html"><span class="bk-toc-n">21.8</span>A first look at partial derivatives</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>In the plane, one equation in <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> of degree 1 is a line. In space, one equation of degree 1 is a plane. So lines need a different description, and <a class="gl" href="../notes/plane-vectors.html" data-c="vector-quantity">vectors</a> are the right tool for both.</p>
+
+<h2 id="lines-a-point-and-a-direction">Lines: a point and a direction</h2>
+<p>To describe a <span class="gl" tabindex="0" data-c="line-in-space">line in space</span>, say how to get to it and how to go along it. Let <math class="ccl-m"><semantics><mrow><msub><mi mathvariant="bold">r</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{r}_0</annotation></semantics></math> lead from the origin to one point of the line, and let <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\mathbf{v}</annotation></semantics></math> be a vector along the line, its <b>direction vector</b>. Then all points are</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi mathvariant="bold">r</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mi mathvariant="bold">v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v},</annotation></semantics></math></p>
+<p>where <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> is any real number. With <math class="ccl-m"><semantics><mrow><msub><mi mathvariant="bold">r</mi><mn>0</mn></msub><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}_0 = \left\langle x_0, y_0, z_0 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v} = \left\langle a, b, c \right\rangle</annotation></semantics></math> these are three <a class="gl" href="../notes/parametric-curves.html" data-c="parametric-equations">parametric equations</a>: <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">x = x_0 + at</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>b</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">y = y_0 + bt</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>c</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">z = z_0 + ct</annotation></semantics></math>.</p>
+<figure id="fig-line"  class="ccl-figure"><div class="ccl-figimg" data-fig="lines-planes-line"><img src="../figures/lines-planes-line.svg" alt="A blue arrow leads from the origin to a point of the line. An orange arrow shows the direction v. The points for t equal to minus 1, 0, 1 and 2 lie on the line at equal distances. A gray arrow leads from the origin to the point r 0 plus 2 v." width="640" height="515" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> For t = 2 you go twice the direction vector. For t = −1 you go one step back. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A line has many such descriptions, because you can start at any of its points and use any multiple of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\mathbf{v}</annotation></semantics></math>. Some books solve for <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> and write <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{x - x_0}{a}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub></mrow><mi>b</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{y - y_0}{b}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub></mrow><mi>c</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{z - z_0}{c}</annotation></semantics></math>. These are called symmetric equations.</p>
+<p>Two lines in space can meet, be parallel or be the same. There is a fourth case that the plane does not have: they can pass each other like a bridge and the road below. Then they are called <b><span class="gl" tabindex="0" data-c="skew-lines">skew</span></b>.</p>
+<div class="worked">
+<p><b>Worked problem: do they meet?</b> Look at <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>,</mo><mn>3</mn><mo>−</mo><mi>t</mi><mo>,</mo><mn>4</mn><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 1 + 2t, 3 - t, 4t \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>5</mn><mo>−</mo><mi>s</mi><mo>,</mo><mn>2</mn><mi>s</mi><mo>,</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>s</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 5 - s, 2s, 1 + 3s \right\rangle</annotation></semantics></math>.</p>
+<p><b>1. Parallel?</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>4</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 2, -1, 4 \right\rangle</annotation></semantics></math> is not a multiple of <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle -1, 2, 3 \right\rangle</annotation></semantics></math>. No.</p>
+<p><b>2. Set <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> equal:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>=</mo><mn>5</mn><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">1 + 2t = 5 - s</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>−</mo><mi>t</mi><mo>=</mo><mn>2</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">3 - t = 2s</annotation></semantics></math>. From the first, <math class="ccl-m"><semantics><mrow><mi>s</mi><mo>=</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">s = 4 - 2t</annotation></semantics></math>. Then <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>−</mo><mi>t</mi><mo>=</mo><mn>8</mn><mo>−</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">3 - t = 8 - 4t</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>5</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{5}{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">s = \frac{2}{3}</annotation></semantics></math>.</p>
+<p><b>3. Test <math class="ccl-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>t</mi><mo>=</mo><mfrac><mn>20</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">4t = \frac{20}{3}</annotation></semantics></math>, but <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mi>s</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1 + 3s = 3</annotation></semantics></math>. They do not agree.</p>
+<p><b>4. Result:</b> not parallel and no common point, so the lines are skew.</p>
+</div>
+
+<h2 id="planes-a-point-and-a-normal">Planes: a point and a normal vector</h2>
+<p>A plane contains many directions. But only one direction is perpendicular to it. So the tilt of a plane is described by a <b><span class="gl" tabindex="0" data-c="normal-vector">normal vector</span></b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">n</mi></mrow><annotation encoding="application/x-tex">\mathbf{n}</annotation></semantics></math>. Let <math class="ccl-m"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P_0</annotation></semantics></math> be a fixed point of the plane. A point <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> lies in the plane exactly when the way from <math class="ccl-m"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P_0</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> is <a class="gl" href="../notes/dot-product.html" data-c="orthogonal-vectors">orthogonal</a> to <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">n</mi></mrow><annotation encoding="application/x-tex">\mathbf{n}</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">n</mi><mo>⋅</mo><mo stretchy="false">(</mo><mi mathvariant="bold">r</mi><mo>−</mo><msub><mi mathvariant="bold">r</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf{n} \cdot (\mathbf{r} - \mathbf{r}_0) = 0</annotation></semantics></math></p>
+<p>With <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">n</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{n} = \left\langle a, b, c \right\rangle</annotation></semantics></math> this is <math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(x - x_0)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>b</mi><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">+ b(y - y_0)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>c</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">+ c(z - z_0)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>. Multiply out, and bring the numbers to the right:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mi>y</mi><mo>+</mo><mi>c</mi><mi>z</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">ax + by + cz = d</annotation></semantics></math></p>
+<p>So you can read off a normal vector from the equation: it consists of the numbers in front of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math>. The plane <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mi>z</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3x - z = 5</annotation></semantics></math> has the normal vector <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 3, 0, -1 \right\rangle</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: a plane through three points.</b> Find the plane through <math class="ccl-m"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P = (1, 0, 1)</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>Q</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q = (2, 2, 1)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R = (0, 1, 3)</annotation></semantics></math>.</p>
+<p><b>1. Two edges:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 1, 2, 0 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle -1, 1, 2 \right\rangle</annotation></semantics></math>.</p>
+<p><b>2. <a class="gl" href="../notes/cross-product.html" data-c="cross-product-def">Cross product</a>:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>4</mn><mo>−</mo><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>1</mn><mo>+</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 4 - 0,\ 0 - 2,\ 1 + 2 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>4</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle 4, -2, 3 \right\rangle</annotation></semantics></math>.</p>
+<p><b>3. Right side:</b> put in <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>0</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">4 - 0 + 3 = 7</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn><mi>y</mi><mo>+</mo><mn>3</mn><mi>z</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">4x - 2y + 3z = 7</annotation></semantics></math>.</p>
+<p><b>4. Check:</b> <math class="ccl-m"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mn>8</mn><mo>−</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">8 - 4 + 3 = 7</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>−</mo><mn>2</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">0 - 2 + 9 = 7</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="lines-and-planes-together">Lines and planes together</h2>
+<figure id="fig-mirror"  class="ccl-figure"><div class="ccl-figimg" data-fig="lines-planes-mirror"><img src="../figures/lines-planes-mirror.svg" alt="A laser at the point 1, 2, 6 sends a beam to a plane mirror. The hit point is marked. A red normal vector stands perpendicular on the mirror. Without the mirror the beam would run on to the floor." width="640" height="570" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> To find the hit point, put the three coordinates of the beam into the equation of the mirror. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Put the line into the equation of the plane, and you get one equation for <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. Usually it has one solution. If <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> drops out, the line is parallel to the plane. This happens when <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">v</mi><mo>⋅</mo><mi mathvariant="bold">n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf{v} \cdot \mathbf{n} = 0</annotation></semantics></math>.</p>
+<p>The angle between two planes is the angle between their normal vectors (take the acute one). Two planes that are not parallel meet in a line. Its direction is perpendicular to both normal vectors, so it is <math class="ccl-m"><semantics><mrow><msub><mi mathvariant="bold">n</mi><mn>1</mn></msub><mo>×</mo><msub><mi mathvariant="bold">n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{n}_1 \times \mathbf{n}_2</annotation></semantics></math>.</p>
+
+<h2 id="distance-from-a-plane">Distance from a plane</h2>
+<p>How far is a point <math class="ccl-m"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo>,</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_1 = (x_1, y_1, z_1)</annotation></semantics></math> from a plane? Take the vector from any point of the plane to <math class="ccl-m"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1</annotation></semantics></math>, and project it onto the normal vector. This gives</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mi>a</mi><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mi>c</mi><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><mi>d</mi><mo stretchy="false">|</mo></mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">D = \frac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}.</annotation></semantics></math></p>
+<p>The top is easy to remember: put the point into the equation, with all terms on one side. If the result is 0, the point lies in the plane.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>One letter for two lines.</b> Each line has its own parameter. Use <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math>.</li>
+<li><b>Taking the normal vector for a direction in the plane.</b> It stands perpendicular on the plane.</li>
+<li><b>Forgetting to divide</b> by the <a class="gl" href="../notes/plane-vectors.html" data-c="vector-magnitude">magnitude</a> of the normal vector in the distance.</li>
+<li><b>Angle to the normal vector or to the plane?</b> For a line and a plane the two add up to <math class="ccl-m"><semantics><mrow><msup><mn>90</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>.</li>
+<li><b>Stopping after two coordinates.</b> Test the third one before you say that two lines meet.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:lines-planes">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="cross-product.html"><span>&larr; Previous topic</span><b>The cross product</b></a><a class="tb-chapter-link next" href="quadric-surfaces.html"><span>Next topic &rarr;</span><b>Surfaces in space</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/lines-planes.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:lines-planes">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,891 @@
+{
+ "id": "frq-momentum-falcon-strike",
+ "type": "problem",
+ "points": 9,
+ "title": "What a falcon caught, from a video",
+ "units": [
+  "momentum"
+ ],
+ "topics": [
+  "collisions-two-dimensions",
+  "inelastic-elastic-collisions",
+  "momentum-impulse"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "What a falcon caught, from a video",
+  "invented": true,
+  "text": "A falcon of known mass dives at a pigeon that flies level. It grabs the pigeon and they move on together. A high-speed video from the side gives the velocities in the table, but nobody weighed the pigeon or measured its speed. Let +x be to the right and +y up. The strike is so short that gravity and drag can be ignored during it.",
+  "table": {
+   "caption": "From the video (invented data for practice)",
+   "cols": [
+    "Object",
+    "Mass (kg)",
+    "Velocity"
+   ],
+   "rows": [
+    [
+     "Falcon, just before",
+     "0.850",
+     "44.0 m/s, 55° below +x"
+    ],
+    [
+     "Pigeon, just before",
+     "?",
+     "level, along +x"
+    ],
+    [
+     "Both birds, just after",
+     "?",
+     "<i>v</i><sub>x</sub> = +22.6 m/s, <i>v</i><sub>y</sub> = −25.7 m/s"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use the y direction to find the mass of the pigeon.",
+   "rubric": [
+    {
+     "point": "Only the falcon has y momentum before the strike: $-(0.850)(44.0)\\sin 55° = -30.6\\text{ kg·m/s}$, and the total after is the same.",
+     "accept": [
+      "the minus sign may be given in words: downward"
+     ]
+    },
+    {
+     "point": "Total mass $\\frac{30.6}{25.7} = 1.19\\text{ kg}$, so the pigeon has 0.34 kg.",
+     "accept": [
+      "any value from 0.33 to 0.36 kg"
+     ]
+    }
+   ],
+   "sample": "The pigeon flies level, so all the y momentum comes from the falcon: $-(0.850\\text{ kg})(44.0\\text{ m/s})\\sin 55° = -30.64\\text{ kg·m/s}$. Afterward it is $M(-25.7\\text{ m/s})$. So $M = \\frac{30.64}{25.7}\\text{ kg} = 1.192\\text{ kg}$, and the pigeon has $1.192 - 0.850 = 0.342\\text{ kg}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.85,
+             44
+            ]
+           },
+           {
+            "fn": "sin",
+            "args": [
+             55
+            ]
+           }
+          ]
+         },
+         25.7
+        ]
+       },
+       0.85
+      ]
+     },
+     "prob": false,
+     "rel": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.85,
+             44
+            ]
+           },
+           {
+            "fn": "sin",
+            "args": [
+             55
+            ]
+           }
+          ]
+         },
+         25.7
+        ]
+       },
+       "why": "That is the mass of both birds. Subtract the falcon."
+      }
+     ],
+     "unit": "kg",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Use the x direction to find the speed of the pigeon before the strike.",
+   "rubric": [
+    {
+     "point": "Total x momentum after: $(1.192)(22.6) = 26.9\\text{ kg·m/s}$.",
+     "accept": [
+      "uses the total mass from part (a)"
+     ]
+    },
+    {
+     "point": "The falcon brought $(0.850)(44.0)\\cos 55° = 21.5\\text{ kg·m/s}$, so the pigeon brought 5.5 kg·m/s.",
+     "accept": [
+      "the same equation in one line"
+     ]
+    },
+    {
+     "point": "$v = \\frac{5.5}{0.342} = 16\\text{ m/s}$.",
+     "accept": [
+      "any value from 15 to 17 m/s"
+     ]
+    }
+   ],
+   "sample": "After the strike $p_x = (1.192\\text{ kg})(22.6\\text{ m/s}) = 26.94\\text{ kg·m/s}$, and it was the same before. The falcon had $(0.850\\text{ kg})(44.0\\text{ m/s})\\cos 55° = 21.45\\text{ kg·m/s}$ of it. The pigeon had the other $5.49\\text{ kg·m/s}$, so its speed was $\\frac{5.49}{0.342}\\text{ m/s} = 16\\text{ m/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.85,
+                 44
+                ]
+               },
+               {
+                "fn": "sin",
+                "args": [
+                 55
+                ]
+               }
+              ]
+             },
+             25.7
+            ]
+           },
+           22.6
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.85,
+             44
+            ]
+           },
+           {
+            "fn": "cos",
+            "args": [
+             55
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               0.85,
+               44
+              ]
+             },
+             {
+              "fn": "sin",
+              "args": [
+               55
+              ]
+             }
+            ]
+           },
+           25.7
+          ]
+         },
+         0.85
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.06,
+     "mistakes": [
+      {
+       "value": 22.6,
+       "why": "That is the x velocity after the strike. The falcon was moving faster along x than the pigeon."
+      }
+     ],
+     "unit": "m/s",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much kinetic energy is lost in the strike? Where does it go?",
+   "rubric": [
+    {
+     "point": "Before: 867 J. After: 698 J. Lost: about 170 J.",
+     "accept": [
+      "any value from 160 to 180 J"
+     ]
+    },
+    {
+     "point": "It becomes thermal energy and bends feathers and bodies.",
+     "accept": [
+      "the collision is perfectly inelastic, so some must be lost"
+     ]
+    }
+   ],
+   "sample": "Before: $\\frac{1}{2}(0.850)(44.0)^2 + \\frac{1}{2}(0.342)(16.0)^2 = 823 + 44 = 867\\text{ J}$. After: $\\frac{1}{2}(1.192)(22.6^2 + 25.7^2) = 698\\text{ J}$. About 170 J is lost. The birds stick together, so the collision is perfectly inelastic, and the energy goes into bending and warming feathers and tissue.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.5,
+             0.85
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             44,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.5,
+             {
+              "fn": "sub",
+              "args": [
+               {
+                "fn": "div",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     0.85,
+                     44
+                    ]
+                   },
+                   {
+                    "fn": "sin",
+                    "args": [
+                     55
+                    ]
+                   }
+                  ]
+                 },
+                 25.7
+                ]
+               },
+               0.85
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "div",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       {
+                        "fn": "mul",
+                        "args": [
+                         0.85,
+                         44
+                        ]
+                       },
+                       {
+                        "fn": "sin",
+                        "args": [
+                         55
+                        ]
+                       }
+                      ]
+                     },
+                     25.7
+                    ]
+                   },
+                   22.6
+                  ]
+                 },
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     0.85,
+                     44
+                    ]
+                   },
+                   {
+                    "fn": "cos",
+                    "args": [
+                     55
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "div",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       0.85,
+                       44
+                      ]
+                     },
+                     {
+                      "fn": "sin",
+                      "args": [
+                       55
+                      ]
+                     }
+                    ]
+                   },
+                   25.7
+                  ]
+                 },
+                 0.85
+                ]
+               }
+              ]
+             },
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.85,
+                 44
+                ]
+               },
+               {
+                "fn": "sin",
+                "args": [
+                 55
+                ]
+               }
+              ]
+             },
+             25.7
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             22.6,
+             2
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             25.7,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.5,
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.85,
+                 44
+                ]
+               },
+               {
+                "fn": "sin",
+                "args": [
+                 55
+                ]
+               }
+              ]
+             },
+             25.7
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             22.6,
+             2
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             25.7,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the kinetic energy that is left."
+      }
+     ],
+     "unit": "J",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The strike lasts 40 ms. Find the size of the average force on the pigeon.",
+   "rubric": [
+    {
+     "point": "Impulse on the pigeon: $(0.342\\text{ kg})$ times its change in velocity, $(+6.6, -25.7)\\text{ m/s}$, which is 9.1 N·s.",
+     "accept": [
+      "uses both components"
+     ]
+    },
+    {
+     "point": "$F = \\frac{9.1\\text{ N·s}}{0.040\\text{ s}} = 230\\text{ N}$.",
+     "accept": [
+      "any value from 215 to 240 N"
+     ]
+    }
+   ],
+   "sample": "The velocity of the pigeon changes by $22.6 - 16.0 = +6.6\\text{ m/s}$ in x and $-25.7\\text{ m/s}$ in y. The size of the change is 26.5 m/s, so the impulse is $(0.342\\text{ kg})(26.5\\text{ m/s}) = 9.1\\text{ N·s}$. $F = \\frac{9.1\\text{ N·s}}{0.040\\text{ s}} = 230\\text{ N}$, almost 70 times the weight of the pigeon.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 0.85,
+                 44
+                ]
+               },
+               {
+                "fn": "sin",
+                "args": [
+                 55
+                ]
+               }
+              ]
+             },
+             25.7
+            ]
+           },
+           0.85
+          ]
+         },
+         {
+          "fn": "hyp",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             22.6,
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "div",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       {
+                        "fn": "mul",
+                        "args": [
+                         0.85,
+                         44
+                        ]
+                       },
+                       {
+                        "fn": "sin",
+                        "args": [
+                         55
+                        ]
+                       }
+                      ]
+                     },
+                     25.7
+                    ]
+                   },
+                   22.6
+                  ]
+                 },
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     0.85,
+                     44
+                    ]
+                   },
+                   {
+                    "fn": "cos",
+                    "args": [
+                     55
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "div",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       0.85,
+                       44
+                      ]
+                     },
+                     {
+                      "fn": "sin",
+                      "args": [
+                       55
+                      ]
+                     }
+                    ]
+                   },
+                   25.7
+                  ]
+                 },
+                 0.85
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           25.7
+          ]
+         }
+        ]
+       },
+       0.04
+      ]
+     },
+     "prob": false,
+     "rel": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   0.85,
+                   44
+                  ]
+                 },
+                 {
+                  "fn": "sin",
+                  "args": [
+                   55
+                  ]
+                 }
+                ]
+               },
+               25.7
+              ]
+             },
+             0.85
+            ]
+           },
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "hyp",
+              "args": [
+               22.6,
+               25.7
+              ]
+             },
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "div",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       {
+                        "fn": "mul",
+                        "args": [
+                         0.85,
+                         44
+                        ]
+                       },
+                       {
+                        "fn": "sin",
+                        "args": [
+                         55
+                        ]
+                       }
+                      ]
+                     },
+                     25.7
+                    ]
+                   },
+                   22.6
+                  ]
+                 },
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     0.85,
+                     44
+                    ]
+                   },
+                   {
+                    "fn": "cos",
+                    "args": [
+                     55
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "div",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       0.85,
+                       44
+                      ]
+                     },
+                     {
+                      "fn": "sin",
+                      "args": [
+                       55
+                      ]
+                     }
+                    ]
+                   },
+                   25.7
+                  ]
+                 },
+                 0.85
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         0.04
+        ]
+       },
+       "why": "Speeds do not subtract when the direction changes. Subtract the velocities by components."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  }
+ ]
+}

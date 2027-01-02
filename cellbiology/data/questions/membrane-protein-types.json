@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "membrane-protein-types-s1": {
+   "kind": "quantitative",
+   "title": "Washing proteins off membranes",
+   "text": "A clean sample of plasma membranes is split into four parts. Each part gets one treatment and is then spun hard. Membranes go to the pellet, and freed proteins stay in the liquid. PI-PLC is an enzyme that cuts the GPI anchor, a lipid that holds some proteins on the outer face.",
+   "invented": true,
+   "table": {
+    "caption": "Protein found in the liquid (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Freed by 1 M salt (%)",
+     "Freed at pH 11 (%)",
+     "Freed by PI-PLC (%)",
+     "Freed by mild detergent (%)"
+    ],
+    "rows": [
+     [
+      "P",
+      "91",
+      "96",
+      "4",
+      "95"
+     ],
+     [
+      "Q",
+      "3",
+      "5",
+      "89",
+      "93"
+     ],
+     [
+      "R",
+      "2",
+      "4",
+      "3",
+      "92"
+     ],
+     [
+      "S",
+      "4",
+      "6",
+      "2",
+      "90"
+     ]
+    ]
+   }
+  },
+  "membrane-protein-types-s2": {
+   "kind": "quantitative",
+   "title": "Reading stretches of sequence",
+   "text": "A program marks hydrophobic stretches in three invented proteins. An α helix rises 0.15 nm for each amino acid. The hydrophobic middle of the bilayer is about 3.0 nm thick.",
+   "invented": true,
+   "table": {
+    "caption": "Hydrophobic stretches in three proteins (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Length (amino acids)",
+     "Hydrophobic stretches (amino acids in each)"
+    ],
+    "rows": [
+     [
+      "K",
+      "412",
+      "one: 22"
+     ],
+     [
+      "L",
+      "530",
+      "seven: 21, 23, 20, 22, 24, 21, 22"
+     ],
+     [
+      "M",
+      "288",
+      "one: 9"
+     ]
+    ]
+   }
+  },
+  "membrane-protein-types-s3": {
+   "kind": "quantitative",
+   "title": "Tags that cannot cross",
+   "text": "A tag that sticks to lysine cannot cross membranes. It is added to whole cells, or to sealed vesicles made from the same membranes turned inside out. Each protein is then checked for the tag.",
+   "invented": true,
+   "table": {
+    "caption": "Tagging from each side (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Tagged on whole cells",
+     "Tagged on inside-out vesicles",
+     "Tagged after detergent"
+    ],
+    "rows": [
+     [
+      "U",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "V",
+      "No",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "W",
+      "Yes",
+      "No",
+      "Yes"
+     ],
+     [
+      "X",
+      "No",
+      "No",
+      "Yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-membrane-protein-types-1",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which protein is peripheral?",
+   "stimulus": "membrane-protein-types-s1",
+   "options": [
+    "Protein P",
+    "Protein Q",
+    "Protein R",
+    "Protein S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Salt weakens attractions between charges. It does nothing to the hydrophobic middle of the bilayer.",
+    "options": [
+     "Right: salt alone frees it, so weak charge attractions held it on.",
+     "Salt leaves it on the membrane. An enzyme that cuts a lipid anchor frees it.",
+     "Neither salt nor high pH frees it, so it is held in the bilayer itself.",
+     "It behaves like a protein held in the bilayer and needs detergent."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-2",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What holds protein Q to the membrane?",
+   "stimulus": "membrane-protein-types-s1",
+   "options": [
+    "A helix that crosses the bilayer once",
+    "Charge attraction to the heads of the lipids",
+    "A β barrel in the outer leaflet",
+    "A lipid joined to the protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the tool to the attachment: salt for charges, PI-PLC for a GPI anchor, detergent for anything in the oily middle.",
+    "options": [
+     "PI-PLC does not cut protein chains, so a helix would still hold.",
+     "Then 1 M salt would free it, as it does protein P.",
+     "A barrel spans the whole bilayer and has no lipid for the enzyme to cut.",
+     "Right: cutting the GPI anchor sets the protein free."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-3",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Proteins R and S behave the same. One spans the bilayer, and the other has a fatty acid joined to it on the cytosolic side. Which test would tell them apart?",
+   "stimulus": "membrane-protein-types-s1",
+   "options": [
+    "Repeat the salt wash with 2 M salt",
+    "Spin the samples for twice as long",
+    "Look for 20 hydrophobic amino acids in a row",
+    "Add more mild detergent to both samples"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A test that gives the same result for both ideas cannot choose between them.",
+    "options": [
+     "Both are held by hydrophobic contact, which salt does not weaken.",
+     "That only packs the membranes harder. Both proteins stay with them.",
+     "Right: the spanning protein needs one, and the anchored one does not.",
+     "Both are already freed by it, so more tells you nothing."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-4",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The untreated membranes hold 40 µg of protein P for each mg of total membrane protein. You wash 5.0 mg of membrane protein with salt. How many µg of protein P are left in the pellet?",
+   "stimulus": "membrane-protein-types-s1",
+   "why": {
+    "correct": "There were $40 \\times 5.0 = 200$ µg. Salt frees 91%, so 9% is left: $200 \\times 0.09 = 18$ µg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      5,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.91
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 182,
+      "why": "That is the amount set free. The question asks for what stays with the membranes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-5",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sample treated with nothing but buffer was left out of the table. Why should it be included?",
+   "stimulus": "membrane-protein-types-s1",
+   "options": [
+    "To show that the detergent works on pure water",
+    "To show how much of each protein comes off by itself",
+    "To show that the four proteins are the same size",
+    "To use up the protein that is left over"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If 3% comes off in buffer, then 2 to 5% in the salt and pH columns means no effect at all.",
+    "options": [
+     "Buffer alone says nothing about the detergent.",
+     "Right: only release above that level can be credited to a treatment.",
+     "Release does not measure size. A gel does.",
+     "A control is chosen for what it tells you."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-6",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many amino acids does an α helix need to cross the hydrophobic middle?",
+   "stimulus": "membrane-protein-types-s2",
+   "why": {
+    "correct": "$\\frac{3.0}{0.15} = 20$ amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.45,
+      "why": "That multiplies. Divide the distance to cross by the rise of each amino acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-7",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which prediction fits protein M?",
+   "stimulus": "membrane-protein-types-s2",
+   "options": [
+    "It crosses the membrane once as an α helix",
+    "It crosses the membrane nine times",
+    "It crosses once, because the helix is stretched to fit the oily middle of the bilayer",
+    "It has no helix that crosses, and the stretch may be buried in its fold"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hydrophobic does not have to mean \"in the membrane\". Length decides whether a helix can cross.",
+    "options": [
+     "Nine amino acids reach only $9 \\times 0.15 = 1.4$ nm, less than half the way.",
+     "Nine is the number of amino acids in the stretch, not the number of stretches.",
+     "An α helix has a fixed rise for each amino acid.",
+     "Right: proteins in water hide short hydrophobic stretches in their core."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-8",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids of protein L lie in its predicted helices?",
+   "stimulus": "membrane-protein-types-s2",
+   "why": {
+    "correct": "$21 + 23 + 20 + 22 + 24 + 21 + 22 = 153$. That is 29% of the chain. The rest lies in loops and ends in the water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      21,
+      23,
+      20,
+      22,
+      24,
+      21,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is 7 × 20. Use the lengths in the table."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-9",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In protein K, a mutation changes a leucine in the middle of the 22 amino acids to arginine. What is the most likely effect?",
+   "stimulus": "membrane-protein-types-s2",
+   "options": [
+    "Little change, because arginine and leucine are about as large",
+    "The stretch may no longer stay in the bilayer",
+    "The helix becomes twice as long to reach the water",
+    "The protein gains a second helix that crosses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Helices that cross alone are almost entirely hydrophobic in the middle. Charged residues do occur in some bundles, where a partner hides them.",
+    "options": [
+     "Size is not the issue here. Arginine carries a charge.",
+     "Right: placing a charge in the oily middle costs a lot of energy.",
+     "The length of the chain does not change.",
+     "One charge does not make a new hydrophobic stretch."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-10",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein is shown to span the bilayer?",
+   "stimulus": "membrane-protein-types-s3",
+   "options": [
+    "Protein U",
+    "Protein V",
+    "Protein W",
+    "Protein X"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To show that a protein crosses, you must find parts of it on both sides.",
+    "options": [
+     "Right: it has lysines that can be reached from each side.",
+     "It was reached from the cytosolic face alone, so nothing shows that it crosses.",
+     "It was reached from the outside alone.",
+     "It was reached from neither side while the membrane was sealed."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-11",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says protein V must be peripheral, because it is tagged on the cytosolic side only. What is wrong with this?",
+   "stimulus": "membrane-protein-types-s3",
+   "options": [
+    "Peripheral proteins are not tagged by reagents like this one",
+    "Protein V has a GPI anchor instead, which sits in the cytosol",
+    "It may cross with no lysine exposed outside",
+    "The tag shows that the protein is in the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No tag means that no lysine was reached. It does not mean that no protein is there. Salt and high-pH washes would settle the question.",
+    "options": [
+     "They can. They are on the surface, in the water.",
+     "GPI anchors hold proteins on the outer face of the plasma membrane.",
+     "Right: a short outside loop without lysine gives the same result.",
+     "The vesicles hold plasma membrane, not nuclei."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-12",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the detergent column needed, above all for protein X?",
+   "stimulus": "membrane-protein-types-s3",
+   "options": [
+    "It shows that X sits on the outer face of the cell",
+    "It shows that X has lysines that the tag can reach once exposed",
+    "It shows that X is made of lipid and dissolves",
+    "It shows that X was lost while the vesicles were being made"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the positive control for the tag. X could be deep in the bilayer or shut inside another structure.",
+    "options": [
+     "Detergent opens both sides, so it cannot tell you which one.",
+     "Right: so \"No\" for X means hidden, not unable to react.",
+     "The tag sticks to lysine, so X is a protein.",
+     "If X were missing, the detergent column would read No as well."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-13",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the amino acids on the outside of a transmembrane helix, facing the lipid tails, have in common?",
+   "options": [
+    "They are mostly charged",
+    "They are mostly hydrophobic",
+    "They are mostly small and polar",
+    "They are joined to lipid tails by covalent bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The helix form also matters: it lets the polar backbone bond with itself.",
+    "options": [
+     "Charges are costly in the oily middle of the bilayer.",
+     "Right: leucine, isoleucine, valine and others like them are at home among lipid tails.",
+     "Polar side chains lose their bonds to water in the bilayer.",
+     "Contacts with the tails are weak and change all the time."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-14",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A β strand rises about 0.35 nm for each amino acid. Why does a program that looks for 20 hydrophobic amino acids in a row miss β barrels?",
+   "options": [
+    "The strands of a barrel lie flat on the surface of the membrane",
+    "A barrel is built without hydrophobic amino acids",
+    "The strands of a barrel are longer than 20 amino acids and fail the test",
+    "Its strands are short, and side chains alternate between lipid and pore"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{3.0}{0.35} \\approx 9$ amino acids cross as a strand. Only about half of them need to be hydrophobic.",
+    "options": [
+     "The strands cross the bilayer at a tilt.",
+     "Its outer face touches lipid and is hydrophobic.",
+     "They are shorter. About 9 to 11 are enough to cross.",
+     "Right: every second side chain faces the lipid, so there is no long hydrophobic stretch."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-15",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to study an enzyme that has six transmembrane helices, and you want it to stay active. How should you take it out of the membrane?",
+   "options": [
+    "With a mild detergent, kept above the level at which it forms micelles",
+    "With a strong charged detergent such as SDS, followed by boiling",
+    "With 1 M salt in buffer, followed by a hard spin",
+    "With pure water, so that nothing can harm it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Below that level there are too few detergent molecules to cover the protein, and it clumps.",
+    "options": [
+     "Right: micelles cover the hydrophobic belt and leave the fold alone.",
+     "SDS unfolds most proteins, so activity is lost.",
+     "Salt frees peripheral proteins. This one stays in the pellet.",
+     "The helices would clump together to hide from water."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-16",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A helix in a membrane is tilted, so its hydrophobic part has to be 3.6 nm long to cross. Write the setup for the number of amino acids needed at 0.15 nm each. Then give the number.",
+   "why": {
+    "correct": "$\\frac{3.6}{0.15} = 24$ amino acids. Tilted helices are longer than 20."
+   },
+   "setup": {
+    "answer": "3.6 / 0.15",
+    "mistakes": [
+     {
+      "expr": "0.15 * 3.6",
+      "why": "That multiplies the two. Ask how many steps of 0.15 nm fit into 3.6 nm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3.6,
+       0.15
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-17",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which facts about proteins held by lipids are right? Select all that apply.",
+   "options": [
+    "A GPI anchor holds a protein on the outer face of the plasma membrane",
+    "A protein with a lipid anchor crosses the bilayer once",
+    "Fatty acids and prenyl groups hold many proteins to the cytosolic face",
+    "High salt frees proteins held by a lipid anchor"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The side tells you the kind of anchor.",
+    "options": [
+     "Right: the anchor is added in the endoplasmic reticulum on the side that later faces out.",
+     "Not right: the lipid sits in one leaflet, and the protein stays on one side.",
+     "Right: they are added by enzymes in the cytosol or on cytosolic faces.",
+     "Not right: the anchor sits among the tails, and salt does not reach it."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-protein-types-18",
+   "unit": "membranes",
+   "topic": "membrane-protein-types",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about getting proteins off membranes.",
+   "why": {
+    "correct": "Ask what holds the protein, then choose what breaks that."
+   },
+   "specific": {
+    "frame": "High salt frees ___ proteins. A protein with a helix across the bilayer needs ___, because ___ hold it there.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "peripheral",
+       "transmembrane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These stay in the bilayer when the salt rises."
+      }
+     },
+     "b": {
+      "label": "Treatment",
+      "options": [
+       "a detergent",
+       "PI-PLC",
+       "a wash at pH 11"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PI-PLC cuts GPI anchors and leaves helices alone.",
+       "2": "High pH frees peripheral proteins and leaves spanning ones in place."
+      }
+     },
+     "c": {
+      "label": "What holds it",
+      "options": [
+       "hydrophobic contacts with lipid tails",
+       "covalent bonds to lipid heads"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A crossing helix is not bonded to the lipids."
+      }
+     }
+    },
+    "model": "High salt frees peripheral proteins. A protein with a helix across the bilayer needs a detergent, because hydrophobic contacts with lipid tails hold it there."
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "id": "frq-whole-body-bleeding-up-high",
+ "type": "problem",
+ "points": 10,
+ "title": "A bleed at 3,500 m",
+ "units": [
+  "integrative-physiology"
+ ],
+ "topics": [
+  "high-altitude",
+  "hemorrhage-shock"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before, soon after and half a day after a bleed",
+  "invented": true,
+  "text": "An invented visitor has been at 3,500 m for one day when a fall causes a bleed that is soon stopped. No blood and no fluid by vein can be given for the first 12 hours. Take 1.34 mL of oxygen for each gram of hemoglobin, ignore dissolved oxygen, and take right atrial pressure as 0.",
+  "table": {
+   "caption": "Measurements at 3,500 m (invented data for practice)",
+   "cols": [
+    "",
+    "Before",
+    "20 minutes after",
+    "12 hours after"
+   ],
+   "rows": [
+    [
+     "Cardiac output (L/min)",
+     "6.0",
+     "3.8",
+     "5.2"
+    ],
+    [
+     "Mean arterial pressure (mmHg)",
+     "92",
+     "84",
+     "88"
+    ],
+    [
+     "Hemoglobin (g/dL)",
+     "15.0",
+     "15.0",
+     "11.6"
+    ],
+    [
+     "Arterial oxygen saturation (%)",
+     "88",
+     "88",
+     "88"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the oxygen delivered per minute before the bleed and 20 minutes after it.",
+   "rubric": [
+    {
+     "point": "Before: 1.34 × 15.0 × 0.88 = 17.7 mL/dL = 177 mL per L, times 6.0 L/min = 1060 mL/min.",
+     "accept": [
+      "about 1060 mL/min"
+     ]
+    },
+    {
+     "point": "After 20 minutes: 177 × 3.8 = 672 mL/min.",
+     "accept": [
+      "about 670 mL/min"
+     ]
+    }
+   ],
+   "sample": "Arterial content is 1.34 × 15.0 × 0.88 = 17.7 mL/dL, or 177 mL per L, both times. Before: 177 × 6.0 = 1060 mL/min. After 20 minutes: 177 × 3.8 = 672 mL/min."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Delivery has dropped by more than a third, but mean pressure by less than a tenth. Explain with a calculation, and name the reflex.",
+   "rubric": [
+    {
+     "point": "Total peripheral resistance rose from 92/6.0 = 15.3 to 84/3.8 = 22.1 mmHg per L/min.",
+     "accept": [
+      "resistance up by about 44%"
+     ]
+    },
+    {
+     "point": "The baroreceptor reflex raised sympathetic activity, which narrowed arterioles and so held up the pressure.",
+     "accept": [
+      "baroreceptor reflex",
+      "sympathetic vasoconstriction"
+     ]
+    }
+   ],
+   "sample": "Resistance went from 92/6.0 = 15.3 to 84/3.8 = 22.1 mmHg per L/min. The baroreceptor reflex sensed less stretch, sympathetic activity rose, and arterioles narrowed. Pressure is output times resistance, so it hides most of the fall in output."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why is hemoglobin still 15.0 g/dL after 20 minutes and only 11.6 after 12 hours?",
+   "rubric": [
+    {
+     "point": "Right after the bleed whole blood is gone, cells and plasma in the same proportion, so the concentration has not changed.",
+     "accept": [
+      "whole blood was lost"
+     ]
+    },
+    {
+     "point": "Over hours tissue fluid moves into the capillaries, because capillary pressure is low, and the kidneys save salt and water. The remaining red cells are diluted.",
+     "accept": [
+      "transcapillary refill",
+      "dilution by refilled plasma"
+     ]
+    }
+   ],
+   "sample": "The person lost whole blood, so what is left has the same concentration. Behind narrow arterioles capillary pressure falls, and tissue fluid enters the blood over the next hours. The kidneys save salt and water as well. The same red cells are now in more plasma."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Calculate the oxygen delivered per minute after 12 hours. Compare the recovery of cardiac output with the recovery of oxygen delivery since the 20 minute point.",
+   "rubric": [
+    {
+     "point": "1.34 × 11.6 × 0.88 = 13.7 mL/dL = 137 mL per L, times 5.2 = 711 mL/min.",
+     "accept": [
+      "about 710 mL/min"
+     ]
+    },
+    {
+     "point": "Output rose by 37%, but delivery by only about 6%, since each liter now carries less oxygen.",
+     "accept": [
+      "output recovers, delivery hardly"
+     ]
+    }
+   ],
+   "sample": "Content is 1.34 × 11.6 × 0.88 = 13.7 mL/dL, or 137 mL per L. Times 5.2 L/min that is 711 mL/min. Output went up by 37%, from 3.8 to 5.2, but delivery just from 672 to 711 mL/min, about 6%. Refilled plasma restores flow and dilutes the carrier.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5.2,
+       10,
+       1.34,
+       11.6,
+       0.88
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "tol": 12,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         3.8,
+         10,
+         1.34,
+         15,
+         0.88
+        ]
+       },
+       "why": "That is the value at 20 minutes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The visitor now breathes extra oxygen, and saturation rises to 99%. What is the delivery then, if nothing else changes? Why would the same treatment add much less at sea level?",
+   "rubric": [
+    {
+     "point": "1.34 × 11.6 × 0.99 × 10 × 5.2 = 800 mL/min.",
+     "accept": [
+      "about 800 mL/min, 12 to 13% more"
+     ]
+    },
+    {
+     "point": "At sea level hemoglobin is already about 97 to 98% saturated, so extra oxygen can add little more than what dissolves.",
+     "accept": [
+      "the curve is flat at normal oxygen pressure"
+     ]
+    }
+   ],
+   "sample": "Delivery becomes 1.34 × 11.6 × 0.99 × 10 × 5.2 = 800 mL/min, about 12% more. At sea level the blood leaves the lungs nearly full. Extra oxygen then fills the last few percent and adds a little dissolved oxygen, no more."
+  }
+ ]
+}

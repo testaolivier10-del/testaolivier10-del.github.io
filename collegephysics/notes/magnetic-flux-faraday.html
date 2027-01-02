@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic… Faraday's law — College Physics Notes | LevlPrep</title>
+<meta name="description" content="A current makes a magnetic field. Can a magnetic field make a current? Michael Faraday looked for this for years.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/magnetic-flux-faraday.html">
+<meta property="og:title" content="Magnetic… Faraday's law — College Physics Notes | LevlPrep">
+<meta property="og:description" content="A current makes a magnetic field. Can a magnetic field make a current? Michael Faraday looked for this for years.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/magnetic-flux-faraday.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/magnetic-flux-faraday.html#reading",
+      "name": "Magnetic flux and Faraday's law",
+      "url": "https://levlprep.com/collegephysics/notes/magnetic-flux-faraday.html",
+      "description": "A current makes a magnetic field. Can a magnetic field make a current? Michael Faraday looked for this for years.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "magnetic flux and faraday's law explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Induction and alternating current",
+          "item": "https://levlprep.com/collegephysics/chapters/induction-ac.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Magnetic flux and Faraday's law: notes",
+          "item": "https://levlprep.com/collegephysics/notes/magnetic-flux-faraday.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="magnetic-flux-faraday" data-unit="induction-ac">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/induction-ac.html">Induction and alternating current</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Magnetic flux and Faraday's law: notes</span></nav>
+<p class="issue">Chapter 20 <i></i> Topic 20.1</p>
+<h1 class="deck bk-title" id="r3Title">Magnetic flux <span>and Faraday's law</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=magnetic-flux-faraday">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/magnetic-flux-faraday.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="magnetic-flux-faraday">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 20 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/magnetism.html"><span class="bk-toc-n">19</span>Magnetism</a>
+    <a class="bk-toc-chap" href="../chapters/induction-ac.html"><span class="bk-toc-chap-n">20</span><span><b>Induction and alternating current</b><small>6 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="induction-ac"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="magnetic-flux-faraday"><a href="#main" aria-current="page"><span class="bk-toc-n">20.1</span>Magnetic flux and Faraday's law</a><div class="bk-toc-onpage"><p>On this page</p><a href="#magnetic-flux">Magnetic flux</a><a href="#faraday-s-law">Faraday's law</a><a href="#three-ways-to-change-the-flux">Three ways to change the flux</a><a href="#reading-a-flux-graph">Reading a flux graph</a><a href="#no-contact-needed">No contact needed</a><a href="#in-the-body">In the body</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="lenz-law"><a href="lenz-law.html"><span class="bk-toc-n">20.2</span>Lenz's law</a></li><li data-toc-t="motional-emf-generators"><a href="motional-emf-generators.html"><span class="bk-toc-n">20.3</span>Motional emf and generators</a></li><li data-toc-t="transformers"><a href="transformers.html"><span class="bk-toc-n">20.4</span>Transformers and power lines</a></li><li data-toc-t="inductors"><a href="inductors.html"><span class="bk-toc-n">20.5</span>Inductors and RL circuits</a></li><li data-toc-t="ac-circuits"><a href="ac-circuits.html"><span class="bk-toc-n">20.6</span>Alternating current circuits</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/electromagnetic-waves.html"><span class="bk-toc-n">21</span>Electromagnetic waves</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>A current makes a <a class="gl" href="../notes/magnetic-fields.html" data-c="magnetic-field">magnetic field</a>. Can a magnetic field make a current? Michael Faraday looked for this for years. He put strong magnets inside coils and saw nothing. Then, in 1831, he noticed that the needle of his meter twitched at the moment when he switched the magnet <i>on</i>, and again when he switched it <i>off</i>. The field had to change.</p>
+<figure id="fig-magnet"  class="cph-figure"><div class="cph-figimg" data-fig="magnetic-flux-faraday-magnet"><img src="../figures/magnetic-flux-faraday-magnet.svg" alt="Three pictures of a bar magnet and a coil joined to a meter. While the magnet moves into the coil, the needle swings to one side. While it rests inside, the needle stands at zero. While it moves out, the needle swings to the other side." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The meter answers to motion, not to the magnet itself. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="magnetic-flux">Magnetic flux</h2>
+<p>We need a number for "how much field passes through the loop". It is the <b><span class="gl" tabindex="0" data-c="magnetic-flux">magnetic flux</span></b>, Φ (phi):</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\Phi = BA\cos\theta</annotation></semantics></math></p>
+<p><i>A</i> is the area of the loop. The angle θ is between the field and the <i>normal</i>, the line at right angles to the loop. The unit is the <b><span class="gl" tabindex="0" data-c="weber">weber</span></b>: <math class="cph-m"><semantics><mrow><mn>1</mn><mspace width="0.25em"></mspace><mtext>Wb</mtext><mo>=</mo><mn>1</mn><mspace width="0.25em"></mspace><msup><mtext>T·m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1\ \text{Wb} = 1\ \text{T·m}^2</annotation></semantics></math>.</p>
+<figure id="fig-angle"  class="cph-figure"><div class="cph-figimg" data-fig="magnetic-flux-faraday-angle"><img src="../figures/magnetic-flux-faraday-angle.svg" alt="A loop seen edge on in a field that points right. When its normal points along the field, all ten lines pass through it. When the normal is at 60 degrees, five lines pass. When the normal is at 90 degrees, no lines pass." width="640" height="400" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Count the lines that pass through. That is what flux measures. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A loop that faces the field has θ = 0° and the largest flux. A loop that lies along the field has θ = 90° and no flux at all.</p>
+
+<h2 id="faraday-s-law">Faraday's law</h2>
+<p>While the flux through a loop changes, an <b><span class="gl" tabindex="0" data-c="induced-emf">induced emf</span></b> appears in it. If the loop is closed, the <a class="gl" href="../notes/emf-internal-resistance.html" data-c="emf">emf</a> drives an <b><span class="gl" tabindex="0" data-c="induced-current">induced current</span></b>. The effect is called <b><span class="gl" tabindex="0" data-c="electromagnetic-induction">electromagnetic induction</span></b>. For a coil of <i>N</i> turns, the size of the average emf is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mtext>emf</mtext><mo>=</mo><mi>N</mi><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{emf} = N\frac{\Delta\Phi}{\Delta t}</annotation></semantics></math></p>
+<p>This is <b><span class="gl" tabindex="0" data-c="faradays-law">Faraday's law</span></b>. The direction of the current has its own rule, which is the next topic. Here we find sizes.</p>
+<div class="worked">
+<p><b>Worked problem: a coil that charges a toothbrush.</b> The coil in a toothbrush has 90 turns of area 1.6 cm². The base makes a field through it that goes from 0 to 5.0 mT in 1.0 × 10<sup>−5</sup> s. How large is the average emf?</p>
+<p><b>1. Area in m².</b> <math class="cph-m"><semantics><mrow><mn>1.6</mn><mspace width="0.25em"></mspace><msup><mtext>cm</mtext><mn>2</mn></msup><mo>=</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1.6\ \text{cm}^2 = 1.6 \times 10^{-4}\ \text{m}^2</annotation></semantics></math>.</p>
+<p><b>2. Change of flux in one turn.</b> The field points along the normal, so <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\Delta\Phi</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>T</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (5.0 \times 10^{-3}\ \text{T})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.6 \times 10^{-4}\ \text{m}^2)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext></mrow><annotation encoding="application/x-tex">= 8.0 \times 10^{-7}\ \text{Wb}</annotation></semantics></math>.</p>
+<p><b>3. Faraday's law.</b> <math class="cph-m"><semantics><mrow><mn>90</mn><mo>×</mo><mfrac><mrow><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext></mrow><mrow><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>s</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">90 \times \frac{8.0 \times 10^{-7}\ \text{Wb}}{1.0 \times 10^{-5}\ \text{s}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>7.2</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><annotation encoding="application/x-tex">= 7.2\ \text{V}</annotation></semantics></math>.</p>
+<p><b>4. Read it.</b> The flux is tiny. The change is fast and there are many turns, and that is what gives <a class="gl" href="../notes/electric-potential-voltage.html" data-c="volt">volts</a>.</p>
+</div>
+
+<h2 id="three-ways-to-change-the-flux">Three ways to change the flux</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>What changes</th><th>Change of flux in one turn</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>The field</td><td>Δ<i>B</i> · <i>A</i> cos θ</td><td>Induction cooktop, card reader</td></tr>
+<tr><td>The area in the field</td><td><i>B</i> · Δ<i>A</i> cos θ</td><td>A bar that slides on rails</td></tr>
+<tr><td>The angle</td><td><i>BA</i> · Δ(cos θ)</td><td>A coil that turns in a power plant</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: a coil that turns.</b> A coil of 200 turns, 5.0 cm by 8.0 cm, faces a field of 0.12 T. In 0.020 s it turns until θ is 50°. Find the average emf.</p>
+<p><b>1. Area.</b> <math class="cph-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.050</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.050\ \text{m})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>0.080</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.080\ \text{m})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 4.0 \times 10^{-3}\ \text{m}^2</annotation></semantics></math>.</p>
+<p><b>2. Flux before.</b> <math class="cph-m"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\Phi_1</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.12</mn><mspace width="0.25em"></mspace><mtext>T</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.12\ \text{T})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.25em"></mspace><msup><mtext>m</mtext><mn>2</mn></msup><mo stretchy="false">)</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">(4.0 \times 10^{-3}\ \text{m}^2)\cos 0^{\circ}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>4.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext></mrow><annotation encoding="application/x-tex">= 4.8 \times 10^{-4}\ \text{Wb}</annotation></semantics></math>.</p>
+<p><b>3. Flux after.</b> <math class="cph-m"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Phi_2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>4.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext><mo stretchy="false">)</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msup><mn>50</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">= (4.8 \times 10^{-4}\ \text{Wb})\cos 50^{\circ}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>3.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext></mrow><annotation encoding="application/x-tex">= 3.1 \times 10^{-4}\ \text{Wb}</annotation></semantics></math>.</p>
+<p><b>4. Emf.</b> The change is <math class="cph-m"><semantics><mrow><mn>1.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext></mrow><annotation encoding="application/x-tex">1.7 \times 10^{-4}\ \text{Wb}</annotation></semantics></math> in size. <math class="cph-m"><semantics><mrow><mn>200</mn><mo>×</mo><mfrac><mrow><mn>1.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>Wb</mtext></mrow><mrow><mn>0.020</mn><mspace width="0.25em"></mspace><mtext>s</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">200 \times \frac{1.7 \times 10^{-4}\ \text{Wb}}{0.020\ \text{s}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.7</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><annotation encoding="application/x-tex">= 1.7\ \text{V}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="reading-a-flux-graph">Reading a flux graph</h2>
+<p>The emf is <i>N</i> times the <a class="gl" href="../notes/motion-graphs-reading.html" data-c="slope-of-graph">slope of the graph</a> of flux against time. A steep line means a large emf. A flat line means no emf, even if it runs high up. A falling line gives an emf in the direction opposite to that of a rising line.</p>
+
+<h2 id="no-contact-needed">No contact needed</h2>
+<p>The coil that makes the changing field and the coil that feels it need not touch. A card reader sends a current through its coil that switches direction millions of times each second. A thin coil inside your bank card catches the changing flux, and the emf runs the chip. The card has no battery. Move it a few centimeters away, and too little flux passes through its coil to wake the chip.</p>
+
+<h2 id="in-the-body">In the body</h2>
+<p>A coil on the scalp can switch a field of one or two <a class="gl" href="../notes/magnetic-fields.html" data-c="tesla">teslas</a> on in about a ten-thousandth of a second. The change induces currents in the brain under it, without any wires through the skin. This is transcranial magnetic stimulation. Doctors use it to test nerves and to treat some cases of depression.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Large flux, large emf.</b> No: a large <i>rate of change</i>, large emf.</li>
+<li><b>Measuring θ from the plane of the loop.</b> Measure it from the normal.</li>
+<li><b>Areas in cm².</b> Multiply by 10<sup>−4</sup> to get m².</li>
+<li><b>Forgetting <i>N</i></b>, or counting it twice.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:magnetic-flux-faraday">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="fields-from-currents.html"><span>&larr; Previous topic</span><b>Magnetic fields from currents</b></a><a class="tb-chapter-link next" href="lenz-law.html"><span>Next topic &rarr;</span><b>Lenz's law</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/magnetic-flux-faraday.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:magnetic-flux-faraday">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

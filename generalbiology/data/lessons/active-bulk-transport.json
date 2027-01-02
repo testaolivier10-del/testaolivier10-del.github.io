@@ -1,0 +1,71 @@
+{
+ "topic": "active-bulk-transport",
+ "hook": "While you sit still and read, a large share of the energy your brain uses goes into one dull job: pushing sodium out of cells and pulling potassium in. The ions keep leaking back. If the pumps stopped, your thoughts would stop within minutes.",
+ "prereq": [
+  {
+   "q": "Glucose enters a cell through a carrier, from high to low concentration. Does the cell pay for it?",
+   "options": [
+    "No, it moves down its gradient",
+    "Yes, carriers need energy to change shape",
+    "Yes, because glucose is polar"
+   ],
+   "correct": 0,
+   "why": "Facilitated diffusion is passive, even with a protein.",
+   "review": "diffusion-channels"
+  },
+  {
+   "q": "What happens to an animal cell if solutes pile up inside it?",
+   "options": [
+    "Water enters and the cell swells",
+    "Water leaves and the cell shrinks",
+    "Nothing, since solutes do not affect water"
+   ],
+   "correct": 0,
+   "why": "Water moves toward solute. Pumping Na<sup>+</sup> out also protects cells from swelling.",
+   "review": "osmosis-tonicity"
+  }
+ ],
+ "figure": {
+  "figure": "active-bulk-transport-pump",
+  "caption": "Three out, two in, one ATP. Then again."
+ },
+ "chain": [
+  {
+   "cause": "A pump takes energy from ATP",
+   "effect": "it changes shape and moves ions uphill"
+  },
+  {
+   "cause": "Ions pile up on one side",
+   "effect": "the membrane holds stored energy, like water behind a dam"
+  },
+  {
+   "cause": "Ions flow back through a cotransporter",
+   "effect": "another substance is carried uphill with them"
+  },
+  {
+   "cause": "A load is too big for any protein",
+   "effect": "the membrane wraps it in a vesicle"
+  }
+ ],
+ "ideas": [
+  "<b>Active:</b> against the gradient, needs energy. <b>Passive:</b> down the gradient, no energy from the cell.",
+  "The sodium-potassium pump: 3 Na<sup>+</sup> out, 2 K<sup>+</sup> in, 1 ATP.",
+  "Cotransport spends a gradient that a pump made earlier.",
+  "Endocytosis: in. Exocytosis: out. Both use vesicles and energy."
+ ],
+ "misconception": {
+  "wrong": "Cotransport is passive, because the carrier does not use ATP.",
+  "right": "One of its two passengers moves uphill, so it is active. The energy came from ATP one step earlier, when a pump built the gradient."
+ },
+ "check": [
+  "gbi-active-bulk-transport-1",
+  "gbi-active-bulk-transport-2",
+  "gbi-active-bulk-transport-3",
+  "gbi-active-bulk-transport-5",
+  "gbi-active-bulk-transport-8",
+  "gbi-active-bulk-transport-10",
+  "gbi-active-bulk-transport-13",
+  "gbi-active-bulk-transport-17"
+ ],
+ "summary": "Active transport moves substances against their gradients and needs energy. Pumps use ATP directly. Cotransporters use a gradient that a pump has built. Loads that are too large for any protein cross in vesicles, by endocytosis and exocytosis."
+}

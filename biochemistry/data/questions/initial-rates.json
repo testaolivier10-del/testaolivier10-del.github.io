@@ -1,0 +1,739 @@
+{
+ "stimuli": {
+  "initial-rates-s1": {
+   "kind": "quantitative",
+   "title": "Product over time",
+   "text": "An enzyme reaction starts with 300 μM of substrate and no product.",
+   "invented": true,
+   "table": {
+    "caption": "A progress curve (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Product (μM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "12"
+     ],
+     [
+      "2",
+      "24"
+     ],
+     [
+      "4",
+      "46"
+     ],
+     [
+      "8",
+      "84"
+     ],
+     [
+      "16",
+      "138"
+     ]
+    ]
+   }
+  },
+  "initial-rates-s2": {
+   "kind": "quantitative",
+   "title": "How much enzyme to use",
+   "text": "A lab reads the product once, after 10 minutes. Each tube starts with 100 μM of substrate.",
+   "invented": true,
+   "table": {
+    "caption": "One reading at 10 minutes (invented data for practice)",
+    "cols": [
+     "Enzyme (nM)",
+     "Product after 10 min (μM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.5"
+     ],
+     [
+      "2",
+      "5.0"
+     ],
+     [
+      "4",
+      "10"
+     ],
+     [
+      "40",
+      "62"
+     ]
+    ]
+   }
+  },
+  "initial-rates-s3": {
+   "kind": "quantitative",
+   "title": "Filling and emptying ES",
+   "text": "An enzyme works by E + S ⇌ ES → E + P. At one moment in the steady state, free enzyme is 0.50 μM and substrate is 10 μM.",
+   "invented": true,
+   "table": {
+    "caption": "The three steps (invented data for practice)",
+    "cols": [
+     "Step",
+     "Rate constant"
+    ],
+    "rows": [
+     [
+      "E + S → ES (<i>k</i><sub>1</sub>)",
+      "20 μM<sup>−1</sup> s<sup>−1</sup>"
+     ],
+     [
+      "ES → E + S (<i>k</i><sub>−1</sub>)",
+      "150 s<sup>−1</sup>"
+     ],
+     [
+      "ES → E + P (<i>k</i><sub>2</sub>)",
+      "50 s<sup>−1</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-initial-rates-1",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an initial rate?",
+   "options": [
+    "The rate after the reaction has come to a complete stop",
+    "The rate while almost no substrate has been used",
+    "The average rate over the whole reaction",
+    "The rate of the uncatalyzed reaction"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At the start you know the substrate concentration, because you just added it.",
+    "options": [
+     "By then the rate of change is zero.",
+     "Right: it is the slope at the start of the progress curve.",
+     "The average mixes the fast start with the slow end.",
+     "That is the background, measured in a tube with no enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-2",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What stays nearly constant in the steady state?",
+   "options": [
+    "The amount of product",
+    "The amount of substrate",
+    "The equilibrium between substrate and product",
+    "The concentration of the ES complex"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water in a sink with the tap on and the drain open: the level holds while water runs through.",
+    "options": [
+     "Product keeps rising in the steady state.",
+     "Substrate falls, though slowly compared with its total.",
+     "The reaction is still far from equilibrium.",
+     "Right: ES forms as fast as it breaks down."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-3",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the initial rate, in μM per minute?",
+   "stimulus": "initial-rates-s1",
+   "why": {
+    "correct": "The first two minutes lie on a straight line: $\\frac{24}{2} = 12$ μM/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        138,
+        16
+       ]
+      },
+      "why": "That is the average over 16 minutes. The curve has bent by then."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-4",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the substrate has been used at 4 minutes?",
+   "stimulus": "initial-rates-s1",
+   "why": {
+    "correct": "$\\frac{46}{300} = 15\\%$. A common rule is to stay below about 10% for an initial rate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      46,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the product in μM. Divide by the 300 μM at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-5",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the curve bend?",
+   "stimulus": "initial-rates-s1",
+   "options": [
+    "Substrate falls and product builds up",
+    "The enzyme is used up as it turns substrate into product",
+    "The equilibrium constant falls as the product builds up",
+    "The activation energy rises as time goes on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some enzymes also lose activity in the tube, which bends the curve too.",
+    "options": [
+     "Right: less substrate binds, and product can compete or run the reaction backward.",
+     "An enzyme is restored in each round.",
+     "The constant stays fixed. The reaction is moving toward that equilibrium.",
+     "The path over the peak is the same at every moment."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-6",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student takes one reading at 16 minutes and divides by the time. By what percent is this rate below the true initial rate?",
+   "stimulus": "initial-rates-s1",
+   "why": {
+    "correct": "$\\frac{138}{16} = 8.6$ μM/min, against 12. The shortfall is $1 - \\frac{8.6}{12} = 28\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            138,
+            16
+           ]
+          },
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            138,
+            16
+           ]
+          },
+          12
+         ]
+        }
+       ]
+      },
+      "why": "That is what the student measured as a share of the true rate. The question asks how far below it lies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-7",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pattern of the first three tubes held, how much product would the last tube have made, in μM?",
+   "stimulus": "initial-rates-s2",
+   "why": {
+    "correct": "Each nM gives 2.5 μM in 10 minutes: 2.5 × 40 = 100 μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is the reading. The question asks what a straight line would predict."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-8",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the last tube make less than that?",
+   "stimulus": "initial-rates-s2",
+   "options": [
+    "At 40 nM the enzyme molecules block each other",
+    "At 40 nM the enzyme no longer binds the substrate",
+    "Most of the substrate was gone before the 10 minutes were over",
+    "The enzyme reached a new equilibrium constant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tube left the linear range. The reading no longer shows the starting rate.",
+    "options": [
+     "There are 2500 substrate molecules for every enzyme molecule. The enzyme is far from crowded.",
+     "It made 62 μM of product, so it binds.",
+     "Right: 62 of 100 μM was used, so the rate had dropped.",
+     "The amount of enzyme does not change the equilibrium constant."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-9",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would let the lab measure the 40 nM sample properly?",
+   "stimulus": "initial-rates-s2",
+   "options": [
+    "Wait 60 minutes in place of 10",
+    "Dilute the enzyme tenfold and read it again",
+    "Start with 50 μM of substrate instead of 100",
+    "Take the average of the four tubes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shorter times or less enzyme bring you back to the straight part.",
+    "options": [
+     "More substrate would be used up and the reading would be even less useful.",
+     "Right: 4 nM lies in the range that gave a straight line. Multiply the answer by 10.",
+     "That would run out sooner.",
+     "An average cannot repair a reading from a bent curve."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-10",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does ES form, in μM per second?",
+   "stimulus": "initial-rates-s3",
+   "why": {
+    "correct": "Rate = <i>k</i><sub>1</sub>[E][S] = 20 × 0.50 × 10 = 100 μM/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM/s",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That leaves out the free enzyme. The rate needs all three numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-11",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the concentration of ES in the steady state, in μM?",
+   "stimulus": "initial-rates-s3",
+   "why": {
+    "correct": "ES forms at 100 μM/s and breaks down in two ways: (150 + 50)[ES]. Setting them equal gives $\\frac{100}{200} = 0.50$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        150,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        50
+       ]
+      },
+      "why": "ES also falls back into E + S. Add both rate constants."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        150
+       ]
+      },
+      "why": "ES also goes on to product. Add both rate constants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-12",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does product form, in μM per second?",
+   "stimulus": "initial-rates-s3",
+   "why": {
+    "correct": "Rate = <i>k</i><sub>2</sub>[ES] = 50 × 0.50 = 25 μM/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "μM/s",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is how fast ES forms. Most of it falls apart again before reacting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-13",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to most ES complexes in this enzyme?",
+   "stimulus": "initial-rates-s3",
+   "options": [
+    "They go on to product",
+    "They stay together until the substrate runs out",
+    "They bind a second substrate molecule",
+    "They fall apart into E and S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the two ways out: 150 per second back and 50 per second forward.",
+    "options": [
+     "Only 50 of every 200 do.",
+     "Each complex lasts about 5 ms on average.",
+     "No such step is listed.",
+     "Right: 150 of every 200, or 75%, go back."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-14",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tube with enzyme makes 6.4 μM of product per minute. A tube without enzyme makes 0.8. What rate is due to the enzyme, in μM per minute?",
+   "why": {
+    "correct": "6.4 − 0.8 = 5.6 μM/min. The tube without enzyme is the blank."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.4,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.4,
+        0.8
+       ]
+      },
+      "why": "That is the ratio. Take the background away by subtracting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-15",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kinetics experiments use far more substrate than enzyme. Why?",
+   "options": [
+    "So that free substrate hardly changes as ES forms",
+    "So that the reaction reaches its equilibrium almost at once",
+    "So that the enzyme is used up more slowly",
+    "So that the blank has a rate of zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Then you can use the concentration you added as the free concentration.",
+    "options": [
+     "Right: with 1 nM enzyme and 10 μM substrate, at most 0.01% is bound.",
+     "The aim is the reverse: to measure the rate well before equilibrium.",
+     "The enzyme is not used up.",
+     "The blank depends on the substrate alone, whatever the enzyme does."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-16",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the first second of an enzyme reaction.",
+   "why": {
+    "correct": "First fill the sink, then the level holds."
+   },
+   "specific": {
+    "frame": "For the first few milliseconds the concentration of ES ___. This is the ___. After that ES forms and breaks down at ___, and product rises in a straight line.",
+    "slots": {
+     "a": {
+      "label": "ES at first",
+      "options": [
+       "rises",
+       "falls",
+       "stays constant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no ES before mixing, so it can only rise at first.",
+       "2": "That comes a little later, once formation and breakdown match."
+      }
+     },
+     "b": {
+      "label": "Name of this phase",
+      "options": [
+       "pre-steady state",
+       "steady state",
+       "equilibrium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the steady state ES has stopped changing.",
+       "2": "Substrate and product are far from equilibrium at this point."
+      }
+     },
+     "c": {
+      "label": "Rates",
+      "options": [
+       "the same rate",
+       "a rate of zero",
+       "rates set by the product"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ES keeps turning over the whole time.",
+       "2": "Almost no product is there yet."
+      }
+     }
+    },
+    "model": "ES rises during the pre-steady state. After that ES forms and breaks down at the same rate, which is the steady state."
+   }
+  },
+  {
+   "id": "bch-initial-rates-17",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would help you to get a true initial rate from a curve that bends too early? Select all that apply.",
+   "options": [
+    "Use less enzyme",
+    "Read the tube once, at a later time",
+    "Leave out the tube without enzyme",
+    "Take readings closer together at the start"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Slow the reaction down or look sooner.",
+    "options": [
+     "Right: the substrate lasts longer and the straight part gets longer.",
+     "Not right: later readings lie on the bent part.",
+     "Not right: the blank is still needed, and it does not affect the bend.",
+     "Right: then you can see the straight part."
+    ]
+   }
+  },
+  {
+   "id": "bch-initial-rates-18",
+   "unit": "enzyme-kinetics",
+   "topic": "initial-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A curve of product against time is flat for 30 seconds and then rises in a straight line. What is the most likely reason?",
+   "options": [
+    "The substrate ran out in the first 30 seconds",
+    "The enzyme reached its steady state after a few milliseconds",
+    "The enzyme needed time to become active in the tube",
+    "The product was used up as fast as it formed, through the whole run"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pre-steady state is far too short to explain a delay of 30 s.",
+    "options": [
+     "Then nothing would rise afterwards.",
+     "That is true of most enzymes and would not show as 30 seconds of delay.",
+     "Right: warming up or picking up a cofactor can take this long. Use the slope of the straight part.",
+     "Then the curve would stay flat."
+    ]
+   }
+  }
+ ]
+}

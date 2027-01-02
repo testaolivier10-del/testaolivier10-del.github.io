@@ -228,12 +228,9 @@
       // the skater, upright to the track's surface
       var p = { x: s.x, y: s.y, th: s.th }, u = view.ppm, deg = -p.th * 180 / Math.PI;
       out += '<g class="eb2-skater" transform="translate(' + n1(X(p.x)) + ' ' + n1(Y(p.y)) + ') rotate(' + n1(deg) + ')">' +
-        '<rect class="eb2-board" x="' + n1(-0.42 * u) + '" y="' + n1(-0.1 * u) + '" width="' + n1(0.84 * u) + '" height="' + n1(0.06 * u) + '" rx="' + n1(0.03 * u) + '"/>' +
-        '<circle class="eb2-wheel" cx="' + n1(-0.28 * u) + '" cy="' + n1(-0.03 * u) + '" r="' + n1(0.05 * u) + '"/><circle class="eb2-wheel" cx="' + n1(0.28 * u) + '" cy="' + n1(-0.03 * u) + '" r="' + n1(0.05 * u) + '"/>' +
-        '<path class="eb2-legs" d="M' + n1(-0.16 * u) + ' ' + n1(-0.11 * u) + ' L' + n1(-0.06 * u) + ' ' + n1(-0.55 * u) + ' L' + n1(0.02 * u) + ' ' + n1(-0.9 * u) + ' M' + n1(0.18 * u) + ' ' + n1(-0.11 * u) + ' L' + n1(0.1 * u) + ' ' + n1(-0.55 * u) + ' L' + n1(0.02 * u) + ' ' + n1(-0.9 * u) + '" stroke-width="' + n1(0.11 * u) + '"/>' +
-        '<path class="eb2-body" d="M' + n1(0.02 * u) + ' ' + n1(-0.9 * u) + ' L' + n1(0.06 * u) + ' ' + n1(-1.38 * u) + '" stroke-width="' + n1(0.2 * u) + '"/>' +
-        '<path class="eb2-arms" d="M' + n1(-0.34 * u) + ' ' + n1(-1.12 * u) + ' L' + n1(0.06 * u) + ' ' + n1(-1.3 * u) + ' L' + n1(0.42 * u) + ' ' + n1(-1.1 * u) + '" stroke-width="' + n1(0.08 * u) + '"/>' +
-        '<circle class="eb2-head" cx="' + n1(0.07 * u) + '" cy="' + n1(-1.56 * u) + '" r="' + n1(0.13 * u) + '"/><path class="eb2-helmet" d="M' + n1(-0.07 * u) + ' ' + n1(-1.57 * u) + ' A' + n1(0.15 * u) + ' ' + n1(0.15 * u) + ' 0 0 1 ' + n1(0.22 * u) + ' ' + n1(-1.57 * u) + ' Z"/></g>';
+        '<path d="M' + n1(-0.5 * u) + ' ' + n1(-0.2 * u) + 'Q' + n1(-0.42 * u) + ' ' + n1(-0.1 * u) + ' ' + n1(-0.32 * u) + ' ' + n1(-0.1 * u) + 'H' + n1(0.32 * u) + 'Q' + n1(0.42 * u) + ' ' + n1(-0.1 * u) + ' ' + n1(0.5 * u) + ' ' + n1(-0.2 * u) + '" fill="none" stroke="#C8553D" stroke-width="' + n1(Math.max(2, 0.055 * u)) + '" stroke-linecap="round"/>' +
+        [-0.28, 0.28].map(function(q){ return '<circle class="eb2-wheel" cx="' + n1(q * u) + '" cy="' + n1(-0.045 * u) + '" r="' + n1(0.05 * u) + '"/>'; }).join('') +
+        window.LevlFx.art.act('board', [310, 300, 1, 1, 0.5], 0, -0.1 * u, 1.72 * u, { f: 0 }) + '</g>';
       return out;
     }
     function sceneSpring(s){

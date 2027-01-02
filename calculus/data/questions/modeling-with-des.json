@@ -515,6 +515,32 @@
    "why": {
     "correct": "$\\frac{dh}{dt} = -0.6\\sqrt{h}$: negative because the depth falls, and proportional to $\\sqrt{h}$."
    }
+  },
+  {
+   "id": "calc-modeling-with-des-17",
+   "type": "single",
+   "unit": "unit-7",
+   "topic": "modeling-with-des",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 500-gallon tank holds a salt solution. Salt flows in at 3 pounds per minute. The well-mixed solution drains at 10 gallons per minute while the volume stays at 500 gallons. If $S$ is the pounds of salt, which equation models it?",
+   "options": [
+    "$\\frac{dS}{dt} = 3S - 10$",
+    "$\\frac{dS}{dt} = 3 - \\frac{S}{50}$",
+    "$\\frac{dS}{dt} = 3 - \\frac{S}{500}$",
+    "$\\frac{dS}{dt} = 3 - 10S$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What enters minus what leaves: $3 - 10 \\cdot \\frac{S}{500} = 3 - \\frac{S}{50}$ pounds per minute.",
+    "options": [
+     "The inflow is a constant 3 pounds per minute, and the outflow depends on $S$.",
+     "Correct: each gallon holds $\\frac{S}{500}$ pounds, and 10 gallons leave each minute.",
+     "This drains only 1 gallon per minute. Multiply the concentration by 10.",
+     "$10S$ would treat every gallon as holding all the salt. Use the concentration $\\frac{S}{500}$."
+    ]
+   }
   }
  ]
 }

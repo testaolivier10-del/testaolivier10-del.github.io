@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "integration-strategy-s1": {
+   "kind": "quantitative",
+   "title": "Four integrals without instructions",
+   "text": "A worksheet lists four integrals and does not say which method to use. For all of them $x \\gt 0$, and in number 4 also $x \\lt 6$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four integrals without instructions",
+    "cols": [
+     "Number",
+     "Integral"
+    ],
+    "rows": [
+     [
+      "1",
+      "$\\int \\frac{\\ln x}{x^3}\\,dx$"
+     ],
+     [
+      "2",
+      "$\\int x^3\\sqrt{1 + x^2}\\,dx$"
+     ],
+     [
+      "3",
+      "$\\int \\frac{x + 8}{x^2 + 2x}\\,dx$"
+     ],
+     [
+      "4",
+      "$\\int \\frac{\\sqrt{36 - x^2}}{x^2}\\,dx$"
+     ]
+    ]
+   }
+  },
+  "integration-strategy-s2": {
+   "kind": "visual",
+   "title": "A filter that clogs",
+   "text": "Water runs through a new filter. As dirt collects, the flow drops: after $t$ minutes it is $r(t) = \\frac{30}{1 + \\sqrt{t}}$ liters per minute.",
+   "invented": true,
+   "figure": "integration-strategy-filter"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-integration-strategy-1",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of them is integration by parts the natural start?",
+   "stimulus": "integration-strategy-s1",
+   "options": [
+    "Number 1",
+    "Number 2",
+    "Number 3",
+    "Number 4, since a root and a power are multiplied"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for two unlike factors, one of which gets simpler when you differentiate it.",
+    "options": [
+     "Right: a power times a logarithm, with the logarithm as $u$.",
+     "$u = 1 + x^2$ is faster, since $x\\,dx$ and an even power are left.",
+     "This is a quotient of polynomials with a denominator that factors.",
+     "The root of a difference of squares asks for $x = 6\\sin\\theta$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-2",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find integral number 1. Include $+ C$.",
+   "stimulus": "integration-strategy-s1",
+   "why": {
+    "correct": "$u = \\ln x$, $dv = x^{-3}\\,dx$, $v = -\\frac{1}{2x^2}$. So $-\\frac{\\ln x}{2x^2} + \\frac{1}{2}\\int x^{-3}\\,dx = -\\frac{\\ln x}{2x^2} - \\frac{1}{4x^2} + C$."
+   },
+   "expr": {
+    "answer": "-ln(x)/(2x^2)-1/(4x^2)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.6,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "-ln(x)/(2x^2)+1/(4x^2)",
+      "why": "$\\int x^{-3}\\,dx = -\\frac{1}{2x^2}$ is negative."
+     },
+     {
+      "expr": "ln(x)^2/2",
+      "why": "That is the integral of $\\frac{\\ln x}{x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-3",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find integral number 2. Include $+ C$.",
+   "stimulus": "integration-strategy-s1",
+   "why": {
+    "correct": "$u = 1 + x^2$, $x\\,dx = \\frac{1}{2}du$, and the other $x^2$ is $u - 1$. So $\\frac{1}{2}\\int (u - 1)\\sqrt{u}\\,du = \\frac{1}{5}u^{5/2} - \\frac{1}{3}u^{3/2} + C$."
+   },
+   "expr": {
+    "answer": "(1+x^2)^(5/2)/5-(1+x^2)^(3/2)/3",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "x^2*(1+x^2)^(3/2)/3",
+      "why": "$x^2$ is not a constant. Write it as $u - 1$ before you integrate."
+     },
+     {
+      "expr": "2(1+x^2)^(5/2)/5-2(1+x^2)^(3/2)/3",
+      "why": "The factor $\\frac{1}{2}$ from $x\\,dx = \\frac{1}{2}du$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-4",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find integral number 3. Include $+ C$.",
+   "stimulus": "integration-strategy-s1",
+   "why": {
+    "correct": "$\\frac{x + 8}{x(x + 2)} = \\frac{4}{x} - \\frac{3}{x + 2}$: cover $x$ and put in 0, then cover $x + 2$ and put in $-2$."
+   },
+   "expr": {
+    "answer": "4ln(x)-3ln(x+2)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.4,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "4ln(x)+3ln(x+2)",
+      "why": "At $x = -2$ you get $\\frac{6}{-2} = -3$."
+     },
+     {
+      "expr": "ln(x^2+2x)",
+      "why": "For this the top would have to be $2x + 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-5",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int \\frac{30}{1 + \\sqrt{t}}\\,dt$. Include $+ C$.",
+   "stimulus": "integration-strategy-s2",
+   "why": {
+    "correct": "Let $u = \\sqrt{t}$, so $t = u^2$ and $dt = 2u\\,du$. Then $\\int \\frac{60u}{1 + u}\\,du = 60\\int \\left(1 - \\frac{1}{1 + u}\\right)du = 60u - 60\\ln(1 + u) + C$."
+   },
+   "expr": {
+    "answer": "60sqrt(t)-60ln(1+sqrt(t))",
+    "lhs": "=",
+    "vars": [
+     "t"
+    ],
+    "mode": "constant",
+    "domain": [
+     0.3,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "30ln(1+sqrt(t))",
+      "why": "Its derivative has the extra factor $\\frac{1}{2\\sqrt{t}}$. Replace $dt$ by $2u\\,du$."
+     },
+     {
+      "expr": "60sqrt(t)+60ln(1+sqrt(t))",
+      "why": "$\\frac{u}{1 + u} = 1 - \\frac{1}{1 + u}$, with a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-6",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many liters run through in the first 9 minutes? Round to one decimal.",
+   "stimulus": "integration-strategy-s2",
+   "why": {
+    "correct": "$\\Big[60\\sqrt{t} - 60\\ln(1 + \\sqrt{t})\\Big]_0^9 = 180 - 60\\ln 4 \\approx 96.8$ liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "30/(1+sqrt(x))",
+      0,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 67.5,
+      "why": "That is $7.5 \\cdot 9$, the flow at the end times the time. The flow was larger before."
+     },
+     {
+      "value": 41.6,
+      "why": "That is $30\\ln 4$. The substitution needs $dt = 2u\\,du$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-7",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average flow in these 9 minutes, in liters per minute? Round to one decimal.",
+   "stimulus": "integration-strategy-s2",
+   "why": {
+    "correct": "$\\frac{180 - 60\\ln 4}{9} \\approx 10.8$ liters per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "avgValue",
+     "args": [
+      "30/(1+sqrt(x))",
+      0,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "L/min",
+    "mistakes": [
+     {
+      "value": 18.75,
+      "why": "That is the mean of the flows at the two ends, 30 and 7.5. The curve lies far below the line between them."
+     },
+     {
+      "value": 96.8,
+      "why": "That is the volume. Divide it by 9 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-8",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Will twice as much water run through in 18 minutes?",
+   "stimulus": "integration-strategy-s2",
+   "options": [
+    "Yes, since the time is doubled",
+    "No, more than twice as much",
+    "Nobody can say without a formula for the integral",
+    "No, less than twice as much"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the area from 0 to 9 with the area from 9 to 18.",
+    "options": [
+     "That would be right for a constant flow.",
+     "The flow gets smaller and not larger.",
+     "The falling graph is enough.",
+     "Right: in the second 9 minutes the flow is below 7.5, the lowest value of the first 9."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-9",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do you try first when no method is named?",
+   "options": [
+    "Integration by parts",
+    "A trig substitution",
+    "Simplify, then look for a plain substitution",
+    "A table for the tabular method"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Start with what costs the least.",
+    "options": [
+     "It is a strong tool, but it often makes things longer.",
+     "It is worth the trouble only if nothing simpler works.",
+     "Right: these two steps cost little and finish many integrals.",
+     "That is for polynomials times an exponential, a sine or a cosine."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-10",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{(x + 1)^2}{x^2 + 1}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Expand the top: $x^2 + 1 + 2x$. So the integrand is $1 + \\frac{2x}{x^2 + 1}$."
+   },
+   "expr": {
+    "answer": "x+ln(x^2+1)",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "(x+1)^3/(3arctan(x))",
+      "why": "Top and bottom may not be integrated one by one. Expand and split."
+     },
+     {
+      "expr": "ln(x^2+1)",
+      "why": "The 1 from the division is missing. Its integral is $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-11",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{x}{x^4 + 1}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "With $u = x^2$, $x\\,dx = \\frac{1}{2}du$: $\\frac{1}{2}\\int \\frac{1}{u^2 + 1}\\,du = \\frac{1}{2}\\arctan(x^2) + C$."
+   },
+   "expr": {
+    "answer": "arctan(x^2)/2",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "ln(x^4+1)/4",
+      "why": "For this the top would have to be $x^3$."
+     },
+     {
+      "expr": "arctan(x^2)",
+      "why": "$x\\,dx$ is half of $du$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-12",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int \\frac{1}{1 - \\sin x}\\,dx$ for $-\\frac{\\pi}{2} \\lt x \\lt \\frac{\\pi}{2}$. Include $+ C$.",
+   "why": {
+    "correct": "Multiply top and bottom by $1 + \\sin x$. The bottom becomes $\\cos^2 x$, and $\\frac{1 + \\sin x}{\\cos^2 x} = \\sec^2 x + \\sec x\\tan x$. Both are in your table."
+   },
+   "expr": {
+    "answer": "tan(x)+1/cos(x)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.1
+    ],
+    "mistakes": [
+     {
+      "expr": "-ln(1-sin(x))",
+      "why": "For a logarithm the factor $\\cos x$ would have to be on top."
+     },
+     {
+      "expr": "x+cos(x)",
+      "why": "A quotient with a sum below does not split into $1 - \\frac{1}{\\sin x}$ or similar pieces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-13",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\cos\\sqrt{x}\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Let $w = \\sqrt{x}$, $dx = 2w\\,dw$. Then $2\\int w\\cos w\\,dw$, and by parts this is $2w\\sin w + 2\\cos w + C$."
+   },
+   "expr": {
+    "answer": "2sqrt(x)sin(sqrt(x))+2cos(sqrt(x))",
+    "lhs": "\\int \\cos\\sqrt{x}\\,dx =",
+    "mode": "constant",
+    "domain": [
+     0.3,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "sin(sqrt(x))",
+      "why": "Its derivative has the factor $\\frac{1}{2\\sqrt{x}}$."
+     },
+     {
+      "expr": "2sin(sqrt(x))",
+      "why": "$dx$ is $2w\\,dw$, not $2\\,dw$. A factor $w$ is left, so parts are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-14",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int \\frac{\\sqrt{x + 4}}{x}\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Let $u = \\sqrt{x + 4}$, so $x = u^2 - 4$ and $dx = 2u\\,du$. Then $\\int \\frac{2u^2}{u^2 - 4}\\,du = \\int \\left(2 + \\frac{8}{u^2 - 4}\\right)du$, and $\\frac{8}{u^2 - 4} = \\frac{2}{u - 2} - \\frac{2}{u + 2}$."
+   },
+   "expr": {
+    "answer": "2sqrt(x+4)+2ln((sqrt(x+4)-2)/(sqrt(x+4)+2))",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "2sqrt(x+4)",
+      "why": "$\\frac{2u^2}{u^2 - 4}$ is $2$ plus a remainder. The remainder gives two logarithms."
+     },
+     {
+      "expr": "2(x+4)^(3/2)/(3x)",
+      "why": "The $x$ below is not a constant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-15",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Use $t = \\tan\\frac{x}{2}$, $\\cos x = \\frac{1 - t^2}{1 + t^2}$ and $dx = \\frac{2}{1 + t^2}\\,dt$ to find $\\int \\frac{1}{2 + \\cos x}\\,dx$ for $-\\pi \\lt x \\lt \\pi$. Include $+ C$.",
+   "why": {
+    "correct": "$2 + \\cos x = \\frac{3 + t^2}{1 + t^2}$, so the integral is $\\int \\frac{2}{3 + t^2}\\,dt = \\frac{2}{\\sqrt{3}}\\arctan\\frac{t}{\\sqrt{3}} + C$."
+   },
+   "expr": {
+    "answer": "2arctan(tan(x/2)/sqrt(3))/sqrt(3)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -2.4,
+     2.4
+    ],
+    "mistakes": [
+     {
+      "expr": "2arctan(tan(x/2)/3)/3",
+      "why": "In $3 + t^2$ the number $a$ is $\\sqrt{3}$."
+     },
+     {
+      "expr": "ln(2+cos(x))",
+      "why": "For a logarithm $-\\sin x$ would have to be on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-16",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The integrand contains $\\sqrt{x}$ and $\\sqrt[3]{x}$. Which $u$ removes both roots?",
+   "options": [
+    "$u = \\sqrt{x}$",
+    "$u = \\sqrt[6]{x}$",
+    "$u = \\sqrt{x} + \\sqrt[3]{x}$",
+    "$u = x^6$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You need a number that both 2 and 3 divide.",
+    "options": [
+     "Then $\\sqrt[3]{x} = u^{2/3}$ is still a root.",
+     "Right: $\\sqrt{x} = u^3$ and $\\sqrt[3]{x} = u^2$.",
+     "You could not solve this for $x$ in a simple way.",
+     "That makes the roots worse: take the root, not the power."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-17",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which integrals have no answer built from the usual functions? Select all that apply.",
+   "options": [
+    "$\\int e^{-x^2}\\,dx$",
+    "$\\int xe^{-x^2}\\,dx$",
+    "$\\int \\frac{\\ln x}{x}\\,dx$",
+    "$\\int \\frac{e^x}{x}\\,dx$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two of them become simple with a substitution.",
+    "options": [
+     "Right: no elementary antiderivative exists, although the area under the curve does.",
+     "The factor $x$ makes a substitution possible.",
+     "With $u = \\ln x$ it is $\\frac{1}{2}(\\ln x)^2 + C$.",
+     "Right: this one is also known to have no elementary antiderivative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-18",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says: \"$\\int \\sin(x^2)\\,dx$ has no formula, so $\\sin(x^2)$ has no antiderivative.\" What is wrong?",
+   "options": [
+    "It does have a formula with the usual functions, you just need parts twice",
+    "Nothing is wrong",
+    "$\\int_0^x \\sin(t^2)\\,dt$ is an antiderivative",
+    "$\\sin(x^2)$ is not continuous"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Part 1 of the fundamental theorem builds an antiderivative from an area.",
+    "options": [
+     "It has none. This was proved.",
+     "A continuous function always has an antiderivative.",
+     "Right: by part 1 of the fundamental theorem. It just cannot be written with the usual functions.",
+     "It is continuous everywhere."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-strategy-19",
+   "unit": "integration-techniques",
+   "topic": "integration-strategy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each integral to its first step.",
+   "why": {
+    "correct": "Small changes in the integrand change the method. Look at which factors are present before you start."
+   },
+   "specific": {
+    "frame": "The integral of x·√(x² + 5) needs ___. The integral of x·√(x + 5) needs ___. The integral of √(x² + 5) needs ___. The integral of x·eˣ needs ___.",
+    "slots": {
+     "a": {
+      "label": "x·√(x² + 5)",
+      "options": [
+       "u = x² + 5",
+       "x = √5 tan θ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It works, but the factor x makes the plain substitution much shorter."
+      }
+     },
+     "b": {
+      "label": "x·√(x + 5)",
+      "options": [
+       "u = x + 5",
+       "x = √5 sec θ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no square under the root."
+      }
+     },
+     "c": {
+      "label": "√(x² + 5)",
+      "options": [
+       "x = √5 tan θ",
+       "u = x² + 5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The factor x for du is missing."
+      }
+     },
+     "d": {
+      "label": "x·eˣ",
+      "options": [
+       "parts with u = x",
+       "u = eˣ as a substitution"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then x = ln u, and a product is still there."
+      }
+     }
+    },
+    "model": "The integral of x·√(x² + 5) needs u = x² + 5. The integral of x·√(x + 5) needs u = x + 5. The integral of √(x² + 5) needs x = √5 tan θ. The integral of x·eˣ needs parts with u = x."
+   }
+  }
+ ]
+}

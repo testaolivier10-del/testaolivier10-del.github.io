@@ -124,6 +124,9 @@
                                     colour the idea has in the picture. pre: a tiny grey lead ("Over 60 days:").
                                     take(text): the takeaway sentence in its place (a tinted line with a bulb) until
                                     the next set(). text(): the chain as a sentence (for a live region or a label).
+   K.cause(...).say(text)           PREFERRED for new tools (owner, 2026-12-28: the arrow pills said nothing to him): one or
+                                    two plain sentences on what the student did and what it caused. [[role|words]] gives
+                                    words their idea's colour (--cz-ink set on .is-role). Leave it empty when the picture says it all.
    K.reduced()                      motion off (site toggle or the OS setting).
    K.used(key) / K.markUsed(key)    the first-time hint store (localStorage 'tk2h:' + key). A control with a key pulses
                                     until first used; chip: false keeps the pulse but drops the "Drag" / "Tap" chip
@@ -969,6 +972,7 @@
     var L = Object.assign({ play: 'Play', pause: 'Pause', again: 'Play again', next: 'Next step', rest: 'To the end' }, o.labels || {});
     var b = el('button', 'tk2-play'); b.type = 'button';
     var raf = 0, last = 0, on = false, rate = 1, holdLeft = 0, held = null;
+    var cur = null, seen = null;   // where the player is, and what the tool made of it: a tool that rounds in set() (whole terms, whole ages) would throw each small step away
     function stops(){ return (o.stops ? o.stops() : []).filter(function(x){ return x != null && x > o.min && x < o.max; }).sort(function(a, c){ return a - c; }); }
     function speedAt(v){ return typeof o.speed === 'function' ? o.speed(v) : o.speed; }
     function paint(){
@@ -981,11 +985,11 @@
       if(!on) return;
       var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
       if(holdLeft > 0){ holdLeft -= dt * rate; raf = requestAnimationFrame(frame); return; }
-      var v0 = o.get(), v = Math.min(o.max, v0 + dt * speedAt(v0) * rate);
+      var g = o.get(), v0 = cur != null && g === seen ? cur : g, v = Math.min(o.max, v0 + dt * speedAt(v0) * rate);
       // a step on the way: stop there and hold it (o.hold seconds), so it can be watched and read
       var st = stops().filter(function(x){ return x > v0 + 1e-6 && x <= v && x !== held; })[0];
       if(st != null){ v = st; held = st; holdLeft = o.hold || 0; if(o.onHold) o.onHold(st); }
-      o.set(v);
+      o.set(v); cur = v; seen = o.get();
       if(v >= o.max){ stop(); if(o.onEnd) o.onEnd(); return; }
       raf = requestAnimationFrame(frame);
     }
@@ -998,7 +1002,7 @@
         o.set(nx != null ? nx : o.max); if(nx != null && o.onHold) o.onHold(nx);
         paint(); if(nx == null && o.onEnd) o.onEnd(); return;
       }
-      on = true; last = 0; holdLeft = 0; paint(); raf = requestAnimationFrame(frame);
+      on = true; last = 0; holdLeft = 0; cur = null; paint(); raf = requestAnimationFrame(frame);
       if(o.onStart) o.onStart();
     }
     function stop(){ on = false; cancelAnimationFrame(raf); paint(); }
@@ -1211,19 +1215,27 @@
   };
   K.cause = function(o){
     o = o || {};
-    var p = el('p', 'tk2-cause'), parts = [], pre = '';
+    var p = el('p', 'tk2-cause'), parts = [], pre = '', said = '';
     if(o.label) p.setAttribute('aria-label', o.label);
-    function text(){ return (pre ? pre + ' ' : '') + parts.map(function(x, i){ return (i ? (x.join === '+' ? ' and ' : x.join === '-' ? ' minus ' : ', then ') : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
+    function text(){ return said || (pre ? pre + ' ' : '') + parts.map(function(x, i){ return (i ? (x.join === '+' ? ' and ' : x.join === '-' ? ' minus ' : ', then ') : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
     function set(list, lead){
-      parts = list || []; pre = lead || '';
-      p.classList.remove('is-take');
+      delete p.dataset.said;
+      parts = list || []; pre = lead || ''; said = '';
+      p.classList.remove('is-take', 'is-say');
       var h = (pre ? '<span class="tk2-cz-pre">' + esc(pre) + '</span>' : '') + parts.map(function(x, i){
         return (i ? '<span class="tk2-cz-a" aria-hidden="true">' + (x.join === '+' ? '+' : x.join === '-' ? '\u2212' : '\u2192') + '</span>' : '') + '<span class="tk2-cz is-' + esc(x.role || 'ink') + '">' + esc(x.t) + '</span>';
       }).join('');
       if(p.innerHTML !== h) p.innerHTML = h;
     }
-    function take(t){ if(t == null) return set(parts, pre); p.classList.add('is-take'); p.textContent = t; }
-    return { el: p, set: set, take: take, text: text };
+    function say(t){
+      t = t || '';
+      p.classList.remove('is-take'); p.classList.add('is-say');
+      var h = esc(t).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<b class="tk2-say is-$1">$2</b>');
+      said = t.replace(/\[\[[\w-]+\|([^\]]+)\]\]/g, '$1');
+      if(p.innerHTML !== h) p.innerHTML = h;
+    }
+    function take(t){ if(t == null) return p.dataset.said ? say(p.dataset.said) : set(parts, pre); p.classList.remove('is-say'); p.classList.add('is-take'); p.textContent = t; }
+    return { el: p, set: set, say: function(t){ p.dataset.said = t || ''; say(t); }, take: take, text: text };
   };
 
   window.LevlKit2 = K;

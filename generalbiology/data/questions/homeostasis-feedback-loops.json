@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "homeostasis-feedback-loops-s1": {
+   "kind": "quantitative",
+   "title": "Rain on a tide pool",
+   "text": "Rain and sun change how salty a tide pool is. A shrimp and a mussel from the pool are kept in water of four strengths. The unit is mOsm/L, a measure of all dissolved particles.",
+   "invented": true,
+   "table": {
+    "caption": "Dissolved particles (mOsm/L) (invented data for practice)",
+    "cols": [
+     "Water",
+     "Blood of the mussel",
+     "Blood of the shrimp"
+    ],
+    "rows": [
+     [
+      "400",
+      "410",
+      "600"
+     ],
+     [
+      "700",
+      "705",
+      "660"
+     ],
+     [
+      "1,000",
+      "1,000",
+      "720"
+     ],
+     [
+      "1,200",
+      "1,205",
+      "760"
+     ]
+    ]
+   }
+  },
+  "homeostasis-feedback-loops-s2": {
+   "kind": "quantitative",
+   "title": "A night with a fever",
+   "text": "During an infection, the body of a patient raises its set point for some hours.",
+   "invented": true,
+   "table": {
+    "caption": "Course of a fever (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Set point (°C)",
+     "Body temperature (°C)",
+     "What the patient does"
+    ],
+    "rows": [
+     [
+      "0",
+      "37.0",
+      "37.0",
+      "feels well"
+     ],
+     [
+      "1",
+      "39.0",
+      "37.5",
+      "shivers, feels cold"
+     ],
+     [
+      "3",
+      "39.0",
+      "38.8",
+      "stops shivering"
+     ],
+     [
+      "7",
+      "37.0",
+      "39.0",
+      "sweats, throws off the blanket"
+     ],
+     [
+      "10",
+      "37.0",
+      "37.1",
+      "feels well"
+     ]
+    ]
+   }
+  },
+  "homeostasis-feedback-loops-s3": {
+   "kind": "quantitative",
+   "title": "The hours before a birth",
+   "text": "When the head of a baby presses on the neck of the uterus, nerves report the stretch to the brain. The brain releases a hormone that makes the uterus squeeze harder. This presses the head down further.",
+   "invented": true,
+   "table": {
+    "caption": "Labor (invented data for practice)",
+    "cols": [
+     "Hours before birth",
+     "Hormone in the blood (units)",
+     "Contractions in 10 minutes"
+    ],
+    "rows": [
+     [
+      "8",
+      "2",
+      "1"
+     ],
+     [
+      "4",
+      "4",
+      "2"
+     ],
+     [
+      "1",
+      "9",
+      "4"
+     ],
+     [
+      "0.2",
+      "16",
+      "5"
+     ],
+     [
+      "1 hour after",
+      "3",
+      "1"
+     ]
+    ]
+   }
+  },
+  "homeostasis-feedback-loops-s4": {
+   "kind": "quantitative",
+   "title": "Cold trout, warm trout",
+   "text": "Trout from one hatchery live for 4 weeks at 5 °C or at 15 °C. Then their swimming speed is measured in water of several temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "Swimming speed (invented data for practice)",
+    "cols": [
+     "Test water (°C)",
+     "Kept at 5 °C (cm/s)",
+     "Kept at 15 °C (cm/s)"
+    ],
+    "rows": [
+     [
+      "5",
+      "34",
+      "20"
+     ],
+     [
+      "10",
+      "40",
+      "37"
+     ],
+     [
+      "15",
+      "35",
+      "50"
+     ],
+     [
+      "20",
+      "18",
+      "46"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-homeostasis-feedback-loops-1",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which animal is a conformer for salt?",
+   "stimulus": "homeostasis-feedback-loops-s1",
+   "options": [
+    "The shrimp",
+    "The mussel",
+    "Both of them",
+    "Neither of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare each column with the water.",
+    "options": [
+     "Its blood changes by 160 while the water changes by 800.",
+     "Right: its blood follows the water almost exactly.",
+     "The shrimp holds its blood within a narrow range.",
+     "One column nearly equals the water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-2",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "When the water rises from 400 to 1,200, by how much does the blood of the shrimp rise for each 100 mOsm/L of water?",
+   "stimulus": "homeostasis-feedback-loops-s1",
+   "why": {
+    "correct": "The blood rises by 160 and the water by 800, which is 8 steps of 100: $\\frac{160}{8} = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        760,
+        600
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "That is the whole rise. Divide it over 8 steps of 100."
+     },
+     {
+      "value": 100,
+      "why": "That would be a perfect conformer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-3",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which water does the shrimp probably spend the most energy on its salt balance?",
+   "stimulus": "homeostasis-feedback-loops-s1",
+   "options": [
+    "400",
+    "700",
+    "1,000",
+    "1,200"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Regulation costs energy, and the cost grows with the gap.",
+    "options": [
+     "Its blood is 200 above the water. That takes work, but the gap is larger elsewhere.",
+     "Blood and water are almost equal there: 660 and 700.",
+     "The gap is 280, which is not the largest one.",
+     "Right: here the shrimp holds a gap of 440. Water leaks out and salt leaks in, and pumps have to make up for it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-4",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the body temperature rise between hour 1 and hour 3, in °C per hour?",
+   "stimulus": "homeostasis-feedback-loops-s2",
+   "why": {
+    "correct": "$\\frac{38.8 - 37.5}{2} = 0.65$ °C per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        38.8,
+        37.5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "°C/h",
+    "units": [
+     "°C per hour"
+    ],
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.3,
+      "why": "That is the rise in 2 hours. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-5",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the patient shiver at 37.5 °C, although this is warmer than usual?",
+   "stimulus": "homeostasis-feedback-loops-s2",
+   "options": [
+    "The muscles have been weakened by the infection",
+    "The sensors have stopped working",
+    "The room has become colder",
+    "It is below its new set point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The loop compares the value with the set point, not with 37.",
+    "options": [
+     "Shivering is a strong, ordered response.",
+     "Then there would be no response to the difference.",
+     "The table does not mention the room, and it is not needed.",
+     "Right: 37.5 is less than 39.0, so the loop answers as if the body were too cold."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-6",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug against fever brings the set point back to 37.0 °C at hour 3. What happens next?",
+   "stimulus": "homeostasis-feedback-loops-s2",
+   "options": [
+    "The patient shivers more, to reach 39.0 °C",
+    "The temperature falls at once to 37.0 °C",
+    "The patient sweats and cools slowly",
+    "Nothing, since drugs are unable to act on a set point"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same thing happens at hour 7 without a drug.",
+    "options": [
+     "The set point is now 37.0.",
+     "A body holds a lot of heat. It takes time to lose it.",
+     "Right: at 38.8 the body is now above its set point.",
+     "Some drugs do."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-7",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the hormone just before birth as 8 hours before?",
+   "stimulus": "homeostasis-feedback-loops-s3",
+   "why": {
+    "correct": "$\\frac{16}{2} = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the difference. Divide to get the number of times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-8",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes this positive feedback?",
+   "stimulus": "homeostasis-feedback-loops-s3",
+   "options": [
+    "The response adds to the stretch that caused it",
+    "The result is good for mother and child",
+    "A hormone takes part in it",
+    "The brain controls it from the start to the very end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow the arrow around once and ask: is the change now larger or smaller?",
+    "options": [
+     "Right: more squeezing gives more stretch, which gives more hormone.",
+     "“Positive” does not mean good. It means that the change grows.",
+     "Hormones take part in negative feedback as well.",
+     "The brain is a part of many loops of both kinds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-9",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What ends the loop?",
+   "stimulus": "homeostasis-feedback-loops-s3",
+   "options": [
+    "The hormone runs out in the gland",
+    "The birth, which ends the stretch",
+    "A set point is reached",
+    "The nerves get used to the pressure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Positive feedback needs an event that breaks the circle.",
+    "options": [
+     "The table shows that some is still released later.",
+     "Right: the signal that drove the loop is gone.",
+     "Positive feedback does not aim at a set point.",
+     "The contractions rise until the birth, so the signal was still working."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-10",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In water of 5 °C, how much faster are the trout kept at 5 °C than the others, in percent?",
+   "stimulus": "homeostasis-feedback-loops-s4",
+   "why": {
+    "correct": "$\\frac{34 - 20}{20} = 0.70$, or 70% faster."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        34,
+        20
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        34
+       ]
+      },
+      "why": "You divided by the faster group. The comparison is with the others, so divide by 20."
+     },
+     {
+      "value": 14,
+      "why": "That is the difference in cm/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-11",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data show?",
+   "stimulus": "homeostasis-feedback-loops-s4",
+   "options": [
+    "The two groups had different genes from the start",
+    "Trout swim best at 5 °C",
+    "Trout adjust to the water they live in",
+    "Warm water harms trout at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is acclimatization: one animal adjusts within weeks.",
+    "options": [
+     "They came from one hatchery and were split up for the test.",
+     "Kept at 5 °C, they are fastest at 10 °C, and the others are fastest at 15 °C.",
+     "Right: each group does best near the temperature it was kept at.",
+     "The group from 15 °C reached 46 cm/s at 20 °C."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-12",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this differ from evolution by natural selection?",
+   "stimulus": "homeostasis-feedback-loops-s4",
+   "options": [
+    "It is slower than evolution",
+    "It changes the DNA of the trout",
+    "It is passed on from parents to offspring",
+    "It takes place within a single animal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ability to acclimatize is itself a product of evolution.",
+    "options": [
+     "It takes weeks, not generations.",
+     "Cells change which proteins and lipids they make. The DNA sequence stays.",
+     "The change fades when the water changes back.",
+     "Right: evolution is a change in a population over generations."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-13",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a rare condition, the cells that sense carbon dioxide in the blood do not work. The brain and the breathing muscles are fine. What happens when carbon dioxide rises?",
+   "options": [
+    "Breathing does not speed up, so the rise goes on",
+    "Breathing speeds up more than usual to make up for it",
+    "The breathing muscles take over the job of the sensor",
+    "The set point falls, and the level returns to normal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A loop is as good as its weakest part.",
+    "options": [
+     "Right: without a sensor the control center gets no news of the change.",
+     "Nothing tells the brain that there is something to make up for.",
+     "Effectors carry out orders. They do not measure.",
+     "A new target is of no use when the value is not measured."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-14",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Outside air warms from 5 to 35 °C. The body of a sloth warms from 30.0 to 36.0 °C. By how many °C does its body change for each degree outside?",
+   "why": {
+    "correct": "$\\frac{36.0 - 30.0}{35 - 5} = \\frac{6.0}{30} = 0.20$. It regulates, but loosely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is upside down. Divide the change in the body by the change outside."
+     },
+     {
+      "value": 6,
+      "why": "That is the whole change of the body. Divide it by 30 degrees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-15",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare two kinds of loop.",
+   "why": {
+    "correct": "Ask what the response does to its own cause."
+   },
+   "specific": {
+    "frame": "In negative feedback the response makes the change ___. In positive feedback it makes the change ___. A set point is held by ___ feedback.",
+    "slots": {
+     "a": {
+      "label": "Negative",
+      "options": [
+       "smaller",
+       "larger",
+       "permanent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the other kind.",
+       "2": "A lasting change is what the loop prevents."
+      }
+     },
+     "b": {
+      "label": "Positive",
+      "options": [
+       "larger",
+       "smaller",
+       "healthy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the other kind.",
+       "2": "“Positive” says nothing about health."
+      }
+     },
+     "c": {
+      "label": "Holds a set point",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It drives a value away from where it was."
+      }
+     }
+    },
+    "model": "Negative feedback makes the change smaller, positive feedback makes it larger. A set point is held by negative feedback."
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-16",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put a negative feedback loop in order. What comes right after the sensor has measured the change?",
+   "options": [
+    "The effector responds",
+    "The control center compares it with the set point",
+    "The condition returns to normal",
+    "A new set point is chosen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sensor, control center, effector, and back to the sensor.",
+    "options": [
+     "It first needs an order.",
+     "Right: it sets the measured value against the set point, and then it gives orders to the effectors.",
+     "That is the last step.",
+     "This is rare. In most loops the set point stays."
+    ]
+   }
+  },
+  {
+   "id": "gbi-homeostasis-feedback-loops-17",
+   "unit": "animal-body-hormones",
+   "topic": "homeostasis-feedback-loops",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are examples of negative feedback? Select all that apply.",
+   "options": [
+    "A small tear in a vessel draws sticky cell pieces, which call more of the same",
+    "When blood sugar rises, a hormone makes cells take up sugar",
+    "A ripe apple gives off ethylene, and the gas makes the apple ripen faster",
+    "A nerve cell lets in some sodium ions, and this opens more gates for sodium"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In negative feedback, the response removes its own cause.",
+    "options": [
+     "Not right: the response makes the change grow. This is positive feedback.",
+     "Right: the response lowers what had risen.",
+     "Not right: more leads to more.",
+     "Not right: the change feeds itself."
+    ]
+   }
+  }
+ ]
+}

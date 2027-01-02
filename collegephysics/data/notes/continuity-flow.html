@@ -1,0 +1,60 @@
+<p>A slow river reaches a narrow gorge and turns into rapids. The gorge has no pump in it. The water speeds up because it has to: as much water must leave the gorge each second as comes in. If less left, the water would pile up without end. That is the whole idea of this topic.</p>
+
+<h2>Flow rate</h2>
+<p>The <b>volume flow rate</b> $Q$ is the volume that passes a place, divided by the time:</p>
+<p>$$Q = \frac{V}{t}$$</p>
+<p>Think of water that moves at speed $v$ through a pipe of cross section $A$. In a time $t$, a slug of length $vt$ passes. Its volume is $Avt$. So</p>
+<p>$$Q = Av$$</p>
+<p>The SI unit is m³/s. Clinics use L/min or mL/h. The speed is an average over the cross section, since fluid near the wall is slower than in the middle.</p>
+
+<h2>What goes in must come out</h2>
+<p>A liquid is nearly <b>incompressible</b>: squeezing hardly changes its density. If a pipe is full, has no leaks and the flow is steady, the same volume passes every cross section each second. This is the <b>equation of continuity</b>:</p>
+<p>$$A_1v_1 = A_2v_2$$</p>
+<figure id="fig-slugs" data-fig="continuity-flow-slugs"><figcaption>In one second, the wide slug has to become the thin one. The same volume in a thinner pipe is longer.</figcaption></figure>
+<p>For round pipes the area goes as the diameter squared. Half the diameter means a quarter of the area and four times the speed.</p>
+<div class="worked">
+<p><b>Worked problem: a fire hose.</b> Water flows at 2.8 m/s in a hose with an inner diameter of 64 mm. The nozzle narrows to 25 mm. Find the flow rate in L/min and the speed at the nozzle.</p>
+<p><b>1. Area.</b> $A_1 = \pi(0.032\text{ m})^2 = 3.22 \times 10^{-3}\text{ m}^2$.</p>
+<p><b>2. Flow rate.</b> $Q = A_1v_1 = (3.22 \times 10^{-3}\text{ m}^2)(2.8\text{ m/s}) = 9.0 \times 10^{-3}\text{ m}^3\text{/s}$.</p>
+<p><b>3. Convert.</b> $9.0 \times 10^{-3}\text{ m}^3\text{/s} = 9.0\text{ L/s} = 540\text{ L/min}$.</p>
+<p><b>4. Nozzle.</b> $v_2 = v_1\left(\frac{d_1}{d_2}\right)^2 = (2.8\text{ m/s})\left(\frac{64}{25}\right)^2 = 18\text{ m/s}$.</p>
+<p><b>5. Check.</b> Narrower by 2.56, faster by 6.6. The volume per second is the same.</p>
+</div>
+
+<h2>When a pipe branches</h2>
+<p>The flow is shared among the branches, and together they carry all of it. So use the <i>sum</i> of their areas:</p>
+<p>$$A_1v_1 = (A_a + A_b + A_c + \ldots)\,v_2$$</p>
+<p>This holds as written if the speed is the same in all the branches. If it is not, add up the flow rates one by one: what enters the junction each second equals the sum of what leaves by each branch.</p>
+<div class="worked">
+<p><b>Worked problem: an artery splits.</b> An artery with a radius of 2.0 mm carries blood at 20 cm/s. It splits into 12 smaller arteries, each with a radius of 0.80 mm. What is the speed in them?</p>
+<p><b>1. Areas.</b> The factor π cancels. One large artery: $(2.0)^2 = 4.0$. Twelve small ones: $12(0.80)^2 = 7.68$.</p>
+<p><b>2. Continuity.</b> $v_2 = (20\text{ cm/s})\frac{4.0}{7.68} = 10\text{ cm/s}$.</p>
+<p><b>3. Make sense of it.</b> Each branch is narrower than the trunk. Together they are wider, so the blood slows down.</p>
+</div>
+
+<h2>The circulation</h2>
+<p>The heart of an adult at rest pumps about 5 L each minute. This flow rate is the <b>cardiac output</b>, the volume of one beat times the number of beats per minute. All of it passes through the aorta, and all of it passes through the capillaries.</p>
+<figure id="fig-circulation" data-fig="continuity-flow-circulation"><figcaption>Each step up the scale is a factor of ten. Where the total area peaks, the speed has its lowest point.</figcaption></figure>
+<p>In the aorta the blood moves at about 33 cm/s. In the capillaries it creeps along at a third of a millimeter each second. A capillary is under a millimeter long, so blood stays in it for about one to three seconds, which is time enough to hand over oxygen. In the veins the total area shrinks again and the blood speeds up, although it is on its way back.</p>
+<table class="compare">
+<thead><tr><th>Question</th><th>One pipe that narrows</th><th>One pipe that splits into many</th></tr></thead>
+<tbody>
+<tr><th>Which area counts?</th><td>The area at that place</td><td>All the branches together</td></tr>
+<tr><th>What happens to the speed?</th><td>It goes up</td><td>It goes down, if the total area is larger</td></tr>
+<tr><th>Example</th><td>A nozzle, a blocked artery</td><td>A shower head, capillaries</td></tr>
+</tbody>
+</table>
+<p>A shower head can go either way. With a few tiny holes, the total area is smaller than the pipe, and the water comes out fast.</p>
+
+<p>Slow air behaves in much the same way, since it is hardly squeezed. Wind that has to pass between two tall buildings speeds up in the gap, and a draft is strongest where the door is open just a crack.</p>
+
+<h2>A quick test for any answer</h2>
+<p>After each problem, multiply area by speed at both places. The two products must match. If your answer makes the fluid slower in the narrow part, the ratio is upside down. If it makes the change too small, you forgot the square.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the ratio of the diameters.</b> Square it.</li>
+<li><b>Using the area of one branch</b> when there are many.</li>
+<li><b>Mixing units.</b> $1\text{ m}^2 = 10^4\text{ cm}^2$, but $1\text{ m}^3 = 10^6\text{ cm}^3$.</li>
+<li><b>Using it for a gas that expands.</b> Then the mass per second is what stays the same.</li>
+</ul>

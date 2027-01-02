@@ -1,0 +1,14 @@
+{
+ "unequal-variances": {
+  "def": "Two populations that differ in spread. One pooled variance then describes neither of them."
+ },
+ "welch-t-test": {
+  "def": "A two-sample t-test that keeps the two sample variances apart, so the groups may differ in spread."
+ },
+ "welch-degrees-of-freedom": {
+  "def": "The degrees of freedom of the Welch test, worked out from both variances and both sample sizes. Usually not a whole number, and never more than n1 + n2 − 2."
+ },
+ "conservative-degrees-of-freedom": {
+  "def": "A shortcut by hand for the Welch test: the smaller of n1 − 1 and n2 − 1. It makes the p-value a little too large, not too small."
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "id": "frq-frog-calls-costs",
+ "type": "problem",
+ "points": 9,
+ "title": "Loud frogs and quiet frogs",
+ "units": [
+  "natural-selection"
+ ],
+ "topics": [
+  "conditions-selection",
+  "limits-adaptation"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Calling in two ponds",
+  "invented": true,
+  "text": "Male frogs call at night to attract females. Some males are loud and some are quiet, and sons call like their fathers. Bats hunt frogs by their calls. The table follows males from the start of one season.",
+  "table": {
+   "caption": "Loud and quiet frogs (invented data for practice)",
+   "cols": [
+    "Pond",
+    "Type",
+    "Share alive at the end",
+    "Mean number of offspring of those alive"
+   ],
+   "rows": [
+    [
+     "With bats",
+     "Loud",
+     "0.30",
+     "90"
+    ],
+    [
+     "With bats",
+     "Quiet",
+     "0.75",
+     "40"
+    ],
+    [
+     "No bats",
+     "Loud",
+     "0.80",
+     "90"
+    ],
+    [
+     "No bats",
+     "Quiet",
+     "0.80",
+     "40"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "State the three conditions for evolution by natural selection, and show that each one is met in the pond with bats. Count only the offspring of males alive at the end.",
+   "rubric": [
+    {
+     "point": "Males differ: some are loud and some are quiet.",
+     "accept": [
+      "variation"
+     ]
+    },
+    {
+     "point": "The difference is heritable: sons call like their fathers.",
+     "accept": [
+      "inheritance"
+     ]
+    },
+    {
+     "point": "It affects the number of offspring: 0.30 × 90 = 27 for loud males and 0.75 × 40 = 30 for quiet males.",
+     "accept": [
+      "27 against 30"
+     ]
+    }
+   ],
+   "sample": "Males differ in loudness, sons call like their fathers, and the types leave different numbers of offspring: 0.30 × 90 = 27 for loud males and 0.75 × 40 = 30 for quiet ones."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "For each pond, calculate the fitness of loud males relative to quiet males.",
+   "rubric": [
+    {
+     "point": "With bats: 27 / 30 = 0.90.",
+     "accept": [
+      "0.9"
+     ]
+    },
+    {
+     "point": "Without bats: (0.80 × 90) / (0.80 × 40) = 72 / 32 = 2.25.",
+     "accept": [
+      "2.25"
+     ]
+    }
+   ],
+   "sample": "With bats the ratio is 27/30 = 0.90. Without bats it is 72/32 = 2.25.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         90
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         27,
+         30
+        ]
+       },
+       "why": "That is the pond with bats. This check is for the pond without bats."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain the trade-off, and why no male is both safe and attractive in the pond with bats.",
+   "rubric": [
+    {
+     "point": "Loud calls bring more mates and also bring bats, so the gain in one costs the other.",
+     "accept": [
+      "same signal reaches both"
+     ]
+    },
+    {
+     "point": "One call has one loudness, so no variant of loudness can avoid the conflict.",
+     "accept": [
+      "both listeners hear the same sound"
+     ]
+    }
+   ],
+   "sample": "A loud call attracts females and bats alike. Since both hear the same sound, any gain in mates is paid for in danger."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Street lights drive the bats away. Predict what happens to the share of loud males, and give one condition under which your prediction would fail.",
+   "rubric": [
+    {
+     "point": "The share of loud males rises, because their fitness is now higher.",
+     "accept": [
+      "loud becomes more common"
+     ]
+    },
+    {
+     "point": "A sound condition, such as: no loud males are left in the pond, or the street lights also harm loud males or change what females prefer.",
+     "accept": [
+      "no variation left",
+      "another cost of loud calls"
+     ]
+    }
+   ],
+   "sample": "Loud males now leave more than twice as many offspring, so their share rises over the generations. This would fail if no loud males were left, because then there would be nothing for selection to favor."
+  }
+ ]
+}

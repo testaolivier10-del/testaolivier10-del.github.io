@@ -1,0 +1,72 @@
+{
+ "topic": "er-translocation",
+ "hook": "The proteins in your saliva, and most of those in your blood plasma, were threaded through a membrane while they were still being made. The ribosome is stopped in the act, carried to the ER and docked on a channel.",
+ "prereq": [
+  {
+   "q": "What is a signal sequence like?",
+   "options": [
+    "A row of hydrophobic amino acids near the start",
+    "A patch of lysine and arginine",
+    "Three amino acids at the very end"
+   ],
+   "correct": 0,
+   "why": "It is the first part of the protein to appear.",
+   "review": "sorting-signals"
+  },
+  {
+   "q": "A protein survives a protease and is destroyed when a detergent is added too. Where was it?",
+   "options": [
+    "Inside a sealed membrane",
+    "In the solution outside",
+    "On the outer surface"
+   ],
+   "correct": 0,
+   "why": "The same test works with microsomes.",
+   "review": "mitochondrial-import"
+  }
+ ],
+ "figure": {
+  "figure": "er-translocation-steps",
+  "caption": "Read the signal, dock on the channel, thread, trim and add sugars."
+ },
+ "chain": [
+  {
+   "cause": "A hydrophobic signal comes out of the ribosome",
+   "effect": "SRP binds it, and translation slows"
+  },
+  {
+   "cause": "SRP finds its receptor on the ER",
+   "effect": "the ribosome is handed to the translocon"
+  },
+  {
+   "cause": "Translation goes on",
+   "effect": "the chain is threaded into the ER as it is made"
+  },
+  {
+   "cause": "Enzymes wait on the other side",
+   "effect": "the signal is cut off, and sugars are added to Asn-X-Ser/Thr"
+  }
+ ],
+ "ideas": [
+  "<b>SRP</b> reads the signal, and the <b>translocon</b> (Sec61) is the channel.",
+  "Entry happens during translation. A finished protein usually cannot enter.",
+  "<b>Signal peptidase</b> cuts inside the ER, so a shorter band means that the start got in.",
+  "Each N-linked sugar block adds about 2.5 kDa and marks the inside of the ER.",
+  "Free and bound ribosomes are the same. The new chain decides where they work."
+ ],
+ "misconception": {
+  "wrong": "There are special ribosomes that belong to the ER.",
+  "right": "All ribosomes come from one pool. A signal sequence on the growing chain brings a ribosome to the ER, and it leaves when the protein is finished."
+ },
+ "check": [
+  "cel-er-translocation-1",
+  "cel-er-translocation-2",
+  "cel-er-translocation-4",
+  "cel-er-translocation-5",
+  "cel-er-translocation-7",
+  "cel-er-translocation-8",
+  "cel-er-translocation-11",
+  "cel-er-translocation-12"
+ ],
+ "summary": "SRP binds a signal sequence as it leaves the ribosome, slows translation and docks the ribosome on the ER. The chain passes through the translocon as it is made. Inside, its signal is cut off and sugars are added, which gives you two marks to look for on a gel."
+}

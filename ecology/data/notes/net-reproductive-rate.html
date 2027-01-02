@@ -1,0 +1,61 @@
+<p>Which grows faster: a population in which each female has 4 daughters at the age of 2 months, or one in which she has 12 at the age of 6 months? The second female has three times the family. But in 6 months the first line has gone through three generations, 4 × 4 × 4 = 64. To compare them we need two numbers, how many and how soon.</p>
+
+<h2>Add births to the life table</h2>
+<p>Most tables follow females only, because males do not limit the number of births in many species. A new column, <i>m<sub>x</sub></i>, gives the mean number of <i>daughters</i> born to a female of age <i>x</i>. This is <b>age-specific fecundity</b>. (Some books write <i>b<sub>x</sub></i>.) If a bird of age 2 has 6 chicks a year and half are female, <i>m</i><sub>2</sub> is 3.</p>
+<p>A newborn female may not live to age 2. Her expected daughters at that age are the chance that she is alive times the births if she is: <i>l</i><sub>2</sub><i>m</i><sub>2</sub>. Add this over all ages:</p>
+<p>$$R_0 = \sum l_x m_x$$</p>
+<p>This is the <b>net reproductive rate</b>: the daughters a newborn female will have in her life, on average. The word "net" says that death has been taken into account.</p>
+<ul>
+<li><i>R</i><sub>0</sub> above 1: each generation is larger than the last.</li>
+<li><i>R</i><sub>0</sub> = 1: each female is just replaced.</li>
+<li><i>R</i><sub>0</sub> below 1: each generation is smaller.</li>
+</ul>
+<figure id="fig-balance" data-fig="net-reproductive-rate-balance"><figcaption>An invented mammal. Many births at age 3 count for less than you may think, because few females are left.</figcaption></figure>
+
+<h2>How soon: the generation time</h2>
+<p>The <b>generation time</b> <i>T</i> is the mean age of mothers when their daughters are born. Weigh each age by the daughters born at it:</p>
+<p>$$T = \frac{\sum x\,l_x m_x}{R_0}$$</p>
+<p>In the figure it is the point where the green bars would balance on a finger.</p>
+
+<h2>From generations to years</h2>
+<p>In one generation the population is multiplied by <i>R</i><sub>0</sub>. In exponential growth it is multiplied by e<sup><i>rT</i></sup> in the time <i>T</i>. Set the two equal and solve:</p>
+<p>$$r \approx \frac{\ln R_0}{T}$$</p>
+<div class="worked">
+<p><b>Worked problem: a marsh mouse.</b> Age is in months. <i>l<sub>x</sub></i> at ages 2, 4 and 6 is 0.50, 0.20 and 0.05. <i>m<sub>x</sub></i> is 2, 3 and 3. There are no births at other ages. Is the population growing, and how fast?</p>
+<p><b>1. Products:</b> 0.50 × 2 = 1.00, 0.20 × 3 = 0.60, 0.05 × 3 = 0.15.</p>
+<p><b>2. Sum:</b> <i>R</i><sub>0</sub> = 1.75. It is above 1, so the population grows.</p>
+<p><b>3. Generation time:</b> $T = \frac{2(1.00) + 4(0.60) + 6(0.15)}{1.75} = \frac{5.3}{1.75} = 3.03$ months.</p>
+<p><b>4. Rate:</b> $r = \frac{\ln 1.75}{3.03} = \frac{0.560}{3.03} = 0.185$ per month.</p>
+<p><b>5. In words:</b> λ = e<sup>0.185</sup> = 1.20, or growth of 20% a month.</p>
+</div>
+<p>The short formula is an estimate. It is exact when all births come at one age, and it is close when <i>R</i><sub>0</sub> is near 1. The exact <i>r</i> is the value that makes this <b>Euler-Lotka equation</b> true:</p>
+<p>$$\sum l_x m_x e^{-rx} = 1$$</p>
+<p>You solve it by trying values of <i>r</i>. The term e<sup>−<i>rx</i></sup> has a meaning: in a growing population, a daughter born late is a smaller share of a larger crowd, so she counts for less.</p>
+<div class="worked">
+<p><b>Worked problem: correct the estimate.</b> For the marsh mouse, is 0.185 too low or too high? Try <i>r</i> = 0.185 and 0.20 in the Euler-Lotka equation.</p>
+<p><b>1. With 0.185:</b> 1.00e<sup>−0.37</sup> + 0.60e<sup>−0.74</sup> + 0.15e<sup>−1.11</sup> = 0.691 + 0.286 + 0.049 = 1.026. This is above 1, so <i>r</i> must be a little larger.</p>
+<p><b>2. With 0.20:</b> 0.670 + 0.270 + 0.045 = 0.985. This is below 1, so <i>r</i> is a little smaller.</p>
+<p><b>3. Between them:</b> about 0.194 per month. The estimate was 5% too low.</p>
+</div>
+
+<h2>Read the three numbers together</h2>
+<table class="compare">
+<thead><tr><th>Symbol</th><th>Question</th><th>Unit</th><th>No growth</th></tr></thead>
+<tbody>
+<tr><th><i>R</i><sub>0</sub></th><td>How many daughters in a life?</td><td>per generation</td><td>1</td></tr>
+<tr><th><i>T</i></th><td>How old is the mean mother?</td><td>time</td><td>any value</td></tr>
+<tr><th><i>r</i></th><td>How fast per unit of time?</td><td>per time</td><td>0</td></tr>
+<tr><th>λ</th><td>What multiplier per step?</td><td>per step</td><td>1</td></tr>
+</tbody>
+</table>
+<p>In a growing population a shorter generation raises <i>r</i>, even with the same <i>R</i><sub>0</sub>. In a shrinking one it does the reverse: the losses come faster.</p>
+<p>All of this assumes that survival and births at each age stay as they are. It tells you where the population would go under the present conditions.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding <i>m<sub>x</sub></i> without <i>l<sub>x</sub></i>.</b> That is for a female who never dies early.</li>
+<li><b>Counting sons.</b> In a table for females, use daughters.</li>
+<li><b>Reading <i>R</i><sub>0</sub> as growth per year.</b> It is per generation.</li>
+<li><b>Mixing starting points.</b> If <i>l</i> is 1 at hatching, births are hatchlings, not eggs.</li>
+<li><b>Mixing this <i>R</i><sub>0</sub> with the one for diseases.</b> There the same symbol counts new infections from one case.</li>
+</ul>

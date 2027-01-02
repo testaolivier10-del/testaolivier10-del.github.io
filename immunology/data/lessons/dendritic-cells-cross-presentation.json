@@ -1,0 +1,72 @@
+{
+ "topic": "dendritic-cells-cross-presentation",
+ "hook": "A wart virus grows only in skin cells. It never infects a dendritic cell. By the rules so far, no dendritic cell could show its peptides on class I, and no cytotoxic T cell would ever be called up. Yet it happens. There must be a side door.",
+ "prereq": [
+  {
+   "q": "Which class of MHC normally shows swallowed proteins?",
+   "options": [
+    "Class II",
+    "Class I",
+    "Neither"
+   ],
+   "correct": 0,
+   "why": "Swallowed proteins are cut in endosomes and loaded on class II.",
+   "review": "class-ii-presentation"
+  },
+  {
+   "q": "What tells an innate cell that a microbe is present?",
+   "options": [
+    "Pattern recognition receptors",
+    "Its T cell receptor",
+    "CLIP in class II"
+   ],
+   "correct": 0,
+   "why": "Receptors such as TLR4 sense parts shared by many microbes.",
+   "review": "pattern-recognition-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "dendritic-cells-cross-presentation-routes",
+  "caption": "The side door: material from outside ends up on class I."
+ },
+ "chain": [
+  {
+   "cause": "An immature dendritic cell samples its tissue",
+   "effect": "it carries pieces of whatever is there"
+  },
+  {
+   "cause": "Its pattern recognition receptors sense a microbe",
+   "effect": "it matures: more MHC on the surface, more CCR7, less uptake"
+  },
+  {
+   "cause": "It follows chemokines to the lymph node",
+   "effect": "it meets thousands of naive T cells"
+  },
+  {
+   "cause": "It shows peptides on class II and, by cross-presentation, on class I",
+   "effect": "both CD4 and CD8 T cells can be called up"
+  }
+ ],
+ "ideas": [
+  "Immature: good at taking in. Mature: good at showing.",
+  "CCR7 is the ticket to the lymph node.",
+  "Cross-presentation: outside material, class I, CD8 T cells.",
+  "cDC1 cross-present best. cDC2 work mostly with class II. Plasmacytoid cells make type I interferon.",
+  "A first T cell response usually needs a dendritic cell. An infected tissue cell is a target, not a teacher."
+ ],
+ "misconception": {
+  "wrong": "A CD8 response can start only if the virus infects dendritic cells.",
+  "right": "Dendritic cells can take up remains of infected cells and put their peptides on class I. That is cross-presentation."
+ },
+ "check": [
+  "imm-dendritic-cells-cross-presentation-1",
+  "imm-dendritic-cells-cross-presentation-2",
+  "imm-dendritic-cells-cross-presentation-3",
+  "imm-dendritic-cells-cross-presentation-5",
+  "imm-dendritic-cells-cross-presentation-8",
+  "imm-dendritic-cells-cross-presentation-11",
+  "imm-dendritic-cells-cross-presentation-14",
+  "imm-dendritic-cells-cross-presentation-16"
+ ],
+ "summary": "Dendritic cells link innate and adaptive immunity. Immature ones sample the tissue. When they sense a microbe they mature, raise CCR7, travel to a lymph node and show peptides to naive T cells. They can also put swallowed material on class I, which is cross-presentation. This lets the body start CD8 responses against viruses and tumors that never enter a dendritic cell."
+}

@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "osmosis-osmolarity-s1": {
+   "kind": "quantitative",
+   "title": "Three bottles on a lab shelf",
+   "text": "Each bottle holds the solutes listed, dissolved in water. Assume that salts split completely into ions.",
+   "invented": true,
+   "table": {
+    "caption": "Three bottles on a lab shelf (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Contents"
+    ],
+    "rows": [
+     [
+      "Green",
+      "120 mM glucose and 20 mM NaCl"
+     ],
+     [
+      "White",
+      "60 mM CaCl<sub>2</sub> and 110 mM mannitol (a sugar alcohol)"
+     ],
+     [
+      "Black",
+      "150 mM NaCl and 40 mM urea"
+     ]
+    ]
+   }
+  },
+  "osmosis-osmolarity-s2": {
+   "kind": "quantitative",
+   "title": "Estimated and measured osmolality",
+   "text": "Plasma osmolality can be estimated as 2 × [Na<sup>+</sup>] + [glucose] + [urea], all in mmol/L. The lab also measures it directly. Three invented patients arrive at a clinic.",
+   "invented": true,
+   "table": {
+    "caption": "Estimated and measured osmolality (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Na<sup>+</sup> (mmol/L)",
+     "Glucose (mmol/L)",
+     "Urea (mmol/L)",
+     "Measured (mOsm/kg)"
+    ],
+    "rows": [
+     [
+      "Ramon",
+      "140",
+      "5",
+      "5",
+      "291"
+     ],
+     [
+      "Sunniva",
+      "128",
+      "38",
+      "8",
+      "303"
+     ],
+     [
+      "Odell",
+      "139",
+      "5",
+      "6",
+      "336"
+     ]
+    ]
+   }
+  },
+  "osmosis-osmolarity-s3": {
+   "kind": "quantitative",
+   "title": "Three solutes, one membrane",
+   "text": "A membrane separates two chambers at 37 °C. One solute at a time is added to the right side to make it 10 mOsm/L higher than the left. Each mOsm/L of a solute that cannot cross is worth 19.3 mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "How well the membrane holds back each solute (invented data for practice)",
+    "cols": [
+     "Solute",
+     "Reflection coefficient"
+    ],
+    "rows": [
+     [
+      "Raffinose, a sugar",
+      "1.0"
+     ],
+     [
+      "Glycerol",
+      "0.30"
+     ],
+     [
+      "Urea",
+      "0.05"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-osmosis-osmolarity-1",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the osmolarity of the white bottle. Then give the number, in mOsm/L.",
+   "stimulus": "osmosis-osmolarity-s1",
+   "why": {
+    "correct": "CaCl<sub>2</sub> gives one Ca<sup>2+</sup> and two Cl<sup>−</sup>, so 3 particles: 180. Mannitol does not split: 110. Total 290 mOsm/L."
+   },
+   "setup": {
+    "answer": "60*3 + 110*1",
+    "mistakes": [
+     {
+      "expr": "60 + 110",
+      "why": "That adds millimoles. Count particles: each CaCl₂ gives three."
+     },
+     {
+      "expr": "60*2 + 110",
+      "why": "CaCl₂ gives one calcium and two chlorides, three in all."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "osmolarity",
+      "args": [
+       [
+        [
+         60,
+         3
+        ],
+        [
+         110,
+         1
+        ]
+       ]
+      ]
+     },
+     "prob": false,
+     "unit": "mOsm/L",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-2",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the osmolarity of the green bottle, in mOsm/L?",
+   "stimulus": "osmosis-osmolarity-s1",
+   "why": {
+    "correct": "Glucose: 120 × 1 = 120. NaCl: 20 × 2 = 40. Total 160 mOsm/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "osmolarity",
+     "args": [
+      [
+       [
+        120,
+        1
+       ],
+       [
+        20,
+        2
+       ]
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/L",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "NaCl splits into two ions, so 20 mM gives 40 mOsm/L."
+     },
+     {
+      "value": 280,
+      "why": "Only the salt splits. Glucose stays whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-3",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The black and green solutions are put on either side of a membrane that lets only water through. Which way does water move on balance?",
+   "stimulus": "osmosis-osmolarity-s1",
+   "options": [
+    "From black to green, because black has more water to give",
+    "From black to green, because urea pushes water ahead of it",
+    "Neither way, because water is at 100% on both sides",
+    "From green to black, because black has more particles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water moves toward the side with the higher osmolarity.",
+    "options": [
+     "Black has more solute, so its water is less concentrated.",
+     "Urea cannot cross this membrane, and solutes do not push water out.",
+     "Dissolved particles lower the concentration of water.",
+     "Right: 340 against 160 mOsm/L."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-4",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You add pure water to 200 mL of the black solution until it reaches 170 mOsm/L. What is the final volume, in mL?",
+   "stimulus": "osmosis-osmolarity-s1",
+   "why": {
+    "correct": "The particles stay the same. 340 × 200 = 170 × V, so V = 400 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "osmolarity",
+         "args": [
+          [
+           [
+            150,
+            2
+           ],
+           [
+            40,
+            1
+           ]
+          ]
+         ]
+        },
+        200
+       ]
+      },
+      170
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is the water you add, or the volume at the start. The question asks for the final volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-5",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate Sunniva's plasma osmolality, in mOsm/kg.",
+   "stimulus": "osmosis-osmolarity-s2",
+   "why": {
+    "correct": "2 × 128 + 38 + 8 = 256 + 46 = 302. That agrees with the measured 303."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        128
+       ]
+      },
+      38,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/kg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 174,
+      "why": "Double the sodium. Each Na⁺ comes with a negative ion that also counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-6",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is sodium doubled in the estimate?",
+   "stimulus": "osmosis-osmolarity-s2",
+   "options": [
+    "To count the negative ions that go with it",
+    "To count the sodium that is inside the cells",
+    "Because each sodium ion has two charges",
+    "Because sodium attracts twice as much water as glucose does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plasma is neutral, so counting the main positive ion twice covers most of the salts.",
+    "options": [
+     "Right: each Na<sup>+</sup> is matched by a negative charge, mostly Cl<sup>−</sup> and bicarbonate.",
+     "The estimate is for plasma, and cell sodium is not in it.",
+     "Na<sup>+</sup> has one charge. Osmoles count particles, not charge.",
+     "Each particle counts about the same, whatever its kind."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-7",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best reading of Odell's results?",
+   "stimulus": "osmosis-osmolarity-s2",
+   "options": [
+    "His sodium is too high, and it draws water out of his cells",
+    "His sample was diluted with water before it was measured",
+    "His plasma holds some other small solute, such as alcohol",
+    "His plasma holds a lot of extra protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gap between measured and estimated is normally about 10 or less. Many small molecules must be there to add 47.",
+    "options": [
+     "139 mmol/L is in the usual range.",
+     "Dilution would lower the measured value.",
+     "Right: the estimate is 289, which leaves 47 mOsm/kg unexplained.",
+     "Protein is heavy, but it adds few particles, about 1 mOsm/kg."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-8",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the effective osmotic pressure from the glycerol, in mmHg?",
+   "stimulus": "osmosis-osmolarity-s3",
+   "why": {
+    "correct": "σ × difference × 19.3 = 0.30 × 10 × 19.3 = 58 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      10,
+      19.3
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "askUnit": false,
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 193,
+      "why": "That is for a solute that cannot cross at all. Multiply by the reflection coefficient."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.7,
+        10,
+        19.3
+       ]
+      },
+      "why": "0.30 is the share that is held back, so use it as it is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-9",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "With which solute does water start to move fastest to the right?",
+   "stimulus": "osmosis-osmolarity-s3",
+   "options": [
+    "Urea, because it crosses and takes water along with it",
+    "Raffinose, because the membrane holds nearly all of it back",
+    "Glycerol, because it is held back in part and lets water through in part",
+    "No solute wins, because the osmolarities are the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Only a solute that stays on its side can hold water there.",
+    "options": [
+     "A solute that crosses easily holds little pull on water.",
+     "Right: with a coefficient of 1.0 it exerts its full osmotic pressure.",
+     "Its pull is 30% of the pull of raffinose.",
+     "Equal osmolarity does not mean equal pull. The membrane matters."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-10",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A leak develops that lets raffinose cross slowly. What happens over the next day?",
+   "stimulus": "osmosis-osmolarity-s3",
+   "options": [
+    "The osmotic pull grows, since raffinose now moves",
+    "The pull stays the same, since no raffinose was lost",
+    "Water keeps moving right until the left side is dry",
+    "The osmotic pull fades as raffinose evens out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An osmotic difference lasts only as long as the solute difference does.",
+    "options": [
+     "As raffinose spreads out, the difference shrinks.",
+     "The total is the same, but it is no longer all on one side.",
+     "The pull fades long before that.",
+     "Right: water moved by osmosis then drifts back."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-11",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do osmoles count?",
+   "options": [
+    "Grams of dissolved solute",
+    "Moles of electric charge",
+    "Moles of dissolved particles",
+    "Moles of water that move"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One mole of glucose is 1 osmole. One mole of NaCl is about 2.",
+    "options": [
+     "Mass does not matter here. Large and small particles count alike.",
+     "That is what equivalents count.",
+     "Right: whole molecules or separate ions, each counts as one.",
+     "The count is of the solute, not of the water."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-12",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab in the United States reports Na<sup>+</sup> 136 mmol/L, glucose 180 mg/dL and urea nitrogen (BUN) 14 mg/dL. Use 2 × Na<sup>+</sup> + glucose/18 + BUN/2.8. What is the estimate, in mOsm/kg?",
+   "why": {
+    "correct": "272 + 10 + 5 = 287 mOsm/kg. Dividing by 18 and 2.8 turns mg/dL into mmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        136
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        180,
+        18
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        14,
+        2.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/kg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 466,
+      "why": "Divide glucose by 18 and BUN by 2.8 first. In mg/dL they are not particles."
+     },
+     {
+      "value": 151,
+      "why": "Double the sodium, to count the negative ions that go with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-13",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of NaCl (58.4 g/mol) make 1 L of a solution with 290 mOsm/L? Assume that it splits completely.",
+   "why": {
+    "correct": "290 mOsm needs 290 ÷ 2 = 145 mmol of NaCl. 0.145 mol × 58.4 g/mol = 8.5 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        290,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        58.4,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        290,
+        0.0584
+       ]
+      },
+      "why": "Each NaCl gives two particles, so only half as many moles are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-14",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these solutions have an osmolarity close to 300 mOsm/L? Assume that salts split completely. Select all that apply.",
+   "options": [
+    "150 mM NaCl",
+    "150 mM glucose",
+    "300 mM KCl",
+    "100 mM MgCl<sub>2</sub>"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Multiply the concentration by the number of particles from each unit.",
+    "options": [
+     "Right: 150 × 2 = 300.",
+     "150 × 1 = 150.",
+     "300 × 2 = 600.",
+     "Right: 100 × 3 = 300."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-15",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about osmosis are right? Select all that apply.",
+   "options": [
+    "Water is pumped across with ATP",
+    "Pressure on the solution can stop it",
+    "It needs a solute that crosses easily",
+    "It ends when the water has gone from one side"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Cells move solutes with energy, and water follows.",
+    "options": [
+     "No water pump is known. Water moves passively.",
+     "Right: the pressure that just stops it is the osmotic pressure.",
+     "It needs a solute that is held back.",
+     "It ends when the osmotic pull is balanced."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-16",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Plasma holds about 70 g/L of protein and only about 9 g/L of dissolved salts. Why do salts supply nearly all of its osmolarity?",
+   "options": [
+    "Protein is not truly dissolved, so it does not count",
+    "Salt ions are light, so there are far more of them",
+    "Salt ions carry charge, and charge draws water",
+    "Protein stays in the blood, so it has no effect on water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Osmoles count particles and not grams. A protein weighs over a thousand times as much as a sodium ion.",
+    "options": [
+     "It is dissolved, and each molecule counts as one particle.",
+     "Right: about 1 mmol/L of protein against roughly 280 mmol/L of small ions.",
+     "Osmolarity counts particles, with or without a charge.",
+     "It has a real effect at capillary walls, but it is a small number of particles."
+    ]
+   }
+  },
+  {
+   "id": "hph-osmosis-osmolarity-17",
+   "unit": "membrane-transport",
+   "topic": "osmosis-osmolarity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about two solutions that a water-only membrane separates.",
+   "why": {
+    "correct": "Water runs down its own gradient, which points toward more solute."
+   },
+   "specific": {
+    "frame": "The side with the higher osmolarity has ___ dissolved particles and a ___ concentration of water. Water moves ___ that side.",
+    "slots": {
+     "a": {
+      "label": "Particles",
+      "options": [
+       "more",
+       "fewer",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A higher osmolarity means more particles in each liter.",
+       "2": "Osmolarity counts particles. Their size does not matter."
+      }
+     },
+     "b": {
+      "label": "Water",
+      "options": [
+       "lower",
+       "higher",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Particles take the place of water, so there is less of it.",
+       "2": "There is still far more water than solute."
+      }
+     },
+     "c": {
+      "label": "Movement",
+      "options": [
+       "toward",
+       "away from"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water moves down its own gradient, to where it is less concentrated."
+      }
+     }
+    },
+    "model": "The side with the higher osmolarity has more dissolved particles and a lower concentration of water. Water moves toward that side."
+   }
+  }
+ ]
+}

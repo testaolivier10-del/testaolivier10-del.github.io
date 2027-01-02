@@ -1,0 +1,222 @@
+{
+ "id": "frq-limits-curling-stone",
+ "type": "problem",
+ "points": 10,
+ "title": "A stone slides on ice",
+ "units": [
+  "limits"
+ ],
+ "topics": [
+  "tangent-velocity-problems",
+  "algebraic-limits",
+  "limits-at-infinity",
+  "epsilon-delta"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Position of a stone",
+  "invented": true,
+  "text": "A stone slides on ice and slows down. In a model, its distance from the start after $t$ seconds is $s(t) = \\frac{18t}{t + 2}$ meters.",
+  "table": {
+   "caption": "Position of the stone (invented data for practice)",
+   "cols": [
+    "$t$ (s)",
+    "0",
+    "1",
+    "4",
+    "7"
+   ],
+   "rows": [
+    [
+     "$s$ (m)",
+     "0",
+     "6",
+     "12",
+     "14"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the average velocity from $t = 1$ to $t = 4$, with its unit.",
+   "rubric": [
+    {
+     "point": "Uses the change in position over the change in time: $\\frac{12 - 6}{4 - 1}$.",
+     "accept": [
+      "correct setup"
+     ]
+    },
+    {
+     "point": "2 m/s.",
+     "accept": [
+      "2 meters per second"
+     ]
+    }
+   ],
+   "sample": "$\\frac{12 - 6}{4 - 1} = \\frac{6}{3} = 2$ m/s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         12,
+         6
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 3,
+       "why": "That is $\\frac{12}{4}$, the average since the start. Use the change from $t = 1$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that for $t \\ne 1$ the average velocity between 1 and $t$ is $\\frac{12}{t + 2}$.",
+   "rubric": [
+    {
+     "point": "Joins the top into one fraction: $\\frac{18t}{t + 2} - 6 = \\frac{12t - 12}{t + 2}$.",
+     "accept": [
+      "an equal step"
+     ]
+    },
+    {
+     "point": "Cancels $t - 1$ to reach $\\frac{12}{t + 2}$.",
+     "accept": [
+      "shows the factor $12(t - 1)$"
+     ]
+    }
+   ],
+   "sample": "$\\frac{18t}{t + 2} - 6 = \\frac{18t - 6t - 12}{t + 2} = \\frac{12(t - 1)}{t + 2}$. Dividing by $t - 1$ leaves $\\frac{12}{t + 2}$ for $t \\ne 1$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the instantaneous velocity at $t = 1$. Say why you may not put $t = 1$ into the average velocity before simplifying.",
+   "rubric": [
+    {
+     "point": "$\\lim_{t \\to 1} \\frac{12}{t + 2} = 4$ m/s.",
+     "accept": [
+      "4 m/s from a limit"
+     ]
+    },
+    {
+     "point": "Before simplifying, $t = 1$ gives $\\frac{0}{0}$, which has no value.",
+     "accept": [
+      "no time passes, so the quotient is undefined"
+     ]
+    }
+   ],
+   "sample": "$\\lim_{t \\to 1} \\frac{12}{t + 2} = \\frac{12}{3} = 4$ m/s. In the first form $t = 1$ gives $\\frac{0}{0}$. The limit uses the times near 1, where canceling is allowed.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       12,
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 6,
+       "why": "That is $s(1)$ in meters, or the average over the first second."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find $\\lim_{t \\to \\infty} s(t)$ and say what it means for the stone.",
+   "rubric": [
+    {
+     "point": "The limit is 18.",
+     "accept": [
+      "18 m"
+     ]
+    },
+    {
+     "point": "In the model the stone comes as close to 18 m as you like and does not pass it.",
+     "accept": [
+      "the distance levels off at 18 m"
+     ]
+    }
+   ],
+   "sample": "Dividing by $t$: $\\frac{18}{1 + 2/t} \\to 18$. In the model the stone gets closer and closer to a point 18 m from the start and does not reach it."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "After which time does the stone stay within 0.5 m of that distance?",
+   "rubric": [
+    {
+     "point": "Sets up $18 - \\frac{18t}{t + 2} = \\frac{36}{t + 2} < 0.5$.",
+     "accept": [
+      "an equal inequality"
+     ]
+    },
+    {
+     "point": "$t > 70$ seconds.",
+     "accept": [
+      "after 70 s"
+     ]
+    }
+   ],
+   "sample": "The gap is $18 - \\frac{18t}{t + 2} = \\frac{36}{t + 2}$. It is less than 0.5 when $t + 2 > 72$, so for $t > 70$ seconds.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         36,
+         0.5
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 72,
+       "why": "That is $t + 2$. Subtract 2."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

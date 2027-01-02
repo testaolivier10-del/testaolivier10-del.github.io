@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "permutation-tests-s1": {
+   "kind": "quantitative",
+   "title": "Beans under two lamps",
+   "text": "Eight bean seedlings are assigned at random, four to a red lamp and four to a blue lamp, each in its own box. Heights after three weeks: red 22, 25, 29 and 34 cm, blue 15, 18, 20 and 27 cm. The difference between the means, red minus blue, is 7.5 cm. The table sorts the differences from all possible ways to deal the eight heights into two groups of four.",
+   "invented": true,
+   "table": {
+    "caption": "All ways to deal eight heights into two groups (invented data for practice)",
+    "cols": [
+     "Difference between the means after dealing",
+     "Number of ways"
+    ],
+    "rows": [
+     [
+      "−7.5 cm or less",
+      "4"
+     ],
+     [
+      "Between −7.5 and 7.5 cm",
+      "62"
+     ],
+     [
+      "7.5 cm or more",
+      "4"
+     ]
+    ]
+   }
+  },
+  "permutation-tests-s2": {
+   "kind": "quantitative",
+   "title": "Ten thousand shuffles",
+   "text": "Forty people are assigned at random to two cough syrups. The hours of sleep are skewed, so the team compares <i>medians</i>. The observed difference is 1.3 hours. A computer shuffles the labels 10,000 times and finds the difference between the medians each time.",
+   "invented": true,
+   "table": {
+    "caption": "Differences between medians after shuffling (invented data for practice)",
+    "cols": [
+     "Result of the shuffles",
+     "Count"
+    ],
+    "rows": [
+     [
+      "1.3 hours or more",
+      "96"
+     ],
+     [
+      "−1.3 hours or less",
+      "88"
+     ],
+     [
+      "In between",
+      "9,816"
+     ]
+    ]
+   }
+  },
+  "permutation-tests-s3": {
+   "kind": "quantitative",
+   "title": "What should be shuffled?",
+   "text": "In each of these studies someone wants to run a permutation test.",
+   "invented": true,
+   "table": {
+    "caption": "Three designs (invented data for practice)",
+    "cols": [
+     "Study",
+     "Design"
+    ],
+    "rows": [
+     [
+      "1",
+      "24 mice, each in its own cage, assigned at random to two diets"
+     ],
+     [
+      "2",
+      "8 people, each measured with coffee and without it"
+     ],
+     [
+      "3",
+      "6 tanks with 10 fish each; 3 tanks get warm water, 3 get cool water"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-permutation-tests-1",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ways are there to choose which four of the eight seedlings get the red label?",
+   "stimulus": "permutation-tests-s1",
+   "why": {
+    "correct": "$\\frac{8 \\times 7 \\times 6 \\times 5}{4 \\times 3 \\times 2 \\times 1} = 70$, which is also 4 + 62 + 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        4
+       ]
+      },
+      "why": "Count the choices of four out of eight. That is not a product of the two numbers."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        8
+       ]
+      },
+      "why": "That would let the group sizes vary. Here each lamp has four seedlings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-2",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the two-sided p-value of the permutation test?",
+   "stimulus": "permutation-tests-s1",
+   "why": {
+    "correct": "Differences of 7.5 cm or more in either direction: $4 + 4 = 8$ ways out of 70. $p = \\frac{8}{70} = 0.114$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      70
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        70
+       ]
+      },
+      "why": "That is one tail. A two-sided test also counts −7.5 cm or less."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        62
+       ]
+      },
+      "why": "Divide by all 70 ways."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-3",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best conclusion at α = 0.05?",
+   "stimulus": "permutation-tests-s1",
+   "options": [
+    "The lamps make no difference to the height of beans",
+    "Luck remains a fair explanation for a gap of this size",
+    "Red light makes beans grow 7.5 cm taller, since it was assigned at random",
+    "The test is not valid, since it used the same eight heights over and over"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the lamp did nothing, each seedling would have had the same height under either lamp. Then all 70 deals are equally likely.",
+    "options": [
+     "The test did not find clear evidence. It did not show that there is no effect.",
+     "Right: 11% of random deals give a gap at least this large.",
+     "Random assignment is good, but the evidence is too weak.",
+     "That is how a permutation test works."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-4",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the smallest two-sided p-value that this test can give with four seedlings per lamp?",
+   "stimulus": "permutation-tests-s1",
+   "why": {
+    "correct": "The most extreme deal has the four tallest under one lamp. Its mirror image is just as extreme: $\\frac{2}{70} = 0.029$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      70
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        70
+       ]
+      },
+      "why": "That is one tail. The mirror image counts too in a two-sided test."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-5",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the two-sided simulated p-value?",
+   "stimulus": "permutation-tests-s2",
+   "why": {
+    "correct": "$\\frac{96 + 88}{10000} = 0.0184$. Some programs add 1 to the top and the bottom, to count the real deal too: 0.0185."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        96,
+        88
+       ]
+      },
+      10000
+     ]
+    },
+    "prob": true,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        10000
+       ]
+      },
+      "why": "Count both tails: 96 and 88."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-6",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second run of the same program gives p = 0.0191. What does that show?",
+   "stimulus": "permutation-tests-s2",
+   "options": [
+    "That one of the two runs has an error",
+    "That the data were changed between the two runs",
+    "That each run picks its shuffles at random",
+    "That a permutation test is not suited to skewed data"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With 20 against 20 there are more than 100 billion deals. Nobody lists them all.",
+    "options": [
+     "Small differences are expected.",
+     "The data are the same. Just the random shuffles differ.",
+     "Right: more shuffles would bring the runs closer together.",
+     "It works well for skewed data."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-7",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a permutation test handy for comparing medians?",
+   "stimulus": "permutation-tests-s2",
+   "options": [
+    "It needs no formula for the standard error of a median",
+    "The median has a normal distribution in small samples",
+    "The test makes the two medians equal before it starts",
+    "A test of medians needs no random assignment of the people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You may choose any statistic that fits the question, as long as you choose it before you look at the results.",
+    "options": [
+     "Right: you shuffle and look. Any statistic will do.",
+     "It often does not, and the test does not need it.",
+     "It takes the labels as meaningless. It does not change the values.",
+     "To name a cause, you need it as much as ever."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-8",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about this test are right? Select all that apply.",
+   "stimulus": "permutation-tests-s2",
+   "options": [
+    "The shuffled differences show what luck alone would do",
+    "The p-value is the chance that the syrups are equal",
+    "Shuffling keeps the 40 values and changes just the labels",
+    "With 100,000 shuffles, the p-value would be ten times smaller"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "More shuffles make p steadier. They do not add evidence.",
+    "options": [
+     "Right: that is the permutation distribution.",
+     "It is a chance for data if they are equal.",
+     "Right: each value is used once in each shuffle.",
+     "The count in the tails grows along with the number of shuffles."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-9",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How should the values be shuffled in study 2?",
+   "stimulus": "permutation-tests-s3",
+   "options": [
+    "Deal the 16 values at random into two new groups of 8 values each",
+    "Shuffle the order of the people",
+    "Shuffle the 8 values with coffee and leave the others",
+    "For each person, swap the two values or not, by coin toss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If coffee did nothing, the two values of a person could just as well have come the other way around.",
+    "options": [
+     "That ignores that each person has two values.",
+     "That does not change any difference.",
+     "That breaks up the pairs.",
+     "Right: that is the same as flipping the sign of each difference."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-10",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many different patterns of swaps are there for the 8 people in study 2?",
+   "stimulus": "permutation-tests-s3",
+   "why": {
+    "correct": "Each of the 8 differences can keep or change its sign: $2^8 = 256$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Each person doubles the number of patterns. Multiply 2 by itself 8 times."
+     },
+     {
+      "from": {
+       "fn": "choose",
+       "args": [
+        16,
+        8
+       ]
+      },
+      "why": "That deals 16 values into two groups and ignores the pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-11",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In study 3, whole tanks are shuffled. How many ways are there to choose which 3 of the 6 tanks are \"warm\"?",
+   "stimulus": "permutation-tests-s3",
+   "why": {
+    "correct": "$\\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$. The smallest two-sided p-value is $\\frac{2}{20} = 0.10$, so three tanks per group can never give a result below 0.05."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "choose",
+       "args": [
+        60,
+        30
+       ]
+      },
+      "why": "Water was assigned to tanks, not to single fish. Shuffle the tanks."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        3
+       ]
+      },
+      "why": "Order does not matter, and no tank is picked twice: 6 × 5 × 4 divided by 3 × 2 × 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-12",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What goes wrong if someone shuffles the 60 fish of study 3 one by one?",
+   "stimulus": "permutation-tests-s3",
+   "options": [
+    "The shuffles take too long for a computer",
+    "Luck looks smaller than it is",
+    "The mean of each fish changes",
+    "The test turns into a paired test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shuffle what chance assigned. This is the independence rule in another form.",
+    "options": [
+     "10,000 shuffles take a moment.",
+     "Right: tank effects break up, and the p-value comes out much too small.",
+     "Each fish keeps its value.",
+     "No pairs are formed."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-13",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the null hypothesis of a permutation test say?",
+   "options": [
+    "The data come from a normal distribution",
+    "The two sample means are exactly equal to each other",
+    "The labels have nothing to do with the values",
+    "Half of the labels are wrong"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why it is fair to shuffle them.",
+    "options": [
+     "No shape is assumed.",
+     "They almost never are. The hypothesis is about how the labels relate to the values.",
+     "Right: so any deal of the labels is as likely as the real one.",
+     "The labels are correct. The question is whether they matter."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-14",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a permutation test into words.",
+   "why": {
+    "correct": "The definition of a p-value, turned into a recipe."
+   },
+   "specific": {
+    "frame": "First compute ___. Then ___ and compute the same statistic again, many times. The p-value is ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "the statistic for the real groups",
+       "a critical value from a table"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No table is needed."
+      }
+     },
+     "b": {
+      "label": "Repeat",
+      "options": [
+       "shuffle the group labels",
+       "draw new values from a normal curve",
+       "leave out one value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The test uses just the values that you have.",
+       "2": "That is not a shuffle, and the group sizes would change."
+      }
+     },
+     "c": {
+      "label": "End",
+      "options": [
+       "the share of shuffles at least as extreme as the real result",
+       "the mean of all the shuffled results"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That mean is close to 0. It does not measure how extreme the real result is."
+      }
+     }
+    },
+    "model": "First compute the statistic for the real groups. Then shuffle the group labels and compute the same statistic again, many times. The p-value is the share of shuffles at least as extreme as the real result."
+   }
+  },
+  {
+   "id": "bst-permutation-tests-15",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a permutation test <i>not</i> repair? Select all that apply.",
+   "options": [
+    "A skewed shape in both groups",
+    "A sample of volunteers who differ from the population",
+    "A lack of a formula for the chosen statistic",
+    "Groups that are too small for the central limit theorem"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The method changes how p is found. It does not change who was studied, or how.",
+    "options": [
+     "No shape is assumed, so this is no problem.",
+     "Right: shuffling cannot tell you about people who were not studied.",
+     "That is just where the test helps.",
+     "The test does not use that theorem."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-16",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A permutation test on the <i>ranks</i> of two groups, with the rank sum as the statistic, is an old friend. Which one?",
+   "options": [
+    "The Mann-Whitney U test",
+    "The paired t-test",
+    "The chi-square test for a variance",
+    "The two-sample z-test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The signed-rank test is one as well: it flips the signs of ranks.",
+    "options": [
+     "Right: its exact p-value counts the deals of the ranks.",
+     "That one uses differences within pairs.",
+     "That one is about one spread.",
+     "That one uses a known σ and the normal curve."
+    ]
+   }
+  },
+  {
+   "id": "bst-permutation-tests-17",
+   "unit": "assumptions-nonparametric",
+   "topic": "permutation-tests",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "A program shuffles the labels of two groups of frogs 5,000 times. In 35 shuffles the difference is at least as far from 0 as the real one, in either direction. What is the two-sided p-value?",
+   "why": {
+    "correct": "$\\frac{35}{5000} = 0.007$. The count covers both directions already, so do not double it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      35,
+      5000
+     ]
+    },
+    "prob": true,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        5000
+       ]
+      },
+      "why": "The 35 shuffles include both directions. Doubling counts them twice."
+     }
+    ]
+   }
+  }
+ ]
+}

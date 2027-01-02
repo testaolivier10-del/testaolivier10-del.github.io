@@ -1,0 +1,57 @@
+<p>A fish spits water at a beetle 70 cm above the pond. If it aimed straight at the beetle, the jet would pass below. Water in flight falls like anything else. To hit, the fish needs the right angle and the right speed. You can work out both with two short lists.</p>
+
+<h2>Split the launch velocity</h2>
+<p>The <b>launch angle</b> θ is measured from the horizontal. The starting velocity has two components:</p>
+<p>$$v_{0x} = v_0\cos\theta \qquad v_{0y} = v_0\sin\theta$$</p>
+<p>After that, everything is as for a level launch, with one change: the vertical motion now starts with an upward velocity. With up as positive,</p>
+<p>$$\Delta x = v_{0x}t \qquad v_y = v_{0y} - gt \qquad \Delta y = v_{0y}t - \frac{1}{2}gt^2 \qquad v_y^2 = v_{0y}^2 - 2g\,\Delta y$$</p>
+<figure id="fig-velocity" data-fig="projectile-angle-velocity"><figcaption>Dashed arrows are components, solid arrows the velocity. The horizontal part never changes.</figcaption></figure>
+
+<h2>Height, time, distance</h2>
+<table class="compare">
+<thead><tr><th>You want</th><th>Ask</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>Greatest height</th><td>When is $v_y = 0$?</td><td>$\frac{v_{0y}^2}{2g}$</td></tr>
+<tr><th>Time to the top</th><td>When is $v_y = 0$?</td><td>$\frac{v_{0y}}{g}$</td></tr>
+<tr><th>Time of flight, level ground</th><td>When is $\Delta y = 0$ again?</td><td>$\frac{2v_{0y}}{g}$</td></tr>
+<tr><th>Horizontal range, level ground</th><td>How far in that time?</td><td>$\frac{2v_{0x}v_{0y}}{g} = \frac{v_0^2\sin 2\theta}{g}$</td></tr>
+</tbody>
+</table>
+<p>The <b>time of flight</b> is the time in the air. The <b>horizontal range</b> is the distance covered by the time the projectile is back at its launch height.</p>
+<div class="worked">
+<p><b>Worked problem: over level ground.</b> A grasshopper takes off at 2.8 m/s, 50° above the horizontal, and lands at the same level. Find the time of flight, the greatest height and the range. Ignore the air.</p>
+<p><b>1. Components:</b> $v_{0x} = (2.8\ \text{m/s})\cos 50^\circ = 1.80\ \text{m/s}$ and $v_{0y} = (2.8\ \text{m/s})\sin 50^\circ = 2.14\ \text{m/s}$.</p>
+<p><b>2. Time of flight:</b> $t = \frac{2(2.14\ \text{m/s})}{9.80\ \text{m/s}^2} = 0.438\ \text{s}$.</p>
+<p><b>3. Height:</b> $\frac{(2.14\ \text{m/s})^2}{2(9.80\ \text{m/s}^2)} = 0.23\ \text{m}$.</p>
+<p><b>4. Range:</b> $(1.80\ \text{m/s})(0.438\ \text{s}) = 0.79\ \text{m}$.</p>
+<p><b>5. Check with the formula:</b> $\frac{(2.8\ \text{m/s})^2\sin 100^\circ}{9.80\ \text{m/s}^2} = 0.79\ \text{m}$. Good.</p>
+</div>
+
+<h2>Which angle goes farthest?</h2>
+<p>A steep launch stays up long but moves sideways slowly. A flat launch is fast sideways but soon back on the ground. In between lies the best compromise: 45°, where sin 2θ has its largest value, 1.</p>
+<figure id="fig-angles" data-fig="projectile-angle-three-launches"><figcaption>Launches at 20 m/s, drawn to scale. 30° and 60° land in the same spot.</figcaption></figure>
+<p>Two angles that add up to 90° give the same range, because sin 2θ is the same for both. The range also goes as the square of the speed. That is why a little more speed helps more than a perfect angle.</p>
+<p>All this assumes level ground and no air. With air, a golf ball or a thrown javelin goes farthest at some other angle.</p>
+
+<h2>Landing at another height</h2>
+<p>If the projectile lands higher or lower than it started, do not use the range formula. Go back to the two lists. Find <i>v<sub>y</sub></i> at landing first, then the time.</p>
+<div class="worked">
+<p><b>Worked problem: a package over a gap.</b> A machine tosses a package at 6.0 m/s, 35° above the horizontal. It lands on a belt 1.4 m lower. How far away must the belt be? Ignore the air.</p>
+<p><b>1. Components:</b> $v_{0x} = 4.91\ \text{m/s}$ and $v_{0y} = 3.44\ \text{m/s}$.</p>
+<p><b>2. Vertical velocity at landing,</b> with $\Delta y = -1.4\ \text{m}$: $v_y^2 = (3.44\ \text{m/s})^2 + 2(9.80\ \text{m/s}^2)(1.4\ \text{m}) = 39.3\ \text{m}^2/\text{s}^2$. The package is falling, so $v_y = -6.27\ \text{m/s}$.</p>
+<p><b>3. Time:</b> $t = \frac{v_{0y} - v_y}{g} = \frac{3.44\ \text{m/s} + 6.27\ \text{m/s}}{9.80\ \text{m/s}^2} = 0.991\ \text{s}$.</p>
+<p><b>4. Distance:</b> $(4.91\ \text{m/s})(0.991\ \text{s}) = 4.9\ \text{m}$.</p>
+<p>The range formula would have given 3.5 m, the place where the package is level with the machine again.</p>
+</div>
+
+<h2>How high at a given distance?</h2>
+<p>To find out whether a ball clears a fence, start from the horizontal list. Divide the distance to the fence by <i>v</i><sub>0<i>x</i></sub> to get the time. Put that time into the vertical list to get the height.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the full speed <i>v</i><sub>0</sub> in either list.</b> Each direction gets its own component.</li>
+<li><b>Setting the speed at the top to zero.</b> Just <i>v<sub>y</sub></i> is zero.</li>
+<li><b>Using the range formula for a throw off a roof.</b></li>
+<li><b>Writing 2 sin θ for sin 2θ.</b> Double the angle, then take the sine.</li>
+<li><b>Dropping the sign of a landing below the start.</b> Δ<i>y</i> is negative.</li>
+</ul>

@@ -1,0 +1,64 @@
+<p>When the whooping crane was listed as endangered in 1967, about 50 of these birds were left. In the winter of 2025 to 2026, the US Fish and Wildlife Service estimated about 540 along the Texas coast. No single year looked dramatic. The flock grew by about 4% a year, and it kept doing so for more than half a century.</p>
+
+<h2>Growth in steps</h2>
+<p>Cranes nest once a year. So do most birds, many insects and most wildflowers of cold places. Between two breeding seasons there are only deaths. If you counted every day, you would see a jump each spring and a slow fall after it. If you count once a year on the same date, you see neat steps.</p>
+<figure id="fig-steps" data-fig="geometric-growth-census-steps"><figcaption>An invented population. The pale line is the number alive on each day. The dots are the yearly counts.</figcaption></figure>
+<p>The number that takes one count to the next is the <b>finite rate of increase</b>, written λ and read "lambda":</p>
+<p>$$\lambda = \frac{N_{t+1}}{N_t}$$</p>
+<p>Here <i>N</i><sub><i>t</i></sub> is the number of individuals in year <i>t</i>, and <i>N</i><sub><i>t</i>+1</sub> is the number a year later. λ has no unit of its own, but it belongs to a time step. A λ of 1.2 per year and a λ of 1.2 per month are very different things. "Finite" only means that it covers a whole step.</p>
+<ul>
+<li>λ = 1.2: the population grows by 20% a year.</li>
+<li>λ = 1: births and deaths balance.</li>
+<li>λ = 0.8: the population loses 20% a year.</li>
+</ul>
+<p>To turn λ into a percent change, take 100(λ − 1).</p>
+
+<h2>Looking ahead</h2>
+<p>If λ stays the same, each year multiplies by λ again. After <i>t</i> years, a population that started with <i>N</i><sub>0</sub> has</p>
+<p>$$N_t = N_0 \lambda^t$$</p>
+<p>This is <b>geometric growth</b>. The gain is a fixed <i>share</i> of the population, so the number of new individuals rises every year.</p>
+<figure id="fig-three" data-fig="geometric-growth-three-lambdas"><figcaption>The same start with three values of λ. A decline by a fixed share slows down as it goes, because there are fewer left to lose.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the average λ of the cranes.</b> The flock went from about 50 in 1967 to about 540 in the winter that began in 2025. What steady λ would do that?</p>
+<p><b>1. Count the steps:</b> 2025 − 1967 = 58 years.</p>
+<p><b>2. Find the total factor:</b> 540/50 = 10.8.</p>
+<p><b>3. Undo the power:</b> $\lambda = 10.8^{1/58} = 1.042$.</p>
+<p><b>4. Say it in words:</b> growth of about 4.2% a year. The Service gives 4.24% as the average since 1938, so the two agree.</p>
+<p>The real yearly values jump around this average. Some winters the flock shrank.</p>
+</div>
+
+<h2>Where λ comes from</h2>
+<p>λ is births and deaths rolled into one number. Take one animal counted today and ask what stands in its place at the next count. Two things can: the animal itself, if it lived, and its young, if they lived.</p>
+<p>$$\lambda = \text{adult survival} + (\text{young per adult} \times \text{young survival})$$</p>
+<p>This form assumes that nobody arrives or leaves, and that a one year old counts the same as an older adult.</p>
+<div class="worked">
+<p><b>Worked problem: will the toads hold on?</b> On an island, 60% of adult toads live from one May to the next. Each adult produces 200 eggs on average, counting males and females together, and 1 egg in 1,000 becomes a toad that is alive the next May. There are 900 toads. How many will there be in 4 years?</p>
+<p><b>1. New toads per adult:</b> 200 × 0.001 = 0.20.</p>
+<p><b>2. Add survival:</b> λ = 0.60 + 0.20 = 0.80.</p>
+<p><b>3. Project:</b> $900 \times 0.80^4 = 900 \times 0.41 = 369$ toads.</p>
+<p><b>4. What would stop the fall?</b> λ must reach 1, so each adult needs 0.40 new toads. Egg survival would have to double, to 2 in 1,000.</p>
+</div>
+
+<h2>Good years and bad years</h2>
+<p>Real λ values change with the weather. Suppose a population has λ = 1.5 one year and 0.5 the next. The ordinary average is 1, which sounds like no change. But 1.5 × 0.5 = 0.75. A quarter of the population is gone.</p>
+<p>Numbers that multiply need the <b>geometric mean</b>: multiply them, then take the root. Here it is $\sqrt{0.75} = 0.87$ a year. The geometric mean is never above the ordinary mean, and the gap widens as the years differ more. So a population in a changeable place can shrink even though its "average year" looks fine.</p>
+
+<h2>What the model assumes</h2>
+<table class="compare">
+<thead><tr><th>Assumption</th><th>When it fails</th></tr></thead>
+<tbody>
+<tr><th>Breeding comes in one burst per step</th><td>Bacteria and people reproduce all year. The next topic has a model for them.</td></tr>
+<tr><th>λ stays the same</th><td>Weather changes it, and so does crowding.</td></tr>
+<tr><th>Nobody arrives or leaves</th><td>On open ground, add arrivals and subtract departures.</td></tr>
+<tr><th>All individuals are alike</th><td>Often untrue: a chick is not an adult. Later topics count ages separately.</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying by <i>t</i>.</b> λ is raised to the power <i>t</i>.</li>
+<li><b>Reading λ = 0.9 as growth of 90%.</b> It is a loss of 10%.</li>
+<li><b>Counting the young and forgetting the survivors.</b> λ includes both.</li>
+<li><b>Averaging yearly λ values the ordinary way.</b> Multiply and take the root.</li>
+<li><b>Counting on different dates.</b> A count before breeding and one after it do not make a λ.</li>
+</ul>

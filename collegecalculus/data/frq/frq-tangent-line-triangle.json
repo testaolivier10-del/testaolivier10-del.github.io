@@ -1,0 +1,126 @@
+{
+ "id": "frq-tangent-line-triangle",
+ "type": "problem",
+ "points": 8,
+ "title": "A tangent line and the triangle under it",
+ "units": [
+  "derivative-idea"
+ ],
+ "topics": [
+  "derivative-at-point",
+  "derivative-function"
+ ],
+ "practices": [
+  "2",
+  "3"
+ ],
+ "stimulus": "Let $f(x) = \\frac{8}{x + 1}$ for $x \\gt -1$. You may not use differentiation rules: work from the definition of the derivative.",
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Use the definition to show that $f'(x) = -\\frac{8}{(x + 1)^2}$.",
+   "rubric": [
+    {
+     "point": "Sets up $\\lim_{h \\to 0} \\frac{1}{h}\\left(\\frac{8}{x + h + 1} - \\frac{8}{x + 1}\\right)$.",
+     "accept": [
+      "the same limit in another form"
+     ]
+    },
+    {
+     "point": "Combines the fractions: the top becomes $-8h$.",
+     "accept": [
+      "correct common denominator and simplified top"
+     ]
+    },
+    {
+     "point": "Cancels $h$ and takes the limit.",
+     "accept": [
+      "reaches the formula with the limit shown"
+     ]
+    }
+   ],
+   "sample": "$f'(x) = \\lim_{h \\to 0} \\frac{1}{h}\\left(\\frac{8}{x + h + 1} - \\frac{8}{x + 1}\\right)$. The bracket is $\\frac{8(x + 1) - 8(x + h + 1)}{(x + h + 1)(x + 1)} = \\frac{-8h}{(x + h + 1)(x + 1)}$. After canceling $h$ the limit is $\\lim_{h \\to 0} \\frac{-8}{(x + h + 1)(x + 1)} = -\\frac{8}{(x + 1)^2}$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write an equation of the tangent line at $x = 1$.",
+   "rubric": [
+    {
+     "point": "Finds $f(1) = 4$ and $f'(1) = -2$.",
+     "accept": [
+      "correct point and slope"
+     ]
+    },
+    {
+     "point": "$y = 4 - 2(x - 1)$, or $y = 6 - 2x$.",
+     "accept": [
+      "any equivalent equation"
+     ]
+    }
+   ],
+   "sample": "$f(1) = \\frac{8}{2} = 4$ and $f'(1) = -\\frac{8}{4} = -2$. The line is $y = 4 - 2(x - 1) = 6 - 2x$."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "This tangent line and the two axes form a triangle. Find its area.",
+   "rubric": [
+    {
+     "point": "Intercepts 3 and 6, so the area is $\\frac{1}{2} \\cdot 3 \\cdot 6 = 9$.",
+     "accept": [
+      "9"
+     ]
+    }
+   ],
+   "sample": "The line $y = 6 - 2x$ crosses the axes at $(3, 0)$ and $(0, 6)$. The area is $\\frac{1}{2} \\cdot 3 \\cdot 6 = 9$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         6
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 18,
+       "why": "That is the area of the rectangle. The triangle is half of it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "At which point of the graph is the tangent line parallel to $y = -\\frac{x}{2}$?",
+   "rubric": [
+    {
+     "point": "Sets $-\\frac{8}{(x + 1)^2} = -\\frac{1}{2}$, so $(x + 1)^2 = 16$.",
+     "accept": [
+      "sets the derivative equal to −1/2"
+     ]
+    },
+    {
+     "point": "$x = 3$ (since $x \\gt -1$), so the point is $(3, 2)$.",
+     "accept": [
+      "(3, 2)"
+     ]
+    }
+   ],
+   "sample": "Parallel lines have equal slopes: $-\\frac{8}{(x + 1)^2} = -\\frac{1}{2}$ gives $(x + 1)^2 = 16$, so $x = 3$ or $x = -5$. Only $x = 3$ is in the domain. $f(3) = 2$, so the point is $(3, 2)$."
+  }
+ ]
+}

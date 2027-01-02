@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "antibody-deficiencies-s1": {
+   "kind": "quantitative",
+   "title": "Five people with repeated chest infections",
+   "text": "Antibody levels are in g/L. B cells are given as a percentage of the lymphocytes in blood. The first row shows the usual range for adults in this lab.",
+   "invented": true,
+   "table": {
+    "caption": "Antibodies and B cells (invented data for practice)",
+    "cols": [
+     "Person",
+     "IgG",
+     "IgA",
+     "IgM",
+     "B cells (%)"
+    ],
+    "rows": [
+     [
+      "usual",
+      "7 to 16",
+      "0.7 to 4.0",
+      "0.4 to 2.3",
+      "5 to 20"
+     ],
+     [
+      "K, boy of 2",
+      "0.3",
+      "below 0.05",
+      "0.05",
+      "0.1"
+     ],
+     [
+      "L, woman of 31",
+      "2.4",
+      "0.1",
+      "0.2",
+      "11"
+     ],
+     [
+      "M, man of 45",
+      "10.8",
+      "below 0.05",
+      "1.1",
+      "12"
+     ],
+     [
+      "N, boy of 3",
+      "0.9",
+      "below 0.05",
+      "4.6",
+      "14"
+     ],
+     [
+      "O, man of 27",
+      "11.2",
+      "1.9",
+      "1.0",
+      "13"
+     ]
+    ]
+   }
+  },
+  "antibody-deficiencies-s2": {
+   "kind": "quantitative",
+   "title": "Ask the immune system a question",
+   "text": "Four adults get two vaccines: tetanus toxoid, which is a protein, and a vaccine made of pure capsule sugars. Titers are measured before and four weeks after.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody titers before and after vaccination (invented data for practice)",
+    "cols": [
+     "Person",
+     "Tetanus before",
+     "Tetanus after",
+     "Capsule sugar before",
+     "Capsule sugar after"
+    ],
+    "rows": [
+     [
+      "P",
+      "40",
+      "1,280",
+      "20",
+      "320"
+     ],
+     [
+      "Q",
+      "20",
+      "20",
+      "20",
+      "20"
+     ],
+     [
+      "R",
+      "40",
+      "1,280",
+      "20",
+      "40"
+     ],
+     [
+      "S",
+      "20",
+      "40",
+      "40",
+      "640"
+     ]
+    ]
+   }
+  },
+  "antibody-deficiencies-s3": {
+   "kind": "quantitative",
+   "title": "IgG from donors",
+   "text": "A man with common variable immunodeficiency gets IgG into a vein every 28 days. Right after a dose his IgG is 18 g/L. IgG has a half-life of about 21 days, and he makes almost none himself.",
+   "invented": true,
+   "table": {
+    "caption": "Treatment of one patient (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "IgG right after a dose",
+      "18 g/L"
+     ],
+     [
+      "half-life of IgG",
+      "21 days"
+     ],
+     [
+      "time between doses",
+      "28 days"
+     ],
+     [
+      "lowest level his doctors aim for",
+      "7 g/L"
+     ]
+    ]
+   }
+  },
+  "antibody-deficiencies-s4": {
+   "kind": "quantitative",
+   "title": "Which X is in use?",
+   "text": "A woman has a brother and a son with X-linked agammaglobulinemia. The lab stains her blood cells for BTK. In each cell of a woman one of the two X chromosomes is switched off, at random, early in life.",
+   "invented": true,
+   "table": {
+    "caption": "BTK in blood cells (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Mother: cells with BTK (%)",
+     "Unrelated woman: cells with BTK (%)"
+    ],
+    "rows": [
+     [
+      "monocytes",
+      "52",
+      "99"
+     ],
+     [
+      "B cells",
+      "99",
+      "99"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-antibody-deficiencies-1",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do B cells stop in X-linked agammaglobulinemia?",
+   "options": [
+    "At the pre-B cell stage in the bone marrow",
+    "At the switch from IgM to IgG in the germinal center",
+    "At the naive stage, in the lymph node",
+    "At the plasma cell stage, just before antibody is released"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "BTK passes on the signal of the pre-B cell receptor. You met it in the topic Stages of B cell development.",
+    "options": [
+     "Right: without BTK the signal of the pre-B cell receptor is too weak.",
+     "That is the fault in hyper-IgM syndromes.",
+     "Hardly any B cells get that far.",
+     "That is closer to common variable immunodeficiency."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-2",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose results fit X-linked agammaglobulinemia best?",
+   "stimulus": "antibody-deficiencies-s1",
+   "options": [
+    "M",
+    "K",
+    "L",
+    "N"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No B cells and no antibody means that the B cells were never finished. A young child has lower levels than an adult, but not this low.",
+    "options": [
+     "He lacks IgA alone.",
+     "Right: all antibody classes are nearly absent, and so are the B cells.",
+     "Her antibodies are low, but she has a usual number of B cells.",
+     "He has B cells and a high level of IgM."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-3",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "N has high IgM and little IgG and IgA. Which protein could be missing?",
+   "stimulus": "antibody-deficiencies-s1",
+   "options": [
+    "BTK in his B cells",
+    "CD40 ligand on T cells",
+    "CD18 on his neutrophils",
+    "RAG in his bone marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a hyper-IgM syndrome, from the topic Class switch recombination.",
+    "options": [
+     "Then there would be hardly any B cells and hardly any IgM.",
+     "Right: without this order B cells do not switch away from IgM.",
+     "That affects how neutrophils leave the blood, not antibody classes.",
+     "Without RAG there would be no B cells and no T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-4",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "L has B cells and little antibody of three classes. Her vaccine responses are poor. Which step fails most likely?",
+   "stimulus": "antibody-deficiencies-s1",
+   "options": [
+    "The transport of IgA into the gut",
+    "The change from B cell to plasma cell",
+    "The joining of V, D and J segments",
+    "The loss of antibody through the kidneys"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "B cells present, product missing: look at the last steps.",
+    "options": [
+     "That would not lower IgG and IgM in the blood.",
+     "Right: this is the pattern of common variable immunodeficiency.",
+     "Then she would have no B cells.",
+     "Her poor answer to vaccines shows that she makes too little. A kidney that leaks protein should still be ruled out."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-5",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "O has normal results and still has repeated chest infections. Which next step makes most sense?",
+   "stimulus": "antibody-deficiencies-s1",
+   "options": [
+    "Start lifelong treatment with IgG from many donors at once",
+    "Repeat the same four measurements each month for a year",
+    "Test his response to a vaccine, and look beyond B cells",
+    "Tell him that these tests show an immune system without a fault"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A level is an amount. It does not say what the antibodies recognize.",
+    "options": [
+     "His IgG is normal. Treatment needs a reason.",
+     "The same test again answers the same question.",
+     "Right: normal totals can hide a poor specific response, and the cause may be complement, neutrophils or the airways.",
+     "Four numbers do not test function, complement or neutrophils."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-6",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times does the tetanus titer of person P rise?",
+   "stimulus": "antibody-deficiencies-s2",
+   "why": {
+    "correct": "$\\frac{1280}{40} = 32$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "foldRise",
+     "args": [
+      40,
+      1280
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1240,
+      "why": "That is the difference. A fold rise is after divided by before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-7",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which person answers proteins well and pure sugars poorly?",
+   "stimulus": "antibody-deficiencies-s2",
+   "options": [
+    "Q",
+    "P",
+    "S",
+    "R"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pure sugars are T-independent antigens. They depend above all on marginal zone B cells.",
+    "options": [
+     "Neither titer rises.",
+     "Both titers rise strongly.",
+     "This person shows the reverse: 2 times to the protein and 16 times to the sugar.",
+     "Right: a 32 fold rise to the protein and a rise of only 2 times to the sugar."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-8",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person S has normal B cells. Which cells should be tested next?",
+   "stimulus": "antibody-deficiencies-s2",
+   "options": [
+    "Marginal zone B cells",
+    "Red blood cells",
+    "Neutrophils",
+    "Helper T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two vaccines, two routes. The one that fails shows where to look.",
+    "options": [
+     "These answer to the sugar, and that response is good.",
+     "They play no part in making antibody.",
+     "They use antibody. They do not help to make it.",
+     "Right: the answer to a protein needs them, and the answer to the sugar hardly does."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-9",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is his IgG level 28 days after the dose, in g/L?",
+   "stimulus": "antibody-deficiencies-s3",
+   "why": {
+    "correct": "$18 \\times 0.5^{28/21} = 18 \\times 0.397 = 7.1$ g/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      18,
+      28,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the level after one half-life, 21 days. The next dose comes a week later."
+     },
+     {
+      "value": 6,
+      "why": "The fall is not a straight line. Use halves: 28 days is 1.33 half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-10",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After how many days does the level fall from 18 to 6.0 g/L?",
+   "stimulus": "antibody-deficiencies-s3",
+   "why": {
+    "correct": "The level must fall to a third. $21 \\times \\frac{\\log 3}{\\log 2} = 21 \\times 1.585 = 33$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "timeToLevel",
+     "args": [
+      18,
+      6,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "After 42 days, two half-lives, the level is 4.5 g/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-11",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "He is well protected from pneumonia but still gets infections of the gut and sinuses. Why?",
+   "stimulus": "antibody-deficiencies-s3",
+   "options": [
+    "Donor IgG makes his own plasma cells stop their work",
+    "Donor IgG is taken apart by his own complement",
+    "He still lacks secretory IgA on his linings",
+    "Donors have no antibodies against microbes of the gut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Replacement gives back IgG in the blood and tissues. It does not rebuild the B cells.",
+    "options": [
+     "He had very few working plasma cells before the treatment.",
+     "Complement binds to antibody on microbes. It does not clear free IgG.",
+     "Right: the product is IgG. Cells of the lining carry IgA made nearby, and he makes little.",
+     "A pool from thousands of people contains many such antibodies, of the IgG class."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-12",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the monocytes of the mother show?",
+   "stimulus": "antibody-deficiencies-s4",
+   "options": [
+    "Her son passed the changed gene on to her",
+    "One of her X chromosomes has a changed BTK",
+    "She has a mild form of the disease of her son",
+    "Her monocytes are half as many as usual"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Monocytes do not need BTK to develop, so both kinds are seen.",
+    "options": [
+     "Genes pass from parent to child.",
+     "Right: about half her monocytes use that X and lack the protein.",
+     "She has a normal set of B cells, and the disease is one of B cells.",
+     "The table gives the share that has BTK, not the number of cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-13",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About half her monocytes lack BTK. Why do nearly all her B cells have it?",
+   "stimulus": "antibody-deficiencies-s4",
+   "options": [
+    "B cells repair the changed gene while they rearrange their receptors",
+    "Precursors without BTK did not become B cells",
+    "B cells switch the second X chromosome back on",
+    "Monocytes give their BTK to B cells in the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cell type that needs the gene shows only the survivors. This pattern helps to find carriers.",
+    "options": [
+     "RAG cuts and joins receptor gene segments. It does not repair BTK.",
+     "Right: the B cells you see are the ones that passed. The gap is filled by cells that use the healthy X.",
+     "The choice of X is passed on to daughter cells and stays.",
+     "BTK is an enzyme inside the cell and is not handed over."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-14",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The woman expects another boy. What is the probability that he has the disease?",
+   "stimulus": "antibody-deficiencies-s4",
+   "why": {
+    "correct": "A son gets one of her two X chromosomes. One of them carries the change, so the probability is $\\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That would be the chance for a child whose sex is not known. This child is a boy."
+     },
+     {
+      "value": 1,
+      "why": "Only one of her two X chromosomes carries the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-15",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about selective IgA deficiency are right? Select all that apply.",
+   "options": [
+    "It is rarer than X-linked agammaglobulinemia",
+    "It means that B cells are absent from the blood",
+    "Most people with it have few symptoms",
+    "It is treated with IgG from donors in most cases"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It is the most common of the primary antibody deficiencies.",
+    "options": [
+     "Not right: it is hundreds of times more common in people with European roots, about 1 in 500.",
+     "Not right: B cells are there and make other classes.",
+     "Right: IgG and IgM in blood and tissues still protect, and some IgM is carried onto the linings.",
+     "Not right: IgG is normal in this condition."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-16",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do boys with X-linked agammaglobulinemia usually stay well for the first few months?",
+   "options": [
+    "T cells make antibody during the first months",
+    "Their own B cells work until age one and then die",
+    "IgG from the mother still protects them",
+    "Bacteria do not infect babies in the first months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The disease is there from birth. Borrowed antibody hides it.",
+    "options": [
+     "T cells do not make antibody.",
+     "The B cells are missing from the start.",
+     "Right: it crossed the placenta before birth and fades over about half a year.",
+     "Babies can get severe bacterial infections."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-deficiencies-17",
+   "unit": "immunodeficiency-hiv",
+   "topic": "antibody-deficiencies",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which infections would you expect in a child who makes no antibody? Select all that apply.",
+   "options": [
+    "Spreading infection with the weakened mycobacteria in BCG",
+    "Repeated ear infections with <i>Haemophilus influenzae</i>",
+    "Pneumonia caused by pneumococci",
+    "Shingles, when a virus wakes up in nerve cells"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Think of microbes outside cells, above all those with capsules.",
+    "options": [
+     "Macrophages, T cells and interferon gamma hold these. They work.",
+     "Bacteria with a slippery coat need antibody to be swallowed.",
+     "These have a capsule too.",
+     "T cells hold this virus in check, and they work."
+    ]
+   }
+  }
+ ]
+}

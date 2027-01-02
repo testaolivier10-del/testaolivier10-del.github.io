@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curved relationships and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A student feeds a few hydras, tiny freshwater animals, in a dish of pond water and counts them every two days: 12, 19, 31, 47, 78 (invented data).">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/curved-relationships.html">
+<meta property="og:title" content="Curved relationships and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A student feeds a few hydras, tiny freshwater animals, in a dish of pond water and counts them every two days: 12, 19, 31, 47, 78 (invented data).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/curved-relationships.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/curved-relationships.html#reading",
+      "name": "Curved relationships and nonlinear regression",
+      "url": "https://levlprep.com/biostatistics/notes/curved-relationships.html",
+      "description": "A student feeds a few hydras, tiny freshwater animals, in a dish of pond water and counts them every two days: 12, 19, 31, 47, 78 (invented data).",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "curved relationships and nonlinear regression explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Linear regression",
+          "item": "https://levlprep.com/biostatistics/chapters/linear-regression.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Curved relationships and nonlinear regression: notes",
+          "item": "https://levlprep.com/biostatistics/notes/curved-relationships.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="curved-relationships" data-unit="linear-regression">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/linear-regression.html">Linear regression</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Curved relationships and nonlinear regression: notes</span></nav>
+<p class="issue">Chapter 15 <i></i> Topic 15.5</p>
+<h1 class="deck bk-title" id="r3Title">Curved relationships <span>and nonlinear regression</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=curved-relationships">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/curved-relationships.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="curved-relationships">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 15 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/correlation.html"><span class="bk-toc-n">14</span>Correlation</a>
+    <a class="bk-toc-chap" href="../chapters/linear-regression.html"><span class="bk-toc-chap-n">15</span><span><b>Linear regression</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="linear-regression"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="least-squares-line"><a href="least-squares-line.html"><span class="bk-toc-n">15.1</span>The least squares line</a></li><li data-toc-t="regression-slope-inference"><a href="regression-slope-inference.html"><span class="bk-toc-n">15.2</span>Testing the slope</a></li><li data-toc-t="residuals-r-squared"><a href="residuals-r-squared.html"><span class="bk-toc-n">15.3</span>Residuals, R squared and influential points</a></li><li data-toc-t="regression-prediction"><a href="regression-prediction.html"><span class="bk-toc-n">15.4</span>Prediction intervals and extrapolation</a></li><li class="current" data-toc-t="curved-relationships"><a href="#main" aria-current="page"><span class="bk-toc-n">15.5</span>Curved relationships and nonlinear regression</a><div class="bk-toc-onpage"><p>On this page</p><a href="#first-name-the-shape">First, name the shape</a><a href="#constant-factor-take-the-log-of">Constant factor: take the log of y</a><a href="#power-law-take-the-log-of">Power law: take the log of both</a><a href="#one-hump-add-a-squared-term">One hump: add a squared term</a><a href="#a-curve-with-a-meaning-nonlinear">A curve with a meaning: nonlinear regression</a><a href="#how-to-choose">How to choose</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/many-variables.html"><span class="bk-toc-n">16</span>Models with several variables</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A student feeds a few hydras, tiny freshwater animals, in a dish of pond water and counts them every two days: 12, 19, 31, 47, 78 (invented data). A straight line has <i>R</i>² = 0.93. But its <a class="gl" href="../notes/least-squares-line.html" data-c="residual">residuals</a> are +6.6, −2.4, −6.4, −6.4 and +8.6. That is a bend. Each hydra can grow buds that become new hydras, so the count climbs faster and faster. What do you do when the pattern is real, but not a line?</p>
+
+<h2 id="first-name-the-shape">First, name the shape</h2>
+<figure id="fig-shapes"  class="bst-figure"><div class="bst-figimg" data-fig="curved-four-shapes"><img src="../figures/curved-four-shapes.svg" alt="Four small scatter plots with curves. A curve that rises by a constant factor: fit a line to log y against x. A power law: fit a line to log y against log x. A curve that levels off: nonlinear regression. One hump: a quadratic curve." width="640" height="512" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Match the shape to a method before you touch the software. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>If you do not know the shape, let a <b>smoother</b> (many programs call it <span class="gl" tabindex="0" data-c="smoother">loess</span>) draw a flexible curve through the cloud. It gives no formula, but it shows you where to look. Then think about the biology. Does <i>y</i> have a ceiling? Must it stay above 0? Does it turn around?</p>
+
+<h2 id="constant-factor-take-the-log-of">Constant factor: take the log of <i>y</i></h2>
+<p>In an <b><span class="gl" tabindex="0" data-c="exponential-model">exponential model</span></b>, <i>y</i> changes by the same factor for each step of <i>x</i>. From Transforming data you know that logs turn equal factors into equal steps. So fit a line to ln(<i>y</i>):</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mspace width="2em"></mspace><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><msup><mi>e</mi><mi>a</mi></msup><mo>×</mo><msup><mi>e</mi><mrow><mi>b</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\ln \hat{y} = a + bx \qquad \hat{y} = e^{a} \times e^{bx}</annotation></semantics></math></p>
+<figure id="fig-hydras"  class="bst-figure"><div class="bst-figimg" data-fig="curved-duckweed"><img src="../figures/curved-duckweed.svg" alt="Left: five counts of hydras in a dish, 12 to 78, over 8 days. They follow a curve that gets steeper. A straight line lies below the first and last points and above the middle ones. Right: the natural logarithms of the same counts lie on a straight line." width="640" height="435" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> On the log scale the bend is gone. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: hydras.</b> The fit is ln(hydras) = 2.48 + 0.232 × day. How fast does the number grow, and what is expected on day 5?</p>
+<p><b>1. Factor for one day.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>0.232</mn></msup><mo>=</mo><mn>1.26</mn></mrow><annotation encoding="application/x-tex">e^{0.232} = 1.26</annotation></semantics></math>. The number grows by about 26% a day.</p>
+<p><b>2. Doubling time.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mn>0.232</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln 2}{0.232}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>0.693</mn><mn>0.232</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.693}{0.232}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>3.0</mn></mrow><annotation encoding="application/x-tex">= 3.0</annotation></semantics></math> days.</p>
+<p><b>3. Day 5 on the <a class="gl" href="../notes/misleading-graphs.html" data-c="log-scale">log scale</a>.</b> <math class="bst-m"><semantics><mrow><mn>2.48</mn><mo>+</mo><mn>0.232</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>3.64</mn></mrow><annotation encoding="application/x-tex">2.48 + 0.232 \times 5 = 3.64</annotation></semantics></math>.</p>
+<p><b>4. Go back.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>3.64</mn></msup><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">e^{3.64} = 38</annotation></semantics></math> hydras.</p>
+<p><b>5. Limits.</b> Do not use it for day 60. Food and space in the dish run out long before.</p>
+</div>
+<p>If your class uses log base 10, go back with a power of 10. The predictions are the same. For the spread, the log often helps too: a funnel may turn into an even band. Note that going back from a mean of logs gives a typical value (the <a class="gl" href="../notes/mean-median-mode.html" data-c="geometric-mean">geometric mean</a>), not the plain mean.</p>
+
+<h2 id="power-law-take-the-log-of">Power law: take the log of both</h2>
+<p>Body parts and body functions often follow a <b><span class="gl" tabindex="0" data-c="power-law">power law</span></b>, <math class="bst-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><msup><mi>x</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">y = cx^b</annotation></semantics></math>. For body size this is called allometry. Take logs of both variables, and it becomes a line with slope <i>b</i>.</p>
+<div class="worked">
+<p><b>Worked problem: crab claws.</b> For 35 crabs, log<sub>10</sub>(claw mass) = −2.0 + 1.5 × log<sub>10</sub>(body mass), both in grams (invented data). Predict the claw of a crab of 100 g. What happens if a crab is twice as heavy?</p>
+<p><b>1. Log of the body.</b> <math class="bst-m"><semantics><mrow><msub><mi>log</mi><mn>10</mn></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>100</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\log_{10} 100 = 2</annotation></semantics></math>.</p>
+<p><b>2. Line.</b> <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2.0</mn><mo>+</mo><mn>1.5</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">-2.0 + 1.5 \times 2 = 1.0</annotation></semantics></math>.</p>
+<p><b>3. Go back.</b> <math class="bst-m"><semantics><mrow><msup><mn>10</mn><mn>1.0</mn></msup><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">10^{1.0} = 10</annotation></semantics></math> g.</p>
+<p><b>4. Twice the body.</b> The claw grows by <math class="bst-m"><semantics><mrow><msup><mn>2</mn><mn>1.5</mn></msup><mo>=</mo><mn>2.8</mn></mrow><annotation encoding="application/x-tex">2^{1.5} = 2.8</annotation></semantics></math> times. Slopes above 1 mean that the part grows faster than the whole.</p>
+</div>
+
+<h2 id="one-hump-add-a-squared-term">One hump: add a squared term</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="quadratic-regression">quadratic regression</span></b> fits <math class="bst-m"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat{y} = a + bx + cx^2</annotation></semantics></math>. If <i>c</i> is negative the curve has a top, at <math class="bst-m"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi></mrow><mrow><mn>2</mn><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = \frac{-b}{2c}</annotation></semantics></math>. The <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> beside the squared term tests whether there is a bend at all. It is handy for a best temperature or a best dose. Outside the data it is dangerous, because it always turns around and runs off.</p>
+
+<h2 id="a-curve-with-a-meaning-nonlinear">A curve with a meaning: nonlinear regression</h2>
+<p>Some patterns cannot be made straight in a sensible way. Enzyme speed, light and photosynthesis, food offered and food eaten: each climbs and then levels off. A <b><span class="gl" tabindex="0" data-c="saturation-curve">saturation curve</span></b> describes this:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><mfrac><mrow><mi>M</mi><mi>x</mi></mrow><mrow><mi>K</mi><mo>+</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat{y} = \frac{M x}{K + x}</annotation></semantics></math></p>
+<p><i>M</i> is the maximum that the curve approaches. <i>K</i> is the <i>x</i> at which <i>y</i> is half of <i>M</i>. In enzyme work it is the Michaelis-Menten equation.</p>
+<p><b><span class="gl" tabindex="0" data-c="nonlinear-regression">Nonlinear regression</span></b> fits such a curve directly. It still makes the sum of squared residuals as small as possible, but there is no formula for the answer. The program starts from your guess and improves it in small steps. So read starting values from the plot: where does the curve level off, and where is it at half height? If the program does not settle, try other guesses.</p>
+
+<h2 id="how-to-choose">How to choose</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Check</th><th>Good sign</th></tr></thead>
+<tbody>
+<tr><td><a class="gl" href="../notes/residuals-r-squared.html" data-c="residual-plot">Residual plot</a> of the new fit</td><td>a flat band</td></tr>
+<tr><td>Biology</td><td>no negative counts, a limit where there is one</td></tr>
+<tr><td>Size of the model</td><td>few parameters for the number of points</td></tr>
+<tr><td>Sum of squared residuals</td><td>clearly smaller, measured on the same scale</td></tr>
+</tbody>
+</table></div>
+<p>A curve with as many parameters as points passes through all of them and has <i>R</i>² = 1. It is useless: it has learned the noise. And do not compare <i>R</i>² for <i>y</i> with <i>R</i>² for log <i>y</i>. They measure different variation.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Stopping on the log scale.</b> Report hydras, not logs of hydras.</li>
+<li><b>Reading 0.232 as 23% a day.</b> For small slopes it is close. The exact factor is <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>0.232</mn></msup><mo>=</mo><mn>1.26</mn></mrow><annotation encoding="application/x-tex">e^{0.232} = 1.26</annotation></semantics></math>.</li>
+<li><b>Taking the log of 0.</b> It does not exist. Ask why there are zeros before you add a constant.</li>
+<li><b>Calling a bend "no relationship"</b> because <i>r</i> is small.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:curved-relationships">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="regression-prediction.html"><span>&larr; Previous topic</span><b>Prediction intervals and extrapolation</b></a><a class="tb-chapter-link next" href="multiple-regression.html"><span>Next topic &rarr;</span><b>Multiple regression</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/curved-relationships.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:curved-relationships">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

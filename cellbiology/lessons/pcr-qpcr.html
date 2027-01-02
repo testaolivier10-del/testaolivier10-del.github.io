@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCR and qPCR — Cell and Molecular Biology Lesson | LevlPrep</title>
+<meta name="description" content="PCR doubles a chosen stretch of DNA in each cycle, and two primers choose it.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/lessons/pcr-qpcr.html">
+<meta property="og:title" content="PCR and qPCR — Cell and Molecular Biology Lesson | LevlPrep">
+<meta property="og:description" content="PCR doubles a chosen stretch of DNA in each cycle, and two primers choose it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/lessons/pcr-qpcr.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/lessons/pcr-qpcr.html#lesson",
+      "name": "PCR and qPCR",
+      "url": "https://levlprep.com/cellbiology/lessons/pcr-qpcr.html",
+      "description": "PCR doubles a chosen stretch of DNA in each cycle, and two primers choose it.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".cel-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "PCR"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "amplicon"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "quantitative PCR"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "threshold cycle"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "reference gene"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "no-template control"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "PCR and qPCR",
+          "item": "https://levlprep.com/cellbiology/lessons/pcr-qpcr.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="pcr-qpcr" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="cellbiology">
+<section class="band short r3-lband" aria-label="Cell and Molecular Biology: Learn"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">PCR and qPCR</span></nav>
+<p class="issue">Cell and Molecular Biology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="cellbiology">
+<button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail cel-nav-ref" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="cel-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 88 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-and-methods"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Cells and how we study them</span><span class="tb-toc-count" data-toc-ch="cells-and-methods">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecules-of-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">The molecules cells are made of</span><span class="tb-toc-count" data-toc-ch="molecules-of-cells">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosomes-chromatin"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Chromosomes and chromatin</span><span class="tb-toc-count" data-toc-ch="chromosomes-chromatin">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-replication-repair"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">DNA replication and repair</span><span class="tb-toc-count" data-toc-ch="dna-replication-repair">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transcription-rna"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Transcription and RNA processing</span><span class="tb-toc-count" data-toc-ch="transcription-rna">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#translation-proteins"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Translation and the life of a protein</span><span class="tb-toc-count" data-toc-ch="translation-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-genes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling gene expression</span><span class="tb-toc-count" data-toc-ch="controlling-genes">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#molecular-techniques"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Molecular biology techniques</span><span class="tb-toc-count" data-toc-ch="molecular-techniques">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/restriction-cloning.html" data-toc-t="restriction-cloning"><span class="tb-toc-tick"></span>Restriction enzymes and cloning</a><a class="tb-toc-topic on" href="../lessons/pcr-qpcr.html" data-toc-t="pcr-qpcr" aria-current="page"><span class="tb-toc-tick"></span>PCR and qPCR</a><a class="tb-toc-topic" href="../lessons/gels-blots.html" data-toc-t="gels-blots"><span class="tb-toc-tick"></span>Gels and blots</a><a class="tb-toc-topic" href="../lessons/dna-sequencing.html" data-toc-t="dna-sequencing"><span class="tb-toc-tick"></span>Sequencing</a><a class="tb-toc-topic" href="../lessons/expression-profiling.html" data-toc-t="expression-profiling"><span class="tb-toc-tick"></span>RNA-seq and single-cell methods</a><a class="tb-toc-topic" href="../lessons/protein-interactions.html" data-toc-t="protein-interactions"><span class="tb-toc-tick"></span>Co-IP, two-hybrid and ChIP</a><a class="tb-toc-topic" href="../lessons/crispr-knockouts.html" data-toc-t="crispr-knockouts"><span class="tb-toc-tick"></span>Knockouts, knockdowns and CRISPR</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Membranes and transport</span><span class="tb-toc-count" data-toc-ch="membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-sorting"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Compartments and protein sorting</span><span class="tb-toc-count" data-toc-ch="protein-sorting">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vesicle-traffic"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Vesicle traffic</span><span class="tb-toc-count" data-toc-ch="vesicle-traffic">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#energy-organelles"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Mitochondria and chloroplasts</span><span class="tb-toc-count" data-toc-ch="energy-organelles">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytoskeleton"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">The cytoskeleton and movement</span><span class="tb-toc-count" data-toc-ch="cytoskeleton">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-signaling"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Cell signaling</span><span class="tb-toc-count" data-toc-ch="cell-signaling">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-division-death"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">The cell cycle, division and death</span><span class="tb-toc-count" data-toc-ch="cell-division-death">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-in-tissues"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Cells in tissues and cancer</span><span class="tb-toc-count" data-toc-ch="cells-in-tissues">0/5</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="cel-ls cx-ls cel-stepped" data-course="cellbiology" data-next-title="Gels and blots" data-next-unit="molecular-techniques">
+  <main id="main" class="cel-ls-main cel-lesson ls-main">
+  <header class="cel-ls-hero">
+    <div class="eyebrow">Chapter 8 · Topic 8.2</div>
+    <h1>PCR and qPCR</h1>
+    <p class="lede">PCR doubles a chosen stretch of DNA in each cycle, and two primers choose it.</p>
+    <p class="cel-tags cel-nav-ref"><span class="cel-tag">Calculate</span><span class="cel-tag">Interpret an experiment</span></p>
+  </header>
+  <aside class="cel-ls-rail cel-nav-ref" aria-label="Lesson parts">
+    <p class="cel-ls-k cx-ls-k">Chapter 8 · Molecular biology techniques</p>
+    <p class="cel-ls-links"><a href="../chapters/molecular-techniques.html">&larr; Back to the chapter</a><a href="../notes/pcr-qpcr.html">Read the notes</a></p>
+    <div class="cel-ls-prog cx-ls-prog"><div class="cel-ls-track"><div class="cel-ls-fill"></div></div><span class="cel-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="cel-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="cel-ls-card">
+  <section class="cel-part cel-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="cel-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="cel-step-body cel-hook">A single hair root holds far less than a millionth of a gram of DNA. After 30 rounds of heating and cooling, one chosen stretch of it can be copied about a billion times.</div>
+  </section>
+  <section class="cel-part cel-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="cel-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="cel-step-body"><div class="cel-qs" data-set="prereq"><div class="cel-q" data-qid="pcr-qpcr-pre-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> What does DNA polymerase need before it can add nucleotides?</p><ol class="cel-opts"><li>A primer with a free 3′ end</li><li>A promoter</li><li>A ribosome</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>In PCR you supply the primers, so you choose where copying starts.</p><ul><li><b>Correct:</b> A primer with a free 3′ end: </li><li>A promoter: </li><li>A ribosome: </li></ul></details></div><div class="cel-q" data-qid="pcr-qpcr-pre-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> In which direction is a new DNA strand made?</p><ol class="cel-opts"><li>5′ to 3′</li><li>3′ to 5′</li><li>Both directions at once</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>That is why the two primers must point toward each other.</p><ul><li><b>Correct:</b> 5′ to 3′: </li><li>3′ to 5′: </li><li>Both directions at once: </li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="figure" aria-labelledby="h-figure">
+    <p class="cel-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="cel-step-body"><figure class="cel-figure cel-lesson-fig"><div class="cel-figimg" data-fig="pcr-qpcr-curves"><img src="../figures/pcr-qpcr-curves.svg" alt="Fluorescence against cycle for three samples, computed for perfect doubling. The sample with 1,000,000 copies crosses the threshold at cycle 16, the one with 10,000 copies at cycle 22.6 and the one with 100 copies at cycle 29.3. All three level off at the same height." width="640" height="499" loading="lazy" decoding="async"></div><figcaption>Read the cycle where each curve crosses the line, not the height at the end. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="cel-part cel-step" id="chain" aria-labelledby="h-chain">
+    <p class="cel-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="cel-step-body"><ol class="cel-chain"><li><span class="cel-cause">Heat separates the strands</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">each strand can serve as a template</span></li><li><span class="cel-cause">Primers pair when the tube cools</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">they mark both ends of the stretch</span></li><li><span class="cel-cause">Polymerase extends the primers</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">the number of copies doubles</span></li><li><span class="cel-cause">The signal crosses a line at some cycle</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">an early crossing means more template at the start</span></li></ol></div>
+  </section>
+  <section class="cel-part cel-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="cel-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="cel-step-body"><ul class="cel-ideas"><li>After <i>n</i> perfect cycles: copies = start × 2<sup><i>n</i></sup>.</li><li>The primers set the ends of the <b><span class="gl" tabindex="0" data-c="amplicon">amplicon</span></b>.</li><li><b>Ct</b> is the cycle where the signal crosses the threshold. One cycle lower means twice as much template.</li><li>Subtract the Ct of a <b><span class="gl" tabindex="0" data-c="reference-gene">reference gene</span></b> first, then compare samples: fold = 2<sup>−ΔΔCt</sup>.</li><li>A product in the <b><span class="gl" tabindex="0" data-c="no-template-control">no-template control</span></b> means contamination.</li></ul></div>
+  </section>
+  <section class="cel-part cel-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="cel-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="cel-step-body cel-misconception"><p class="cel-wrong"><b>The wrong idea:</b> A sample with a Ct of 30 has more template than one with a Ct of 20.</p><p class="cel-right"><b>What actually happens:</b> It has about 1,000 times less. It needed ten more doublings to reach the same line.</p></div>
+  </section>
+  <section class="cel-part cel-step" id="check" aria-labelledby="h-check">
+    <p class="cel-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="cel-step-body"><p class="cel-hint">Anything you miss goes into your review queue.</p><div class="cel-qs" data-set="check"><div class="cel-q" data-qid="cel-pcr-qpcr-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> What decides which stretch of DNA a PCR copies?</p><ol class="cel-opts"><li>The DNA polymerase, which knows the gene</li><li>The two primers</li><li>The number of cycles</li><li>The size of the tube with the DNA</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>You must know a little of the sequence at both ends in order to design the primers.</p><ul><li>The DNA polymerase, which knows the gene: The polymerase copies whatever has a primer on it.</li><li><b>Correct:</b> The two primers: Right: the copied stretch runs from one primer to the other.</li><li>The number of cycles: More cycles give more copies of the same stretch.</li><li>The size of the tube with the DNA: That has no effect on where copying starts.</li></ul></details></div><div class="cel-set"><section class="cel-stim" data-stim="pcr-qpcr-s1" aria-labelledby="stim-pcr-qpcr-s1"><p class="cel-stim-k">Data</p><h3 id="stim-pcr-qpcr-s1">Checking the controls</h3><div class="cel-stim-text">A test for a plant virus uses PCR. The two primers give a 450 bp product if virus DNA is there. A lab ran these tubes on Monday and again on Tuesday.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Products of the virus test (invented data for practice)"><table class="cel-data"><caption>Products of the virus test (invented data for practice)</caption><thead><tr><th scope="col">Tube</th><th scope="col">What was in it</th><th scope="col">Monday</th><th scope="col">Tuesday</th></tr></thead><tbody><tr><th scope="row">1</th><td>Leaf with the virus</td><td>450 bp</td><td>450 bp</td></tr><tr><th scope="row">2</th><td>Healthy leaf</td><td>Nothing</td><td>450 bp (faint)</td></tr><tr><th scope="row">3</th><td>Water in place of DNA</td><td>Nothing</td><td>450 bp (faint)</td></tr><tr><th scope="row">4</th><td>Leaf with the virus, one primer left out</td><td>Nothing</td><td>Nothing</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-pcr-qpcr-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> What is the best reading of Tuesday's result for the healthy leaf?</p><ol class="cel-opts"><li>The leaf caught the virus overnight</li><li>The leaf has a little virus that Monday's test missed</li><li>The primers also copy plant DNA</li><li>No conclusion: the solutions are contaminated</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>The no-template control must be empty before you read any other tube.</p><ul><li>The leaf caught the virus overnight: Tube 3 has no leaf in it at all, and it gave the same product.</li><li>The leaf has a little virus that Monday's test missed: The same faint product came from water, so it cannot be used as evidence of virus.</li><li>The primers also copy plant DNA: Tube 3 has no plant DNA. Monday's tube 2 had it and gave nothing.</li><li><b>Correct:</b> No conclusion: the solutions are contaminated: Right: a product from water means that virus DNA was in something added to all the tubes.</li></ul></details></div><div class="cel-q" data-qid="cel-pcr-qpcr-3"><p class="cel-q-stem"><span class="cel-q-n">3.</span> Why does tube 4 give no visible product?</p><ol class="cel-opts"><li>One primer copies just one strand</li><li>The polymerase needs two primers on each strand</li><li>The DNA strands do not separate with one primer</li><li>The virus DNA is used up by the single primer</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>With one primer, 30 cycles give about 30 copies from each template. With two, they give about a billion.</p><ul><li><b>Correct:</b> One primer copies just one strand: Right: the copies grow by a fixed number each cycle and do not double, so there is far too little to see.</li><li>The polymerase needs two primers on each strand: It needs one primer on the strand that it copies.</li><li>The DNA strands do not separate with one primer: Heat separates them. Primers play no part in that.</li><li>The virus DNA is used up by the single primer: The template is copied, not used up.</li></ul></details></div><div class="cel-q" data-qid="cel-pcr-qpcr-4"><p class="cel-q-stem"><span class="cel-q-n">4.</span> What does tube 1 show, apart from the virus in that leaf?</p><ol class="cel-opts"><li>That the solutions are free of stray DNA</li><li>How much virus the leaf contained</li><li>That the reaction works with these primers</li><li>That healthy leaves have no virus</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>A "no" is worth something only if the same test can also say "yes".</p><ul><li>That the solutions are free of stray DNA: Tube 3 tests that.</li><li>How much virus the leaf contained: This test shows yes or no. The end product does not tell the starting amount.</li><li><b>Correct:</b> That the reaction works with these primers: Right: without a tube that gives a product, an empty tube 2 could mean a failed reaction.</li><li>That healthy leaves have no virus: It says nothing about other leaves.</li></ul></details></div></div><div class="cel-set"><section class="cel-stim" data-stim="pcr-qpcr-s2" aria-labelledby="stim-pcr-qpcr-s2"><p class="cel-stim-k">Data</p><h3 id="stim-pcr-qpcr-s2">A gene that answers to cold</h3><div class="cel-stim-text">Researchers made DNA copies (cDNA) of all the mRNA in fish muscle and measured two genes by quantitative PCR. Assume perfect doubling in each cycle. The reference gene has the same mRNA level in warm and cold fish.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Threshold cycles (invented data for practice)"><table class="cel-data"><caption>Threshold cycles (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">Ct, gene K</th><th scope="col">Ct, reference gene</th></tr></thead><tbody><tr><th scope="row">Warm water</th><td>27.0</td><td>18.0</td></tr><tr><th scope="row">Cold water</th><td>23.5</td><td>18.5</td></tr><tr><th scope="row">Cold water, no reverse transcriptase</th><td>37.0</td><td>36.5</td></tr><tr><th scope="row">No template</th><td>None</td><td>None</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-pcr-qpcr-5"><p class="cel-q-stem"><span class="cel-q-n">5.</span> Which sample had more mRNA of gene K, before any correction?</p><ol class="cel-opts"><li>Warm water, since its Ct is higher</li><li>Cold water, since its Ct is lower</li><li>Both had the same, since both crossed the line</li><li>It takes a gel to decide</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Low Ct: a head start. High Ct: a late start.</p><ul><li>Warm water, since its Ct is higher: A higher Ct means that more cycles were needed, so there was less at the start.</li><li><b>Correct:</b> Cold water, since its Ct is lower: Right: it crossed the threshold 3.5 cycles earlier.</li><li>Both had the same, since both crossed the line: Every sample with some template crosses in the end. The cycle is what matters.</li><li>It takes a gel to decide: The cycle number already holds the answer.</li></ul></details></div><div class="cel-q" data-qid="cel-pcr-qpcr-6"><p class="cel-q-stem"><span class="cel-q-n">6.</span> By what factor did cold water raise the mRNA of gene K, corrected with the reference gene?</p><p class="cel-small">Type a number, then its unit (times).</p><details class="cel-q-key"><summary>Show the answer</summary><p>Cold: 23.5 − 18.5 = 5.0. Warm: 27.0 − 18.0 = 9.0. The difference is −4.0, and <math class="cel-m"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2^{4} = 16</annotation></semantics></math> times.</p><ul><li>Answer: 16 times</li></ul></details></div><div class="cel-q" data-qid="cel-pcr-qpcr-7"><p class="cel-q-stem"><span class="cel-q-n">7.</span> What does the sample without reverse transcriptase test?</p><ol class="cel-opts"><li>Whether the primers fit gene K</li><li>Whether the fish were cold for long enough</li><li>Whether the mRNA was broken down</li><li>Whether leftover genomic DNA adds to the signal</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Here it crosses 13.5 cycles later than the real sample, which is about 10,000 times less. The leftover DNA does not matter.</p><ul><li>Whether the primers fit gene K: The other samples show that they do.</li><li>Whether the fish were cold for long enough: That is about the biology, not about this control.</li><li>Whether the mRNA was broken down: A tube without the enzyme cannot show the quality of the mRNA.</li><li><b>Correct:</b> Whether leftover genomic DNA adds to the signal: Right: without the enzyme no cDNA is made, so any product comes from DNA that was in the RNA sample.</li></ul></details></div></div><div class="cel-q" data-qid="cel-pcr-qpcr-12"><p class="cel-q-stem"><span class="cel-q-n">8.</span> A tube starts with 40 copies of a DNA. How many copies are there after 20 cycles of perfect PCR? To type a power of ten, write 7 × 10<sup>9</sup> as 7e9.</p><p class="cel-small">Type a number.</p><details class="cel-q-key"><summary>Show the answer</summary><p><math class="cel-m"><semantics><mrow><mn>40</mn><mo>×</mo><msup><mn>2</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">40 \times 2^{20}</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>40</mn><mo>×</mo><mn>1</mn><mo>,</mo><mn>048</mn><mo>,</mo><mn>576</mn></mrow><annotation encoding="application/x-tex">= 40 \times 1,048,576</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>4.2</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">= 4.2 \times 10^7</annotation></semantics></math>.</p><ul><li>Answer: 41,943,040</li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="summary" aria-labelledby="h-summary">
+    <p class="cel-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="cel-step-body"><span class="gl" tabindex="0" data-c="pcr">PCR</span> doubles a chosen stretch of DNA in each cycle, and two primers choose it. In <span class="gl" tabindex="0" data-c="quantitative-pcr">quantitative PCR</span> you watch the product appear: the earlier it crosses the threshold, the more template there was. Correct with a reference gene, and trust nothing until the controls are clean.</div>
+  </section>
+  <section class="cel-part cel-step" id="next" aria-labelledby="h-next">
+    <p class="cel-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="gels-blots.html">Gels and blots &rarr;</a></p></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="connections" aria-labelledby="h-connections">
+    <p class="cel-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="cel-step-body"><ul class="cel-links cel-nav-ref"><li><a href="gels-blots.html">Next: Gels and blots (8.3)</a></li></ul></div>
+  </section>
+    <div class="cel-ls-actions cel-nav-ref"><button type="button" class="cel-ls-back">&larr; Previous</button><button type="button" class="cel-ls-go">Continue &rarr;</button><a class="cel-ls-go" hidden href="gels-blots.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.cel-ls'),p=s&&s.querySelectorAll('.cel-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.cel-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('cellbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="lesson:pcr-qpcr">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="cel-page-data">{"topic":"pcr-qpcr","unit":"molecular-techniques","free":false,"prereq":[{"id":"pcr-qpcr-pre-1","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","q":"What does DNA polymerase need before it can add nucleotides?","options":["A primer with a free 3′ end","A promoter","A ribosome"],"correct":0,"why":{"correct":"In PCR you supply the primers, so you choose where copying starts.","options":["","",""]},"reviewHref":"../notes/replication-fork.html","reviewTitle":"The replication fork"},{"id":"pcr-qpcr-pre-2","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","q":"In which direction is a new DNA strand made?","options":["5′ to 3′","3′ to 5′","Both directions at once"],"correct":0,"why":{"correct":"That is why the two primers must point toward each other.","options":["","",""]},"reviewHref":"../notes/nucleic-acid-structure.html","reviewTitle":"DNA and RNA structure"}],"check":[{"id":"cel-pcr-qpcr-1","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"1","level":"recall","diff":1,"q":"What decides which stretch of DNA a PCR copies?","options":["The DNA polymerase, which knows the gene","The two primers","The number of cycles","The size of the tube with the DNA"],"correct":1,"why":{"correct":"You must know a little of the sequence at both ends in order to design the primers.","options":["The polymerase copies whatever has a primer on it.","Right: the copied stretch runs from one primer to the other.","More cycles give more copies of the same stretch.","That has no effect on where copying starts."]}},{"id":"cel-pcr-qpcr-2","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"5","level":"analyze","diff":2,"stimulus":"pcr-qpcr-s1","q":"What is the best reading of Tuesday's result for the healthy leaf?","options":["The leaf caught the virus overnight","The leaf has a little virus that Monday's test missed","The primers also copy plant DNA","No conclusion: the solutions are contaminated"],"correct":3,"why":{"correct":"The no-template control must be empty before you read any other tube.","options":["Tube 3 has no leaf in it at all, and it gave the same product.","The same faint product came from water, so it cannot be used as evidence of virus.","Tube 3 has no plant DNA. Monday's tube 2 had it and gave nothing.","Right: a product from water means that virus DNA was in something added to all the tubes."]}},{"id":"cel-pcr-qpcr-3","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"6","level":"apply","diff":2,"stimulus":"pcr-qpcr-s1","q":"Why does tube 4 give no visible product?","options":["One primer copies just one strand","The polymerase needs two primers on each strand","The DNA strands do not separate with one primer","The virus DNA is used up by the single primer"],"correct":0,"why":{"correct":"With one primer, 30 cycles give about 30 copies from each template. With two, they give about a billion.","options":["Right: the copies grow by a fixed number each cycle and do not double, so there is far too little to see.","It needs one primer on the strand that it copies.","Heat separates them. Primers play no part in that.","The template is copied, not used up."]}},{"id":"cel-pcr-qpcr-4","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"5","level":"analyze","diff":2,"stimulus":"pcr-qpcr-s1","q":"What does tube 1 show, apart from the virus in that leaf?","options":["That the solutions are free of stray DNA","How much virus the leaf contained","That the reaction works with these primers","That healthy leaves have no virus"],"correct":2,"why":{"correct":"A \"no\" is worth something only if the same test can also say \"yes\".","options":["Tube 3 tests that.","This test shows yes or no. The end product does not tell the starting amount.","Right: without a tube that gives a product, an empty tube 2 could mean a failed reaction.","It says nothing about other leaves."]}},{"id":"cel-pcr-qpcr-5","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"5","level":"apply","diff":1,"stimulus":"pcr-qpcr-s2","q":"Which sample had more mRNA of gene K, before any correction?","options":["Warm water, since its Ct is higher","Cold water, since its Ct is lower","Both had the same, since both crossed the line","It takes a gel to decide"],"correct":1,"why":{"correct":"Low Ct: a head start. High Ct: a late start.","options":["A higher Ct means that more cycles were needed, so there was less at the start.","Right: it crossed the threshold 3.5 cycles earlier.","Every sample with some template crosses in the end. The cycle is what matters.","The cycle number already holds the answer."]}},{"id":"cel-pcr-qpcr-6","type":"numeric","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"4","level":"apply","diff":3,"stimulus":"pcr-qpcr-s2","q":"By what factor did cold water raise the mRNA of gene K, corrected with the reference gene?","numeric":{"from":{"fn":"ddCt","args":[23.5,18.5,27,18]},"prob":false,"unit":"times","askUnit":false,"tol":0.3,"mistakes":[{"from":{"fn":"pow","args":[2,3.5]},"why":"That skips the reference gene. The cold sample held less RNA in total, as its reference Ct shows.","value":11.313708499},{"value":4,"why":"That is the difference in cycles. Each cycle is a doubling, so raise 2 to that power."},{"from":{"fn":"pow","args":[2,-4]},"why":"That is the reverse comparison, warm divided by cold.","value":0.0625}],"answer":16},"why":{"correct":"Cold: 23.5 − 18.5 = 5.0. Warm: 27.0 − 18.0 = 9.0. The difference is −4.0, and \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmn>4\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>16\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">2^{4} = 16\u003c/annotation>\u003c/semantics>\u003c/math> times."}},{"id":"cel-pcr-qpcr-7","type":"single","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"5","level":"analyze","diff":2,"stimulus":"pcr-qpcr-s2","q":"What does the sample without reverse transcriptase test?","options":["Whether the primers fit gene K","Whether the fish were cold for long enough","Whether the mRNA was broken down","Whether leftover genomic DNA adds to the signal"],"correct":3,"why":{"correct":"Here it crosses 13.5 cycles later than the real sample, which is about 10,000 times less. The leftover DNA does not matter.","options":["The other samples show that they do.","That is about the biology, not about this control.","A tube without the enzyme cannot show the quality of the mRNA.","Right: without the enzyme no cDNA is made, so any product comes from DNA that was in the RNA sample."]}},{"id":"cel-pcr-qpcr-12","type":"numeric","unit":"molecular-techniques","topic":"pcr-qpcr","practice":"4","level":"apply","diff":1,"q":"A tube starts with 40 copies of a DNA. How many copies are there after 20 cycles of perfect PCR? To type a power of ten, write 7 × 10\u003csup>9\u003c/sup> as 7e9.","numeric":{"from":{"fn":"pcr","args":[40,20,1]},"prob":false,"rel":0.02,"mistakes":[{"from":{"fn":"mul","args":[40,20,2]},"why":"Each cycle doubles what is there, so multiply by 2 twenty times. Do not multiply by 40.","value":1600},{"from":{"fn":"pow","args":[40,20]},"why":"The 40 copies are the start. The 2 is raised to the number of cycles.","value":1.09951162778e+32}],"answer":41943040},"why":{"correct":"\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmn>40\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmn>20\u003c/mn>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">40 \\times 2^{20}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>40\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>048\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>576\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 40 \\times 1,048,576\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>4.2\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>7\u003c/mn>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 4.2 \\times 10^7\u003c/annotation>\u003c/semantics>\u003c/math>."}}],"stimuli":{"pcr-qpcr-s1":{"kind":"quantitative","title":"Checking the controls","html":"\u003cdiv class=\"cel-stim-text\">A test for a plant virus uses PCR. The two primers give a 450 bp product if virus DNA is there. A lab ran these tubes on Monday and again on Tuesday.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Products of the virus test (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Products of the virus test (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Tube\u003c/th>\u003cth scope=\"col\">What was in it\u003c/th>\u003cth scope=\"col\">Monday\u003c/th>\u003cth scope=\"col\">Tuesday\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>Leaf with the virus\u003c/td>\u003ctd>450 bp\u003c/td>\u003ctd>450 bp\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>Healthy leaf\u003c/td>\u003ctd>Nothing\u003c/td>\u003ctd>450 bp (faint)\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>Water in place of DNA\u003c/td>\u003ctd>Nothing\u003c/td>\u003ctd>450 bp (faint)\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>Leaf with the virus, one primer left out\u003c/td>\u003ctd>Nothing\u003c/td>\u003ctd>Nothing\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"},"pcr-qpcr-s2":{"kind":"quantitative","title":"A gene that answers to cold","html":"\u003cdiv class=\"cel-stim-text\">Researchers made DNA copies (cDNA) of all the mRNA in fish muscle and measured two genes by quantitative PCR. Assume perfect doubling in each cycle. The reference gene has the same mRNA level in warm and cold fish.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Threshold cycles (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Threshold cycles (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">Ct, gene K\u003c/th>\u003cth scope=\"col\">Ct, reference gene\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Warm water\u003c/th>\u003ctd>27.0\u003c/td>\u003ctd>18.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Cold water\u003c/th>\u003ctd>23.5\u003c/td>\u003ctd>18.5\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Cold water, no reverse transcriptase\u003c/th>\u003ctd>37.0\u003c/td>\u003ctd>36.5\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">No template\u003c/th>\u003ctd>None\u003c/td>\u003ctd>None\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-expr.js" defer></script>
+<script src="../assets/cel-math.js" defer></script>
+<script src="../assets/cel-calc.js" defer></script>
+<script src="../assets/cel-grade.js" defer></script>
+<script src="../assets/cel-questions.js" defer></script>
+<script src="../assets/cel-lesson.js" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+</body>
+</html>

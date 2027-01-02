@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random variables and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Open the nest of a kestrel in summer and count the chicks that will leave it. It may be 0, 1, 2, 3 or 4.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/random-variable-mean-variance.html">
+<meta property="og:title" content="Random variables and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Open the nest of a kestrel in summer and count the chicks that will leave it. It may be 0, 1, 2, 3 or 4.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/random-variable-mean-variance.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/random-variable-mean-variance.html#reading",
+      "name": "Random variables and expected value",
+      "url": "https://levlprep.com/biostatistics/notes/random-variable-mean-variance.html",
+      "description": "Open the nest of a kestrel in summer and count the chicks that will leave it. It may be 0, 1, 2, 3 or 4.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "random variables and expected value explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability distributions",
+          "item": "https://levlprep.com/biostatistics/chapters/distributions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Random variables and expected value: notes",
+          "item": "https://levlprep.com/biostatistics/notes/random-variable-mean-variance.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="random-variable-mean-variance" data-unit="distributions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/distributions.html">Probability distributions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Random variables and expected value: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.1</p>
+<h1 class="deck bk-title" id="r3Title">Random variables <span>and expected value</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=random-variable-mean-variance">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/random-variable-mean-variance.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="random-variable-mean-variance">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/rates-risk-screening.html"><span class="bk-toc-n">5</span>Rates, risk and screening tests</a>
+    <a class="bk-toc-chap" href="../chapters/distributions.html"><span class="bk-toc-chap-n">6</span><span><b>Probability distributions</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="distributions"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="random-variable-mean-variance"><a href="#main" aria-current="page"><span class="bk-toc-n">6.1</span>Random variables and expected value</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-number-that-depends-on-chance">A number that depends on chance</a><a href="#the-expected-value">The expected value</a><a href="#variance-and-standard-deviation">Variance and standard deviation</a><a href="#shift-stretch-add">Shift, stretch, add</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="binomial-probabilities"><a href="binomial-probabilities.html"><span class="bk-toc-n">6.2</span>The binomial distribution</a></li><li data-toc-t="poisson-counts"><a href="poisson-counts.html"><span class="bk-toc-n">6.3</span>The Poisson distribution</a></li><li data-toc-t="geometric-hypergeometric"><a href="geometric-hypergeometric.html"><span class="bk-toc-n">6.4</span>Geometric and hypergeometric distributions</a></li><li data-toc-t="normal-curve"><a href="normal-curve.html"><span class="bk-toc-n">6.5</span>The normal distribution and density curves</a></li><li data-toc-t="z-scores-normal-areas"><a href="z-scores-normal-areas.html"><span class="bk-toc-n">6.6</span>Z-scores and areas under the normal curve</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Open the nest of a kestrel in summer and count the chicks that will leave it. It may be 0, 1, 2, 3 or 4. From years of records, a biologist gives each number a <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> (invented here):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Chicks, <i>x</i></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th><i>P</i>(<i>X</i> = <i>x</i>)</th><td>0.10</td><td>0.15</td><td>0.25</td><td>0.30</td><td>0.20</td></tr></tbody>
+</table></div>
+
+<h2 id="a-number-that-depends-on-chance">A number that depends on chance</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="random-variable">random variable</span></b> is a number whose value depends on chance. We write it with a capital letter, <i>X</i>, and use a small <i>x</i> for the values it can take. Its <b><span class="gl" tabindex="0" data-c="probability-distribution">probability distribution</span></b> is the list of values with their probabilities. Two rules hold for each such list: no probability is below 0, and together they add up to 1.</p>
+<p>The number of chicks is a <b><span class="gl" tabindex="0" data-c="discrete-random-variable">discrete random variable</span></b>, because you can list its values. The weight of a chick is a <b><span class="gl" tabindex="0" data-c="continuous-random-variable">continuous random variable</span></b>, because it can be any number in a range. This topic and the next three deal with counts. Measurements get their own curves later in this chapter.</p>
+<p>A <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="frequency-table">frequency table</a> describes data you have. A probability <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> describes the process that makes the data.</p>
+
+<h2 id="the-expected-value">The expected value</h2>
+<p>Imagine 100 nests. About 10 have 0 chicks, 15 have 1, 25 have 2, 30 have 3 and 20 have 4. Average them, and you have the <b><span class="gl" tabindex="0" data-c="expected-value">expected value</span></b>. The short way is to weight each value by its probability:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi>μ</mi><mo>=</mo><mtext>sum of </mtext><mi>x</mi><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E(X) = \mu = \text{sum of } x \times P(x)</annotation></semantics></math></p>
+<p>Here it is 0(0.10) + 1(0.15) + 2(0.25) + 3(0.30) + 4(0.20) = 2.35 chicks.</p>
+<figure id="fig-balance"  class="bst-figure"><div class="bst-figimg" data-fig="expected-value-balance"><img src="../figures/expected-value-balance.svg" alt="A bar graph of the probabilities for 0, 1, 2, 3 and 4 chicks: 0.10, 0.15, 0.25, 0.30 and 0.20. A triangle under the axis at 2.35 marks the expected value, the point where the bars would balance." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> If the bars were weights on a plank, it would balance at 2.35. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>No nest has 2.35 chicks. The number is about the long run: 1,000 nests should give about 2,350 chicks. It is the mean of the distribution, so it gets the letter μ, like the mean of a <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a>.</p>
+
+<h2 id="variance-and-standard-deviation">Variance and standard deviation</h2>
+<p>How far do single nests stray from 2.35? The <b><span class="gl" tabindex="0" data-c="variance-random-variable">variance of a random variable</span></b> is the <a class="gl" href="../notes/mean-median-mode.html" data-c="weighted-mean">weighted average</a> of the squared distances from the mean.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mtext>sum of </mtext><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 = \text{sum of } (x - \mu)^2 \times P(x)</annotation></semantics></math></p>
+<p>There is no "<i>n</i> − 1" here. That belongs to samples, and this is the full distribution. By hand, a shortcut is faster: take the mean of the squares, and subtract the square of the mean.</p>
+<div class="worked">
+<p><b>Worked problem: the spread of the kestrel nests.</b> Find the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> and the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> of <i>X</i>.</p>
+<p><b>1. Mean of the squares:</b> 0(0.10) + 1(0.15) + 4(0.25) + 9(0.30) + 16(0.20) = 7.05.</p>
+<p><b>2. Square of the mean:</b> 2.35² = 5.5225.</p>
+<p><b>3. Variance:</b> 7.05 − 5.5225 = 1.53.</p>
+<p><b>4. Standard deviation:</b> √1.53 = 1.24 chicks. Typical nests lie about 1.2 chicks from the mean.</p>
+</div>
+
+<h2 id="shift-stretch-add">Shift, stretch, add</h2>
+<p>You often need a new variable made from an old one. Three rules cover most cases.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>New variable</th><th>Mean</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><th><i>X</i> + <i>a</i> (add a constant)</th><td>μ + <i>a</i></td><td>the same</td></tr>
+<tr><th><i>bX</i> (multiply by a constant)</th><td><i>b</i>μ</td><td><i>b</i>²σ²</td></tr>
+<tr><th><i>X</i> + <i>Y</i> (independent)</th><td>the means add</td><td>the variances add</td></tr>
+<tr><th><i>X</i> − <i>Y</i> (independent)</th><td>the means subtract</td><td>the variances <i>add</i></td></tr>
+</tbody>
+</table></div>
+<p>Means add even if <i>X</i> and <i>Y</i> depend on each other. The simple rule for variances needs independence.</p>
+<p>The last row surprises people. A difference is more uncertain than either part, because either part can be off. We will lean on this rule whenever we compare two groups.</p>
+<div class="worked">
+<p><b>Worked problem: feeding two nests.</b> A warden watches two kestrel nests that do not affect each other. Each chick needs 60 g of food a day, and each pair of parents 150 g. Find the mean and the standard deviation of the total food needed per day.</p>
+<p><b>1. Total chicks.</b> Mean: 2.35 + 2.35 = 4.70. Variance: 1.5275 + 1.5275 = 3.055.</p>
+<p><b>2. Food in grams:</b> 60 × chicks + 300 for the four parents.</p>
+<p><b>3. Mean:</b> 60 × 4.70 + 300 = 582 g.</p>
+<p><b>4. Standard deviation.</b> For the chicks it is √3.055 = 1.75. Multiply by 60: 105 g. The 300 g add nothing to the spread.</p>
+</div>
+<p>Note step 1. Two different nests give a standard deviation of 1.75, not 2 × 1.24 = 2.47. A poor nest is often paired with a better one, and part of the spread cancels.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Averaging the values without the probabilities.</b> (0 + 1 + 2 + 3 + 4)/5 is right only if all values are equally likely.</li>
+<li><b>Rounding the expected value to a possible value.</b> Keep 2.35. It is an average.</li>
+<li><b>Adding standard deviations.</b> Add variances, then take the square root.</li>
+<li><b>Expecting the average soon.</b> Three nests can easily average 1 or 4. The promise is for many nests.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:random-variable-mean-variance">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="roc-likelihood-ratios.html"><span>&larr; Previous topic</span><b>ROC curves and likelihood ratios for tests</b></a><a class="tb-chapter-link next" href="binomial-probabilities.html"><span>Next topic &rarr;</span><b>The binomial distribution</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/random-variable-mean-variance.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:random-variable-mean-variance">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

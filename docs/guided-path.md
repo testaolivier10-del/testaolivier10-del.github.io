@@ -208,3 +208,22 @@ asks class test or the exam (and for a class test which topics and when) and bui
 first, mixed sets, timed practice, then test day. `review` and `cram` are out of every course's `data/pages.json`
 (the builders no longer write those pages; their hand-made redirects stay), the path has no cram link, the Exam
 tab has no cram line, and the exam date cell shows in every course's Exam settings.
+
+## Short path and All topics (owner 2026-12-27)
+
+Why: in session recordings visitors opened the unit cards on the course home looking for a topic, and got the winding
+path instead of a list. Approved on a mockup (Project doc levlprep-path-topics-mockup-2026-12-27); live in every course.
+- Path: no unit cards. One trail: the last finished stop, the current one and the next four (`drawTrail` in path.js).
+  "See full path" draws every stop with a label where each unit starts; "Change where you start" opens the setup.
+- The header says "Unit 5 of 8 · Heredity" and "Your path" (no course name, no exam percentage). Once a path is made,
+  Edit, pace, exam date and the weekly bar sit in it (`#lpMine`); the separate "Your path" card is gone. The colour key
+  and the sign-in line sit under the trail.
+- All topics (`#topics`; `topicList` in scripts/lib/r3-home.mjs paints it first, `renderTopics` in path.js redraws it with
+  progress): units left, topics right, full width; a list that opens in place under 760px. A row is only the topic's
+  name and opens the textbook there (`bookUrl`), which has the Read | Interactive switch and the practice button. The
+  first paint has every unit but only the first one's topics (page budgets), linked to the notes pages.
+- "Find a topic" jumps there: in the path's header, and in the Up next card under 900px.
+- Notes pages: "Practice this lesson" now opens that topic's practice (it opened the lesson); the side card's link to
+  the lesson is called "Interactive lesson" (scripts/lib/r3-reading.mjs).
+- Watch: events `topic_find`, `topics_unit`, `topic_open`, `path_full`; before this, 1 of about 44 course home visits in
+  30 days went on to Learn.

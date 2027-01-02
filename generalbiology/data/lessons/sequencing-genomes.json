@@ -1,0 +1,71 @@
+{
+ "topic": "sequencing-genomes",
+ "hook": "Reading the first human genome took 13 years of work in many countries and ended in 2003. In 2022 the cost of reading one was about 500 dollars. And the surprise is still the same: only 1.5% of those three billion letters spell out proteins.",
+ "prereq": [
+  {
+   "q": "Which end of a growing DNA strand can the polymerase add to?",
+   "options": [
+    "The 3′ end",
+    "The 5′ end",
+    "Either end"
+   ],
+   "correct": 0,
+   "why": "The next nucleotide joins a 3′ OH group.",
+   "review": "how-dna-replicates"
+  },
+  {
+   "q": "In gel electrophoresis, which DNA pieces move farthest?",
+   "options": [
+    "The shortest",
+    "The longest",
+    "The ones with the most G"
+   ],
+   "correct": 0,
+   "why": "Short pieces slip through the mesh more easily.",
+   "review": "pcr-gel-electrophoresis"
+  }
+ ],
+ "figure": {
+  "figure": "sequencing-genomes-sanger",
+  "caption": "Every chain starts at the same primer and stops at a labeled base."
+ },
+ "chain": [
+  {
+   "cause": "A few labeled nucleotides in the mix stop the chain",
+   "effect": "copies end at every possible base"
+  },
+  {
+   "cause": "The chains are sorted by length",
+   "effect": "the labels read off the sequence"
+  },
+  {
+   "cause": "Millions of short pieces are read at the same time",
+   "effect": "a whole genome can be covered many times"
+  },
+  {
+   "cause": "A computer matches the overlaps",
+   "effect": "short reads become long sequences"
+  }
+ ],
+ "ideas": [
+  "Read a Sanger result from the shortest chain to the longest. That is the new strand, 5′ to 3′.",
+  "Coverage = bases read / genome length.",
+  "About 1.5% of the human genome codes for proteins, and nearly half comes from transposable elements.",
+  "Genome size and gene number do not rank living things by complexity."
+ ],
+ "misconception": {
+  "wrong": "DNA that does not code for protein is useless.",
+  "right": "Some noncoding DNA has clear jobs: promoters, enhancers, telomeres, and genes for tRNA and rRNA. For much of the rest no job is known, and biologists still debate how much matters."
+ },
+ "check": [
+  "gbi-sequencing-genomes-1",
+  "gbi-sequencing-genomes-2",
+  "gbi-sequencing-genomes-3",
+  "gbi-sequencing-genomes-6",
+  "gbi-sequencing-genomes-7",
+  "gbi-sequencing-genomes-8",
+  "gbi-sequencing-genomes-10",
+  "gbi-sequencing-genomes-14"
+ ],
+ "summary": "Sequencing finds the order of the bases. The Sanger method uses nucleotides that stop the chain. Newer methods read millions of pieces at once, and computers assemble them. Only a small part of the human genome codes for proteins. The rest holds introns, control regions and a great many copies of transposable elements."
+}

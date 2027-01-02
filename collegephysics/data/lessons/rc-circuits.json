@@ -1,0 +1,82 @@
+{
+ "topic": "rc-circuits",
+ "hook": "Turn off some devices and a small light on them fades over a second or two. It is living on a capacitor that empties through a resistor. The same slow fade sets the pace of heart pacemakers, and it limits how fast your nerves can work.",
+ "prereq": [
+  {
+   "q": "A 5 μF capacitor has 10 V across it. What is its charge?",
+   "options": [
+    "50 μC",
+    "2 μC",
+    "15 μC"
+   ],
+   "correct": 0,
+   "why": "<i>Q</i> = <i>CV</i>. As the charge leaves, the voltage falls with it.",
+   "review": "capacitors-dielectrics"
+  },
+  {
+   "q": "What current does 6 V drive through 300 Ω?",
+   "options": [
+    "20 mA",
+    "50 mA",
+    "1.8 A"
+   ],
+   "correct": 0,
+   "why": "6/300 = 0.020 A. A capacitor pushes current through a resistor in the same way.",
+   "review": "resistance-ohms-law"
+  },
+  {
+   "q": "Go around a loop with a battery, a resistor and a capacitor. What do the changes in potential add up to?",
+   "options": [
+    "Zero",
+    "The battery voltage",
+    "It depends on the time"
+   ],
+   "correct": 0,
+   "why": "The loop rule holds at every moment, also while the values change.",
+   "review": "kirchhoffs-rules"
+  }
+ ],
+ "figure": {
+  "figure": "rc-circuits-discharging",
+  "caption": "Each time constant takes away the same fraction, not the same amount."
+ },
+ "chain": [
+  {
+   "cause": "A charged capacitor is joined to a resistor",
+   "effect": "its voltage drives a current"
+  },
+  {
+   "cause": "The current carries charge away",
+   "effect": "the voltage falls, so the current gets smaller"
+  },
+  {
+   "cause": "A smaller current drains the rest more slowly",
+   "effect": "the fall gets gentler and gentler"
+  },
+  {
+   "cause": "The resistance or the capacitance is larger",
+   "effect": "the whole process takes longer: τ = <i>RC</i>"
+  }
+ ],
+ "ideas": [
+  "<b>Time constant:</b> $\\tau = RC$, in seconds.",
+  "<b>Discharging:</b> $V = V_0e^{-t/RC}$. After 1τ 37% is left, and after 5τ less than 1%.",
+  "<b>Charging:</b> $V = V_0(1 - e^{-t/RC})$. After 1τ it is at 63%.",
+  "An uncharged capacitor acts like a wire at first. A full one acts like a gap."
+ ],
+ "misconception": {
+  "wrong": "A capacitor loses the same number of volts in each second.",
+  "right": "It loses the same <i>fraction</i>. If it falls from 100 V to 50 V in the first second, it falls to 25 V in the next, not to zero."
+ },
+ "check": [
+  "cph-rc-circuits-1",
+  "cph-rc-circuits-2",
+  "cph-rc-circuits-3",
+  "cph-rc-circuits-4",
+  "cph-rc-circuits-6",
+  "cph-rc-circuits-7",
+  "cph-rc-circuits-12",
+  "cph-rc-circuits-14"
+ ],
+ "summary": "A capacitor charges and discharges through a resistor in a time set by <i>RC</i>. When it discharges, its voltage, charge and current fall by the same fraction in each equal time. When it charges, it rises quickly at first and then levels off. After about five time constants, the change is over for practical purposes."
+}

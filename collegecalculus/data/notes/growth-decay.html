@@ -1,0 +1,60 @@
+<p>Ten people who tell a story can tell it to ten others in an hour. A thousand people can tell it to a thousand. The more there are, the faster the number grows. In a radioactive sample it is the other way round: the fewer atoms are left, the fewer decay in the next second. One short equation covers both.</p>
+
+<h2>A rate proportional to the amount</h2>
+<p>Let $y$ be the amount at time $t$. If its rate of change is proportional to the amount itself, then</p>
+<p>$$\frac{dy}{dt} = ky$$</p>
+<p>with a constant $k$. This is an equation for an unknown function. Which function is, up to a factor, its own derivative? You know one: $e^t$. Try $y = Ce^{kt}$. The chain rule gives $\frac{dy}{dt} = C \cdot ke^{kt} = ky$. It works for any constant $C$. At $t = 0$ we get $y = C$, so $C$ is the starting amount $y_0$:</p>
+<p>$$y = y_0e^{kt}$$</p>
+<p>There are no other solutions. (If $y$ is one, the derivative of $y \cdot e^{-kt}$ turns out to be 0, so that product is constant.) For $k \gt 0$ this is <b>exponential growth</b>, for $k \lt 0$ <b>exponential decay</b>. The number $k$ is the <b>growth constant</b>. Because $k = \frac{y'}{y}$, it is the relative rate of change, and its unit is "per hour" or "per year".</p>
+<figure id="fig-factor" data-fig="growth-decay-factor-step"><figcaption>In equal times the line gains equal amounts and the curve gains equal factors.</figcaption></figure>
+
+<h2>Doubling time and half-life</h2>
+<p>How long does it take to double? Solve $y_0e^{kt} = 2y_0$. The starting amount cancels, and $t = \frac{\ln 2}{k}$. This is the <b>doubling time</b>. It does not depend on how much you have. For decay the <b>half-life</b> is</p>
+<p>$$t_{1/2} = \frac{\ln 2}{|k|}$$</p>
+<p>If you know the half-life $H$, you can skip $k$ and write $y = y_0\left(\frac{1}{2}\right)^{t/H}$. It is the same function in other letters.</p>
+<figure id="fig-tracer" data-fig="growth-decay-tracer"><figcaption>Fluorine-18, a tracer for scans. The loss gets smaller and smaller, but the time for half of it stays 110 minutes.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from two data points.</b> A yeast culture weighs 3.0 g at noon and 4.2 g at 14:00. Assume exponential growth. When does it reach 10 g?</p>
+<p><b>1. Start:</b> count $t$ in hours from noon, so $y = 3e^{kt}$.</p>
+<p><b>2. Find $k$:</b> $3e^{2k} = 4.2$ gives $k = \frac{\ln 1.4}{2} \approx 0.168$ per hour.</p>
+<p><b>3. Solve for the time:</b> $3e^{kt} = 10$ gives $t = \frac{\ln\frac{10}{3}}{k} \approx \frac{1.204}{0.168} \approx 7.2$ hours.</p>
+<p><b>4. Answer:</b> shortly after 19:00, if food and space last that long.</p>
+</div>
+
+<h2>Reading age from carbon</h2>
+<p>Living things take in carbon-14 from the air, so their share of it stays steady. When they die, no new carbon-14 comes in, and what is there decays with a half-life of about 5,730 years.</p>
+<div class="worked">
+<p><b>Worked problem: a wooden bowl.</b> A bowl has 58% of the carbon-14 of living wood. How old is the wood?</p>
+<p><b>1. Model:</b> $\left(\frac{1}{2}\right)^{t/5730} = 0.58$.</p>
+<p><b>2. Take logs:</b> $\frac{t}{5730}\ln\frac{1}{2} = \ln 0.58$.</p>
+<p><b>3. Solve:</b> $t = 5730 \cdot \frac{\ln 0.58}{\ln 0.5} \approx 5730 \cdot 0.786 \approx 4500$ years.</p>
+<p><b>4. Does it fit?</b> A bit more than half is left, so a bit less than one half-life has passed. Yes.</p>
+</div>
+<p>Real laboratories correct this number, because the share of carbon-14 in the air has not always been the same.</p>
+
+<h2>Interest at every moment</h2>
+<p>With yearly interest at the rate $r$, an amount $P$ grows to $P(1 + r)^t$ after $t$ years. If the bank adds a twelfth of the interest each month, you get $P\left(1 + \frac{r}{12}\right)^{12t}$, which is a little more. Split the year more and more finely, and the amount comes close to</p>
+<p>$$A = Pe^{rt}$$</p>
+<p>This is <b>continuous compounding</b>. The money satisfies $\frac{dA}{dt} = rA$, so it is exponential growth with $k = r$.</p>
+<table class="compare">
+<thead><tr><th>1,000 dollars, 6% a year, 10 years</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>Simple interest</th><td>$1000(1 + 0.06 \cdot 10)$</td><td>1,600.00</td></tr>
+<tr><th>Yearly</th><td>$1000 \cdot 1.06^{10}$</td><td>1,790.85</td></tr>
+<tr><th>Monthly</th><td>$1000 \cdot 1.005^{120}$</td><td>1,819.40</td></tr>
+<tr><th>Continuous</th><td>$1000e^{0.6}$</td><td>1,822.12</td></tr>
+</tbody>
+</table>
+<p>The largest jump comes from earning interest on interest at all. After that, adding it more often changes little.</p>
+
+<h2>Where the model ends</h2>
+<p>Nothing grows exponentially forever. A pond fills up, food runs out, a rumor runs out of people. The equation $\frac{dy}{dt} = ky$ describes the early phase. Later in the course you will meet a model that has a limit built in, and others in which something flows in while it decays.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing the time in proportion.</b> If half is gone after 110 minutes, a quarter is not gone after 55. About 29% is.</li>
+<li><b>Mixing up $k$ and the yearly percent.</b> $k = 0.05$ means a factor $e^{0.05}$ per year, or 5.13%.</li>
+<li><b>Losing the minus sign.</b> For decay $k$ is negative.</li>
+<li><b>Mixing time units.</b> If $k$ is per minute, $t$ has to be in minutes.</li>
+<li><b>Rounding $k$ too early.</b> It sits in an exponent, so a small error grows.</li>
+</ul>

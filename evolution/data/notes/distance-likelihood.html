@@ -1,0 +1,57 @@
+<p>Parsimony counts the changes that the data force on you. But DNA has just four letters. A site can go from A to G and back to A, and you would see nothing at all. The methods in this topic face that problem. They use a model of how DNA changes to estimate what you cannot see.</p>
+
+<h2>Distance methods</h2>
+<p>A <b>distance matrix</b> lists how different each pair of taxa is. The simplest way to a tree is <b>UPGMA</b>: join the closest pair, treat it as one group, average its distances to the rest, and repeat.</p>
+<div class="worked">
+<p><b>Worked problem: UPGMA step by step.</b> Distances in changes per 100 sites: K to L 4, K to M 10, L to M 12. Build the tree.</p>
+<p><b>1. Closest pair:</b> K and L, at 4. Their branch point lies at half of it, 2.</p>
+<p><b>2. Average distance to M:</b> (10 + 12) / 2 = 11.</p>
+<p><b>3. Join M:</b> the branch point lies at 11 / 2 = 5.5.</p>
+<p><b>4. Tree:</b> ((K,L),M), with M splitting off at 5.5 and the pair K and L at 2.</p>
+</div>
+<p>UPGMA puts all tips at the same distance from the root. That is right only if all lineages change at one rate. If one is fast, the method fails:</p>
+<figure id="fig-rates" data-fig="distance-likelihood-rates"><figcaption>F and G are sisters. F changed four times as fast, so G is more similar to H.</figcaption></figure>
+<p><b>Neighbor joining</b> is almost as quick and corrects for this. It asks which pair is close <i>compared with how far each is from everything else</i>. It gives a tree with branches of different length and no root.</p>
+
+<h2>Changes you cannot see</h2>
+<p>When a site changes twice, you count one difference or none. These <b>multiple hits</b> are rare between close relatives and common between distant ones. Two random sequences still match at one site in four, so differences level off near 75%.</p>
+<figure id="fig-sat" data-fig="distance-likelihood-saturation"><figcaption>Computed from the Jukes-Cantor model. Near the red line the sequences hold almost no record of time.</figcaption></figure>
+<p>A <b>substitution model</b> estimates the hidden part. The simplest is named after Thomas Jukes and Charles Cantor (1969). All changes are equally likely, and:</p>
+<p>$$d = -\frac{3}{4} \ln\left(1 - \frac{4}{3} p\right)$$</p>
+<p>Here <i>p</i> is the share of sites that differ and <i>d</i> is the estimated number of changes per site.</p>
+<div class="worked">
+<p><b>Worked problem: correct a distance.</b> Two mussels differ at 240 of 800 sites. How many changes per site have happened?</p>
+<p><b>1. Share that differs:</b> <i>p</i> = 240 / 800 = 0.30.</p>
+<p><b>2. Inside the log:</b> 1 − (4/3)(0.30) = 0.60.</p>
+<p><b>3. Log:</b> ln 0.60 = −0.511.</p>
+<p><b>4. Multiply:</b> <i>d</i> = −0.75 × (−0.511) = 0.38. About a fifth of the changes are hidden.</p>
+<p><b>5. Check:</b> <i>d</i> must always be larger than <i>p</i>.</p>
+</div>
+<p>Richer models let some changes be more common than others and let some sites change faster than others. Real DNA does both.</p>
+
+<h2>Maximum likelihood</h2>
+<p>A distance matrix throws away the sites. <b>Maximum likelihood</b> keeps them. For a given tree, branch lengths and model, you can work out the probability of getting exactly these sequences. The program tries many trees and keeps the one that makes the data most probable. The numbers are tiny, so their logs are reported, and the best tree has the log-likelihood closest to zero.</p>
+
+<h2>Bayesian inference</h2>
+<p>Likelihood is the probability of the data, given the tree. What you would like is the probability of the tree, given the data. <b>Bayesian inference</b> gets there by adding a prior, a statement of how probable each tree was before the data. The result is the <b>posterior probability</b>. With three trees that were equally likely at the start:</p>
+<p>$$posterior_1 = \frac{L_1}{L_1 + L_2 + L_3}$$</p>
+<p>In practice there are far too many trees for this sum. Programs wander through the possible trees and spend time in each in proportion to its posterior. Then they report how often each clade turned up.</p>
+<table class="compare">
+<thead><tr><th>Method</th><th>What it asks</th><th>Good side</th><th>Weak side</th></tr></thead>
+<tbody>
+<tr><th>Parsimony</th><td>Fewest changes?</td><td>Simple, no model needed</td><td>Fooled by long branches</td></tr>
+<tr><th>UPGMA</th><td>Which groups are most similar?</td><td>Very quick</td><td>Wrong if rates differ</td></tr>
+<tr><th>Neighbor joining</th><td>Which pairs are close after correction?</td><td>Quick, allows different rates</td><td>Loses detail about sites</td></tr>
+<tr><th>Maximum likelihood</th><td>Which tree makes the data most probable?</td><td>Uses every site</td><td>Slow, depends on the model</td></tr>
+<tr><th>Bayesian</th><td>How probable is each tree?</td><td>Gives a probability directly</td><td>Slow, depends on model and prior</td></tr>
+</tbody>
+</table>
+<p>When several methods give the same tree, that is reassuring. When they differ, ask which one's assumptions the data break.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking the more negative log-likelihood as better.</b> −500 beats −510.</li>
+<li><b>Swapping likelihood and posterior.</b> One is about the data, the other about the tree.</li>
+<li><b>Using raw differences for distant species.</b> Correct them first.</li>
+<li><b>Trusting UPGMA because it is easy.</b> Ask whether the rates are equal.</li>
+</ul>

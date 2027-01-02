@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "social-mobility-s1": {
+   "kind": "quantitative",
+   "title": "From the bottom to the top",
+   "text": "Researchers looked at children from the poorest fifth of families and asked what percent of them reached the richest fifth as adults.",
+   "source": "Figures collected by Raj Chetty, in Focus 32(1), Institute for Research on Poverty, University of Wisconsin",
+   "table": {
+    "caption": "Children from the bottom fifth",
+    "cols": [
+     "Country",
+     "Reached the top fifth"
+    ],
+    "rows": [
+     [
+      "United States",
+      "7.5%"
+     ],
+     [
+      "United Kingdom",
+      "9.0%"
+     ],
+     [
+      "Denmark",
+      "11.7%"
+     ],
+     [
+      "Canada",
+      "13.5%"
+     ]
+    ]
+   }
+  },
+  "social-mobility-s2": {
+   "kind": "quantitative",
+   "title": "Parents and children in Weld",
+   "text": "In the town of Weld, 100 sampled parents had manual jobs and 100 had office jobs. This table shows what their 200 grown children do.",
+   "invented": true,
+   "table": {
+    "caption": "Jobs of parents and of their grown children (invented data for practice)",
+    "cols": [
+     "Parent's job",
+     "Child: manual",
+     "Child: office",
+     "All"
+    ],
+    "rows": [
+     [
+      "Manual",
+      "45",
+      "55",
+      "100"
+     ],
+     [
+      "Office",
+      "15",
+      "85",
+      "100"
+     ],
+     [
+      "All",
+      "60",
+      "140",
+      "200"
+     ]
+    ]
+   }
+  },
+  "social-mobility-s3": {
+   "kind": "quantitative",
+   "title": "Doing better than your parents",
+   "text": "Economists compared the household income of people at age 30 with that of their parents at the same age, after adjusting for prices. They then asked what would have happened to people born in the 1980s under two different histories.",
+   "source": "Raj Chetty and others, 2017, as summarized by the Stanford Institute for Economic Policy Research",
+   "table": {
+    "caption": "Share of children who out-earned their parents",
+    "cols": [
+     "Case",
+     "Earned more than their parents"
+    ],
+    "rows": [
+     [
+      "Born in the 1940s",
+      "90%"
+     ],
+     [
+      "Born in the 1980s",
+      "50%"
+     ],
+     [
+      "Born in the 1980s, if growth had been as fast as in the 1940s and 1950s",
+      "62%"
+     ],
+     [
+      "Born in the 1980s, if growth had been slow but shared as evenly as then",
+      "80%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-social-mobility-1",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bus driver's daughter becomes an architect. What is this?",
+   "options": [
+    "Upward intragenerational mobility",
+    "Horizontal mobility",
+    "Downward intergenerational mobility",
+    "Upward intergenerational mobility"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask two questions: compared with whom, and in which direction?",
+    "options": [
+     "That compares two points in one person's own life.",
+     "That is a move between positions of about the same rank.",
+     "An architect's position is usually ranked above a driver's.",
+     "Right: her position is higher than her parent's was."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-2",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the family a child is born into made no difference to later rank, what would each figure be?",
+   "stimulus": "social-mobility-s1",
+   "options": [
+    "0%",
+    "50%",
+    "20%",
+    "100%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This gives you a yardstick. Even Canada is well below it.",
+    "options": [
+     "That would mean that no child from the bottom reaches the top.",
+     "That would be more than an even chance, since the top fifth is one of five.",
+     "Right: a fifth of any group of children would land in each fifth.",
+     "That would mean that each child from the bottom reaches the top."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-3",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as likely was the climb in Canada as in the United States?",
+   "stimulus": "social-mobility-s1",
+   "why": {
+    "correct": "$\\frac{13.5}{7.5} = 1.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13.5,
+      7.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference in percentage points. The question asks how many times as likely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-4",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 2,000 children from the poorest fifth in the United States, how many would you expect to reach the top fifth?",
+   "stimulus": "social-mobility-s1",
+   "why": {
+    "correct": "$2{,}000 \\times 0.075 = 150$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      0.075
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That would be the number if birth made no difference: 20%."
+     },
+     {
+      "value": 1850,
+      "why": "That is the number who would not reach the top fifth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-5",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes further than the table does?",
+   "stimulus": "social-mobility-s1",
+   "options": [
+    "A climb from bottom to top is less common in the United States than in Canada",
+    "In each of the four countries, birth makes a difference",
+    "In each of the four countries, some poor children reach the top",
+    "Schools in Denmark are the reason for its higher figure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The numbers also come from separate studies, so small gaps between countries deserve caution.",
+    "options": [
+     "7.5% against 13.5% shows this.",
+     "All four figures are below 20%.",
+     "None of the figures is zero.",
+     "Right: the table gives results and no causes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-6",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 200 children hold a different kind of job from their parent?",
+   "stimulus": "social-mobility-s2",
+   "why": {
+    "correct": "$55 + 15 = 70$. The others, $45 + 85 = 130$, stayed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      55,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That counts the moves up. Moves down count as well."
+     },
+     {
+      "value": 130,
+      "why": "Those are the children who stayed in the parent's kind of job."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-7",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Office jobs grew from 100 to 140. How much of the movement had to happen because of that?",
+   "stimulus": "social-mobility-s2",
+   "options": [
+    "The 70 moves together",
+    "40 moves up, since 40 more office places had to be filled",
+    "The 55 moves up, since each of those children took a new job",
+    "Nothing, since the town still has 200 people in it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Structural mobility tells you about the economy. Exchange mobility tells you how open the ranks are.",
+    "options": [
+     "15 people moved down, and growth in office jobs does not require that.",
+     "Right: this is the structural part. The other 30 moves, 15 up and 15 down, are exchange.",
+     "55 moved up, but 15 of them took places left by children who moved down.",
+     "The number of people is the same. The mix of jobs is not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-8",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The daughter of a welder in Weld now works in an office. She says, \"I made it by hard work.\" What would the sociological imagination add?",
+   "stimulus": "social-mobility-s2",
+   "options": [
+    "Forty new office places opened while she was growing up",
+    "Her work had nothing to do with it, since the town changed",
+    "She has not moved, since welding is also skilled work",
+    "Her story shows that anyone in Weld could have done the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A person's effort explains who moves. The economy explains how many can.",
+    "options": [
+     "Right: her effort and the change in the town both belong in the story.",
+     "The change opened doors. She still had to go through one.",
+     "In this table she has gone from manual to office.",
+     "One case cannot show that. 45 children of manual workers did not make the move."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-9",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of mobility does this table measure?",
+   "stimulus": "social-mobility-s3",
+   "options": [
+    "Relative mobility",
+    "Horizontal mobility",
+    "Exchange mobility",
+    "Absolute mobility"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a whole country grows richer, nearly everyone can out-earn their parents while each family keeps its rank.",
+    "options": [
+     "That would compare a child's place in line with the parents' place.",
+     "That is a move to a position of about the same rank.",
+     "That is the part in which some rise and others fall in their place.",
+     "Right: it asks whether children are better off than their parents, not where they rank."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-10",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rate fell from 90% to 50%. What percent of that fall would have been undone if income had been shared as evenly as before?",
+   "stimulus": "social-mobility-s3",
+   "why": {
+    "correct": "The fall is 40 points. The rate would be 80 and not 50, so 30 points come back: $\\frac{30}{40} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        50
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          62,
+          50
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          50
+         ]
+        }
+       ]
+      },
+      "why": "That is the result for faster growth."
+     },
+     {
+      "value": 30,
+      "why": "That is the number of points. Divide it by the fall of 40 points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-11",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the authors conclude from the last two rows?",
+   "stimulus": "social-mobility-s3",
+   "options": [
+    "Growth has no effect on whether children do better than their parents",
+    "The way growth is shared mattered more than how fast it was",
+    "People born in the 1980s worked less hard than those born in the 1940s",
+    "Children are likely to out-earn their parents again in the next few years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other economists count income in other ways, for example with smaller families in mind, and find a smaller fall.",
+    "options": [
+     "It would add 12 points.",
+     "Right: sharing brings back 30 points and faster growth 12.",
+     "The study compares incomes. Effort is not in it.",
+     "The table looks back, and it makes no forecast."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-12",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"In our firm the best idea wins, whoever has it.\" Which finding would most weaken this claim to be a meritocracy?",
+   "options": [
+    "Ideas count more when the speaker went to a well-known college",
+    "The firm pays people with better ideas more than others",
+    "Some ideas fail after they have been tried out",
+    "The firm has grown quickly in the last three years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Michael Young made the word popular in 1958 in a satire. He feared a society in which the winners feel that they deserve everything.",
+    "options": [
+     "Right: then background decides along with the idea.",
+     "That is what a meritocracy promises.",
+     "Failure does not show unfair choice.",
+     "Growth says nothing about who is heard."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-13",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the same line of research, 12.9% of children from the poorest fifth reached the top fifth in San Jose and 4.5% did in Milwaukee. How many times as likely was the climb in San Jose?",
+   "why": {
+    "correct": "$\\frac{12.9}{4.5} = 2.9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12.9,
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8.4,
+      "why": "That is the gap in percentage points. The question asks how many times as likely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-14",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dario is the first in his family to become a lawyer. At work he avoids saying what his parents do. At home his cousins tease him about his new way of talking. What does his case show?",
+   "options": [
+    "Downward mobility can happen to people who work hard",
+    "Mobility within one life is more painful than mobility between generations",
+    "Upward mobility can cost a sense of belonging",
+    "A meritocracy has been reached, since a poor child became a lawyer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The case is personal, and the pattern is social: many first-generation professionals report something like it in interviews.",
+    "options": [
+     "His position has gone up, not down.",
+     "One case cannot compare the two kinds, and his is between generations.",
+     "Right: he stands between two social worlds and is at ease in neither.",
+     "One climber does not show that rewards go by merit in general."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-15",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are cases of intragenerational mobility? Select all that apply.",
+   "options": [
+    "Over twenty years a dishwasher becomes the owner of three restaurants",
+    "After a layoff at 52 a manager drives for a delivery firm",
+    "A farmer's son becomes a farmer",
+    "A doctor's daughter becomes a shop assistant"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "\"Intra\" means within, as in one life. \"Inter\" means between, as in parent and child.",
+    "options": [
+     "Right: the change happens within one working life.",
+     "Right: this is movement down within one life.",
+     "Not right: nothing has changed between the generations.",
+     "Not right: this is downward movement between generations."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-16",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two children have the same rank in school. One comes from a rich family and one from a poor family. In many studies, the first is more likely to finish college. How do defenders and critics of the meritocratic ideal both use this fact?",
+   "options": [
+    "Defenders want barriers removed, critics doubt the ideal itself",
+    "Defenders deny it, and critics accept it",
+    "Defenders say that rank in school should not count, and critics say that it should",
+    "Defenders and critics agree that birth has stopped mattering"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Critics ask whether effort itself can be separated from the home in which it was learned.",
+    "options": [
+     "Right: both accept the fact. They disagree about what follows.",
+     "The gap is well documented. The dispute is about what to do and what it means.",
+     "Defenders of merit usually want results in school to count.",
+     "The fact shows the opposite."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-mobility-17",
+   "unit": "social-class",
+   "topic": "social-mobility",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement of a pattern found across countries.",
+   "why": {
+    "correct": "It has been called the Great Gatsby curve, after the novel about a man who climbs."
+   },
+   "specific": {
+    "frame": "Countries with more unequal incomes tend to have ___ mobility between generations. This pattern is a ___, so it does not by itself show a ___.",
+    "slots": {
+     "a": {
+      "label": "Mobility",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the pattern, wide gaps between rungs go with fewer climbs."
+      }
+     },
+     "b": {
+      "label": "Kind of finding",
+      "options": [
+       "correlation",
+       "random sample",
+       "moral judgment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a way to choose people for a study.",
+       "2": "It is a finding from data."
+      }
+     },
+     "c": {
+      "label": "What is missing",
+      "options": [
+       "cause",
+       "percent",
+       "country"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Percents are easy to give.",
+       "2": "The pattern is built from many countries."
+      }
+     }
+    },
+    "model": "Countries with more unequal incomes tend to have less mobility between generations. This pattern is a correlation, so it does not by itself show a cause."
+   }
+  }
+ ]
+}

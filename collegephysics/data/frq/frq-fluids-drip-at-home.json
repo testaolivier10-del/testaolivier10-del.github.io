@@ -1,0 +1,656 @@
+{
+ "id": "frq-fluids-drip-at-home",
+ "type": "problem",
+ "points": 9,
+ "title": "A drip without a pump",
+ "units": [
+  "fluids"
+ ],
+ "topics": [
+  "pascal-gauge-pressure",
+  "viscosity-poiseuille",
+  "continuity-flow"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A drip without a pump",
+  "invented": true,
+  "text": "A patient gets fluid at home from a bag that hangs above the arm. No pump is used. The tubing is wide, so nearly all of the flow resistance is in the thin cannula that ends in the vein. The bag is soft, so the liquid in it is at the pressure of the air.",
+  "table": {
+   "caption": "A drip without a pump (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Height of the liquid surface above the cannula",
+     "0.900 m"
+    ],
+    [
+     "Density of the fluid",
+     "1020 kg/m³"
+    ],
+    [
+     "Viscosity of the fluid",
+     "1.20 × 10⁻³ Pa·s"
+    ],
+    [
+     "Inner radius of the cannula",
+     "0.250 mm"
+    ],
+    [
+     "Length of the cannula",
+     "30.0 mm"
+    ],
+    [
+     "Gauge pressure in the vein",
+     "1.30 kPa"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the gauge pressure of the fluid where it enters the cannula, and the pressure difference between the ends of the cannula. Treat the fluid in the tubing as nearly at rest.",
+   "rubric": [
+    {
+     "point": "$\\rho gh = 9.00\\text{ kPa}$.",
+     "accept": [
+      "8996 Pa"
+     ]
+    },
+    {
+     "point": "$\\Delta P = 9.00 - 1.30 = 7.70\\text{ kPa}$.",
+     "accept": [
+      "any value from 7.6 to 7.8 kPa"
+     ]
+    }
+   ],
+   "sample": "$P = \\rho gh = (1020\\text{ kg/m}^3)(9.80\\text{ m/s}^2)(0.900\\text{ m}) = 9.00 \\times 10^3\\text{ Pa}$. The vein pushes back with 1.30 kPa, so $\\Delta P = 7.70\\text{ kPa}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1020,
+             9.8
+            ]
+           },
+           0.9
+          ]
+         },
+         1300
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "kPa",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1020,
+             9.8
+            ]
+           },
+           0.9
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "The pressure in the vein works against the flow. Subtract it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the flow rate in mL/min.",
+   "rubric": [
+    {
+     "point": "Uses Poiseuille's law with the radius to the fourth power.",
+     "accept": [
+      "Q = πr⁴ΔP/(8ηL)"
+     ]
+    },
+    {
+     "point": "$Q = 3.28 \\times 10^{-7}\\text{ m}^3\\text{/s} = 20\\text{ mL/min}$.",
+     "accept": [
+      "any value from 19 to 20.5 mL/min"
+     ]
+    }
+   ],
+   "sample": "$Q = \\frac{\\pi r^4\\Delta P}{8\\eta L} = \\frac{\\pi(2.50 \\times 10^{-4}\\text{ m})^4(7.70 \\times 10^3\\text{ Pa})}{8(1.20 \\times 10^{-3}\\text{ Pa·s})(0.0300\\text{ m})} = 3.28 \\times 10^{-7}\\text{ m}^3\\text{/s}$. That is 0.328 mL/s, or 19.7 mL/min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             3.141592653589793,
+             {
+              "fn": "pow",
+              "args": [
+               0.00025,
+               4
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 1020,
+                 9.8
+                ]
+               },
+               0.9
+              ]
+             },
+             1300
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             8,
+             0.0012
+            ]
+           },
+           0.03
+          ]
+         }
+        ]
+       },
+       60000000
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               3.141592653589793,
+               {
+                "fn": "pow",
+                "args": [
+                 0.00025,
+                 4
+                ]
+               }
+              ]
+             },
+             {
+              "fn": "sub",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   1020,
+                   9.8
+                  ]
+                 },
+                 0.9
+                ]
+               },
+               1300
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               8,
+               0.0012
+              ]
+             },
+             0.03
+            ]
+           }
+          ]
+         },
+         1000000
+        ]
+       },
+       "why": "That is in mL per second. Multiply by 60."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Check that the flow in the cannula is laminar. Use Re = ρvd/η.",
+   "rubric": [
+    {
+     "point": "Average speed: $v = \\frac{Q}{\\pi r^2} = 1.67\\text{ m/s}$.",
+     "accept": [
+      "any value from 1.6 to 1.7 m/s"
+     ]
+    },
+    {
+     "point": "Re is about 710, well below 2000, so the flow is laminar.",
+     "accept": [
+      "any value from 690 to 730"
+     ]
+    }
+   ],
+   "sample": "$v = \\frac{Q}{A} = \\frac{3.28 \\times 10^{-7}\\text{ m}^3\\text{/s}}{\\pi(2.50 \\times 10^{-4}\\text{ m})^2} = 1.67\\text{ m/s}$. $Re = \\frac{(1020)(1.67)(5.00 \\times 10^{-4})}{1.20 \\times 10^{-3}} = 710$. This is far below 2000, so the flow is laminar and the law may be used.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   1020,
+                   3.141592653589793
+                  ]
+                 },
+                 {
+                  "fn": "pow",
+                  "args": [
+                   0.00025,
+                   4
+                  ]
+                 }
+                ]
+               },
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     1020,
+                     9.8
+                    ]
+                   },
+                   0.9
+                  ]
+                 },
+                 1300
+                ]
+               }
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 8,
+                 0.0012
+                ]
+               },
+               0.03
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             3.141592653589793,
+             {
+              "fn": "pow",
+              "args": [
+               0.00025,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         0.0005
+        ]
+       },
+       0.0012
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     1020,
+                     3.141592653589793
+                    ]
+                   },
+                   {
+                    "fn": "pow",
+                    "args": [
+                     0.00025,
+                     4
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "fn": "sub",
+                  "args": [
+                   {
+                    "fn": "mul",
+                    "args": [
+                     {
+                      "fn": "mul",
+                      "args": [
+                       1020,
+                       9.8
+                      ]
+                     },
+                     0.9
+                    ]
+                   },
+                   1300
+                  ]
+                 }
+                ]
+               },
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   8,
+                   0.0012
+                  ]
+                 },
+                 0.03
+                ]
+               }
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               3.141592653589793,
+               {
+                "fn": "pow",
+                "args": [
+                 0.00025,
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           0.00025
+          ]
+         },
+         0.0012
+        ]
+       },
+       "why": "This form of the Reynolds number uses the diameter, 0.500 mm."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The patient gets up, and the arm is now just 0.500 m below the surface of the liquid. To what percent of its old value does the flow rate fall?",
+   "rubric": [
+    {
+     "point": "New difference: $5.00 - 1.30 = 3.70\\text{ kPa}$. The flow goes as ΔP, so 48% is left.",
+     "accept": [
+      "any value from 46 to 50%"
+     ]
+    }
+   ],
+   "sample": "$\\rho gh = (1020)(9.80)(0.500)\\text{ Pa} = 5.00\\text{ kPa}$, so $\\Delta P = 3.70\\text{ kPa}$. Nothing else has changed: $\\frac{3.70}{7.70} = 0.48$. The flow falls to 48%, though the height fell to 56%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               1020,
+               9.8
+              ]
+             },
+             0.5
+            ]
+           },
+           1300
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1020,
+             9.8
+            ]
+           },
+           0.9
+          ]
+         },
+         1300
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           100,
+           0.5
+          ]
+         },
+         0.9
+        ]
+       },
+       "why": "The vein takes the same 1.30 kPa from both. Compare the pressure differences."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A nurse wants three times the flow. Compare two ways: hang the bag higher, or use a wider cannula of the same length. Give the height or the radius that is needed, and say which is more practical.",
+   "rubric": [
+    {
+     "point": "Height: $\\Delta P = 23.1\\text{ kPa}$ needs $\\rho gh = 24.4\\text{ kPa}$, or 2.44 m.",
+     "accept": [
+      "any value from 2.4 to 2.5 m"
+     ]
+    },
+    {
+     "point": "Radius: $3^{1/4} = 1.32$ times as large, 0.329 mm. The wider cannula is more practical.",
+     "accept": [
+      "a bag 2.4 m above the arm would be at the ceiling"
+     ]
+    }
+   ],
+   "sample": "Three times the flow needs $\\Delta P = 3(7.70) = 23.1\\text{ kPa}$. With the vein, $\\rho gh = 24.4\\text{ kPa}$, so $h = 2.44\\text{ m}$, which is near the ceiling of the room. A wider cannula needs $\\left(\\frac{r_2}{r_1}\\right)^4 = 3$, so $r_2 = 1.32(0.250\\text{ mm}) = 0.329\\text{ mm}$. That is an easy change, because the radius counts to the fourth power.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.25,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "sqrt",
+          "args": [
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.75,
+         1
+        ]
+       },
+       "why": "Three times the radius would give 81 times the flow."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

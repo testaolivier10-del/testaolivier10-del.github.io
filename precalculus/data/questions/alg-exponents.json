@@ -464,6 +464,48 @@
    "why": {
     "correct": "Negative exponent first: $\\left(\\frac{4}{9}\\right)^{-1/2} = \\left(\\frac{9}{4}\\right)^{1/2}$. The exponent $\\frac{1}{2}$ is a square root: $\\sqrt{\\frac{9}{4}} = \\frac{3}{2}$."
    }
+  },
+  {
+   "id": "pcalc-alg-exponents-17",
+   "type": "expr",
+   "unit": "skills-algebra",
+   "topic": "alg-exponents",
+   "practice": "1.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write $\\frac{27^{x} \\cdot 9}{3^{x - 1}}$ as a single power of 3.",
+   "expr": {
+    "answer": "3^(2x + 3)",
+    "vars": [
+     "x"
+    ],
+    "domain": [
+     -1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "3^(2x + 1)",
+      "why": "Subtracting $x - 1$ adds 1: $3x + 2 - x + 1$."
+     },
+     {
+      "expr": "3^(4x + 1)",
+      "why": "Division subtracts the exponent $x - 1$; it does not add it."
+     },
+     {
+      "expr": "3^(3x + 3)",
+      "why": "Subtract the $x$ as well: $3x - x = 2x$."
+     }
+    ],
+    "mode": "exact",
+    "form": {
+     "type": "power",
+     "base": 3
+    }
+   },
+   "why": {
+    "correct": "$27^x = 3^{3x}$ and $9 = 3^2$. So the exponent is $3x + 2 - (x - 1) = 2x + 3$."
+   }
   }
  ]
 }

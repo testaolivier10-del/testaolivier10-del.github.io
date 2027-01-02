@@ -531,6 +531,32 @@
      "No part of $x^2 + 2$ heads to 1."
     ]
    }
+  },
+  {
+   "id": "calc-limit-notation-17",
+   "type": "single",
+   "unit": "unit-1",
+   "topic": "limit-notation",
+   "practice": "3.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$g(x) = \\frac{x^2 - 9}{x - 3}$ for $x \\ne 3$, and $g(3) = 10$. Which statement is true?",
+   "options": [
+    "$\\lim_{x \\to 3} g(x)$ does not exist because the formula fails at 3",
+    "$\\lim_{x \\to 3} g(x) = 6$ and $g(3) = 10$",
+    "$\\lim_{x \\to 3} g(x) = 6$, so $g(3)$ must also be 6",
+    "$\\lim_{x \\to 3} g(x) = 10$ because $g(3) = 10$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For $x \\ne 3$, $\\frac{(x - 3)(x + 3)}{x - 3} = x + 3$, which approaches 6. A limit and a function value can differ.",
+    "options": [
+     "A limit looks near 3, where the formula works. The factors $x - 3$ cancel.",
+     "Correct: near 3, $g(x) = x + 3$, whatever happens at 3.",
+     "The limit does not force the value; $g(3)$ is defined separately as 10.",
+     "The limit depends on values near 3, not on the value at 3."
+    ]
+   }
   }
  ]
 }

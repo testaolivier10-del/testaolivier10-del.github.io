@@ -1,0 +1,72 @@
+{
+ "topic": "rotational-kinematics",
+ "hook": "Stand near the middle of a turning carousel and you stroll past the scenery. Stand at the edge and it rushes by. Yet nobody on the ride gets ahead of anyone else. One number describes the turning of the whole ride, and a second one, different for each rider, gives the speed.",
+ "prereq": [
+  {
+   "q": "A car goes from rest to 20 m/s in 8.0 s at a constant rate. How far does it travel?",
+   "options": [
+    "80 m",
+    "160 m",
+    "2.5 m"
+   ],
+   "correct": 0,
+   "why": "The average velocity is 10 m/s, for 8.0 s.",
+   "review": "constant-acceleration"
+  },
+  {
+   "q": "A point moves on a circle at constant speed. Which way does its acceleration point?",
+   "options": [
+    "Toward the center",
+    "Along the velocity",
+    "Away from the center"
+   ],
+   "correct": 0,
+   "why": "The velocity turns toward the center.",
+   "review": "uniform-circular-motion"
+  }
+ ],
+ "figure": {
+  "figure": "rotational-kinematics-arm",
+  "caption": "The whole arm has one angular velocity. The speed grows in step with the distance from the shoulder."
+ },
+ "chain": [
+  {
+   "cause": "Every point turns through the same angle",
+   "effect": "one ω describes the whole object"
+  },
+  {
+   "cause": "Points farther out cover a longer arc",
+   "effect": "their speed v = rω is larger"
+  },
+  {
+   "cause": "ω changes with time",
+   "effect": "there is an angular acceleration α, and points speed up along the circle"
+  },
+  {
+   "cause": "α is constant",
+   "effect": "the equations of motion on a line work, with θ, ω and α"
+  }
+ ],
+ "ideas": [
+  "<b>Radian:</b> arc length over radius. $2\\pi\\text{ rad} = 360° = 1\\text{ rev}$.",
+  "<b>From angle to distance:</b> $s = r\\theta$, $v = r\\omega$, $a_t = r\\alpha$. The angle has to be in radians.",
+  "<b>Constant α:</b> $\\omega = \\omega_0 + \\alpha t$, $\\Delta\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2$, $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$.",
+  "<b>Two parts of the acceleration:</b> $a_c = r\\omega^2$ toward the center, $a_t = r\\alpha$ along the circle.",
+  "<b>rpm to rad/s:</b> multiply by 2π and divide by 60."
+ ],
+ "misconception": {
+  "wrong": "A point on the rim has a larger angular velocity than a point near the center.",
+  "right": "Both have the same angular velocity. The point on the rim has the larger speed, because it is farther from the axis."
+ },
+ "check": [
+  "cph-rotational-kinematics-1",
+  "cph-rotational-kinematics-2",
+  "cph-rotational-kinematics-3",
+  "cph-rotational-kinematics-4",
+  "cph-rotational-kinematics-6",
+  "cph-rotational-kinematics-8",
+  "cph-rotational-kinematics-14",
+  "cph-rotational-kinematics-16"
+ ],
+ "summary": "Describe turning with θ in radians, ω and α. One set of values fits the whole object. Multiply by the distance from the axis to get the arc, the speed and the tangential acceleration of one point. For constant α, use the equations you know from motion on a line."
+}

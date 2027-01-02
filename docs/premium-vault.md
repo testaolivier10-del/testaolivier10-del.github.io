@@ -93,3 +93,12 @@ flags through `noteFreeExam`, from `nremt/assets/premium-gates.js`). Tests: `scr
 - 2026-11-08: built and tested locally (Worker tests, PGlite SQL test, Chrome checks of one vaulted lesson per
   course as Premium, free and signed out, and 77 ordinary pages for missing files). SQL migration applied the same
   day.
+
+## File limit: the second static Worker (2027-01-01)
+
+Cloudflare's free plan holds 20,000 static files per Worker, and the site with 32 courses has 19,923. So after the
+header is baked, `scripts/split-deploy.mjs` moves the free-response, chapter sheet and unit sheet pages (1,986 files)
+to `.deploy/more`, which the Worker `levlprep-more` (`worker/more/`, no address of its own) serves. The site Worker asks
+it through the `MORE` binding for the paths in `worker/site/more-files.js`; addresses do not change. It deploys before
+the site Worker. Each part stops at 19,500 files (`scripts/build-deploy.mjs`). To move more, add to `MORE_FILE`.
+Test: `scripts/test/worker-site-more.test.mjs`.

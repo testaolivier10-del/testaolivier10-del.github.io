@@ -1,0 +1,71 @@
+{
+ "topic": "effective-population-size",
+ "hook": "A beach holds 100 seals. Ninety are females, and nearly all their pups have one of the same few fathers. On paper there are 100 parents. In the gene pool, half of all copies come through a handful of males. How many seals does drift \"see\"?",
+ "prereq": [
+  {
+   "q": "How much heterozygosity does an ideal population of $N$ lose per generation?",
+   "options": [
+    "a share of $\\frac{1}{2N}$",
+    "a share of $\\frac{1}{N}$",
+    "a fixed amount of 0.01"
+   ],
+   "correct": 0,
+   "why": "There are $2N$ copies of the gene.",
+   "review": "fixation-loss"
+  },
+  {
+   "q": "In the Wright-Fisher model, each copy in the new generation is",
+   "options": [
+    "drawn at random from all copies of the parents",
+    "a copy from the fittest parent",
+    "drawn from the females"
+   ],
+   "correct": 0,
+   "why": "All parents have the same chance.",
+   "review": "genetic-drift"
+  }
+ ],
+ "figure": {
+  "figure": "effective-population-size-sexes",
+  "caption": "Look at the bars. Each sex supplies half of the genes, whether it has nine members or one."
+ },
+ "chain": [
+  {
+   "cause": "Few males breed, or few adults of any kind",
+   "effect": "many genes come through few individuals"
+  },
+  {
+   "cause": "Copies in the next generation are often copies of the same parent copy",
+   "effect": "variation falls faster"
+  },
+  {
+   "cause": "A bad year does the same",
+   "effect": "its loss stays when numbers recover"
+  },
+  {
+   "cause": "The population drifts like a smaller one",
+   "effect": "its effective size is below its count"
+  }
+ ],
+ "ideas": [
+  "Unequal sexes: $N_e = \\frac{4N_m N_f}{N_m + N_f}$. The rarer sex sets the limit.",
+  "Changing numbers: harmonic mean. The worst generations count most.",
+  "Unequal families: $N_e = \\frac{4N - 2}{V + 2}$. Random success gives $V$ near 2.",
+  "Put $N_e$ into every drift formula in place of $N$."
+ ],
+ "misconception": {
+  "wrong": "The effective size is the number of adults that breed.",
+  "right": "That is a first step. Breeders with unequal families, or one bad year, bring it lower still. Equal families can bring it above the count."
+ },
+ "check": [
+  "evo-effective-population-size-1",
+  "evo-effective-population-size-2",
+  "evo-effective-population-size-3",
+  "evo-effective-population-size-6",
+  "evo-effective-population-size-7",
+  "evo-effective-population-size-8",
+  "evo-effective-population-size-9",
+  "evo-effective-population-size-11"
+ ],
+ "summary": "Drift does not care how many heads you count. It depends on how evenly genes are passed on, now and in the past. Few breeders of one sex, large differences in family size and crashes in numbers all lower the effective size. That is the number to use for loss of variation and for the odds of fixation."
+}

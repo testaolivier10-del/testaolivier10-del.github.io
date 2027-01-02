@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "cytotoxic-t-cells-s1": {
+   "kind": "quantitative",
+   "title": "Two ways to die",
+   "text": "Activated CD8 T cells are mixed for four hours with target cells that carry the right viral peptide. Some T cells lack perforin. Some targets lack Fas.",
+   "invented": true,
+   "table": {
+    "caption": "Target cells killed in four hours (invented data for practice)",
+    "cols": [
+     "T cells",
+     "Targets with Fas killed (%)",
+     "Targets without Fas killed (%)"
+    ],
+    "rows": [
+     [
+      "complete",
+      "68",
+      "61"
+     ],
+     [
+      "without perforin",
+      "15",
+      "2"
+     ]
+    ]
+   }
+  },
+  "cytotoxic-t-cells-s2": {
+   "kind": "quantitative",
+   "title": "Filming a killer",
+   "text": "A camera follows CD8 T cells in a dish with many infected cells. The table gives typical times for one kill, counted from the first touch.",
+   "invented": true,
+   "table": {
+    "caption": "Time course of one kill (invented data for practice)",
+    "cols": [
+     "Event",
+     "Minutes after first touch"
+    ],
+    "rows": [
+     [
+      "granules gather at the contact",
+      "6"
+     ],
+     [
+      "granule contents are released",
+      "14"
+     ],
+     [
+      "T cell lets go and moves on",
+      "30"
+     ],
+     [
+      "target cell shrinks and falls apart",
+      "115"
+     ]
+    ]
+   }
+  },
+  "cytotoxic-t-cells-s3": {
+   "kind": "quantitative",
+   "title": "Innocent neighbors",
+   "text": "Lung cells from one mouse strain are split into three dye-marked groups and mixed in one dish. CD8 T cells that recognize a peptide of virus F are added.",
+   "invented": true,
+   "table": {
+    "caption": "Three groups in one dish (invented data for practice)",
+    "cols": [
+     "Group",
+     "Killed after 4 hours (%)"
+    ],
+    "rows": [
+     [
+      "infected with virus F",
+      "72"
+     ],
+     [
+      "infected with virus G",
+      "4"
+     ],
+     [
+      "not infected",
+      "3"
+     ]
+    ]
+   }
+  },
+  "cytotoxic-t-cells-s4": {
+   "kind": "quantitative",
+   "title": "Enough killers in time?",
+   "text": "Five days after infection, 2.4 million lung cells of a mouse are infected. Suppose that each CD8 T cell can kill 8 infected cells a day, and that the virus has stopped spreading. At the start 150 naive CD8 T cells fit the virus.",
+   "invented": true,
+   "table": {
+    "caption": "Numbers for the lung (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "infected cells",
+      "2,400,000"
+     ],
+     [
+      "kills per T cell per day",
+      "8"
+     ],
+     [
+      "naive T cells that fit",
+      "150"
+     ],
+     [
+      "hours per division",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-cytotoxic-t-cells-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits all four numbers?",
+   "stimulus": "cytotoxic-t-cells-s1",
+   "options": [
+    "Fas does most of the killing, perforin a smaller part",
+    "A third route does most of the killing",
+    "Perforin does most of the killing, Fas a smaller part",
+    "The two routes do an equal share of the killing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Remove one route at a time, then both.",
+    "options": [
+     "Targets without Fas still die almost as often, 61% against 68%.",
+     "With both routes gone 2% die, so little is left for a third route here.",
+     "Right: without perforin 15% still die, and without Fas as well nearly none do.",
+     "Losing perforin costs far more than losing Fas."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Targets with Fas: how many percentage points of killing are lost when the T cells lack perforin?",
+   "stimulus": "cytotoxic-t-cells-s1",
+   "why": {
+    "correct": "$68 - 15 = 53$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is what remains without perforin."
+     },
+     {
+      "value": 59,
+      "why": "That compares two different columns. Stay with the targets that have Fas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Granules are released when calcium flows into the T cell. The complete T cells are now tested in fluid without calcium. Which result do you expect for the two kinds of target, with Fas and without Fas?",
+   "stimulus": "cytotoxic-t-cells-s1",
+   "options": [
+    "About 15% and about 2%",
+    "About 2% and about 15%",
+    "About 68% and about 61%",
+    "About 61% and about 68%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A treatment that blocks a step looks like a mutant that lacks the step.",
+    "options": [
+     "Right: without release of granules the cells behave as if they had no perforin.",
+     "Fas helps killing, so the targets with Fas must be the ones that die more often.",
+     "That would mean that granules are released without calcium.",
+     "Granules are blocked, so the numbers should be low."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which infected cell could still be killed by T cells that lack perforin?",
+   "stimulus": "cytotoxic-t-cells-s1",
+   "options": [
+    "One that carries Fas ligand and no Fas",
+    "One that carries Fas on its surface",
+    "One that carries no MHC class I",
+    "One that lacks caspases"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fas is the receptor on the target, and Fas ligand is the key on the T cell.",
+    "options": [
+     "The target needs the receptor. The ligand is on the T cell.",
+     "Right: Fas ligand on the T cell can bind it and start the death program.",
+     "Then the T cell would not recognize it in the first place.",
+     "Both routes end in caspases, so this cell would be hard to kill."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the T cell needs 6 more minutes to find the next target. How many targets could it hit in 24 hours at this pace?",
+   "stimulus": "cytotoxic-t-cells-s2",
+   "why": {
+    "correct": "One round takes $30 + 6 = 36$ minutes. $\\frac{24 \\times 60}{36} = 40$ targets."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1440,
+      {
+       "fn": "add",
+       "args": [
+        30,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "You left out the time to find the next target."
+     },
+     {
+      "value": 12.5,
+      "why": "You used the time until the target falls apart. The T cell leaves long before that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The T cell leaves at 30 minutes and the target dies at 115 minutes. What does this show?",
+   "stimulus": "cytotoxic-t-cells-s2",
+   "options": [
+    "A death program has been started and runs on its own",
+    "The T cell kills from far away with its cytokines",
+    "The target dies of something else that comes later",
+    "The first hit failed, and another cell came to help"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A lethal hit takes minutes. Falling apart takes longer.",
+    "options": [
+     "Right: the caspases are active, so the target dies without the T cell.",
+     "The granules were released at the contact, not at a distance.",
+     "The death follows from the granule contents that were released at 14 minutes.",
+     "The film describes one T cell and one kill."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In living mice, a study of 2016 found that one CD8 T cell killed about 2 to 16 virus-infected cells a day. Why can this be so much lower than in a dish?",
+   "stimulus": "cytotoxic-t-cells-s2",
+   "options": [
+    "In tissue a T cell dies along with its first target",
+    "In tissue the T cell must search, and one contact is often not enough",
+    "In tissue the infected cells do not have class I",
+    "In tissue a T cell has one granule, and in a dish it has many"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A dish shows what a cell can do. A tissue shows what it does.",
+    "options": [
+     "T cells survive their own hits and move on.",
+     "Right: targets are spread out, and the study found that several T cells often worked on one target.",
+     "Most cells with a nucleus carry class I, in tissue as in a dish.",
+     "The number of granules does not depend on the place."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is it useful that granules gather at the contact before they are released?",
+   "stimulus": "cytotoxic-t-cells-s2",
+   "options": [
+    "The T cell can check the peptide for a second time",
+    "The target cell can take part in making the perforin",
+    "The contents can then travel in the blood to other organs",
+    "The contents hit the target and spare the neighbors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Aim first, then fire.",
+    "options": [
+     "The peptide is checked by the T cell receptor, not by granules.",
+     "Perforin is made by the T cell before it meets the target.",
+     "That is the opposite of a local hit, and would be harmful.",
+     "Right: they are released into a narrow, closed space between the two cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three rows show together?",
+   "stimulus": "cytotoxic-t-cells-s3",
+   "options": [
+    "Killing is precise: neighbors without the peptide survive",
+    "Any infection is enough to be killed by these T cells",
+    "Virus F kills the cells, and the T cells are not needed",
+    "Killing spreads from infected cells to their neighbors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mixing the groups is the point: they share the same fluid and the same T cells.",
+    "options": [
+     "Right: all cells sit in one dish, and the group with the matching peptide dies.",
+     "Cells infected with virus G survive.",
+     "Then you would need a dish without T cells to show it. The pattern fits recognition of a peptide.",
+     "The two other groups stay near 3 to 4%, although they touch the dying cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which extra dish would best rule out that virus F alone killed the cells?",
+   "stimulus": "cytotoxic-t-cells-s3",
+   "options": [
+    "The same mixture with twice as many T cells",
+    "T cells without any lung cells",
+    "The same mixture without T cells",
+    "Lung cells infected with virus G and nothing else"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A control leaves out one thing: here, the T cells.",
+    "options": [
+     "More killing would not tell who did it.",
+     "Then there would be nothing to kill.",
+     "Right: if virus F alone were deadly in four hours, those cells would die there as well.",
+     "This says nothing about virus F."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The dying cells release some perforin and granzyme into the fluid. Why do the T cells survive their own weapons?",
+   "stimulus": "cytotoxic-t-cells-s3",
+   "options": [
+    "They die too, and new T cells replace them",
+    "Their membrane resists the pores",
+    "They have no membrane at the point of contact",
+    "They have no proteins that granzymes could cut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Recent work points to tightly ordered lipids and an unusual lipid in the T cell membrane.",
+    "options": [
+     "Films show T cells that go from target to target.",
+     "Right: the side that faces the contact is built so that perforin does not easily form pores in it.",
+     "A cell without a closed membrane would die.",
+     "They have caspases like other cells. Granzymes have to be kept out."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many effector CD8 T cells are needed in the lung to kill all infected cells within one day?",
+   "stimulus": "cytotoxic-t-cells-s4",
+   "why": {
+    "correct": "$\\frac{2{,}400{,}000}{8} = 300{,}000$ T cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400000,
+      8
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2400000,
+        8
+       ]
+      },
+      "why": "You multiplied. Each T cell deals with 8 cells, so fewer T cells than targets are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many divisions turn 150 naive T cells into 300,000? Round up to a whole number.",
+   "stimulus": "cytotoxic-t-cells-s4",
+   "why": {
+    "correct": "$\\frac{300{,}000}{150} = 2{,}000$. $2^{10} = 1{,}024$ is too few, and $2^{11} = 2{,}048$ is enough: 11 divisions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "divisionsNeeded",
+         "args": [
+          150,
+          300000
+         ]
+        },
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "$2^{10}$ gives a factor of 1,024. You need 2,000."
+     },
+     {
+      "value": 2000,
+      "why": "That is the factor. Ask how many doublings give it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Eleven divisions at 8 hours each take almost four days. What does this say about the first days of an infection?",
+   "stimulus": "cytotoxic-t-cells-s4",
+   "options": [
+    "The first CD8 T cells kill the virus on day 1",
+    "CD8 T cells are not useful in a first infection",
+    "The mouse needs no memory cells after this",
+    "Other defenses must slow the virus until then"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The count also explains why memory helps: it starts from more cells.",
+    "options": [
+     "On day 1 the few T cells that fit have not yet divided.",
+     "They arrive late, and still finish the job in many infections.",
+     "With memory cells the next response starts from a larger number and is faster.",
+     "Right: interferon and natural killer cells work in the first days."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of perforin?",
+   "options": [
+    "It makes pores through which granzymes enter the target",
+    "It binds Fas on the surface of the target cell",
+    "It carries peptides to MHC class I in the target",
+    "It cuts caspases inside the target cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Perforin opens the way. Granzymes do the work inside.",
+    "options": [
+     "Right: the enzymes then start the death program.",
+     "Fas ligand does that.",
+     "TAP moves peptides to class I.",
+     "That is what granzymes do."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of an effector CD8 T cell that meets an infected cell in the lung? Select all that apply.",
+   "options": [
+    "It needs to recognize the peptide on MHC class I",
+    "It needs a dendritic cell beside it to give permission",
+    "It swallows the infected cell and digests it",
+    "It also releases interferon gamma and TNF"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Starting a response takes more signals than carrying it out.",
+    "options": [
+     "Recognition through the T cell receptor starts the attack.",
+     "That holds for the first activation of a naive T cell. An effector cell acts on antigen alone.",
+     "T cells do not eat. Macrophages clear up the remains.",
+     "These warn other cells, raise class I and activate macrophages."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytotoxic-t-cells-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "cytotoxic-t-cells",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of one kill by the granule route in order.",
+   "options": [
+    "The T cell receptor recognizes a viral peptide on class I",
+    "Granules move to the contact and release their contents",
+    "Perforin makes pores in the target",
+    "Granzymes enter and activate caspase-3",
+    "DNA is cut up and the target breaks into small packages",
+    "A macrophage swallows the remains"
+   ],
+   "why": {
+    "correct": "Recognize, aim, open, cut, fall apart, clear up."
+   }
+  }
+ ]
+}

@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "pattern-recognition-receptors-s1": {
+   "kind": "quantitative",
+   "title": "A yeast sensor",
+   "text": "Invented data. Macrophages from ordinary mice and from mice without the receptor dectin-1 are given different particles. The amount of an alarm protein they release is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Alarm protein released (invented data for practice)",
+    "cols": [
+     "Particle",
+     "Ordinary (pg/mL)",
+     "No dectin-1 (pg/mL)"
+    ],
+    "rows": [
+     [
+      "Yeast with its wall sugar β-glucan exposed",
+      "960",
+      "120"
+     ],
+     [
+      "Yeast with β-glucan hidden under other sugars",
+      "210",
+      "115"
+     ],
+     [
+      "Beads coated with pure β-glucan",
+      "800",
+      "25"
+     ],
+     [
+      "Plain beads",
+      "20",
+      "25"
+     ]
+    ]
+   }
+  },
+  "pattern-recognition-receptors-s2": {
+   "kind": "quantitative",
+   "title": "Dying cells and alarm",
+   "text": "Invented data. Extracts of mouse cells are placed under the skin of other mice of the same strain. There are no microbes. Phagocytes that arrive after 12 hours are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Response without microbes (invented data for practice)",
+    "cols": [
+     "What is injected",
+     "Phagocytes per mm²"
+    ],
+    "rows": [
+     [
+      "Salt water",
+      "15"
+     ],
+     [
+      "Living cells",
+      "22"
+     ],
+     [
+      "Cells that died in an orderly way, membranes whole",
+      "30"
+     ],
+     [
+      "Cells burst by freezing",
+      "410"
+     ],
+     [
+      "Burst cells, with ATP destroyed",
+      "190"
+     ]
+    ]
+   }
+  },
+  "pattern-recognition-receptors-s3": {
+   "kind": "quantitative",
+   "title": "What makes a good pattern?",
+   "text": "Four invented molecules of microbes are compared. \"Loss\" is the percent of microbes that stop growing when the molecule is removed.",
+   "invented": true,
+   "table": {
+    "caption": "Four candidate molecules (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Species of its group that have it",
+     "Loss of growth without it",
+     "Found in healthy human cells"
+    ],
+    "rows": [
+     [
+      "K",
+      "98%",
+      "100%",
+      "no"
+     ],
+     [
+      "L",
+      "4%",
+      "2%",
+      "no"
+     ],
+     [
+      "M",
+      "99%",
+      "100%",
+      "yes, the same form"
+     ],
+     [
+      "N",
+      "60%",
+      "5%",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-pattern-recognition-receptors-1",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a PAMP?",
+   "options": [
+    "A receptor on a macrophage",
+    "A molecule shared by a class of microbes",
+    "A protein that dying human cells release",
+    "A cell that patrols tissues"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "PAMP stands for pathogen-associated molecular pattern. Harmless microbes carry such molecules too, so some authors write MAMP, with M for microbe.",
+    "options": [
+     "The receptor is a PRR. The PAMP is what it binds.",
+     "Right: such as the lipopolysaccharide of gram-negative bacteria.",
+     "That would be a DAMP.",
+     "It is a molecule, not a cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-2",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a DAMP?",
+   "options": [
+    "Flagellin, from the bacterial flagellum",
+    "Peptidoglycan, from the bacterial wall",
+    "Double-stranded RNA from a virus",
+    "ATP outside a cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Place decides. Inside a cell ATP is fuel. Outside it is an alarm.",
+    "options": [
+     "That is made by microbes, so it is a PAMP.",
+     "That is a PAMP.",
+     "That is a PAMP.",
+     "Right: ATP belongs inside cells, so ATP outside means that cells have broken open."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-3",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rows show most directly that dectin-1 detects β-glucan?",
+   "stimulus": "pattern-recognition-receptors-s1",
+   "options": [
+    "The two rows with whole yeast",
+    "The row with plain beads alone",
+    "The two rows with beads",
+    "The first and the last row"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A pure ligand on a plain bead gives the cleanest test.",
+    "options": [
+     "Yeast holds many other molecules, so these rows are less direct.",
+     "It shows the background and no detection.",
+     "Right: the only difference between the beads is β-glucan, and the signal needs dectin-1.",
+     "They differ in much more than β-glucan."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-4",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the response to yeast with exposed β-glucan is lost without dectin-1?",
+   "stimulus": "pattern-recognition-receptors-s1",
+   "why": {
+    "correct": "(960 − 120)/960 = 0.875, or 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        960,
+        120
+       ]
+      },
+      960
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        960
+       ]
+      },
+      "why": "That is the share that remains. The question asks for the share lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-5",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without dectin-1 the cells still release 120 pg/mL with yeast. What is the best explanation?",
+   "stimulus": "pattern-recognition-receptors-s1",
+   "options": [
+    "Other receptors detect yeast too",
+    "Plain beads trigger the same amount",
+    "The mutant cells still make some dectin-1",
+    "The alarm protein comes from the yeast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One microbe usually triggers several receptors at once.",
+    "options": [
+     "Right: 120 is well above the background of about 25, so something else is sensed.",
+     "Plain beads give 25 pg/mL.",
+     "Pure β-glucan gives only background in these cells.",
+     "Then hiding β-glucan would not lower it so much in ordinary cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-6",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row suggest about yeast that cover their β-glucan?",
+   "stimulus": "pattern-recognition-receptors-s1",
+   "options": [
+    "They are more likely to be swallowed",
+    "They no longer have a cell wall",
+    "They trigger dectin-1 more strongly",
+    "They are harder to detect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Covering a pattern is one of the ways in which microbes stay unseen.",
+    "options": [
+     "The data measure alarm. Less detection would not raise swallowing.",
+     "The β-glucan is there, under other sugars.",
+     "The signal falls from 960 to 210.",
+     "Right: a hidden pattern cannot be bound."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-7",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What sets off the response?",
+   "stimulus": "pattern-recognition-receptors-s2",
+   "options": [
+    "Any foreign cell",
+    "What burst cells spill",
+    "The injection itself",
+    "Microbes on the needle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What belongs inside a cell is a danger signal outside it.",
+    "options": [
+     "The cells come from the same strain, and living cells gave 22.",
+     "Right: whole cells, alive or dead, cause little, and burst cells cause a lot.",
+     "Salt water was injected in the same way and gave 15.",
+     "Then all five rows would be high."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-8",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the rise above salt water caused by burst cells depends on ATP?",
+   "stimulus": "pattern-recognition-receptors-s2",
+   "why": {
+    "correct": "The rise is 410 − 15 = 395. Destroying ATP removes 410 − 190 = 220. The share is 220/395 = 56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        410,
+        190
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        410,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          410,
+          190
+         ]
+        },
+        410
+       ]
+      },
+      "why": "You divided by the whole count. Take off the 15 seen with salt water first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-9",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you predict for a clean bruise, with no break in the skin?",
+   "stimulus": "pattern-recognition-receptors-s2",
+   "options": [
+    "No response, since no microbe is present",
+    "An adaptive response to the person’s own cells",
+    "Redness and swelling from innate cells",
+    "An infection by skin bacteria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is called sterile inflammation: inflammation without infection.",
+    "options": [
+     "Burst cells were enough in this experiment.",
+     "Damage signals bring innate cells. A lasting attack on self is a different, rare event.",
+     "Right: crushed cells release DAMPs, and these trigger PRRs.",
+     "The skin is whole, so they stay outside."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-10",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which molecule would make the best target for a receptor of innate immunity?",
+   "stimulus": "pattern-recognition-receptors-s3",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Shared, needed and foreign: three tests for a good pattern.",
+    "options": [
+     "Right: it is shared, needed and absent from our cells.",
+     "Few species have it, and they can do without it.",
+     "Our own cells have it, so the receptor would react to healthy tissue.",
+     "Microbes can lose it at little cost, so they could escape."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-11",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A group has 250 species. In how many of them would a receptor for N find its target?",
+   "stimulus": "pattern-recognition-receptors-s3",
+   "why": {
+    "correct": "60% of 250 is 150 species. The other 100 would be missed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        250,
+        0.4
+       ]
+      },
+      "why": "That is the number missed. The question asks how many are detected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-12",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it matter that microbes need the molecule to grow?",
+   "stimulus": "pattern-recognition-receptors-s3",
+   "options": [
+    "Needed molecules are larger and easier to bind",
+    "Needed molecules are found in our cells too",
+    "Receptors bind a molecule while it is in use",
+    "Microbes cannot easily change it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a small set of receptors, fixed in the genome, can work for millions of years.",
+    "options": [
+     "Size is not the point, and many needed molecules are small.",
+     "Then they would be poor targets.",
+     "Binding depends on shape, not on use.",
+     "Right: a change that hides it would also harm the microbe."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-13",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do pattern recognition receptors differ from the receptors of B and T cells? Select all that apply.",
+   "options": [
+    "Their genes are inherited ready to use",
+    "Each cell carries just one kind",
+    "They fit a single strain of a microbe",
+    "The same receptor is found on many cells"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Few and fixed on one side, many and made by chance on the other.",
+    "options": [
+     "Right: they are not assembled by chance in each cell.",
+     "That describes B and T cells. A macrophage carries many kinds of PRR.",
+     "They bind features shared by large groups.",
+     "Right: all macrophages of a person can share the same set."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-14",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A receptor detects RNA inside the cytoplasm. Against which threat is this position most useful? Select all that apply.",
+   "options": [
+    "Bacteria growing on the surface of the skin",
+    "A virus copying itself inside a cell",
+    "A worm in the gut",
+    "A toxin in food"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Sensors sit where their targets turn up.",
+    "options": [
+     "Their RNA does not enter the cytoplasm of our cells.",
+     "Right: viral RNA appears in the cytoplasm.",
+     "A worm stays outside cells.",
+     "A toxin is not RNA."
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-15",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The outer membrane of one gram-negative cell holds about 2 million LPS molecules. If a macrophage responds once it has bound 500 of them, what percent of the LPS of a single cell is enough? (Rounded values; 500 is invented.)",
+   "why": {
+    "correct": "500/2,000,000 = 0.00025, or 0.025%. One bacterium carries far more pattern than a sensitive cell needs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      500,
+      2000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500,
+        2000000.0
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-16",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each pattern with its source.",
+   "why": {
+    "correct": "The pattern tells the cell what kind of microbe it faces."
+   },
+   "specific": {
+    "frame": "Lipopolysaccharide points to ___. β-glucan points to ___. Long double-stranded RNA points to ___.",
+    "slots": {
+     "a": {
+      "label": "Lipopolysaccharide",
+      "options": [
+       "gram-negative bacteria",
+       "viruses",
+       "damaged human cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Viruses do not make it.",
+       "2": "Our cells do not make it."
+      }
+     },
+     "b": {
+      "label": "β-glucan",
+      "options": [
+       "fungi",
+       "worms",
+       "red blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is known mainly from the walls of fungi.",
+       "2": "They have no cell wall."
+      }
+     },
+     "c": {
+      "label": "Double-stranded RNA",
+      "options": [
+       "viruses",
+       "healthy human cells",
+       "peptidoglycan"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They keep long double strands of RNA rare or hidden.",
+       "2": "That is a molecule of bacterial walls."
+      }
+     }
+    },
+    "model": "Lipopolysaccharide points to gram-negative bacteria, β-glucan to fungi, and long double-stranded RNA to viruses."
+   }
+  },
+  {
+   "id": "imm-pattern-recognition-receptors-17",
+   "unit": "innate-immune-recognition",
+   "topic": "pattern-recognition-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Gut bacteria carry many PAMPs, yet the healthy gut is not constantly inflamed. Which reason is part of the answer?",
+   "options": [
+    "Gut bacteria lack peptidoglycan",
+    "The gut lining has no such receptors",
+    "Mucus and receptor placement limit contact",
+    "PAMPs work when bacteria are dead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The alarm depends on where a pattern is met, not just on whether it exists.",
+    "options": [
+     "Nearly all bacteria have it.",
+     "It has them, but many are placed on the inner side or inside the cell.",
+     "Right: patterns are met mostly when bacteria cross the barrier.",
+     "They work whether or not the bacterium is alive."
+    ]
+   }
+  }
+ ]
+}

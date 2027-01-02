@@ -488,6 +488,32 @@
    "correct": [
     0
    ]
+  },
+  {
+   "id": "stat-mutually-exclusive-17",
+   "type": "single",
+   "unit": "unit-2",
+   "topic": "mutually-exclusive",
+   "practice": "4.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$P(R) = 0.5$ and $P(T) = 0.6$ for two events in the same chance process. What can you conclude?",
+   "options": [
+    "One of the two probabilities must be wrong",
+    "The two events cannot be mutually exclusive",
+    "The two events must be mutually exclusive",
+    "One of the events must always happen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If two events could not happen together, the probability that one or the other happens would be $0.5 + 0.6 = 1.1$. No probability is above 1, so they must happen together at least 10% of the time.",
+    "options": [
+     "Both are allowed, because the events can happen together.",
+     "Right: if they were, the probability of one or the other would be 1.1.",
+     "Mutually exclusive events need probabilities that add to at most 1.",
+     "They could overlap a lot. If $R$ lies inside $T$, neither happens 40% of the time."
+    ]
+   }
   }
  ]
 }

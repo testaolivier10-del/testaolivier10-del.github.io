@@ -1,0 +1,777 @@
+{
+ "stimuli": {
+  "cell-chemistry-s1": {
+   "kind": "quantitative",
+   "title": "How strong is a bond?",
+   "text": "Rounded energy needed to break one mole of each, in water. The energy of heat motion at 25 °C is about 2.5 kJ/mol.",
+   "source": "Commonly published estimates, rounded",
+   "table": {
+    "caption": "Strength in water",
+    "cols": [
+     "Type",
+     "Energy (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Covalent, C–C",
+      "350"
+     ],
+     [
+      "Ionic, between charged groups",
+      "12"
+     ],
+     [
+      "Hydrogen bond",
+      "4"
+     ],
+     [
+      "Van der Waals contact, for each atom",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "cell-chemistry-s2": {
+   "kind": "quantitative",
+   "title": "A protein and its sugar",
+   "text": "A protein with one binding site is mixed with a sugar. The table shows the percent of sites filled, for the ordinary protein and for a mutant.",
+   "invented": true,
+   "table": {
+    "caption": "Sites filled (invented data for practice)",
+    "cols": [
+     "Free sugar (nM)",
+     "Ordinary (% filled)",
+     "Mutant (% filled)"
+    ],
+    "rows": [
+     [
+      "10",
+      "9",
+      "1"
+     ],
+     [
+      "50",
+      "33",
+      "5"
+     ],
+     [
+      "100",
+      "50",
+      "9"
+     ],
+     [
+      "300",
+      "75",
+      "23"
+     ],
+     [
+      "1000",
+      "91",
+      "50"
+     ]
+    ]
+   }
+  },
+  "cell-chemistry-s3": {
+   "kind": "quantitative",
+   "title": "Water or oil?",
+   "text": "Four small molecules of similar size are shaken with water and oil. The ratio compares how much ends up in each.",
+   "invented": true,
+   "table": {
+    "caption": "Where the molecules go (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Groups",
+     "In oil / in water"
+    ],
+    "rows": [
+     [
+      "A",
+      "C–H only",
+      "2000"
+     ],
+     [
+      "B",
+      "C–H and one –OH",
+      "4"
+     ],
+     [
+      "C",
+      "C–H and four –OH",
+      "0.0005"
+     ],
+     [
+      "D",
+      "C–H and one charged group",
+      "0.00002"
+     ]
+    ]
+   }
+  },
+  "cell-chemistry-s4": {
+   "kind": "quantitative",
+   "title": "Chains of building blocks",
+   "text": "Cells build large molecules by joining small ones. Each new link releases one water molecule.",
+   "source": "Standard average values",
+   "table": {
+    "caption": "Four kinds of chain",
+    "cols": [
+     "Chain",
+     "Kinds of building block",
+     "Average mass of a block in the chain (Da)"
+    ],
+    "rows": [
+     [
+      "Protein",
+      "20 amino acids",
+      "110"
+     ],
+     [
+      "RNA",
+      "4",
+      "340"
+     ],
+     [
+      "DNA, one strand",
+      "4",
+      "330"
+     ],
+     [
+      "Glycogen",
+      "1 (glucose)",
+      "162"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-chemistry-1",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is broken when two strands of DNA are gently heated and come apart?",
+   "options": [
+    "Covalent bonds along each strand",
+    "Hydrogen bonds and other weak contacts between the strands",
+    "Covalent bonds between the two strands",
+    "The bonds inside each water molecule around the DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strong bonds keep the chain together. Weak ones hold partners that need to separate.",
+    "options": [
+     "Each strand stays whole. Those bonds hold at such temperatures.",
+     "Right: they are weak one by one, so heat can pull the strands apart.",
+     "The two strands are not joined by covalent bonds.",
+     "Warm water is still H<sub>2</sub>O."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-2",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hydrogen bonds together match the energy of one C–C bond?",
+   "stimulus": "cell-chemistry-s1",
+   "why": {
+    "correct": "$\\frac{350}{4} = 88$, so close to 90."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      350,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        350,
+        12
+       ]
+      },
+      "why": "That uses the value for ionic bonds."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        350
+       ]
+      },
+      "why": "Upside down: divide the strong one by the weak one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-3",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two proteins hold together by a single hydrogen bond. How long would they stay together at 25 °C?",
+   "stimulus": "cell-chemistry-s1",
+   "options": [
+    "For years, because hydrogen bonds do not break in water",
+    "For as long as the cell lives, like a covalent bond",
+    "For a tiny fraction of a second",
+    "They could not touch, because proteins push each other away"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One weak contact is almost nothing. Ten or twenty at once is a firm hold.",
+    "options": [
+     "They break and form again all the time in water.",
+     "A covalent bond is nearly 90 times stronger.",
+     "Right: 4 kJ/mol is not much more than the energy of heat motion, so a collision breaks it.",
+     "Proteins bind each other all the time, by using many weak contacts."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-4",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A binding site makes 8 good contacts with its partner. A change in the partner's shape spoils 5 of them. What happens?",
+   "stimulus": "cell-chemistry-s1",
+   "options": [
+    "Nothing, since 3 contacts are left",
+    "Binding gets tighter, since there is more room",
+    "A covalent bond forms to make up for the loss",
+    "The partner falls off much sooner"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is how cells tell molecules apart: only a partner that fits makes enough contacts at the same time.",
+    "options": [
+     "Three weak contacts hold only briefly.",
+     "Weak contacts need a close fit. A gap loses them.",
+     "Covalent bonds do not form just because other contacts are lost.",
+     "Right: contacts add up, so losing several makes binding many times weaker."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-5",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the dissociation constant (<i>K</i><sub>d</sub>) of the ordinary protein?",
+   "stimulus": "cell-chemistry-s2",
+   "options": [
+    "10 nM",
+    "100 nM",
+    "300 nM",
+    "1000 nM"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>K</i><sub>d</sub> is the concentration at which half of the sites are filled.",
+    "options": [
+     "Only 9% is filled at 10 nM.",
+     "Right: half of the sites are filled at 100 nM.",
+     "Three quarters are filled at 300 nM.",
+     "That is the value for the mutant."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-6",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times weaker does the mutant bind?",
+   "stimulus": "cell-chemistry-s2",
+   "why": {
+    "correct": "The mutant is half filled at 1000 nM and the ordinary protein at 100 nM: 10 times. A larger <i>K</i><sub>d</sub> means weaker binding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        91,
+        50
+       ]
+      },
+      "why": "Compare the concentrations that fill half of the sites, not the percents at 1000 nM."
+     },
+     {
+      "value": 0.1,
+      "why": "The mutant needs 10 times more sugar, so it binds 10 times more weakly."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-7",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use percent filled = $\\frac{100 \\times [sugar]}{K_d + [sugar]}$. What percent of the ordinary protein is filled at 400 nM?",
+   "stimulus": "cell-chemistry-s2",
+   "why": {
+    "correct": "$\\frac{100 \\times 400}{100 + 400} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        400,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          100,
+          400
+         ]
+        }
+       ]
+      },
+      "why": "That puts the two concentrations the wrong way round."
+     },
+     {
+      "value": 100,
+      "why": "At four times the dissociation constant, one site in five is still empty."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-8",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the cell the free sugar stays near 100 nM. What does the mutation do there?",
+   "stimulus": "cell-chemistry-s2",
+   "options": [
+    "The filled share drops from 50% to 9%",
+    "The filled share stays the same, since the sugar is the same",
+    "The filled share drops to exactly zero",
+    "The filled share rises, since the site lets go faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What a mutation does depends on how much partner the cell has. At 100,000 nM both proteins would be nearly full.",
+    "options": [
+     "Right: read across the row for 100 nM.",
+     "The sugar is the same, but the site now holds it more weakly.",
+     "A weaker site is still filled some of the time.",
+     "Letting go faster leaves the site empty more often."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-9",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which molecule is the most hydrophobic?",
+   "stimulus": "cell-chemistry-s3",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hydrophobic means that it leaves water for oil. The largest ratio wins.",
+    "options": [
+     "Right: it has nothing that can bond with water.",
+     "Its –OH group can form hydrogen bonds with water.",
+     "Four –OH groups make it at home in water.",
+     "Charges are surrounded by water very readily."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-10",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which molecule would you expect to cross the oily middle of a cell membrane most slowly by itself?",
+   "stimulus": "cell-chemistry-s3",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same order holds for membranes: oily molecules pass, and charged ones hardly do.",
+    "options": [
+     "It enters oil easily.",
+     "It is about as happy in oil as in water.",
+     "It is slow, but it has no full charge to strip of water.",
+     "Right: a charged group has to give up its water to enter oil, which costs the most energy."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-11",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Oil drops in water run together into one. What drives this?",
+   "stimulus": "cell-chemistry-s3",
+   "options": [
+    "Oil molecules form covalent bonds with each other",
+    "Oil molecules are repelled by water, which pushes them away",
+    "Fewer water molecules are held in order around one large drop",
+    "Oil molecules carry opposite charges, which attract each other and close the gap"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gain is on the side of the water. That is why the effect is called hydrophobic, and not an \"oil bond\".",
+    "options": [
+     "You can shake the oil apart again, and its molecules are unchanged.",
+     "They do attract water weakly. Water attracts water far more.",
+     "Right: a single drop has less surface, so more water is free to move.",
+     "Oil has no charges."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-12",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein has 320 amino acids in one chain. How many water molecules were released while it was made?",
+   "stimulus": "cell-chemistry-s4",
+   "why": {
+    "correct": "A chain of 320 blocks has 319 links, and each link released one water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      320,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "The first block has nothing before it to join, so there is one link fewer than there are blocks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-13",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how heavy is that protein, in kDa? (1 kDa is 1000 Da.)",
+   "stimulus": "cell-chemistry-s4",
+   "why": {
+    "correct": "$320 \\times 110 = 35200$ Da, about 35 kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        320,
+        110
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        320,
+        110
+       ]
+      },
+      "why": "That is in Da. Divide by 1000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          320,
+          330
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That uses the mass for DNA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-14",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more sequences are possible for a chain of 5 amino acids than for a chain of 5 DNA blocks?",
+   "stimulus": "cell-chemistry-s4",
+   "why": {
+    "correct": "$20^5 = 3200000$ and $4^5 = 1024$. The ratio is $5^5 = 3125$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        20,
+        5
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the ratio for a single position. It counts again at each of the five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-15",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can glycogen store glucose but not carry instructions the way DNA does?",
+   "stimulus": "cell-chemistry-s4",
+   "options": [
+    "Its chains are too short to hold a message",
+    "It has one kind of block, so the order says nothing",
+    "It is made without enzymes, so its order is random",
+    "It dissolves in water and DNA does not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Information lies in the order of different blocks.",
+    "options": [
+     "Glycogen can have tens of thousands of glucose units.",
+     "Right: a message needs at least two different letters.",
+     "Enzymes build it. There is simply no order to choose.",
+     "DNA dissolves in water very well."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-16",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare building and breaking a chain. Complete the statement.",
+   "why": {
+    "correct": "Hydrolysis is favorable but slow. Without an enzyme, a bond in a protein lasts for hundreds of years."
+   },
+   "specific": {
+    "frame": "Joining two blocks ___ water and ___ energy. Hydrolysis ___ water.",
+    "slots": {
+     "a": {
+      "label": "Joining and water",
+      "options": [
+       "releases",
+       "uses up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Joining is a condensation: an H and an OH leave as water."
+      }
+     },
+     "b": {
+      "label": "Joining and energy",
+      "options": [
+       "needs an input of",
+       "gives the cell useful"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Building does not run by itself in water. The cell pays, usually with ATP or a similar molecule."
+      }
+     },
+     "c": {
+      "label": "Breaking and water",
+      "options": [
+       "uses up",
+       "releases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The name says it: hydro for water, lysis for splitting."
+      }
+     }
+    },
+    "model": "Joining two blocks releases water and needs an input of energy. Hydrolysis uses up water."
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-17",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of groups can form a hydrogen bond with each other in the right position? Select all that apply.",
+   "options": [
+    "An –OH group and the O of a C=O group",
+    "Two –CH<sub>3</sub> groups",
+    "A –CH<sub>3</sub> group and a water molecule",
+    "An N–H group and a water molecule"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for an H on O or N on one side, and an O or N on the other.",
+    "options": [
+     "Right: the H on oxygen is attracted to the other oxygen.",
+     "Not right: C and H share electrons almost equally, so there is no partial charge to use.",
+     "Not right: the –CH<sub>3</sub> group offers neither a suitable H nor a suitable O or N.",
+     "Right: the H on nitrogen is attracted to the O of water."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-chemistry-18",
+   "unit": "molecules-of-cells",
+   "topic": "cell-chemistry",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fat molecule and a phospholipid are both lipids. Why does only the phospholipid build membranes?",
+   "options": [
+    "It is a long chain of many building blocks",
+    "It has no oily parts in its structure",
+    "It has a head that likes water and tails that do not",
+    "It is much heavier than a fat, so it settles into sheets at the bottom"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Having both kinds of part in one molecule forces an arrangement. A fat is oily all over, so it just forms drops.",
+    "options": [
+     "Lipids are not chains of repeated blocks. That sets them apart from the other three families.",
+     "It has two oily tails.",
+     "Right: the heads face the water and the tails face each other, which gives a sheet.",
+     "They are of similar size."
+    ]
+   }
+  }
+ ]
+}

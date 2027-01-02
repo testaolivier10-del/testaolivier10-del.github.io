@@ -697,6 +697,69 @@
      "That bar holds 1 student."
     ]
    }
+  },
+  {
+   "id": "psy-stats-descriptive-18",
+   "type": "numeric",
+   "unit": "skills-research",
+   "topic": "stats-descriptive",
+   "practice": "3.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Five reaction times have a mean of 400 ms. Four of them are 350, 380, 390 and 410 ms. How many milliseconds is the median?",
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      390,
+      0
+     ]
+    },
+    "unit": "ms",
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is the mean. The high value of 470 pulls it above the median."
+     },
+     {
+      "value": 385,
+      "why": "That is the median of the four given times. Find the fifth time first."
+     },
+     {
+      "value": 470,
+      "why": "That is the missing time. Put all five in order and take the middle one."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The total is $5 \\times 400 = 2000$, so the fifth time is $2000 - 1530 = 470$ ms. In order: 350, 380, 390, 410, 470. The middle one is 390."
+   }
+  },
+  {
+   "id": "psy-stats-descriptive-19",
+   "type": "single",
+   "unit": "skills-research",
+   "topic": "stats-descriptive",
+   "practice": "3.B",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which measure of center is most affected by one extreme score?",
+   "options": [
+    "The mode",
+    "The median",
+    "The range",
+    "The mean"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mean adds up every score, so one very high or low value pulls it. The median is a better summary of skewed data.",
+    "options": [
+     "It is simply the most common score.",
+     "It depends only on the middle position.",
+     "It is affected, but it measures spread, not center.",
+     "Right: every score enters the total."
+    ]
+   }
   }
  ]
 }

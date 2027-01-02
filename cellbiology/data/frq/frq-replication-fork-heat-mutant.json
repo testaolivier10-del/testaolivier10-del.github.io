@@ -1,0 +1,167 @@
+{
+ "id": "frq-replication-fork-heat-mutant",
+ "type": "problem",
+ "points": 9,
+ "title": "A yeast that stops copying in the heat",
+ "units": [
+  "dna-replication-repair"
+ ],
+ "topics": [
+  "replication-fork",
+  "replication-origins"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A mutant that fails when warm",
+  "invented": true,
+  "text": "A yeast mutant grows well at 25 °C and stops at 37 °C. At 37 °C its cells were given a labeled nucleotide for 20 seconds. Some were then moved to unlabeled nucleotides for 10 more minutes. The strands were separated and sorted by length. \"Short\" means under 300 nucleotides.",
+  "table": {
+   "caption": "Labeled DNA at 37 °C (invented data for practice)",
+   "cols": [
+    "Cells",
+    "Total label taken up (units)",
+    "Label in short pieces after 20 s (%)",
+    "Label in short pieces after 10 more min (%)"
+   ],
+   "rows": [
+    [
+     "Usual",
+     "500",
+     "46",
+     "2"
+    ],
+    [
+     "Mutant",
+     "480",
+     "49",
+     "43"
+    ],
+    [
+     "Mutant with a good copy of gene <i>H</i>",
+     "505",
+     "47",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why about half of the label is in short pieces after 20 seconds in usual cells.",
+   "rubric": [
+    {
+     "point": "One of the two new strands, the lagging strand, is made as short pieces.",
+     "accept": [
+      "Okazaki fragments"
+     ]
+    },
+    {
+     "point": "The other, the leading strand, is made in one long run, so its label is in long DNA.",
+     "accept": [
+      "leading strand is continuous"
+     ]
+    }
+   ],
+   "sample": "At each fork, the lagging strand is made in short Okazaki fragments and the leading strand in one long run. Each takes up about half of the label."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many units of label are in short pieces in the mutant after the 10 more minutes? Assume that no label is lost.",
+   "rubric": [
+    {
+     "point": "Uses 43% of 480.",
+     "accept": [
+      "0.43 × 480"
+     ]
+    },
+    {
+     "point": "About 206 units.",
+     "accept": [
+      "206"
+     ]
+    }
+   ],
+   "sample": "$0.43 \\times 480 = 206$ units.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.43,
+       480
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.49,
+         480
+        ]
+       },
+       "why": "That uses the value at 20 seconds. The question asks about 10 minutes later."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Which enzyme most likely fails at 37 °C? Give two pieces of evidence, one of which rules out another enzyme.",
+   "rubric": [
+    {
+     "point": "DNA ligase.",
+     "accept": [
+      "ligase"
+     ]
+    },
+    {
+     "point": "The short pieces are made but not joined: 43% are still short after 10 minutes, against 2% in usual cells.",
+     "accept": [
+      "pieces build up"
+     ]
+    },
+    {
+     "point": "Label is taken up almost as usual, so helicase, primase and DNA polymerase work.",
+     "accept": [
+      "any one of these enzymes ruled out with the data"
+     ]
+    }
+   ],
+   "sample": "DNA ligase. The short pieces form as usual but are not joined, since 43% of the label is still in them after 10 minutes. The mutant takes up nearly as much label as usual cells, and makes short pieces, so helicase, primase and polymerase are working."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What does the third row add, and what would you expect to see if the same test were done in the mutant at 25 °C?",
+   "rubric": [
+    {
+     "point": "A good copy of gene <i>H</i> restores joining, so the fault lies in gene <i>H</i> and not in some other mutation.",
+     "accept": [
+      "shows that gene H is the cause"
+     ]
+    },
+    {
+     "point": "At 25 °C the pieces are joined, so only a few percent of the label is short after 10 minutes.",
+     "accept": [
+      "same as usual cells"
+     ]
+    }
+   ],
+   "sample": "It shows that the broken gene <i>H</i> is the cause, because a good copy restores joining. At 25 °C the mutant grows well, so its enzyme works, and only a few percent of the label should be in short pieces after 10 minutes."
+  }
+ ]
+}

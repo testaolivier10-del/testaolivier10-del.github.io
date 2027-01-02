@@ -1,0 +1,62 @@
+<p>Slope is easy for a straight line: choose any two points and divide. On a curve the steepness changes from place to place, so two points give only an average. This page turns that average into the steepness at a single point.</p>
+
+<h2>From two points to one</h2>
+<p>Fix a point $P$ on the graph of $f$, at input $a$. Take a second point $Q$ a step $h$ away, at input $a + h$. The slope of the line through them is the <b>difference quotient</b>:</p>
+<p>$$\frac{f(a + h) - f(a)}{h}$$</p>
+<p>The top is the change in output and the bottom is the change in input. The step $h$ may be negative, which puts $Q$ on the left.</p>
+<figure id="fig-secants" data-fig="derivative-at-point-secants-turn"><figcaption>Each blue line passes through two points of the curve. The orange line is where they are heading.</figcaption></figure>
+<p>Now let $Q$ slide along the curve toward $P$. If the slopes approach one number, that number is the <b>derivative at a point</b>, written $f'(a)$ and read "f prime of a":</p>
+<p>$$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$</p>
+<p>The tangent line at $P$ is the line through $P$ with this slope. There is a second way to write the same limit, with $x = a + h$ as the moving input:</p>
+<p>$$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}$$</p>
+<p>Use whichever makes the algebra shorter.</p>
+
+<h2>Two meanings, one number</h2>
+<ul>
+<li><b>On a graph</b>, $f'(a)$ is the slope of the tangent line at $a$.</li>
+<li><b>In a story</b>, $f'(a)$ is the <b>instantaneous rate of change</b> of $f$ at $a$. If $f$ is a distance in meters and the input is time in seconds, it is a velocity in meters per second.</li>
+</ul>
+<p>The unit always follows from the quotient: unit of output per unit of input.</p>
+
+<h2>Working it out</h2>
+<p>If you put $h = 0$ at the start you get $\frac{0}{0}$, which tells you nothing. The $h$ in the bottom has to cancel first.</p>
+<div class="worked">
+<p><b>Worked problem: a parabola.</b> Find $f'(3)$ for $f(x) = 5x - x^2$, and then the tangent line.</p>
+<p><b>1. Heights:</b> $f(3) = 15 - 9 = 6$ and $f(3 + h) = 5(3 + h) - (3 + h)^2 = 15 + 5h - 9 - 6h - h^2 = 6 - h - h^2$.</p>
+<p><b>2. Subtract:</b> $f(3 + h) - f(3) = -h - h^2$.</p>
+<p><b>3. Divide by $h$:</b> $-1 - h$ for $h \ne 0$.</p>
+<p><b>4. Let $h \to 0$:</b> $f'(3) = -1$.</p>
+<p><b>5. Tangent line:</b> through $(3, 6)$ with slope −1: $y = 6 - (x - 3) = 9 - x$.</p>
+</div>
+<p>After the subtraction, each term should contain an $h$. If one does not, go back and look for a slip in the expansion.</p>
+<div class="worked">
+<p><b>Worked problem: a fraction.</b> Find $f'(2)$ for $f(x) = \frac{4}{x + 3}$.</p>
+<p><b>1. Heights:</b> $f(2) = \frac{4}{5}$ and $f(2 + h) = \frac{4}{5 + h}$.</p>
+<p><b>2. Subtract with a common denominator:</b> $\frac{4}{5 + h} - \frac{4}{5} = \frac{20 - 4(5 + h)}{5(5 + h)} = \frac{-4h}{5(5 + h)}$.</p>
+<p><b>3. Divide by $h$:</b> $\frac{-4}{5(5 + h)}$.</p>
+<p><b>4. Let $h \to 0$:</b> $f'(2) = -\frac{4}{25}$.</p>
+<p>The answer is negative, and that fits: as $x$ grows, $\frac{4}{x + 3}$ falls.</p>
+</div>
+<p>For a square root, multiply top and bottom by the same expression with a plus sign, as you did for limits of roots.</p>
+
+<h2>Lines at a point</h2>
+<table class="compare">
+<thead><tr><th>Line at $(a, f(a))$</th><th>Slope</th><th>Equation</th></tr></thead>
+<tbody>
+<tr><th>Tangent line</th><td>$f'(a)$</td><td>$y = f(a) + f'(a)(x - a)$</td></tr>
+<tr><th><b>Normal line</b> (perpendicular)</th><td>$-\frac{1}{f'(a)}$</td><td>$y = f(a) - \frac{1}{f'(a)}(x - a)$</td></tr>
+</tbody>
+</table>
+<p>If $f'(a) = 0$, the tangent line is horizontal and the normal line is the vertical line $x = a$.</p>
+<p>A tangent line may cross the curve somewhere else, or even at the point of contact. The line $y = 0$ is tangent to $y = x^3$ at 0, and the curve passes through it. What makes a line tangent is its slope at the point, not how often it meets the curve.</p>
+
+<h2>Zoom in</h2>
+<p>There is a quick way to feel what the number means. Zoom in on a smooth curve around one point. It looks straighter and straighter until you cannot tell it from its tangent line. $f'(a)$ is the slope of that line.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing $f(a + h)$ as $f(a) + h$.</b> The $h$ goes inside the function, in brackets.</li>
+<li><b>Dropping the word "lim" too early.</b> Keep $\lim_{h \to 0}$ in front until you let $h$ go to 0.</li>
+<li><b>Mixing up height and slope.</b> $f(a)$ tells you where the point is. $f'(a)$ tells you how steep the graph is there.</li>
+<li><b>Putting the slope formula into the tangent line.</b> The slope must be a number, $f'(3)$, and not an expression in $x$.</li>
+</ul>

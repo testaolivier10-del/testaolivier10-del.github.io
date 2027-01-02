@@ -1,0 +1,56 @@
+<p>Compare a shark with a human and the immune systems match part for part: antibodies, T cell receptors, MHC class I and II, RAG1 and RAG2, a thymus, two lineages of lymphocyte. Sharks and our line have been apart for something like 450 million years. Now step one branch further back, to a lamprey, and not one of those parts is there. Yet a lamprey is not defenseless, and it is not even limited to innate immunity.</p>
+
+<h2>A set of parts that arrives together</h2>
+<p>The parts of our adaptive system are not found one at a time in simpler animals, which is what makes them interesting. Sea urchins and insects have innate defense with no lymphocyte receptors at all. Lancelets, small relatives of vertebrates, have lymphocyte-like cells and a pair of RAG-like genes with no receptor genes to cut. The first jawed vertebrates have everything. This is why immunologists speak of <b>the sudden appearance of adaptive immunity</b>, sometimes called the immunological big bang.</p>
+<figure id="fig-tree" data-fig="origin-adaptive-immunity-tree"><figcaption>Our set of parts begins at one branch and is complete from the start.</figcaption></figure>
+<p>Two events are usually given as the reason it could happen.</p>
+
+<h2>A transposon that stopped jumping</h2>
+<p>Look at what RAG does in a maturing lymphocyte: it binds two signal sequences, cuts the DNA beside them, and leaves the ends to be rejoined. That is almost exactly what a transposase does when a jumping piece of DNA moves. The resemblance goes further. RAG1 holds the catalytic residues of a transposase family. The recombination signal sequences look like the inverted repeats at the ends of a transposon. In the laboratory, RAG1 and RAG2 together can take a piece of DNA flanked by signal sequences and put it somewhere else, though they do so rarely.</p>
+<p>The <b>transposon origin of RAG</b> says that such an element landed in the genome of an early vertebrate, next to a gene for a receptor, and that the cutting activity was then put to work for the host. Support came from the lancelet, where a related pair of genes sits inside an element that can still cut and paste efficiently. Our own RAG has largely lost the pasting step, which is just as well: a nuclease that drops DNA into random genes in dividing lymphocytes would be a serious hazard, and the breaks that RAG makes are already involved in some leukemias.</p>
+<div class="worked">
+<p><b>Worked problem: read a cut-and-paste test.</b> Events per million cells, cutting then insertion: no proteins, under 1 and under 1; RAG1 and RAG2, 4,100 and 3; RAG1 alone, under 1 and under 1; RAG1 with its catalytic site changed plus RAG2, under 1 and under 1; a lancelet pair, 1,900 and 290. What can you conclude?</p>
+<p><b>1. Both proteins are needed:</b> RAG1 alone cuts at background, RAG1 with RAG2 cuts 4,100 times per million cells.</p>
+<p><b>2. The cutting is done by RAG1:</b> changing its catalytic site removes the activity even with RAG2 present.</p>
+<p><b>3. Insertion:</b> our pair inserts in 3 of a million cells, about one insertion for every 1,400 cuts.</p>
+<p><b>4. The lancelet pair:</b> $\frac{290}{3} \approx 97$ times more insertion, and it cuts well too. It behaves like a working transposon, which is what the hypothesis predicts.</p>
+</div>
+
+<h2>Spare copies everywhere</h2>
+<p>The second event is a <b>whole-genome duplication</b>, and probably two of them, early in vertebrate history. The evidence is in the layout of our chromosomes: where a lancelet has one cluster of a gene family, we often have up to four related regions, carrying related genes in the same order. The region that holds MHC genes has three such relatives elsewhere in our genome.</p>
+<p>Duplication matters because a spare copy is free to change. One copy keeps the old job, the other can drift into a new one. Almost every piece of the adaptive system belongs to a family with several members: the immunoglobulin domains, the CD3 chains, the class I and class II molecules, the many complement proteins. Note that many copies were lost again, which is why the pattern is "up to four", not "always four".</p>
+
+<h2>The other answer: jawless vertebrates</h2>
+<p>Lampreys and hagfish, the <b>jawless vertebrates</b> alive today, have an adaptive system of their own. Their lymphocytes carry a <b>variable lymphocyte receptor</b>, built not from immunoglobulin domains but from a stack of <b>leucine-rich repeats</b>, short curved modules found in many proteins. The binding surface is the inner face of the curve.</p>
+<figure id="fig-receptors" data-fig="origin-adaptive-immunity-receptors"><figcaption>Different parts and different enzymes, the same job.</figcaption></figure>
+<p>The way each cell builds its own receptor is different too. There is no RAG. Instead the cell copies modules one at a time out of a nearby bank of spare cassettes into an incomplete gene, a process driven by enzymes of the same family as the one that mutates our antibody genes. The number of possible receptors that come out of this is very large, for the same reason as in our system: a modest set of parts, combined.</p>
+<table class="compare">
+<thead><tr><th></th><th>Jawed vertebrates</th><th>Jawless vertebrates</th></tr></thead>
+<tbody>
+<tr><th>Receptor built from</th><td>immunoglobulin domains</td><td>leucine-rich repeat modules</td></tr>
+<tr><th>Diversity made by</th><td>RAG joining gene segments, plus added nucleotides</td><td>copying modules in from a bank</td></tr>
+<tr><th>Lymphocyte lineages</th><td>B cells and T cells</td><td>two lineages that look much like them</td></tr>
+<tr><th>Receptor released into blood</th><td>antibody</td><td>one class of receptor, as a multimer</td></tr>
+<tr><th>Better second response</th><td>yes</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>Two lineages of lymphocyte, one receptor per cell, selection by what the receptor binds, and a stronger response the second time: both groups arrived at the same plan with different proteins. That is a strong hint that the plan itself, rather than the particular parts, is what the problem calls for.</p>
+<div class="worked">
+<p><b>Worked problem: how much diversity from a bank of modules?</b> A receptor takes one module at each of six positions, with 9, 11, 13, 13, 8 and 7 kinds available. How many receptors are possible, and what happens if the two largest positions are cut to two kinds each?</p>
+<p><b>1. Multiply:</b> $9 \times 11 \times 13 \times 13 \times 8 \times 7 = 936{,}936$.</p>
+<p><b>2. After the cut:</b> those two positions give $2 \times 2 = 4$ instead of $13 \times 13 = 169$.</p>
+<p><b>3. Factor:</b> $\frac{169}{4} \approx 42$ times fewer, so about 22,000 receptors.</p>
+<p><b>4. Compare with us:</b> our own combinatorial diversity is built the same way, and the added nucleotides at the joins multiply it much further.</p>
+</div>
+
+<h2>Nothing is fixed</h2>
+<p>Having the system does not mean keeping every part of it. One lineage of bony fish is reported to have lost MHC class II and CD4 altogether while carrying an unusually large number of class I genes, and the fish are common and healthy. Pieces are gained and lost across the vertebrates, which is a useful corrective to reading our own arrangement as the finished form.</p>
+<p>Why a second system at all, when innate defense had worked for hundreds of millions of years? There is no settled answer. The suggestions that come up most are that vertebrates became larger and longer-lived, so a microbe had more time to adapt to one host; that a gut full of bacteria needs careful sorting rather than simple attack; and that once a mechanism for diversity existed, it was cheap to extend. What is clear is the cost: the same machinery that makes a billion receptors makes self-reactive ones, which is why so much of this course has been about tolerance.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the tree as a ladder.</b> Lampreys are not an early stage of us; their system is its own.</li>
+<li><b>Calling variable lymphocyte receptors antibodies.</b> They are built from different modules by different enzymes.</li>
+<li><b>Treating the transposon story as proven.</b> It is the best-supported account, built on structure and on a working relative in the lancelet.</li>
+<li><b>Expecting one copy of everything.</b> Two genome duplications and many losses explain the uneven family sizes.</li>
+</ul>

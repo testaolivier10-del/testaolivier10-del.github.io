@@ -1,0 +1,192 @@
+{
+ "id": "frq-metabolism-three-heel-pricks",
+ "type": "problem",
+ "points": 10,
+ "title": "Three blocked steps",
+ "units": [
+  "metabolism"
+ ],
+ "topics": [
+  "protein-metabolism",
+  "fat-metabolism",
+  "metabolism-overview",
+  "alcohol-metabolism"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Blood tests of three newborns",
+  "invented": true,
+  "text": "Each of three newborns has one enzyme that does not work. The blocked step is a different one in each baby. The blood is taken a few hours after a feed, except for the last column, which is from a longer gap between feeds in the hospital.",
+  "table": {
+   "caption": "Results of the three newborns (invented data for practice)",
+   "cols": [
+    "Baby",
+    "Phenylalanine (μmol/L)",
+    "Ammonia (μmol/L)",
+    "Ketones after a longer gap"
+   ],
+   "rows": [
+    [
+     "Usual range",
+     "40 to 100",
+     "below 100",
+     "raised"
+    ],
+    [
+     "Baby 1",
+     "1,320",
+     "60",
+     "raised"
+    ],
+    [
+     "Baby 2",
+     "70",
+     "640",
+     "raised"
+    ],
+    [
+     "Baby 3",
+     "75",
+     "70",
+     "almost none"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Match each baby with the blocked process: making urea, beta-oxidation, or turning phenylalanine into tyrosine.",
+   "rubric": [
+    {
+     "point": "Baby 1: phenylalanine into tyrosine (PKU).",
+     "accept": [
+      "PKU"
+     ]
+    },
+    {
+     "point": "Baby 2: making urea.",
+     "accept": [
+      "urea making in the liver"
+     ]
+    },
+    {
+     "point": "Baby 3: beta-oxidation.",
+     "accept": [
+      "cutting of fatty acids"
+     ]
+    }
+   ],
+   "sample": "Baby 1 cannot turn phenylalanine into tyrosine, which is PKU. Baby 2 cannot make urea. Baby 3 cannot carry out beta-oxidation."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "State the general rule about a blocked step that you used for Baby 1 and Baby 2.",
+   "rubric": [
+    {
+     "point": "The molecule before the blocked step builds up.",
+     "accept": [
+      "what comes before the block piles up",
+      "the starting material accumulates"
+     ]
+    }
+   ],
+   "sample": "When a step in a pathway is blocked, the molecule before it builds up. Phenylalanine piles up in Baby 1, and ammonia in Baby 2."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why Baby 3 makes almost no ketones, and why its blood glucose may fall in a long gap between feeds.",
+   "rubric": [
+    {
+     "point": "Ketones are made from acetyl-CoA of beta-oxidation, which is missing.",
+     "accept": [
+      "no acetyl-CoA from fat, so no ketones"
+     ]
+    },
+    {
+     "point": "The body cannot burn fat in place of glucose, so glucose and glycogen are used up.",
+     "accept": [
+      "cells depend on glucose, and it runs out"
+     ]
+    }
+   ],
+   "sample": "Ketones are made from the acetyl-CoA that beta-oxidation gives, and this supply is missing. Without fat as a fuel, the cells keep using glucose, so the glycogen runs out and blood glucose falls."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The team allows Baby 1 a total of 210 mg of phenylalanine a day. Food protein is about 5% phenylalanine. How many grams of natural protein is that?",
+   "rubric": [
+    {
+     "point": "1 g of protein has 50 mg of phenylalanine.",
+     "accept": [
+      "5% of 1,000 mg is 50 mg"
+     ]
+    },
+    {
+     "point": "$\\frac{210}{50} = 4.2$ g a day.",
+     "accept": [
+      "4.2 g"
+     ]
+    }
+   ],
+   "sample": "One gram of protein has $0.05 \\times 1000 = 50$ mg. So $\\frac{210}{50} = 4.2$ g of natural protein a day. A special formula gives the rest.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       210,
+       50
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         210,
+         0.05
+        ]
+       },
+       "why": "That is 5% of the phenylalanine. Find the phenylalanine in 1 g of protein first, 50 mg, and divide."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "An adult whose face turns red after a sip of wine has a weak ALDH2. Which molecule builds up, and which rule from part b does this follow?",
+   "rubric": [
+    {
+     "point": "Acetaldehyde.",
+     "accept": [
+      "acetaldehyde"
+     ]
+    },
+    {
+     "point": "It is the molecule just before the slow step.",
+     "accept": [
+      "same rule: what comes before the block builds up"
+     ]
+    }
+   ],
+   "sample": "Acetaldehyde builds up. ALDH2 should clear it, and because this step is slow, the molecule before it piles up."
+  }
+ ]
+}

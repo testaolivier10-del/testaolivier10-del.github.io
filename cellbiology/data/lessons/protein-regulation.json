@@ -1,0 +1,72 @@
+{
+ "topic": "protein-regulation",
+ "hook": "When you touch a hot pan, your hand is gone before your cells could have made a single new protein. The proteins that move it were there already, waiting for a switch to be thrown.",
+ "prereq": [
+  {
+   "q": "Two side chains that carry an –OH are serine and threonine. Where would you expect them in a protein of the cytosol?",
+   "options": [
+    "Mostly on the surface",
+    "Mostly deep in the oily core",
+    "Only at the two ends"
+   ],
+   "correct": 0,
+   "why": "On the surface they are within reach of the enzymes you will meet now.",
+   "review": "protein-shape"
+  },
+  {
+   "q": "What does a dissociation constant of 10 nM mean?",
+   "options": [
+    "Half of the sites are filled at 10 nM free partner",
+    "All sites are filled at 10 nM",
+    "The partner falls off after 10 seconds"
+   ],
+   "correct": 0,
+   "why": "A molecule that controls a protein can only do so when enough of it is around.",
+   "review": "cell-chemistry"
+  }
+ ],
+ "figure": {
+  "figure": "protein-regulation-switches",
+  "caption": "Two common switches. Each has one helper to turn it on and one to turn it off."
+ },
+ "chain": [
+  {
+   "cause": "A small molecule or a phosphate is added",
+   "effect": "the protein shifts to another shape"
+  },
+  {
+   "cause": "The active site or a binding surface changes",
+   "effect": "the protein works faster, slower or with other partners"
+  },
+  {
+   "cause": "A second enzyme takes the mark away",
+   "effect": "the protein returns to its first state"
+  },
+  {
+   "cause": "The cell adjusts the two enzymes",
+   "effect": "it sets how many copies are on at any moment"
+  }
+ ],
+ "ideas": [
+  "<b>Allosteric</b> means acting through a site away from the active one.",
+  "<b>Kinase</b> adds a phosphate from ATP. <b>Phosphatase</b> takes it off with water.",
+  "<b>GTP-binding proteins:</b> on with GTP, off with GDP. GEF turns on, GAP turns off.",
+  "Share on = rate on / (rate on + rate off).",
+  "To test a phosphate site: change it to alanine (no phosphate) or aspartate (built-in charge)."
+ ],
+ "misconception": {
+  "wrong": "Phosphorylation turns proteins on.",
+  "right": "It turns some on and others off, and gives some a new partner. You have to test each protein."
+ },
+ "check": [
+  "cel-protein-regulation-1",
+  "cel-protein-regulation-2",
+  "cel-protein-regulation-3",
+  "cel-protein-regulation-5",
+  "cel-protein-regulation-6",
+  "cel-protein-regulation-8",
+  "cel-protein-regulation-10",
+  "cel-protein-regulation-16"
+ ],
+ "summary": "Cells control proteins they already have by changing their shape. A molecule can bind at a second site, a kinase can add a phosphate, or GTP can replace GDP. Each switch has an off step as well, and the balance of the two steps decides how many copies are working."
+}

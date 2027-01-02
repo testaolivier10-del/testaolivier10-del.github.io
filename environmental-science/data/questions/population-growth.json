@@ -569,6 +569,50 @@
      "Doubling does not stop exponential growth. The population keeps growing at 4% a year."
     ]
    }
+  },
+  {
+   "id": "env-population-growth-17",
+   "type": "numeric",
+   "unit": "unit-3",
+   "topic": "population-growth",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country of 80 million grows at 1.4% a year. Using the rule of 70, in what year will it reach 320 million if it had 80 million in 2020?",
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2020,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          70,
+          1.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 2070,
+      "why": "That is one doubling, to 160 million. 320 million takes two."
+     },
+     {
+      "value": 100,
+      "why": "100 is the number of years. Add it to 2020 for the year."
+     }
+    ]
+   },
+   "why": {
+    "correct": "70 ÷ 1.4 = 50 years to double. 80 to 320 million is two doublings, 100 years: 2020 + 100 = 2120."
+   }
   }
  ]
 }

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restriction enzymes… — Cell and Molecular Biology | LevlPrep</title>
+<meta name="description" content="Cut the plasmid and the gene with the same enzyme, join them, and let bacteria copy the result. The antibiotic finds cells with a plasmid.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/lessons/restriction-cloning.html">
+<meta property="og:title" content="Restriction enzymes… — Cell and Molecular Biology | LevlPrep">
+<meta property="og:description" content="Cut the plasmid and the gene with the same enzyme, join them, and let bacteria copy the result. The antibiotic finds cells with a plasmid.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/lessons/restriction-cloning.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/lessons/restriction-cloning.html#lesson",
+      "name": "Restriction enzymes and cloning",
+      "url": "https://levlprep.com/cellbiology/lessons/restriction-cloning.html",
+      "description": "Cut the plasmid and the gene with the same enzyme, join them, and let bacteria copy the result. The antibiotic finds cells with a plasmid.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".cel-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "restriction enzyme"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sticky end"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "blunt end"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "cloning vector"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "recombinant plasmid"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "selectable marker"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "restriction map"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Restriction enzymes and cloning",
+          "item": "https://levlprep.com/cellbiology/lessons/restriction-cloning.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="restriction-cloning" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="cellbiology">
+<section class="band short r3-lband" aria-label="Cell and Molecular Biology: Learn"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Restriction enzymes and cloning</span></nav>
+<p class="issue">Cell and Molecular Biology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="cellbiology">
+<button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail cel-nav-ref" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="cel-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 88 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-and-methods"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Cells and how we study them</span><span class="tb-toc-count" data-toc-ch="cells-and-methods">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecules-of-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">The molecules cells are made of</span><span class="tb-toc-count" data-toc-ch="molecules-of-cells">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosomes-chromatin"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Chromosomes and chromatin</span><span class="tb-toc-count" data-toc-ch="chromosomes-chromatin">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-replication-repair"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">DNA replication and repair</span><span class="tb-toc-count" data-toc-ch="dna-replication-repair">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transcription-rna"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Transcription and RNA processing</span><span class="tb-toc-count" data-toc-ch="transcription-rna">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#translation-proteins"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Translation and the life of a protein</span><span class="tb-toc-count" data-toc-ch="translation-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-genes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling gene expression</span><span class="tb-toc-count" data-toc-ch="controlling-genes">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#molecular-techniques"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Molecular biology techniques</span><span class="tb-toc-count" data-toc-ch="molecular-techniques">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/restriction-cloning.html" data-toc-t="restriction-cloning" aria-current="page"><span class="tb-toc-tick"></span>Restriction enzymes and cloning</a><a class="tb-toc-topic" href="../lessons/pcr-qpcr.html" data-toc-t="pcr-qpcr"><span class="tb-toc-tick"></span>PCR and qPCR</a><a class="tb-toc-topic" href="../lessons/gels-blots.html" data-toc-t="gels-blots"><span class="tb-toc-tick"></span>Gels and blots</a><a class="tb-toc-topic" href="../lessons/dna-sequencing.html" data-toc-t="dna-sequencing"><span class="tb-toc-tick"></span>Sequencing</a><a class="tb-toc-topic" href="../lessons/expression-profiling.html" data-toc-t="expression-profiling"><span class="tb-toc-tick"></span>RNA-seq and single-cell methods</a><a class="tb-toc-topic" href="../lessons/protein-interactions.html" data-toc-t="protein-interactions"><span class="tb-toc-tick"></span>Co-IP, two-hybrid and ChIP</a><a class="tb-toc-topic" href="../lessons/crispr-knockouts.html" data-toc-t="crispr-knockouts"><span class="tb-toc-tick"></span>Knockouts, knockdowns and CRISPR</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Membranes and transport</span><span class="tb-toc-count" data-toc-ch="membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-sorting"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Compartments and protein sorting</span><span class="tb-toc-count" data-toc-ch="protein-sorting">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vesicle-traffic"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Vesicle traffic</span><span class="tb-toc-count" data-toc-ch="vesicle-traffic">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#energy-organelles"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Mitochondria and chloroplasts</span><span class="tb-toc-count" data-toc-ch="energy-organelles">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytoskeleton"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">The cytoskeleton and movement</span><span class="tb-toc-count" data-toc-ch="cytoskeleton">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-signaling"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Cell signaling</span><span class="tb-toc-count" data-toc-ch="cell-signaling">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-division-death"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">The cell cycle, division and death</span><span class="tb-toc-count" data-toc-ch="cell-division-death">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-in-tissues"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Cells in tissues and cancer</span><span class="tb-toc-count" data-toc-ch="cells-in-tissues">0/5</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="cel-ls cx-ls cel-stepped" data-course="cellbiology" data-next-title="PCR and qPCR" data-next-unit="molecular-techniques">
+  <main id="main" class="cel-ls-main cel-lesson ls-main">
+  <header class="cel-ls-hero">
+    <div class="eyebrow">Chapter 8 · Topic 8.1</div>
+    <h1>Restriction enzymes and cloning</h1>
+    <p class="lede">Cut the plasmid and the gene with the same enzyme, join them, and let bacteria copy the result.</p>
+    <p class="cel-tags cel-nav-ref"><span class="cel-tag">Trace a process</span><span class="cel-tag">Interpret an experiment</span></p>
+  </header>
+  <aside class="cel-ls-rail cel-nav-ref" aria-label="Lesson parts">
+    <p class="cel-ls-k cx-ls-k">Chapter 8 · Molecular biology techniques</p>
+    <p class="cel-ls-links"><a href="../chapters/molecular-techniques.html">&larr; Back to the chapter</a><a href="../notes/restriction-cloning.html">Read the notes</a></p>
+    <div class="cel-ls-prog cx-ls-prog"><div class="cel-ls-track"><div class="cel-ls-fill"></div></div><span class="cel-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="cel-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="cel-ls-card">
+  <section class="cel-part cel-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="cel-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="cel-step-body cel-hook">Most insulin for people with diabetes is made by bacteria or yeast. Someone had to cut a human sequence out, put it into a small circle of DNA, and find the few cells that took it up.</div>
+  </section>
+  <section class="cel-part cel-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="cel-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="cel-step-body"><div class="cel-qs" data-set="prereq"><div class="cel-q" data-qid="restriction-cloning-pre-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> What does DNA ligase do during replication?</p><ol class="cel-opts"><li>It seals breaks in the DNA backbone</li><li>It unwinds the double helix</li><li>It adds a primer</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>In cloning, the same enzyme seals a new piece into a plasmid.</p><ul><li><b>Correct:</b> It seals breaks in the DNA backbone: </li><li>It unwinds the double helix: </li><li>It adds a primer: </li></ul></details></div><div class="cel-q" data-qid="restriction-cloning-pre-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> Which enzyme makes DNA from an RNA template?</p><ol class="cel-opts"><li>Reverse transcriptase</li><li>RNA polymerase</li><li>Dicer</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Telomerase is one. In the lab, such enzymes make DNA copies of mRNA.</p><ul><li><b>Correct:</b> Reverse transcriptase: </li><li>RNA polymerase: </li><li>Dicer: </li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="figure" aria-labelledby="h-figure">
+    <p class="cel-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="cel-step-body"><figure class="cel-figure cel-lesson-fig"><div class="cel-figimg" data-fig="restriction-cloning-ends"><img src="../figures/restriction-cloning-ends.svg" alt="A double-stranded sequence with the site GAATTC is cut between G and A on both strands, which leaves single-stranded AATT overhangs. A plasmid opened this way has two such ends. A gene cut with the same enzyme has the same ends. The overhangs pair, and ligase joins plasmid, gene and plasmid." width="640" height="557" loading="lazy" decoding="async"></div><figcaption>Any two ends made by the same enzyme can pair. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="cel-part cel-step" id="chain" aria-labelledby="h-chain">
+    <p class="cel-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="cel-step-body"><ol class="cel-chain"><li><span class="cel-cause">A <span class="gl" tabindex="0" data-c="restriction-enzyme">restriction enzyme</span> cuts plasmid and gene</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">both have the same <span class="gl" tabindex="0" data-c="sticky-end">sticky ends</span></span></li><li><span class="cel-cause">The ends pair, and ligase seals them</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">a <span class="gl" tabindex="0" data-c="recombinant-plasmid">recombinant plasmid</span> forms</span></li><li><span class="cel-cause">Bacteria are mixed with the DNA</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">a few of them take up a plasmid</span></li><li><span class="cel-cause">They are grown with an antibiotic</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">the cells with the plasmid survive and copy it</span></li></ol></div>
+  </section>
+  <section class="cel-part cel-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="cel-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="cel-step-body"><ul class="cel-ideas"><li><b>Restriction enzymes</b> cut at short sequences. A 6 bp site turns up about once in 4,096 bp by chance.</li><li><b>Sticky ends</b> with the same overhang pair. <b><span class="gl" tabindex="0" data-c="blunt-end">Blunt ends</span></b> join to any blunt end, less easily.</li><li>A <b><span class="gl" tabindex="0" data-c="cloning-vector">cloning vector</span></b> needs an origin, a <b><span class="gl" tabindex="0" data-c="selectable-marker">selectable marker</span></b> and a single cut site.</li><li>Circle: pieces = cuts. Line: pieces = cuts + 1.</li><li>Add up the pieces first. The total tells you what is in the tube.</li></ul></div>
+  </section>
+  <section class="cel-part cel-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="cel-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="cel-step-body cel-misconception"><p class="cel-wrong"><b>The wrong idea:</b> Each colony on the ampicillin plate carries the gene.</p><p class="cel-right"><b>What actually happens:</b> It carries a plasmid. Many plasmids close again without the gene, so count a control with no gene, and check the pieces.</p></div>
+  </section>
+  <section class="cel-part cel-step" id="check" aria-labelledby="h-check">
+    <p class="cel-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="cel-step-body"><p class="cel-hint">Anything you miss goes into your review queue.</p><div class="cel-qs" data-set="check"><div class="cel-set"><section class="cel-stim" data-stim="restriction-cloning-s1" aria-labelledby="stim-restriction-cloning-s1"><p class="cel-stim-k">Data</p><h3 id="stim-restriction-cloning-s1">Mapping a small plasmid</h3><div class="cel-stim-text">A circular plasmid of 6.0 kb (1 kb is 1,000 bp) was cut with EcoRI, with HindIII, and with both. The pieces were sorted by size.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Pieces of a 6.0 kb plasmid (invented data for practice)"><table class="cel-data"><caption>Pieces of a 6.0 kb plasmid (invented data for practice)</caption><thead><tr><th scope="col">Enzyme</th><th scope="col">Pieces (kb)</th></tr></thead><tbody><tr><th scope="row">EcoRI</th><td>6.0</td></tr><tr><th scope="row">HindIII</th><td>4.2 and 1.8</td></tr><tr><th scope="row">Both</th><td>2.7, 1.8 and 1.5</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-restriction-cloning-2"><p class="cel-q-stem"><span class="cel-q-n">1.</span> How many sites does each enzyme have in this plasmid?</p><ol class="cel-opts"><li>EcoRI has 1 and HindIII has 2</li><li>EcoRI has 0 and HindIII has 1</li><li>EcoRI has 1 and HindIII has 1</li><li>EcoRI has 2 and HindIII has 3</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>The first cut opens a circle into one long piece. Each further cut adds one piece.</p><ul><li><b>Correct:</b> EcoRI has 1 and HindIII has 2: Right: in a circle, the number of cuts equals the number of pieces.</li><li>EcoRI has 0 and HindIII has 1: That is the rule for a linear molecule, where one cut gives two pieces.</li><li>EcoRI has 1 and HindIII has 1: One cut in a circle gives one piece. HindIII gives two.</li><li>EcoRI has 2 and HindIII has 3: The numbers of pieces are 1 and 2, and a circle has one site for each piece.</li></ul></details></div><div class="cel-q" data-qid="cel-restriction-cloning-3"><p class="cel-q-stem"><span class="cel-q-n">2.</span> Where does EcoRI cut in relation to the two HindIII sites?</p><ol class="cel-opts"><li>Inside the 1.8 kb piece</li><li>Inside the 4.2 kb piece</li><li>Exactly at one of the HindIII sites</li><li>It cuts at a place that this test does not show</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Look for the piece that vanishes, and find the two new ones that add up to it.</p><ul><li>Inside the 1.8 kb piece: That piece is still whole after cutting with both enzymes.</li><li><b>Correct:</b> Inside the 4.2 kb piece: Right: it is gone in the double cut, and 2.7 + 1.5 = 4.2.</li><li>Exactly at one of the HindIII sites: Then the double cut would still give two pieces.</li><li>It cuts at a place that this test does not show: The double cut shows it: the piece that disappears is the one that was cut.</li></ul></details></div><div class="cel-q" data-qid="cel-restriction-cloning-4"><p class="cel-q-stem"><span class="cel-q-n">3.</span> What is the shortest distance along the circle from the EcoRI site to a HindIII site, in kb?</p><p class="cel-small">Type a number, then its unit (kb).</p><details class="cel-q-key"><summary>Show the answer</summary><p>EcoRI cuts the 4.2 kb piece into 2.7 and 1.5 kb. The nearer HindIII site is 1.5 kb away.</p><ul><li>Answer: 1.5 kb</li></ul></details></div></div><div class="cel-set"><section class="cel-stim" data-stim="restriction-cloning-s2" aria-labelledby="stim-restriction-cloning-s2"><p class="cel-stim-k">Data</p><h3 id="stim-restriction-cloning-s2">What grew on the plates?</h3><div class="cel-stim-text">Researchers cut a plasmid with one restriction enzyme and tried to join a gene into it. The plasmid carries a gene for resistance to ampicillin. Bacteria were mixed with each tube and spread on plates with ampicillin.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Colonies on ampicillin plates (invented data for practice)"><table class="cel-data"><caption>Colonies on ampicillin plates (invented data for practice)</caption><thead><tr><th scope="col">Tube</th><th scope="col">DNA</th><th scope="col">Ligase</th><th scope="col">Colonies</th></tr></thead><tbody><tr><th scope="row">1</th><td>Cut plasmid and gene</td><td>Yes</td><td>240</td></tr><tr><th scope="row">2</th><td>Cut plasmid, no gene</td><td>Yes</td><td>60</td></tr><tr><th scope="row">3</th><td>Cut plasmid and gene</td><td>No</td><td>3</td></tr><tr><th scope="row">4</th><td>Uncut plasmid</td><td>No</td><td>5,000</td></tr><tr><th scope="row">5</th><td>No DNA</td><td>No</td><td>0</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-restriction-cloning-6"><p class="cel-q-stem"><span class="cel-q-n">4.</span> Where do the 60 colonies from tube 2 come from?</p><ol class="cel-opts"><li>Bacteria that took up the gene without a plasmid</li><li>Bacteria that resist ampicillin without a plasmid</li><li>Plasmid that was cut and stayed open</li><li>Plasmids that closed again without the gene</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>This is the background of the method. Tube 2 measures it.</p><ul><li>Bacteria that took up the gene without a plasmid: There was no gene in tube 2.</li><li>Bacteria that resist ampicillin without a plasmid: Tube 5 shows none of those.</li><li>Plasmid that was cut and stayed open: Tube 3 shows that open plasmid gives almost nothing.</li><li><b>Correct:</b> Plasmids that closed again without the gene: Right: both ends were made by the same enzyme, so they fit each other.</li></ul></details></div><div class="cel-q" data-qid="cel-restriction-cloning-7"><p class="cel-q-stem"><span class="cel-q-n">5.</span> About what percent of the colonies from tube 1 should carry the gene? Use tube 2 as the background.</p><p class="cel-small">Type a number, then its unit (%).</p><details class="cel-q-key"><summary>Show the answer</summary><p>About 60 of the 240 are plasmids that closed on themselves: <math class="cel-m"><semantics><mrow><mfrac><mrow><mn>240</mn><mo>−</mo><mn>60</mn></mrow><mn>240</mn></mfrac><mo>=</mo><mn>75</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{240 - 60}{240} = 75\%</annotation></semantics></math>.</p><ul><li>Answer: 75%</li></ul></details></div><div class="cel-q" data-qid="cel-restriction-cloning-9"><p class="cel-q-stem"><span class="cel-q-n">6.</span> Which change would lower the colonies in tube 2 and keep those that carry the gene?</p><ol class="cel-opts"><li>Add more ligase to each tube</li><li>Leave out the ampicillin</li><li>Cut both DNAs with two different enzymes</li><li>Use the uncut plasmid from tube 4</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Two different ends also fix the direction in which the gene goes in.</p><ul><li>Add more ligase to each tube: More ligase would also close more empty plasmids.</li><li>Leave out the ampicillin: Then every cell would grow, with or without a plasmid.</li><li><b>Correct:</b> Cut both DNAs with two different enzymes: Right: the two ends of the plasmid no longer fit each other. They fit the ends of the gene.</li><li>Use the uncut plasmid from tube 4: It would grow very well and carry no gene.</li></ul></details></div></div><div class="cel-set"><section class="cel-stim" data-stim="restriction-cloning-s3" aria-labelledby="stim-restriction-cloning-s3"><p class="cel-stim-k">Data</p><h3 id="stim-restriction-cloning-s3">Which way did it go in?</h3><div class="cel-stim-text">A 1.2 kb gene was joined into the single EcoRI site of a 3.0 kb plasmid. It can go in either way around. The plasmid has one HindIII site, 0.5 kb to the left of the EcoRI site. The gene has one HindIII site, 0.3 kb from its start. Plasmids from four colonies were cut with HindIII.</div><div class="table-wrap" tabindex="0" role="region" aria-label="HindIII pieces from four colonies (invented data for practice)"><table class="cel-data"><caption>HindIII pieces from four colonies (invented data for practice)</caption><thead><tr><th scope="col">Colony</th><th scope="col">Pieces (kb)</th></tr></thead><tbody><tr><th scope="row">1</th><td>3.0</td></tr><tr><th scope="row">2</th><td>3.4 and 0.8</td></tr><tr><th scope="row">3</th><td>2.8 and 1.4</td></tr><tr><th scope="row">4</th><td>2.8 and 1.4</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-restriction-cloning-11"><p class="cel-q-stem"><span class="cel-q-n">7.</span> The start of the gene can lie on the left, next to the side with the plasmid's HindIII site. Write the setup for the size of the <i>larger</i> piece in that case. Then give the number in kb.</p><p class="cel-small">Type the setup, then the answer.</p><details class="cel-q-key"><summary>Show the answer</summary><p>The two HindIII sites lie 0.5 + 0.3 = 0.8 kb apart. The whole circle is 4.2 kb, so the larger piece is 3.4 kb.</p><ul><li>Setup: <math class="cel-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mn>1.2</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo>+</mo><mn>0.3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3 + 1.2) - (0.5 + 0.3)</annotation></semantics></math>; answer 3.4 kb</li></ul></details></div></div><div class="cel-q" data-qid="cel-restriction-cloning-13"><p class="cel-q-stem"><span class="cel-q-n">8.</span> BamHI cuts G|GATCC and BglII cuts A|GATCT. The bar shows the cut on each strand, read from the 5′ end.</p><p class="cel-small">Fill in each blank.</p><details class="cel-q-key"><summary>Show the answer</summary><p>Matching overhangs pair. Ligase then seals the two backbones.</p><ul><li>A complete answer: An end made by BamHI and an end made by BglII can be joined by ligase, because their overhangs are the same, GATC. The new junction, GGATCT, is cut by neither enzyme.</li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="summary" aria-labelledby="h-summary">
+    <p class="cel-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="cel-step-body">Cut the plasmid and the gene with the same enzyme, join them, and let bacteria copy the result. The antibiotic finds cells with a plasmid. Controls tell you how many plasmids are empty. A <span class="gl" tabindex="0" data-c="restriction-map">restriction map</span> tells you what went in and which way around it lies.</div>
+  </section>
+  <section class="cel-part cel-step" id="next" aria-labelledby="h-next">
+    <p class="cel-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="pcr-qpcr.html">PCR and qPCR &rarr;</a></p></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="connections" aria-labelledby="h-connections">
+    <p class="cel-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="cel-step-body"><ul class="cel-links cel-nav-ref"><li><a href="pcr-qpcr.html">Next: PCR and qPCR (8.2)</a></li></ul></div>
+  </section>
+    <div class="cel-ls-actions cel-nav-ref"><button type="button" class="cel-ls-back">&larr; Previous</button><button type="button" class="cel-ls-go">Continue &rarr;</button><a class="cel-ls-go" hidden href="pcr-qpcr.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.cel-ls'),p=s&&s.querySelectorAll('.cel-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.cel-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('cellbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="lesson:restriction-cloning">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="cel-page-data">{"topic":"restriction-cloning","unit":"molecular-techniques","free":false,"prereq":[{"id":"restriction-cloning-pre-1","type":"single","unit":"molecular-techniques","topic":"restriction-cloning","q":"What does DNA ligase do during replication?","options":["It seals breaks in the DNA backbone","It unwinds the double helix","It adds a primer"],"correct":0,"why":{"correct":"In cloning, the same enzyme seals a new piece into a plasmid.","options":["","",""]},"reviewHref":"../notes/replication-fork.html","reviewTitle":"The replication fork"},{"id":"restriction-cloning-pre-2","type":"single","unit":"molecular-techniques","topic":"restriction-cloning","q":"Which enzyme makes DNA from an RNA template?","options":["Reverse transcriptase","RNA polymerase","Dicer"],"correct":0,"why":{"correct":"Telomerase is one. In the lab, such enzymes make DNA copies of mRNA.","options":["","",""]},"reviewHref":"../notes/telomeres-telomerase.html","reviewTitle":"Telomeres and telomerase"}],"check":[{"id":"cel-restriction-cloning-2","type":"single","unit":"molecular-techniques","topic":"restriction-cloning","practice":"5","level":"apply","diff":2,"stimulus":"restriction-cloning-s1","q":"How many sites does each enzyme have in this plasmid?","options":["EcoRI has 1 and HindIII has 2","EcoRI has 0 and HindIII has 1","EcoRI has 1 and HindIII has 1","EcoRI has 2 and HindIII has 3"],"correct":0,"why":{"correct":"The first cut opens a circle into one long piece. Each further cut adds one piece.","options":["Right: in a circle, the number of cuts equals the number of pieces.","That is the rule for a linear molecule, where one cut gives two pieces.","One cut in a circle gives one piece. HindIII gives two.","The numbers of pieces are 1 and 2, and a circle has one site for each piece."]}},{"id":"cel-restriction-cloning-3","type":"single","unit":"molecular-techniques","topic":"restriction-cloning","practice":"5","level":"analyze","diff":2,"stimulus":"restriction-cloning-s1","q":"Where does EcoRI cut in relation to the two HindIII sites?","options":["Inside the 1.8 kb piece","Inside the 4.2 kb piece","Exactly at one of the HindIII sites","It cuts at a place that this test does not show"],"correct":1,"why":{"correct":"Look for the piece that vanishes, and find the two new ones that add up to it.","options":["That piece is still whole after cutting with both enzymes.","Right: it is gone in the double cut, and 2.7 + 1.5 = 4.2.","Then the double cut would still give two pieces.","The double cut shows it: the piece that disappears is the one that was cut."]}},{"id":"cel-restriction-cloning-4","type":"numeric","unit":"molecular-techniques","topic":"restriction-cloning","practice":"4","level":"apply","diff":2,"stimulus":"restriction-cloning-s1","q":"What is the shortest distance along the circle from the EcoRI site to a HindIII site, in kb?","numeric":{"from":{"fn":"min","args":[{"fn":"sub","args":[4.2,2.7]},2.7]},"prob":false,"unit":"kb","askUnit":false,"tol":0.04,"mistakes":[{"value":1.8,"why":"That is the distance between the two HindIII sites. EcoRI does not cut there."},{"value":2.7,"why":"That is the way to the other HindIII site. The question asks for the nearer one."}],"answer":1.5},"why":{"correct":"EcoRI cuts the 4.2 kb piece into 2.7 and 1.5 kb. The nearer HindIII site is 1.5 kb away."}},{"id":"cel-restriction-cloning-6","type":"single","unit":"molecular-techniques","topic":"restriction-cloning","practice":"5","level":"analyze","diff":2,"stimulus":"restriction-cloning-s2","q":"Where do the 60 colonies from tube 2 come from?","options":["Bacteria that took up the gene without a plasmid","Bacteria that resist ampicillin without a plasmid","Plasmid that was cut and stayed open","Plasmids that closed again without the gene"],"correct":3,"why":{"correct":"This is the background of the method. Tube 2 measures it.","options":["There was no gene in tube 2.","Tube 5 shows none of those.","Tube 3 shows that open plasmid gives almost nothing.","Right: both ends were made by the same enzyme, so they fit each other."]}},{"id":"cel-restriction-cloning-7","type":"numeric","unit":"molecular-techniques","topic":"restriction-cloning","practice":"5","level":"analyze","diff":2,"stimulus":"restriction-cloning-s2","q":"About what percent of the colonies from tube 1 should carry the gene? Use tube 2 as the background.","numeric":{"from":{"fn":"pct","args":[{"fn":"sub","args":[240,60]},240]},"prob":false,"unit":"%","tol":0.6,"mistakes":[{"value":25,"why":"That is the share without the gene."},{"from":{"fn":"pct","args":[60,{"fn":"add","args":[240,60]}]},"why":"The two plates are separate. The background is part of the 240, so do not add it.","value":20}],"answer":75},"why":{"correct":"About 60 of the 240 are plasmids that closed on themselves: \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>240\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>60\u003c/mn>\u003c/mrow>\u003cmn>240\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>75\u003c/mn>\u003cmo>%\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{240 - 60}{240} = 75\\%\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"cel-restriction-cloning-9","type":"single","unit":"molecular-techniques","topic":"restriction-cloning","practice":"6","level":"analyze","diff":3,"stimulus":"restriction-cloning-s2","q":"Which change would lower the colonies in tube 2 and keep those that carry the gene?","options":["Add more ligase to each tube","Leave out the ampicillin","Cut both DNAs with two different enzymes","Use the uncut plasmid from tube 4"],"correct":2,"why":{"correct":"Two different ends also fix the direction in which the gene goes in.","options":["More ligase would also close more empty plasmids.","Then every cell would grow, with or without a plasmid.","Right: the two ends of the plasmid no longer fit each other. They fit the ends of the gene.","It would grow very well and carry no gene."]}},{"id":"cel-restriction-cloning-11","type":"setup","unit":"molecular-techniques","topic":"restriction-cloning","practice":"4","level":"analyze","diff":3,"stimulus":"restriction-cloning-s3","q":"The start of the gene can lie on the left, next to the side with the plasmid's HindIII site. Write the setup for the size of the \u003ci>larger\u003c/i> piece in that case. Then give the number in kb.","setup":{"answer":"(3.0 + 1.2) - (0.5 + 0.3)","mistakes":[{"expr":"(3.0 + 1.2) - (0.5 + 0.9)","why":"That is the other direction. With the start on the left, the site in the gene is 0.3 kb from the junction."},{"expr":"3.0 - (0.5 + 0.3)","why":"The gene is now part of the circle, so the total is 3.0 + 1.2."}],"then":{"from":{"fn":"sub","args":[{"fn":"add","args":[3,1.2]},{"fn":"add","args":[0.5,0.3]}]},"prob":false,"unit":"kb","askUnit":false,"tol":0.04,"answer":3.4},"answerHtml":"\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>3\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1.2\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>−\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>0.5\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0.3\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">(3 + 1.2) - (0.5 + 0.3)\u003c/annotation>\u003c/semantics>\u003c/math>"},"why":{"correct":"The two HindIII sites lie 0.5 + 0.3 = 0.8 kb apart. The whole circle is 4.2 kb, so the larger piece is 3.4 kb."}},{"id":"cel-restriction-cloning-13","type":"specific","unit":"molecular-techniques","topic":"restriction-cloning","practice":"2","level":"apply","diff":2,"q":"BamHI cuts G|GATCC and BglII cuts A|GATCT. The bar shows the cut on each strand, read from the 5′ end.","specific":{"frame":"An end made by BamHI and an end made by BglII ___ be joined by ligase, because their overhangs are ___. The new junction, GGATCT, is cut by ___.","slots":{"a":{"label":"Joining","options":["can","cannot"],"correct":0,"why":{"1":"The overhang, not the whole site, decides. Both leave GATC."}},"b":{"label":"The overhangs","options":["the same, GATC","different, GGATCC and AGATCT"],"correct":0,"why":{"1":"Those are the whole sites. The part that hangs over is GATC in both."}},"c":{"label":"Cut again by","options":["neither enzyme","both enzymes","BamHI"],"correct":0,"why":{"1":"GGATCT is not GGATCC and not AGATCT, so neither enzyme knows it.","2":"BamHI needs GGATCC. The last base here is T."}}},"model":"An end made by BamHI and an end made by BglII can be joined by ligase, because their overhangs are the same, GATC. The new junction, GGATCT, is cut by neither enzyme."},"why":{"correct":"Matching overhangs pair. Ligase then seals the two backbones."}}],"stimuli":{"restriction-cloning-s1":{"kind":"quantitative","title":"Mapping a small plasmid","html":"\u003cdiv class=\"cel-stim-text\">A circular plasmid of 6.0 kb (1 kb is 1,000 bp) was cut with EcoRI, with HindIII, and with both. The pieces were sorted by size.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pieces of a 6.0 kb plasmid (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Pieces of a 6.0 kb plasmid (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Enzyme\u003c/th>\u003cth scope=\"col\">Pieces (kb)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">EcoRI\u003c/th>\u003ctd>6.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">HindIII\u003c/th>\u003ctd>4.2 and 1.8\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Both\u003c/th>\u003ctd>2.7, 1.8 and 1.5\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"},"restriction-cloning-s2":{"kind":"quantitative","title":"What grew on the plates?","html":"\u003cdiv class=\"cel-stim-text\">Researchers cut a plasmid with one restriction enzyme and tried to join a gene into it. The plasmid carries a gene for resistance to ampicillin. Bacteria were mixed with each tube and spread on plates with ampicillin.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Colonies on ampicillin plates (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Colonies on ampicillin plates (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Tube\u003c/th>\u003cth scope=\"col\">DNA\u003c/th>\u003cth scope=\"col\">Ligase\u003c/th>\u003cth scope=\"col\">Colonies\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>Cut plasmid and gene\u003c/td>\u003ctd>Yes\u003c/td>\u003ctd>240\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>Cut plasmid, no gene\u003c/td>\u003ctd>Yes\u003c/td>\u003ctd>60\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>Cut plasmid and gene\u003c/td>\u003ctd>No\u003c/td>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>Uncut plasmid\u003c/td>\u003ctd>No\u003c/td>\u003ctd>5,000\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>No DNA\u003c/td>\u003ctd>No\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"},"restriction-cloning-s3":{"kind":"quantitative","title":"Which way did it go in?","html":"\u003cdiv class=\"cel-stim-text\">A 1.2 kb gene was joined into the single EcoRI site of a 3.0 kb plasmid. It can go in either way around. The plasmid has one HindIII site, 0.5 kb to the left of the EcoRI site. The gene has one HindIII site, 0.3 kb from its start. Plasmids from four colonies were cut with HindIII.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"HindIII pieces from four colonies (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>HindIII pieces from four colonies (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Colony\u003c/th>\u003cth scope=\"col\">Pieces (kb)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>3.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>3.4 and 0.8\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>2.8 and 1.4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>2.8 and 1.4\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-expr.js" defer></script>
+<script src="../assets/cel-math.js" defer></script>
+<script src="../assets/cel-calc.js" defer></script>
+<script src="../assets/cel-grade.js" defer></script>
+<script src="../assets/cel-questions.js" defer></script>
+<script src="../assets/cel-lesson.js" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+</body>
+</html>

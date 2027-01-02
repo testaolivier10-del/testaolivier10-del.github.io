@@ -108,7 +108,7 @@ body.ls-on .env-crumb{display:none;}
    things (dots) magenta, water blue. */
 .drv{display:flex;flex-direction:column;gap:10px;min-height:0;
   --drv-x:#D55E00;--drv-y:#0072B2;--drv-z:#009E73;--drv-dot:#B8336A;--drv-water:#2F7FC1;--drv-card:rgba(255,255,255,.95);
-  --drv-wall:#EEF1F2;--drv-bench:#B78B5B;--drv-sky0:#CFE6F5;--drv-sky1:#EEF6FB;--drv-lake0:#6FB2D6;--drv-lake1:#2F6E94;--drv-paper:#FFFDF7;
+  --drv-wall:#EEF1F2;--drv-bench:#B78B5B;--drv-sky0:#8EC5EC;--drv-sky1:#E6F4FB;--drv-lake0:#6CC0DA;--drv-lake1:#1E5F88;--drv-paper:#FFFDF7;
   --drv-mouse:#B98E62;--drv-mouse-d:#9AA1A8;}
 :root[data-theme="dark"] .drv{--drv-x:#FF9A5C;--drv-y:#6CB8EC;--drv-z:#4FD1AA;--drv-dot:#F08DB5;--drv-water:#6CB8EC;--drv-card:rgba(20,32,46,.94);
   --drv-wall:#1E2A33;--drv-bench:#6E5438;--drv-sky0:#17324A;--drv-sky1:#24435C;--drv-lake0:#245A7A;--drv-lake1:#123349;--drv-paper:#2B2924;
@@ -194,3 +194,5 @@ body.ls-on .env-crumb{display:none;}
 .drv .tk2-cz.is-f{--cz:var(--drv-water);--cz-ink:var(--drv-water);}
 .drv .tk2-cz.is-dot{--cz:var(--drv-dot);--cz-ink:var(--drv-dot);}
 @media (prefers-reduced-motion: reduce){ .drv-mu,.drv-m-b,.drv-org,.drv-bottle{transition:opacity .2s;} }
+
+.drv-far{fill:#2C7396;opacity:.45;}

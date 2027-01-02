@@ -1,0 +1,72 @@
+{
+ "topic": "buoyancy",
+ "hook": "Lie back in a calm lake with your lungs full and you float. Breathe out, and your legs go down, then the rest of you. You lost almost no weight. You lost volume, and with it some of the push of the water.",
+ "prereq": [
+  {
+   "q": "What is the pressure difference between two points in water, one 0.50 m below the other?",
+   "options": [
+    "4.9 kPa",
+    "0.50 kPa",
+    "49 kPa"
+   ],
+   "correct": 0,
+   "why": "ρgh = (1000)(9.80)(0.50) Pa.",
+   "review": "density-pressure-depth"
+  },
+  {
+   "q": "An object hangs at rest from a string. What is the net force on it?",
+   "options": [
+    "Zero",
+    "Its weight",
+    "The tension"
+   ],
+   "correct": 0,
+   "why": "An object at rest is in equilibrium.",
+   "review": "equilibrium-of-forces"
+  }
+ ],
+ "figure": {
+  "figure": "buoyancy-raft",
+  "caption": "The raft sinks in until the water it pushes aside weighs as much as the raft."
+ },
+ "chain": [
+  {
+   "cause": "Pressure grows with depth",
+   "effect": "the push on the bottom of an object is larger than on its top"
+  },
+  {
+   "cause": "The two pushes differ",
+   "effect": "there is a net upward force, the buoyant force"
+  },
+  {
+   "cause": "The object pushes aside more fluid",
+   "effect": "the buoyant force is larger"
+  },
+  {
+   "cause": "The object is less dense than the fluid",
+   "effect": "it rises and floats with just part of it below the surface"
+  }
+ ],
+ "ideas": [
+  "<b>Archimedes' principle:</b> $F_B = \\rho_{fluid}V_{displaced}\\,g$.",
+  "<b>Floating at rest:</b> $F_B = mg$, and fraction below = $\\frac{\\rho_{object}}{\\rho_{fluid}}$.",
+  "<b>Hanging in a fluid:</b> string pull = $mg - F_B$.",
+  "<b>Fully under:</b> the displaced volume is the whole volume of the object, at any depth.",
+  "<b>Gases too:</b> a balloon is lifted by the air it displaces."
+ ],
+ "misconception": {
+  "wrong": "Heavy things sink and light things float.",
+  "right": "A ship of 100,000 tons floats and a pin sinks. What counts is the average density compared with that of the fluid."
+ },
+ "check": [
+  "cph-buoyancy-1",
+  "cph-buoyancy-2",
+  "cph-buoyancy-3",
+  "cph-buoyancy-6",
+  "cph-buoyancy-7",
+  "cph-buoyancy-8",
+  "cph-buoyancy-12",
+  "cph-buoyancy-14"
+ ],
+ "summary": "The buoyant force equals the weight of the displaced fluid. Use the density of the fluid and the volume below the surface. For an object that floats, set it equal to the weight. For one that hangs or rests, add the other forces and use Newton's second law."
+}

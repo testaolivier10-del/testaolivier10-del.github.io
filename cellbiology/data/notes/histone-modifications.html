@@ -1,0 +1,53 @@
+<p>The core of a nucleosome is compact, but each histone has a loose end that reaches out past the DNA. These <b>histone tails</b> are where enzymes add small chemical groups. The groups do not change the DNA sequence. They change who can get to it.</p>
+
+<h2>Writers, erasers and readers</h2>
+<figure id="fig-tail" data-fig="histone-modifications-tail"><figcaption>An acetyl group is added by one enzyme, removed by another, and bound by a third kind of protein.</figcaption></figure>
+<p>A <b>histone acetyltransferase</b> (HAT) adds acetyl groups to lysines. A <b>histone deacetylase</b> (HDAC) takes them off. Both work all the time, so the amount of a mark reflects a balance. Block one side and the level shifts within hours.</p>
+<p>Marks have a short name. H3K9me3 means histone H3, lysine 9 (K is the letter for lysine), three methyl groups. H3K9ac has an acetyl group at the same place. One lysine cannot carry both.</p>
+
+<h2>Acetyl changes the charge, methyl does not</h2>
+<figure id="fig-lysine" data-fig="histone-modifications-lysine"><figcaption>An acetyl group takes away the positive charge of lysine. Methyl groups leave it in place.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Acetylation</th><th>Methylation</th></tr></thead>
+<tbody>
+<tr><th>Charge of the lysine</th><td>Lost</td><td>Kept</td></tr>
+<tr><th>Added by</th><td>HATs</td><td>Methyltransferases, each for certain lysines</td></tr>
+<tr><th>Removed by</th><td>HDACs</td><td>Demethylases</td></tr>
+<tr><th>Read by</th><td>Bromodomains</td><td>Proteins such as HP1</td></tr>
+<tr><th>Goes with</th><td>Open, active chromatin</td><td>K4 of H3: starts of active genes. K9 and K27 of H3: silent genes</td></tr>
+</tbody>
+</table>
+<p><b>Histone acetylation</b> works in two ways. A neutral lysine holds DNA less tightly. And a protein with a <b>bromodomain</b>, a fold that fits acetylated lysine, can now bind and bring others with it. <b>Histone methylation</b> works through readers alone, so its meaning depends on the lysine.</p>
+
+<h2>Is the mark the cause?</h2>
+<p>Active genes have acetylated histones. That is a link, and it could mean three things: the mark turns the gene on, using the gene adds the mark, or something else does both. Experiments separate them step by step.</p>
+<div class="worked">
+<p><b>Worked problem: what does each strain test?</b> A gene needs protein G, which has HAT activity. You have four strains: usual G, no G, G with a dead active site, and usual G with the target lysines of H3 changed to arginine. What does each one tell you?</p>
+<p><b>1. No G.</b> The gene stays off, so the protein is needed. It could be for any reason.</p>
+<p><b>2. Dead active site.</b> The protein is there but cannot do its reaction. If the gene stays off, the reaction is needed.</p>
+<p><b>3. Lysine to arginine.</b> Arginine keeps the positive charge and cannot be acetylated by G. If the gene stays off, the marks on H3 are needed, not some other target of G.</p>
+<p><b>4. Check the protein levels.</b> A changed protein may be destroyed by the cell. Without this control, step 2 could be a repeat of step 1.</p>
+</div>
+
+<h2>Counting marks along a chromosome</h2>
+<p>An antibody that grips one mark can pull out the chromatin pieces that carry it. Measure the DNA in the pull and you know where the mark was. One correction matters: a region with more nucleosomes gives more signal. So divide by the signal for any H3.</p>
+<div class="worked">
+<p><b>Worked problem: correct for nucleosomes.</b> At gene S the acetyl signal is 4.0 and the H3 signal is 1.6. At gene T they are 5.0 and 5.0. Which gene is more acetylated?</p>
+<p><b>1. Gene S.</b> $\frac{4.0}{1.6} = 2.5$ for each unit of H3.</p>
+<p><b>2. Gene T.</b> $\frac{5.0}{5.0} = 1.0$.</p>
+<p><b>3. Compare.</b> Gene S is 2.5 times more acetylated, although its raw signal is lower.</p>
+<p><b>4. Read the H3 column too.</b> Gene S has fewer nucleosomes, which is common at active genes.</p>
+</div>
+
+<h2>How a mark spreads</h2>
+<p><b>HP1</b> binds H3K9me3 and helps chromatin pack. It also brings the enzyme that writes H3K9me3. That enzyme marks the next nucleosome, HP1 binds there, and so on. This explains the spreading you saw when a gene sat near a centromere. It also hints at how a packed state can last: when a chromosome is copied, old marked histones go to both copies, and readers can rebuild the pattern from them.</p>
+<p>Spreading stops at boundaries. One kind is a region where enzymes keep K9 acetylated. The nitrogen is taken, so no methyl group can be added.</p>
+<p>Drugs that block HDACs raise acetylation in the whole cell. One of them, vorinostat, was approved in the United States in 2006 for a lymphoma of the skin. HDACs also act on many proteins that are not histones, so the effects of these drugs are broad.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"Methylation means off."</b> Ask which lysine. H3K4me3 sits at the starts of active genes.</li>
+<li><b>Mixing up methyl groups on histones and on DNA.</b> They are different marks on different molecules.</li>
+<li><b>Forgetting to correct for H3.</b> Raw signal mixes marks with numbers of nucleosomes.</li>
+<li><b>Taking a link for a cause.</b> Look for a strain in which only the mark has changed.</li>
+</ul>

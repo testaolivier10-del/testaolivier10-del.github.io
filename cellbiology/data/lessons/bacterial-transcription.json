@@ -1,0 +1,75 @@
+{
+ "topic": "bacterial-transcription",
+ "hook": "One drug against tuberculosis works by jamming a single bacterial enzyme just after it has joined two or three nucleotides. An enzyme that is already moving does not notice the drug. That difference tells you a lot about how transcription starts.",
+ "prereq": [
+  {
+   "q": "In which direction does a new DNA strand grow?",
+   "options": [
+    "5′ to 3′",
+    "3′ to 5′",
+    "Both ways at once"
+   ],
+   "correct": 0,
+   "why": "New nucleotides are added to a 3′ OH. RNA grows the same way.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "What does U pair with in a double helix of RNA and DNA?",
+   "options": [
+    "A",
+    "G",
+    "T"
+   ],
+   "correct": 0,
+   "why": "U takes the place of T, so it pairs with A.",
+   "review": "nucleic-acid-structure"
+  }
+ ],
+ "figure": {
+  "figure": "bacterial-transcription-start",
+  "caption": "Sigma finds the place. The core enzyme does the copying."
+ },
+ "chain": [
+  {
+   "cause": "Sigma joins the core enzyme",
+   "effect": "the holoenzyme can recognize a promoter"
+  },
+  {
+   "cause": "Sigma grips the −35 and −10 boxes",
+   "effect": "the enzyme is placed at one start, facing one way"
+  },
+  {
+   "cause": "The DNA around −10 opens",
+   "effect": "the template strand can pair with RNA nucleotides"
+  },
+  {
+   "cause": "The RNA grows past about ten nucleotides",
+   "effect": "sigma lets go, and the core enzyme runs on"
+  },
+  {
+   "cause": "The enzyme meets a terminator",
+   "effect": "it lets go of the DNA and the RNA"
+  }
+ ],
+ "ideas": [
+  "The promoter sets three things: the start point, the direction and how often transcription starts.",
+  "The RNA has the sequence of the <b>coding strand</b>, with U for T. The enzyme reads the other strand, the template, from 3′ to 5′.",
+  "Close match to TTGACA and TATAAT with 17 base pairs between: strong promoter.",
+  "Two ways to stop: a hairpin followed by U in the RNA, or rho factor using ATP."
+ ],
+ "misconception": {
+  "wrong": "RNA polymerase copies the coding strand.",
+  "right": "It copies the template strand. The RNA only looks like the coding strand, because both of them pair with the template."
+ },
+ "check": [
+  "cel-bacterial-transcription-1",
+  "cel-bacterial-transcription-2",
+  "cel-bacterial-transcription-5",
+  "cel-bacterial-transcription-7",
+  "cel-bacterial-transcription-9",
+  "cel-bacterial-transcription-10",
+  "cel-bacterial-transcription-12",
+  "cel-bacterial-transcription-15"
+ ],
+ "summary": "Bacteria have one RNA polymerase. Its core makes RNA, and sigma guides it to promoters by gripping the −35 and −10 boxes. The enzyme opens a small bubble, starts without a primer, lets go of sigma and moves on. It stops at a hairpin with a run of U, or when rho pulls the RNA out."
+}

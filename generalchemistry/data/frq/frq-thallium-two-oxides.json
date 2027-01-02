@@ -1,0 +1,252 @@
+{
+ "id": "frq-thallium-two-oxides",
+ "type": "problem",
+ "points": 9,
+ "title": "Thallium and its two oxides",
+ "units": [
+  "atoms-molecules-ions"
+ ],
+ "topics": [
+  "isotopes-atomic-mass",
+  "atomic-theory-experiments",
+  "periodic-table-ions",
+  "naming-ionic"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An element with two oxides",
+  "invented": true,
+  "text": "Thallium, Tl, is element 81, a soft metal in group 13. It has two natural isotopes, thallium-203 (202.972 u) and thallium-205 (204.974 u), and its atomic mass is 204.383 u. It forms two oxides, one black and one brown. A chemist splits a sample of each and weighs the elements. In oxide 1 every thallium ion is Tl<sup>+</sup>.",
+  "table": {
+   "caption": "Masses of the elements in two samples (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Thallium (g)",
+    "Oxygen (g)"
+   ],
+   "rows": [
+    [
+     "Oxide 1",
+     "6.250",
+     "0.2446"
+    ],
+    [
+     "Oxide 2",
+     "4.100",
+     "0.4814"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 1,
+   "prompt": "How many protons, neutrons and electrons are in a neutral atom of thallium-205?",
+   "rubric": [
+    {
+     "point": "81 protons, 124 neutrons and 81 electrons.",
+     "accept": [
+      "all three numbers"
+     ]
+    }
+   ],
+   "sample": "There are 81 protons, 205 − 81 = 124 neutrons and 81 electrons.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       205,
+       81
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 205,
+       "why": "That is the mass number. Take away the 81 protons to get the neutrons."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of natural thallium atoms are thallium-205?",
+   "rubric": [
+    {
+     "point": "Writes a weighted average with <i>x</i> and 1 − <i>x</i>.",
+     "accept": [
+      "204.974<i>x</i> + 202.972(1 − <i>x</i>) = 204.383"
+     ]
+    },
+    {
+     "point": "70.5%.",
+     "accept": [
+      "a value from 70 to 71%"
+     ]
+    }
+   ],
+   "sample": "Let $x$ be the fraction of thallium-205. $204.974x + 202.972(1 - x) = 204.383$, so $x = \\frac{1.411}{2.002} = 0.705$, or 70.5%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         204.383,
+         202.972
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         204.974,
+         202.972
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           204.974,
+           204.383
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           204.974,
+           202.972
+          ]
+         }
+        ]
+       },
+       "why": "That is thallium-203. The average is closer to 204.974, so thallium-205 is the common one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Show that the two oxides obey the law of multiple proportions.",
+   "rubric": [
+    {
+     "point": "Finds the oxygen for each gram of thallium: 0.03914 g and 0.1174 g.",
+     "accept": [
+      "oxygen divided by thallium for both samples"
+     ]
+    },
+    {
+     "point": "The ratio is 3.00, a small whole number.",
+     "accept": [
+      "3 to 1"
+     ]
+    }
+   ],
+   "sample": "Oxide 1: $\\frac{0.2446}{6.250} = 0.03914$. Oxide 2: $\\frac{0.4814}{4.100} = 0.1174$. The ratio is $\\frac{0.1174}{0.03914} = 3.00$. For the same mass of thallium, oxide 2 has three times the oxygen.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.4814,
+         4.1
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         0.2446,
+         6.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         0.4814,
+         0.2446
+        ]
+       },
+       "why": "The samples hold different masses of thallium. Divide by the thallium first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Give the formula and the name of oxide 1. Use your answer to (c) to find the formula and the name of oxide 2.",
+   "rubric": [
+    {
+     "point": "Oxide 1 is Tl<sub>2</sub>O, thallium(I) oxide.",
+     "accept": [
+      "formula and name"
+     ]
+    },
+    {
+     "point": "Oxide 2 has three oxygen atoms for each two thallium atoms: Tl<sub>2</sub>O<sub>3</sub>.",
+     "accept": [
+      "3 times the oxygen of Tl<sub>2</sub>O"
+     ]
+    },
+    {
+     "point": "Three O<sup>2−</sup> bring 6−, so each thallium is 3+: thallium(III) oxide.",
+     "accept": [
+      "Tl<sup>3+</sup>"
+     ]
+    }
+   ],
+   "sample": "Two Tl<sup>+</sup> cancel one O<sup>2−</sup>, so oxide 1 is Tl<sub>2</sub>O, thallium(I) oxide. Oxide 2 has three times the oxygen for the same thallium: Tl<sub>2</sub>O<sub>3</sub>. Its two thallium ions balance 6−, so each is Tl<sup>3+</sup>, and the name is thallium(III) oxide."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A student says that a Tl<sup>3+</sup> ion has 84 electrons. Correct the student.",
+   "rubric": [
+    {
+     "point": "It has 81 − 3 = 78 electrons, because a positive ion has lost electrons.",
+     "accept": [
+      "78, electrons were lost"
+     ]
+    }
+   ],
+   "sample": "A cation forms by losing electrons. The ion still has 81 protons, and it has 81 − 3 = 78 electrons."
+  }
+ ]
+}

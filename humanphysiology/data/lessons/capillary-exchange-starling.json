@@ -1,0 +1,72 @@
+{
+ "topic": "capillary-exchange-starling",
+ "hook": "The walls of your capillaries are a single cell thick, with gaps between the cells. Blood pressure pushes on them day and night. Why does your plasma not all drain out into your legs?",
+ "prereq": [
+  {
+   "q": "What do solutes that cannot cross a membrane do to water?",
+   "options": [
+    "They draw it to their side",
+    "They push it to the other side",
+    "They have no effect on it"
+   ],
+   "correct": 0,
+   "why": "Water moves toward the side with more trapped solute.",
+   "review": "osmosis-osmolarity"
+  },
+  {
+   "q": "An arteriole narrows. What happens to the pressure in the vessels just after it?",
+   "options": [
+    "It falls",
+    "It rises",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "More pressure is lost across the narrow part.",
+   "review": "arterioles-blood-flow-control"
+  }
+ ],
+ "figure": {
+  "figure": "capillary-exchange-starling-forces",
+  "caption": "Read the red line against the yellow line. Where red is above, fluid leaves."
+ },
+ "chain": [
+  {
+   "cause": "Blood pressure pushes on the thin wall",
+   "effect": "water and small solutes are driven out"
+  },
+  {
+   "cause": "Proteins stay behind in plasma",
+   "effect": "they pull water back in"
+  },
+  {
+   "cause": "Blood pressure falls along the capillary",
+   "effect": "the net push gets smaller"
+  },
+  {
+   "cause": "A little more leaves than returns",
+   "effect": "lymph vessels carry the rest back"
+  }
+ ],
+ "ideas": [
+  "Solutes such as oxygen and glucose cross by <b>diffusion</b>. Volume moves by <b>bulk flow</b>.",
+  "<b>Net filtration pressure</b> = (capillary − outside pressure) − σ × (protein pull inside − outside).",
+  "Positive means out, negative means in.",
+  "Venous pressure reaches the capillaries almost in full. Arterial pressure is mostly lost in the arterioles.",
+  "Newer work: most capillaries at steady state lose a little fluid along their whole length."
+ ],
+ "misconception": {
+  "wrong": "Fluid that leaves the capillary is what carries nutrients to the cells.",
+  "right": "Fluid flow carries only a few percent. Nutrients move by diffusion, each down its own gradient. Starling forces decide the volumes of plasma and tissue fluid."
+ },
+ "check": [
+  "hph-capillary-exchange-starling-1",
+  "hph-capillary-exchange-starling-2",
+  "hph-capillary-exchange-starling-3",
+  "hph-capillary-exchange-starling-4",
+  "hph-capillary-exchange-starling-6",
+  "hph-capillary-exchange-starling-12",
+  "hph-capillary-exchange-starling-14",
+  "hph-capillary-exchange-starling-15"
+ ],
+ "summary": "Exchange happens across capillary walls that differ from organ to organ. Small solutes cross by diffusion. Fluid moves by the balance of blood pressure pushing out and plasma proteins pulling in. The classic picture has fluid leaving at the arterial end and returning at the venous end. Newer work finds a small loss all along. Either way, lymph returns the rest."
+}

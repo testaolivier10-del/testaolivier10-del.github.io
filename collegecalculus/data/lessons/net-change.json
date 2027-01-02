@@ -1,0 +1,71 @@
+{
+ "topic": "net-change",
+ "hook": "Your step counter says that you walked 9 km today. In the evening you are back in your own kitchen, 0 km from where you started. Both numbers are right. They answer different questions, and both are integrals of your velocity.",
+ "prereq": [
+  {
+   "q": "$f'$ is continuous. What is $\\int_2^5 f'(x)\\,dx$?",
+   "options": [
+    "$f(5) - f(2)$",
+    "$f'(5) - f'(2)$",
+    "$f(5)$"
+   ],
+   "correct": 0,
+   "why": "Part 2 of the fundamental theorem, with $f$ as the antiderivative.",
+   "review": "ftc-part-two"
+  },
+  {
+   "q": "$v(t) \\lt 0$. What does this say about the motion?",
+   "options": [
+    "The object moves in the negative direction",
+    "The object slows down",
+    "The object stands still"
+   ],
+   "correct": 0,
+   "why": "The sign of the velocity shows the direction.",
+   "review": "rates-of-change"
+  }
+ ],
+ "figure": {
+  "figure": "net-change-keeper",
+  "caption": "Compare the colors. While the curve is below the axis, the goalkeeper moves back. The three arrows together are 4 meters long, but the last one ends 4/3 of a meter from the start."
+ },
+ "chain": [
+  {
+   "cause": "You know a rate at each moment",
+   "effect": "rate times a short time is a small change"
+  },
+  {
+   "cause": "Add all the small changes",
+   "effect": "you get the net change"
+  },
+  {
+   "cause": "Keep the signs",
+   "effect": "you get the displacement"
+  },
+  {
+   "cause": "Take absolute values first",
+   "effect": "you get the total distance"
+  }
+ ],
+ "ideas": [
+  "The integral of a rate is the net change: $\\int_a^b Q'(t)\\,dt = Q(b) - Q(a)$.",
+  "Amount at the end = amount at the start + integral of the rate.",
+  "For a total distance, cut where the velocity changes its sign.",
+  "Units: rate times time. Say what the number means."
+ ],
+ "misconception": {
+  "wrong": "The integral of the velocity is the distance traveled.",
+  "right": "It is the displacement, end minus start. The total distance is the integral of the speed $|v(t)|$, and the two agree only if the object never turns around."
+ },
+ "check": [
+  "ccl-net-change-9",
+  "ccl-net-change-1",
+  "ccl-net-change-2",
+  "ccl-net-change-4",
+  "ccl-net-change-6",
+  "ccl-net-change-7",
+  "ccl-net-change-10",
+  "ccl-net-change-14"
+ ],
+ "summary": "The integral of a rate of change is the net change of the quantity. For a velocity this is the displacement. For the total distance integrate the speed: cut the interval where the velocity changes its sign and add the absolute values. To get an amount and not just a change, add the start value."
+}

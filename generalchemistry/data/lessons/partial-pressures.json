@@ -1,0 +1,68 @@
+{
+ "topic": "partial-pressures",
+ "hook": "At the top of Everest the air is still 21% oxygen, the same as on a beach. Yet most climbers carry a tank. What has fallen is not the share of oxygen but its pressure, and pressure is what pushes oxygen into the blood.",
+ "prereq": [
+  {
+   "q": "Two flasks have the same volume and temperature. One holds twice the moles. How do the pressures compare?",
+   "options": [
+    "It has twice the pressure",
+    "It has half the pressure",
+    "They are equal"
+   ],
+   "correct": 0,
+   "why": "<i>P</i> = <i>nRT</i>/<i>V</i>.",
+   "review": "ideal-gas-law"
+  },
+  {
+   "q": "What is 0.300 atm in mmHg?",
+   "options": [
+    "228 mmHg",
+    "2530 mmHg",
+    "0.300 mmHg"
+   ],
+   "correct": 0,
+   "why": "Multiply by 760 mmHg for each atm.",
+   "review": "pressure-gas-laws"
+  }
+ ],
+ "figure": {
+  "figure": "partial-pressures-dalton",
+  "caption": "Helium does not notice nitrogen. The two pressures add up."
+ },
+ "chain": [
+  {
+   "cause": "Gas particles are far apart and hardly affect each other",
+   "effect": "each gas fills the container and pushes as if alone"
+  },
+  {
+   "cause": "Each gas pushes on its own",
+   "effect": "the total pressure is the sum"
+  },
+  {
+   "cause": "All the gases share one <i>T</i> and <i>V</i>",
+   "effect": "each share of the pressure equals the share of the moles"
+  }
+ ],
+ "ideas": [
+  "<b>Dalton:</b> $P_{\\text{total}} = P_1 + P_2 + P_3 + ...$",
+  "<b>Mole fraction:</b> $X_1 = \\frac{n_1}{n_{\\text{total}}}$, and all of them add up to 1.",
+  "$P_1 = X_1 P_{\\text{total}}$",
+  "Percent by moles, not by mass.",
+  "<b>Over water:</b> take away the water vapor first. $P_{\\text{gas}} = P_{\\text{total}} - P_{\\text{water}}$"
+ ],
+ "misconception": {
+  "wrong": "Adding helium to a tank of oxygen lowers the pressure of the oxygen.",
+  "right": "The oxygen has the same moles, volume and temperature as before, so its partial pressure is unchanged. Its mole fraction falls and the total rises. The two effects cancel."
+ },
+ "check": [
+  "gch-partial-pressures-1",
+  "gch-partial-pressures-2",
+  "gch-partial-pressures-3",
+  "gch-partial-pressures-8",
+  "gch-partial-pressures-9",
+  "gch-partial-pressures-10",
+  "gch-partial-pressures-11",
+  "gch-partial-pressures-13"
+ ],
+ "summary": "In a mixture, each gas has the pressure it would have on its own. The partial pressures add up to the total. Each one is the mole fraction times the total. A gas collected over water is mixed with water vapor, so subtract that first."
+}

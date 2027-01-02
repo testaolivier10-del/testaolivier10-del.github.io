@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "pressure-volume-loops-s1": {
+   "kind": "visual",
+   "title": "Reading one loop",
+   "text": "The loop belongs to the left ventricle of an adult at rest. The corners are lettered.",
+   "invented": true,
+   "figure": "pressure-volume-loops-one"
+  },
+  "pressure-volume-loops-s2": {
+   "kind": "visual",
+   "title": "Three changes, three loops",
+   "text": "In each panel the gray loop is the same heart at rest. The colored loop shows the beat right after one thing was changed, before anything else had time to adjust.",
+   "invented": true,
+   "figure": "pressure-volume-loops-three"
+  },
+  "pressure-volume-loops-s3": {
+   "kind": "quantitative",
+   "title": "Measuring strength with several loops",
+   "text": "A lab changes the load on one ventricle for a few beats and marks the end-systolic corner each time. The points fall on a straight line.",
+   "invented": true,
+   "table": {
+    "caption": "End-systolic corners (invented data for practice)",
+    "cols": [
+     "Beat",
+     "End-systolic volume (mL)",
+     "End-systolic pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "1",
+      "40",
+      "75"
+     ],
+     [
+      "2",
+      "50",
+      "100"
+     ],
+     [
+      "3",
+      "60",
+      "125"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-pressure-volume-loops-1",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the area inside a pressure-volume loop stand for?",
+   "options": [
+    "The volume of blood ejected in the beat",
+    "The work done on the blood in the beat",
+    "The time that the beat took",
+    "The oxygen carried by the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pressure times a change in volume is work, so the area is the stroke work.",
+    "options": [
+     "That is the width of the loop.",
+     "Right: pressure times volume has units of energy.",
+     "A loop has no time axis. A slow and a fast beat can give the same loop.",
+     "Oxygen content does not appear on either axis."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-2",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the stroke volume, in mL?",
+   "stimulus": "pressure-volume-loops-s1",
+   "why": {
+    "correct": "The loop runs from 140 mL at its right side to 60 mL at its left: 140 − 60 = 80 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "strokeVolume",
+     "args": [
+      140,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is the end-diastolic volume, the right side. Take away the left side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-3",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ejection fraction, in percent?",
+   "stimulus": "pressure-volume-loops-s1",
+   "why": {
+    "correct": "80/140 = 57%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "ejectionFraction",
+       "args": [
+        140,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          60,
+          140
+         ]
+        }
+       ]
+      },
+      "why": "That is the share left behind."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          80,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the end-diastolic volume, on the right side of the loop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-4",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which corner does the aortic valve open?",
+   "stimulus": "pressure-volume-loops-s1",
+   "options": [
+    "P",
+    "S",
+    "Q",
+    "R"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Going up the right side the valves are shut. The moment the volume starts to drop, blood is leaving.",
+    "options": [
+     "There the mitral valve shuts and the pressure starts to climb.",
+     "There the mitral valve opens and filling begins.",
+     "Right: the pressure has reached that of the aorta, and the volume starts to fall.",
+     "There the aortic valve shuts, at the end of ejection."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-5",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is happening along the side from R to S?",
+   "stimulus": "pressure-volume-loops-s1",
+   "options": [
+    "The ventricle relaxes with both valves shut",
+    "The ventricle ejects the last part of its blood",
+    "The ventricle fills quickly as its pressure falls",
+    "The ventricle contracts with both valves shut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A vertical side means a constant volume. Pressure falling means relaxation.",
+    "options": [
+     "Right: pressure falls and volume stays at 60 mL. This is isovolumetric relaxation.",
+     "Then the volume would fall. This side is vertical.",
+     "Filling starts at S, where the volume begins to rise.",
+     "That is the other vertical side, where pressure rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-6",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which panel shows a rise in afterload?",
+   "stimulus": "pressure-volume-loops-s2",
+   "options": [
+    "Panel 1",
+    "Panel 2",
+    "Panel 3",
+    "It is not in any of the panels"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Afterload up: higher pressure during ejection, higher end-systolic volume, smaller stroke volume.",
+    "options": [
+     "There the ventricle ejects against the usual pressure from a larger volume. That is preload.",
+     "Right: the loop is taller and narrower, and more blood is left at the end.",
+     "There less blood is left at the end, at the usual pressure. That is contractility.",
+     "A taller, narrower loop is the mark of a heavier load, and one panel has it."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-7",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mL does stroke volume change in panel 3? Give a rise as a positive number.",
+   "stimulus": "pressure-volume-loops-s2",
+   "why": {
+    "correct": "The left side moves from 50 to 35 mL and the right side stays at 120. Stroke volume goes from 70 to 85 mL, a rise of 15 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "strokeVolume",
+       "args": [
+        120,
+        35
+       ]
+      },
+      {
+       "fn": "strokeVolume",
+       "args": [
+        120,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -15,
+      "why": "The loop got wider, so stroke volume rose."
+     },
+     {
+      "value": 85,
+      "why": "That is the new stroke volume. The question asks for the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-8",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heart in panel 1 ejects more. Why is this not a rise in contractility?",
+   "stimulus": "pressure-volume-loops-s2",
+   "options": [
+    "Its loop is wider, and contractility makes loops narrower",
+    "Its peak pressure is the same as the peak in the gray loop",
+    "Its ejection fraction is lower than that of the gray loop",
+    "Its end-systolic corner sits where that of the gray loop does"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Contractility is read from the top left corner. If it stays on the same line, the muscle is no stronger.",
+    "options": [
+     "Greater contractility also makes a loop wider.",
+     "Peak pressure alone does not settle it. The end-systolic corner does.",
+     "It is higher: 100/150 is 67%, against 70/120, which is 58%.",
+     "Right: same end-systolic pressure and volume, so the same strength from a longer start."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-9",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person in the gray loop stands up fast, and 500 mL of blood pools in the legs. Before any reflex acts, how does the loop change?",
+   "stimulus": "pressure-volume-loops-s2",
+   "options": [
+    "It gets narrower as its right side moves left",
+    "It gets narrower as its left side moves right",
+    "It gets wider as its right side moves right",
+    "It gets wider as its left side moves left"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Preload moves the right side of the loop. The left side is set by afterload and contractility.",
+    "options": [
+     "Right: less filling lowers the end-diastolic volume, so stroke volume falls.",
+     "That is what a higher afterload or weaker muscle would do.",
+     "That takes more filling. Here there is less.",
+     "That takes stronger muscle or a clearly lower load."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-10",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the slope of the line, in mmHg per mL?",
+   "stimulus": "pressure-volume-loops-s3",
+   "why": {
+    "correct": "(125 − 75)/(60 − 40) = 50/20 = 2.5 mmHg per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        125,
+        75
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg/mL",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          60,
+          40
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          125,
+          75
+         ]
+        }
+       ]
+      },
+      "why": "Upside down. Pressure is on the vertical axis, so it goes on top."
+     },
+     {
+      "value": 2,
+      "why": "100/50 leaves out the starting volume. A slope is a change over a change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-11",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what volume does the line reach zero pressure, in mL?",
+   "stimulus": "pressure-volume-loops-s3",
+   "why": {
+    "correct": "Go down from beat 2: 100/2.5 = 40 mL to the left, so 50 − 40 = 10 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      {
+       "fn": "div",
+       "args": [
+        100,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the distance to go left from beat 2. Take it away from 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-12",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same heart now ejects until the end-systolic pressure is 140 mmHg. What is the end-systolic volume, in mL?",
+   "stimulus": "pressure-volume-loops-s3",
+   "why": {
+    "correct": "Use the line: volume = 10 + 140/2.5 = 10 + 56 = 66 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        140,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "The line does not start at zero volume. Add the 10 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-13",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug makes the slope 4.0 mmHg per mL and leaves the starting point at 10 mL. The end-diastolic volume is 125 mL and the end-systolic pressure 100 mmHg. What is the stroke volume, in mL?",
+   "stimulus": "pressure-volume-loops-s3",
+   "why": {
+    "correct": "ESV = 10 + 100/4.0 = 35 mL. SV = 125 − 35 = 90 mL. Before the drug ESV was 50 and SV was 75."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      125,
+      {
+       "fn": "add",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That uses the old slope of 2.5. The line is steeper now."
+     },
+     {
+      "value": 100,
+      "why": "Add the 10 mL where the line starts before you subtract from the end-diastolic volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-14",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ventricle ejects 75 mL at an average pressure of 110 mmHg, and it filled at a pressure close to zero. 1 mmHg·mL is 0.000133 J. Write the setup for the stroke work in joules. Then give the number.",
+   "why": {
+    "correct": "Work is pressure times volume: 75 × 110 = 8250 mmHg·mL. Times 0.000133 gives 1.1 J, about the work of lifting a large apple 50 cm."
+   },
+   "setup": {
+    "answer": "75 * 110 * 0.000133",
+    "mistakes": [
+     {
+      "expr": "75 * 110 / 0.000133",
+      "why": "Multiply by the size of the unit in joules. The answer should be near 1 J."
+     },
+     {
+      "expr": "75 / 110 * 0.000133",
+      "why": "Work is pressure times volume, not a ratio."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       75,
+       110,
+       0.000133
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.03
+    },
+    "units": [
+     "mL",
+     "mmHg",
+     "J"
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-15",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another person the left ventricle ejects 70 mL at an average of 100 mmHg and the right ventricle 70 mL at an average of 16 mmHg. How many times more work does the left do in a beat?",
+   "why": {
+    "correct": "The volumes are equal, so the ratio is 100/16 = 6.3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        70,
+        100
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        70,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The volumes are equal, but work also depends on the pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-16",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A ventricle can double its stroke work by doubling the pressure or by doubling the volume it ejects. Which costs the heart more oxygen?",
+   "options": [
+    "Volume, since a larger volume of blood has to be moved further",
+    "Neither, since the work on the blood is the same in both cases",
+    "Pressure, since holding high tension uses ATP even without shortening",
+    "Volume, since the ventricle has to relax more after the beat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Wall tension and heart rate drive the oxygen use of the heart. That is why a narrow aortic valve is costly.",
+    "options": [
+     "Moving more volume adds shortening, which is the cheaper of the two.",
+     "The work on the blood is equal. The energy used up is not.",
+     "Right: cross-bridges cycle and burn ATP all the time that the wall is tense.",
+     "Relaxing costs some ATP for calcium pumps, but wall tension is the main cost."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-17",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mitral valve leaks, so blood goes back into the left atrium whenever the ventricle squeezes. What do you expect of the loop? Select all that apply.",
+   "options": [
+    "The right side is no longer vertical",
+    "The loop runs clockwise",
+    "The right edge moves to a larger volume over time",
+    "The width shows the blood sent to the aorta"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A true vertical side needs both valves tight. A leak at either one bends it.",
+    "options": [
+     "Right: volume falls as soon as the pressure rises, because blood leaves through the leak.",
+     "Not right: the order of filling, squeezing, ejecting and relaxing has not changed.",
+     "Right: the leaked blood comes back in the next filling, so the ventricle fills more.",
+     "Not right: the width now also counts the blood that leaked back."
+    ]
+   }
+  },
+  {
+   "id": "hph-pressure-volume-loops-18",
+   "unit": "heart-physiology",
+   "topic": "pressure-volume-loops",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ventricle becomes stiffer but contracts as strongly as before. Which change shows on the graph? Select all that apply.",
+   "options": [
+    "The end-systolic line becomes less steep",
+    "The filling curve along the bottom moves up",
+    "The end-systolic corner moves to a larger volume",
+    "The filling curve along the bottom moves down"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The bottom curve belongs to the relaxed wall, the top left line to the contracting one.",
+    "options": [
+     "Not right: that line shows contractility, which has not changed.",
+     "Right: every volume now needs a higher pressure in the relaxed ventricle.",
+     "Not right: the squeeze is as strong as before.",
+     "Not right: that would be a softer ventricle."
+    ]
+   }
+  }
+ ]
+}

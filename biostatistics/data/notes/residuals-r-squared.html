@@ -1,0 +1,55 @@
+<p>A student follows a mold spot on bread and fits a line to its area. <i>R</i>² is 0.92 and p is 0.002. All good? The residuals, in order of time, are +3.3, −0.7, −2.7, −2.7, −0.7 and +3.3 cm². High, low, low, low, low, high. The mold grows faster and faster, and a straight line cannot follow it. No single number told her that. The residuals did.</p>
+
+<h2>Look at what is left over</h2>
+<p>A <b>residual plot</b> shows each residual against <i>x</i> or against the predicted value. The line is now the flat level at 0. If the line describes the data well, only shapeless scatter is left.</p>
+<figure id="fig-plots" data-fig="residuals-three-plots"><figcaption>What you hope for, and two common problems.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>You see</th><th>It means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>A flat band</th><td>line and equal spread are fine</td><td>go on</td></tr>
+<tr><th>A bend</th><td>the form is not a line</td><td>transform, or fit a curve</td></tr>
+<tr><th>A funnel</th><td>the spread is not constant</td><td>often a log of <i>y</i> helps</td></tr>
+<tr><th>One far point</th><td>an outlier</td><td>check it, compare fits</td></tr>
+<tr><th>Runs in time order</th><td>neighbors are alike, so not independent</td><td>a method for data in time</td></tr>
+</tbody>
+</table>
+<p><b>Constant spread</b> has a long name, homoscedasticity. A funnel is called heteroscedasticity. For the normal condition, draw a normal quantile plot of the residuals, as in Checking assumptions. Check the residuals, not <i>y</i> itself.</p>
+
+<h2><i>R</i>²: how much does the line explain?</h2>
+<p>Without <i>x</i>, your best prediction for every unit is the mean of <i>y</i>. The squared misses then add up to SS total. With the line, they add up to SS residual. <b>R squared</b>, also called the coefficient of determination, is the share that the line saves:</p>
+<p>$$R^2 = 1 - \frac{SS_{residual}}{SS_{total}}$$</p>
+<p>It runs from 0 (the line is no better than the mean) to 1 (all points on the line). With one explanatory variable it is the square of the correlation, so you may also see <i>r</i>². It is the same idea as eta squared in ANOVA.</p>
+<div class="worked">
+<p><b>Worked problem: salt and tadpoles again.</b> The lengths were 14, 13, 11, 10 and 7 mm. The squared residuals from the line added up to 1.10. Find <i>R</i>² and explain it.</p>
+<p><b>1. Total.</b> The mean is 11. Squared deviations: $9 + 4 + 0 + 1 + 16 = 30$.</p>
+<p><b>2. Share.</b> $R^2 = 1 - \frac{1.10}{30} = 1 - 0.037 = 0.96$.</p>
+<p><b>3. Check.</b> $r = -0.98$, and $(-0.98)^2 = 0.96$.</p>
+<p><b>4. Say it.</b> About 96% of the variation in length among these five tanks goes along with the salt.</p>
+</div>
+<p>Textbooks say "explained by <i>x</i>". Read it as arithmetic, not as a cause. Three more warnings:</p>
+<ul>
+<li><i>R</i>² does not say whether a line is the right form. The mold had 0.92.</li>
+<li>It has no fixed cutoff for "good". In a field study 0.2 can be useful.</li>
+<li>It grows with the range of <i>x</i>. To judge predictions, use the residual standard deviation. It has the units of <i>y</i>.</li>
+</ul>
+
+<h2>Points that pull</h2>
+<p>The line is built from squares, so far points pull hard. How hard depends on where they are.</p>
+<figure id="fig-influence" data-fig="residuals-influential"><figcaption>The six black points are the same in each panel.</figcaption></figure>
+<p>A point whose <i>x</i> is far from the mean of <i>x</i> has high <b>leverage</b>. It could tilt the line, like a child at the end of a seesaw. Whether it does depends on its <i>y</i>. An <b>influential point</b> is one that changes the line a great deal when you leave it out. Its own residual may be small, because it has pulled the line toward itself. So do not search for influence in the residuals alone. Software prints Cook's distance for each point, a number that joins leverage and residual. A value far above all others deserves a look.</p>
+<div class="worked">
+<p><b>Worked problem: one busy owl nest.</b> In six owl nests, the parents bring 1, 2, 3, 4, 5 and 12 voles a night. The chicks gain 5, 4, 6, 5, 5 and 12 g a day. Is the relationship real?</p>
+<p><b>1. All six.</b> Slope 0.69 g per vole, <i>R</i>² = 0.86, p = 0.007.</p>
+<p><b>2. Leverage.</b> The mean is 4.5 voles. The nest with 12 lies far out.</p>
+<p><b>3. Without it.</b> Slope 0.10 g per vole, <i>R</i>² = 0.05, p = 0.72.</p>
+<p><b>4. Judge.</b> The nest is very influential. The trend rests on it alone.</p>
+<p><b>5. Report.</b> Check that nest. If it is real, keep it, give both fits, and look for nests with 6 to 11 voles.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Starting with <i>R</i>².</b> Plot first.</li>
+<li><b>"96% of the tanks".</b> It is 96% of the variation.</li>
+<li><b>Losing the sign.</b> From <i>R</i>² = 0.64 you get <i>r</i> = 0.8 or −0.8. The slope decides.</li>
+<li><b>Deleting a point because it is influential.</b> It may be the most interesting unit you have.</li>
+</ul>

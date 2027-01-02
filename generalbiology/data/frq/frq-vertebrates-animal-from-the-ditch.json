@@ -1,0 +1,217 @@
+{
+ "id": "frq-vertebrates-animal-from-the-ditch",
+ "type": "problem",
+ "points": 10,
+ "title": "A legless animal from a wet ditch",
+ "units": [
+  "vertebrates"
+ ],
+ "topics": [
+  "fishes-vertebrate-traits",
+  "amphibians-reptiles-birds"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A legless animal from a wet ditch",
+  "text": "Workers who dig a ditch in a rain forest find a legless animal 30 cm long. They first take it for a worm, then for a small snake. A biologist compares it with a frog and a snake from the same forest. She also puts each of them in dry air for 2 hours and weighs it.",
+  "table": {
+   "caption": "What the biologist found (invented data for practice)",
+   "cols": [
+    "",
+    "Animal from the ditch",
+    "Frog",
+    "Snake"
+   ],
+   "rows": [
+    [
+     "Backbone and jaws",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    [
+     "Skin",
+     "moist, no dry scales",
+     "moist, no dry scales",
+     "dry scales"
+    ],
+    [
+     "Eggs",
+     "in jelly, in wet soil",
+     "in jelly, in water",
+     "leathery shell"
+    ],
+    [
+     "Mass at the start (g)",
+     "24.0",
+     "20.0",
+     "30.0"
+    ],
+    [
+     "Mass after 2 hours in dry air (g)",
+     "21.6",
+     "17.8",
+     "29.9"
+    ],
+    [
+     "Bases that differ from the ditch animal, of 1,200",
+     "",
+     "168",
+     "276"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "To which group of vertebrates does the animal from the ditch belong? Give two pieces of evidence from the table.",
+   "rubric": [
+    {
+     "point": "It is an amphibian (a caecilian).",
+     "accept": [
+      "amphibian",
+      "caecilian"
+     ]
+    },
+    {
+     "point": "Evidence from the body: moist skin without dry scales, or eggs in jelly without a shell.",
+     "accept": [
+      "moist skin",
+      "jelly eggs",
+      "no shell",
+      "loses water fast"
+     ]
+    },
+    {
+     "point": "Evidence from DNA: it differs from the frog at fewer bases (168) than from the snake (276).",
+     "accept": [
+      "168 is less than 276",
+      "DNA closer to the frog"
+     ]
+    }
+   ],
+   "sample": "It is an amphibian. Its skin is moist and has no dry scales, and its eggs lie in jelly without a shell, as in a frog. Its DNA agrees: 168 bases differ from the frog and 276 from the snake."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of its starting mass does the animal from the ditch lose per hour? It would die after a loss of 25%. How many hours could it stay in the dry air at this rate?",
+   "rubric": [
+    {
+     "point": "5% per hour: 2.4 g of 24.0 g is 10% in 2 hours.",
+     "accept": [
+      "5%",
+      "5 percent per hour"
+     ]
+    },
+    {
+     "point": "5 hours: 25% divided by 5% per hour.",
+     "accept": [
+      "5 hours",
+      "25/5"
+     ]
+    }
+   ],
+   "sample": "It loses 24.0 − 21.6 = 2.4 g, and 2.4 / 24.0 = 10% in 2 hours. That is 5% per hour. It reaches 25% after 25 / 5 = 5 hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         2.4,
+         24
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 10,
+       "why": "That is the loss in 2 hours. Divide by 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Snakes have no legs either. Explain why this does not make the two animals close relatives.",
+   "rubric": [
+    {
+     "point": "The loss of legs evolved separately in the two branches (convergent evolution).",
+     "accept": [
+      "convergent",
+      "evolved twice",
+      "independently"
+     ]
+    },
+    {
+     "point": "Both live in narrow spaces, or burrow, where a long body without legs is an advantage; or snakes descend from lizards with legs.",
+     "accept": [
+      "similar way of life",
+      "burrowing",
+      "snakes came from lizards with legs"
+     ]
+    }
+   ],
+   "sample": "The two lost their legs separately. Snakes evolved from lizards with legs, and this animal from amphibians with legs. In narrow tunnels a long body without legs is an advantage, so selection led to a similar shape twice."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Is the animal from the ditch a tetrapod? Explain in one sentence.",
+   "rubric": [
+    {
+     "point": "Yes: its ancestors had four limbs, and the group is defined by descent.",
+     "accept": [
+      "yes, because of its ancestors",
+      "descended from animals with four legs"
+     ]
+    }
+   ],
+   "sample": "Yes. Tetrapods are all descendants of the first vertebrates with four limbs, and this animal is one of them even though its own line lost the legs."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A keeper lays its eggs and the eggs of the snake on dry sand. Predict what happens to each, and explain.",
+   "rubric": [
+    {
+     "point": "The eggs of the ditch animal dry out, since jelly does not hold water in.",
+     "accept": [
+      "jelly eggs dry out",
+      "no shell"
+     ]
+    },
+    {
+     "point": "The snake eggs survive much longer, since a shell slows water loss and the embryo lies in fluid inside the amnion.",
+     "accept": [
+      "shell",
+      "amnion",
+      "amniotic egg"
+     ]
+    }
+   ],
+   "sample": "The eggs in jelly dry out and die within a short time. The snake eggs last much longer. Their shell slows the loss of water, and each embryo lies in its own pool of fluid inside the amnion."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "topic": "compton-xrays",
+ "hook": "In 1895 Wilhelm Röntgen saw the bones of his wife’s hand on a photographic plate. Within a year, doctors around the world used his X-rays. The tube in a dentist’s office still works the same way: fast electrons slam into metal and stop.",
+ "prereq": [
+  {
+   "q": "What is the energy of a photon with frequency <i>f</i>?",
+   "options": [
+    "<i>hf</i>",
+    "<i>h</i>/<i>f</i>",
+    "<i>f</i>/<i>h</i>"
+   ],
+   "correct": 0,
+   "why": "It is also <i>hc</i>/λ. X-ray photons have thousands of electron volts.",
+   "review": "photons-photoelectric"
+  },
+  {
+   "q": "Two objects collide and no outside force acts. What is conserved?",
+   "options": [
+    "Total momentum",
+    "The speed of each object",
+    "The momentum of each object"
+   ],
+   "correct": 0,
+   "why": "A photon and an electron obey this too.",
+   "review": "conservation-momentum"
+  }
+ ],
+ "figure": {
+  "figure": "compton-xrays-scatter",
+  "caption": "One photon hits one electron. Energy and momentum are both conserved."
+ },
+ "chain": [
+  {
+   "cause": "Fast electrons hit a metal target",
+   "effect": "some brake near nuclei and give off X-rays of all energies up to <i>eV</i>"
+  },
+  {
+   "cause": "Some knock an innermost electron out of an atom",
+   "effect": "another electron drops into the gap and sends out an X-ray of fixed energy"
+  },
+  {
+   "cause": "X-ray photons enter the body",
+   "effect": "some are absorbed, some bounce off electrons, and the rest make the picture"
+  }
+ ],
+ "ideas": [
+  "<b>Photon momentum:</b> $p = \\frac{h}{\\lambda} = \\frac{E}{c}$, without any mass.",
+  "<b>Shortest X-ray wavelength:</b> $\\lambda = \\frac{hc}{eV}$, set by the voltage of the tube.",
+  "<b>Compton shift:</b> $\\Delta\\lambda = (2.43\\ \\text{pm})(1 - \\cos\\theta)$, the same for any wavelength.",
+  "<b>Half-value layer:</b> each one cuts the number of photons in half."
+ ],
+ "misconception": {
+  "wrong": "A patient stays slightly radioactive after an X-ray.",
+  "right": "The photons are absorbed or leave in a tiny fraction of a second. When the tube is off, nothing is left behind. X-rays from a tube do not make the body radioactive."
+ },
+ "check": [
+  "cph-compton-xrays-1",
+  "cph-compton-xrays-2",
+  "cph-compton-xrays-3",
+  "cph-compton-xrays-5",
+  "cph-compton-xrays-6",
+  "cph-compton-xrays-7",
+  "cph-compton-xrays-10",
+  "cph-compton-xrays-17"
+ ],
+ "summary": "X-ray tubes turn the energy of electrons into photons: a smooth spread up to the energy <i>eV</i>, and sharp lines that belong to the target. Photons carry momentum <i>h</i>/λ, and Compton scattering shows it. A photon bounces off an electron like a ball and leaves with less energy. In the body, dense bone stops more photons than soft tissue does, and that makes the image."
+}

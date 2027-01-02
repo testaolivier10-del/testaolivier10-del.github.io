@@ -1,0 +1,191 @@
+{
+ "id": "frq-wasps-share-a-nest",
+ "type": "problem",
+ "points": 9,
+ "title": "Join a nest or start one?",
+ "units": [
+  "social-life-history"
+ ],
+ "topics": [
+  "kin-selection",
+  "cooperation-reciprocity"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Wasps in spring",
+  "invented": true,
+  "text": "In spring, a female paper wasp can start a nest alone or join a nest that another female has started. A female who joins works and lays no eggs, as long as the founder lives. The table gives the mean number of daughters and sons that are raised by the end of summer. A female who starts alone and one who is alone on a nest have the same success.",
+  "table": {
+   "caption": "Young per nest (invented data for practice)",
+   "cols": [
+    "Nest",
+    "Young raised, mean"
+   ],
+   "rows": [
+    [
+     "One female",
+     "6"
+    ],
+    [
+     "Founder with one female who joined",
+     "20"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use Hamilton's rule. State the benefit $B$ to the founder and the cost $C$ to the female who joins.",
+   "rubric": [
+    {
+     "point": "B is the extra young: 20 − 6 = 14.",
+     "accept": [
+      "14"
+     ]
+    },
+    {
+     "point": "C is the young that she would have raised alone: 6.",
+     "accept": [
+      "6"
+     ]
+    }
+   ],
+   "sample": "With a second female the founder has 20 young in place of 6, so $B = 20 - 6 = 14$. The female who joins gives up her own nest, so $C = 6$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       20,
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 20,
+       "why": "The founder would have had 6 without help. Count the extra young."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Decide whether joining is favored for a full sister ($r = 0.75$ in these wasps) and for a half-sister with the same mother ($r = 0.25$). Then find the lowest relatedness at which it is favored.",
+   "rubric": [
+    {
+     "point": "Full sister: 0.75 × 14 = 10.5, which is more than 6. Favored.",
+     "accept": [
+      "10.5 > 6"
+     ]
+    },
+    {
+     "point": "Half-sister: 0.25 × 14 = 3.5, which is less than 6. Not favored.",
+     "accept": [
+      "3.5 < 6"
+     ]
+    },
+    {
+     "point": "Limit: r = C / B = 6 / 14 = 0.43.",
+     "accept": [
+      "0.43",
+      "3/7"
+     ]
+    }
+   ],
+   "sample": "Full sister: $rB = 0.75 \\times 14 = 10.5 > 6$, so joining is favored. Half-sister: $0.25 \\times 14 = 3.5 < 6$, so it is not. The limit is $r = \\frac{6}{14} = 0.43$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6,
+       14
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         14,
+         6
+        ]
+       },
+       "why": "That is B divided by C. Solve rB = C for r."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         6,
+         20
+        ]
+       },
+       "why": "B is the extra 14 young, not all 20."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In some nests the two females are not related. Founders often die in early summer, and then the other female takes over the nest and its 20 young are hers. How likely must the death of the founder be for joining to pay without kinship? Name this kind of benefit.",
+   "rubric": [
+    {
+     "point": "Set p × 20 larger than 6, so p must be above 0.30.",
+     "accept": [
+      "0.30",
+      "6/20"
+     ]
+    },
+    {
+     "point": "This is a direct benefit (she gains young of her own), not kin selection.",
+     "accept": [
+      "direct fitness",
+      "inherits the nest"
+     ]
+    }
+   ],
+   "sample": "She gains 20 young of her own with chance p, so joining pays if $20p > 6$, or $p > 0.30$. This is a direct benefit, because the young are her own."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A researcher wants to know whether females prefer to join relatives. Describe a test and the result that would support kin selection. Name one other factor to hold constant.",
+   "rubric": [
+    {
+     "point": "Offer or observe choices between nests of a sister and nests of an unrelated female, for example by moving nests side by side, and record which is joined.",
+     "accept": [
+      "choice test between kin and non-kin",
+      "compare relatedness of joined nests with nests picked at random"
+     ]
+    },
+    {
+     "point": "Support: sisters are joined more often than expected from their share of the nests, or than unrelated founders of equal standing. A factor is held constant, such as nest size, distance or the strength of the founder.",
+     "accept": [
+      "more joining of sisters",
+      "nest size held constant"
+     ]
+    }
+   ],
+   "sample": "Place females between two nests of the same size and at the same distance, one started by a full sister and one by an unrelated female. If kin selection matters, females should join the sister in clearly more than half of the tests. Nest size, distance and the strength of the founder have to be equal on both sides."
+  }
+ ]
+}

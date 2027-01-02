@@ -1,0 +1,76 @@
+{
+ "topic": "metabolic-control",
+ "hook": "Your muscles can raise their use of ATP more than a hundred times within seconds, and yet their ATP level hardly moves. Somewhere, something notices a tiny dip and opens the gates.",
+ "prereq": [
+  {
+   "q": "A reaction in a cell has Δ<i>G</i> close to zero. What follows?",
+   "options": [
+    "It can easily run in either direction",
+    "It is strongly one-way",
+    "It needs no enzyme"
+   ],
+   "correct": 0,
+   "why": "Small changes in concentration turn it around.",
+   "review": "actual-free-energy"
+  },
+  {
+   "q": "ATP is split to ADP. Which molecules rise by the largest factor?",
+   "options": [
+    "Those that are scarce to begin with",
+    "Those that are plentiful to begin with",
+    "None of them"
+   ],
+   "correct": 0,
+   "why": "The same number of molecules is a big change for a small pool.",
+   "review": "atp-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "metabolic-control-gate",
+  "caption": "Water is high before the gate and low behind it. The end product can close the gate."
+ },
+ "chain": [
+  {
+   "cause": "One enzyme works far from equilibrium",
+   "effect": "its activity limits the flow"
+  },
+  {
+   "cause": "End product builds up",
+   "effect": "it slows an early enzyme, and the path slows down"
+  },
+  {
+   "cause": "ATP dips a little",
+   "effect": "AMP rises many times"
+  },
+  {
+   "cause": "AMP switches on a kinase",
+   "effect": "fuel is broken down and building stops"
+  },
+  {
+   "cause": "A hormone arrives",
+   "effect": "kinases reset many enzymes at once"
+  }
+ ],
+ "ideas": [
+  "<b>Flux</b> is the flow through a path. It is set mostly by one or a few enzymes that work far from equilibrium.",
+  "The <b>committed step</b> is the first one that leads only to the end product. Feedback usually acts there.",
+  "Speed of controls: allosteric (under a second), phosphorylation (seconds to minutes), making or breaking down enzyme (hours to days).",
+  "A small fall in ATP gives a large rise in <b>AMP</b>, the alarm for low energy.",
+  "Opposite paths use different enzymes at the controlled steps, so one can be on while the other is off."
+ ],
+ "misconception": {
+  "wrong": "The enzyme with the most negative Δ<i>G</i> is the one that controls the path.",
+  "right": "A strongly negative Δ<i>G</i> makes an enzyme a candidate. To know, change its activity and see whether the flow changes."
+ },
+ "check": [
+  "bch-metabolic-control-1",
+  "bch-metabolic-control-2",
+  "bch-metabolic-control-3",
+  "bch-metabolic-control-4",
+  "bch-metabolic-control-5",
+  "bch-metabolic-control-6",
+  "bch-metabolic-control-7",
+  "bch-metabolic-control-12"
+ ],
+ "summary": "Flow through a path is set by enzymes that work far from equilibrium, often at the committed step. Cells control them by feedback, by phosphorylation and by changing the amount of enzyme. A small dip in ATP makes AMP rise many times, and AMP switches on a kinase that restores the balance. Substrate cycles cost ATP and make the net flow easy to change."
+}

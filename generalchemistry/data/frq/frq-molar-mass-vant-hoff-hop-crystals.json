@@ -1,0 +1,175 @@
+{
+ "id": "frq-molar-mass-vant-hoff-hop-crystals",
+ "type": "problem",
+ "points": 9,
+ "title": "Crystals from a plant",
+ "units": [
+  "solutions-colligative"
+ ],
+ "topics": [
+  "dissolving-energy",
+  "boiling-freezing-osmosis",
+  "molar-mass-vant-hoff"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An unknown solid",
+  "invented": true,
+  "text": "A student isolates a white solid from a plant oil. It dissolves easily in cyclohexane and hardly at all in water. Combustion analysis shows that the solid is 78.9% C, 10.6% H and 10.5% O by mass. The student then dissolves some of it in cyclohexane and measures the freezing point.",
+  "table": {
+   "caption": "Measurements (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Mass of solid",
+     "0.380 g"
+    ],
+    [
+     "Mass of cyclohexane",
+     "18.00 g"
+    ],
+    [
+     "Freezing point of pure cyclohexane",
+     "6.55 °C"
+    ],
+    [
+     "Freezing point of the solution",
+     "3.77 °C"
+    ],
+    [
+     "@Kf of cyclohexane",
+     "20.0 °C/m"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does the solubility tell you about the molecules of the solid? Give a reason in terms of attractions.",
+   "rubric": [
+    {
+     "point": "Says that the molecules are mostly nonpolar.",
+     "accept": [
+      "mainly carbon and hydrogen, few polar groups"
+     ]
+    },
+    {
+     "point": "Explains that cyclohexane and the solid attract each other about as well as each attracts itself, while water would lose hydrogen bonds and get little back.",
+     "accept": [
+      "like dissolves like, with a reason"
+     ]
+    }
+   ],
+   "sample": "The molecules are mostly nonpolar. Their weak attractions to each other are replaced by similar weak attractions to cyclohexane. In water, hydrogen bonds between water molecules would be broken, and the solid gives back little in return."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the empirical formula of the solid.",
+   "rubric": [
+    {
+     "point": "Turns the percents into moles: 6.57 C, 10.5 H and 0.656 O.",
+     "accept": [
+      "divides by 12.011, 1.008 and 15.999"
+     ]
+    },
+    {
+     "point": "Divides by the smallest number and gets C<sub>10</sub>H<sub>16</sub>O.",
+     "accept": [
+      "10 to 16 to 1"
+     ]
+    }
+   ],
+   "sample": "In 100 g: $\\frac{78.9}{12.01} = 6.57$ mol C, $\\frac{10.6}{1.008} = 10.5$ mol H and $\\frac{10.5}{16.00} = 0.656$ mol O. Divide by 0.656: 10.0, 16.0 and 1. The empirical formula is C<sub>10</sub>H<sub>16</sub>O."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Use the freezing points to find the molar mass of the solid.",
+   "rubric": [
+    {
+     "point": "Finds the molality, 0.139 m, from a depression of 2.78 °C.",
+     "accept": [
+      "2.78/20.0"
+     ]
+    },
+    {
+     "point": "Finds the moles of solid, 0.00250 mol.",
+     "accept": [
+      "0.139 × 0.01800"
+     ]
+    },
+    {
+     "point": "Gets about 152 g/mol.",
+     "accept": [
+      "150 to 154 g/mol"
+     ]
+    }
+   ],
+   "sample": "$6.55 - 3.77 = 2.78 \\text{ °C}$. $\\frac{2.78}{20.0} = 0.139 \\text{ mol/kg}$. $0.139 \\text{ mol/kg} \\times 0.01800 \\text{ kg} = 0.00250 \\text{ mol}$. $\\frac{0.380 \\text{ g}}{0.00250 \\text{ mol}} = 152 \\text{ g/mol}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.38,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           2.78,
+           20
+          ]
+         },
+         0.018
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g/mol",
+     "tol": 2.5,
+     "mistakes": [
+      {
+       "value": 2.73,
+       "why": "Multiply the molality by the kilograms of solvent to get moles, then divide the grams by them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Give the molecular formula. Then predict how the molar mass from part c would change if some cyclohexane had evaporated before the freezing point was read.",
+   "rubric": [
+    {
+     "point": "States C<sub>10</sub>H<sub>16</sub>O, since its mass, 152.2 g/mol, matches.",
+     "accept": [
+      "one empirical unit per molecule"
+     ]
+    },
+    {
+     "point": "Predicts a molar mass that is too low: less solvent gives a stronger solution and a larger drop, so the student works out too many moles.",
+     "accept": [
+      "larger depression, more moles, fewer grams per mole"
+     ]
+    }
+   ],
+   "sample": "C<sub>10</sub>H<sub>16</sub>O has a molar mass of 152.2 g/mol, so the molecular formula is the same as the empirical formula. If solvent evaporated, the solution would be stronger and its freezing point lower. The student would still use 18.00 g, find too many moles, and get a molar mass that is too low."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "pentose-phosphate",
+ "hook": "About 400 million people carry a change in one enzyme that they may never notice, until a certain drug or a plate of fava beans breaks open their red blood cells. The enzyme is the first step of a pathway that makes no ATP at all.",
+ "prereq": [
+  {
+   "q": "What does aldolase do to a six carbon sugar?",
+   "options": [
+    "Cuts it into two pieces of three carbons",
+    "Takes off one carbon as CO<sub>2</sub>",
+    "Adds a phosphate to C1"
+   ],
+   "correct": 0,
+   "why": "Glycolysis keeps every carbon. The pathway in this topic does not.",
+   "review": "glycolysis-preparatory"
+  },
+  {
+   "q": "How does NADPH differ from NADH?",
+   "options": [
+    "It has one extra phosphate",
+    "It carries four electrons",
+    "It has no nicotinamide ring"
+   ],
+   "correct": 0,
+   "why": "The phosphate lets enzymes tell them apart, so cells can keep two separate pools.",
+   "review": "enzyme-vitamins"
+  }
+ ],
+ "figure": {
+  "figure": "pentose-phosphate-red-cell",
+  "caption": "Red cells have no other good source of NADPH."
+ },
+ "chain": [
+  {
+   "cause": "G6PD oxidizes glucose 6-phosphate",
+   "effect": "the first NADPH forms, and the sugar is committed"
+  },
+  {
+   "cause": "6-Phosphogluconate dehydrogenase takes off C1",
+   "effect": "a second NADPH, CO<sub>2</sub> and a five carbon sugar form"
+  },
+  {
+   "cause": "Part of the pentose is needed for nucleotides",
+   "effect": "ribose 5-phosphate is taken out"
+  },
+  {
+   "cause": "The rest is not needed",
+   "effect": "transketolase and transaldolase turn it back into glycolysis sugars"
+  }
+ ],
+ "ideas": [
+  "<b>Oxidative phase:</b> glucose 6-phosphate + 2 NADP<sup>+</sup> + H<sub>2</sub>O → ribulose 5-phosphate + CO<sub>2</sub> + 2 NADPH + 2 H<sup>+</sup>. One way.",
+  "<b>Nonoxidative phase:</b> 3 pentose phosphates ⇌ 2 fructose 6-phosphate + 1 GAP. Two way.",
+  "<b>Transketolase moves 2 carbons</b> and needs thiamine pyrophosphate. <b>Transaldolase moves 3.</b>",
+  "<b>Control:</b> NADP<sup>+</sup> speeds up G6PD, and NADPH slows it.",
+  "<b>The lost carbon is C1 of glucose.</b>"
+ ],
+ "misconception": {
+  "wrong": "NADPH is just another name for NADH.",
+  "right": "They differ by a phosphate and do different jobs. NADH mostly carries electrons away from fuel. NADPH brings electrons to building work and to protection from oxidants."
+ },
+ "check": [
+  "bch-pentose-phosphate-1",
+  "bch-pentose-phosphate-2",
+  "bch-pentose-phosphate-3",
+  "bch-pentose-phosphate-6",
+  "bch-pentose-phosphate-7",
+  "bch-pentose-phosphate-9",
+  "bch-pentose-phosphate-13",
+  "bch-pentose-phosphate-15"
+ ],
+ "summary": "The pentose phosphate pathway takes glucose 6-phosphate, removes C1 as CO<sub>2</sub> and makes two NADPH and a pentose. The pentose becomes ribose for nucleotides or is traded back into fructose 6-phosphate and GAP. Red cells depend on it to keep glutathione working."
+}

@@ -1,0 +1,58 @@
+<p>Milk flows through a level pipe that narrows for a short way. Open tubes stand on the pipe to show the pressure. Many people expect the liquid to stand higher over the narrow part, where the milk is "squeezed". It stands almost a meter lower. To see why, follow the energy.</p>
+
+<h2>Speeding up takes a push</h2>
+<p>Continuity says that the milk has to be faster in the narrow part. So each bit of milk accelerates on its way in. Something must push it forward. The only thing around is the rest of the milk. The pressure behind must be higher than the pressure ahead. Fast flow, low pressure: it is a result of Newton's second law, not a mystery.</p>
+<figure id="fig-venturi" data-fig="bernoulli-venturi"><figcaption>The tubes are pressure gauges. The faster milk presses less.</figcaption></figure>
+
+<h2>Bernoulli's equation</h2>
+<p>Now do it with energy. Take one cubic meter of an <b>ideal fluid</b>: it cannot be squeezed, it flows smoothly and steadily, and nothing is lost to rubbing. Its kinetic energy is $\frac{1}{2}\rho v^2$ and its potential energy is $\rho gy$. The fluid behind does work on it, and it does work on the fluid ahead. For one cubic meter, that work is the pressure. Add it up and the sum stays the same along the flow:</p>
+<p>$$P_1 + \frac{1}{2}\rho v_1^2 + \rho gy_1 = P_2 + \frac{1}{2}\rho v_2^2 + \rho gy_2$$</p>
+<p>This is <b>Bernoulli's equation</b>. Each term is in pascals, which is the same as joules per cubic meter. The pressures may be gauge or absolute, as long as both sides use the same kind.</p>
+<table class="compare">
+<thead><tr><th>Case</th><th>What drops out</th><th>What is left</th></tr></thead>
+<tbody>
+<tr><th>Fluid at rest</th><td>Both speeds</td><td>P₂ − P₁ = ρg(y₁ − y₂)</td></tr>
+<tr><th>Level pipe</th><td>Both heights</td><td>P₁ − P₂ = ½ρ(v₂² − v₁²)</td></tr>
+<tr><th>Hole in an open tank</th><td>Both pressures, and the speed of the surface</td><td>v = √(2gh)</td></tr>
+</tbody>
+</table>
+
+<h2>The method</h2>
+<ol>
+<li>Pick two points along the flow. Take the ones you know most about, such as an open surface.</li>
+<li>Write the equation and cross out what is zero or the same.</li>
+<li>If both speeds are unknown, link them with $A_1v_1 = A_2v_2$.</li>
+<li>Solve with symbols first.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: water to the attic.</b> Water enters a house in a pipe of 2.4 cm diameter at 1.2 m/s and a gauge pressure of 280 kPa. In the attic, 7.5 m higher, the pipe is 1.6 cm wide. Find the speed and the pressure there. Ignore losses.</p>
+<p><b>1. Continuity.</b> $v_2 = (1.2\text{ m/s})\left(\frac{2.4}{1.6}\right)^2 = 2.7\text{ m/s}$.</p>
+<p><b>2. Change in kinetic energy.</b> $\frac{1}{2}(1000)(2.7^2 - 1.2^2)\text{ Pa} = 2.9\text{ kPa}$.</p>
+<p><b>3. Change in height.</b> $(1000)(9.80)(7.5)\text{ Pa} = 73.5\text{ kPa}$.</p>
+<p><b>4. Pressure.</b> $P_2 = 280 - 2.9 - 73.5 = 204\text{ kPa}$.</p>
+<p><b>5. Make sense of it.</b> At household speeds, height matters far more than speed.</p>
+</div>
+
+<h2>Out of a hole</h2>
+<p>A tank is open to the air. Water leaves through a small hole at a depth $h$ below the surface. Both the surface and the free jet are at the pressure of the air. The surface hardly moves. What is left is $\rho gh = \frac{1}{2}\rho v^2$, or</p>
+<p>$$v = \sqrt{2gh}$$</p>
+<p>This is <b>Torricelli's theorem</b>. It is the speed of a stone that falls the same height. A <b>siphon</b> follows the same rule, with $h$ measured from the surface down to the open end of the hose.</p>
+<div class="worked">
+<p><b>Worked problem: a leaking rain barrel.</b> A hole 6.0 mm wide opens 0.90 m below the water in a barrel, 0.40 m above the ground. How fast does the water leave, how much is lost each minute, and how far from the barrel does the jet land?</p>
+<p><b>1. Speed.</b> $v = \sqrt{2(9.80\text{ m/s}^2)(0.90\text{ m})} = 4.2\text{ m/s}$, level.</p>
+<p><b>2. Flow rate.</b> $Q = \pi(0.0030\text{ m})^2(4.2\text{ m/s}) = 1.19 \times 10^{-4}\text{ m}^3\text{/s}$, or 7.1 L each minute. The real loss is less, since the jet narrows just outside the hole.</p>
+<p><b>3. Fall.</b> $t = \sqrt{\frac{2(0.40\text{ m})}{9.80\text{ m/s}^2}} = 0.286\text{ s}$, so it lands $(4.2\text{ m/s})(0.286\text{ s}) = 1.2\text{ m}$ away.</p>
+</div>
+
+<h2>Where you meet it</h2>
+<figure id="fig-burrow" data-fig="bernoulli-burrow"><figcaption>The wind is faster over the mound. The difference in pressure draws fresh air through the tunnel.</figcaption></figure>
+<p>Prairie dogs build a mound around one opening of their burrow. Wind is faster higher above the ground, so the pressure over the mound is lower, and air flows through. Storms lift roofs in the same way: the wind speeds up as it climbs over the house, and the air inside pushes up. Doctors find the pressure drop at a narrow heart valve from the speed of the jet.</p>
+<p>Be careful with one popular story. Air over a wing does not go faster "to arrive at the same time" as the air below. It gets to the back edge earlier. The wing turns the air downward, and the pressure is lower above it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Subtracting speeds before you square them.</b> $v_2^2 - v_1^2$ is not $(v_2 - v_1)^2$.</li>
+<li><b>Using it for thick liquids in long, thin tubes.</b> The next topic does that.</li>
+<li><b>Giving a free jet a pressure of its own.</b> It is at the pressure of the air.</li>
+<li><b>Comparing two flows that do not belong together.</b> The equation follows one flow from place to place. Air from a fan does not have a low pressure just because it is fast: the fan gave it extra energy.</li>
+</ul>

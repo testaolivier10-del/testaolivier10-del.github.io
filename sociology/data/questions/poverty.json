@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "poverty-s1": {
+   "kind": "quantitative",
+   "title": "Two ways to count",
+   "text": "The Census Bureau publishes two poverty rates. The official one compares cash income before taxes with a national line. The Supplemental Poverty Measure (SPM) also counts aid and tax credits, and takes away taxes and the costs of work and medical care.",
+   "source": "U.S. Census Bureau data for 2025, as given in Congressional Research Service report R49519 (November 2026)",
+   "table": {
+    "caption": "Poverty rates by age and measure",
+    "cols": [
+     "Age group",
+     "Official rate, 2025",
+     "SPM rate, 2025"
+    ],
+    "rows": [
+     [
+      "Under 18",
+      "13.4%",
+      "13.4%"
+     ],
+     [
+      "18 to 64",
+      "9.2%",
+      "12.3%"
+     ],
+     [
+      "65 and over",
+      "9.8%",
+      "15.4%"
+     ],
+     [
+      "Everyone",
+      "10.2%",
+      "13.1%"
+     ]
+    ]
+   }
+  },
+  "poverty-s2": {
+   "kind": "quantitative",
+   "title": "Working and poor",
+   "text": "The Bureau of Labor Statistics counts people who were in the labor force for 27 weeks or more in 2024. Those whose income was still below the official line are the working poor.",
+   "source": "Bureau of Labor Statistics, working poor data for 2024, table 1",
+   "table": {
+    "caption": "Poverty among people in the labor force, 2024",
+    "cols": [
+     "Usual hours",
+     "People (thousands)",
+     "Below the poverty line (thousands)",
+     "Rate"
+    ],
+    "rows": [
+     [
+      "Full time",
+      "136,423",
+      "3,286",
+      "2.4%"
+     ],
+     [
+      "Part time by choice",
+      "21,652",
+      "1,644",
+      "7.6%"
+     ],
+     [
+      "Part time, wanted more hours",
+      "5,123",
+      "852",
+      "16.6%"
+     ],
+     [
+      "Did not find work",
+      "1,147",
+      "421",
+      "36.7%"
+     ],
+     [
+      "All",
+      "164,346",
+      "6,203",
+      "3.8%"
+     ]
+    ]
+   }
+  },
+  "poverty-s3": {
+   "kind": "text",
+   "title": "After the paper mill",
+   "text": "Two people speak at a public meeting in Dunmore, an invented town whose paper mill closed eleven years ago.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Mr. Hale.</b> We have handed out groceries for ten years. I now see the children of the people who came at the start. They have never seen a parent get up for a shift. They learn to live from one day to the next. Until that changes, more groceries will not help.<br><b>Ms. Ortega.</b> The mill had 900 jobs. The warehouse that came after it has 140, and it cuts your hours without warning. The bus stopped running in the second year. When the warehouse needed fifty more people last fall, it got three hundred applications before noon."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-poverty-1",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement describes relative poverty?",
+   "options": [
+    "A family lacks clean water and enough food to stay healthy",
+    "A family has relatives who are poor",
+    "A family falls below a line that is the same in each country and each century",
+    "A family has far less than most families around it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A person can be relatively poor in a rich country and still have a phone and a warm coat.",
+    "options": [
+     "That is absolute poverty.",
+     "The word relative means compared with others here.",
+     "A fixed line belongs to the absolute view.",
+     "Right: the yardstick is what is usual in that society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-2",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For people aged 65 and over, by how many percentage points is the SPM rate higher than the official rate?",
+   "stimulus": "poverty-s1",
+   "why": {
+    "correct": "$15.4 - 9.8 = 5.6$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      15.4,
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12.3,
+        9.2
+       ]
+      },
+      "why": "That is the row for ages 18 to 64."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          15.4,
+          9.8
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "That is the difference as a percent of 9.8. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-3",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains most of that gap for older people?",
+   "stimulus": "poverty-s1",
+   "options": [
+    "The SPM leaves out Social Security",
+    "The SPM takes medical costs away from income",
+    "Older people work longer hours than others",
+    "The SPM uses a lower poverty line for older people who live in their own home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same person can be poor by one measure and not by the other. Say which one you use.",
+    "options": [
+     "It counts Social Security, and so does the official measure.",
+     "Right: what they pay for insurance, doctors and medicine leaves less to live on.",
+     "Most do not have paid work, and hours are not part of either measure.",
+     "A lower line would push the rate down."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-4",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"Children are the poorest age group.\" Is that right?",
+   "stimulus": "poverty-s1",
+   "options": [
+    "By the official measure yes, by the SPM no",
+    "Yes, by both measures",
+    "No, by neither measure, since children do not earn an income of their own",
+    "It is impossible to know, since the two rates for children are equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Programs for families, such as tax credits and food benefits, count in the SPM. That is one reason why the order changes.",
+    "options": [
+     "Right: 13.4% is the highest official rate, while the SPM is highest for people over 64.",
+     "In the SPM column 15.4% is higher than 13.4%.",
+     "Children are counted by the income of their household.",
+     "Equal rates for children do not stop you from comparing age groups within a column."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-5",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the 6,203 thousand working poor usually worked full time?",
+   "stimulus": "poverty-s2",
+   "why": {
+    "correct": "$\\frac{3{,}286}{6{,}203} = 53\\%$. More than half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3286,
+      6203
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3286,
+        136423
+       ]
+      },
+      "why": "That is the poverty rate among full-time workers. The question starts from the poor, so divide by all the working poor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-6",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Full-time workers have the lowest rate, and yet they are more than half of the working poor. How can both be true?",
+   "stimulus": "poverty-s2",
+   "options": [
+    "One of the two figures has to be an error",
+    "Full-time workers have larger families, so each one counts several times",
+    "There are so many full-time workers that a small rate is many people",
+    "Part-time workers are left out of the total for the working poor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask of each percent: percent of what? A rate and a share answer different questions.",
+    "options": [
+     "Both follow from the same table.",
+     "The table counts workers, not family members.",
+     "Right: 2.4% of 136 million is more than 16.6% of 5 million.",
+     "They are in it: 1,644 and 852 thousand."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-7",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row add to the picture?",
+   "stimulus": "poverty-s2",
+   "options": [
+    "People who work part time prefer to have free time",
+    "For many the trouble is too few hours",
+    "Part-time jobs pay more per hour than full-time jobs do",
+    "The number of poor people has gone up since last year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Employers decide the hours. That is a feature of the job and not of the worker.",
+    "options": [
+     "That fits the second row. These people wanted more hours.",
+     "Right: they had a job and wanted more work, and one in six was poor.",
+     "The table says nothing about pay per hour.",
+     "The table shows one year."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-8",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea does Mr. Hale's account come close to?",
+   "stimulus": "poverty-s3",
+   "options": [
+    "The culture of poverty",
+    "The feminization of poverty",
+    "Relative poverty",
+    "The Supplemental Poverty Measure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Oscar Lewis described such a way of life around 1960, from fieldwork with families in Mexico and Puerto Rico. He saw it as a response to being shut out.",
+    "options": [
+     "Right: he says that habits learned in childhood keep people poor.",
+     "He says nothing about women and men.",
+     "That is a way to measure poverty. He offers a cause.",
+     "That is a statistic. He does not count anything."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-9",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of Ms. Ortega's facts speaks most directly against the claim that people in Dunmore do not want to work?",
+   "stimulus": "poverty-s3",
+   "options": [
+    "The bus stopped running in the second year",
+    "The mill had 900 jobs",
+    "The warehouse cuts hours without warning",
+    "Three hundred people applied before noon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Her view is structural: look at the jobs, the buses and the hours before you look at character.",
+    "options": [
+     "This shows a barrier. It does not show whether people would take a job.",
+     "This shows what was lost. It says little about people today.",
+     "This shows that the jobs are uncertain.",
+     "Right: many people tried for the few jobs that came up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-10",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What evidence would best help to decide between the two speakers?",
+   "stimulus": "poverty-s3",
+   "options": [
+    "How many bags of groceries were given out in each of the ten years",
+    "Which of the two has lived in Dunmore longer",
+    "What young people do when steady jobs come within reach",
+    "How many people clapped after each speech"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies of this kind mostly find that people with low incomes hold much the same goals as others. How far long hardship shapes behavior is still debated.",
+    "options": [
+     "That shows need. It does not show its cause.",
+     "Long residence does not make an explanation true.",
+     "Right: if they take the jobs and stay, habits were not what held them back.",
+     "Applause measures agreement in the room."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-11",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The federal minimum wage has been \\$7.25 an hour since 2009. How much does a person earn before taxes in a year of 52 weeks at 40 hours a week, in dollars?",
+   "why": {
+    "correct": "$7.25 \\times 40 \\times 52 = \\$15{,}080$. The poverty line for one person in 2025 was about $\\$16{,}330$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7.25,
+        40
+       ]
+      },
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 290,
+      "why": "That is one week. Multiply by 52."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-12",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 the poverty rate was 20.0% in families headed by a woman with no spouse present, 11.0% in families headed by a man with no spouse present, and 4.1% in married-couple families. Which idea do these figures illustrate?",
+   "options": [
+    "The feminization of poverty",
+    "The culture of poverty",
+    "Absolute poverty",
+    "Conspicuous consumption"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One earner, lower average pay for women, and the cost of child care all play a part. The term goes back to Diana Pearce in 1978. Source of the rates: CRS report R49519.",
+    "options": [
+     "Right: women who raise a family alone are much more likely to be poor.",
+     "The figures describe who is poor. They say nothing about habits.",
+     "These are rates by the official line, compared across kinds of families.",
+     "That is about spending in order to be seen."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-13",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented country sets its relative poverty line at 60% of the median income. The median is 42,000 crowns a year, and the Vesely household has 23,100 crowns. How many crowns a year are they below the line?",
+   "why": {
+    "correct": "The line is $0.6 \\times 42{,}000 = 25{,}200$ crowns, and $25{,}200 - 23{,}100 = 2{,}100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        42000
+       ]
+      },
+      23100
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 18900,
+      "why": "That is the distance to the median. The line is 60% of the median."
+     },
+     {
+      "value": 25200,
+      "why": "That is the line itself. Now take away what the household has."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-14",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The official line rests on food costs times three, since families once spent a third of their income on food. Today food takes a much smaller share, and housing and care take more. What do critics conclude?",
+   "options": [
+    "The line is too high, since food has become cheaper compared with wages",
+    "The line should be dropped, since poverty has no connection with food",
+    "The line may be too low for what families now have to pay",
+    "The line is right, since it has been raised with prices each year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Supporters of the official measure value that it has been counted in the same way since 1959, so that years can be compared.",
+    "options": [
+     "A smaller food share means that other needs take up more of the budget.",
+     "Food still matters. The argument is about the rest of the budget.",
+     "Right: if food is a smaller part of the budget, three times the food cost no longer covers the rest.",
+     "Prices are taken into account. The change in what families buy is not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-15",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which would be part of the social safety net? Select all that apply.",
+   "options": [
+    "Food benefits (SNAP) for a family with a low income",
+    "Social Security payments to a retired cook",
+    "A loan from a cousin",
+    "A discount for regular customers at a shop"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Some programs are open to people with low incomes only. Others, such as Social Security, are earned through payroll taxes.",
+    "options": [
+     "Right: a public program for people who fall below a set income.",
+     "Right: it replaces income in old age. In 2025 it kept 28.8 million people above the SPM line, more than any other program.",
+     "Not right: that is support from one's own network.",
+     "Not right: a shop's discount is a way to sell more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-16",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two countries each give a household \\$900 a month when it has no other income. In the first, median household income is \\$1,500 a month. In the second, it is \\$6,000. Why would a sociologist who uses relative poverty judge the two cases differently?",
+   "options": [
+    "\\$900 is 60% of the median in one and 15% in the other",
+    "\\$900 is worth more in the richer country",
+    "The second country has more people, so the money has to go further",
+    "Relative poverty looks at the sum and leaves out the country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Relative poverty asks whether people can take part in the life around them: a school trip, a bus pass, a birthday gift.",
+    "options": [
+     "Right: the same sum buys an ordinary life in the first place and shuts people out in the second.",
+     "Prices tend to be higher there, so it buys less.",
+     "Nothing is said about population.",
+     "That is the reverse of what the idea does."
+    ]
+   }
+  },
+  {
+   "id": "sgy-poverty-17",
+   "unit": "social-class",
+   "topic": "poverty",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two United States measures.",
+   "why": {
+    "correct": "The official line dates from the 1960s. The SPM has been published since 2011."
+   },
+   "specific": {
+    "frame": "The ___ measure counts cash income before taxes. The ___ also counts food benefits and tax credits, and it subtracts costs such as ___.",
+    "slots": {
+     "a": {
+      "label": "First measure",
+      "options": [
+       "official",
+       "supplemental"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The supplemental one takes in more than cash."
+      }
+     },
+     "b": {
+      "label": "Second measure",
+      "options": [
+       "SPM",
+       "Gini index",
+       "official measure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That measures how unevenly income is shared.",
+       "2": "The official measure leaves these out."
+      }
+     },
+     "c": {
+      "label": "Costs",
+      "options": [
+       "medical bills",
+       "savings",
+       "inherited money"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Savings are not a cost.",
+       "2": "That is something received."
+      }
+     }
+    },
+    "model": "The official measure counts cash income before taxes. The SPM also counts food benefits and tax credits, and it subtracts costs such as medical bills."
+   }
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "id": "frq-almond-drink-heat-process",
+ "type": "problem",
+ "points": 9,
+ "title": "Heating an almond drink",
+ "units": [
+  "controlling-microbes"
+ ],
+ "topics": [
+  "heat-killing-kinetics",
+  "physical-control",
+  "sterilization-disinfection"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways to treat a drink",
+  "invented": true,
+  "text": "A small company makes an almond drink with a neutral pH. It wants to lower the number of one pathogenic, rod-shaped bacterium that does not form endospores. The drink starts with 2.0 × 10<sup>4</sup> CFU per mL and is sold in 500 mL bottles. The company measures D values in the drink itself.",
+  "table": {
+   "caption": "D values in the drink (invented data for practice)",
+   "cols": [
+    "Temperature (°C)",
+    "D value (seconds)"
+   ],
+   "rows": [
+    [
+     "62",
+     "60"
+    ],
+    [
+     "67",
+     "6.0"
+    ],
+    [
+     "72",
+     "0.60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the z value of this bacterium. Show how you got it.",
+   "rubric": [
+    {
+     "point": "Notes that D falls 10 times for each step in the table (60 to 6.0, or 6.0 to 0.60).",
+     "accept": [
+      "D falls 100 times over 10 °C"
+     ]
+    },
+    {
+     "point": "z = 5 °C.",
+     "accept": [
+      "5 degrees"
+     ]
+    }
+   ],
+   "sample": "From 62 to 67 °C the D value falls from 60 to 6.0 seconds, which is 10 times. The next 5 °C does the same. So z is 5 °C.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         72,
+         62
+        ]
+       },
+       {
+        "fn": "log10",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           60,
+           0.6
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 10,
+       "why": "Over 10 °C the D value falls 100 times. The z value is the rise for a 10 times change."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "The company wants no more than 1 bottle in 1,000 to hold a living cell of this bacterium. How many log reductions does that take, and how long is it at 67 °C?",
+   "rubric": [
+    {
+     "point": "One bottle starts with 500 × 2.0 × 10<sup>4</sup> = 1.0 × 10<sup>7</sup> cells.",
+     "accept": [
+      "10 million cells per bottle"
+     ]
+    },
+    {
+     "point": "From 10<sup>7</sup> to 10<sup>−3</sup> is 10 log reductions.",
+     "accept": [
+      "10 D"
+     ]
+    },
+    {
+     "point": "10 × 6.0 = 60 seconds.",
+     "accept": [
+      "1 minute",
+      "the number of log reductions times 6.0 seconds, worked out correctly"
+     ]
+    }
+   ],
+   "sample": "Each bottle holds 500 × 2.0 × 10<sup>4</sup> = 1.0 × 10<sup>7</sup> cells. The target is 10<sup>−3</sup> cells per bottle, so the drop is 10 log reductions. At 67 °C each takes 6.0 seconds, for a total of 60 seconds.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6,
+       {
+        "fn": "log10",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             500,
+             20000.0
+            ]
+           },
+           0.001
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         6,
+         {
+          "fn": "log10",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             20000.0,
+             0.001
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "You used the cells in 1 mL. The target is for a whole bottle, so multiply by 500 first."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         60,
+         10
+        ]
+       },
+       "why": "That uses the D value at 62 °C. At 67 °C it is 6.0 seconds."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "After this treatment, can the bottles be called sterile and kept on a shelf at room temperature? Explain.",
+   "rubric": [
+    {
+     "point": "No: the process was designed for one bacterium that does not form endospores, and endospores of other species would survive it.",
+     "accept": [
+      "endospores can survive 67 °C",
+      "other, tougher microbes were not tested"
+     ]
+    },
+    {
+     "point": "At room temperature and neutral pH the survivors could germinate and grow, so the drink must be kept cold.",
+     "accept": [
+      "pasteurized food needs a refrigerator",
+      "survivors can multiply in a neutral drink"
+     ]
+    }
+   ],
+   "sample": "No. One minute at 67 °C is a pasteurization step. Endospores of other bacteria would survive, and in a neutral drink at room temperature they could germinate and grow. The bottles have to be kept cold."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A worker suggests passing the drink through a 0.22 µm membrane filter instead of heating it. Give one thing this would do well and one problem with it for this product.",
+   "rubric": [
+    {
+     "point": "It would remove nearly all bacteria without heat, so the taste would not change.",
+     "accept": [
+      "bacteria are wider than the pores",
+      "it also holds back endospores"
+     ]
+    },
+    {
+     "point": "The drink is full of fat droplets and particles larger than the pores, so the filter would clog or strip them out.",
+     "accept": [
+      "almond particles would block the pores",
+      "small viruses would pass through"
+     ]
+    }
+   ],
+   "sample": "The filter would hold back nearly all bacteria, endospores included, and the drink would not taste cooked. But an almond drink is cloudy with particles and fat droplets wider than 0.22 µm. They would clog the filter or be taken out of the drink."
+  }
+ ]
+}

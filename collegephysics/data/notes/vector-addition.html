@@ -1,0 +1,66 @@
+<p>A desert ant leaves its nest, zigzags over hot sand for ten minutes, finds a dead beetle and then runs straight home. It has never seen that straight line before. In effect, it has added up all its small steps and reversed the total. You will do the same with components.</p>
+
+<h2>Arrows, tip to tail</h2>
+<p>Suppose you walk along <b>p</b> and then along <b>q</b>. Draw <b>p</b>. Start <b>q</b> where <b>p</b> ends. The arrow from your starting point to your end point is the sum, <b>p</b> + <b>q</b>, also called the <b>resultant</b>. This way of drawing is called <b>tip to tail</b>.</p>
+<figure id="fig-tip" data-fig="vector-addition-tip-to-tail"><figcaption>Going 6 then 2 to the right makes 8. Going 2 then 4 up makes 6.</figcaption></figure>
+<p>The drawing shows why components work. The rightward parts of the two walks add up to the rightward part of the whole, and the upward parts do the same.</p>
+
+<h2>The method</h2>
+<ol>
+<li>Choose axes and make a rough sketch, tip to tail.</li>
+<li>Split every vector into <i>x</i> and <i>y</i> components, with signs.</li>
+<li>Add all the <i>x</i> components. Add all the <i>y</i> components.</li>
+<li>Turn the two totals into a magnitude and an angle.</li>
+<li>Compare with the sketch.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: two flights.</b> A bush plane flies 85 km at 20° south of east. It then flies 60 km due north. How far is it from its start, and in which direction? East is +<i>x</i> and north is +<i>y</i>.</p>
+<p><b>1. Sketch:</b> the first arrow points right and a little down, the second straight up. The sum should point right and somewhat up.</p>
+<p><b>2 and 3. Components in a table:</b></p>
+<table class="compare">
+<thead><tr><th>Flight</th><th><i>x</i> (km)</th><th><i>y</i> (km)</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>85 cos 20° = +79.9</td><td>−85 sin 20° = −29.1</td></tr>
+<tr><th>2</th><td>0</td><td>+60.0</td></tr>
+<tr><th>Sum</th><td>+79.9</td><td>+30.9</td></tr>
+</tbody>
+</table>
+<p><b>4. Rebuild:</b> $\sqrt{(79.9\ \text{km})^2 + (30.9\ \text{km})^2} = 86\ \text{km}$, and $\arctan\frac{30.9}{79.9} = 21^\circ$ north of east.</p>
+<p><b>5. Check:</b> right and somewhat up, as in the sketch. The plane flew 145 km but ended 86 km away.</p>
+</div>
+
+<h2>How long can a sum be?</h2>
+<p>Take a 5 m arrow and an 8 m arrow. If they point the same way, the sum is 13 m long. If they point opposite ways, it is 3 m long. At a right angle it is √(5<sup>2</sup> + 8<sup>2</sup>) m = 9.4 m. Every other angle gives something between 3 m and 13 m. Use this as a quick test of any answer.</p>
+
+<h2>Subtracting a vector</h2>
+<p>The <b>opposite of a vector</b> has the same length and points the other way. Both of its components change sign. To subtract <b>q</b>, add the opposite of <b>q</b>:</p>
+<p>$$(p - q)_x = p_x - q_x \qquad (p - q)_y = p_y - q_y$$</p>
+<p>Subtraction answers the question "how do I get from here to there?" The step from a first position to a second one is always the second minus the first. In the next chapters nearly every new quantity will be a change of this kind: end minus start.</p>
+<div class="worked">
+<p><b>Worked problem: from here to there.</b> On a field map a sprinkler stands at (12 m, 30 m) and a leak is at (−8 m, 15 m). Which vector leads from the sprinkler to the leak?</p>
+<p><b>1. There minus here:</b> $x = -8\ \text{m} - 12\ \text{m} = -20\ \text{m}$ and $y = 15\ \text{m} - 30\ \text{m} = -15\ \text{m}$.</p>
+<p><b>2. Length:</b> $\sqrt{(-20\ \text{m})^2 + (-15\ \text{m})^2} = 25\ \text{m}$.</p>
+<p><b>3. Direction:</b> left and down, at $\arctan\frac{15}{20} = 37^\circ$ below the −<i>x</i> axis.</p>
+<p><b>4. Check:</b> start at 12 m and go 20 m to the left. You reach −8 m, which is right.</p>
+</div>
+
+<h2>Order</h2>
+<table class="compare">
+<thead><tr><th>Operation</th><th>Does the order matter?</th></tr></thead>
+<tbody>
+<tr><th><b>p</b> + <b>q</b></th><td>No. You take a different path to the same end point.</td></tr>
+<tr><th><b>p</b> − <b>q</b></th><td>Yes. <b>q</b> − <b>p</b> has the same length and the opposite direction.</td></tr>
+</tbody>
+</table>
+
+<h2>Several vectors at once</h2>
+<p>Nothing new happens with three or ten vectors. Make the table longer, add up each column and rebuild one arrow at the end. If the arrows form a closed loop, both columns add up to zero: you are back where you started. Surveyors use this as a check. They walk around a field, add up the sides, and see how far from zero they end.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding magnitudes.</b> 85 km + 60 km is the length of the path, not the distance from the start.</li>
+<li><b>Dropping a minus sign in the table.</b> West, south, left and down are negative if you chose the usual axes.</li>
+<li><b>Adding angles.</b> The direction of a sum is not the sum of the directions, and not their average either, unless the lengths are equal.</li>
+<li><b>Rounding the components too early.</b> Keep one or two extra digits in the table and round at the end.</li>
+<li><b>Joining arrows tip to tip.</b> The arrow between the tips of two arrows that start together is their difference.</li>
+</ul>

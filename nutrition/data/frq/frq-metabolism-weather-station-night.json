@@ -1,0 +1,173 @@
+{
+ "id": "frq-metabolism-weather-station-night",
+ "type": "problem",
+ "points": 9,
+ "title": "A night at the weather station",
+ "units": [
+  "metabolism"
+ ],
+ "topics": [
+  "fed-fasted",
+  "fat-metabolism",
+  "protein-metabolism"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Breath of a night watcher",
+  "invented": true,
+  "text": "A volunteer at a mountain weather station eats a large plate of noodles at 6 p.m. and nothing more until breakfast. A mask measures the oxygen used and the carbon dioxide given off while the volunteer sits still.",
+  "table": {
+   "caption": "Two measurements (invented data for practice)",
+   "cols": [
+    "Time",
+    "Oxygen used (L per hour)",
+    "Carbon dioxide given off (L per hour)",
+    "Glucose in blood (mg/dL)"
+   ],
+   "rows": [
+    [
+     "7:30 p.m.",
+     "17.0",
+     "15.8",
+     "121"
+    ],
+    [
+     "6:00 a.m.",
+     "15.0",
+     "11.4",
+     "84"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the respiratory quotient (RQ) at both times. To check your number, type the one for 6 a.m.",
+   "rubric": [
+    {
+     "point": "At 7:30 p.m.: $\\frac{15.8}{17.0} = 0.93$.",
+     "accept": [
+      "0.93"
+     ]
+    },
+    {
+     "point": "At 6 a.m.: $\\frac{11.4}{15.0} = 0.76$.",
+     "accept": [
+      "0.76"
+     ]
+    }
+   ],
+   "sample": "In the evening the RQ is $\\frac{15.8}{17.0} = 0.93$. In the morning it is $\\frac{11.4}{15.0} = 0.76$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       11.4,
+       15.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         15.0,
+         11.4
+        ]
+       },
+       "why": "RQ is carbon dioxide divided by oxygen. You turned it around."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which fuel leads at each time? Use the RQ values.",
+   "rubric": [
+    {
+     "point": "Evening: mostly glucose, since 0.93 is close to 1.0.",
+     "accept": [
+      "glucose or carbohydrate in the evening"
+     ]
+    },
+    {
+     "point": "Morning: mostly fat, since 0.76 is close to 0.7.",
+     "accept": [
+      "fat or fatty acids in the morning"
+     ]
+    }
+   ],
+   "sample": "In the evening mostly glucose is burned, because the RQ is close to 1.0. In the morning mostly fat is burned, because the RQ is close to 0.7."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name one hormone that changed during the night, and explain how the change led to the new fuel.",
+   "rubric": [
+    {
+     "point": "Insulin fell (or glucagon rose).",
+     "accept": [
+      "less insulin",
+      "more glucagon"
+     ]
+    },
+    {
+     "point": "With less insulin, fat cells break down triglyceride and release fatty acids, which muscle burns.",
+     "accept": [
+      "more lipolysis, so more fatty acids in the blood"
+     ]
+    }
+   ],
+   "sample": "Insulin fell. Without its brake, fat cells take triglyceride apart and send fatty acids into the blood. Muscles burn them."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "No food came in for 12 hours, and blood glucose was still 84 mg/dL. Give the two ways in which the liver kept it there.",
+   "rubric": [
+    {
+     "point": "It broke down its glycogen.",
+     "accept": [
+      "liver glycogen to glucose"
+     ]
+    },
+    {
+     "point": "It made new glucose (gluconeogenesis) from amino acids, glycerol or lactate.",
+     "accept": [
+      "gluconeogenesis",
+      "new glucose from amino acids"
+     ]
+    }
+   ],
+   "sample": "The liver broke down its glycogen and released the glucose. It also made new glucose from amino acids, glycerol and lactate."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A colleague says: \"Muscles hold more glycogen than the liver, so they must have fed the brain.\" What is wrong?",
+   "rubric": [
+    {
+     "point": "Muscle cannot release glucose into the blood. It uses its glycogen itself.",
+     "accept": [
+      "muscle glycogen stays in the muscle"
+     ]
+    }
+   ],
+   "sample": "Muscle glycogen stays in the muscle. A muscle cell cannot send glucose into the blood, so the brain depends on the liver."
+  }
+ ]
+}

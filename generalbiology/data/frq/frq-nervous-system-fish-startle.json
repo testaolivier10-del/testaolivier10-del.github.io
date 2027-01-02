@@ -1,0 +1,254 @@
+{
+ "id": "frq-nervous-system-fish-startle",
+ "type": "problem",
+ "points": 9,
+ "title": "Two fish that dodge a splash",
+ "units": [
+  "nervous-system"
+ ],
+ "topics": [
+  "action-potentials",
+  "synapses-neurotransmitters",
+  "neurons-resting-potential"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A slow start",
+  "text": "When something hits the water, a small pond fish bends its body and darts away. The signal starts at the ear, excites one large neuron in the brainstem and runs down its axon to the muscles of the trunk. A lab compares ordinary fish with a strain in which a gene for a protein of the myelin sheath does not work. The path has three chemical synapses in both strains, each with a delay of 0.6 ms.",
+  "table": {
+   "caption": "Measurements in two strains (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Ordinary fish",
+    "Strain without myelin protein"
+   ],
+   "rows": [
+    [
+     "Length of axon on the path (mm)",
+     "45",
+     "45"
+    ],
+    [
+     "Speed of the action potential (m/s)",
+     "15",
+     "3"
+    ],
+    [
+     "Resting potential (mV)",
+     "−70",
+     "−70"
+    ],
+    [
+     "Peak of the action potential (mV)",
+     "+32",
+     "+32"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How long does the signal take from the ear to the muscle in the strain without the myelin protein, in ms? (1 m/s is 1 mm per ms.) Show your work.",
+   "rubric": [
+    {
+     "point": "Axon time: 45 mm ÷ 3 mm per ms = 15 ms.",
+     "accept": [
+      "15 ms along the axon"
+     ]
+    },
+    {
+     "point": "Total: 15 + 3 × 0.6 = 16.8 ms.",
+     "accept": [
+      "16.8 ms",
+      "adds three synaptic delays"
+     ]
+    }
+   ],
+   "sample": "The axon takes $\\frac{45}{3} = 15$ ms. Three synapses add $3 \\times 0.6 = 1.8$ ms. The total is 16.8 ms. In ordinary fish it is $3 + 1.8 = 4.8$ ms.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         45,
+         3
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         0.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "That is the axon alone. Add the delay of three synapses."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           45,
+           3
+          ]
+         },
+         0.6
+        ]
+       },
+       "why": "There are three synapses, so add 0.6 ms three times."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           45,
+           15
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           0.6
+          ]
+         }
+        ]
+       },
+       "why": "That is the ordinary fish. Use the speed of the other strain."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why a faulty myelin sheath slows the signal down. Name the places where the action potential is renewed in a healthy axon.",
+   "rubric": [
+    {
+     "point": "Without good insulation, charge leaks out through the membrane as it spreads along the axon.",
+     "accept": [
+      "charge leaks out",
+      "less insulation"
+     ]
+    },
+    {
+     "point": "In a healthy axon the action potential is renewed at the nodes of Ranvier and passes quickly from node to node.",
+     "accept": [
+      "nodes of Ranvier",
+      "saltatory conduction"
+     ]
+    }
+   ],
+   "sample": "Myelin insulates the axon. The charge that enters at one node of Ranvier spreads quickly under the sheath to the next node, where voltage-gated channels renew the action potential. When the sheath is faulty, charge leaks out on the way. The next node reaches threshold later, or more places have to be renewed, so the signal is slower."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The peak of the action potential is the same in both strains. What does this tell you about the Na<sup>+</sup> channels and the ion gradients of the strain without the myelin protein? Explain with the idea of “all or none”.",
+   "rubric": [
+    {
+     "point": "The voltage-gated Na<sup>+</sup> channels and the Na<sup>+</sup> gradient work normally, since they set the rising phase and its peak.",
+     "accept": [
+      "sodium channels and gradients are normal"
+     ]
+    },
+    {
+     "point": "An action potential has its full size wherever it is renewed, however fast it travels.",
+     "accept": [
+      "all or none: full size at each place"
+     ]
+    }
+   ],
+   "sample": "The rising phase comes from Na<sup>+</sup> that rushes in through voltage-gated channels, and its peak depends on the Na<sup>+</sup> gradient. An equal peak means that both are normal. An action potential is all or none: where it is renewed, it has its full size. The missing protein changes how fast it travels, not how large it is."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The large neuron rests at −70 mV and fires at −55 mV. Each signal from the ear adds 4 mV. Two inhibitory synapses are active and take away 3 mV each. How many signals from the ear must arrive at the same moment to make it fire? Name this kind of summation.",
+   "rubric": [
+    {
+     "point": "Needed: 15 + 6 = 21 mV.",
+     "accept": [
+      "21 mV must be added"
+     ]
+    },
+    {
+     "point": "21 ÷ 4 = 5.25, so 6 signals.",
+     "accept": [
+      "6"
+     ]
+    },
+    {
+     "point": "Spatial summation: several synapses act at the same time.",
+     "accept": [
+      "spatial summation"
+     ]
+    }
+   ],
+   "sample": "The voltage must rise by 15 mV, and the inhibitory inputs take away $2 \\times 3 = 6$ mV. So the excitatory inputs must bring 21 mV. $\\frac{21}{4} = 5.25$, and a fraction of a signal does not exist, so 6 are needed. They come from different synapses at the same moment, so this is spatial summation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "round",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           21,
+           4
+          ]
+         },
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 4,
+       "why": "That covers the 15 mV but not the 6 mV that inhibition takes away."
+      },
+      {
+       "value": 5,
+       "why": "Five signals bring 20 mV, which is 1 mV short. Round up."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

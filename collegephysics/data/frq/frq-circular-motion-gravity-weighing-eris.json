@@ -1,0 +1,330 @@
+{
+ "id": "frq-circular-motion-gravity-weighing-eris",
+ "type": "problem",
+ "points": 8,
+ "title": "Weighing a dwarf planet with its moon",
+ "units": [
+  "circular-motion-gravity"
+ ],
+ "topics": [
+  "orbits",
+  "universal-gravitation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Eris and its moon",
+  "source": "Rounded from Holler et al. 2021 (orbit) and Sicardy et al. 2011 (radius)",
+  "text": "Eris is a dwarf planet far beyond Pluto. Its moon, Dysnomia, moves around it in a nearly circular orbit. No spacecraft has been there: everything in the table comes from telescopes. Use G = 6.674 × 10<sup>−11</sup> N·m²/kg².",
+  "table": {
+   "caption": "Eris and Dysnomia",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Radius of the orbit of Dysnomia",
+     "3.73 × 10<sup>7</sup> m"
+    ],
+    [
+     "Period of Dysnomia",
+     "15.79 days"
+    ],
+    [
+     "Radius of Eris",
+     "1.163 × 10<sup>6</sup> m"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Start from the force on the moon and show that the mass of Eris is $M = \\frac{4\\pi^2 r^3}{GT^2}$.",
+   "rubric": [
+    {
+     "point": "Gravity supplies the centripetal force: $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$.",
+     "accept": [
+      "the same with 4π²mr/T² on the right"
+     ]
+    },
+    {
+     "point": "Uses $v = \\frac{2\\pi r}{T}$ and solves for $M$.",
+     "accept": [
+      "correct algebra to the given result"
+     ]
+    }
+   ],
+   "sample": "Gravity is the only force on the moon, so $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, which gives $M = \\frac{v^2 r}{G}$. In one period the moon covers $2\\pi r$, so $v = \\frac{2\\pi r}{T}$. Then $M = \\frac{4\\pi^2 r^3}{GT^2}$. The mass of the moon cancels."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the mass of Eris.",
+   "rubric": [
+    {
+     "point": "Converts the period: $15.79\\text{ d} = 1.364 \\times 10^6\\text{ s}$.",
+     "accept": [
+      "1.36 × 10⁶ s"
+     ]
+    },
+    {
+     "point": "$M = 1.65 \\times 10^{22}\\text{ kg}$.",
+     "accept": [
+      "any value from 1.62 to 1.68 × 10²² kg"
+     ]
+    }
+   ],
+   "sample": "$T = 15.79 \\times 86{,}400\\text{ s} = 1.364 \\times 10^6\\text{ s}$. $M = \\frac{4\\pi^2(3.73 \\times 10^7\\text{ m})^3}{(6.674 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2)(1.364 \\times 10^6\\text{ s})^2} = 1.65 \\times 10^{22}\\text{ kg}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         3.141592653589793,
+         3.141592653589793,
+         {
+          "fn": "pow",
+          "args": [
+           37300000.0,
+           3
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         6.6743e-11,
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             15.79,
+             86400
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           4,
+           3.141592653589793,
+           3.141592653589793,
+           {
+            "fn": "pow",
+            "args": [
+             37300000.0,
+             3
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           6.6743e-11,
+           {
+            "fn": "pow",
+            "args": [
+             15.79,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "The period must be in seconds."
+      }
+     ],
+     "unit": "kg",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the free fall acceleration at the surface of Eris, and the weight there of an 85.0 kg explorer.",
+   "rubric": [
+    {
+     "point": "$g = \\frac{GM}{R^2} = 0.81\\text{ m/s}^2$.",
+     "accept": [
+      "any value from 0.79 to 0.84 m/s²"
+     ]
+    },
+    {
+     "point": "Weight $= 69\\text{ N}$.",
+     "accept": [
+      "any value from 67 to 71 N"
+     ]
+    }
+   ],
+   "sample": "$g = \\frac{(6.674 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2)(1.65 \\times 10^{22}\\text{ kg})}{(1.163 \\times 10^6\\text{ m})^2} = 0.81\\text{ m/s}^2$. The weight is $(85.0\\text{ kg})(0.814\\text{ m/s}^2) = 69\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       85,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           6.6743e-11,
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               4,
+               3.141592653589793,
+               3.141592653589793,
+               {
+                "fn": "pow",
+                "args": [
+                 37300000.0,
+                 3
+                ]
+               }
+              ]
+             },
+             {
+              "fn": "mul",
+              "args": [
+               6.6743e-11,
+               {
+                "fn": "pow",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   15.79,
+                   86400
+                  ]
+                 },
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           1163000.0,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "value": 833,
+       "why": "That is the weight on Earth."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Suppose a second moon were found at twice the distance of Dysnomia. Predict its period and compare its speed with that of Dysnomia.",
+   "rubric": [
+    {
+     "point": "$T = 15.79\\text{ d} \\times 2^{3/2} = 44.7\\text{ days}$.",
+     "accept": [
+      "any value from 44 to 45.5 days"
+     ]
+    },
+    {
+     "point": "Its speed is $\\frac{1}{\\sqrt{2}} = 0.71$ of that of Dysnomia.",
+     "accept": [
+      "about 71%",
+      "slower by a factor of 1.41"
+     ]
+    }
+   ],
+   "sample": "By Kepler's third law, $T = (15.79\\text{ d})(2^{3/2}) = 44.7\\text{ days}$. Orbital speed goes as $\\frac{1}{\\sqrt{r}}$, so the new moon moves at $\\frac{1}{\\sqrt{2}} = 0.71$ of the speed of Dysnomia.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       15.79,
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 31.58,
+       "why": "The period does not just double. It goes as r to the power 3/2."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         15.79,
+         8
+        ]
+       },
+       "why": "That is the ratio of the squares of the periods."
+      }
+     ],
+     "unit": "days",
+     "askUnit": false
+    }
+   }
+  }
+ ]
+}

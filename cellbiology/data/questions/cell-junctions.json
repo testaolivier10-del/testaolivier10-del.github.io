@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "cell-junctions-s1": {
+   "kind": "quantitative",
+   "title": "Which dyes reach the neighbors?",
+   "text": "A glowing dye is injected into one cell of a sheet. None of the dyes can cross a cell membrane. Ten minutes later the researchers count how many neighboring cells glow.",
+   "invented": true,
+   "table": {
+    "caption": "Spread of dye (invented data for practice)",
+    "cols": [
+     "Dye (mass in daltons)",
+     "Other treatment",
+     "Glowing neighbors"
+    ],
+    "rows": [
+     [
+      "Dye 1 (440)",
+      "None",
+      "8"
+     ],
+     [
+      "Dye 2 (620)",
+      "None",
+      "6"
+     ],
+     [
+      "Dye 3 (1,200)",
+      "None",
+      "0"
+     ],
+     [
+      "Dye 4 (10,000)",
+      "None",
+      "0"
+     ],
+     [
+      "Dye 1 (440)",
+      "Drug that closes connexin channels",
+      "0"
+     ]
+    ]
+   }
+  },
+  "cell-junctions-s2": {
+   "kind": "quantitative",
+   "title": "Cells that find their own kind",
+   "text": "Mouse L cells make no cadherin. The researchers give some of them a gene for E-cadherin and others a gene for N-cadherin. The cells are shaken gently in a flask for an hour.",
+   "invented": true,
+   "table": {
+    "caption": "Clumping (modeled on work from the 1980s) (invented data for practice)",
+    "cols": [
+     "Cells in the flask",
+     "Calcium",
+     "Result"
+    ],
+    "rows": [
+     [
+      "L cells",
+      "Yes",
+      "Single cells"
+     ],
+     [
+      "L cells with E-cadherin",
+      "Yes",
+      "Clumps"
+     ],
+     [
+      "L cells with E-cadherin",
+      "No",
+      "Single cells"
+     ],
+     [
+      "L cells with E-cadherin and L cells with N-cadherin",
+      "Yes",
+      "Separate clumps, each with one kind of cell"
+     ]
+    ]
+   }
+  },
+  "cell-junctions-s3": {
+   "kind": "quantitative",
+   "title": "How good is the seal?",
+   "text": "Kidney cells grow as a tight sheet on a filter between two chambers. The researchers measure electrical resistance across the sheet and how much of a sugar that cannot enter cells crosses in an hour.",
+   "invented": true,
+   "table": {
+    "caption": "A sheet of kidney cells (invented data for practice)",
+    "cols": [
+     "Sheet",
+     "Resistance (Ω·cm²)",
+     "Sugar that crosses in 1 h (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "210",
+      "0.4"
+     ],
+     [
+      "Calcium removed for 1 h",
+      "14",
+      "24.0"
+     ],
+     [
+      "Calcium back for 6 h",
+      "195",
+      "0.6"
+     ],
+     [
+      "Filter without cells",
+      "10",
+      "26.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-junctions-1",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which junction lets small molecules pass straight from one cell into the next?",
+   "options": [
+    "The tight junction, which seals the gap between them",
+    "The desmosome, which is tied to keratin",
+    "The gap junction",
+    "The adherens junction, which is tied to actin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plant cells do the same job with plasmodesmata, thin channels through their walls.",
+    "options": [
+     "A tight junction stops molecules from passing between cells. It has no opening into the cells.",
+     "A desmosome is a rivet. It holds cells together and has no channel.",
+     "Right: its channels join the cytosol of the two cells.",
+     "It carries force. Nothing flows through it."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-2",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size limit of these channels, as far as the data show?",
+   "stimulus": "cell-junctions-s1",
+   "options": [
+    "Between 440 and 620 daltons",
+    "Between 620 and 1,200 daltons",
+    "Between 1,200 and 10,000 daltons",
+    "Exactly 1,200 daltons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other measurements put the limit of many gap junctions near 1,000 daltons. It depends on the connexin and on the shape of the molecule.",
+    "options": [
+     "The 620 dalton dye got through to 6 cells.",
+     "Right: the largest dye that passed was 620, and the smallest that did not was 1,200.",
+     "The 1,200 dalton dye did not pass.",
+     "No dye was tested between 620 and 1,200, so an exact value cannot be read off."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-3",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "cell-junctions-s1",
+   "options": [
+    "Dye 1 is destroyed by the drug in the injected cell",
+    "The drug kills the neighbors of the injected cell",
+    "Dye 1 is too large to pass through the channels",
+    "Dye 1 had been moving through connexin channels"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without this row, the dye might have leaked out of one cell and into the next.",
+    "options": [
+     "The injected cell still glows. The dye has only stopped spreading.",
+     "Nothing in the table says that they died.",
+     "It passed into 8 cells when the channels were open.",
+     "Right: with them closed it stays in the injected cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-4",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecule should also pass between these cells?",
+   "stimulus": "cell-junctions-s1",
+   "options": [
+    "Cyclic AMP, 329 daltons",
+    "Insulin, 5,800 daltons",
+    "A messenger RNA, over 300,000 daltons",
+    "Cytochrome c, 12,000 daltons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ions, sugars, ATP and second messengers can be shared. Proteins and nucleic acids stay home.",
+    "options": [
+     "Right: it is well under the limit, so one cell can pass a signal to the next.",
+     "It is far above the limit. It acts from outside through a receptor.",
+     "It is hundreds of times too large.",
+     "It is about ten times too large."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-5",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two rows show that E-cadherin is enough to make these cells stick, given calcium?",
+   "stimulus": "cell-junctions-s2",
+   "options": [
+    "The rows for E-cadherin with and without calcium",
+    "The row for L cells and the row for the mixture",
+    "The row for L cells and the row for E-cadherin with calcium",
+    "The row for E-cadherin without calcium and the row for the mixture"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding one gene and gaining the behavior shows that the gene is enough in that cell.",
+    "options": [
+     "Those show that calcium is needed.",
+     "They differ in several ways at once.",
+     "Right: the one difference is the added gene, and it changes the result.",
+     "They differ in calcium and in the kinds of cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-6",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the mixture show about how cadherins bind?",
+   "stimulus": "cell-junctions-s2",
+   "options": [
+    "E-cadherin binds N-cadherin more strongly than it binds itself",
+    "Each kind binds best to its own kind on another cell",
+    "N-cadherin does not work in L cells",
+    "Cadherins bind to a sugar that both of the cell types share"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In an embryo, cells that change their cadherin can leave one group and join another.",
+    "options": [
+     "Then the two kinds of cells would be mixed in the clumps.",
+     "Right: like binds like, and the cells sort themselves out.",
+     "The N-cadherin cells formed clumps too.",
+     "Then the two kinds would stick to each other."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-7",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells with a lot of E-cadherin are mixed with cells that have a little of the same E-cadherin. What do you expect in the clumps?",
+   "stimulus": "cell-junctions-s2",
+   "options": [
+    "The cells with more end up in the middle",
+    "The two kinds do not stick to each other",
+    "The cells with less end up in the middle",
+    "The cells stay single, because the amounts differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The amount of a cadherin matters as well as the kind. The same thing happens when oil and water sort.",
+    "options": [
+     "Right: they hold each other more tightly and squeeze the weaker ones to the outside.",
+     "They have the same cadherin, so they do stick.",
+     "They have the weaker hold, so they are pushed outward.",
+     "Both kinds can bind. The difference sets where they end up."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-8",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The filter itself adds 10 Ω·cm². What percent of the resistance of the cells is lost when calcium is removed?",
+   "stimulus": "cell-junctions-s3",
+   "why": {
+    "correct": "Cells alone: $210 - 10 = 200$ at first and $14 - 10 = 4$ without calcium. $1 - \\frac{4}{200} = 98\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            14,
+            10
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            210,
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            210,
+            14
+           ]
+          },
+          210
+         ]
+        }
+       ]
+      },
+      "why": "You left the filter in. Take 10 away from both values first."
+     },
+     {
+      "value": 2,
+      "why": "That is what remains. The question asks what is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-9",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Calcium acts on cadherins, and cadherins are not part of tight junctions. Why does the seal fail?",
+   "stimulus": "cell-junctions-s3",
+   "options": [
+    "Calcium is what blocks the space between the cells",
+    "Calcium keeps the filter from letting sugar through",
+    "The cells burst when calcium is taken away",
+    "Tight junctions open once the cells let go"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Adherens junctions form first and help tight junctions to form. Pull the cells apart and both are lost.",
+    "options": [
+     "Calcium ions are far too small to act as a plug.",
+     "The filter without cells leaks with or without calcium.",
+     "The seal comes back within 6 hours, so the cells are alive.",
+     "Right: adherens junctions keep the neighbors close enough for the seal."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-10",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the sugar a good tracer here?",
+   "stimulus": "cell-junctions-s3",
+   "options": [
+    "Cells take it up quickly and use it as fuel",
+    "It can cross only between the cells",
+    "It binds to tight junctions and makes them visible",
+    "It carries a charge that raises the resistance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tracer that can take a single route tells you about that route.",
+    "options": [
+     "Then it would vanish into the cells, and you could not follow leaks.",
+     "Right: what reaches the other side has passed through the seal.",
+     "It does not bind. It is just measured on the far side.",
+     "Resistance is measured separately, and a leak would lower it."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-11",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dye that stains the outer leaflet of the membrane is added to the top chamber of a normal sheet. It stains the top surface and stops at the tight junctions. What does that show?",
+   "stimulus": "cell-junctions-s3",
+   "options": [
+    "Lipids do not move in the membranes of these cells",
+    "The dye is destroyed as soon as it reaches the sides",
+    "Tight junctions also act as a fence within the membrane",
+    "The sides of the cells have no lipid bilayer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gate and fence: the gate is between cells, and the fence is within the membrane of each cell.",
+    "options": [
+     "The dye spreads over the top surface, so it does move there.",
+     "Nothing in the experiment suggests that.",
+     "Right: they keep outer leaflet lipids and membrane proteins from mixing between top and sides.",
+     "They are covered by the same continuous membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-12",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the junction to the filament inside the cell.",
+   "why": {
+    "correct": "Actin with myosin can pull. Keratin does not pull, but it is hard to break."
+   },
+   "specific": {
+    "frame": "In an adherens junction cadherins are tied to ___. In a desmosome they are tied to ___. A cell sheet that has to fold into a tube tightens its ___.",
+    "slots": {
+     "a": {
+      "label": "Adherens junction",
+      "options": [
+       "actin filaments",
+       "microtubules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are tracks for transport. They are not the main link here."
+      }
+     },
+     "b": {
+      "label": "Desmosome",
+      "options": [
+       "keratin filaments",
+       "actin filaments",
+       "microtubules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the adherens junction.",
+       "2": "Desmosomes use intermediate filaments, which stand up to pulling."
+      }
+     },
+     "c": {
+      "label": "Folding",
+      "options": [
+       "belt of actin and myosin",
+       "ring of gap junctions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are channels and do not pull."
+      }
+     }
+    },
+    "model": "In an adherens junction cadherins are tied to actin filaments. In a desmosome they are tied to keratin filaments. A cell sheet that has to fold into a tube tightens its belt of actin and myosin."
+   }
+  },
+  {
+   "id": "cel-cell-junctions-13",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the disease pemphigus the immune system makes antibodies against the cadherins of desmosomes. What happens in the skin?",
+   "options": [
+    "Skin cells come apart, and blisters form",
+    "Skin cells can no longer pass ions to each other",
+    "Skin cells lose their keratin filaments",
+    "Water can no longer leave through the skin surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When keratin itself is faulty the cells tear open instead. Different part, similar blisters.",
+    "options": [
+     "Right: the rivets between the cells are lost.",
+     "That would need a problem with connexins.",
+     "The filaments are still made. What is lost is their link across to the next cell.",
+     "Broken skin loses more water, not less."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-14",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heart muscle cells are joined by gap junctions. A drug that partly closes them would most directly do what?",
+   "options": [
+    "Weaken the force of each single cell",
+    "Make the heart cells pull apart as they contract",
+    "Stop calcium from being released inside the cells",
+    "Slow the spread of the electrical signal from cell to cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Slow or uneven spread can disturb the rhythm of the heart.",
+    "options": [
+     "Force comes from actin and myosin inside the cell.",
+     "Desmosomes and adherens junctions hold them together.",
+     "Each cell still has its own calcium store.",
+     "Right: ions flow through the channels and bring the next cell to threshold."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-15",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which results would support the claim that a protein is part of tight junctions? Select all that apply.",
+   "options": [
+    "Removing it makes a sheet leak a tracer between its cells",
+    "Removing it stops a dye from spreading between cells",
+    "It is found in single cells that have no neighbors",
+    "It binds keratin in a test tube"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Claudins passed the test in both directions: cells that lack tight junctions form strands when given claudin genes.",
+    "options": [
+     "Right: that shows it is needed for the seal. Its position would have to be checked too.",
+     "Not right: that points to gap junctions.",
+     "Not right: such cells have no tight junctions.",
+     "Not right: that points to desmosomes."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-16",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The gut lining takes up glucose with a cotransporter on its top surface and lets it out through a transporter on its sides and base. Why does this one-way route depend on tight junctions?",
+   "options": [
+    "Tight junctions supply the energy for the cotransporter",
+    "They keep each transporter in its place and stop back-leak",
+    "Glucose moves through the tight junctions to the blood",
+    "They turn the two transporters into one protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the transporters mixed over the whole surface, glucose would go round in circles.",
+    "options": [
+     "The sodium gradient does that.",
+     "Right: this uses both the fence and the gate.",
+     "Most of it goes through the cells.",
+     "They are separate proteins in separate parts of the membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-junctions-17",
+   "unit": "cells-in-tissues",
+   "topic": "cell-junctions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gap junction channel is two half channels, one from each cell, and each half has 6 connexins. How many connexins are in a patch of 300 channels?",
+   "why": {
+    "correct": "Each channel has $2 \\times 6 = 12$ connexins: $300 \\times 12 = 3600$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      2,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1800,
+      "why": "That is one cell's half. The other cell supplies the other 6 for each channel."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uncertainty… figures — General Chemistry Notes | LevlPrep</title>
+<meta name="description" content="You weigh a ring on a kitchen scale and it says 5 g. A jeweler weighs it and writes 5.00 g. Is that the same result? No.">
+<link rel="canonical" href="https://levlprep.com/generalchemistry/notes/significant-figures.html">
+<meta property="og:title" content="Uncertainty… figures — General Chemistry Notes | LevlPrep">
+<meta property="og:description" content="You weigh a ring on a kitchen scale and it says 5 g. A jeweler weighs it and writes 5.00 g. Is that the same result? No.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/generalchemistry/notes/significant-figures.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/generalchemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/generalchemistry/notes/significant-figures.html#reading",
+      "name": "Uncertainty and significant figures",
+      "url": "https://levlprep.com/generalchemistry/notes/significant-figures.html",
+      "description": "You weigh a ring on a kitchen scale and it says 5 g. A jeweler weighs it and writes 5.00 g. Is that the same result? No.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "uncertainty and significant figures explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/generalchemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "General Chemistry",
+          "item": "https://levlprep.com/generalchemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Matter and measurement",
+          "item": "https://levlprep.com/generalchemistry/chapters/matter-measurement.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Uncertainty and significant figures: notes",
+          "item": "https://levlprep.com/generalchemistry/notes/significant-figures.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gch" data-topic="significant-figures" data-unit="matter-measurement">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="generalchemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gch-crumb gch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">General Chemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/matter-measurement.html">Matter and measurement</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Uncertainty and significant figures: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.3</p>
+<h1 class="deck bk-title" id="r3Title">Uncertainty <span>and significant figures</span></h1>
+<p class="hand gch-nav-ref">every step, every unit</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=significant-figures">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/generalchemistry/notes/significant-figures.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gch-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="significant-figures">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/generalchemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="generalchemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="gch-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail gch-nav-ref bk-rail" id="gch-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/matter-measurement.html"><span class="bk-toc-chap-n">1</span><span><b>Matter and measurement</b><small>5 topics</small></span></a>
+    <div class="gch-toc-prog" data-toc-prog="matter-measurement"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="matter-classification"><a href="matter-classification.html"><span class="bk-toc-n">1.1</span>Classifying matter and its changes</a></li><li data-toc-t="units-prefixes"><a href="units-prefixes.html"><span class="bk-toc-n">1.2</span>SI units and prefixes</a></li><li class="current" data-toc-t="significant-figures"><a href="#main" aria-current="page"><span class="bk-toc-n">1.3</span>Uncertainty and significant figures</a><div class="bk-toc-onpage"><p>On this page</p><a href="#every-measurement-has-an-uncertain-digit">Every measurement has an uncertain digit</a><a href="#counting-them">Counting them</a><a href="#digits-in-calculations">Digits in calculations</a><a href="#accuracy-and-precision">Accuracy and precision</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="dimensional-analysis"><a href="dimensional-analysis.html"><span class="bk-toc-n">1.4</span>Dimensional analysis</a></li><li data-toc-t="density-temperature"><a href="density-temperature.html"><span class="bk-toc-n">1.5</span>Density and temperature scales</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/atoms-molecules-ions.html"><span class="bk-toc-n">2</span>Atoms, molecules and ions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gch-prose bk-prose">
+<p>You weigh a ring on a kitchen scale and it says 5 g. A jeweler weighs it and writes 5.00 g. Is that the same result? No. The kitchen scale says "somewhere between 4.5 and 5.5". The jeweler says "between 4.995 and 5.005". The extra zeros are information.</p>
+
+<h2 id="every-measurement-has-an-uncertain-digit">Every measurement has an uncertain digit</h2>
+<p>When you read a ruler, you read the marks and then estimate one more digit between them. That last digit is a judgment. Someone else might differ by one or two. So every measurement has an <b><span class="gl" tabindex="0" data-c="uncertainty">uncertainty</span></b>, and we can write it as 4.65 ± 0.02 cm.</p>
+<figure id="fig-rulers"  class="gch-figure"><div class="gch-figimg" data-fig="significant-figures-two-rulers"><img src="../figures/significant-figures-two-rulers.svg" alt="A purple crystal lies along two rulers with its left end at 0. On ruler 1, marked every centimeter, its right end falls between 4 and 5, a little past the middle. On ruler 2, marked every millimeter, the right end falls halfway between 4.6 and 4.7 centimeters." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The crystal is the same. The finer ruler earns one more digit. <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The digits that carry information are the <b><span class="gl" tabindex="0" data-c="significant-figures">significant figures</span></b>: all the certain ones and the first uncertain one. A digital balance does the estimating for you. If it shows 12.30 g, write 12.30 g.</p>
+
+<h2 id="counting-them">Counting them</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Zeros</th><th>Do they count?</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>In front</th><td>No. They only place the point.</td><td>0.0052 has 2</td></tr>
+<tr><th>Between other digits</th><td>Yes</td><td>3.007 has 4</td></tr>
+<tr><th>At the end, with a decimal point</th><td>Yes</td><td>6.400 has 4</td></tr>
+<tr><th>At the end, no decimal point</th><td>Unclear</td><td>1500 could have 2, 3 or 4</td></tr>
+</tbody>
+</table></div>
+<p>If you are unsure, use <a class="gl" href="../notes/units-prefixes.html" data-c="scientific-notation">scientific notation</a>. 1500 g measured to the nearest 10 g is 1.50 × 10<sup>3</sup> g, with three significant figures.</p>
+<p>An <b><span class="gl" tabindex="0" data-c="exact-number">exact number</span></b> has no uncertainty at all. Counts are exact, such as 3 trials. Definitions are exact, such as 1 m = 100 cm. They never limit your answer.</p>
+
+<h2 id="digits-in-calculations">Digits in calculations</h2>
+<p>An answer cannot be better known than the worst number that went into it. There are two rules, because the two kinds of arithmetic treat uncertainty differently.</p>
+<ul>
+<li><b>Multiplying and dividing:</b> keep as many significant figures as the number that has the fewest.</li>
+<li><b>Adding and subtracting:</b> keep as many decimal places as the number that has the fewest.</li>
+</ul>
+<p>When you round, look at the first digit you drop. If it is 5 or more, round up. If it is less than 5, leave the last digit alone. Some courses round an exact 5 to the even digit, and on an exam you should follow your own course.</p>
+<div class="worked">
+<p><b>Worked problem: both rules in one calculation.</b> A beaker has a mass of 48.72 g. With some oil in it the mass is 61.4 g on an older balance. The oil fills 13.85 mL. What is its mass per milliliter?</p>
+<p><b>1. Subtract, and mark the last good digit.</b> <math class="gch-m"><semantics><mrow><mn>61.4</mn><mspace width="0.25em"></mspace><mtext>g</mtext><mo>−</mo><mn>48.72</mn><mspace width="0.25em"></mspace><mtext>g</mtext></mrow><annotation encoding="application/x-tex">61.4\ \text{g} - 48.72\ \text{g}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>12.68</mn><mspace width="0.25em"></mspace><mtext>g</mtext></mrow><annotation encoding="application/x-tex">= 12.68\ \text{g}</annotation></semantics></math>. The 61.4 is good only to tenths, so 12.6 is significant and the 8 is an extra digit. That is three significant figures.</p>
+<p><b>2. Keep the extra digit and divide.</b> <math class="gch-m"><semantics><mrow><mfrac><mrow><mn>12.68</mn><mspace width="0.25em"></mspace><mtext>g</mtext></mrow><mrow><mn>13.85</mn><mspace width="0.25em"></mspace><mtext>mL</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{12.68\ \text{g}}{13.85\ \text{mL}}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>0.91552</mn><mo>…</mo><mspace width="0.25em"></mspace><mtext>g/mL</mtext></mrow><annotation encoding="application/x-tex">= 0.91552\ldots\ \text{g/mL}</annotation></semantics></math></p>
+<p><b>3. Round once, at the end.</b> The mass has three significant figures and the volume has four. Report 0.916 g/mL.</p>
+<p>If you had rounded the mass to 12.7 g first, you would have 0.917. The gap is small here, but in a long problem such gaps add up.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: check the rule against the real uncertainty.</b> A square tile measures 3.2 ± 0.1 cm along each side. What is its area, and how well is it known?</p>
+<p><b>1. Multiply.</b> <math class="gch-m"><semantics><mrow><mn>3.2</mn><mspace width="0.25em"></mspace><mtext>cm</mtext><mo>×</mo><mn>3.2</mn><mspace width="0.25em"></mspace><mtext>cm</mtext></mrow><annotation encoding="application/x-tex">3.2\ \text{cm} \times 3.2\ \text{cm}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>10.24</mn><mspace width="0.25em"></mspace><msup><mtext>cm</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 10.24\ \text{cm}^2</annotation></semantics></math>, which the rule rounds to 10. cm<sup>2</sup>.</p>
+<p><b>2. Try the extremes.</b> The smallest side gives <math class="gch-m"><semantics><mrow><msup><mn>3.1</mn><mn>2</mn></msup><mo>=</mo><mn>9.6</mn><mspace width="0.25em"></mspace><msup><mtext>cm</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3.1^2 = 9.6\ \text{cm}^2</annotation></semantics></math>. The largest gives <math class="gch-m"><semantics><mrow><msup><mn>3.3</mn><mn>2</mn></msup><mo>=</mo><mn>10.9</mn><mspace width="0.25em"></mspace><msup><mtext>cm</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3.3^2 = 10.9\ \text{cm}^2</annotation></semantics></math>.</p>
+<p><b>3. Compare.</b> The area is known to about ±0.6 cm<sup>2</sup>. So the ones place is the uncertain digit, and "10." is honest. Writing 10.24 would not be.</p>
+<p>Significant figures are a quick stand-in for this kind of check. They are a rule of thumb, and a real ± is always better.</p>
+</div>
+
+<h2 id="accuracy-and-precision">Accuracy and precision</h2>
+<p><b><span class="gl" tabindex="0" data-c="precision">Precision</span></b> is how well repeated readings agree with each other. <b><span class="gl" tabindex="0" data-c="accuracy">Accuracy</span></b> is how close they are to the true value. You can have either one without the other.</p>
+<figure id="fig-targets"  class="gch-figure"><div class="gch-figimg" data-fig="significant-figures-targets"><img src="../figures/significant-figures-targets.svg" alt="Four targets with four shots each. In the first the shots cluster at the center. In the second they cluster tightly far from the center, which shows systematic error. In the third they are scattered evenly around the center, which shows random error. In the fourth they are scattered and off to one side." width="640" height="595" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The center is the true value. In real work you cannot see the target, and that is why you test instruments against a known standard. <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="random-error">Random error</span></b> scatters readings both ways. Air currents and your own estimate of the last digit cause it. Repeat and average to shrink it.</li>
+<li><b><span class="gl" tabindex="0" data-c="systematic-error">Systematic error</span></b> pushes every reading the same way. A balance that reads 0.05 g with nothing on it adds 0.05 g to every mass. Averaging a thousand readings will not help. You must find the cause and correct it.</li>
+</ul>
+<p>Weighing by difference removes one systematic error for free. If the balance reads 0.05 g too high both times, the difference is still right.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using one rule for everything.</b> Sums go by decimal places, not by significant figures.</li>
+<li><b>Rounding at every step.</b> Keep at least one extra digit until the end.</li>
+<li><b>Letting a count limit you.</b> An average of three trials is not good to only one digit.</li>
+<li><b>Forgetting what subtraction does.</b> 14.361 − 14.318 = 0.043. Two readings with five digits leave you with two.</li>
+</ul>
+
+    </article>
+    <p class="gch-report-page gch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="notes:significant-figures">Report a problem</button></p>
+    <nav class="tb-chapter-nav gch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="units-prefixes.html"><span>&larr; Previous topic</span><b>SI units and prefixes</b></a><a class="tb-chapter-link next" href="dimensional-analysis.html"><span>Next topic &rarr;</span><b>Dimensional analysis</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/significant-figures.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="gch-foot xshell">
+  <p class="gch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="notes:significant-figures">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GchSection = 'learn'; window.GchBase = '../';</script>
+<script src="../assets/gch-curriculum.js" defer></script>
+<script src="../assets/gch-core.js" defer></script>
+<script src="../assets/gch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

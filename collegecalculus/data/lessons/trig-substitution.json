@@ -1,0 +1,72 @@
+{
+ "topic": "trig-substitution",
+ "hook": "You know since school that a circle of radius r has the area πr². But try to prove it with an antiderivative, and a stubborn square root blocks the road. The way around it is a surprise: put an angle into a problem that seems to have none.",
+ "prereq": [
+  {
+   "q": "Which one equals $\\sqrt{9 - 9\\sin^2\\theta}$ for $0 \\le \\theta \\le \\frac{\\pi}{2}$?",
+   "options": [
+    "$3\\cos\\theta$",
+    "$3 - 3\\sin\\theta$",
+    "$9\\cos\\theta$"
+   ],
+   "correct": 0,
+   "why": "$9(1 - \\sin^2\\theta) = 9\\cos^2\\theta$, and the cosine is not negative there.",
+   "review": "trig-review"
+  },
+  {
+   "q": "Find $\\int \\cos^2\\theta\\,d\\theta$.",
+   "options": [
+    "$\\frac{\\theta}{2} + \\frac{1}{4}\\sin 2\\theta + C$",
+    "$\\frac{1}{3}\\cos^3\\theta + C$",
+    "$\\frac{\\theta}{2} - \\frac{1}{4}\\sin 2\\theta + C$"
+   ],
+   "correct": 0,
+   "why": "Reduce the power first.",
+   "review": "trig-integrals"
+  }
+ ],
+ "figure": {
+  "figure": "trig-substitution-triangles",
+  "caption": "Look for the side with the root. It is the leg next to the angle, the hypotenuse, or the leg across from the angle. That tells you which substitution to use."
+ },
+ "chain": [
+  {
+   "cause": "A root of a sum or difference of squares",
+   "effect": "choose the matching trig function"
+  },
+  {
+   "cause": "Replace $x$, the root and $dx$",
+   "effect": "the root is gone"
+  },
+  {
+   "cause": "Solve the trig integral",
+   "effect": "an answer in $\\theta$"
+  },
+  {
+   "cause": "Draw the triangle",
+   "effect": "go back to $x$"
+  }
+ ],
+ "ideas": [
+  "$\\sqrt{a^2 - x^2}$: $x = a\\sin\\theta$. $\\sqrt{a^2 + x^2}$: $x = a\\tan\\theta$. $\\sqrt{x^2 - a^2}$: $x = a\\sec\\theta$.",
+  "Do not forget $dx$. It brings its own trig functions.",
+  "Read the way back from a triangle.",
+  "If there is a term $bx$ under the root, complete the square first.",
+  "Look for a plain substitution before you start."
+ ],
+ "misconception": {
+  "wrong": "$\\sqrt{x^2 + 4} = x + 2$, so the root is not a problem.",
+  "right": "A root does not split over a sum. At $x = 0$ both sides are 2, but at $x = 3$ the left side is $\\sqrt{13} \\approx 3.6$ and the right side is 5."
+ },
+ "check": [
+  "ccl-trig-substitution-9",
+  "ccl-trig-substitution-5",
+  "ccl-trig-substitution-6",
+  "ccl-trig-substitution-7",
+  "ccl-trig-substitution-8",
+  "ccl-trig-substitution-10",
+  "ccl-trig-substitution-14",
+  "ccl-trig-substitution-15"
+ ],
+ "summary": "A trigonometric substitution removes a root of a sum or difference of squares: a sine for a² − x², a tangent for a² + x², a secant for x² − a². Replace dx too, solve the trig integral, and go back with a right triangle. If a term with x is under the root, complete the square first."
+}

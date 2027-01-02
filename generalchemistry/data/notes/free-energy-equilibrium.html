@@ -1,0 +1,52 @@
+<p>You have two ways to say how far a reaction goes. One is the equilibrium constant, from measured concentrations. The other is Δ<i>G</i>°, from tables of enthalpy and entropy. They must agree, because they describe the same reaction. This page gives you the bridge between them.</p>
+
+<h2>Free energy of the mixture you have</h2>
+<p>Δ<i>G</i>° is for one special case: each gas at 1 bar and each dissolved substance at 1 M. Your flask is hardly ever like that. For any other mixture, correct it with the reaction quotient, <i>Q</i>:</p>
+<p>$$\Delta G = \Delta G^{\circ} + RT \ln Q$$</p>
+<p>Few products and a lot of reactants make <i>Q</i> small. Its log is then negative, and Δ<i>G</i> drops. That is Le Châtelier's principle in numbers: a mixture poor in products is pushed forward.</p>
+<div class="worked">
+<p><b>Worked problem: which way now?</b> For 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g), Δ<i>G</i>° = −142.0 kJ at 298 K. A gas mixture holds 0.0010 bar of SO<sub>2</sub>, 0.20 bar of O<sub>2</sub> and 0.50 bar of SO<sub>3</sub>. What is Δ<i>G</i>?</p>
+<p><b>1. <i>Q</i>.</b> $\frac{(0.50)^2}{(0.0010)^2(0.20)} = 1.25 \times 10^{6}$</p>
+<p><b>2. The correction.</b> $RT \ln Q = (0.008314)(298)(14.04) = +34.8\ \text{kJ}$</p>
+<p><b>3. Add.</b> $-142.0 + 34.8 = -107.2\ \text{kJ}$. The reaction still goes forward, even with this much product.</p>
+</div>
+
+<h2>The bridge: ΔG° and K</h2>
+<p>As the reaction runs, <i>Q</i> changes and Δ<i>G</i> comes closer to zero. At equilibrium Δ<i>G</i> = 0 and <i>Q</i> = <i>K</i>. Put both into the equation:</p>
+<p>$$0 = \Delta G^{\circ} + RT \ln K \qquad \Delta G^{\circ} = -RT \ln K$$</p>
+<figure id="fig-valley" data-fig="free-energy-equilibrium-valley"><figcaption>For A ⇌ B with <i>K</i> = 2. Whether you start with pure A or pure B, the mixture slides to the lowest point.</figcaption></figure>
+<p>The valley also shows why reactions stop partway. Mixing raises the entropy, so a mixture can lie lower than either pure substance.</p>
+<table class="compare">
+<thead><tr><th>Δ<i>G</i>° at 298 K</th><th><i>K</i></th><th>At equilibrium</th></tr></thead>
+<tbody>
+<tr><th>−50 kJ</th><td>6 × 10<sup>8</sup></td><td>almost all products</td></tr>
+<tr><th>−5 kJ</th><td>7.5</td><td>more products</td></tr>
+<tr><th>0</th><td>1</td><td>balanced</td></tr>
+<tr><th>+5 kJ</th><td>0.13</td><td>more reactants</td></tr>
+<tr><th>+50 kJ</th><td>2 × 10<sup>−9</sup></td><td>almost all reactants</td></tr>
+</tbody>
+</table>
+<figure id="fig-k" data-fig="free-energy-equilibrium-k"><figcaption>The scale for <i>K</i> runs in powers of ten. Every 5.7 kJ is a factor of 10 at 298 K.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: <i>K</i><sub>sp</sub> from a table.</b> Δ<i>G</i>°<sub>f</sub> in kJ/mol: AgCl(s) −109.8, Ag<sup>+</sup>(aq) +77.1, Cl<sup>−</sup>(aq) −131.2. What is <i>K</i><sub>sp</sub> of AgCl at 298 K?</p>
+<p><b>1. Δ<i>G</i>° of dissolving.</b> $77.1 + (-131.2) - (-109.8) = +55.7\ \text{kJ}$</p>
+<p><b>2. ln <i>K</i>.</b> $\frac{-55{,}700}{(8.314)(298)} = -22.5$</p>
+<p><b>3. <i>K</i>.</b> $e^{-22.5} = 1.7 \times 10^{-10}$. The value in tables of <i>K</i><sub>sp</sub> is 1.8 × 10<sup>−10</sup>.</p>
+</div>
+<p>Which <i>K</i> do you get? The one that matches the standard states: gases in bar and dissolved substances in M. Many books use atm for gases. The two units differ by only about 1%.</p>
+
+<h2>K at another temperature</h2>
+<p>Set the two expressions for Δ<i>G</i>° equal: −<i>RT</i> ln <i>K</i> = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>°. Divide by −<i>RT</i>:</p>
+<p>$$\ln K = -\frac{\Delta H^{\circ}}{R} \times \frac{1}{T} + \frac{\Delta S^{\circ}}{R}$$</p>
+<p>A graph of ln <i>K</i> against 1/<i>T</i> is a straight line with slope −Δ<i>H</i>°/<i>R</i>. For two temperatures you get the van 't Hoff equation, which you met with Le Châtelier's principle. Now you can see where it comes from:</p>
+<p>$$\ln \frac{K_2}{K_1} = -\frac{\Delta H^{\circ}}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$$</p>
+<p>It has the same form as the Arrhenius equation, with Δ<i>H</i>° in place of the activation energy. If a reaction gives off heat, <i>K</i> falls as <i>T</i> rises. If it takes in heat, <i>K</i> grows. You also get two for one from the graph: measure <i>K</i> at a few temperatures, and the slope gives Δ<i>H</i>° while the value at 1/<i>T</i> = 0 gives Δ<i>S</i>°. No calorimeter is needed.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up Δ<i>G</i> and Δ<i>G</i>°.</b> The one without the circle is zero at equilibrium. The one with it gives you <i>K</i>.</li>
+<li><b>Using <i>R</i> in J with Δ<i>G</i>° in kJ.</b> Use 0.008314 kJ/(mol K), or convert.</li>
+<li><b>Using log for ln.</b> The result will be off by a factor of 2.3.</li>
+<li><b>Leaving out powers in <i>Q</i>.</b> Coefficients become powers, as in <i>K</i>.</li>
+<li><b>Using Δ<i>G</i>° from 298 K at another temperature.</b> Work it out again from Δ<i>H</i>° and Δ<i>S</i>°.</li>
+</ul>

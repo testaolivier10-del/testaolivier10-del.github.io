@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optimization problems — Calculus Notes | LevlPrep</title>
+<meta name="description" content="What is the best shape, the shortest way, the least material? An optimization problem asks for the largest or smallest value of some quantity.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/optimization-geometry.html">
+<meta property="og:title" content="Optimization problems — Calculus Notes | LevlPrep">
+<meta property="og:description" content="What is the best shape, the shortest way, the least material? An optimization problem asks for the largest or smallest value of some quantity.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/optimization-geometry.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/optimization-geometry.html#reading",
+      "name": "Optimization problems",
+      "url": "https://levlprep.com/collegecalculus/notes/optimization-geometry.html",
+      "description": "What is the best shape, the shortest way, the least material? An optimization problem asks for the largest or smallest value of some quantity.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "optimization problems explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Optimization, Newton's method and antiderivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/optimization-newton.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Optimization problems: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/optimization-geometry.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="optimization-geometry" data-unit="optimization-newton">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/optimization-newton.html">Optimization, Newton's method and antiderivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Optimization problems: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.1</p>
+<h1 class="deck bk-title" id="r3Title">Optimization <span>problems</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=optimization-geometry">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/optimization-geometry.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="optimization-geometry">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/graph-behavior.html"><span class="bk-toc-n">8</span>What derivatives say about a graph</a>
+    <a class="bk-toc-chap" href="../chapters/optimization-newton.html"><span class="bk-toc-chap-n">9</span><span><b>Optimization, Newton's method and antiderivatives</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="optimization-newton"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="optimization-geometry"><a href="#main" aria-current="page"><span class="bk-toc-n">9.1</span>Optimization problems</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-first-example">A first example</a><a href="#the-five-moves">The five moves</a><a href="#similar-triangles-as-a-constraint">Similar triangles as a constraint</a><a href="#three-ways-to-give-the-reason">Three ways to give the reason</a><a href="#distances">Distances</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="optimization-business-science"><a href="optimization-business-science.html"><span class="bk-toc-n">9.2</span>Optimization in business and science</a></li><li data-toc-t="newtons-method"><a href="newtons-method.html"><span class="bk-toc-n">9.3</span>Newton's method</a></li><li data-toc-t="antiderivatives"><a href="antiderivatives.html"><span class="bk-toc-n">9.4</span>Antiderivatives</a></li><li data-toc-t="initial-value-motion"><a href="initial-value-motion.html"><span class="bk-toc-n">9.5</span>Initial value problems and motion</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/definite-integral.html"><span class="bk-toc-n">10</span>The definite integral</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>What is the best shape, the shortest way, the least material? An <b><span class="gl" tabindex="0" data-c="optimization-problem">optimization problem</span></b> asks for the largest or smallest value of some quantity. You already have the calculus for it. What is new is getting from a story to a <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>.</p>
+
+<h2 id="a-first-example">A first example</h2>
+<div class="worked">
+<p><b>Worked problem: a bed and its paths.</b> A vegetable bed of 24 square meters gets a path around it, 1 meter wide on the left and right and 1.5 meters wide at the top and bottom. Which bed needs the least ground in all?</p>
+<p><b>1. Draw and name:</b> let the bed be <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> meters wide and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> meters long. The whole plot is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x + 2</annotation></semantics></math> by <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y + 3</annotation></semantics></math>.</p>
+<p><b>2. Objective:</b> the total area <math class="ccl-m"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>y</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T = (x + 2)(y + 3)</annotation></semantics></math> should be small.</p>
+<p><b>3. Constraint:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mi>y</mi><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">xy = 24</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mn>24</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{24}{x}</annotation></semantics></math>.</p>
+<p><b>4. One variable:</b> <math class="ccl-m"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>24</mn><mi>x</mi></mfrac><mo>+</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= (x + 2)\left(\frac{24}{x} + 3\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">= 3x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mn>48</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{48}{x}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">+ 30</annotation></semantics></math>, for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>.</p>
+<p><b>5. <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">Derivative</a>:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>T</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>−</mo><mfrac><mn>48</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">T'(x) = 3 - \frac{48}{x^2}</annotation></semantics></math> is 0 when <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">x^2 = 16</annotation></semantics></math>, so at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = 4</annotation></semantics></math>. It is negative before 4 and positive after it, so <math class="ccl-m"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(4)</annotation></semantics></math> is the <a class="gl" href="../notes/extreme-values.html" data-c="absolute-maximum">absolute minimum</a>.</p>
+<p><b>6. Answer:</b> the bed should be 4 meters wide and 6 meters long. The whole plot then has 54 square meters.</p>
+</div>
+<figure id="fig-beds"  class="ccl-figure"><div class="ccl-figimg" data-fig="optimization-geometry-beds"><img src="../figures/optimization-geometry-beds.svg" alt="Three rectangular beds of 24 square meters, each with a path around it, drawn to scale. The narrow bed, 2 meters wide, needs 60 square meters in all, the one 4 meters wide needs 54, and the one 10 meters wide needs 64.8. Below, a curve of the total area against the width x has its lowest point at x = 4." width="640" height="595" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Same bed area, different totals. The curve shows them all at once. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-five-moves">The five moves</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Move</th><th>Question to ask yourself</th></tr></thead>
+<tbody>
+<tr><th>Draw and name</th><td>What can vary? Give each length a letter.</td></tr>
+<tr><th>Objective function</th><td>What should be largest or smallest?</td></tr>
+<tr><th>Constraint</th><td>What is fixed? Which equation links the letters?</td></tr>
+<tr><th>One variable</th><td>Which letter is easier to remove? Which interval makes sense?</td></tr>
+<tr><th>Derivative and reason</th><td>Where is the slope 0, and why is that the best place?</td></tr>
+</tbody>
+</table></div>
+<p>The <b><span class="gl" tabindex="0" data-c="objective-function">objective function</span></b> is the quantity you care about. The <b>constraint</b> is the condition you have to respect. Mixing them up is the most common way to get lost. In the example, "24 square meters" is fixed, so it is the constraint, and it never gets differentiated on its own.</p>
+
+<h2 id="similar-triangles-as-a-constraint">Similar triangles as a constraint</h2>
+<p>Sometimes nobody tells you the constraint, because it is hidden in the picture. When one shape has to fit into another, look for <a class="gl" href="../notes/related-rates.html" data-c="similar-triangles">similar triangles</a>.</p>
+<div class="worked">
+<p><b>Worked problem: a cylinder in a cone.</b> A cone has radius 6 and height 9. What is the largest volume of a cylinder that stands inside it?</p>
+<p><b>1. Objective:</b> <math class="ccl-m"><semantics><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>h</mi></mrow><annotation encoding="application/x-tex">V = \pi r^2h</annotation></semantics></math>.</p>
+<p><b>2. Constraint:</b> above the cylinder a small cone is left, with radius <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> and height <math class="ccl-m"><semantics><mrow><mn>9</mn><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">9 - h</annotation></semantics></math>. It has the same shape as the large one, so <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>9</mn><mo>−</mo><mi>h</mi></mrow><mi>r</mi></mfrac><mo>=</mo><mfrac><mn>9</mn><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{9 - h}{r} = \frac{9}{6}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>=</mo><mn>9</mn><mo>−</mo><mn>1.5</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">h = 9 - 1.5r</annotation></semantics></math>.</p>
+<p><b>3. One variable:</b> <math class="ccl-m"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(r)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>9</mn><mo>−</mo><mn>1.5</mn><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \pi r^2(9 - 1.5r)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>π</mi><mo stretchy="false">(</mo><mn>9</mn><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>1.5</mn><msup><mi>r</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \pi(9r^2 - 1.5r^3)</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">0 \le r \le 6</annotation></semantics></math>.</p>
+<p><b>4. Derivative:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>V</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V'(r)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>π</mi><mo stretchy="false">(</mo><mn>18</mn><mi>r</mi><mo>−</mo><mn>4.5</mn><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \pi(18r - 4.5r^2)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4.5</mn><mi>π</mi><mi>r</mi><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 4.5\pi r(4 - r)</annotation></semantics></math>. Inside the interval it is 0 at <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r = 4</annotation></semantics></math>.</p>
+<p><b>5. Compare:</b> <math class="ccl-m"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V(0) = 0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mn>6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V(6) = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mi>π</mi><mo>⋅</mo><mn>16</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>48</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">V(4) = \pi \cdot 16 \cdot 3 = 48\pi</annotation></semantics></math>. So the largest volume is <math class="ccl-m"><semantics><mrow><mn>48</mn><mi>π</mi><mo>≈</mo><mn>151</mn></mrow><annotation encoding="application/x-tex">48\pi \approx 151</annotation></semantics></math> cubic units, with radius 4 and height 3.</p>
+</div>
+<figure id="fig-cone"  class="ccl-figure"><div class="ccl-figimg" data-fig="optimization-geometry-cone"><img src="../figures/optimization-geometry-cone.svg" alt="A triangle is the cross-section of a cone with radius 6 and height 9. Inside stands a rectangle, the cross-section of a cylinder with radius r and height h. Above it a smaller cone of height 9 minus h is left." width="640" height="410" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The best cylinder is rather flat: one third of the height of the cone. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="three-ways-to-give-the-reason">Three ways to give the reason</h2>
+<p>A derivative of 0 is not yet an answer. You need one of these arguments:</p>
+<ul>
+<li><b>Closed interval:</b> compare the outputs at the <a class="gl" href="../notes/extreme-values.html" data-c="critical-number">critical numbers</a> and at the ends, as with the cone.</li>
+<li><b>One change of sign:</b> the derivative is negative up to <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> and positive after it, as with the bed. Then <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> gives the absolute minimum, also on an interval without ends.</li>
+<li><b><a class="gl" href="../notes/higher-derivatives.html" data-c="second-derivative">Second derivative</a> on the whole interval:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>T</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>96</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">T''(x) = \frac{96}{x^3}</annotation></semantics></math> is positive for each <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>, so the graph is one single cup and its level spot is the lowest place.</li>
+</ul>
+<p>Sometimes the best choice is at an end. If the bed may be no wider than 3 meters, then 4 is out of reach, <math class="ccl-m"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math> still falls at 3, and the answer is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3</annotation></semantics></math>.</p>
+
+<h2 id="distances">Distances</h2>
+<p>When you want the shortest distance, minimize its square instead. The square is smallest at the same place, and you avoid a root. Go back to the distance itself at the end.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b><a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiating</a> with two variables left.</b> Use the constraint first.</li>
+<li><b>Forgetting the interval.</b> A width of −4 solves the equation, but no bed has it.</li>
+<li><b>Stopping at <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</b> Read the question again. It may ask for both sides, the area or the cost.</li>
+<li><b>Finding the worst instead of the best.</b> Check the sign or compare.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:optimization-geometry">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="other-indeterminate-forms.html"><span>&larr; Previous topic</span><b>Other indeterminate forms</b></a><a class="tb-chapter-link next" href="optimization-business-science.html"><span>Next topic &rarr;</span><b>Optimization in business and science</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/optimization-geometry.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:optimization-geometry">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

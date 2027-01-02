@@ -425,7 +425,7 @@
     var PURPOSE = { sun: 'Why the tilt, not the distance, makes the seasons', winds: 'Where air rises and sinks, and the winds it drives', shadow: 'Why one side of a mountain is wet and the other dry', enso: 'What weaker trade winds do to the Pacific' };
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
-    var sceneBox = document.createElement('div'); sceneBox.className = 'ecv-scene';
+    var sceneBox = document.createElement('div'); sceneBox.className = 'ecv-scene'; window.LevlFx.live(sceneBox);
     sceneBox.innerHTML = '<svg class="ecv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="ecv-bg"></g><g class="ecv-dyn"></g></svg><div class="ecv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
     var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.ecv-bg'), gDyn = svg.querySelector('.ecv-dyn'), fade = sceneBox.querySelector('.ecv-fade');
@@ -450,8 +450,8 @@
     function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 10, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; x0 = clamp(x0, 3, G.W - w - 3); return { svg: '<g class="ecv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>', box: [x0, y - h / 2, w, h] }; }
     function arr(x1, y1, x2, y2, cls, hs){ var h = hs || 9, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, bx = x2 - ux * h, by = y2 - uy * h, k = h * 0.6;
       return '<g class="' + cls + '"><line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(bx) + '" y2="' + r1(by) + '"/><polygon points="' + r1(x2) + ',' + r1(y2) + ' ' + r1(bx - uy * k) + ',' + r1(by + ux * k) + ' ' + r1(bx + uy * k) + ',' + r1(by - ux * k) + '"/></g>'; }
-    function cloudP(x, y, s, cls){ return '<g class="' + (cls || 'ecv-cloud') + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + r1(s * 100) / 100 + ')"><ellipse cx="0" cy="0" rx="26" ry="10"/><circle cx="-11" cy="-6" r="10"/><circle cx="7" cy="-11" r="13"/><circle cx="20" cy="-3" r="8"/></g>'; }
-    function rainP(x0, x1, y0, y1, n){ var o = ''; for(var i = 0; i < n; i++){ var x = x0 + (x1 - x0) * (i + 0.5) / n; for(var y = y0 + (i % 2) * 7; y + 8 < y1; y += 16) o += '<line class="ecv-rain" x1="' + r1(x) + '" y1="' + r1(y) + '" x2="' + r1(x - 2) + '" y2="' + r1(y + 8) + '"/>'; } return o; }
+    function cloudP(x, y, s, cls){ var w = 66 * s, dark = /rain/.test(cls || ''); return A.cloud(x - w * 0.45, y + 10 * s, w, { i: Math.round(x + y) % 3, amp: 5, foot: dark ? '#A9BACB' : '#DDE8F1', top: dark ? '#E3EAF0' : '#fff' }); }
+    function rainP(x0, x1, y0, y1, n){ var o = ''; if(y1 - y0 < 8) return o; for(var i = 0; i < n; i++){ var x = x0 + (x1 - x0) * (i + 0.5) / n; o += stream('M' + r1(x) + ' ' + r1(y0) + 'L' + r1(x - (y1 - y0) * 0.12) + ' ' + r1(y1), 'ecv-rain', 1.8, [8, 0, 20], (0.55 + (i * 7 % 4) * 0.07).toFixed(2), '#3E8FCB'); } return o; }
     function availH(phone){
       var sc = sceneBox.getBoundingClientRect(), lh = phone ? 110 : 76;
       if(phone) return clamp(window.innerHeight - lh - 30, 480, 660);
@@ -561,6 +561,9 @@
       ({ sun: paintSun, winds: paintWinds, shadow: paintShadow, enso: paintEnso })[st.tab]();
       var c = cues[st.tab]; if(c && c.active()) c.place();
     }
+    var A = window.LevlFx.art, ART = '../../assets/course/scene/';
+    /* moving air or water: a dashed streak that runs along the path */
+    function stream(d, cls, wd, dash, dur, col){ return '<path class="fx-flow ' + cls + '" style="--fx-d:' + dur + 's;--fx-x:-' + dash[2] + 'px" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + wd + '" stroke-linecap="round" stroke-dasharray="' + dash[0] + ' ' + (dash[2] - dash[0]) + '"/>'; }
     function defsOnce(){
       if(defs.childNodes.length) return;
       defs.innerHTML = '<radialGradient id="ecv-sunG"><stop offset="0" class="ecv-sun0"/><stop offset="0.6" class="ecv-sun1"/><stop offset="1" class="ecv-sun2"/></radialGradient>' +
@@ -575,10 +578,11 @@
     function bgSun(){
       var S = G.sp, Tp = G.tp, o = [], O = G.o;
       o.push('<rect x="' + S.x + '" y="' + S.y + '" width="' + S.w + '" height="' + S.h + '" rx="' + (G.wide ? 0 : 0) + '" fill="url(#ecv-space)"/>');
-      for(var i = 0; i < 46; i++){ var sx = S.x + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * S.w, sy = S.y + ((Math.sin(i * 78.233) * 12345.678) % 1 + 1) % 1 * S.h; o.push('<circle class="ecv-star" cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + (i % 5 === 0 ? 1.4 : 0.8) + '"/>'); }
+      o.push('<g transform="translate(' + S.x + ' ' + S.y + ')">' + A.stars(S.w, S.h, 90, 5) + '</g>');
       o.push('<ellipse class="ecv-orbit" cx="' + r1(O.cx) + '" cy="' + r1(O.cy) + '" rx="' + r1(O.rx) + '" ry="' + r1(O.ry) + '"/>');
-      o.push('<circle cx="' + r1(O.cx) + '" cy="' + r1(O.cy) + '" r="' + r1(G.rs * 1.9) + '" fill="url(#ecv-sunG)"/><circle class="ecv-sun" cx="' + r1(O.cx) + '" cy="' + r1(O.cy) + '" r="' + r1(G.rs) + '"/>');
-      o.push(T_(O.cx + G.rs + 8, O.cy + 4, 'Sun', 'ecv-spl', 'start', G.f.small));
+      var ray = ''; for(var q = 0; q < 16; q++){ var ra = q * Math.PI / 8, rl = G.rs * (q % 2 ? 1.5 : 1.75), rb = 0.09; ray += 'M' + r1(Math.cos(ra - rb) * G.rs * 1.04) + ' ' + r1(Math.sin(ra - rb) * G.rs * 1.04) + 'L' + r1(Math.cos(ra) * rl) + ' ' + r1(Math.sin(ra) * rl) + 'L' + r1(Math.cos(ra + rb) * G.rs * 1.04) + ' ' + r1(Math.sin(ra + rb) * G.rs * 1.04) + 'Z'; }
+      o.push('<g transform="translate(' + r1(O.cx) + ' ' + r1(O.cy) + ')"><path class="fx-spin" style="--fx-d:60s" d="' + ray + '" fill="#FFC94A" opacity=".75"/></g>' + A.sun(O.cx, O.cy, G.rs, { glow: 2.6 }));
+      o.push(T_(O.cx, O.cy + 5, 'Sun', 'ecv-sunl', 'middle', G.f.small));
       // the four dates as ticks on the orbit
       [[79, 'Mar 20'], [172, 'Jun 21'], [265, 'Sep 22'], [355, 'Dec 21']].forEach(function(dd){ var p = orbitAt(dd[0]), dx = p[0] - O.cx, dy = p[1] - O.cy, L = Math.hypot(dx / O.rx, dy / O.ry) || 1, ox = dx / L / O.rx, oy = dy / L / O.ry, n = Math.hypot(ox, oy) || 1;
         o.push('<line class="ecv-otick" x1="' + r1(p[0] - ox / n * 6) + '" y1="' + r1(p[1] - oy / n * 6) + '" x2="' + r1(p[0] + ox / n * 6) + '" y2="' + r1(p[1] + oy / n * 6) + '"/>');
@@ -587,16 +591,16 @@
       // the town: sky, ground, a house
       var tw0 = G.town;
       o.push('<rect class="ecv-tsky" x="' + r1(Tp.x) + '" y="' + r1(Tp.y) + '" width="' + r1(Tp.w) + '" height="' + r1(tw0.gy - Tp.y) + '" fill="url(#ecv-sky)"/>');
-      o.push('<rect class="ecv-ground" x="' + r1(Tp.x) + '" y="' + r1(tw0.gy) + '" width="' + r1(Tp.w) + '" height="' + r1(Tp.y + Tp.h - tw0.gy) + '"/>');
       return o.join('');
     }
     function paintSun(){
       var O = G.o, d = st.day, decl = E.declination(d), p = orbitAt(d), re = G.re, o = [], f = G.f, lat = st.lat;
       // Earth: lit on the side facing the sun, its axis tilted the same way all year (toward the right of the picture)
       var sa = Math.atan2(O.cy - p[1], O.cx - p[0]), tilt = 23.44 * Math.PI / 180;
-      o.push('<g class="ecv-earth"><circle class="ecv-enight" cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="' + r1(re) + '"/>');
+      o.push('<g class="ecv-earth"><circle cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="' + r1(re * 1.16) + '" fill="#6FB8FF" opacity=".22"/><image href="' + ART + 'earth-small.webp" x="' + r1(-re) + '" y="' + r1(-re) + '" width="' + r1(re * 2) + '" height="' + r1(re * 2) + '" transform="translate(' + r1(p[0]) + ' ' + r1(p[1]) + ') rotate(23.44)"/>');
       var a0 = sa - Math.PI / 2, a1 = sa + Math.PI / 2;
-      o.push('<path class="ecv-eday" d="M' + r1(p[0] + re * Math.cos(a0)) + ' ' + r1(p[1] + re * Math.sin(a0)) + ' A' + r1(re) + ' ' + r1(re) + ' 0 0 1 ' + r1(p[0] + re * Math.cos(a1)) + ' ' + r1(p[1] + re * Math.sin(a1)) + 'Z"/>');
+      // the half that faces away from the sun, in shadow
+      o.push('<path class="ecv-eshade" d="M' + r1(p[0] + re * Math.cos(a0)) + ' ' + r1(p[1] + re * Math.sin(a0)) + ' A' + r1(re) + ' ' + r1(re) + ' 0 0 0 ' + r1(p[0] + re * Math.cos(a1)) + ' ' + r1(p[1] + re * Math.sin(a1)) + 'Z"/>');
       var axx = Math.sin(tilt), axy = -Math.cos(tilt);
       o.push('<line class="ecv-eq" x1="' + r1(p[0] - re * axy * -1 * 0 - re * Math.cos(tilt)) + '" y1="' + r1(p[1] - re * Math.sin(tilt)) + '" x2="' + r1(p[0] + re * Math.cos(tilt)) + '" y2="' + r1(p[1] + re * Math.sin(tilt)) + '"/>');
       o.push('<line class="ecv-axis" x1="' + r1(p[0] - axx * re * 1.55) + '" y1="' + r1(p[1] - axy * re * 1.55) + '" x2="' + r1(p[0] + axx * re * 1.55) + '" y2="' + r1(p[1] + axy * re * 1.55) + '"/>');
@@ -612,18 +616,29 @@
       var Tp = G.tp, T0 = G.town, gy = T0.gy, hx = T0.hx, ang = E.noonAngle(lat, decl), dlen = E.dayLength(lat, decl), R = T0.R, up = ang > 0;
       // the sun sits on a circle around the angle's corner, so the ray, the arc and the pill all show the same angle (review S1)
       var ox = hx + 30, oy = gy - 2, Rr = R * 0.9, sx = ox + Rr * Math.cos(Math.max(ang, -4) * Math.PI / 180), sy = oy - Rr * Math.sin(Math.max(ang, -4) * Math.PI / 180);
+      var warm = !lat ? 1 : clamp(0.5 + decl / 23.44 * (lat > 0 ? 1 : -1) * 0.5, 0, 1), cold = Math.abs(lat) >= 62 ? 1 - warm * 0.55 : Math.abs(lat) >= 34 ? 1 - warm : 0, snow = cold > 0.72, hot = Math.abs(lat) < 26, kind = Math.abs(lat) >= 55 ? 'pine' : hot ? 'palm' : 'oak';
       if(!up) o.push('<rect class="ecv-night" x="' + r1(Tp.x) + '" y="' + r1(Tp.y) + '" width="' + r1(Tp.w) + '" height="' + r1(gy - Tp.y) + '"/>');
+      if(!up) o.push('<g transform="translate(' + r1(Tp.x) + ' ' + r1(Tp.y) + ')">' + A.stars(Tp.w, (gy - Tp.y) * 0.8, 40, 9) + '</g>');
+      else o.push(A.cloud(Tp.x + Tp.w * 0.62, Tp.y + (gy - Tp.y) * 0.3, Math.min(110, Tp.w * 0.24), { i: 1, op: 0.75, amp: 26 }), A.cloud(Tp.x + Tp.w * 0.05, Tp.y + (gy - Tp.y) * 0.5, Math.min(80, Tp.w * 0.18), { i: 3, op: 0.6, amp: 18 }));
+      // the land: hills, the ground (snow in a cold winter) and trees that follow the season
+      var gb = Tp.y + Tp.h, far = snow ? '#DCE7F0' : hot ? '#7FB08A' : warm > 0.6 ? '#7DB07A' : '#A9A574', near = snow ? '#F2F7FB' : hot ? '#6FA653' : warm > 0.6 ? '#79B255' : warm > 0.35 ? '#93A957' : '#A39A62';
+      o.push('<clipPath id="ecv-tc"><rect x="' + r1(Tp.x) + '" y="' + r1(Tp.y) + '" width="' + r1(Tp.w) + '" height="' + r1(Tp.h) + '"/></clipPath><g clip-path="url(#ecv-tc)"' + (up ? '' : ' class="ecv-dusk"') + '><path fill="' + far + '" opacity=".85" d="' + A.ridge(Tp.x, Tp.x + Tp.w, gy, Math.min(70, Tp.h * 0.15), 5, 3, gy + 3, 1) + '"/><rect x="' + r1(Tp.x) + '" y="' + r1(gy) + '" width="' + r1(Tp.w) + '" height="' + r1(gb - gy) + '" fill="' + near + '"/>');
+      [[0.07, 0.17], [0.17, 0.12], [0.93, 0.18], [0.84, 0.12]].forEach(function(t, k){ o.push(A.tree(Tp.x + Tp.w * t[0], gy + 3, Math.min(Tp.h * t[1] * 1.5, 96), kind, kind === 'oak' ? clamp(warm * 1.25, 0.02, 1) : 1, k + 2)); });
+      if(snow) o.push('<g fill="#fff">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function(k){ return '<circle class="fx-rise" style="--fx-d:' + (5 + k % 4) + 's;--fx-l:-' + (k * 1.3).toFixed(1) + 's;--fx-x:' + r1((gy - Tp.y) * 0.55) + 'px" cx="' + r1(Tp.x + Tp.w * ((k * 0.37) % 1)) + '" cy="' + r1(Tp.y + (gy - Tp.y) * 0.42) + '" r="' + (1.6 + k % 3 * 0.6) + '"/>'; }).join('') + '</g>');
+      o.push('</g>');
       // the sun's arc and the sun at its noon height
       o.push('<path class="ecv-arc" d="M' + r1(ox + Rr) + ' ' + r1(oy) + ' A' + r1(Rr) + ' ' + r1(Rr) + ' 0 0 0 ' + r1(ox) + ' ' + r1(oy - Rr) + '"/>');
       if(up){
         // the beam: a band of light of one width, spread over more ground the lower the sun
         var bw = Math.min(46, Tp.w * 0.11), s = Math.sin(ang * Math.PI / 180), cth = Math.cos(ang * Math.PI / 180), foot = bw / Math.max(0.12, s), fx = hx + Tp.w * 0.24;
         var ux = cth, uy = -s, n = Math.hypot(ux, uy), u0 = ux / n, u1 = uy / n, Lb = R * 0.8;
-        var A = [fx - foot / 2, gy], B = [fx + foot / 2, gy];
-        o.push('<path class="ecv-beam" d="M' + r1(A[0]) + ' ' + r1(A[1]) + ' L' + r1(B[0]) + ' ' + r1(B[1]) + ' L' + r1(B[0] + u0 * Lb) + ' ' + r1(B[1] + u1 * Lb) + ' L' + r1(A[0] + u0 * Lb) + ' ' + r1(A[1] + u1 * Lb) + 'Z"/>');
-        o.push('<line class="ecv-foot" x1="' + r1(A[0]) + '" y1="' + r1(gy + 3) + '" x2="' + r1(B[0]) + '" y2="' + r1(gy + 3) + '"/>');
+        var Bm = [fx - foot / 2, gy], A0 = function(j){ return fx - foot / 2 + foot * (j + 0.5) / 3; }, B = [fx + foot / 2, gy];
+        o.push('<path class="ecv-beam" d="M' + r1(Bm[0]) + ' ' + r1(Bm[1]) + ' L' + r1(B[0]) + ' ' + r1(B[1]) + ' L' + r1(B[0] + u0 * Lb) + ' ' + r1(B[1] + u1 * Lb) + ' L' + r1(Bm[0] + u0 * Lb) + ' ' + r1(Bm[1] + u1 * Lb) + 'Z"/>');
+        o.push('<line class="ecv-foot" x1="' + r1(Bm[0]) + '" y1="' + r1(gy + 3) + '" x2="' + r1(B[0]) + '" y2="' + r1(gy + 3) + '"/>');
         G.foot = foot / bw;
-        o.push('<circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + r1(G.rs * 1.25) + '" fill="url(#ecv-sunG)"/><circle class="ecv-sun" cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + r1(clamp(G.rs * 0.55, 11, 18)) + '"/>');
+        // light running down the beam
+        for(var bl = 0; bl < 3; bl++){ var fx1 = A0(bl); o.push(stream('M' + r1(fx1 + u0 * Lb) + ' ' + r1(gy + u1 * Lb) + 'L' + r1(fx1) + ' ' + r1(gy), 'ecv-bl', 2.2, [12, 0, 30], 1.6, '#FFB61F')); }
+        o.push(A.sun(sx, sy, clamp(G.rs * 0.6, 12, 20), { glow: 3 }));
         // the angle at the house
         var ar = 38, aa = ang * Math.PI / 180;
         o.push('<path class="ecv-ang" d="M' + r1(ox + ar) + ' ' + r1(oy) + ' A' + ar + ' ' + ar + ' 0 0 0 ' + r1(ox + ar * Math.cos(aa)) + ' ' + r1(oy - ar * Math.sin(aa)) + '"/>');
@@ -632,7 +647,9 @@
       // the house and its shadow
       var hw = Math.min(46, Tp.w * 0.12), hh = hw * 0.8, shl = up ? Math.min(Tp.w * 0.34, hh / Math.tan(Math.max(ang, 2) * Math.PI / 180)) : 0;
       if(up) o.push('<path class="ecv-shadow" d="M' + r1(hx - hw / 2) + ' ' + r1(gy) + ' L' + r1(hx - hw / 2 - shl) + ' ' + r1(gy + 2) + ' L' + r1(hx - hw / 2 - shl) + ' ' + r1(gy + 9) + ' L' + r1(hx + hw / 2) + ' ' + r1(gy + 9) + ' L' + r1(hx + hw / 2) + ' ' + r1(gy) + 'Z"/>');
-      o.push('<rect class="ecv-house" x="' + r1(hx - hw / 2) + '" y="' + r1(gy - hh) + '" width="' + r1(hw) + '" height="' + r1(hh) + '"/><path class="ecv-roof" d="M' + r1(hx - hw / 2 - 5) + ' ' + r1(gy - hh) + ' L' + r1(hx) + ' ' + r1(gy - hh - hw * 0.5) + ' L' + r1(hx + hw / 2 + 5) + ' ' + r1(gy - hh) + 'Z"/><rect class="ecv-door" x="' + r1(hx - 5) + '" y="' + r1(gy - 14) + '" width="10" height="14"/>');
+      o.push('<g transform="translate(' + r1(hx) + ' ' + r1(gy) + ') scale(' + (hw / 46).toFixed(3) + ')"><rect x="9" y="-66" width="8" height="18" fill="#8E4B33"/>' + (cold > 0.3 ? [0, 1, 2].map(function(k){ return '<circle class="fx-rise" style="--fx-d:4s;--fx-l:-' + (k * 1.33).toFixed(2) + 's;--fx-x:-34px;--fx-o:.55" cx="13" cy="-70" r="' + (4 + k) + '" fill="#E9EEF2"/>'; }).join('') : '') +
+        '<rect x="-23" y="-37" width="46" height="37" fill="#F6E7CB"/><rect x="-23" y="-37" width="14" height="37" fill="#E4CFA6"/><rect x="-23" y="-4" width="46" height="4" fill="#B99A6B"/><path fill="#B5532E" d="M-29 -36L0 -61L29 -36Z"/><path fill="#8F3F22" d="M-29 -36L0 -61L-3 -52L-20 -36Z"/>' + (snow ? '<path fill="#fff" d="M-29 -36L0 -62L29 -36L24 -36Q12 -43 2 -52Q-10 -44 -22 -35Z"/>' : '') +
+        '<rect x="-5" y="-19" width="10" height="19" rx="1.5" fill="#7A4A2B"/><circle cx="2.6" cy="-9" r="1" fill="#F6C343"/>' + [-19, 10].map(function(wx){ return '<rect x="' + wx + '" y="-27" width="9" height="10" rx="1" fill="' + (up && cold < 0.6 ? '#9BD0EE' : '#FFD971') + '" stroke="#fff" stroke-width="1.6"/>'; }).join('') + '</g>');
       // the noon sun's height and the day's length (a 24 hour bar)
       var lab = up ? 'Noon sun ' + Math.round(ang) + '° up' : 'The sun stays below the horizon';
       o.push(pill(Tp.x + 12, Tp.y + 22, lab, 'ecv-noon', f.pill, 'start').svg);
@@ -658,15 +675,11 @@
     function bgWinds(){
       var o = [], R = G.R, gx = G.gx, gy = G.gcy;
       o.push('<rect x="0" y="0" width="' + G.W + '" height="' + G.H + '" fill="url(#ecv-space)"/>');
-      for(var i = 0; i < 40; i++){ var sx = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * G.W, sy = ((Math.sin(i * 78.233) * 12345.678) % 1 + 1) % 1 * G.H; o.push('<circle class="ecv-star" cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="0.9"/>'); }
+      o.push(A.stars(G.W, G.H, 110, 3));
       // the air: a shell on the right limb (drawn far thicker than it is)
       var Ro = R + G.shell;
       o.push('<path class="ecv-air" d="M' + r1(gx) + ' ' + r1(gy - Ro) + ' A' + r1(Ro) + ' ' + r1(Ro) + ' 0 0 1 ' + r1(gx) + ' ' + r1(gy + Ro) + ' L' + r1(gx) + ' ' + r1(gy + R) + ' A' + r1(R) + ' ' + r1(R) + ' 0 0 0 ' + r1(gx) + ' ' + r1(gy - R) + 'Z"/>');
-      o.push('<circle cx="' + r1(gx) + '" cy="' + r1(gy) + '" r="' + r1(R) + '" fill="url(#ecv-globe)"/>');
-      // land hints: green near the equator, tan deserts at 30°, white caps at the poles
-      [-30, 30].forEach(function(l){ var y = gy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180) * 0.62; o.push('<ellipse class="ecv-desert" cx="' + r1(gx - R * 0.15) + '" cy="' + r1(y) + '" rx="' + r1(hw) + '" ry="' + r1(R * 0.08) + '"/>'); });
-      o.push('<ellipse class="ecv-forest" cx="' + r1(gx - R * 0.1) + '" cy="' + r1(gy) + '" rx="' + r1(R * 0.7) + '" ry="' + r1(R * 0.07) + '"/>');
-      [1, -1].forEach(function(sg){ o.push('<path class="ecv-ice" d="M' + r1(gx - R * 0.5) + ' ' + r1(gy - sg * R * 0.87) + ' Q' + r1(gx) + ' ' + r1(gy - sg * R * 0.8) + ' ' + r1(gx + R * 0.5) + ' ' + r1(gy - sg * R * 0.87) + ' A' + r1(R) + ' ' + r1(R) + ' 0 0 ' + (sg > 0 ? 0 : 1) + ' ' + r1(gx - R * 0.5) + ' ' + r1(gy - sg * R * 0.87) + 'Z"/>'); });
+      o.push('<circle cx="' + r1(gx) + '" cy="' + r1(gy) + '" r="' + r1(R * 1.05) + '" fill="#6FB8FF" opacity=".18"/><image href="' + ART + 'earth-atlantic.webp" x="' + r1(gx - R) + '" y="' + r1(gy - R) + '" width="' + r1(R * 2) + '" height="' + r1(R * 2) + '"/>');
       // the parallels at 0°, 30° and 60°
       [-60, -30, 0, 30, 60].forEach(function(l){ var y = gy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180); o.push('<path class="ecv-par' + (l === 0 ? ' is-eq' : '') + '" d="M' + r1(gx - hw) + ' ' + r1(y) + ' Q' + r1(gx) + ' ' + r1(y + hw * 0.16) + ' ' + r1(gx + hw) + ' ' + r1(y) + '"/>');
         o.push(T_(gx - hw - 6, y + 4, E.latText(l) || '0°', 'ecv-latl', 'end', G.f.small)); });
@@ -683,7 +696,10 @@
       // the cells in both hemispheres, the balloon's lit
       [1, -1].forEach(function(sg){ CELLS.forEach(function(c){
         var on = c[0] === b.cell && sg === sgH, Rm = G.R + G.shell / 2, mid = (c[1] + c[2]) / 2;
-        o.push('<path class="ecv-cell' + (on ? ' is-on' : '') + '" d="' + cellPath(c[1], c[2], sg) + '"/>');
+        var cd = cellPath(c[1], c[2], sg);
+        o.push('<path class="ecv-cell' + (on ? ' is-on' : '') + '" d="' + cd + '"/>');
+        // the air itself, running round the loop (cellPath goes up at the low edge, poleward aloft; Ferrel turns the other way)
+        o.push('<path class="fx-flow ecv-air2' + (on ? ' is-on' : '') + '" style="--fx-d:1.6s;--fx-x:' + (c[3] > 0 ? -26 : 26) + 'px" d="' + cd + '"/>');
         // the way the air turns: an arrow aloft (poleward for Hadley and polar, toward the equator for Ferrel) and one at the surface
         var aloftTo = c[3] > 0 ? c[2] : c[1], aloftFrom = c[3] > 0 ? c[1] : c[2], Ra = G.R + G.shell - 6, Rs = G.R + 6;
         var A1 = latXY(sg * (aloftFrom + (aloftTo - aloftFrom) * 0.3), Ra), A2 = latXY(sg * (aloftFrom + (aloftTo - aloftFrom) * 0.7), Ra);
@@ -692,19 +708,20 @@
         if(on){ var L = latXY(sg * mid, Rm), lx = L[0] + G.shell * 0.6 + 6, lw = tw(c[0] + ' cell', f.lab, 900); if(lx + lw > G.W - 4){ o.push(T_(G.W - 4, L[1] + (sg > 0 ? -G.shell * 0.6 : G.shell * 0.6 + 8), c[0] + ' cell', 'ecv-celll', 'end', f.lab)); } else o.push(T_(lx, L[1] + 4, c[0] + ' cell', 'ecv-celll', 'start', f.lab)); }
       }); });
       // weather at the edges: rain clouds where the air rises (0°, 60°), deserts where it sinks (30°)
-      [0, 60, -60].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(cloudP(p[0] + 8, p[1], G.phone ? 0.42 : 0.55, 'ecv-cloud') + rainP(p[0] - 4, p[0] + 20, p[1] + 6, p[1] + 20, 3)); });
+      [0, 60, -60].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(rainP(p[0] - 6, p[0] + 24, p[1] + 5, p[1] + 25, 4) + cloudP(p[0] + 8, p[1], G.phone ? 0.5 : 0.68, 'ecv-cloud is-rain')); });
       [30, -30].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(sunIcon(p[0] + 8, p[1], G.phone ? 5 : 6.5)); });
       // the surface winds on the globe's face, the balloon's band bold
       [[15, -1], [45, 1], [75, -1], [-15, -1], [-45, 1], [-75, -1]].forEach(function(w){
         var l = w[0], y = G.gcy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180) * 0.55, bandOn = E.band(l).cell === b.cell && (l > 0) === (v >= 0);
         var x0 = G.gx - hw * w[1], x1 = G.gx + hw * w[1], tilt = (Math.abs(l) < 30 ? 1 : Math.abs(l) > 60 ? 1 : -1) * (l > 0 ? 1 : -1) * 8;
+        o.push('<path class="fx-flow ecv-gust' + (bandOn ? ' is-on' : '') + '" style="--fx-d:' + (bandOn ? 1.1 : 1.9) + 's;--fx-x:-44px" d="' + [-11, 11].map(function(k){ var sx = (x1 - x0) * 0.1; return 'M' + r1(x0 + sx) + ' ' + r1(y - tilt * 0.8 + k) + 'L' + r1(x1 - sx) + ' ' + r1(y + tilt * 0.8 + k); }).join('') + '"/>');
         o.push(arr(x0, y - tilt, x1, y + tilt, 'ecv-wind' + (bandOn ? ' is-on' : '') + (Math.abs(l) > 60 ? ' is-polar' : ''), bandOn ? 11 : 8));
       });
       var wl = pill(G.gx - R * 0.05, G.gcy - R * Math.sin(v * Math.PI / 180) + (Math.abs(v) < 6 ? -20 : v > 0 ? 22 : -22), b.wind, 'ecv-windl', f.small, 'middle');
       if(Math.abs(v) < 86) o.push(wl.svg);
       // the balloon itself, beside its knob
       var bp = latXY(v, G.R + G.shell * 0.5);
-      o.push('<g class="ecv-balloon" transform="translate(' + r1(bp[0] + 22) + ' ' + r1(bp[1] - 14) + ')"><path class="ecv-bstr" d="M0 12 L-14 22"/><ellipse class="ecv-bb" cx="0" cy="0" rx="9" ry="11"/></g>');
+      o.push('<g transform="translate(' + r1(bp[0] + 24) + ' ' + r1(bp[1] - 16) + ')"><g class="fx-bob" style="--fx-x:5px;--fx-d:3s"><path fill="none" stroke="#fff" stroke-width="1.1" d="M-5 10L-3 19M5 10L3 19"/><rect x="-4" y="18" width="8" height="6" rx="1.5" fill="#A9713B" stroke="#fff" stroke-width=".8"/><circle r="13" cy="-2" fill="#E4572E" stroke="#fff" stroke-width="1.4"/><path fill="#FFD166" d="M-5 -14Q-9 -2 -4 10L4 10Q9 -2 5 -14Q0 -16 -5 -14Z"/><path fill="#fff" opacity=".35" d="M-9 -9Q-5 -14 -2 -14Q-8 -8 -9 0Z"/></g></g>');
       // the wet and dry belts, with real places checked against their climate, the balloon's belt lit
       if(G.belt){
         var BL = [[0, 'About 0°: air rises, wet', 'Amazon, Congo, Borneo rainforests', '0°: air rises, wet (Amazon, Congo)'], [30, 'About 30°: air sinks, dry', 'Sahara, Arabia, Atacama, central Australia', '30°: air sinks, dry (Sahara, Atacama)'],
@@ -729,7 +746,9 @@
     function bgShadow(){
       var o = [], W = G.W, H = G.H, y0 = G.y0;
       o.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ecv-sky)"/>');
-      o.push('<rect class="ecv-sea" x="0" y="' + r1(y0) + '" width="' + r1(G.seaX + 10) + '" height="' + r1(H - y0) + '" fill="url(#ecv-seaG)"/>');
+      o.push(A.sun(W * 0.87, y0 * 0.2, G.phone ? 15 : 24, { glow: 3.4 }), A.cloud(W * 0.05, y0 * 0.24, Math.min(130, W * 0.17), { i: 2, op: 0.8, amp: 26 }));
+      o.push('<path class="ecv-haze" d="' + A.ridge(-20, W + 20, y0, (y0 - G.top) * 0.4, 11, 5, y0) + '"/>');
+      o.push('<g class="ecv-seaw">' + A.wave(0, G.seaX + 10, y0 + 1, 3.5, 34, H, 'fill="#7DBBE0"', { d: 7, back: 1 }) + A.wave(0, G.seaX + 10, y0 + 6, 3.5, 42, H, 'fill="url(#ecv-seaG)"', { d: 5 }) + '</g>');
       o.push('<rect class="ecv-ground" x="' + r1(G.seaX) + '" y="' + r1(y0) + '" width="' + r1(W - G.seaX) + '" height="' + r1(H - y0) + '"/>');
       // the height scale at the right
       for(var k = 0; k <= 5; k++){ var y = y0 - k * G.kpx; o.push('<line class="ecv-hgrid" x1="' + r1(W - 46) + '" x2="' + r1(W - 36) + '" y1="' + r1(y) + '" y2="' + r1(y) + '"/>' + T_(W - 8, y + 4, k + ' km', 'ecv-hl', 'end', G.f.small)); }
@@ -741,21 +760,34 @@
       var lcl = S.lcl, cloud = S.cloud, cb = y0 - Math.min(lcl, st.H) * k;
       // the mountain: green where it rains, brown on the dry side
       var wx = G.seaX, px = G.peakX, lx = G.leeX;
-      o.push('<path class="ecv-mtnw' + (cloud ? '' : ' is-dry') + '" d="M' + r1(wx) + ' ' + r1(y0) + ' C' + r1(wx + (px - wx) * 0.4) + ' ' + r1(y0 - st.H * k * 0.2) + ' ' + r1(px - (px - wx) * 0.25) + ' ' + r1(py + 6) + ' ' + r1(px) + ' ' + r1(py) + ' L' + r1(px) + ' ' + r1(y0) + 'Z"/>');
-      o.push('<path class="ecv-mtnl' + (cloud ? '' : ' is-wet') + '" d="M' + r1(px) + ' ' + r1(py) + ' C' + r1(px + (lx - px) * 0.25) + ' ' + r1(py + 6) + ' ' + r1(lx - (lx - px) * 0.4) + ' ' + r1(y0 - st.H * k * 0.2) + ' ' + r1(lx) + ' ' + r1(y0) + ' L' + r1(px) + ' ' + r1(y0) + 'Z"/>');
-      if(st.H > 2.6) o.push('<path class="ecv-snowcap" d="M' + r1(px - (px - wx) * 0.12) + ' ' + r1(py + (y0 - py) * 0.12) + ' L' + r1(px) + ' ' + r1(py) + ' L' + r1(px + (lx - px) * 0.12) + ' ' + r1(py + (y0 - py) * 0.12) + 'Z"/>');
-      // the two towns: trees on the wet side, cactus and sand on the dry side
-      var tx1 = wx + (px - wx) * 0.1, tx2 = lx + (W - 46 - lx) * 0.45;
-      for(var i = 0; i < 4; i++) o.push('<g transform="translate(' + r1(tx1 + i * 13) + ' ' + r1(y0) + ')"><rect class="ecv-trunk" x="-1.5" y="-10" width="3" height="10"/><circle class="' + (cloud ? 'ecv-tree' : 'ecv-tree is-dry') + '" cx="0" cy="-15" r="7"/></g>');
-      o.push('<g transform="translate(' + r1(tx2) + ' ' + r1(y0) + ')"><path class="' + (cloud && S.rhLee < 45 ? 'ecv-cactus' : 'ecv-tree') + '" d="M-3 0 V-22 Q0 -26 3 -22 V0Z M-3 -10 H-8 V-16 M3 -14 H8 V-20"/></g>');
+      var mh = st.H * k, slope = function(sd, t){ return [profX(st.H * t, sd > 0 ? 1 : 2), y0 - st.H * t * k]; };
+      if(cloud && S.rhLee < 45) o.push('<path fill="url(#ecv-sand)" d="M' + r1(px) + ' ' + r1(y0) + 'H' + r1(W) + 'V' + r1(G.H) + 'H' + r1(px) + 'Z"/><defs>' + '<linearGradient id="ecv-sand" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#DDBE86" stop-opacity="0"/><stop offset=".35" stop-color="#DDBE86"/><stop offset="1" stop-color="#E6CB97"/></linearGradient></defs>');
+      // a ridge line a little under the air's straight path, with shoulders and notches
+      var edge = function(sd){ var d = ''; for(var q = 1; q <= 9; q++){ var t = q / 10, a1 = slope(sd, t), dip = (q % 2 ? 0.055 : 0.012) + (q % 3 === 0 ? 0.02 : 0); d += ' L' + r1(a1[0]) + ' ' + r1(a1[1] + mh * dip * (1 - t * 0.4)); } return d; };
+      o.push('<path class="ecv-mtnw' + (cloud ? '' : ' is-dry') + '" d="M' + r1(wx) + ' ' + r1(y0 + 1) + edge(1) + ' L' + r1(px) + ' ' + r1(py) + ' L' + r1(px) + ' ' + r1(y0 + 1) + 'Z"/>');
+      o.push('<path class="ecv-mtnl' + (cloud ? '' : ' is-wet') + '" d="M' + r1(lx) + ' ' + r1(y0 + 1) + edge(-1) + ' L' + r1(px) + ' ' + r1(py) + ' L' + r1(px) + ' ' + r1(y0 + 1) + 'Z"/>');
+      // the slopes: a sunlit edge, bands of forest or scrub, rock near the top
+      var tr = [], wetSide = cloud;
+      o.push('<path fill="#000" opacity=".1" d="M' + r1(px) + ' ' + r1(py) + 'L' + r1(px + (lx - px) * 0.1) + ' ' + r1(y0) + 'L' + r1(px - (px - wx) * 0.12) + ' ' + r1(y0) + 'L' + r1(px - (px - wx) * 0.02) + ' ' + r1(py + mh * 0.45) + 'Z"/>');
+      o.push('<path class="ecv-gully" d="' + [0.22, 0.4, 0.58, 0.76].map(function(t, j){ var a1 = slope(1, t), a2 = slope(-1, t); return 'M' + r1(a1[0] + 8) + ' ' + r1(a1[1] + 5) + 'q' + r1(14) + ' ' + r1(mh * 0.1) + ' ' + r1(6) + ' ' + r1(mh * (0.2 + 0.05 * j)) + 'M' + r1(a2[0] - 8) + ' ' + r1(a2[1] + 5) + 'q' + r1(-14) + ' ' + r1(mh * 0.1) + ' ' + r1(-6) + ' ' + r1(mh * (0.2 + 0.05 * j)); }).join('') + '"/>');
+      var nt = G.phone ? 9 : 17; for(var i = 0; i < nt; i++){ var t = 0.03 + 0.68 * i / nt, pt = slope(1, t), jx = (i % 3) * 9; tr.push([pt[0] + 6 + jx, pt[1] + 7 + (i % 3) * 7, (G.phone ? 17 : 27) * (1 - t * 0.35), i]); }
+      tr.sort(function(a, b){ return a[1] - b[1]; }).forEach(function(q){ o.push(A.tree(Math.min(q[0], px - 6), Math.min(q[1], y0 + 6), q[2], 'pine', wetSide ? 1 : 0.35, q[3])); });
+      if(st.H > 2.6) (function(){ var z = Math.min(0.32, (st.H - 2.2) / st.H * 0.45), l = slope(1, 1 - z), r = slope(-1, 1 - z), w = r[0] - l[0]; o.push('<path class="ecv-snowcap" d="M' + r1(l[0]) + ' ' + r1(l[1]) + 'Q' + r1(px - w * 0.12) + ' ' + r1(py + 5) + ' ' + r1(px) + ' ' + r1(py) + 'Q' + r1(px + w * 0.12) + ' ' + r1(py + 5) + ' ' + r1(r[0]) + ' ' + r1(r[1]) + 'l' + r1(-w * 0.14) + ' ' + r1(-mh * 0.05) + 'l' + r1(-w * 0.13) + ' ' + r1(mh * 0.09) + 'l' + r1(-w * 0.2) + ' ' + r1(-mh * 0.08) + 'l' + r1(-w * 0.18) + ' ' + r1(mh * 0.08) + 'l' + r1(-w * 0.17) + ' ' + r1(-mh * 0.07) + 'Z"/>'); })();
+      // the two sides at the foot: green and wet by the sea, sand and cactus in the rain shadow
+      var tx2 = lx + (W - 46 - lx) * 0.45, dry = cloud && S.rhLee < 45, cg = G.phone ? 0.75 : 1.15;
+      o.push(A.grass(wx, wx + (px - wx) * 0.9, y0 + 3, 9, G.phone ? 26 : 60, 3, cloud ? null : ['#8E9A62', '#A8AE74']));
+      [[-34, 1.2, 1], [6, 0.8, 2], [40, 1.35, 4]].forEach(function(q){ var x = Math.min(tx2 + q[0] * cg, W - 60);
+        if(dry) o.push('<g transform="translate(' + r1(x) + ' ' + r1(y0 + 4 + q[2]) + ') scale(' + (cg * q[1]).toFixed(2) + ')"><ellipse rx="13" ry="2.4" fill="#000" opacity=".15"/><path fill="none" stroke="#3F7A45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M0 -1V-32M0 -12H-10V-22M0 -17H10V-27"/><path fill="none" stroke="#6FAE62" stroke-width="1.6" stroke-linecap="round" d="M-1.5 -3V-32M-11 -14V-22M9 -19V-27"/></g>');
+        else o.push(A.tree(x, y0 + 4, 34 * cg * q[1], 'oak', cloud ? 0.8 : 0.45, q[2])); });
       // the cloud base, the cloud and its rain on the windward side
       if(cloud){
         var cx0 = profX(Math.min(lcl, st.H), 1), cw = Math.max(40, px - cx0);
         o.push('<line class="ecv-cbase" x1="' + r1(wx - 4) + '" x2="' + r1(px + 10) + '" y1="' + r1(cb) + '" y2="' + r1(cb) + '"/>');
         var th = Math.max(16, (st.H - lcl) * k);
         // each cloud's flat bottom sits on the cloud base line (review S9)
-        for(var c = 0; c < 3; c++){ var csc = clamp(th / 26, 0.55, 1.3); o.push(cloudP(cx0 + cw * (0.2 + c * 0.3), cb - 10 * csc - (c % 2) * 3, csc, 'ecv-cloud is-rain')); }
-        o.push(rainP(cx0 - 10, px - 8, cb + 8, y0 - 6, Math.max(3, Math.round(cw / 18))));
+        var csc = clamp(th / 26, 0.6, 1.5);
+        o.push(rainP(cx0 - 10, px - 8, cb + 4, y0 - 4, Math.max(4, Math.round(cw / 13))));
+        for(var c = 0; c < 3; c++) o.push(cloudP(cx0 + cw * (0.2 + c * 0.3), cb - 10 * csc, csc * (c === 1 ? 1.12 : 1), 'ecv-cloud is-rain'));
       }
       // the labels along the way (they wait for the parcel to get there)
       var lt = [];
@@ -766,9 +798,12 @@
       if(st.px >= 0.5 || here >= 2) lt.push(pill(px - 30, py - 2, f0(Ttop) + ' °C at the top', 'ecv-t is-top', f.small, 'end'));
       if(here === 3 && P[0] >= lx - 4) lt.push(pill(Math.min(W - 70, lx + 20), y0 - 58, f0(Tlee) + ' °C, ' + (S.rhLee < 45 ? 'dry' : 'damp'), 'ecv-t is-lee', f.small, 'middle'));
       lt.forEach(function(x){ o.push(x.svg); });
+      // the wind over the range: up the wet side, down the dry side
+      var wl = function(up2){ var d = 'M' + r1(G.seaX * 0.1) + ' ' + r1(y0 - 30 - up2) + 'L' + r1(wx) + ' ' + r1(y0 - 30 - up2); [0.2, 0.4, 0.6, 0.8, 0.95].forEach(function(t){ var a1 = slope(1, t); d += 'L' + r1(a1[0] - 10) + ' ' + r1(a1[1] - 26 - up2); }); d += 'L' + r1(px) + ' ' + r1(py - 30 - up2); [0.95, 0.8, 0.6, 0.4, 0.2].forEach(function(t){ var a1 = slope(-1, t); d += 'L' + r1(a1[0] + 10) + ' ' + r1(a1[1] - 26 - up2); }); return d + 'L' + r1(W - 56) + ' ' + r1(y0 - 30 - up2); };
+      [0, 18].forEach(function(u, j){ o.push(stream(wl(u), 'ecv-gale', j ? 2 : 2.6, [26, 0, 74], j ? 2.6 : 2, 'rgba(255,255,255,.85)')); });
       // the air parcel: a bubble with its thermometer reading
       var bx = P[0], by = y0 - h * k - 16;
-      o.push('<g class="ecv-parcel' + (here === 1 && h > lcl && cloud ? ' is-wet' : '') + '"><circle cx="' + r1(bx) + '" cy="' + r1(by) + '" r="13"/>' + T_(bx, by + 4, f0(Tnow) + '°', 'ecv-pt', 'middle', 11.5) + '</g>');
+      o.push('<g class="ecv-parcel' + (here === 1 && h > lcl && cloud ? ' is-wet' : '') + '"><circle cx="' + r1(bx) + '" cy="' + r1(by) + '" r="18" class="ecv-halo"/><circle cx="' + r1(bx) + '" cy="' + r1(by) + '" r="14"/><path d="M' + r1(bx - 9) + ' ' + r1(by - 5) + 'Q' + r1(bx - 6) + ' ' + r1(by - 11) + ' ' + r1(bx) + ' ' + r1(by - 11) + '" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' + T_(bx, by + 4, f0(Tnow) + '°', 'ecv-pt', 'middle', 11.5) + '</g>');
       gDyn.innerHTML = o.join('');
       cPeak.place([px, y0 - 0.5 * k, px, y0 - 5 * k]);
       cRh.place([G.seaX * 0.18, y0 + 42, G.seaX * 0.9, y0 + 42]);
@@ -788,9 +823,11 @@
       o.push('<rect x="0" y="' + r1(sea) + '" width="' + W + '" height="' + r1(H - sea) + '" fill="url(#ecv-cold)"/>');
       o.push('<rect class="ecv-floor" x="0" y="' + r1(G.bot) + '" width="' + W + '" height="' + r1(H - G.bot) + '"/>');
       // Australia and Indonesia at the left, South America (Peru, the Andes) at the right
-      o.push('<path class="ecv-land" d="M0 ' + r1(sea - 18) + ' L' + r1(G.wl) + ' ' + r1(sea - 10) + ' L' + r1(G.wl + 10) + ' ' + r1(H) + ' L0 ' + r1(H) + 'Z"/>');
-      o.push('<path class="ecv-land" d="M' + W + ' ' + r1(sea - 60) + ' L' + r1(G.el + 22) + ' ' + r1(sea - 70) + ' L' + r1(G.el + 6) + ' ' + r1(sea - 14) + ' L' + r1(G.el - 4) + ' ' + r1(sea) + ' L' + r1(G.el - 14) + ' ' + r1(H) + ' L' + W + ' ' + r1(H) + 'Z"/>');
-      o.push('<path class="ecv-snowcap" d="M' + r1(G.el + 14) + ' ' + r1(sea - 64) + ' L' + r1(G.el + 22) + ' ' + r1(sea - 70) + ' L' + r1(G.el + 30) + ' ' + r1(sea - 66) + 'Z"/>');
+      var lnd = function(d, id){ return '<path fill="url(#' + id + ')" d="' + d + '"/>'; };
+      o.push('<defs>' + A.grad('ecv-ld', [[0, '#6FA052'], [0.13, '#8E8455'], [0.4, '#7B6A48'], [1, '#4B4334']]) + A.grad('ecv-an', [[0, '#A89A84'], [0.18, '#8C7758'], [0.5, '#6F5D43'], [1, '#463D31']]) + '</defs>');
+      o.push(lnd('M0 ' + r1(sea - 20) + 'Q' + r1(G.wl * 0.6) + ' ' + r1(sea - 20) + ' ' + r1(G.wl) + ' ' + r1(sea - 4) + 'Q' + r1(G.wl + 12) + ' ' + r1(sea + 40) + ' ' + r1(G.wl + 10) + ' ' + r1(H) + 'L0 ' + r1(H) + 'Z', 'ecv-ld'));
+      o.push(lnd('M' + W + ' ' + r1(sea - 58) + 'L' + r1(G.el + (W - G.el) * 0.78) + ' ' + r1(sea - 52) + 'L' + r1(G.el + (W - G.el) * 0.5) + ' ' + r1(sea - 74) + 'L' + r1(G.el + (W - G.el) * 0.34) + ' ' + r1(sea - 44) + 'L' + r1(G.el + 6) + ' ' + r1(sea - 12) + 'L' + r1(G.el - 4) + ' ' + r1(sea) + 'L' + r1(G.el - 14) + ' ' + r1(H) + 'L' + W + ' ' + r1(H) + 'Z', 'ecv-an'));
+      (function(){ var m = G.el + (W - G.el) * 0.5; o.push('<path fill="#fff" d="M' + r1(m) + ' ' + r1(sea - 74) + 'l' + r1((W - G.el) * 0.12) + ' 9.5l-4 -1.5l-4 5l-4.5 -4l-4 4.5Z"/>'); })();
       o.push(T_(6, sea - 26, G.phone ? 'Australia' : 'Australia, Indonesia', 'ecv-landl', 'start', G.f.small), T_(W - 6, sea - 78, 'Peru', 'ecv-landl', 'end', G.f.small));
       return o.join('');
     }
@@ -801,22 +838,28 @@
       var warmEnd = wl + (el - wl) * clamp(0.55 + 0.18 * e.a, 0.2, 1);
       o.push('<defs><linearGradient id="ecv-warm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="ecv-w0"/><stop offset="' + clamp((warmEnd - wl) / (el - wl), 0.15, 1).toFixed(3) + '" class="ecv-w1"/><stop offset="1" class="ecv-w2"/></linearGradient></defs>');
       o.push('<path class="ecv-warm" d="M' + r1(wl) + ' ' + r1(sea) + ' L' + r1(el) + ' ' + r1(sea) + ' L' + r1(el) + ' ' + r1(dE) + ' Q' + r1((wl + el) / 2) + ' ' + r1(mid) + ' ' + r1(wl) + ' ' + r1(dW) + 'Z" fill="url(#ecv-warm)"/>');
+      // the sea's surface, swelling
+      o.push('<g clip-path="url(#ecv-sc)">' + A.wave(wl, el, sea + 1, 3, 46, sea + 9, 'fill="#fff" opacity=".35"', { d: 5, back: 1 }) + '</g><defs><clipPath id="ecv-sc"><rect x="' + r1(wl - 4) + '" y="' + r1(sea - 8) + '" width="' + r1(el - wl + 6) + '" height="24"/></clipPath></defs>');
+      // the warm water creeps the way the trade winds push it (or back east when they fail)
+      var push = e.a > 1 ? 1 : -1, wd0 = clamp((dW - sea) / 4, 10, 26);
+      for(var ws = 1; ws <= 2; ws++){ var yy = sea + 24 + ws * wd0 * 0.8; o.push(stream('M' + r1(push < 0 ? wl + (el - wl) * (0.62 + 0.12 / ws) : wl + (el - wl) * 0.2) + ' ' + r1(yy) + 'H' + r1(push < 0 ? wl + (el - wl) * 0.1 : wl + (el - wl) * (0.6 + 0.12 / ws)), 'ecv-cur', 3, [22, 0, 62], 2.6, 'rgba(255,255,255,.55)')); }
       o.push('<path class="ecv-thermo" d="M' + r1(wl) + ' ' + r1(dW) + ' Q' + r1((wl + el) / 2) + ' ' + r1(mid) + ' ' + r1(el) + ' ' + r1(dE) + '"/>');
       o.push(T_((wl + el) * 0.45, mid + 18, 'thermocline', 'ecv-thl', 'middle', f.small), T_((wl + el) * 0.5, G.bot - 12, 'cold, deep water', 'ecv-coldl', 'middle', f.small));
       o.push(T_(wl + 10, sea + 20, 'warm water', 'ecv-warml', 'start', f.small));
       // upwelling of cold water off Peru, and the fish that feed on it
       var up = clamp(e.upwell, 0, 1.9), nUp = Math.round(up * 2.2);
-      for(var u = 0; u < nUp; u++){ var ux = el - 18 - u * 16; o.push(arr(ux, dE + 34, ux, sea + 8, 'ecv-up', 8)); }
+      for(var u = 0; u < nUp; u++){ var ux = el - 18 - u * 16; o.push(stream('M' + r1(ux) + ' ' + r1(G.bot - 20) + 'V' + r1(sea + 14), 'ecv-upf', 4, [12, 0, 28], 1.5, '#8FE0F5') + arr(ux, sea + 26, ux, sea + 8, 'ecv-up', 11)); }
       var nFish = Math.round(clamp(up, 0, 1.6) * 4);
-      for(var fi = 0; fi < nFish; fi++){ var fx = el - 30 - (fi % 3) * 24, fy = sea + 18 + Math.floor(fi / 3) * 14 + (fi % 2) * 5; o.push('<path class="ecv-fish" d="M' + r1(fx) + ' ' + r1(fy) + ' q6 -5 12 0 q-6 5 -12 0z M' + r1(fx + 12) + ' ' + r1(fy) + ' l5 -4 v8z"/>'); }
-      o.push('<path class="ecv-boat" d="M' + r1(el - 70) + ' ' + r1(sea - 2) + ' h28 l-5 7 h-18z M' + r1(el - 57) + ' ' + r1(sea - 2) + ' v-16 l10 12z"/>');
+      for(var fi = 0; fi < nFish; fi++){ var fx = el - 30 - (fi % 3) * 24, fy = sea + 18 + Math.floor(fi / 3) * 14 + (fi % 2) * 5; o.push('<g transform="translate(' + r1(fx) + ' ' + r1(fy) + ')"><g class="fx-swim" style="--fx-l:-' + (fi * 0.7).toFixed(1) + 's">' + A.fish('silver', G.phone ? 17 : 24) + '</g></g>'); }
+      o.push('<g transform="translate(' + r1(el - (G.phone ? 58 : 84)) + ' ' + r1(sea + 2) + ') scale(' + (G.phone ? 0.8 : 1.15) + ')"><g class="fx-bob" style="--fx-x:3px;--fx-d:3.4s"><path stroke="#5B4632" stroke-width="1.6" fill="none" d="M4 -8V-30M4 -28L-16 -10"/><rect x="7" y="-19" width="13" height="11" rx="1.5" fill="#fff"/><rect x="10" y="-16.5" width="7" height="4.5" fill="#6FB2D8"/><path fill="#D9482B" d="M-20 -9H28L22 3H-13Z"/><path fill="#fff" d="M-20 -9H28L27 -6.5H-18Z"/></g></g>');
       // the rising air and its rain clouds over the warmest water; the trade winds at the surface blowing west
       var rx = wl + (el - wl) * e.rainX, ch = (sea - 30) * 0.5;
-      o.push(cloudP(rx - 18, ch, G.phone ? 0.8 : 1.15, 'ecv-cloud is-rain') + cloudP(rx + 22, ch + 8, G.phone ? 0.6 : 0.9, 'ecv-cloud is-rain') + rainP(rx - 36, rx + 40, ch + 14, sea - 4, 6));
+      [-1, 0, 1].forEach(function(j){ o.push(stream('M' + r1(rx + j * 14) + ' ' + r1(sea - 6) + 'V' + r1(ch + 12), 'ecv-rise', 5, [14, 0, 34], 1.9, 'rgba(255,255,255,.6)')); });
+      o.push(rainP(rx - 44, rx + 50, ch + 6, sea - 2, 9) + cloudP(rx - 26, ch, G.phone ? 0.85 : 1.35, 'ecv-cloud is-rain') + cloudP(rx + 24, ch + 2, G.phone ? 0.7 : 1.15, 'ecv-cloud is-rain') + cloudP(rx, ch - (G.phone ? 12 : 22), G.phone ? 0.75 : 1.2, 'ecv-cloud is-rain'));
       o.push(arr(rx + 50, ch - 6, Math.min(el - 20, rx + 50 + (el - rx) * 0.5), ch - 6, 'ecv-walker', 8));
       // the trade wind arrow: its tail is the knob, its head fixed in the west
       var ty = sea - 26, hx0 = wl + (el - wl) * 0.18, tx = G.ttx(st.a);
-      if(tx - hx0 > 14) o.push(arr(tx, ty, hx0, ty, 'ecv-trade', 14));
+      if(tx - hx0 > 14){ [-13, 12].forEach(function(dy, j){ if(tx - hx0 > 60) o.push(stream('M' + r1(tx - 20) + ' ' + r1(ty + dy) + 'H' + r1(hx0 + 14), 'ecv-tw', 2.2, [20, 0, 58], (1 + clamp((e.a + 2.5) / 5, 0, 1) * 1.6).toFixed(2), 'rgba(255,255,255,.95)')); }); o.push(arr(tx, ty, hx0, ty, 'ecv-trade', 16)); }
       // the three states as named ticks on the track
       [[-1.5, 'La Niña'], [0, 'Neutral'], [1.5, 'El Niño']].forEach(function(s){ var x = G.ttx(s[0]); o.push('<line class="ecv-ttick" x1="' + r1(x) + '" x2="' + r1(x) + '" y1="' + r1(ty + 9) + '" y2="' + r1(ty + 15) + '"/>'); });
       // the Niño 3.4 reading

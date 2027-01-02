@@ -1,0 +1,251 @@
+{
+ "id": "frq-two-charges-field-map",
+ "type": "problem",
+ "points": 8,
+ "title": "A field with one quiet spot",
+ "units": [
+  "electric-charge-field"
+ ],
+ "topics": [
+  "electric-field",
+  "coulombs-law",
+  "electric-flux-gauss"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two fixed beads",
+  "invented": true,
+  "text": "Two small charged beads are fixed on the <i>x</i> axis, far from everything else. Right is positive. Use <i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C² and ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²).",
+  "table": {
+   "caption": "The beads (invented data for practice)",
+   "cols": [
+    "Bead",
+    "Charge (nC)",
+    "Position (m)"
+   ],
+   "rows": [
+    [
+     "1",
+     "+8.0",
+     "0"
+    ],
+    [
+     "2",
+     "−2.0",
+     "0.30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the size and direction of the field halfway between the beads.",
+   "rubric": [
+    {
+     "point": "Both fields point right, so they are added",
+     "accept": [
+      "away from +, toward −, same direction"
+     ]
+    },
+    {
+     "point": "4.0 × 10<sup>3</sup> N/C to the right",
+     "accept": [
+      "3996 N/C, right"
+     ]
+    }
+   ],
+   "sample": "Each bead is 0.15 m away. Bead 1 gives $\\frac{(8.99 \\times 10^9)(8.0 \\times 10^{-9})}{(0.15)^2} = 3196$ N/C, away from it, to the right. Bead 2 gives $\\frac{(8.99 \\times 10^9)(2.0 \\times 10^{-9})}{(0.15)^2} = 799$ N/C, toward it, also to the right. The total is $4.0 \\times 10^3$ N/C to the right.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "field",
+        "args": [
+         8e-09,
+         0.15
+        ]
+       },
+       {
+        "fn": "field",
+        "args": [
+         2e-09,
+         0.15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "N/C",
+     "units": [
+      "V/m"
+     ],
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "field",
+          "args": [
+           8e-09,
+           0.15
+          ]
+         },
+         {
+          "fn": "field",
+          "args": [
+           2e-09,
+           0.15
+          ]
+         }
+        ]
+       },
+       "why": "Between unlike charges the two fields point the same way, so add them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "An electron is placed at that midpoint. Find the size and direction of the force on it.",
+   "rubric": [
+    {
+     "point": "<i>F</i> = <i>eE</i> = 6.4 × 10<sup>−16</sup> N",
+     "accept": [
+      "e times the field from part a"
+     ]
+    },
+    {
+     "point": "To the left, against the field",
+     "accept": [
+      "toward the positive bead"
+     ]
+    }
+   ],
+   "sample": "$F = eE = (1.60 \\times 10^{-19}\\ \\text{C})(3996\\ \\text{N/C}) = 6.4 \\times 10^{-16}$ N. The electron is negative, so the force is to the left, against the field."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "At one point on the axis, not far from the beads, the field is zero. Explain on which side it lies, and find its position.",
+   "rubric": [
+    {
+     "point": "To the right of bead 2: there the fields are opposite, and the smaller charge is nearer",
+     "accept": [
+      "beyond the smaller charge"
+     ]
+    },
+    {
+     "point": "<i>x</i> = 0.60 m",
+     "accept": [
+      "0.30 m to the right of bead 2"
+     ]
+    }
+   ],
+   "sample": "The fields must be opposite, which rules out the space between the beads. They must also be equal, so the point is nearer the smaller charge: to the right of bead 2. With <i>d</i> measured from bead 2, $\\frac{8.0}{(0.30 + d)^2} = \\frac{2.0}{d^2}$, so $0.30 + d = 2d$ and $d = 0.30$ m. The position is $x = 0.60$ m.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       0.3,
+       {
+        "fn": "div",
+        "args": [
+         0.3,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "sqrt",
+            "args": [
+             4
+            ]
+           },
+           1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "m",
+     "mistakes": [
+      {
+       "value": 0.2,
+       "why": "That point is between the beads, where the fields add."
+      },
+      {
+       "value": 0.4,
+       "why": "Take the square root of the ratio of the charges: √4 = 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A large closed surface surrounds both beads. Find the total flux out of it. Does your answer mean that the field has one value all over the surface? Explain.",
+   "rubric": [
+    {
+     "point": "Net charge +6.0 nC gives 680 N·m²/C",
+     "accept": [
+      "678 N·m²/C"
+     ]
+    },
+    {
+     "point": "No: the law gives the total only, and the field differs from point to point because the charges are not arranged evenly",
+     "accept": [
+      "total flux does not give the field at a point"
+     ]
+    }
+   ],
+   "sample": "$\\Phi = \\frac{8.0\\ \\text{nC} - 2.0\\ \\text{nC}}{\\varepsilon_0} = \\frac{6.0 \\times 10^{-9}}{8.85 \\times 10^{-12}} = 680$ N·m²/C. No. Gauss’s law gives the total flux. The field changes from point to point on the surface, because the two charges have no symmetry around it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6e-09,
+       8.85e-12
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "askUnit": false,
+     "unit": "N·m²/C",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1e-08,
+         8.85e-12
+        ]
+       },
+       "why": "Add the charges with their signs: 8.0 − 2.0."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

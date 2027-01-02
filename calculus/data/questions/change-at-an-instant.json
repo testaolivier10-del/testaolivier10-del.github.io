@@ -544,6 +544,32 @@
      "That is the average over the widest interval, the least accurate."
     ]
    }
+  },
+  {
+   "id": "calc-change-at-an-instant-17",
+   "type": "single",
+   "unit": "unit-1",
+   "topic": "change-at-an-instant",
+   "practice": "1.F",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A car's position is $s(t) = t^2 + 2t$ feet. Its average velocities on $[3, 3.1]$, $[3, 3.01]$ and $[3, 3.001]$ are 8.1, 8.01 and 8.001 ft/s. On $[2.9, 3]$ it is 7.9 ft/s. What do these show about the velocity at $t = 3$?",
+   "options": [
+    "It is 15 ft/s, the car's position at that instant",
+    "It cannot be found, since no time passes at an instant",
+    "It is 8.001 ft/s, from the smallest interval listed",
+    "It is 8 ft/s, the value both sides close in on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The average velocity on $[3, 3 + h]$ is $8 + h$. As $h$ shrinks toward 0 from either side, it approaches 8 ft/s.",
+    "options": [
+     "$s(3) = 15$ feet is a position, not a velocity.",
+     "No time passes, but the averages still close in on one value.",
+     "Each average still covers an interval. The instantaneous value is what they close in on, not the last entry.",
+     "Correct: the averages approach 8 from above and from below."
+    ]
+   }
   }
  ]
 }

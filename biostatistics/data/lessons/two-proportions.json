@@ -1,0 +1,71 @@
+{
+ "topic": "two-proportions",
+ "hook": "With headphones and music, 45% of children cry at a blood draw. Without, it is 60%. Fifteen points sound like a lot. With 120 children in a group, could luck do that?",
+ "prereq": [
+  {
+   "q": "What is the risk difference?",
+   "options": [
+    "One risk minus the other",
+    "One risk divided by the other",
+    "The odds in one group minus 1"
+   ],
+   "correct": 0,
+   "why": "It says how many more or fewer cases there are per 100 people.",
+   "review": "risk-ratio-difference"
+  },
+  {
+   "q": "Which proportion goes into the standard error of a one-proportion z-test?",
+   "options": [
+    "The null value",
+    "The sample proportion",
+    "The larger of the two"
+   ],
+   "correct": 0,
+   "why": "A test is worked out as if the null hypothesis were true.",
+   "review": "one-proportion-tests"
+  }
+ ],
+ "figure": {
+  "figure": "two-proportions-headphones",
+  "caption": "The interval for the difference just leaves out 0."
+ },
+ "chain": [
+  {
+   "cause": "Each sample proportion has its own uncertainty",
+   "effect": "the difference carries both, so variances add"
+  },
+  {
+   "cause": "If the null hypothesis is true, both groups share one proportion",
+   "effect": "pool all successes over all units to estimate it"
+  },
+  {
+   "cause": "The pooled value gives the standard error",
+   "effect": "count how many standard errors the gap is wide"
+  },
+  {
+   "cause": "To say how large the difference is",
+   "effect": "drop the null hypothesis and use each proportion on its own"
+  }
+ ],
+ "ideas": [
+  "Test: $z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}(1 - \\hat{p})\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}$ with the pooled $\\hat{p}$.",
+  "Interval: $\\hat{p}_1 - \\hat{p}_2 \\pm 1.96 \\sqrt{\\frac{\\hat{p}_1(1 - \\hat{p}_1)}{n_1} + \\frac{\\hat{p}_2(1 - \\hat{p}_2)}{n_2}}$ for 95%.",
+  "Check for enough successes and failures in both groups.",
+  "Report the difference in percentage points, with its interval."
+ ],
+ "misconception": {
+  "wrong": "If the confidence intervals of two groups overlap, the difference cannot be significant.",
+  "right": "Two overlapping intervals can still go with a clear difference. Make one interval, for the difference itself."
+ },
+ "check": [
+  "bst-two-proportions-1",
+  "bst-two-proportions-2",
+  "bst-two-proportions-3",
+  "bst-two-proportions-4",
+  "bst-two-proportions-5",
+  "bst-two-proportions-7",
+  "bst-two-proportions-9",
+  "bst-two-proportions-13"
+ ],
+ "summary": "To compare two independent proportions, test the difference with a z statistic that uses the pooled proportion. Estimate its size with an interval that does not pool. The normal curve needs enough successes and failures in each group."
+}

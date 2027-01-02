@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "energy-balance-s1": {
+   "kind": "quantitative",
+   "title": "A bear in late summer",
+   "text": "Researchers follow an invented brown bear at a salmon river for 30 days. One kilogram of bear fat tissue holds about 7,800 kcal.",
+   "invented": true,
+   "table": {
+    "caption": "Energy of a bear in September (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Per day"
+    ],
+    "rows": [
+     [
+      "Energy eaten",
+      "24,000 kcal"
+     ],
+     [
+      "Energy used",
+      "14,250 kcal"
+     ]
+    ]
+   }
+  },
+  "energy-balance-s2": {
+   "kind": "quantitative",
+   "title": "A shift in a hot kitchen",
+   "text": "A cook steps on a scale before and after a 10-hour shift. All numbers are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Two days on a scale (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Weight before the shift",
+      "74.6 kg"
+     ],
+     [
+      "Weight after the shift",
+      "73.4 kg"
+     ],
+     [
+      "Food and drink during the shift",
+      "1.9 kg"
+     ],
+     [
+      "Weight the next morning, after dinner and water",
+      "74.5 kg"
+     ]
+    ]
+   }
+  },
+  "energy-balance-s3": {
+   "kind": "quantitative",
+   "title": "Balance through a life",
+   "text": "Four invented people keep careful records for some months. The table shows the average for a day.",
+   "invented": true,
+   "table": {
+    "caption": "Energy in and out (invented data for practice)",
+    "cols": [
+     "Person",
+     "Energy in (kcal)",
+     "Energy out (kcal)",
+     "Situation"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "2,430",
+      "2,400",
+      "Healthy adult, weight steady"
+     ],
+     [
+      "Ben",
+      "2,250",
+      "2,160",
+      "Boy of 11, growing"
+     ],
+     [
+      "Cleo",
+      "2,600",
+      "2,330",
+      "Second half of a pregnancy"
+     ],
+     [
+      "Dov",
+      "2,150",
+      "2,150",
+      "Older adult, weight steady"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-energy-balance-1",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An adult has been in energy balance for a month. What is true?",
+   "options": [
+    "The adult ate the same meals each day",
+    "The adult ate nothing with fat",
+    "Energy in and energy out were about equal",
+    "The adult was in good health"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Single days hardly ever match. Weeks do.",
+    "options": [
+     "Meals can differ. What matters is the total over time.",
+     "Balance is about energy, whatever the source.",
+     "Right: so the body stores stayed about the same.",
+     "Balance says nothing about the quality of the diet or about health."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-2",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy balance of the bear on one day?",
+   "stimulus": "energy-balance-s1",
+   "why": {
+    "correct": "$24000 - 14250 = 9750$ kcal a day, a positive balance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24000,
+      14250
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        24000,
+        14250
+       ]
+      },
+      "why": "You added. Balance is energy in minus energy out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-3",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the whole surplus goes into fat tissue, how many kilograms does the bear gain in 30 days?",
+   "stimulus": "energy-balance-s1",
+   "why": {
+    "correct": "$9750 \\times 30 = 292500$ kcal, and $\\frac{292500}{7800} = 37.5$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9750,
+        30
+       ]
+      },
+      7800
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9750,
+        7800
+       ]
+      },
+      "why": "That is the gain in one day. Multiply by 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-4",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bear gained 31 kg and not 37.5 kg. Which explanation fits best?",
+   "stimulus": "energy-balance-s1",
+   "options": [
+    "Storing fat costs energy, and a heavier bear uses more",
+    "Some of the energy vanished inside the bear during the month",
+    "The bear ate 31 kg of salmon in the month",
+    "A bear burns fish fat and does not store it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Simple sums tend to promise too much change, for gain and for loss.",
+    "options": [
+     "Right: a fixed daily surplus shrinks as the body grows.",
+     "Energy does not vanish. It leaves as heat or work.",
+     "The weight of the food is not the gain in tissue.",
+     "Bears store fish fat very well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-5",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In winter the bear sleeps and eats nothing. What is its energy balance then, and what follows?",
+   "stimulus": "energy-balance-s1",
+   "options": [
+    "Zero, so its stores stay the same",
+    "Negative, so its fat store shrinks",
+    "Positive, since sleeping saves energy",
+    "Negative, so its fat store grows"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For the bear, both phases are healthy. A surplus or a deficit is not good or bad by itself.",
+    "options": [
+     "Its heart beats and its body stays warm. That uses energy.",
+     "Right: the summer surplus pays for the winter.",
+     "Saving is not eating. Nothing comes in.",
+     "A negative balance empties stores."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-6",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many kilograms did the cook's weight fall during the shift?",
+   "stimulus": "energy-balance-s2",
+   "why": {
+    "correct": "$74.6 - 73.4 = 1.2$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      74.6,
+      73.4
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        74.6,
+        74.5
+       ]
+      },
+      "why": "That compares two mornings. Use the weight right after the shift."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-7",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was most of the lost weight?",
+   "stimulus": "energy-balance-s2",
+   "options": [
+    "Fat",
+    "Muscle",
+    "Glycogen from the brain",
+    "Water lost as sweat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changes from one day to the next are mostly water, salt and the contents of the gut.",
+    "options": [
+     "It came back overnight. Fat does not return in one night.",
+     "Muscle does not come back in one night either.",
+     "The brain has almost none.",
+     "Right: it was back the next morning."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-8",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this say about judging energy balance with a scale?",
+   "stimulus": "energy-balance-s2",
+   "options": [
+    "One reading a day is enough to see a change in body fat",
+    "A scale is of no use, since it shows just water",
+    "Look at the trend over weeks, not at two readings",
+    "The scale should be read right after work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Slow changes in tissue hide under fast changes in water.",
+    "options": [
+     "A shift in water can hide or fake it.",
+     "Over many weeks it does show changes in tissue.",
+     "Right: the ups and downs of water even out over time.",
+     "That is when it misleads most."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-9",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy balance of Ben on an average day?",
+   "stimulus": "energy-balance-s3",
+   "why": {
+    "correct": "$2250 - 2160 = 90$ kcal a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2250,
+      2160
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2430,
+        2400
+       ]
+      },
+      "why": "That is the balance of Ana. Use the line for Ben."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-10",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ben and Cleo are in positive balance. Where does the extra energy go?",
+   "stimulus": "energy-balance-s3",
+   "options": [
+    "It leaves as extra heat",
+    "Into new tissue",
+    "Into the urine, as sugar",
+    "Into a larger store of glycogen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Growth needs a surplus.",
+    "options": [
+     "That would count as energy out.",
+     "Right: a growing child and a growing baby are built with it.",
+     "Healthy kidneys keep sugar in the blood.",
+     "Glycogen is small and soon full."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-11",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The records of Ana show 30 kcal a day of surplus, yet her weight is steady. What is the best reading?",
+   "stimulus": "energy-balance-s3",
+   "options": [
+    "Records are not that exact, so 30 kcal means nothing",
+    "Her body breaks the law of energy conservation",
+    "She will gain the same amount each year for life",
+    "Her surplus is stored as vitamins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You cannot read a small imbalance from a food diary. The body shows it over months.",
+    "options": [
+     "Right: both numbers can be off by 100 kcal and more.",
+     "No body does. The measurement is the weak point.",
+     "As weight changes, energy out changes too.",
+     "Vitamins do not store energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-12",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Finish the statement about balance.",
+   "why": {
+    "correct": "The words positive and negative are about arithmetic, not about good and bad."
+   },
+   "specific": {
+    "frame": "If more energy comes in than goes out, the balance is ___. Most of the surplus is stored as ___. If less comes in than goes out, the body draws on its ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Negative means that more goes out than comes in."
+      }
+     },
+     "b": {
+      "label": "Main store",
+      "options": [
+       "fat",
+       "vitamin C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin C gives no energy and is not an energy store."
+      }
+     },
+     "c": {
+      "label": "Source",
+      "options": [
+       "stores",
+       "bone minerals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Minerals give no energy."
+      }
+     }
+    },
+    "model": "If more energy comes in than goes out, the balance is positive. Most of the surplus is stored as fat. If less comes in than goes out, the body draws on its stores."
+   }
+  },
+  {
+   "id": "ntr-energy-balance-13",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A friend says: \"Body weight is just energy in and energy out, so weight is a matter of choice.\" Which reply is best?",
+   "options": [
+    "That is right, since the sum is a law of physics",
+    "That is wrong, since the sum does not hold for people",
+    "That is right, since hunger can be switched off",
+    "The sum is right, but it does not say why"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A bank statement shows that money left the account. It does not say why.",
+    "options": [
+     "The sum is right. The conclusion does not follow from it.",
+     "It holds for each living thing.",
+     "Hunger is run by the brain and by hormones, and cannot be switched off at will.",
+     "Right: genes, hunger, sleep, medicines, money and surroundings all act on both sides."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-14",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes raise energy out? Select all that apply.",
+   "options": [
+    "A fever",
+    "A longer night of sleep",
+    "More walking during the day",
+    "A meal that is left out"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Sort each change first: does it act on what comes in or on what goes out?",
+    "options": [
+     "Right: the reactions in the body run faster.",
+     "Not right: the body uses less per hour asleep than awake and moving.",
+     "Right: muscles use more.",
+     "Not right: that changes energy in, and lowers the cost of digestion a little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-15",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about energy balance are right? Select all that apply.",
+   "options": [
+    "It has to be reached at each meal",
+    "Energy in can change energy out",
+    "Water adds to energy in",
+    "It shows whether a diet has enough iron"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The two sides of the balance pull on each other.",
+    "options": [
+     "Not right: stores bridge the hours and days.",
+     "Right: eating more or less for a while also changes how much the body uses.",
+     "Not right: water has 0 kcal, though it adds to weight.",
+     "Not right: energy and nutrients are two questions."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-16",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a long illness, an invented adult has lost muscle and is eating well again. Their energy in is above their energy out for some weeks. How should this be read?",
+   "options": [
+    "As a warning sign, since a surplus is harmful",
+    "As part of healing, since lost tissue is rebuilt",
+    "As a sign that the energy is not absorbed",
+    "As proof that the illness is still going on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same arithmetic can mean growth, healing or storing for later.",
+    "options": [
+     "A surplus is what rebuilding needs.",
+     "Right: new muscle and refilled stores need energy and protein.",
+     "Energy that is not absorbed would not count as energy in.",
+     "Illness usually raises energy out and lowers appetite."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-balance-17",
+   "unit": "energy-weight",
+   "topic": "energy-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult eats 2,500 kcal on Monday, 2,100 on Tuesday and 2,300 on Wednesday, and uses 2,300 kcal on each day. What is the balance over the three days together?",
+   "why": {
+    "correct": "$2500 + 2100 + 2300 = 6900$, and $3 \\times 2300 = 6900$. The balance is 0 kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2500,
+        2100,
+        2300
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        2300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is Monday alone. Add up all three days."
+     }
+    ]
+   }
+  }
+ ]
+}

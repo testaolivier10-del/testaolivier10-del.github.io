@@ -1,0 +1,61 @@
+<p>Rectangles have a level top, trapezoids a slanted one. Both are straight, and graphs are not. The next step is a top that bends: a parabola. The rule that comes out needs hardly more arithmetic than the trapezoidal rule, and it is so good that many calculators are built on ideas like it. In English it carries the name of Thomas Simpson, an English mathematician of the 18th century. He was not the first to use it.</p>
+
+<h2>The area under three points</h2>
+<p>Through three points with different inputs there is always one <b>parabola through three points</b>. (If the points happen to be in line, it is a straight line.) Take two strips of width $h$. To keep the letters simple, put the middle at $x = 0$, so the inputs are $-h$, 0 and $h$. Call the heights $p$, $q$ and $r$.</p>
+<p>The parabola $y = Ax^2 + Bx + C$ has the area</p>
+<p>$$\int_{-h}^{h} (Ax^2 + Bx + C)\,dx = \frac{2Ah^3}{3} + 2Ch = \frac{h}{3}\left(2Ah^2 + 6C\right)$$</p>
+<p>The middle height gives $C = q$. The outer heights are $p = Ah^2 - Bh + C$ and $r = Ah^2 + Bh + C$. Add them: $p + r = 2Ah^2 + 2q$. So $2Ah^2 + 6C = p + r - 2q + 6q$, and the area is</p>
+<p>$$\frac{h}{3}(p + 4q + r)$$</p>
+<p>You never have to find the parabola. The three heights are enough.</p>
+<figure id="fig-parabola" data-fig="simpsons-rule-one-parabola"><figcaption>One pair of strips. The dashed parabola is a little above the curve on the left half and a little below it on the right half.</figcaption></figure>
+
+<h2>Many strips</h2>
+<p>For a better estimate cut $[a, b]$ into an even number $n$ of strips and take them in pairs. Where one parabola ends and the next one begins, the height is used twice. That makes the weights 1, 4, 2, 4, 2, …, 4, 1:</p>
+<p>$$S_n = \frac{h}{3}\big(f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \dots + 4f(x_{n-1}) + f(x_n)\big)$$</p>
+<p>This is <b>Simpson's rule</b>, and the factors are the <b>Simpson weights</b>. The first and the last height count once. The heights in the middle of a pair get the 4.</p>
+<figure id="fig-kart" data-fig="simpsons-rule-kart-lap"><figcaption>Seven readings, six strips, three parabolas. The numbers over the points are the weights.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: four strips.</b> Estimate $\int_0^2 \sqrt{4 + x^3}\,dx$ with $n = 4$. The chords gave 4.857, and the value to three decimals is 4.821.</p>
+<p><b>1. Width:</b> $h = 0.5$, so the factor is $\frac{0.5}{3} = \frac{1}{6}$.</p>
+<p><b>2. Heights:</b> 2, 2.0310, 2.2361, 2.7157 and 3.4641.</p>
+<p><b>3. Weights:</b> $2 + 4(2.0310 + 2.7157) + 2 \cdot 2.2361 + 3.4641 \approx 28.923$.</p>
+<p><b>4. Estimate:</b> $S_4 = \frac{28.923}{6} \approx 4.820$.</p>
+<p>The same five heights as before, but the error fell from 0.036 to less than 0.001.</p>
+</div>
+
+<h2>A mix of the two older rules</h2>
+<p>The trapezoidal rule and the midpoint rule miss on opposite sides, and the midpoint rule misses by about half as much. So count it twice and take the average of the three:</p>
+<p>$$S_{2n} = \frac{2M_n + T_n}{3}$$</p>
+<p>It is the very same rule. The ends of the $n$ strips and their middles together are the points of $2n$ narrower strips.</p>
+<table class="compare">
+<thead><tr><th>Rule</th><th>Top of the strip</th><th>Weights</th><th>Exact for</th></tr></thead>
+<tbody>
+<tr><th>midpoint</th><td>level line through the middle</td><td>1, 1, 1, …</td><td>lines</td></tr>
+<tr><th>trapezoidal</th><td>chord</td><td>½, 1, 1, …, 1, ½</td><td>lines</td></tr>
+<tr><th>Simpson's</th><td>parabola over two strips</td><td>1, 4, 2, …, 4, 1, all over 3</td><td>polynomials up to degree 3</td></tr>
+</tbody>
+</table>
+<p>The last entry is a surprise. The rule is made from parabolas, yet it is also exact for cubics. On a pair of strips a cubic runs above its parabola on one half and below it on the other, by the same amount.</p>
+
+<h2>Volumes from slices</h2>
+<p>A volume is the integral of the slice area. If you can measure a few slices, you can put the areas into the rule. With only three slices, at the bottom, in the middle and at the top of a body of height $H$, the strip width is $\frac{H}{2}$, and you get the <b>prismoidal formula</b></p>
+<p>$$V \approx \frac{H}{6}(A_{\text{bottom}} + 4A_{\text{middle}} + A_{\text{top}})$$</p>
+<p>Builders have used it for earthworks for a long time. For a cone, a ball and a pyramid it is exact, because their slice areas are quadratic functions of the height.</p>
+<div class="worked">
+<p><b>Worked problem: water behind a small dam.</b> A map gives the area of a pond at five levels, counted from the deepest point: 0 at 0 m, 1,200 m² at 5 m, 3,100 m² at 10 m, 4,600 m² at 15 m and 7,000 m² at 20 m. How much water does it hold when it is 20 m deep?</p>
+<p><b>1. Pairs:</b> four strips of 5 m, so the rule fits.</p>
+<p><b>2. Weights:</b> $0 + 4 \cdot 1200 + 2 \cdot 3100 + 4 \cdot 4600 + 7000 = 36{,}400$.</p>
+<p><b>3. Factor:</b> $\frac{5}{3} \cdot 36{,}400 \approx 60{,}700$ m³.</p>
+<p><b>4. Unit check:</b> meters times square meters gives cubic meters.</p>
+</div>
+
+<h2>When it is not the best choice</h2>
+<p>A parabola is smooth. If the graph has a corner, a jump or noisy readings, the bent top has no advantage, and chords are the more honest choice. The bracket from the last topic is lost as well: whether $S_n$ is too large or too small does not follow from the concavity.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>An odd number of strips.</b> Six readings make five strips, and one of them has no partner. Treat it with a trapezoid.</li>
+<li><b>Swapping 4 and 2.</b> The pattern begins 1, 4 and ends 4, 1.</li>
+<li><b>Half in place of a third.</b> The factor in front is $\frac{h}{3}$.</li>
+<li><b>Weights that do not add up.</b> As a check, the weights together make $3n$. For six strips: $1 + 4 + 2 + 4 + 2 + 4 + 1 = 18$.</li>
+</ul>

@@ -1,0 +1,54 @@
+<p>Stand on the pedal of a parked bicycle while the crank points straight up. You can put your whole weight on it and the wheel does not turn. Let the crank come level and a light push is enough. The force did not grow. Its position changed.</p>
+
+<h2>What turns an object</h2>
+<p>The turning effect of a force about an axis is its <b>torque</b>, $\tau$ (tau). Three things set it: the size of the force $F$, the distance $r$ from the axis to the point where the force acts, and the angle θ between the force and that line:</p>
+<p>$$\tau = rF\sin\theta$$</p>
+<p>The unit is the newton meter, N·m. Work has the same units but is a different thing, so a torque is never given in joules.</p>
+
+<h2>Two ways to see the sine</h2>
+<p><b>Split the force.</b> The part along the line to the axis, $F\cos\theta$, pulls on the axis and turns nothing. The part across it, $F\sin\theta$, does the turning.</p>
+<p><b>Or find the lever arm.</b> Draw the <b>line of action</b>, the line along which the force points, and extend it both ways. The shortest distance from the axis to that line is the <b>lever arm</b>, $r\sin\theta$. Torque is force times lever arm.</p>
+<figure id="fig-pedal" data-fig="torque-pedal"><figcaption>One push of 250 N. At the top its line passes through the axis. With the crank level, the lever arm is the whole crank.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Angle between crank and push</th><th>Lever arm of a 0.170 m crank</th><th>Torque of 250 N</th></tr></thead>
+<tbody>
+<tr><td>0°</td><td>0</td><td>0</td></tr>
+<tr><td>30°</td><td>0.085 m</td><td>21.3 N·m</td></tr>
+<tr><td>45°</td><td>0.120 m</td><td>30.1 N·m</td></tr>
+<tr><td>90°</td><td>0.170 m</td><td>42.5 N·m</td></tr>
+</tbody>
+</table>
+<p>Use whichever view fits the numbers you have. If you know the angle, split the force. If the drawing shows a distance across, use the lever arm.</p>
+
+<h2>Where weight acts</h2>
+<p>Gravity pulls on every part of an object. For torque, you may put the whole weight at one point: the center of mass. The weight points straight down, so its line of action is vertical and its lever arm is a <i>horizontal</i> distance. This one fact solves most problems with arms and legs.</p>
+<figure id="fig-shin" data-fig="torque-shin"><figcaption>The pad pushes at a right angle to the shin. The weight points straight down, so its lever arm is shorter than 0.20 m.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: holding an arm out.</b> An arm weighs 34 N, and its center of mass is 0.28 m from the shoulder. Find the torque of the weight about the shoulder with the arm level, and with the arm 50° above the horizontal.</p>
+<p><b>1. Level.</b> The weight is perpendicular to the arm: $\tau = (0.28\text{ m})(34\text{ N}) = 9.52\text{ N·m}$.</p>
+<p><b>2. Raised.</b> The lever arm is the horizontal distance, $(0.28\text{ m})\cos 50° = 0.180\text{ m}$. $\tau = (0.180\text{ m})(34\text{ N}) = 6.12\text{ N·m}$.</p>
+<p><b>3. Make sense of it.</b> The arm weighs the same, but holding it is easier when it is raised. Straight up, the torque would be zero.</p>
+</div>
+
+<h2>Adding torques</h2>
+<p>Pick one axis and use it for every force. Give counterclockwise torques a plus sign and clockwise ones a minus sign, or say that you do the opposite. The sum is the <b>net torque</b>. The two pulls on a wheel can have different lever arms, so add torques, never forces.</p>
+<div class="worked">
+<p><b>Worked problem: raising a bucket.</b> A bucket of water weighs 110 N. Its rope is wound on a drum of radius 0.080 m. A person pushes on the crank handle, 0.32 m from the axis, with 45 N at 70° to the crank. Does the bucket's torque or the person's win?</p>
+<p><b>1. Axis.</b> The center of the drum. Take the direction that raises the bucket as positive.</p>
+<p><b>2. Person.</b> $\tau_1 = +(0.32\text{ m})(45\text{ N})\sin 70° = +13.5\text{ N·m}$.</p>
+<p><b>3. Bucket.</b> The rope leaves the drum along its edge, so the angle is 90°: $\tau_2 = -(0.080\text{ m})(110\text{ N}) = -8.8\text{ N·m}$.</p>
+<p><b>4. Net.</b> $\tau_{net} = 13.5 - 8.8 = +4.7\text{ N·m}$. The person wins, with a force less than half as large as the weight.</p>
+</div>
+
+<h2>Force and torque are separate questions</h2>
+<p>Push on two opposite edges of a turntable, equally hard and in opposite directions. The net force is zero, so the turntable goes nowhere. The net torque is not zero, so it starts to turn. The reverse also happens: a pull on a skateboard straight through its center moves it without turning it. A full account of an object needs both sums.</p>
+<p>The size of a torque also depends on the axis you choose. The same force can have a large torque about one point and none about another. So always name the axis with the answer: "42.5 N·m about the pedal axle".</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the wrong angle.</b> θ is between the force and the line from the axis. Problems often give an angle from the horizontal.</li>
+<li><b>Writing $rF$ every time.</b> It holds just for a force at a right angle.</li>
+<li><b>Using the distance along a limb for a weight.</b> The lever arm of a weight is horizontal.</li>
+<li><b>Losing the signs</b> when torques act in opposite directions.</li>
+<li><b>Leaving r in centimeters.</b></li>
+</ul>

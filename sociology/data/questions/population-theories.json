@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "population-theories-s1": {
+   "kind": "quantitative",
+   "title": "The valley on paper",
+   "text": "A Malthusian table for an invented valley. Numbers double every 25 years. Each 25 years the harvest feeds 1,500 more.",
+   "invented": true,
+   "table": {
+    "caption": "People and food (invented data for practice)",
+    "cols": [
+     "Year",
+     "People",
+     "People the harvest can feed"
+    ],
+    "rows": [
+     [
+      "0",
+      "1,000",
+      "1,500"
+     ],
+     [
+      "25",
+      "2,000",
+      "3,000"
+     ],
+     [
+      "50",
+      "4,000",
+      "4,500"
+     ],
+     [
+      "75",
+      "8,000",
+      "6,000"
+     ]
+    ]
+   }
+  },
+  "population-theories-s2": {
+   "kind": "text",
+   "title": "Dear bread",
+   "text": "Bread has doubled in price in an invented city. Four people write to the paper. Read them and answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Mr. Pell: ‘Too many mouths. Nature will put it right, and it will not be gentle.’ Dr. Sato: ‘The planet has limits. Help couples who want fewer children, and use less.’ Ms. Oduya: ‘There is bread enough. It rots in the warehouse until the price goes up, while half my street has no wages.’ Ms. Lind: ‘Need has made farmers inventive before. Give them roads, seeds and credit.’"
+  },
+  "population-theories-s3": {
+   "kind": "quantitative",
+   "title": "Paying for babies",
+   "text": "In 2012 an invented country began to pay parents 9,000 dollars for each birth.",
+   "invented": true,
+   "table": {
+    "caption": "Before and after the payment (invented data for practice)",
+    "cols": [
+     "Measure",
+     "2011",
+     "2014",
+     "2020"
+    ],
+    "rows": [
+     [
+      "Total fertility rate",
+      "1.50",
+      "1.74",
+      "1.53"
+     ],
+     [
+      "Average age of mothers at first birth",
+      "29.0",
+      "28.4",
+      "30.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-population-theories-1",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Thomas Malthus claim in 1798?",
+   "options": [
+    "Food tends to outgrow population, so that prices fall",
+    "Population does not change over time",
+    "Poverty is caused by the owners of factories",
+    "Population tends to outgrow food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "He was a clergyman and wrote against thinkers who promised endless progress.",
+    "options": [
+     "This is the reverse, and close to what later happened.",
+     "He thought that it presses to grow at each chance.",
+     "This is nearer to Marx.",
+     "Right: numbers multiply, while harvests grow by steady steps."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-2",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If both go on in the same way, how many people will the harvest fail to feed in year 100?",
+   "stimulus": "population-theories-s1",
+   "why": {
+    "correct": "People: $8{,}000 \\times 2 = 16{,}000$. Food: $6{,}000 + 1{,}500 = 7{,}500$. Short by $8{,}500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      16000,
+      7500
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8000,
+        6000
+       ]
+      },
+      "why": "That is year 75. Take one more step."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16000,
+        12000
+       ]
+      },
+      "why": "You doubled the food. In this table it grows by 1,500 each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-3",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which period does the table show the shortage beginning?",
+   "stimulus": "population-theories-s1",
+   "options": [
+    "Between year 0 and year 25",
+    "Between year 50 and year 75",
+    "Between year 25 and year 50, when the number of people doubles from 2,000 to 4,000",
+    "After year 75"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A line may stay ahead of a doubling curve for a while. In the end the curve passes it.",
+    "options": [
+     "The harvest is ahead then, 3,000 against 2,000.",
+     "Right: 4,000 against 4,500 in year 50, then 8,000 against 6,000.",
+     "The harvest still feeds 4,500 in year 50.",
+     "The shortage is already there in year 75."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-4",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the figures in this table prove about real valleys?",
+   "stimulus": "population-theories-s1",
+   "options": [
+    "Nothing yet: both growth rates were assumed",
+    "That hunger comes to each valley within 75 years",
+    "That families in the valley should have fewer children than they had in year 0",
+    "That harvests grow by equal steps"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From 1961 on, world harvests of grain grew faster than the number of people. Malthus had not foreseen fertilizer, new seeds or falling birth rates.",
+    "options": [
+     "Right: the conclusion follows from what was put in.",
+     "The table was made up to show an argument.",
+     "A table of numbers cannot say what people should do.",
+     "This was assumed, and it is the weakest point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-5",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which writer argues as Karl Marx did against Malthus?",
+   "stimulus": "population-theories-s2",
+   "options": [
+    "Mr. Pell does",
+    "Dr. Sato does, by blaming limits",
+    "Ms. Lind does, by trusting farmers",
+    "Ms. Oduya does"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Marx called Malthus's law a slander on the human race. Hunger, he said, comes from how a society is run, and each system has its own law of population.",
+    "options": [
+     "He speaks of too many mouths, as Malthus did.",
+     "This is a neo-Malthusian view, with birth control and limits.",
+     "She trusts in invention, as Ester Boserup did.",
+     "Right: for her the trouble is who owns the bread and who has wages."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-6",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What sets Dr. Sato apart from Mr. Pell?",
+   "stimulus": "population-theories-s2",
+   "options": [
+    "Dr. Sato thinks that numbers do not matter",
+    "Dr. Sato expects new inventions to feed any number of people",
+    "A call for choice and less use, not for letting nature act",
+    "Dr. Sato blames the owners of warehouses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Malthus, a clergyman, was against birth control. He hoped for late marriage. Those who carry on his worry mostly favor clinics and schooling for girls.",
+    "options": [
+     "Limits and births are at the center of the letter.",
+     "This is Ms. Lind's hope.",
+     "Right: neo-Malthusians want to act before deaths rise.",
+     "That is Ms. Oduya."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-7",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact would support Ms. Lind most?",
+   "stimulus": "population-theories-s2",
+   "options": [
+    "Where harvests grew, villages grew later",
+    "Where villages grew, fields came to yield more",
+    "The price of bread rose in a year of drought",
+    "Farmers in the region say that they are open to new ideas and like to talk about them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Boserup published her book in 1965. Critics reply that invention can come too late, or can wear out the soil.",
+    "options": [
+     "Here food comes first, as Malthus would have it.",
+     "Right: this is the order that Boserup expected: numbers first, better methods second.",
+     "This tells us about weather.",
+     "Words are weaker evidence than yields."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-8",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What question should be asked before choosing between the four?",
+   "stimulus": "population-theories-s2",
+   "options": [
+    "Is there too little bread, or too little money to buy it?",
+    "Which of the four has the most children?",
+    "Do people in the city like bread, and would they rather eat rice if they had it?",
+    "How many letters does the paper print in a normal week?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Amartya Sen showed in 1981 that several great famines took place while there was food in the country. Many people had lost the means to buy it.",
+    "options": [
+     "Right: the first points to numbers and harvests, the second to wages and prices.",
+     "This concerns the writers, not the price of bread.",
+     "The doubled price shows that they still buy it.",
+     "It has no bearing on the cause."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-9",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the total fertility rate higher in 2014 than in 2011?",
+   "stimulus": "population-theories-s3",
+   "why": {
+    "correct": "$\\frac{1.74 - 1.50}{1.50} = 16\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      1.5,
+      1.74
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1.74,
+          1.5
+         ]
+        }
+       ]
+      },
+      "why": "0.24 children is not 24 percent. Divide by 1.50."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        1.5,
+        1.53
+       ]
+      },
+      "why": "That is the change to 2020."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-10",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two rows together suggest?",
+   "stimulus": "population-theories-s3",
+   "options": [
+    "The payment had no effect on anybody",
+    "Families became larger for good",
+    "Many parents moved a planned birth forward",
+    "Older women stopped having children, so that the average age of mothers fell to 28.4 and stayed at that level"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies of real payments find small lasting effects. Child care, homes and jobs that fit with children seem to count for more, and nothing has brought a country from 1.3 back to 2.1 so far.",
+    "options": [
+     "Something happened between 2011 and 2014.",
+     "The rate of 2020 is close to that of 2011.",
+     "Right: mothers were younger in 2014, and by 2020 the rate had nearly dropped back.",
+     "The average age rose to 30.1 by 2020."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-11",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In 2014 there were 40,000 births. About 35,000 of them would have taken place without the payment. How many dollars did each added birth cost the state?",
+   "stimulus": "population-theories-s3",
+   "why": {
+    "correct": "$40{,}000 \\times 9{,}000 = 360$ million dollars. Added births: $5{,}000$. $\\frac{360{,}000{,}000}{5{,}000} = 72{,}000$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40000,
+        9000
+       ]
+      },
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 100,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 9000,
+      "why": "The state pays for each birth, also for those that would have come anyway."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          35000,
+          9000
+         ]
+        },
+        5000
+       ]
+      },
+      "why": "The payment goes to all 40,000 births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-12",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these did Malthus call a preventive check?",
+   "options": [
+    "A couple waits to marry until they can afford a home",
+    "A fever kills many children in a hard winter",
+    "A war breaks out over grain, and thousands of soldiers do not return to their farms",
+    "A village finds new land beyond the hills"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Positive\" does not mean good here. It means that the check acts directly, by raising deaths.",
+    "options": [
+     "Right: this lowers births before misery strikes.",
+     "This raises deaths: a positive check.",
+     "War too raises deaths.",
+     "This raises the food and is not a check."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-13",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An owner says, \"If you don't like the wage, ten others are at the gate.\" How would Marx explain the ten?",
+   "options": [
+    "As a sign that workers have too many children",
+    "As people between two jobs who will soon be better off",
+    "As a positive check",
+    "As a reserve army of labor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For Marx people are never \"too many\" as such. They are too many for what owners can use at a profit.",
+    "options": [
+     "This is the answer of Malthus, which Marx fought.",
+     "An economist might say so. Marx saw a lasting feature of the system.",
+     "That means a rise in deaths.",
+     "Right: the system needs them there, for they hold wages down."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-14",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 1980 Paul Ehrlich bet Julian Simon that five metals would grow dearer as population rose. By 1990 all five were cheaper. What may we conclude?",
+   "options": [
+    "Growth in numbers has no costs",
+    "Ehrlich was right, as the world has grown by billions since then",
+    "For these metals and years, scarcity did not win",
+    "The five metals were no longer needed by anyone in 1990"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In many other ten-year periods Ehrlich would have won. Prices also leave out harm that no one pays for, such as emissions.",
+    "options": [
+     "Prices of metals say nothing about water, soil or species.",
+     "The bet was about prices, and he lost it.",
+     "Right: one bet is a test of ten years, not of the whole question.",
+     "They were in wide use."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-15",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa has five children on a small farm without pension or clinic. A visitor thinks, \"If she had fewer, she would not be poor.\" What does this miss?",
+   "options": [
+    "Rosa has not learned to count",
+    "The poverty may be a cause of the five",
+    "Poverty and family size have no connection",
+    "The visitor has children too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both directions can be at work. When child deaths fall, and schools and pensions come, families like Rosa's tend to become smaller by choice.",
+    "options": [
+     "This looks down on her and explains nothing.",
+     "Right: where children work and care for the old, many children make sense.",
+     "They are linked. The question is in which direction.",
+     "This does not touch the argument."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-16",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which policies are antinatalist? Select all that apply.",
+   "options": [
+    "Free birth control and radio plays about small families",
+    "A year of paid leave for new parents",
+    "A fine for each child after the first",
+    "A tax on people who stay single"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "China limited most couples to one child from 1980 to 2015, with fines and in many places with force. It has since turned to encouraging births. In 1994 a UN conference in Cairo put the choice of the couple first.",
+    "options": [
+     "Right: they aim at fewer births, by choice.",
+     "Not right: this makes it easier to have a child.",
+     "Right: it aims at fewer births, by pressure.",
+     "Not right: this one is meant to raise births."
+    ]
+   }
+  },
+  {
+   "id": "sgy-population-theories-17",
+   "unit": "population-environment",
+   "topic": "population-theories",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on who blames what for hunger.",
+   "why": {
+    "correct": "The three agree on one point: population and economy have to be studied together."
+   },
+   "specific": {
+    "frame": "Malthus blamed the growth of ___. Marx blamed the way in which ___ is organized. Boserup held that need leads to better ___.",
+    "slots": {
+     "a": {
+      "label": "Malthus",
+      "options": [
+       "population",
+       "industry"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He wrote as industry was beginning and did not blame it."
+      }
+     },
+     "b": {
+      "label": "Marx",
+      "options": [
+       "the economy",
+       "the family"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He looked at who owns land and factories."
+      }
+     },
+     "c": {
+      "label": "Boserup",
+      "options": [
+       "farming",
+       "weather"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People cannot improve the weather by needing it."
+      }
+     }
+    },
+    "model": "Malthus blamed the growth of population. Marx blamed the way in which the economy is organized. Boserup held that need leads to better farming."
+   }
+  }
+ ]
+}

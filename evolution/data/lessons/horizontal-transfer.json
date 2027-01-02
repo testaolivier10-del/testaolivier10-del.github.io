@@ -1,0 +1,71 @@
+{
+ "topic": "horizontal-transfer",
+ "hook": "Pea aphids come in red and green. The red pigment belongs to a group that animals cannot make. They have to eat it. But the aphids make it themselves. Their recipe was not in the genome of any other known animal. It was in a fungus.",
+ "prereq": [
+  {
+   "q": "A gene tree and the species tree do not match. Which explanation do you know already?",
+   "options": [
+    "incomplete lineage sorting",
+    "a molecular clock",
+    "stabilizing selection"
+   ],
+   "correct": 0,
+   "why": "Gene copies can sort differently from species.",
+   "review": "tree-support"
+  },
+  {
+   "q": "Two genes meet at a duplication when traced back. They are",
+   "options": [
+    "paralogs",
+    "orthologs",
+    "analogs"
+   ],
+   "correct": 0,
+   "why": "A split of species would make them orthologs.",
+   "review": "gene-duplication"
+  }
+ ],
+ "figure": {
+  "figure": "horizontal-transfer-tree",
+  "caption": "Follow the gray lines first, then the orange one. Which line of descent has the aphid's color gene followed?"
+ },
+ "chain": [
+  {
+   "cause": "DNA enters a cell from outside",
+   "effect": "by uptake, contact or a virus"
+  },
+  {
+   "cause": "It becomes part of the genome",
+   "effect": "in animals it must also reach eggs or sperm"
+  },
+  {
+   "cause": "If it helps, selection spreads it",
+   "effect": "a new ability arrives in a single step"
+  },
+  {
+   "cause": "The gene tree now disagrees with the species tree",
+   "effect": "that is how we find old transfers"
+  }
+ ],
+ "ideas": [
+  "Common in bacteria and archaea, rare in animals.",
+  "Evidence: the gene groups with distant species, close relatives lack it, and it sits among the host's own genes.",
+  "Rule out contamination, and count the losses that the other explanation needs.",
+  "Core genome: in all strains. Pangenome: in at least one."
+ ],
+ "misconception": {
+  "wrong": "Organisms take up foreign genes when they need a new ability.",
+  "right": "Uptake is blind. Most foreign DNA is useless or harmful and is lost. The few helpful pieces are the ones we find."
+ },
+ "check": [
+  "evo-horizontal-transfer-1",
+  "evo-horizontal-transfer-2",
+  "evo-horizontal-transfer-3",
+  "evo-horizontal-transfer-6",
+  "evo-horizontal-transfer-7",
+  "evo-horizontal-transfer-9",
+  "evo-horizontal-transfer-12",
+  "evo-horizontal-transfer-13"
+ ],
+ "summary": "Genes can cross between branches of the tree of life. In bacteria it happens often, so strains of one species can differ in thousands of genes, and resistance can jump between species. In animals it is rare, but some cases have had large effects. The proof lies in gene trees that do not fit, after contamination and repeated loss have been ruled out."
+}

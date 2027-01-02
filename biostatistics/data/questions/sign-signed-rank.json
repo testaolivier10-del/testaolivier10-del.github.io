@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "sign-signed-rank-s1": {
+   "kind": "quantitative",
+   "title": "Two salt blocks for sheep",
+   "text": "Ten sheep, kept apart, each have two salt blocks in the pen for a day: one plain and one with molasses. The table gives minutes of licking, molasses minus plain. The question is whether sheep prefer one of them.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes of licking, molasses minus plain (invented data for practice)",
+    "cols": [
+     "Sheep",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "rows": [
+     [
+      "Difference (min)",
+      "5",
+      "2",
+      "−1",
+      "9",
+      "4",
+      "14",
+      "−3",
+      "7",
+      "11",
+      "6"
+     ]
+    ]
+   }
+  },
+  "sign-signed-rank-s2": {
+   "kind": "quantitative",
+   "title": "Two creams for a rash",
+   "text": "Twenty-one people with a rash on both arms try a new cream on one arm and the usual cream on the other. Chance decides which arm gets which. After a week each person says which arm itches less.",
+   "invented": true,
+   "table": {
+    "caption": "Which arm itches less? (invented data for practice)",
+    "cols": [
+     "Answer",
+     "People"
+    ],
+    "rows": [
+     [
+      "New cream arm itches less",
+      "14"
+     ],
+     [
+      "Usual cream arm itches less",
+      "4"
+     ],
+     [
+      "No difference",
+      "3"
+     ]
+    ]
+   }
+  },
+  "sign-signed-rank-s3": {
+   "kind": "quantitative",
+   "title": "A stretching class",
+   "text": "Thirty office workers rate their neck pain from 0 to 100 before and after a stretching class. The differences have several outliers. Software reports a Wilcoxon signed-rank test with a normal approximation.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a signed-rank test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "n (no ties at 0)",
+      "30"
+     ],
+     [
+      "Smaller rank sum, W",
+      "110"
+     ],
+     [
+      "z",
+      "−2.52"
+     ],
+     [
+      "p, two-sided",
+      "0.012"
+     ],
+     [
+      "Median of the differences, before minus after",
+      "6 points"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-sign-signed-rank-1",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "For the signed-rank test, sort the differences by size without their signs. What is the rank of the difference −3?",
+   "stimulus": "sign-signed-rank-s1",
+   "why": {
+    "correct": "Sizes in order: 1, 2, 3, 4, 5, 6, 7, 9, 11 and 14. The size 3 comes third. The sign comes back later."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "−3 is the smallest number, but ranks use the size without the sign."
+     },
+     {
+      "value": 8,
+      "why": "Rank from the smallest size up, not from the largest down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-2",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the sum of the ranks of the <i>negative</i> differences.",
+   "stimulus": "sign-signed-rank-s1",
+   "why": {
+    "correct": "−1 has rank 1 and −3 has rank 3, so the sum is 4. The positive ranks add up to 55 − 4 = 51."
+   },
+   "numeric": {
+    "from": {
+     "fn": "signedRank",
+     "args": [
+      [
+       5,
+       2,
+       -1,
+       9,
+       4,
+       14,
+       -3,
+       7,
+       11,
+       6
+      ]
+     ],
+     "pick": "minus"
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is the sum for the positive differences."
+     },
+     {
+      "value": 2,
+      "why": "2 is the number of negative differences. Add their ranks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-3",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 10 differences, a two-sided test at α = 0.05 rejects if the smaller rank sum is 8 or less. What is the conclusion?",
+   "stimulus": "sign-signed-rank-s1",
+   "options": [
+    "Fail to reject, since 4 is below 8",
+    "Reject: the sheep lick the molasses block longer",
+    "Reject: each sheep licks the molasses block longer",
+    "Fail to reject, since 51 is above 8"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If there were no preference, the ranks would split about evenly, 27.5 and 27.5.",
+    "options": [
+     "For this test, small values are the extreme ones.",
+     "Right: the smaller sum is 4, and software gives p = 0.014.",
+     "Two of the ten licked the plain block longer.",
+     "The table is for the smaller of the two sums."
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-4",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now use the sign test: 8 of the 10 differences are positive. What is the two-sided p-value?",
+   "stimulus": "sign-signed-rank-s1",
+   "why": {
+    "correct": "With a fair coin, P(8 or more of 10) $= \\frac{45 + 10 + 1}{1024} = 0.0547$. Double it: 0.11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "signTest",
+     "args": [
+      8,
+      10
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "signTest",
+         "args": [
+          8,
+          10
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is one tail. The question is two-sided."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-5",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the sign test give a larger p-value here than the signed-rank test?",
+   "stimulus": "sign-signed-rank-s1",
+   "options": [
+    "It uses the mean, which the outliers disturb",
+    "It uses twice as many sheep as the signed-rank test",
+    "It ignores that both negative differences are tiny",
+    "It treats the two blocks as separate groups of sheep"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The more information a test uses, the more power it has, as long as its assumptions hold.",
+    "options": [
+     "The sign test uses no mean, and these data have no outlier.",
+     "Both use the same ten differences.",
+     "Right: it sees 8 against 2, and not how small the 2 are.",
+     "It is a test for pairs too."
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-6",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the sign test fit these data?",
+   "stimulus": "sign-signed-rank-s2",
+   "options": [
+    "Each person gives a direction, but no amount",
+    "The amounts of itching are strongly skewed",
+    "The two arms belong to different people",
+    "The number of people is above 20"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "All you have are signs: plus, minus or no difference.",
+    "options": [
+     "Right: there are no numbers to average or to rank.",
+     "No amounts were recorded.",
+     "Each person uses both creams, so the data are paired.",
+     "The sign test works for small numbers too."
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-7",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The usual sign test leaves out people with no difference. What is <i>n</i>?",
+   "stimulus": "sign-signed-rank-s2",
+   "why": {
+    "correct": "$14 + 4 = 18$. The three ties favor neither cream."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      14,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "The three people without a difference have no sign. Leave them out, and say so in the report."
+     },
+     {
+      "value": 14,
+      "why": "14 is the number of plus signs. n counts plus and minus signs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-8",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the two-sided p-value of the sign test?",
+   "stimulus": "sign-signed-rank-s2",
+   "why": {
+    "correct": "If the creams were equal, each sign would be a fair coin. P(14 or more of 18) $= 0.0154$, and twice that is 0.031."
+   },
+   "numeric": {
+    "from": {
+     "fn": "signTest",
+     "args": [
+      14,
+      18
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "signTest",
+         "args": [
+          14,
+          18
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Double the tail for a two-sided test."
+     },
+     {
+      "from": {
+       "fn": "signTest",
+       "args": [
+        14,
+        21
+       ]
+      },
+      "why": "Leave out the three ties: n is 18, not 21."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-9",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this result <i>not</i> tell you?",
+   "stimulus": "sign-signed-rank-s2",
+   "options": [
+    "Whether the new cream was favored more often",
+    "Whether chance alone is a good explanation",
+    "Whether the direction could be the reverse",
+    "How much less the arms with the new cream itched"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sign test speaks about how often, not about how much.",
+    "options": [
+     "It was: 14 against 4.",
+     "p = 0.031 says that it is a poor one.",
+     "The data point clearly toward the new cream.",
+     "Right: nobody measured an amount."
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-10",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the null hypothesis is true, each rank sum has an expected value of $\\frac{n(n + 1)}{4}$. What is that here?",
+   "stimulus": "sign-signed-rank-s3",
+   "why": {
+    "correct": "$\\frac{30 \\times 31}{4} = 232.5$. All ranks add up to 465, and each side would get half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        31
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 465,
+      "why": "465 is the sum of all ranks. Each side expects half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-11",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The standard deviation of W under the null hypothesis is $\\sqrt{\\frac{n(n + 1)(2n + 1)}{24}} = 48.6$. Write the setup for <i>z</i>. Then give its value.",
+   "stimulus": "sign-signed-rank-s3",
+   "why": {
+    "correct": "$z = \\frac{110 - 232.5}{48.6} = -2.52$, as in the output."
+   },
+   "setup": {
+    "answer": "(110 - 232.5) / 48.6",
+    "mistakes": [
+     {
+      "expr": "(110 - 465) / 48.6",
+      "why": "Compare W with its expected value, half of 465."
+     },
+     {
+      "expr": "(110 - 232.5) / 48.6^2",
+      "why": "48.6 is already the standard deviation. Do not square it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         110,
+         232.5
+        ]
+       },
+       48.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-12",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions fit this study? Select all that apply.",
+   "stimulus": "sign-signed-rank-s3",
+   "options": [
+    "Pain ratings tended to be lower after the class",
+    "The class caused the drop in pain",
+    "The result does not hang on a few extreme ratings",
+    "The mean difference is 6 points"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The test protects against outliers. It does not supply a missing control group.",
+    "options": [
+     "Right: p = 0.012, with a median drop of 6 points.",
+     "There was no control group. Pain also changes on its own.",
+     "Right: an outlier can get the highest rank, and no more than that.",
+     "6 is the median of the differences."
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-13",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four differences have the sizes 2, 4, 4 and 7. What rank does each of the two fours get?",
+   "why": {
+    "correct": "They would take ranks 2 and 3, so each gets the average, 2.5. The 7 gets rank 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two equal values may not get different treatment, and they do not both get the lower rank."
+     },
+     {
+      "value": 3,
+      "why": "Use the average of the ranks 2 and 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-14",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A pilot study has just 5 pairs, and all 5 differences are positive. What is the smallest two-sided p-value that a signed-rank or sign test can give?",
+   "why": {
+    "correct": "All plus has a chance of $\\left(\\frac{1}{2}\\right)^5 = 0.031$, and all minus is just as extreme: 0.0625. With 5 pairs these tests can never reach 0.05."
+   },
+   "numeric": {
+    "from": {
+     "fn": "signedRank",
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "pick": "p"
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      },
+      "why": "That is one tail. All minus signs would be just as extreme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-15",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these statements about the signed-rank test is right?",
+   "options": [
+    "It works without any assumptions about the data",
+    "It loses little power when the differences are normal",
+    "It tests whether two separate groups have the same spread",
+    "It uses the values of the differences, as the t-test does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nonparametric does not mean free of assumptions.",
+    "options": [
+     "It needs independent pairs, and the differences should be roughly symmetric around their median.",
+     "Right: about 5% more pairs make up for it. With heavy tails or outliers it often beats the t-test.",
+     "It is a test for pairs or for one sample, and it is about the center.",
+     "It uses their ranks and signs."
+    ]
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-16",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Twelve patients rate a treatment against their old one as \"much worse\", \"worse\", \"same\", \"better\" or \"much better\". Complete the plan.",
+   "why": {
+    "correct": "Count better against worse, leave out \"same\", and compare with a fair coin."
+   },
+   "specific": {
+    "frame": "The answers are ___. A paired t-test does not fit because ___. A ___ is the simplest choice.",
+    "slots": {
+     "a": {
+      "label": "Kind of data",
+      "options": [
+       "ordered categories",
+       "measurements with a unit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The steps between the answers have no size."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "the mean of such words has no clear meaning",
+       "the patients are not independent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Twelve different patients are independent."
+      }
+     },
+     "c": {
+      "label": "Test",
+      "options": [
+       "sign test",
+       "z-test for a mean"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That test needs numbers and a known σ."
+      }
+     }
+    },
+    "model": "The answers are ordered categories. A paired t-test does not fit because the mean of such words has no clear meaning. A sign test is the simplest choice."
+   }
+  },
+  {
+   "id": "bst-sign-signed-rank-17",
+   "unit": "assumptions-nonparametric",
+   "topic": "sign-signed-rank",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which paired studies is a sign or signed-rank test a better first choice than a paired t-test? Select all that apply.",
+   "options": [
+    "Weight of 60 cats before and after a diet, with differences close to normal",
+    "Blood sugar in two separate groups of 12 patients",
+    "Eleven differences in healing time, one of them ten times as large as the rest",
+    "Fifteen judges say which of two roses smells stronger"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether the differences are numbers, and then whether their mean and standard deviation describe them well.",
+    "options": [
+     "The t-test fits well here and has slightly more power.",
+     "These data are not paired. Another test is needed.",
+     "Right: ranks keep the outlier from ruling the result.",
+     "Right: there is a direction but no amount, so count the signs."
+    ]
+   }
+  }
+ ]
+}

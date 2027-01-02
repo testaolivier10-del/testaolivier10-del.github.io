@@ -1,0 +1,71 @@
+{
+ "topic": "em-energy-intensity",
+ "hook": "Hold your palm toward a campfire. Step back until you are twice as far away. The fire is the same, but your hand gets just a quarter of the warmth. A laser pointer has less power than a night light, yet it is still bright across a parking lot. One idea explains both: where does the energy go?",
+ "prereq": [
+  {
+   "q": "A pump delivers 600 J in 20 s. What is its power?",
+   "options": [
+    "30 W",
+    "12,000 W",
+    "620 W"
+   ],
+   "correct": 0,
+   "why": "Power is energy divided by time. Intensity is power divided by area.",
+   "review": "power-efficiency"
+  },
+  {
+   "q": "You stand twice as far from a small loudspeaker in the open. What happens to the intensity of the sound?",
+   "options": [
+    "It falls to a quarter",
+    "It falls to a half",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The same thing holds for light: the area of a sphere goes with <i>r</i><sup>2</sup>.",
+   "review": "sound-intensity-decibels"
+  }
+ ],
+ "figure": {
+  "figure": "em-energy-intensity-spreading",
+  "caption": "Count the squares. The light through the first one covers them all."
+ },
+ "chain": [
+  {
+   "cause": "A lamp sends out light in all directions",
+   "effect": "its power is spread over a sphere of area 4π<i>r</i><sup>2</sup>"
+  },
+  {
+   "cause": "You move twice as far away",
+   "effect": "the area is 4 times as large and the intensity a quarter"
+  },
+  {
+   "cause": "The light is held in a narrow beam",
+   "effect": "the intensity stays high far away"
+  },
+  {
+   "cause": "The light hits a surface",
+   "effect": "it delivers energy and also a tiny push"
+  }
+ ],
+ "ideas": [
+  "Intensity: $I = \\frac{P}{A}$ in W/m². Energy delivered: $IAt$.",
+  "Small source, all directions: $I = \\frac{P}{4\\pi r^2}$.",
+  "Fields: $I = \\frac{1}{2}c\\varepsilon_0E_0^2$. Twice the field, four times the intensity.",
+  "Radiation pressure: $\\frac{I}{c}$ if absorbed, $\\frac{2I}{c}$ if sent straight back."
+ ],
+ "misconception": {
+  "wrong": "Light from any source gets weaker with 1/<i>r</i><sup>2</sup>.",
+  "right": "That holds for a small source that shines in all directions. A laser beam hardly spreads, so it hardly weakens in empty space."
+ },
+ "check": [
+  "cph-em-energy-intensity-1",
+  "cph-em-energy-intensity-2",
+  "cph-em-energy-intensity-3",
+  "cph-em-energy-intensity-4",
+  "cph-em-energy-intensity-5",
+  "cph-em-energy-intensity-11",
+  "cph-em-energy-intensity-12",
+  "cph-em-energy-intensity-15"
+ ],
+ "summary": "Light carries energy, and its intensity is the power that lands on each square meter. From a small lamp it falls with the square of the distance. A beam that does not spread keeps its intensity. The intensity goes with the square of the electric field. Light also carries momentum, so it pushes on what it hits, but only very gently."
+}

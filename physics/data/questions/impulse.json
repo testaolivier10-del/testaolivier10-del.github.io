@@ -498,6 +498,35 @@
      "Right: equal FΔt means equal Δp, and v = p/m is larger for the smaller mass."
     ]
    }
+  },
+  {
+   "id": "phys-impulse-17",
+   "type": "numeric",
+   "unit": "unit-4",
+   "topic": "impulse",
+   "practice": "2.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.20 kg ball moving at 15 m/s hits a wall and bounces straight back at 10 m/s. Contact lasts 0.050 s. What is the size of the average force on the ball, in newtons?",
+   "numeric": {
+    "answer": 100,
+    "tol": 2,
+    "unit": "N",
+    "sigfigs": 2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Value: velocities in opposite directions have opposite signs, so the change is 25 m/s, not 5 m/s."
+     },
+     {
+      "value": 60,
+      "why": "Value: that is the force needed only to stop the ball. It also has to be sent back at 10 m/s."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The velocity changes by 10 − (−15) = 25 m/s. Impulse: 0.20 kg × 25 m/s = 5.0 kg·m/s. Force: 5.0/0.050 = 100 N."
+   }
   }
  ]
 }

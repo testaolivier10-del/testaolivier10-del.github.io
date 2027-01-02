@@ -1,0 +1,266 @@
+{
+ "id": "frq-tension-connected-rescue-hoist",
+ "type": "problem",
+ "points": 10,
+ "title": "Hoisting a stretcher",
+ "units": [
+  "newtons-laws"
+ ],
+ "topics": [
+  "tension-connected-objects",
+  "weight-normal-force",
+  "newtons-second-law",
+  "newtons-third-law"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The hoist",
+  "invented": true,
+  "text": "A rescue team pulls a stretcher straight up a cliff. A light rope runs from the stretcher over a light, free-turning pulley at the edge to a sled of stones on level ice, where friction is negligible. When the sled is let go, a winch pulls it away from the cliff edge with a horizontal force, and the stretcher rises. The stretcher with the patient has a mass of 95.0 kg, and the sled has a mass of 160 kg. The winch pulls with 1080 N.",
+  "table": {
+   "caption": "The hoist (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Stretcher with patient",
+     "95.0 kg"
+    ],
+    [
+     "Sled of stones",
+     "160 kg"
+    ],
+    [
+     "Pull of the winch on the sled",
+     "1080 N, horizontal"
+    ],
+    [
+     "Friction",
+     "negligible"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "List the forces on the sled and the forces on the stretcher, as you would draw them in two free-body diagrams.",
+   "rubric": [
+    {
+     "point": "Sled: winch away from the cliff, tension toward the cliff, weight down, normal force up.",
+     "accept": [
+      "all four forces with correct directions, and no others"
+     ]
+    },
+    {
+     "point": "Stretcher: tension up, weight down.",
+     "accept": [
+      "both forces and no others, such as no \"force of the winch on the stretcher\""
+     ]
+    }
+   ],
+   "sample": "On the sled act the pull of the winch (away from the cliff), the tension of the rope (toward the cliff), its weight (down) and the normal force of the ice (up). On the stretcher act the tension (up) and its weight (down). The winch does not touch the stretcher, so it does not appear there."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the acceleration of the stretcher.",
+   "rubric": [
+    {
+     "point": "Takes sled and stretcher as one group, or writes the second law for each with the same <i>T</i> and <i>a</i>.",
+     "accept": [
+      "1080 − T = 160a and T − 931 = 95.0a"
+     ]
+    },
+    {
+     "point": "Net force along the motion: 1080 N − 931 N = 149 N.",
+     "accept": [
+      "uses the weight of the stretcher, 95.0 × 9.80 = 931 N"
+     ]
+    },
+    {
+     "point": "Acceleration: 149 N / 255 kg = 0.584 m/s², upward.",
+     "accept": [
+      "0.58 m/s²"
+     ]
+    }
+   ],
+   "sample": "Along the rope the winch pulls forward with 1080 N and the weight of the stretcher pulls back with $(95.0\\ \\text{kg})(9.80\\ \\text{m/s}^2) = 931\\ \\text{N}$. The tension is internal. So $a = \\frac{1080\\ \\text{N} - 931\\ \\text{N}}{160\\ \\text{kg} + 95.0\\ \\text{kg}} = 0.584\\ \\text{m/s}^2$, upward for the stretcher.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1080,
+         {
+          "fn": "mul",
+          "args": [
+           95.0,
+           9.8
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         160,
+         95.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s²",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1080,
+           {
+            "fn": "mul",
+            "args": [
+             95.0,
+             9.8
+            ]
+           }
+          ]
+         },
+         95.0
+        ]
+       },
+       "why": "The net force moves the sled as well. Divide by the total mass."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1080,
+         255
+        ]
+       },
+       "why": "The weight of the stretcher pulls back on the group."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the tension in the rope. Explain, without a calculation, why it must be larger than the weight of the stretcher and smaller than the pull of the winch.",
+   "rubric": [
+    {
+     "point": "Tension: 95.0 kg × (9.80 + 0.584) m/s² = 986 N.",
+     "accept": [
+      "985 to 988 N, or 1080 − 160 × 0.584"
+     ]
+    },
+    {
+     "point": "Larger than the weight, because the stretcher accelerates upward.",
+     "accept": [
+      "net force on the stretcher points up"
+     ]
+    },
+    {
+     "point": "Smaller than the pull of the winch, because the sled accelerates away from the cliff.",
+     "accept": [
+      "net force on the sled points away from the cliff"
+     ]
+    }
+   ],
+   "sample": "$T - mg = ma$ for the stretcher, so $T = (95.0\\ \\text{kg})(9.80 + 0.584)\\ \\text{m/s}^2 = 986\\ \\text{N}$. The stretcher speeds up upward, so the rope must pull harder than gravity. The sled speeds up away from the cliff, so the winch must pull harder than the rope.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       95.0,
+       {
+        "fn": "add",
+        "args": [
+         9.8,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             1080,
+             {
+              "fn": "mul",
+              "args": [
+               95.0,
+               9.8
+              ]
+             }
+            ]
+           },
+           255
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         95.0,
+         9.8
+        ]
+       },
+       "why": "That is the weight. With this tension the stretcher would not accelerate."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "After a few seconds the stretcher should rise at constant velocity. What must the winch do, and what force does the stretcher bed then exert on the 70.0 kg patient?",
+   "rubric": [
+    {
+     "point": "The winch must lower its pull to 931 N, so that the net force is zero.",
+     "accept": [
+      "pull equals the weight of the stretcher with patient"
+     ]
+    },
+    {
+     "point": "The bed pushes up with the patient's weight, 70.0 kg × 9.80 m/s² = 686 N.",
+     "accept": [
+      "686 N upward"
+     ]
+    }
+   ],
+   "sample": "Constant velocity needs zero net force, so the winch must lower its pull to 931 N, the weight that hangs from the rope. The patient does not accelerate either, so the bed pushes up with exactly the patient's weight, $(70.0\\ \\text{kg})(9.80\\ \\text{m/s}^2) = 686\\ \\text{N}$."
+  }
+ ]
+}

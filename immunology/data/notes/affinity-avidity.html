@@ -1,0 +1,52 @@
+<p>A horse can be protected against one snake and, with the same serum, partly against its cousin. A weak antibody can hold a bacterium for hours. Both facts come down to one question: how tight is the grip? There are two answers, one for a single binding site and one for the whole molecule.</p>
+
+<h2>Affinity: one site, one epitope</h2>
+<p>Binding goes both ways. A site picks up its antigen, holds it for a while, and lets go. When as many pairs form as break apart, the system is at equilibrium. The share of sites that are filled then depends on two things: how much free antigen there is, and how good the fit is.</p>
+<p>$$\text{share filled} = \frac{L}{L + K_d}$$</p>
+<p>Here <i>L</i> is the concentration of <b>free</b> antigen. The <b>dissociation constant</b>, <i>K</i><sub>d</sub>, is the free concentration that fills half of the sites. It describes the <b>affinity</b> of the site. The lower the <i>K</i><sub>d</sub>, the higher the affinity. Typical antibodies lie between about 10<sup>−7</sup> M (100 nM) and 10<sup>−10</sup> M (0.1 nM).</p>
+<figure id="fig-curves" data-fig="affinity-avidity-curves"><figcaption>Both sites can fill up. The one with the lower <i>K</i><sub>d</sub> needs less antigen. Computed from the equation above.</figcaption></figure>
+<p>Some books use the association constant, <i>K</i><sub>a</sub>, which is 1/<i>K</i><sub>d</sub>. With <i>K</i><sub>a</sub>, a higher number means a tighter grip. Check which one you have been given.</p>
+<div class="worked">
+<p><b>Worked problem: compare two antibodies.</b> A toxin is present at 5 nM of free molecules. Antibody 1 has a <i>K</i><sub>d</sub> of 1 nM and antibody 2 has one of 45 nM. What share of each is filled?</p>
+<p><b>1. Antibody 1:</b> $\frac{5}{5 + 1} = 0.83$, so 83%.</p>
+<p><b>2. Antibody 2:</b> $\frac{5}{5 + 45} = 0.10$, so 10%.</p>
+<p><b>3. Useful marks.</b> At one tenth of the <i>K</i><sub>d</sub> about 9% is filled. At the <i>K</i><sub>d</sub>, 50%. At nine times the <i>K</i><sub>d</sub>, 90%.</p>
+</div>
+
+<h2>Where the <i>K</i><sub>d</sub> comes from</h2>
+<p>The <i>K</i><sub>d</sub> is the rate constant for letting go divided by the one for attaching:</p>
+<p>$$K_d = \frac{k_{off}}{k_{on}}$$</p>
+<p>Most antibodies attach at broadly similar speeds, set largely by how fast molecules meet. The big differences are often in <i>k</i><sub>off</sub>. A good antibody is mostly one that stays.</p>
+<p>A classic way to measure affinity uses two chambers with a sieve between them. A small hapten passes through and antibody does not. When the free hapten is equal on both sides, any extra hapten on the antibody side must be bound.</p>
+
+<h2>Avidity: all sites together</h2>
+<p>An IgG has two binding sites. Its <b>valence</b> is two, so it is bivalent. Other antibodies have four or ten sites. Microbes often show the same epitope hundreds of times. So one antibody can hold on in several places at once. The total hold is its <b>avidity</b>.</p>
+<figure id="fig-arms" data-fig="affinity-avidity-arms"><figcaption>To leave, all arms must be off at the same moment. That is rare.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Affinity</th><th>Avidity</th></tr></thead>
+<tbody>
+<tr><th>What is measured</th><td>one site on one epitope</td><td>the whole molecule on its target</td></tr>
+<tr><th>Depends on</th><td>the fit between site and epitope</td><td>affinity, number of sites, spacing of the epitopes, a flexible hinge</td></tr>
+<tr><th>Test it with</th><td>Fab, or single free antigens</td><td>whole antibody on a surface with many copies</td></tr>
+</tbody>
+</table>
+<p>Avidity is far more than the sum of its parts. It explains how the first antibodies of a response, whose single sites are often weak, can still be useful: they have ten sites each.</p>
+<div class="worked">
+<p><b>Worked problem: affinity or avidity?</b> An IgG and its Fab bind a free protein equally well, with a <i>K</i><sub>d</sub> of 30 nM. On a virus covered with that protein, the IgG needs 0.3 nM for half of the maximum and the Fab still needs 30 nM. Explain.</p>
+<p><b>1. Free protein:</b> each arm holds a separate molecule. The values are equal, so the affinity is the same, as expected for the same variable regions.</p>
+<p><b>2. Virus:</b> the IgG binds with both arms. It gains $\frac{30}{0.3} = 100$ times.</p>
+<p><b>3. Conclude:</b> the gain is avidity. It would disappear if the copies on the virus were too far apart for two arms.</p>
+</div>
+
+<h2>Cross-reactivity</h2>
+<p>Antibodies are specific, but they check a shape, not a name. If another antigen has the same epitope, or one that is close, the antibody binds it too. This is <b>cross-reactivity</b>. It can help. A famous case is that people who had caught cowpox were protected against smallpox. It can also mislead, when a blood test reacts to a harmless relative of the microbe that it is meant to find. And it can harm, when an antibody against a microbe also binds one of our own proteins.</p>
+<p>Cross-reactivity has degrees. Compare the <i>K</i><sub>d</sub> values. A related epitope with a <i>K</i><sub>d</sub> four times higher is still held well. One with a <i>K</i><sub>d</sub> several hundred times higher is hardly held at the amounts found in the body.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a high <i>K</i><sub>d</sub> as strong binding.</b> It is weak.</li>
+<li><b>Putting the total antigen into the equation.</b> <i>L</i> is the free antigen. The two are close only when there is far more antigen than antibody.</li>
+<li><b>Saying that a molecule with ten arms has a higher affinity.</b> Its avidity is higher. Each site is what it was.</li>
+<li><b>Expecting avidity with single, free antigens.</b> It needs epitopes that are linked or fixed close together.</li>
+<li><b>Thinking that cross-reactive means faulty.</b> The site works as usual. The two epitopes are alike.</li>
+</ul>

@@ -1,0 +1,71 @@
+{
+ "topic": "odds-odds-ratio",
+ "hook": "To learn what causes a disease that strikes 1 person in 50,000, you could follow 100,000 healthy people and wait. Or you could find 60 people who have it, find 120 who do not, and ask what is different. The second plan is quick. It needs a new measure.",
+ "prereq": [
+  {
+   "q": "How does a case-control study choose its people?",
+   "options": [
+    "By whether they have the outcome",
+    "By whether they were exposed",
+    "By a random draw from everyone"
+   ],
+   "correct": 0,
+   "why": "Cases have the outcome and controls do not. Then the study looks back at exposure.",
+   "review": "cohort-case-control"
+  },
+  {
+   "q": "What is a risk?",
+   "options": [
+    "People with the outcome / everyone in the group",
+    "People with the outcome / people without it",
+    "The outcome in one group / the outcome in both"
+   ],
+   "correct": 0,
+   "why": "A risk has the whole group on the bottom.",
+   "review": "risk-ratio-difference"
+  }
+ ],
+ "figure": {
+  "figure": "odds-ratio-against-risk-ratio",
+  "caption": "Both lines describe the same data. They agree when the outcome is rare."
+ },
+ "chain": [
+  {
+   "cause": "A case-control study picks people by their outcome",
+   "effect": "the risk in each group is set by the design"
+  },
+  {
+   "cause": "Risks cannot be used",
+   "effect": "you compare the odds of exposure in cases and in controls"
+  },
+  {
+   "cause": "The same cross product gives the odds of disease",
+   "effect": "the odds ratio is the same in both directions"
+  },
+  {
+   "cause": "The disease is rare",
+   "effect": "odds and risks are nearly equal, so the odds ratio is close to the risk ratio"
+  }
+ ],
+ "ideas": [
+  "Odds = <i>p</i>/(1 − <i>p</i>). Back again: <i>p</i> = odds/(1 + odds).",
+  "Odds ratio = (<i>a</i> × <i>d</i>)/(<i>b</i> × <i>c</i>). No association: 1.",
+  "Use it for case-control studies. It works in the other designs too.",
+  "For a common outcome it is further from 1 than the risk ratio."
+ ],
+ "misconception": {
+  "wrong": "An odds ratio of 4 means that the outcome is four times as likely.",
+  "right": "It means that the odds are four times as high. If the outcome is common, the risk ratio is closer to 1."
+ },
+ "check": [
+  "bst-odds-odds-ratio-2",
+  "bst-odds-odds-ratio-4",
+  "bst-odds-odds-ratio-5",
+  "bst-odds-odds-ratio-6",
+  "bst-odds-odds-ratio-7",
+  "bst-odds-odds-ratio-9",
+  "bst-odds-odds-ratio-10",
+  "bst-odds-odds-ratio-15"
+ ],
+ "summary": "Odds compare \"yes\" with \"no\", while a probability compares \"yes\" with everyone. The odds ratio divides the odds of two groups, and the cross product of a two-by-two table gives it in one step. It is the right measure for case-control studies, where risks are unknown. For rare outcomes it is close to the risk ratio, and for common ones it is further from 1."
+}

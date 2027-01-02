@@ -1,0 +1,71 @@
+{
+ "topic": "food-web-stability",
+ "hook": "A wheat field has a handful of species, and pests break out in it again and again. A rainforest has thousands, and it seems to hum along for ages. For a long time the lesson looked obvious: more species, more stability. Then in 1972 a physicist turned ecologist did the math, and it said the opposite.",
+ "prereq": [
+  {
+   "q": "How does interaction strength per head differ from that of the population?",
+   "options": [
+    "One is the effect of one individual, the other of all together",
+    "They are the same",
+    "One is for plants, the other for animals"
+   ],
+   "correct": 0,
+   "why": "Most links in real webs are weak, and a few are strong.",
+   "review": "keystone-foundation-species"
+  },
+  {
+   "q": "What does stable mean for an equilibrium?",
+   "options": [
+    "After a small push the system returns to it",
+    "Nothing in the system can move",
+    "The numbers are high"
+   ],
+   "correct": 0,
+   "why": "Models of ecology use the word in this sense.",
+   "review": "ecological-models"
+  }
+ ],
+ "figure": {
+  "figure": "stability-may-limit",
+  "caption": "In random webs, more species or more links leave less room for strong interactions."
+ },
+ "chain": [
+  {
+   "cause": "A web has more species and links",
+   "effect": "a change in one species can reach many others"
+  },
+  {
+   "cause": "All links are random and strong",
+   "effect": "changes grow as they travel, and the web is unstable"
+  },
+  {
+   "cause": "Most links are weak, or lie within compartments",
+   "effect": "changes fade out"
+  },
+  {
+   "cause": "A well connected species is lost",
+   "effect": "species that ate nothing else follow"
+  }
+ ],
+ "ideas": [
+  "Connectance <i>C</i> = <i>L</i>/<i>S</i>². Link density = <i>L</i>/<i>S</i>.",
+  "May: a random web is stable if σ√(<i>SC</i>) < 1.",
+  "Real webs are not random. Weak links and compartments help them to last.",
+  "Losing the best connected species does the most damage."
+ ],
+ "misconception": {
+  "wrong": "It has been proved that more complex communities are more stable.",
+  "right": "It depends on the structure of the web and on what you mean by stable. Random complexity makes a web less stable."
+ },
+ "check": [
+  "eco-food-web-stability-1",
+  "eco-food-web-stability-2",
+  "eco-food-web-stability-3",
+  "eco-food-web-stability-8",
+  "eco-food-web-stability-9",
+  "eco-food-web-stability-10",
+  "eco-food-web-stability-11",
+  "eco-food-web-stability-15"
+ ],
+ "summary": "Connectance and species number describe how complex a web is. In random models complexity lowers stability. Real webs can be large because they are not random: most links are weak, many species sit in compartments, and eaters have more than one food. The loss of well connected species does the most harm."
+}

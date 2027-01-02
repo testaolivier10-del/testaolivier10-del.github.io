@@ -1,0 +1,57 @@
+<p>Load a drop of protein into a gel, switch on a field, and come back in an hour. The proteins have sorted themselves into bands. An X-ray tube uses the same push on electrons, in a vacuum and far faster. This topic is about that push when it is constant.</p>
+
+<h2>A field that is the same everywhere</h2>
+<p>Take two flat metal plates that face each other, and give them equal and opposite charge. Away from the edges, the field between these <b>parallel plates</b> has the same size and direction at every point. It is a <b>uniform electric field</b>, and it points from the positive plate to the negative one.</p>
+<figure id="fig-plates" data-fig="charge-in-field-plates"><figcaption>The force depends on the charge, not on where the charge is between the plates.</figcaption></figure>
+<p>The force on a charge there is constant, so its acceleration is constant too:</p>
+<p>$$a = \frac{qE}{m}$$</p>
+<p>That is the situation of free fall, with $\frac{qE}{m}$ in place of <i>g</i>. Every equation for constant acceleration works.</p>
+<p>What about gravity? For a proton in a modest field of 100 N/C, the electric force is about a billion times its weight. For electrons and ions we leave gravity out. For dust and droplets, check first.</p>
+
+<h2>Motion along the field</h2>
+<p>When a charge starts at rest or moves along the field, use energy. The field does work $W = qEd$ over a distance <i>d</i>, and that work becomes kinetic energy.</p>
+<div class="worked">
+<p><b>Worked problem: an electron gun.</b> Electrons start at rest and cross 1.5 cm in a field of 8.0 × 10<sup>4</sup> N/C. How fast are they at the end?</p>
+<p><b>1. Principle.</b> Work equals the change in kinetic energy: $eEd = \frac{1}{2}mv^2$.</p>
+<p><b>2. Solve.</b> $v = \sqrt{\frac{2eEd}{m}}$.</p>
+<p><b>3. Numbers.</b> $v = \sqrt{\frac{2(1.60 \times 10^{-19}\ \text{C})(8.0 \times 10^4\ \text{N/C})(0.015\ \text{m})}{9.11 \times 10^{-31}\ \text{kg}}} = 2.1 \times 10^7\ \text{m/s}$.</p>
+<p><b>4. Check.</b> That is 7% of the speed of light. Below about 10%, our equations are good enough.</p>
+</div>
+
+<h2>Motion across the field</h2>
+<p>Send a charge in at right angles to the field. In the direction along the plates there is no force, so that part of the velocity stays the same. In the direction of the field the charge speeds up. The path is a parabola.</p>
+<figure id="fig-path" data-fig="charge-in-field-path"><figcaption>Drawn to scale. Between the plates the path is a parabola. Outside there is no force, so it is straight.</figcaption></figure>
+<ol>
+<li>Time across the plates: $t = \frac{L}{v_x}$, where <i>L</i> is their length.</li>
+<li>Shift toward a plate: $y = \frac{1}{2}at^2$.</li>
+<li>Velocity toward the plate at the exit: $v_y = at$.</li>
+<li>Exit angle: $\tan\theta = \frac{v_y}{v_x}$.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: does it hit the plate?</b> A proton moves at 6.0 × 10<sup>5</sup> m/s into the space midway between plates 5.0 cm long and 2.0 cm apart. The field is 3.0 × 10<sup>4</sup> N/C. Does it get through?</p>
+<p><b>1. Time to cross.</b> $t = \frac{0.050\ \text{m}}{6.0 \times 10^5\ \text{m/s}} = 8.3 \times 10^{-8}\ \text{s}$.</p>
+<p><b>2. Acceleration.</b> $a = \frac{(1.60 \times 10^{-19}\ \text{C})(3.0 \times 10^4\ \text{N/C})}{1.67 \times 10^{-27}\ \text{kg}} = 2.9 \times 10^{12}\ \text{m/s}^2$.</p>
+<p><b>3. Shift.</b> $y = \frac{1}{2}(2.9 \times 10^{12}\ \text{m/s}^2)(8.3 \times 10^{-8}\ \text{s})^2 = 0.010\ \text{m}$.</p>
+<p><b>4. Compare.</b> It started 1.0 cm from each plate, and it shifts by 1.0 cm. It just touches the edge of the negative plate.</p>
+</div>
+
+<h2>Motion with drag: electrophoresis</h2>
+<p>In a gel or in water, molecules bump into their surroundings. A drag force grows with speed until it balances the electric force. After that the molecule drifts at a steady speed. If the drag force is <i>bv</i>, then</p>
+<p>$$qE = bv \qquad v = \frac{qE}{b}$$</p>
+<p>Sorting molecules this way is <b>electrophoresis</b>. Two molecules separate if their ratios of charge to drag differ. DNA is a special case. Each added piece brings the same charge and about the same extra drag, so in plain water long and short pieces move at nearly the same speed. A gel is needed: long pieces get tangled in it and fall behind.</p>
+<table class="compare">
+<thead><tr><th></th><th>In a vacuum</th><th>In a gel</th></tr></thead>
+<tbody>
+<tr><th>Forces</th><td>Electric only</td><td>Electric and drag</td></tr>
+<tr><th>Result</th><td>Constant acceleration</td><td>Steady speed, reached almost at once</td></tr>
+<tr><th>What matters</th><td><i>q</i>/<i>m</i></td><td><i>q</i>/<i>b</i></td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Sending an electron along the field.</b> It goes toward the positive plate.</li>
+<li><b>Using the length of the plates for <i>d</i> in <i>qEd</i>.</b> Only distance along the field counts for work.</li>
+<li><b>Finding the exit angle from the shift.</b> Use the two parts of the velocity.</li>
+<li><b>Letting the path keep curving after the plates.</b> With no field it is straight.</li>
+</ul>

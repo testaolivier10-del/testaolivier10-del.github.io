@@ -1,0 +1,309 @@
+{
+ "id": "frq-least-squares-dune-grass-fog",
+ "type": "problem",
+ "points": 10,
+ "title": "Dune grass that drinks fog",
+ "units": [
+  "linear-regression"
+ ],
+ "topics": [
+  "least-squares-line",
+  "regression-slope-inference",
+  "regression-prediction"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Water from fog",
+  "invented": true,
+  "text": "Fog leaves drops on dune grass, and the drops run down to the roots. In a chamber with a fog machine, five tufts of grass get fog for different times, decided by lot. A cup under each tuft catches the water. The mean time is 6 hours and the mean amount is 20 mL. For 3 degrees of freedom the <i>t</i> multiplier for 95% is 3.182.",
+  "table": {
+   "caption": "Hours of fog and water caught (invented data for practice)",
+   "cols": [
+    "Tuft",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "Fog (hours)",
+     "2",
+     "4",
+     "6",
+     "8",
+     "10"
+    ],
+    [
+     "Water (mL)",
+     "9",
+     "12",
+     "21",
+     "26",
+     "32"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the least-squares line that predicts the water from the hours of fog.",
+   "rubric": [
+    {
+     "point": "The products of deviations add up to 120 and the squared deviations of the hours to 40.",
+     "accept": [
+      "44 + 16 + 0 + 12 + 48"
+     ]
+    },
+    {
+     "point": "The slope is 3.0 mL per hour.",
+     "accept": [
+      "120 ÷ 40"
+     ]
+    },
+    {
+     "point": "The intercept is 2.0 mL.",
+     "accept": [
+      "20 − 3 × 6",
+      "the line written as water = 2 + 3 × hours"
+     ]
+    }
+   ],
+   "sample": "The deviations of the hours are −4, −2, 0, 2, 4, and those of the water are −11, −8, 1, 6, 12. The products add up to $44 + 16 + 0 + 12 + 48 = 120$, and the squares of the hours to 40. So $b = \\frac{120}{40} = 3.0$ mL per hour and $a = 20 - 3.0 \\times 6 = 2.0$ mL.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "regress",
+      "args": [
+       [
+        2,
+        4,
+        6,
+        8,
+        10
+       ],
+       [
+        9,
+        12,
+        21,
+        26,
+        32
+       ]
+      ],
+      "pick": "b"
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         40,
+         120
+        ]
+       },
+       "why": "Put the squared deviations of <i>x</i> in the bottom."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "The squared residuals add up to 6. Test at α = 0.05 whether the population slope is 0.",
+   "rubric": [
+    {
+     "point": "<i>s</i> = $\\sqrt{6/3}$ = 1.41 mL.",
+     "accept": [
+      "a residual variance of 2"
+     ]
+    },
+    {
+     "point": "The standard error of the slope is 0.224 and <i>t</i> is about 13.4.",
+     "accept": [
+      "13 to 14 with work shown"
+     ]
+    },
+    {
+     "point": "Reject: the mean amount of water rises with the hours of fog. Lots decided the times, so fog is a fair cause.",
+     "accept": [
+      "any wording with direction and context"
+     ]
+    }
+   ],
+   "sample": "$s = \\sqrt{\\frac{6}{5 - 2}} = 1.41$ mL. $SE_b = \\frac{1.41}{\\sqrt{40}} = 0.224$, so $t = \\frac{3.0}{0.224} = 13.4$ with 3 degrees of freedom. This is far beyond 3.182. Reject the null hypothesis: tufts catch more water, on average, when the fog lasts longer. The times were given by lot, so the fog is a fair explanation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "regress",
+      "args": [
+       [
+        2,
+        4,
+        6,
+        8,
+        10
+       ],
+       [
+        9,
+        12,
+        21,
+        26,
+        32
+       ]
+      ],
+      "pick": "t"
+     },
+     "prob": false,
+     "tol": 0.35,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         3,
+         {
+          "fn": "sqrt",
+          "args": [
+           2
+          ]
+         }
+        ]
+       },
+       "why": "Divide by the standard error of the slope, not by <i>s</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A new tuft will get 7 hours of fog. Predict its water, and give a 95% prediction interval. The standard error for one new tuft is 1.57 mL.",
+   "rubric": [
+    {
+     "point": "The prediction is 23 mL.",
+     "accept": [
+      "2 + 3 × 7"
+     ]
+    },
+    {
+     "point": "The interval runs from about 18 to 28 mL.",
+     "accept": [
+      "23 ± 3.182 × 1.57"
+     ]
+    }
+   ],
+   "sample": "$2.0 + 3.0 \\times 7 = 23$ mL. The interval is $23 \\pm 3.182 \\times 1.57 = 23 \\pm 5.0$, from 18 to 28 mL.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       23,
+       {
+        "fn": "mul",
+        "args": [
+         3.182,
+         {
+          "fn": "seFit",
+          "args": [
+           [
+            2,
+            4,
+            6,
+            8,
+            10
+           ],
+           [
+            9,
+            12,
+            21,
+            26,
+            32
+           ],
+           7,
+           true
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         23,
+         {
+          "fn": "mul",
+          "args": [
+           3.182,
+           {
+            "fn": "seFit",
+            "args": [
+             [
+              2,
+              4,
+              6,
+              8,
+              10
+             ],
+             [
+              9,
+              12,
+              21,
+              26,
+              32
+             ],
+             7
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the lower end for the mean of all tufts. One new tuft needs the larger standard error."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A student wants to use the line for a fog of 48 hours. Give the number the line predicts, and say why it should not be trusted.",
+   "rubric": [
+    {
+     "point": "146 mL.",
+     "accept": [
+      "2 + 3 × 48"
+     ]
+    },
+    {
+     "point": "48 hours lies far outside the 2 to 10 hours that were studied. The pattern may change there.",
+     "accept": [
+      "extrapolation, with a reason such as leaves that can hold no more drops"
+     ]
+    }
+   ],
+   "sample": "The line gives $2 + 3 \\times 48 = 146$ mL. But the data cover 2 to 10 hours. This is extrapolation. In a long fog the rate may change, and nothing in the data can tell."
+  }
+ ]
+}

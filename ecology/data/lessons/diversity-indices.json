@@ -1,0 +1,71 @@
+{
+ "topic": "diversity-indices",
+ "hook": "Two shores. The same four kinds of snail live on both, and you count 100 snails on each. On one shore you keep tripping over all four kinds. On the other, nearly every snail is a winkle, and you search for an hour to find a limpet. The species lists are the same. Is the diversity?",
+ "prereq": [
+  {
+   "q": "A list of 48 species comes from 600 moths. Why give both numbers?",
+   "options": [
+    "Richness rises with the number of individuals",
+    "Moths differ in weight",
+    "The list may be in the wrong order"
+   ],
+   "correct": 0,
+   "why": "A richness without the effort cannot be compared.",
+   "review": "species-richness-rarefaction"
+  },
+  {
+   "q": "What is the species composition of a community?",
+   "options": [
+    "The list of species that are there",
+    "The share of the most common species",
+    "The number of individuals"
+   ],
+   "correct": 0,
+   "why": "Composition is about names.",
+   "review": "community-structure"
+  }
+ ],
+ "figure": {
+  "figure": "diversity-two-shores",
+  "caption": "Same richness, different evenness."
+ },
+ "chain": [
+  {
+   "cause": "You count the individuals of each species",
+   "effect": "you get the shares <i>p</i>, which add up to 1"
+  },
+  {
+   "cause": "The shares are unequal",
+   "effect": "two individuals picked at random often match"
+  },
+  {
+   "cause": "Matches are frequent",
+   "effect": "Simpson's <i>D</i> is high, and 1 − <i>D</i> and <i>H</i>′ are low"
+  },
+  {
+   "cause": "Species are added or shares become more equal",
+   "effect": "diversity rises"
+  }
+ ],
+ "ideas": [
+  "Diversity has two parts: richness and evenness.",
+  "Shannon: <i>H</i>′ = −Σ <i>p</i> ln <i>p</i>. Simpson: <i>D</i> = Σ <i>p</i>², given as 1 − <i>D</i> or 1/<i>D</i>.",
+  "Evenness: <i>J</i> = <i>H</i>′/ln <i>S</i>, from 0 to 1.",
+  "Effective numbers, e<sup><i>H</i>′</sup> and 1/<i>D</i>, are in units of species and easy to compare."
+ ],
+ "misconception": {
+  "wrong": "A higher Simpson index means a more diverse community.",
+  "right": "That depends on the version. For <i>D</i> itself, higher means less diverse. Check the formula first."
+ },
+ "check": [
+  "eco-diversity-indices-1",
+  "eco-diversity-indices-2",
+  "eco-diversity-indices-3",
+  "eco-diversity-indices-5",
+  "eco-diversity-indices-6",
+  "eco-diversity-indices-7",
+  "eco-diversity-indices-15",
+  "eco-diversity-indices-16"
+ ],
+ "summary": "Diversity indices put richness and evenness into one number. Shannon gives some weight to rare species, Simpson mostly counts common ones. Books use several versions, so name yours. Effective numbers of species turn any index into something you can picture: that many equally common species."
+}

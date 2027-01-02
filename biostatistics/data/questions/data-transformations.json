@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "data-transformations-s1": {
+   "kind": "quantitative",
+   "title": "Worm eggs in five goats",
+   "text": "A vet counts the eggs of a gut worm in the dung of five goats and takes the logarithm (base 10) of each count.",
+   "invented": true,
+   "table": {
+    "caption": "Egg counts and their logs (invented data for practice)",
+    "cols": [
+     "Goat",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "Eggs per gram",
+      "10",
+      "100",
+      "100",
+      "1,000",
+      "10,000"
+     ],
+     [
+      "log₁₀ of the count",
+      "1",
+      "2",
+      "2",
+      "3",
+      "?"
+     ]
+    ]
+   }
+  },
+  "data-transformations-s2": {
+   "kind": "quantitative",
+   "title": "Cortisol after two kinds of training",
+   "text": "Forty athletes are assigned at random to two kinds of training. Cortisol in saliva is skewed to the right, so the team analyzes its natural logarithm, ln. The table shows the difference between the means of the logs, sprint group minus endurance group.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a two-sample t-test on the logs (invented data for practice)",
+    "cols": [
+     "Quantity (ln scale)",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Difference between the means",
+      "0.47"
+     ],
+     [
+      "95% CI",
+      "0.12 to 0.82"
+     ],
+     [
+      "p, two-sided",
+      "0.010"
+     ]
+    ]
+   }
+  },
+  "data-transformations-s3": {
+   "kind": "quantitative",
+   "title": "Pick a transformation",
+   "text": "Four teams plot their data. The table shows the mean and the standard deviation of three groups in each data set.",
+   "invented": true,
+   "table": {
+    "caption": "Four data sets (invented data for practice)",
+    "cols": [
+     "Data",
+     "Group 1: mean, SD",
+     "Group 2: mean, SD",
+     "Group 3: mean, SD"
+    ],
+    "rows": [
+     [
+      "Mites per leaf (counts)",
+      "4, 2",
+      "9, 3",
+      "25, 5"
+     ],
+     [
+      "Pesticide in soil (µg/kg)",
+      "10, 5",
+      "40, 20",
+      "160, 80"
+     ],
+     [
+      "Wing length (mm)",
+      "50, 4",
+      "55, 4",
+      "62, 4"
+     ],
+     [
+      "Share of eggs that hatch (%)",
+      "50, 12",
+      "90, 6",
+      "98, 2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-data-transformations-1",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the missing logarithm?",
+   "stimulus": "data-transformations-s1",
+   "why": {
+    "correct": "$10^4 = 10,000$, so the logarithm is 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "10,000 has four zeros: 10 × 10 × 10 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-2",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the mean of the five logs and turn it back into eggs per gram.",
+   "stimulus": "data-transformations-s1",
+   "why": {
+    "correct": "The mean of the logs is $\\frac{1 + 2 + 2 + 3 + 4}{5} = 2.4$, and $10^{2.4} = 251$ eggs per gram. This is the geometric mean."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "mean",
+       "args": [
+        [
+         1,
+         2,
+         2,
+         3,
+         4
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 2242,
+      "why": "That is the ordinary mean of the counts. Average the logs, and then raise 10 to that power."
+     },
+     {
+      "value": 2.4,
+      "why": "2.4 is still on the log scale. Turn it back: 10 to the power of 2.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-3",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ordinary mean of the counts is 2,242 eggs per gram. Why is the back-transformed value, 251, so much smaller?",
+   "stimulus": "data-transformations-s1",
+   "options": [
+    "The logs were rounded to whole numbers, which lost detail",
+    "The one goat with 10,000 eggs dominates the ordinary mean",
+    "The logarithm of a mean comes out 10 times too small",
+    "Three of the goats were left out of the second calculation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For skewed data the geometric mean is a better picture of a typical goat. Four of the five have 1,000 eggs or fewer.",
+    "options": [
+     "These logs are exact.",
+     "Right: on the log scale it is just one step above the next goat.",
+     "There is no fixed factor. The gap depends on the skew.",
+     "All five logs are in the mean of 2.4."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-4",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Turn the difference of 0.47 back. By what factor is cortisol higher in the sprint group?",
+   "stimulus": "data-transformations-s2",
+   "why": {
+    "correct": "$e^{0.47} = 1.60$. Typical cortisol is 1.6 times as high in the sprint group."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      0.47
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        0.47
+       ]
+      },
+      "why": "These are natural logs, so use e and not 10."
+     },
+     {
+      "value": 0.47,
+      "why": "0.47 is a difference between logs. Raise e to that power to get a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-5",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the upper end of the 95% interval for this ratio?",
+   "stimulus": "data-transformations-s2",
+   "why": {
+    "correct": "$e^{0.82} = 2.27$. The interval is 1.13 to 2.27."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      0.82
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          0.47
+         ]
+        },
+        0.35
+       ]
+      },
+      "why": "Do not add the margin after turning back. Turn back the end of the interval, 0.82."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-6",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which value in the interval for the <i>ratio</i> would mean \"no difference\"?",
+   "stimulus": "data-transformations-s2",
+   "options": [
+    "0",
+    "0.47",
+    "1",
+    "10"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The interval, 1.13 to 2.27, leaves out 1. That fits p = 0.010.",
+    "options": [
+     "0 means no difference on the log scale.",
+     "That is the estimate on the log scale.",
+     "Right: a ratio of 1 means equal typical values, and ln 1 = 0.",
+     "A ratio of 10 would be a large difference."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-7",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What may the team <i>not</i> conclude from the back-transformed result?",
+   "stimulus": "data-transformations-s2",
+   "options": [
+    "Typical cortisol is higher in the sprint group",
+    "The data fit a ratio of 1.5",
+    "The training is a fair explanation, since chance assigned it",
+    "Mean cortisol is 0.47 units higher in the sprint group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After a log transformation, results speak of ratios and geometric means.",
+    "options": [
+     "That is what a ratio above 1 says.",
+     "1.5 lies inside the interval.",
+     "Random assignment supports that.",
+     "Right: 0.47 is a difference between logs, and it has no unit of cortisol."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-8",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which data does the pattern point to a log transformation?",
+   "stimulus": "data-transformations-s3",
+   "options": [
+    "Mites per leaf",
+    "Pesticide in soil",
+    "Wing length",
+    "Share of eggs that hatch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the standard deviation grows in step with the mean, logs make the spreads equal.",
+    "options": [
+     "There the variance, not the standard deviation, equals the mean: 4, 9 and 25.",
+     "Right: the standard deviation is half of the mean in each group.",
+     "The spread is the same in all groups. No change is needed.",
+     "These are proportions close to their upper limit."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-9",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the mites, which transformation is the classic choice?",
+   "stimulus": "data-transformations-s3",
+   "options": [
+    "The square root",
+    "The square",
+    "The arcsine",
+    "No transformation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Counts per leaf, per plot or per minute often behave like this.",
+    "options": [
+     "Right: for such counts the variance is close to the mean, and square roots even it out.",
+     "Squares would stretch the upper end even more.",
+     "That one was made for proportions.",
+     "The spreads differ by a factor of 2.5."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-10",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the four data sets are right? Select all that apply.",
+   "stimulus": "data-transformations-s3",
+   "options": [
+    "Wing length can be analyzed as it is",
+    "The hatching shares should be transformed with a logarithm",
+    "The pesticide data are wrong, since the spread is so large",
+    "The mite counts have to be thrown out, since they are not normal"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Look at how the spread changes with the mean. That often points to the right scale.",
+    "options": [
+     "Right: the spread is 4 mm in each group.",
+     "The spread shrinks as the share nears 100%. A logarithm does not repair that.",
+     "A spread that grows with the mean is common for concentrations.",
+     "Transform them, or use a method for counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-11",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a log transformation do to a long right tail?",
+   "options": [
+    "It cuts off the largest values",
+    "It makes the tail longer",
+    "It pulls the large values in toward the rest",
+    "It moves the tail to the left side and leaves its length unchanged"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal ratios become equal distances. So 10, 100 and 1,000 are evenly spaced after taking logs.",
+    "options": [
+     "No value is lost.",
+     "Squaring would do that.",
+     "Right: 100 and 10,000 become 2 and 4.",
+     "If the data were not skewed to start with, logs can create a left tail. That is a sign not to use them."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-12",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the log₁₀ scale, a hand rub lowers the count of bacteria by 1.5 units. By what factor does it lower the count itself?",
+   "why": {
+    "correct": "$10^{1.5} = 31.6$, so about 32 times fewer bacteria."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "A step of 1 on this scale is a factor of 10, and steps multiply: 10 to the power of 1.5."
+     },
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        1.5
+       ]
+      },
+      "why": "The scale is log base 10. Use 10, not e."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-13",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some mosquito traps caught 0 mosquitoes. Why can a researcher not simply take logs, and what is a common way out?",
+   "options": [
+    "Logs of small counts are negative; add 10 to each log",
+    "Log 0 is 1, which is too large; delete the empty traps",
+    "Log 0 is 0, which hides the empty traps; count them again",
+    "Log 0 does not exist; add 1 to each count first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The square root has no trouble with zeros. Methods made for counts are another way out.",
+    "options": [
+     "Negative logs are harmless. The trouble is zero.",
+     "Log 1 is 0. And empty traps are real data.",
+     "Log 0 does not exist.",
+     "Right: that is log(x + 1), used for all traps. The choice of the number can matter, so report it."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-14",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps are good practice? Select all that apply.",
+   "options": [
+    "Trying six transformations and keeping the one with the smallest p-value",
+    "Applying the same transformation to all of the groups",
+    "Transforming the outlier and leaving the other values as they are",
+    "Checking the quantile plots again after the transformation"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Choose from the kind of data and from the plots, and not from the p-value.",
+    "options": [
+     "Then α no longer means what it says.",
+     "Right: otherwise the groups are on different scales.",
+     "All values get the same treatment.",
+     "Right: it may not have helped."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-15",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A biologist finds a 95% interval for the mean of log₁₀ (spores per liter) of 2.0 to 3.0. Complete the sentence for the report.",
+   "why": {
+    "correct": "Always report back-transformed values, with the original unit."
+   },
+   "specific": {
+    "frame": "The ___ is between ___ spores per liter.",
+    "slots": {
+     "a": {
+      "label": "Which center",
+      "options": [
+       "geometric mean",
+       "ordinary mean"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ordinary mean of skewed data is larger than the value you get back from logs."
+      }
+     },
+     "b": {
+      "label": "Values",
+      "options": [
+       "100 and 1,000",
+       "2 and 3",
+       "20 and 30"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are logs. Raise 10 to these powers.",
+       "2": "Multiplying by 10 does not undo a logarithm."
+      }
+     }
+    },
+    "model": "The geometric mean is between 100 and 1,000 spores per liter."
+   }
+  },
+  {
+   "id": "bst-data-transformations-16",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Leaf area is analyzed in cm², then again as ln of the area. For which statistic do you get the same answer if you turn the log result back?",
+   "options": [
+    "The mean",
+    "The median of 25 leaves",
+    "The standard deviation",
+    "The range"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A transformation that keeps the order keeps the ranks too. That is worth remembering for the next topics.",
+    "options": [
+     "The mean of the logs turns into the geometric mean.",
+     "Right: logs keep the order, so the middle leaf stays the middle leaf.",
+     "It turns into a factor, not into a spread in cm².",
+     "A difference between logs turns into a ratio."
+    ]
+   }
+  },
+  {
+   "id": "bst-data-transformations-17",
+   "unit": "assumptions-nonparametric",
+   "topic": "data-transformations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Five leaves carry 4, 9, 9, 16 and 25 mites. Find the mean of the square roots and turn it back into mites per leaf.",
+   "why": {
+    "correct": "The roots are 2, 3, 3, 4 and 5, with a mean of 3.4. Undo the root by squaring: $3.4^2 = 11.6$ mites per leaf. The ordinary mean is 12.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         2,
+         3,
+         3,
+         4,
+         5
+        ]
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12.6,
+      "why": "That is the ordinary mean. Average the square roots first, and then square."
+     },
+     {
+      "value": 3.4,
+      "why": "3.4 is on the square root scale. Square it to turn it back."
+     }
+    ]
+   }
+  }
+ ]
+}

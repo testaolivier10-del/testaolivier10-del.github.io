@@ -1,0 +1,921 @@
+{
+ "stimuli": {
+  "body-molecules-ph-s1": {
+   "kind": "quantitative",
+   "title": "Salts for rehydration",
+   "text": "People who lose a lot of water and salt with diarrhea can be given a drink made from a packet of salts. The table shows the standard recipe of the World Health Organization for one liter.",
+   "source": "WHO and UNICEF, Oral Rehydration Salts: Production of the new ORS (2006)",
+   "table": {
+    "caption": "Oral rehydration salts, recipe of 2006",
+    "cols": [
+     "Ingredient",
+     "Grams per liter",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "Sodium chloride, NaCl",
+      "2.6",
+      "58.4"
+     ],
+     [
+      "Glucose",
+      "13.5",
+      "180"
+     ],
+     [
+      "Potassium chloride, KCl",
+      "1.5",
+      "74.6"
+     ],
+     [
+      "Trisodium citrate dihydrate",
+      "2.9",
+      "294"
+     ]
+    ]
+   }
+  },
+  "body-molecules-ph-s2": {
+   "kind": "quantitative",
+   "title": "Inside and outside",
+   "text": "Ion concentrations of a typical cell and the fluid around it. The values are rounded, and they vary with the type of cell.",
+   "source": "Typical textbook values, rounded",
+   "table": {
+    "caption": "Main ions of a cell and its surroundings",
+    "cols": [
+     "Ion",
+     "Outside the cell (mM)",
+     "Inside the cell (mM)"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup>",
+      "142",
+      "14"
+     ],
+     [
+      "K<sup>+</sup>",
+      "4",
+      "140"
+     ],
+     [
+      "Ca<sup>2+</sup>, free",
+      "1.2",
+      "0.0001"
+     ],
+     [
+      "Mg<sup>2+</sup>, free",
+      "0.6",
+      "0.5"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "104",
+      "8"
+     ],
+     [
+      "HCO<sub>3</sub><sup>−</sup> (bicarbonate)",
+      "24",
+      "12"
+     ]
+    ]
+   }
+  },
+  "body-molecules-ph-s3": {
+   "kind": "quantitative",
+   "title": "Five body fluids",
+   "text": "pH values that could be found in one healthy person on one day.",
+   "invented": true,
+   "table": {
+    "caption": "pH of body fluids (invented data for practice)",
+    "cols": [
+     "Fluid",
+     "pH"
+    ],
+    "rows": [
+     [
+      "Arterial blood",
+      "7.40"
+     ],
+     [
+      "Venous blood",
+      "7.36"
+     ],
+     [
+      "Urine, morning",
+      "5.8"
+     ],
+     [
+      "Stomach fluid",
+      "1.7"
+     ],
+     [
+      "Fluid from the pancreas",
+      "8.1"
+     ]
+    ]
+   }
+  },
+  "body-molecules-ph-s4": {
+   "kind": "quantitative",
+   "title": "Water or oil?",
+   "text": "Four substances are shaken with a mixture of water and oil. The table shows where each one ends up.",
+   "invented": true,
+   "table": {
+    "caption": "Shaken with water and oil (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Share in the water",
+     "Share in the oil"
+    ],
+    "rows": [
+     [
+      "J",
+      "0.1%",
+      "99.9%"
+     ],
+     [
+      "K",
+      "99.99%",
+      "0.01%"
+     ],
+     [
+      "L",
+      "35%",
+      "65%"
+     ],
+     [
+      "M",
+      "Collects at the border between them",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-body-molecules-ph-1",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which ion is far more concentrated inside cells than outside?",
+   "options": [
+    "Sodium, Na<sup>+</sup>",
+    "Potassium, K<sup>+</sup>",
+    "Chloride, Cl<sup>−</sup>",
+    "Calcium, Ca<sup>2+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Potassium in, sodium out. You will use this pair in nearly every chapter.",
+    "options": [
+     "Sodium is the main positive ion outside cells.",
+     "Right: about 140 mM inside and 4 mM outside.",
+     "In most cells there is much more chloride outside.",
+     "Free calcium inside a resting cell is about 10,000 times lower than outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-2",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the glucose concentration of the drink, in mM?",
+   "stimulus": "body-molecules-ph-s1",
+   "why": {
+    "correct": "$\\frac{13.5}{180} = 0.075$ mol in a liter, which is 75 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        13.5,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 0.075,
+      "why": "That is in moles per liter. Multiply by 1,000 to get mM."
+     },
+     {
+      "value": 13.5,
+      "why": "That is in grams. Divide by the molar mass first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-3",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total sodium concentration, in mM? One unit of trisodium citrate gives 3 sodium ions.",
+   "stimulus": "body-molecules-ph-s1",
+   "why": {
+    "correct": "From NaCl: $\\frac{2.6}{58.4} = 44.5$ mM. From citrate: $3 \\times \\frac{2.9}{294} = 29.6$ mM. Together 74 mM, which is given as 75 on the packet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          2.6,
+          58.4
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          2.9,
+          294
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 1.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          2.6,
+          58.4
+         ]
+        }
+       ]
+      },
+      "why": "That is the sodium from NaCl alone. Citrate brings some too."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          {
+           "fn": "div",
+           "args": [
+            2.6,
+            58.4
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          {
+           "fn": "div",
+           "args": [
+            2.9,
+            294
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Each unit of trisodium citrate brings 3 sodium ions, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-4",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone uses one packet for only 750 mL of water. What is the glucose concentration now, in mM?",
+   "stimulus": "body-molecules-ph-s1",
+   "why": {
+    "correct": "The packet still holds 0.075 mol, now in 0.750 L: $\\frac{0.075}{0.750} = 0.100$ mol/L, or 100 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          13.5,
+          180
+         ]
+        },
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        75,
+        0.75
+       ]
+      },
+      "why": "Less water makes the drink stronger. Divide the moles by the smaller volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-5",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to NaCl when the powder is stirred into water?",
+   "stimulus": "body-molecules-ph-s1",
+   "options": [
+    "It melts into liquid salt that spreads through the water",
+    "It breaks up into neutral atoms of sodium and chlorine",
+    "Water surrounds each Na<sup>+</sup> and each Cl<sup>−</sup> and separates them",
+    "Covalent bonds form between the ions and the water molecules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ions and polar molecules dissolve in water because water is attracted to them.",
+    "options": [
+     "Melting needs heat. Here water pulls the ions apart.",
+     "The ions keep their charges.",
+     "Right: water is polar, so its negative side turns to Na<sup>+</sup> and its positive side to Cl<sup>−</sup>.",
+     "The attraction is much weaker than a covalent bond, and it changes from moment to moment."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-6",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is potassium inside the cell than outside?",
+   "stimulus": "body-molecules-ph-s2",
+   "why": {
+    "correct": "$\\frac{140}{4} = 35$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      140,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        140,
+        4
+       ]
+      },
+      "why": "That is the difference in mM. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-7",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the concentration of free calcium outside the cell in mEq/L?",
+   "stimulus": "body-molecules-ph-s2",
+   "why": {
+    "correct": "Each Ca<sup>2+</sup> carries two charges: $1.2 \\times 2 = 2.4$ mEq/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is in mM. Multiply by the size of the charge, 2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        2
+       ]
+      },
+      "why": "Two charges on each ion mean more charge, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-8",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Add up the positive charges outside the cell (Na, K, Ca and Mg) and subtract the negative charges of Cl and bicarbonate. How many mEq/L of other negative charges must be there?",
+   "stimulus": "body-molecules-ph-s2",
+   "why": {
+    "correct": "Positive: $142 + 4 + 2 \\times 1.2 + 2 \\times 0.6 = 149.6$. Negative: $104 + 24 = 128$. The rest, 21.6 mEq/L, is carried by proteins, phosphate and other ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        142,
+        4,
+        2.4,
+        1.2
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        104,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          142,
+          4,
+          1.2,
+          0.6
+         ]
+        },
+        128
+       ]
+      },
+      "why": "Ca and Mg carry two charges each, so count them twice."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        142,
+        128
+       ]
+      },
+      "why": "That leaves out K, Ca and Mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-9",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why must these other negative charges exist, although the table does not show them?",
+   "stimulus": "body-molecules-ph-s2",
+   "options": [
+    "In any fluid the positive and negative charges are practically equal",
+    "Negative ions are smaller, so more of them fit in",
+    "Positive ions are lost in the urine faster than negative ions are",
+    "Proteins need negative ions in order to fold"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This balance is a useful check on laboratory values. In a later chapter it helps to find hidden acids.",
+    "options": [
+     "Right: even a tiny surplus would create a huge voltage.",
+     "Size has nothing to do with it. Charge has to balance.",
+     "The kidneys excrete positive and negative ions together.",
+     "That may matter for a protein, but it does not fix the total charge."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-10",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the hydrogen ion concentration of the arterial blood, in nM (10<sup>−9</sup> M)?",
+   "stimulus": "body-molecules-ph-s3",
+   "why": {
+    "correct": "$10^{-7.40} = 3.98 \\times 10^{-8}$ M $= 40$ nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000.0,
+        1e-07
+       ]
+      },
+      "why": "That is pH 7.0. Use 10 to the power of −7.40."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000000.0,
+        {
+         "fn": "hFromPh",
+         "args": [
+          7.4
+         ]
+        }
+       ]
+      },
+      "why": "Check the power of ten: 1 nM is 10⁻⁹ M, so 3.98 × 10⁻⁸ M is 39.8 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-11",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many hydrogen ions does a liter of the urine hold as a liter of arterial blood?",
+   "stimulus": "body-molecules-ph-s3",
+   "why": {
+    "correct": "The difference is $7.40 - 5.8 = 1.6$ units, so the ratio is $10^{1.6} = 40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.8
+       ]
+      },
+      "why": "That is the difference in pH. Each unit is a factor of 10, so take 10 to that power."
+     },
+     {
+      "value": 16,
+      "why": "The scale is not linear. 1.6 units is a factor of 10 to the power of 1.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-12",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a patient the hydrogen ion concentration of arterial blood has doubled, from 40 to 80 nM. What is the pH?",
+   "stimulus": "body-molecules-ph-s3",
+   "options": [
+    "14.80, because the pH doubles too",
+    "3.70, because the pH falls to half",
+    "7.70, because log 2 is 0.30",
+    "7.10, because log 2 is 0.30"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each doubling lowers the pH by 0.3. A change that looks small on the scale is large for the body.",
+    "options": [
+     "More hydrogen ions mean a lower pH, and the scale is logarithmic.",
+     "That would be about 5,000 times more hydrogen ions.",
+     "The size is right, but the direction is not: more acid means a lower pH.",
+     "Right: doubling lowers the pH by 0.30."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-13",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blood sample has 50 nM hydrogen ions (5.0 × 10<sup>−8</sup> M). Write the setup for its pH. Then give the number.",
+   "stimulus": "body-molecules-ph-s3",
+   "why": {
+    "correct": "$-\\log(5.0 \\times 10^{-8}) = 7.30$."
+   },
+   "setup": {
+    "answer": "-log(5.0e-8)",
+    "mistakes": [
+     {
+      "expr": "log(5.0e-8)",
+      "why": "The minus sign is missing. Without it you get a negative number."
+     },
+     {
+      "expr": "-log(50)",
+      "why": "Change nM into M first: 50 nM is 5.0 × 10⁻⁸ M."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ph",
+      "args": [
+       5e-08
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-14",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance is most likely built like the lipids of a cell membrane?",
+   "stimulus": "body-molecules-ph-s4",
+   "options": [
+    "Substance J",
+    "Substance K",
+    "Substance L",
+    "Substance M"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Phospholipids have two sides to their nature. In water alone they line up in double layers with the tails hidden inside.",
+    "options": [
+     "J avoids water altogether, like a fat. It has no part that likes water.",
+     "K stays in the water, like a salt or a sugar.",
+     "L dissolves in both to some degree. It does not gather at the border.",
+     "Right: a molecule with a head that likes water and tails that avoid it sits at the border."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-15",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance would pass most easily through the fatty core of a membrane?",
+   "stimulus": "body-molecules-ph-s4",
+   "options": [
+    "Substance J",
+    "Substance K",
+    "Substance L",
+    "Substance M"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Steroid hormones behave like J. Ions behave like K, so they need a protein to get across.",
+    "options": [
+     "Right: it is hydrophobic, so it dissolves readily in the core.",
+     "It stays with the water and hardly enters the fatty core.",
+     "It can enter, but less readily than a substance that is 99.9% in the oil.",
+     "It gets stuck at the border, with its head in the water."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-16",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A protein folds up in water. Which of its parts would you expect to find in the middle?",
+   "stimulus": "body-molecules-ph-s4",
+   "options": [
+    "Parts that carry a charge",
+    "Parts that form hydrogen bonds with water",
+    "Parts that are hydrophobic",
+    "Parts that are bound to sugars"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same effect that builds membranes also gives proteins their shape.",
+    "options": [
+     "They are attracted to water and mostly stay on the surface.",
+     "They are at home on the surface.",
+     "Right: hidden inside, they are away from the water.",
+     "Sugars like water and point outward."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-17",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the large molecules of the body are right? Select all that apply.",
+   "options": [
+    "Proteins are chains of simple sugars",
+    "DNA is a chain of nucleotides",
+    "Fats dissolve in water because they store energy",
+    "Glycogen is a store of amino acids"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Carbohydrates from sugars, proteins from amino acids, nucleic acids from nucleotides. Lipids are grouped by one property: they avoid water.",
+    "options": [
+     "Not right: proteins are chains of amino acids. Chains of sugars are carbohydrates.",
+     "Right: DNA and RNA are nucleic acids, built from nucleotides.",
+     "Not right: fats are hydrophobic. Stored energy has nothing to do with it.",
+     "Not right: glycogen is a store of glucose, mostly in liver and muscle."
+    ]
+   }
+  },
+  {
+   "id": "hph-body-molecules-ph-18",
+   "unit": "cells-molecules",
+   "topic": "body-molecules-ph",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab reports blood glucose of 126 mg/dL. What is this in mM? The molar mass is 180 g/mol, and 1 dL is 0.1 L.",
+   "why": {
+    "correct": "126 mg/dL is 1,260 mg/L. $\\frac{1260 \\text{ mg/L}}{180 \\text{ mg/mmol}} = 7.0$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        126,
+        10
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        126,
+        180
+       ]
+      },
+      "why": "That is millimoles in a deciliter. A liter holds 10 times as much."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        126,
+        10
+       ]
+      },
+      "why": "Going from dL to L multiplies by 10. Then divide by the molar mass."
+     }
+    ]
+   }
+  }
+ ]
+}

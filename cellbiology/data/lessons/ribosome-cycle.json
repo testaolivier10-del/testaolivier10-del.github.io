@@ -1,0 +1,76 @@
+{
+ "topic": "ribosome-cycle",
+ "hook": "One mRNA in an animal cell can carry ten ribosomes at once, each a bit farther along than the one behind it. All of them started at the same three letters. How does a ribosome find that one AUG among so many?",
+ "prereq": [
+  {
+   "q": "What does the ribosome check when a tRNA arrives?",
+   "options": [
+    "Whether the anticodon pairs with the codon",
+    "Whether the amino acid is the right one",
+    "Whether the tRNA is new"
+   ],
+   "correct": 0,
+   "why": "The synthetase took care of the amino acid.",
+   "review": "genetic-code-trna"
+  },
+  {
+   "q": "What is at the 5′ end of a eukaryotic mRNA?",
+   "options": [
+    "A cap",
+    "A run of A",
+    "A stop codon"
+   ],
+   "correct": 0,
+   "why": "The cap is the place where the ribosome gets on.",
+   "review": "rna-splicing"
+  }
+ ],
+ "figure": {
+  "figure": "ribosome-cycle-elongation",
+  "caption": "Follow the red bead: it comes in alone, takes over the chain and moves to the middle."
+ },
+ "chain": [
+  {
+   "cause": "The small subunit finds the start codon",
+   "effect": "the first tRNA sits in the P site"
+  },
+  {
+   "cause": "The large subunit joins",
+   "effect": "the ribosome is ready, with its A site free"
+  },
+  {
+   "cause": "A loaded tRNA pairs in the A site",
+   "effect": "rRNA joins the chain to its amino acid"
+  },
+  {
+   "cause": "The ribosome moves by one codon",
+   "effect": "the empty tRNA goes to the E site and leaves"
+  },
+  {
+   "cause": "A stop codon enters the A site",
+   "effect": "a release factor frees the chain"
+  }
+ ],
+ "ideas": [
+  "<b>Bacteria:</b> the Shine-Dalgarno sequence pairs with rRNA of the small subunit.",
+  "<b>Eukaryotes:</b> the small subunit binds at the cap and scans to the first good AUG.",
+  "tRNA path: A, then P, then E. The chain hops onto the newcomer.",
+  "Cost: about 4 high-energy phosphates for each amino acid.",
+  "Ribosomes on an mRNA = starts per second × time to cross it."
+ ],
+ "misconception": {
+  "wrong": "The new amino acid is taken from its tRNA and added to the end of the chain on the other tRNA.",
+  "right": "It is the other way round. The whole chain is moved onto the new amino acid, which stays on its tRNA in the A site."
+ },
+ "check": [
+  "cel-ribosome-cycle-1",
+  "cel-ribosome-cycle-4",
+  "cel-ribosome-cycle-5",
+  "cel-ribosome-cycle-7",
+  "cel-ribosome-cycle-8",
+  "cel-ribosome-cycle-11",
+  "cel-ribosome-cycle-14",
+  "cel-ribosome-cycle-16"
+ ],
+ "summary": "A ribosome finds the start codon by pairing in bacteria and by scanning from the cap in eukaryotes. Then it repeats one round again and again: a loaded tRNA enters the A site, rRNA moves the chain onto it, and the ribosome moves by one codon. At a stop codon a release factor frees the protein. Several ribosomes can work on one mRNA at once."
+}

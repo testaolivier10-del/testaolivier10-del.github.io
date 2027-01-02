@@ -1,0 +1,182 @@
+{
+ "id": "frq-experimental-design-meeting-walks",
+ "type": "problem",
+ "points": 10,
+ "title": "Do walking meetings bring more ideas?",
+ "units": [
+  "research-methods"
+ ],
+ "topics": [
+  "experimental-design",
+  "scientific-method-psych",
+  "confounds-bias",
+  "describing-data-psych",
+  "statistical-inference-psych"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Walking meetings",
+  "invented": true,
+  "text": "A company wants to know whether people think of more ideas when a meeting is held on foot. It assigns 80 employees at random to a 20 minute meeting, either walking outdoors or sitting in a meeting room. Each person then writes down new uses for a cardboard box for 5 minutes. A judge who does not know who walked counts the different ideas.",
+  "table": {
+   "caption": "Ideas written down (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "Mean number of ideas",
+    "Standard deviation"
+   ],
+   "rows": [
+    [
+     "Walking outdoors",
+     "40",
+     "11.4",
+     "4.0"
+    ],
+    [
+     "Sitting indoors",
+     "40",
+     "9.0",
+     "4.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the independent variable and the dependent variable, and give the operational definition of \"thinking of ideas\".",
+   "rubric": [
+    {
+     "point": "Independent variable: the kind of meeting (walking outdoors or sitting indoors).",
+     "accept": [
+      "walking or sitting"
+     ]
+    },
+    {
+     "point": "Dependent variable, with its operational definition: the number of different uses for a cardboard box written down in 5 minutes.",
+     "accept": [
+      "number of ideas counted by the judge"
+     ]
+    }
+   ],
+   "sample": "The independent variable is the kind of meeting, walking outdoors or sitting indoors. The dependent variable is how well people think of ideas, operationally defined as the number of different uses for a cardboard box that they write down in 5 minutes."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain what random assignment does in this study, and what it does <i>not</i> do.",
+   "rubric": [
+    {
+     "point": "It makes the two groups alike, on average, before the meeting, for example in how creative they are.",
+     "accept": [
+      "spreads differences between people evenly",
+      "rules out that creative people chose to walk"
+     ]
+    },
+    {
+     "point": "It does not make the 80 employees representative of all workers; random sampling would be needed for that.",
+     "accept": [
+      "it does not allow generalizing to everyone",
+      "it does not remove differences in how the groups were treated"
+     ]
+    }
+   ],
+   "sample": "Chance spreads creative and less creative people over both groups, so the groups should be alike on average at the start. It does not make these 80 people a fair picture of all workers. That would take random sampling."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the effect size (Cohen’s <i>d</i>) and say what it means.",
+   "rubric": [
+    {
+     "point": "<i>d</i> = (11.4 − 9.0) ÷ 4.0 = 0.6.",
+     "accept": [
+      "0.6"
+     ]
+    },
+    {
+     "point": "The walkers’ mean is 0.6 standard deviations above the other mean, a medium effect, so the groups still overlap a great deal.",
+     "accept": [
+      "between medium and large",
+      "about medium by the usual guide"
+     ]
+    }
+   ],
+   "sample": "(11.4 − 9.0) ÷ 4.0 = 0.6. The walking group’s mean lies 0.6 standard deviations above the sitting group’s mean. By the usual guide this is a medium effect, and many people who sat still had more ideas than many who walked.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         11.4,
+         9.0
+        ]
+       },
+       4.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 2.4,
+       "why": "That is the difference in ideas. Divide it by the standard deviation, 4.0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The difference has <i>p</i> = 0.009. A manager says, \"So there is a 0.9% chance that walking does not work.\" Correct the manager.",
+   "rubric": [
+    {
+     "point": "The p value assumes that there is no effect. It is not the chance that there is none.",
+     "accept": [
+      "it is not the probability that the null hypothesis is true"
+     ]
+    },
+    {
+     "point": "If walking made no difference, luck would give a gap at least this large in about 0.9% of such studies.",
+     "accept": [
+      "about 9 in 1,000 studies"
+     ]
+    }
+   ],
+   "sample": "The <i>p</i> value starts from the assumption that walking makes no difference. If that were so, a gap of 2.4 ideas or more, in either direction, would turn up by luck in only about 0.9% of such studies. That makes luck an unlikely explanation. It does not give the chance that walking works."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The company concludes, \"Walking brings ideas.\" Name a confounding variable in the design, and change the design to remove it.",
+   "rubric": [
+    {
+     "point": "Place is a confound: the walkers were outdoors and the sitters indoors.",
+     "accept": [
+      "fresh air, daylight, scenery"
+     ]
+    },
+    {
+     "point": "Hold the place steady, for example walking indoors against sitting indoors, or cross both: walk or sit, indoors or outdoors, by random assignment.",
+     "accept": [
+      "have both groups outdoors"
+     ]
+    }
+   ],
+   "sample": "The groups differed in place as well as in walking. Fresh air or a change of scene could have brought the ideas. The company could have one group walk indoors on a treadmill and the other sit in the same room, or could compare walking outdoors with sitting outdoors, again by random assignment."
+  }
+ ]
+}
