@@ -5,7 +5,7 @@
    so nothing flows on the picture that does not change the tanks. Tab 3: a hundred households in line and a hundred coins behind them.
 
    Every number on the picture is worked out from D (what is drawn), also in the middle of a change. Model: SgyMath.incomeWealthLab.
-   Invented households, sourced US shares. People: the rendered cast (assets/course/people/, MakeHuman, CC0), shirts recolored here as in
+   Invented households, sourced US shares. People: the drawn cast (assets/course/people/, scripts/people/drawn), shirts recolored here as in
    crime-count-lab.js; who lives where is chance. Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';

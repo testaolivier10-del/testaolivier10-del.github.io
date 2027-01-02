@@ -309,7 +309,7 @@
       // the hands' path, drawn on the ice under them (an ellipse: the ice is seen from a little above)
       out += '<ellipse cx="' + g.cx + '" cy="' + feetY + '" rx="' + rp.toFixed(1) + '" ry="' + (rp * tilt).toFixed(1) + '" class="rl2-path"/>';
       out += '<ellipse cx="' + g.cx + '" cy="' + (feetY + 2) + '" rx="' + (0.16 * ppm).toFixed(1) + '" ry="' + (0.16 * ppm * tilt).toFixed(1) + '" class="rl2-shadow"/>';
-      // the skater: a rendered figure, 5 arm positions by 8 turns of the body (assets/course/people/act-spin.webp). The
+      // the skater: a drawn figure, 5 arm positions by 8 turns of the body (assets/course/people/act-spin.webp). The
       // arms come from the hands' distance, the turn from phi; the picture is 1.76 m tall with its hair
       var yaw = ((Math.round(phi / (Math.PI / 4)) % 8) + 8) % 8, row = Math.round(clampN((c.r - SKM.rMin) / (SKM.rMax - SKM.rMin), 0, 1) * 4);
       out += '<path d="M' + (g.cx - 0.13 * ppm).toFixed(1) + ' ' + (feetY + 2) + 'h' + (0.26 * ppm).toFixed(1) + '" class="rl2-blade"/>' + window.LevlFx.art.act('spin', [176, 190, 40, 8, 0.5], g.cx, feetY - 0.02 * ppm, 1.9 * ppm, { f: row * 8 + yaw });

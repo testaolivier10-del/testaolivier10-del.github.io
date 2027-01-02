@@ -69,8 +69,8 @@
   }
   /* headphones (and a blindfold) on a head: the band runs over the hair, a cup on each ear; from the side, one cup */
   function headgear(p, blind, side){
-    var R = p.R, top = p.hy != null ? p.hy - R * 1.42 : p.shY - R * 2.6, ey = top + R * 1.2, w = R * 0.8, cup = function(x){ return '<rect class="si-cup" x="' + n1(x - R * 0.2) + '" y="' + n1(ey - R * 0.36) + '" width="' + n1(R * 0.4) + '" height="' + n1(R * 0.78) + '" rx="' + n1(R * 0.18) + '"/>'; };
-    if(side){ var ex = p.hx - (p.fc || 1) * R * 0.22; return '<path class="si-headset" d="M' + n1(ex) + ' ' + n1(ey) + 'Q' + n1(ex - (p.fc || 1) * R * 0.1) + ' ' + n1(top) + ' ' + n1(p.hx + (p.fc || 1) * R * 0.06) + ' ' + n1(top + R * 0.16) + '"/>' + cup(ex); }
+    var R = p.R, top = p.hy != null ? p.hy - R * 1.42 : p.shY - R * 2.6, ey = top + R * 1.72, w = R * 1.02, cup = function(x){ return '<rect class="si-cup" x="' + n1(x - R * 0.2) + '" y="' + n1(ey - R * 0.36) + '" width="' + n1(R * 0.4) + '" height="' + n1(R * 0.78) + '" rx="' + n1(R * 0.18) + '"/>'; };
+    if(side){ var ex = p.hx - (p.fc || 1) * R * 0.62; return '<path class="si-headset" d="M' + n1(ex) + ' ' + n1(ey) + 'Q' + n1(ex - (p.fc || 1) * R * 0.1) + ' ' + n1(top) + ' ' + n1(p.hx + (p.fc || 1) * R * 0.06) + ' ' + n1(top + R * 0.16) + '"/>' + cup(ex); }
     return (blind ? '<rect class="si-blind" x="' + n1(p.hx - w * 0.94) + '" y="' + n1(ey - R * 0.24) + '" width="' + n1(w * 1.88) + '" height="' + n1(R * 0.42) + '" rx="' + n1(R * 0.12) + '"/>' : '') +
       '<path class="si-headset" d="M' + n1(p.hx - w) + ' ' + n1(ey) + 'C' + n1(p.hx - w * 1.1) + ' ' + n1(top - R * 0.42) + ' ' + n1(p.hx + w * 1.1) + ' ' + n1(top - R * 0.42) + ' ' + n1(p.hx + w) + ' ' + n1(ey) + '"/>' + cup(p.hx - w) + cup(p.hx + w);
   }

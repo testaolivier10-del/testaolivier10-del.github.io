@@ -5,7 +5,7 @@
 
    Whoever got the disease wears an orange shirt and stands next to the steps, so the orange bands can be compared, and the bars in the
    walls give the same shares. All bodies have one height. Percents are worked out from the people drawn (at 20,000: from the full count).
-   Model: NtrMath.confounderLab. People: assets/course/people/ (MakeHuman, CC0), white shirts dyed through their own mask. Kit: LevlKit2. */
+   Model: NtrMath.confounderLab. People: assets/course/people/ (drawn: scripts/people/drawn), white shirts dyed through their own mask. Kit: LevlKit2. */
 (function(){
   'use strict';
   var T = window.NtrTools, M = window.NtrMath, K = window.LevlKit2, X = M && M.confounderLab;
@@ -18,7 +18,7 @@
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   var INK = '#22303A', SICK = '#A63C00', CAP = '#5B3A91'; // one color per idea: got the disease, has the habit. The picture keeps them in dark mode
 
-  /* ---- the people: four rendered adults of one height; shirts in pale colors, or dyed */
+  /* ---- the people: four drawn adults of one height; shirts in pale colors, or dyed */
   var WHO = ['female', 'adult2', 'female2', 'adult'], FILE = { adult: 'adult-cW', adult2: 'adult2-cW', female: 'female-cX', female2: 'female2-cX' }, IMG = {}, SP = {}, SH = {}, waiting = [];
   var DYE = { sick: '#F58A3C', p0: '#FFFFFF', p1: '#D5E2EE', p2: '#F1E6CC', p3: '#D8E6D2', p4: '#E8DCE8' }, MIP = [10, 14, 19, 26, 36, 50, 70, 98, 137, 192, 268, 375];
   Object.keys(FILE).forEach(function(w){ [FILE[w], w + '-shirt'].forEach(function(f){ var i = new Image(); IMG[f] = i; i.onload = function(){ i.ok = true; waiting.forEach(function(g){ g(); }); }; i.src = BASE + f + '.webp'; }); });

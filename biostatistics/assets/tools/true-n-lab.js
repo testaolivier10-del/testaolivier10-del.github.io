@@ -4,7 +4,7 @@
    A greenhouse with 30 plants on each side. A pack that does nothing goes to whole chambers on the left side. The knob spreads the same plants over
    more chambers; under the greenhouse two judges test the same plants, one counting plants, one counting chambers, and 100 studies fill their trays.
    S.g holds the study that is set; A holds what is still moving toward it. Heights, averages, p-values, trays and the sentence all read S.
-   Model: BstMath.trueNLab. People: assets/course/people/cast-*.webp (MakeHuman, CC0). Kit: LevlKit2 on the Tool Studio. */
+   Model: BstMath.trueNLab. People: assets/course/people/cast-*.webp (drawn: scripts/people/drawn). Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';
   var T = window.BstTools, M = window.BstMath, K = window.LevlKit2, X = M && M.trueNLab;
@@ -44,7 +44,7 @@
   function sack(c, x, y, s){ // the pack: it marks what got the treatment
     dot(c, x, y, s * 0.5, s * 0.12, 'rgba(20,15,5,.35)'); c.beginPath(); c.moveTo(x - s * 0.42, y); c.quadraticCurveTo(x - s * 0.52, y - s * 0.5, x - s * 0.2, y - s * 0.78); c.lineTo(x + s * 0.2, y - s * 0.78); c.quadraticCurveTo(x + s * 0.52, y - s * 0.5, x + s * 0.42, y); c.closePath(); c.fillStyle = '#F2B33D'; c.fill(); c.lineWidth = Math.max(1, s * 0.06); c.strokeStyle = '#7A4E0C'; c.stroke(); poly(c, [x - s * 0.2, y - s * 0.78, x + s * 0.2, y - s * 0.78, x + s * 0.3, y - s * 1.02, x - s * 0.3, y - s * 1.02], '#D8952A'); box(c, x - s * 0.24, y - s * 0.82, s * 0.48, s * 0.1, '#7A4E0C'); dot(c, x, y - s * 0.36, s * 0.19, null, '#FFF6DC');
   }
-  // rendered people, for classrooms, wards and villages
+  // drawn people, for classrooms, wards and villages
   var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), PIC = {}, LOADED = null, WHO = [['female2', 219, 74], ['adult', 240, 81], ['adult3', 243, 82], ['female', 220, 75], ['adult2', 245, 82]];
   function person(c, x, y, h, i){ var w = WHO[i % 5], p = PIC[w[0]]; if(!p){ p = PIC[w[0]] = new Image(); p.onload = function(){ if(LOADED) LOADED(); }; p.src = BASE + 'cast-' + w[0] + '.webp'; } dot(c, x, y, h * 0.18, h * 0.045, 'rgba(25,25,15,.3)'); if(!p.complete || !p.naturalWidth) return; var k = h / 322; c.drawImage(p, 0, 0, w[1], 330, x - w[2] * k, y - 330 * k, w[1] * k, 330 * k); }
 

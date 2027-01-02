@@ -19,16 +19,17 @@ for (const n of ['adult-cW', 'adult2-cW', 'female-cX', 'female2-cX']) { const [b
 
 /* ---------------- the cast: poses from cast.js */
 for (const [who, C] of Object.entries(J)) {
-  const u = C.h / C.s, b0 = { ...BODY[who], ...CAST_TOP[who] }, k = u / 400, fy = C.h * (1 - 0.12 / C.H), ps = Object.entries(C.p), kid = KID[who], HK = (b0.dim && b0.dim.hk) || 1; let s = '';
-  for (const [pose, q] of ps) { const hk = pose === 'floor' ? (who === 'infant' ? 1.5 : 1.32) : HK, b = { ...b0, dim: b0.dim && { ...b0.dim, hk } };
-    const P = (v) => [v[0] * 400, -v[1] * 400], h1 = P(q[1]), h2 = P(q[2]), ht = P(q[3]), base = pose.replace('-w', ''), sit = /sit|write|book/.test(base), floor = base === 'floor', yaw = { reach: 72, write: 62, sit: 42, book: 42, away: 180, up: 50, cane: 16, floor: 48, freeze: 8, stand: 14, hold: 18, point: 8, phone: 20, cross: 10, shout: 10 }[base] ?? 12;
-    const chin = [ht[0] * (sit || base === 'reach' ? 1 : 0.6), ht[1] + 60 * hk + 3], p = { yaw, head: chin, face: pose.endsWith('-w') ? 'worried' : base === 'shout' ? 'shout' : 'smile' };
-    p.hip = kid ? [...kid.hip] : [0, -196]; if (sit) { p.hip = [2, -q[5] * 400 + 6]; p.seat = 1; } if (floor) p.blob = 1; if (floor) p.hip = [who === 'infant' ? 4 : -2, -36];
+  const u = C.h / C.s, b0 = { ...BODY[who], ...CAST_TOP[who] }, G = 1.066, k = u / 400 * G, fy = C.h * (1 - 0.12 / C.H), ps = Object.entries(C.p), kid = KID[who], HK = (b0.dim && b0.dim.hk) || 1; let s = '';
+  for (const [pose, q] of ps) { const hk = pose === 'floor' ? (who === 'infant' ? 1.7 : 1.36) : HK, b = { ...b0, dim: b0.dim && { ...b0.dim, hk } };
+    /* cast.js measures in the person's height without the hair; the top of the hair is at hy + 1.22 R, where headsets and hats go */
+    const P = (v) => [v[0] * 400 / G, -v[1] * 400 / G], h1 = P(q[1]), h2 = P(q[2]), ht = P(q[3]), base = pose.replace('-w', ''), sit = /sit|write|book/.test(base), floor = base === 'floor', yaw = { reach: 72, write: 62, sit: 42, book: 42, away: 180, up: 50, cane: 16, floor: 48, freeze: 8, stand: 14, hold: 18, point: 8, phone: 20, cross: 10, shout: 10 }[base] ?? 12;
+    const chin = [ht[0] * (sit || base === 'reach' ? 1 : 0.6), ht[1] - q[3][2] * 1.22 * 400 / G + 65 * hk], p = { yaw, head: chin, face: pose.endsWith('-w') ? 'worried' : base === 'shout' ? 'shout' : 'smile' };
+    p.hip = kid ? [...kid.hip] : [0, -196]; if (sit) { p.hip = [2, -q[5] * 400 / G + 6]; p.seat = 1; } if (floor) p.blob = 1; if (floor) p.hip = [who === 'infant' ? 4 : -2, -36];
     p.neck = [sit || floor || base === 'reach' ? chin[0] - 3 : chin[0] * 0.55, chin[1] + 13 * Math.sqrt(hk)];
     // hands: the right of the picture is the person's left; h1 is the leading hand
     let R = h1, Lh = h2; p.hR = R; p.hL = Lh;
     if (yaw > 25 && yaw < 100) { p.hL = h1; p.hR = h2; if (base === 'reach' || base === 'write' || base === 'up' || sit || floor) { p.hL = h1; p.hR = h2; } }
-    if (base === 'cross') { p.hR = h2; p.hL = h1; p.hR = [-22, -q[1][1] * 400 + 4]; p.hL = [34, -q[2][1] * 400 - 2]; p.eR = [58, -246]; p.eL = [-50, -246]; p.overL = p.overR = true; }
+    if (base === 'cross') { p.hR = h2; p.hL = h1; p.hR = [-22, h1[1] + 4]; p.hL = [34, h2[1] - 2]; p.eR = [58, -246]; p.eL = [-50, -246]; p.overL = p.overR = true; }
     if (base === 'hold') { p.hR = h1; p.hL = h2; p.overL = p.overR = true; } if (base === 'phone') { p.hR = h1; p.hL = h2; p.eR = [72, -258]; p.overR = true; p.opR = 1; }
     if (base === 'point') p.ptR = 1; if (base === 'freeze') p.opR = p.opL = 1; if (base === 'cane') p.overR = true; if (base === 'up') p.opL = p.opR = 1;
     if (sit) { const kx = 98, ky = p.hip[1] - 4; p.kR = [kx - 12, ky - 2]; p.kL = [kx + 4, ky]; p.fR = [kx - 6, 0, 1]; p.fL = [kx + 14, 0, 1]; }
@@ -41,8 +42,8 @@ for (const [who, C] of Object.entries(J)) {
 /* ---------------- doing something */
 { // five weights: mass grows with height x width squared, so the width follows the root of the BMI (calculators-explore.js MBMI)
   let s = ''; [15.5, 19, 23.5, 30, 38].forEach((v, i) => { const wk = Math.sqrt(v / 23.5), g = (wk - 1) * 36; s += cell(i * 156, 0, 156, 420, at(78, 417.3, 383 / 406, fig({ ...BODY.adult, top: '#E8833A', dim: { wk, S: 47 + g * 0.45 } }, { hL: [-54 - g, -204], hR: [54 + g, -204], eL: [-58 - g, -262], eR: [58 + g, -262] }))); }); add('act-bmi', 780, 420, s); }
-{ const b = { ...BODY.adult, top: '#2F74C8' }, k = 628 / 405, f = (x, p) => cell(x, 0, 328, 760, at(164, 757, k, fig(b, p))); // sensation.js: one hand up when he hears it
-  add('act-hear', 656, 760, f(0, { hL: [-50, -205], hR: [50, -205] }) + f(328, { hL: [-80, -446], eL: [-74, -352], opL: 1, overL: false, hR: [50, -205] })); }
+{ const b = { ...BODY.adult, top: '#2F74C8' }, k = 669 / 405, f = (x, p) => cell(x, 0, 328, 760, at(164, 757, k, fig(b, p))); // sensation.js: one hand up when he hears it
+  add('act-hear', 656, 760, f(0, { hL: [-50, -205], hR: [50, -205] }) + f(328, { hL: [-80, -424], eL: [-76, -338], opL: 1, overL: false, hR: [50, -205] })); }
 add('act-board', 310, 300, at(155, 297, 286 / 400, fig({ ...BODY.adult2, ...CAST_TOP.adult2 }, { yaw: 24, hyaw: 84, hip: [-4, -176], neck: [8, -306], head: [14, -318], hL: [-196, -290], hR: [192, -296], eL: [-116, -284], eR: [112, -290], opL: 1, opR: 1, fL: [-58, 0, -0.5], fR: [70, 0, 0.9], kL: [-66, -94], kR: [66, -102] })));
 const walk = (q, str, sg) => { // one foot: q 0..1; on the ground for the first half
   const t = q < 0.5 ? 1 - 4 * q : -1 + 4 * (q - 0.5), lift = q < 0.5 ? 0 : Math.sin((q - 0.5) * 2 * Math.PI) * 24, heel = q < 0.5 ? Math.max(0, (q - 0.34) / 0.16) * 24 : (1 - (q - 0.5) * 2) * 34; return [sg * t * str, -lift - (heel > 0 ? heel * 0.28 : 0), sg, sg * heel]; };
@@ -60,7 +61,7 @@ const walk = (q, str, sg) => { // one foot: q 0..1; on the ground for the first 
     p.hL = [pr(-1, X, Z), Y]; p.hR = [pr(1, X, Z), Y + (r ? 0 : 7)]; p.eL = [pr(-1, ex, ez), ey]; p.eR = [pr(1, ex, ez), ey]; p.overL = dz(-1, X, Z) > 4 && C_(yaw) > -0.5; p.overR = dz(1, X, Z) > 4 && C_(yaw) > -0.5;
     p.fL = [pr(-1, 8, 0), 0, S_(yaw) || 0.1]; p.fR = [pr(1, 9, -4), -12, S_(yaw) || 0.1, S_(yaw) * 18]; s += cell(j * 176, r * 190, 176, 190, at(88, 189, 182 / 405, fig(BODY.skater, p))); }
   add('act-spin', 1408, 950, s); }
-add('bust', 440, 462, at(220, 1005, 2.5, fig({ ...BODY.adult, top: '#35906B' }, { hL: [-62, -190], hR: [62, -190] })));
+add('bust', 440, 462, at(220, 1000, 2.46, fig({ ...BODY.adult, top: '#35906B' }, { hL: [-62, -190], hR: [62, -190] })));
 
 const want = process.argv.slice(2), todo = L.filter((l) => !want.length || want.some((w) => l[0].includes(w)));
 const { chromium } = createRequire(import.meta.url)('playwright'); const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), pg = await br.newPage({ deviceScaleFactor: 1 });

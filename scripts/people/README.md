@@ -1,6 +1,10 @@
 # The people in the tools
 
-Every patient and person in the tools is rendered, not drawn: the MakeHuman base mesh, targets, rig, skins, hair and
+**Two sets since 2027-01-01.** The people of every other course (`assets/course/people/*.webp`) are flat drawings in the style of the scenes:
+`node scripts/people/drawn/build.mjs [name...]` (`figure.mjs` draws one person, `cast.mjs` holds bodies and clothes). `crowd.py`,
+`acts.py` and the cast renders below made the earlier set and still define the frames (`cast.js`); do not run them over the drawings.
+
+Every EMT patient is rendered, not drawn: the MakeHuman base mesh, targets, rig, skins, hair and
 clothes (all CC0), posed and lit in Blender's Cycles (`pip install bpy`). No real person is shown.
 
 - `human.py` shape, expression, skinning, fitted clothes and hair; `render.py` materials, lights, camera; `tex.py`

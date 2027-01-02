@@ -5,7 +5,7 @@
 
    The embryo: cells, the ball and the layers are painted here; day 16 to 30 from the back is lit from a height map (backView); from day 22
    its left side is blended from rendered frames (first-weeks-embryo.webp, scripts/scene-art/embryo.py). The heart beats at one beat a second,
-   slower than life. Model and words: DvpMath.firstWeeksLab. Kit: LevlKit2 on the Tool Studio. Person: MakeHuman, CC0. */
+   slower than life. Model and words: DvpMath.firstWeeksLab. Kit: LevlKit2 on the Tool Studio. Person: scripts/people/drawn. */
 (function(){
   'use strict';
   var T = window.DvpTools, M = window.DvpMath, K = window.LevlKit2, X = M && M.firstWeeksLab;

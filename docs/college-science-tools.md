@@ -4,7 +4,7 @@ The plan, and the brief for each builder and reviewer. More than three tools a c
 college biology courses (2026-12-27). Every pick passes the two checks in "Picking what becomes a tool" (`docs/tools-v2-standard.md`, owner
 2026-12-27); a course gets as many tools as pass, not a fixed number. Rules, files, preview, checks and report: "Builder" and "Reviewer" in `docs/college-bio-tools.md` (read `bch` as
 `gch`, `cph` or `evo`; preview scripts `scripts/preview-<key>.sh`), plus all 15 rules of `docs/tools-v2-standard.md`. Look first at
-`docs/scene-fx.md` for motion and scene art. The first tool of a course is free, the others Premium.
+`docs/scene-fx.md` for motion and scene art. Three tools of a course are free (Evolution two of four), the others Premium (owner 2027-01-01).
 
 Every brief starts with rule 10's parts a to d (the best 2 or 3 existing tools opened and used, what is smart, what to fix, what ours does
 better) and one line on why students struggle, from the source below **opened and read**. The evidence here was judged from search results and

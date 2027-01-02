@@ -22,7 +22,7 @@
   function rr(c, x, y, w, h, r, col){ c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = col; c.fill(); }
   function line(c, p, col, w, dash){ c.beginPath(); c.setLineDash(dash || []); c.moveTo(p[0], p[1]); for(var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.setLineDash([]); }
 
-  /* ---- rendered people (assets/course/people/, MakeHuman, CC0): the white shirt takes the color of the group, socks are painted over the shins */
+  /* ---- drawn people (assets/course/people/, scripts/people/drawn): the white shirt takes the color of the group, socks are painted over the shins */
   var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), PIC = {}, LOADED = null, WHO = [['adult-cW', 'adult-shirt'], ['female2-cX', 'female2-shirt'], ['adult2-cW', 'adult2-shirt'], ['female-cX', 'female-shirt']];
   function pic(n){ var p = PIC[n]; if(!p){ p = PIC[n] = new Image(); p.onload = function(){ if(LOADED) LOADED(); }; p.src = BASE + n + '.webp'; } return p.complete && p.naturalWidth ? p : null; }
   function person(c, k, h, dpr, col, socks){

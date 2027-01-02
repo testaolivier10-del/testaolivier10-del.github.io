@@ -47,7 +47,7 @@
     for(y = 0; y < H; y++) for(x = 0; x < W; x++){ var p = y * W + x, dx = h[y * W + Math.min(W - 1, x + 1)] - h[y * W + Math.max(0, x - 1)], dy = h[Math.min(H - 1, y + 1) * W + x] - h[Math.max(0, y - 1) * W + x], l = clamp(0.62 + h[p] * 0.4 - dx * 0.55 - dy * 0.7, 0.2, 1.18), q = p * 4; im.data[q] = clamp(232 * l + 8, 0, 255); im.data[q + 1] = clamp(176 * l, 0, 255); im.data[q + 2] = clamp(170 * l + 4, 0, 255); im.data[q + 3] = 255; }
     c.putImageData(im, 0, 0); return (FOLD = v);
   }
-  var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), LOADED = null, BUST = new Image(); BUST.onload = function(){ if(LOADED) LOADED(); }; BUST.src = BASE + 'bust.webp'; // a rendered person (assets/course/people/, MakeHuman, CC0)
+  var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), LOADED = null, BUST = new Image(); BUST.onload = function(){ if(LOADED) LOADED(); }; BUST.src = BASE + 'bust.webp'; // a drawn person (assets/course/people/, scripts/people/drawn)
 
   T.mount(SLUG, function(app, data){
     var s = T.studioOf(app); if(!s || !K) return;

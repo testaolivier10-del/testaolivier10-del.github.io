@@ -1,6 +1,6 @@
 /* Outbreak Lab (microbiology/tools/outbreak-lab.html): docs/tools-v2-outbreak-lab-brief.md. OWNED BY THIS TOOL ONLY.
    One idea: an outbreak grows while each case makes more than one new case, and protected people bring that number down.
-   A town of 100 rendered people and one visitor who brings an infection. In each round every case meets others: a line runs to each
+   A town of 100 drawn people and one visitor who brings an infection. In each round every case meets others: a line runs to each
    person met and ends in a new case, at a shield, or at someone who has had it.
 
    E[tab] holds the settings, W the town on screen (states, cases, round, history), A what is moving. A round's result enters W only
@@ -159,7 +159,7 @@
       bg.innerHTML = o + '</svg>'; bg.style.width = w + 'px'; bg.style.height = h + 'px'; FX.live(bg);
     }
 
-    /* ---- the rendered people, kept small enough to draw a hundred of them */
+    /* ---- the drawn people, kept small enough to draw a hundred of them */
     var NAMES = FX.art.CROWD, FACE = NAMES.map(function(n){ return { n: n }; }), BASE = /href="([^"]*people\/)/.exec(FX.art.person(0, 0, 10, 0, { noShade: true }))[1], SZ = {}, KH = { child: 0.74, girl: 0.72, toddler: 0.55, female: 0.94, female2: 0.94, femaleold: 0.91 };
     FACE.forEach(function(q){ var im = new Image(); q.k = KH[q.n.split('-')[0]] || 1; im.onload = function(){ q.im = im; SZ = {}; clearTimeout(FACE.t); FACE.t = setTimeout(function(){ paint(); }, 30); }; im.src = BASE + q.n + '.webp'; });
     function face(w, h){ // one person at one height, scaled down in halves so that it stays smooth

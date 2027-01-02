@@ -31,7 +31,7 @@
     poly(c, [x - 13 * s, y - 35 * s, x + 13 * s, y - 35 * s, x + 10 * s, y - 13 * s, x - 10 * s, y - 13 * s], '#20242E'); poly(c, [x - 12.4 * s, y - 31 * s, x + 12.4 * s, y - 31 * s, x + 11.8 * s, y - 26 * s, x - 11.8 * s, y - 26 * s], '#C8413B'); c.beginPath(); c.ellipse(x, y - 35 * s, 18 * s, 3.6 * s, 0, 0.0, Math.PI); c.lineWidth = 3.4 * s; c.strokeStyle = '#2E3441'; c.stroke();
   }
   function welcome(c, x, y, s){ box(c, x - 1.6 * s, y - 30 * s, 3.2 * s, 32 * s, '#7A5230'); rr(c, x - 21 * s, y - 42 * s, 42 * s, 21 * s, 4 * s, '#FFF6DC'); c.lineWidth = 2 * s; c.strokeStyle = '#7A5230'; c.stroke(); poly(c, [x - 12 * s, y - 34.5 * s, x + 3 * s, y - 34.5 * s, x + 3 * s, y - 39 * s, x + 14 * s, y - 31.5 * s, x + 3 * s, y - 24 * s, x + 3 * s, y - 28.5 * s, x - 12 * s, y - 28.5 * s], '#3F7D4E'); }
-  // rendered people (assets/course/people/, MakeHuman, CC0); the white shirts are colored by keenness
+  // drawn people (assets/course/people/, scripts/people/drawn); the white shirts are colored by keenness
   var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), PIC = {}, LOADED = null, WHO = [['adult-cW', 'adult-shirt'], ['female2-cX', 'female2-shirt'], ['adult2-cW', 'adult2-shirt'], ['female-cX', 'female-shirt']];
   function pic(n){ var p = PIC[n]; if(!p){ p = PIC[n] = new Image(); p.onload = function(){ if(LOADED) LOADED(); }; p.src = BASE + n + '.webp'; } return p.complete && p.naturalWidth ? p : null; }
   function kind(i){ return [i % 4, Math.floor(i / 4) % 2]; } // which of four people, and whether mirrored

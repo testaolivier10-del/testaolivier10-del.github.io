@@ -142,7 +142,7 @@
   /* water plants on a bed */
   A.weed = function(x, y, h, i, col){ var s = '', n = 3; for(var j = 0; j < n; j++){ var dx = (j - 1) * h * 0.13, hh = h * (0.65 + rnd(i * 3 + j, 2) * 0.35), b = (rnd(i + j, 5) - 0.5) * h * 0.3; s += '<path d="M' + f(dx) + ' 0C' + f(dx - b) + ' ' + f(-hh * 0.35) + ' ' + f(dx + b) + ' ' + f(-hh * 0.65) + ' ' + f(dx + b * 0.4) + ' ' + f(-hh) + 'C' + f(dx + b + h * 0.07) + ' ' + f(-hh * 0.6) + ' ' + f(dx - b + h * 0.09) + ' ' + f(-hh * 0.35) + ' ' + f(dx + h * 0.07) + ' 0z"/>'; } return '<g transform="translate(' + f(x) + ' ' + f(y) + ')"><g class="fx-weed" style="--fx-l:' + f(-rnd(i, 9) * 5) + 's" fill="' + (col || '#3C8A57') + '">' + s + '</g></g>'; };
   /* a moving water line between x0 and x1: two wave periods wider than it needs, sliding by one (clip it) */
-  /* a person standing with their feet at (x, y), h tall: one of the rendered people (assets/course/people/, MakeHuman, CC0) */
+  /* a person standing with their feet at (x, y), h tall: one of the drawn people (assets/course/people/, scripts/people/drawn) */
   var CROWD = ['adult-cA', 'female2-cG', 'child-cK', 'female-cF', 'adult2-cC', 'adultold-cE', 'girl-cL', 'adult3-cD', 'femaleold-cH', 'adult-cB', 'female2-cF', 'toddler-cK', 'adult3-cE', 'female-cH', 'adult2-cJ'],
     SIZE = { child: 0.74, girl: 0.72, toddler: 0.52, female: 0.94, female2: 0.94, femaleold: 0.91 }, HERE = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
   A.CROWD = CROWD;
@@ -158,7 +158,7 @@
     if(n < 2) return t + '<image href="' + u + '" x="' + f(-w / 2) + '" y="' + f(-h) + '" width="' + f(w) + '" height="' + f(h) + '"/></g>';
     return t + '<svg x="' + f(-w / 2) + '" y="' + f(-h) + '" width="' + f(w) + '" height="' + f(h) + '" viewBox="0 0 ' + a[0] + ' ' + a[1] + '" overflow="hidden"><image class="fx-strip" style="--fx-x:' + (-a[0] * n) + 'px;--fx-d:' + (o.d || (/walk/.test(kind) ? 1.1 : 6)) + 's;--fx-l:' + (o.l || 0) + 's;animation-timing-function:steps(' + n + ')" href="' + u + '" width="' + a[0] * n + '" height="' + a[1] + '"/></svg></g>';
   };
-  /* a figure doing something: one of the rendered strips (assets/course/people/act-<name>.webp, scripts/people/acts.py),
+  /* a figure doing something: one of the drawn strips (assets/course/people/act-<name>.webp, scripts/people/acts.py),
      h the picture's height, its anchor (feet, or the hands for push and pull) at (x, y). o.f picks a frame, o.row a row;
      without o.f the strip plays. info: [w, h, frames, columns, anchor x share] */
   A.act = function(name, info, x, y, h, o){

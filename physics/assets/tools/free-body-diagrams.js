@@ -371,7 +371,7 @@
     /* A warehouse worker (hard hat, high-visibility vest, gloves), drawn in meters from his hands at (hx, hy):
        'push' faces right and leans into the crate; 'pull' faces left and leans back on the rope. walk: stride phase. */
     function workerArt(){ return '<g class="fb2-real"></g>'; }
-    // a rendered worker (assets/course/people/act-push.webp, act-pull.webp): feet on the floor, hands on the crate or the
+    // a drawn worker (assets/course/people/act-push.webp, act-pull.webp): feet on the floor, hands on the crate or the
     // rope; his step follows how far he has walked
     var WORKER = { push: [198, 230, 8, 8, 0.948, 1.1258], pull: [115, 230, 8, 8, 0.0383, 0.96] };
     function paintWorker(el, hx, hy, u, walk, mode){

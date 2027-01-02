@@ -4,7 +4,7 @@
 
    Everything on the picture is read from X.state(P, i) of the stop i under the knob: his posture, the answers, the sky, the rows and
    the line below. The figure eases from one state to the next (A.v), the words change at once.
-   Model: DvpMath.suddenConfusionLab. Kit: LevlKit2 on the Tool Studio. People: assets/course/people/ (MakeHuman, CC0). */
+   Model: DvpMath.suddenConfusionLab. Kit: LevlKit2 on the Tool Studio. People: assets/course/people/ (drawn: scripts/people/drawn). */
 (function(){
   'use strict';
   var T = window.DvpTools, M = window.DvpMath, K = window.LevlKit2, X = M && M.suddenConfusionLab;
@@ -20,7 +20,7 @@
   var ATT = '#0E7480', MEM = '#6B3A8A', MOOD = '#94600F', NOW = '#A8261C', INK = '#2A2233', SLATE = '#3E4C5A';
   var ROWS = [['att', 'Follows a question', ATT, '#A9DBE0'], ['mem', 'Remembers Sunday', MEM, '#D6BFE6'], ['mood', 'Mood', MOOD, '#EFD49C']];
 
-  /* ================================================================ the older man, from the rendered cast: head, trunk and legs apart, so he can lean, nod and doze */
+  /* ================================================================ the older man, from the drawn cast: head, trunk and legs apart, so he can lean, nod and doze */
   var LOOKS = [{}, { shirt: [0.52, 0.72, 0.56], skin: [0.72, 0.62, 0.56], hair: 0.8 }, { shirt: [0.86, 0.5, 0.44], skin: [1, 1, 1], hair: 1.08 }, { shirt: [0.62, 0.54, 0.8], skin: [0.5, 0.4, 0.36], hair: 0.92 }, { shirt: [0.86, 0.74, 0.46], skin: [0.88, 0.78, 0.68], hair: 0.7 }, { shirt: [0.62, 0.68, 0.72], skin: [0.6, 0.5, 0.45], hair: 1 }];
   var IMG = {}, PARTS = {}, onArt = function(){};
   function img(n){ if(!IMG[n]){ var i = new Image(), sc = document.querySelector('script[src*="scene-fx"]'); i.src = (sc ? sc.src.replace(/scene-fx\.js.*$/, '') : '../../assets/course/') + 'people/cast-' + n + '.webp'; i.onload = function(){ onArt(); }; IMG[n] = i; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; }
