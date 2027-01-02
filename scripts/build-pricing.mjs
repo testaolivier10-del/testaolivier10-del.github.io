@@ -92,6 +92,26 @@ function between(src, start, end, inner, rel) {
 const ORDER = PAID.filter((c) => isOpen(c)).map((c) => c.key);
 /* What the Premium page sells: an open course whose passes are on sale (onSale: false waits for its checkout). */
 const SALE = ORDER.filter((k) => COURSES[k].onSale !== false);
+// premium.html's course list, by subject (owner 2027-01-02). A course on sale that is in no group fails the build.
+const PICK_GROUPS = [
+  ['AP\u00ae', SALE.filter((k) => /^ap/.test(k)), 'two'],
+  ['Biology', ['generalbiology', 'cellbiology', 'genetics', 'biochemistry', 'microbiology', 'immunology', 'evolution', 'ecology']],
+  ['Health', ['nremt', 'anp', 'humanphysiology', 'nutrition'], 's'],
+  ['Chemistry, physics, math', ['generalchemistry', 'ochem', 'collegephysics', 'collegecalculus', 'biostatistics']],
+  ['Social sciences', ['intropsychology', 'developmentalpsychology', 'sociology'], 's'],
+];
+const PICK_NAME = { nremt: 'NREMT', apenv: 'AP\u00ae Environmental' };
+// What else people type for a course; its name and short name are always searched.
+const PICK_FIND = { nremt: 'emt', ochem: 'orgo', apenv: 'apes', aphug: 'hug', apstat: 'stats', biostatistics: 'stats', apmacro: 'economics', apmicro: 'economics', generalchemistry: 'gen chem', generalbiology: 'gen bio' };
+function pickGroups() {
+  const missing = SALE.filter((k) => !PICK_GROUPS.some((g) => g[1].includes(k)));
+  if (missing.length) throw new Error(`build-pricing: add ${missing.join(', ')} to PICK_GROUPS (premium.html's course list)`);
+  return PICK_GROUPS.map(([label, keys, cls]) => `        <div class="pm-group${cls ? ` ${cls}` : ''}"><p>${label}</p><ul class="pm-names">${keys.filter((k) => SALE.includes(k)).map((k) => {
+    const name = PICK_NAME[k] || COURSES[k].name, ap = /^AP\u00ae /.test(name);
+    const find = [COURSES[k].name, shortName(k), PICK_FIND[k] || ''].join(' ').replace(/\u00ae/g, '').replace('&', 'and').toLowerCase().trim();
+    return `<li data-find="${esc(find)}"><a href="#${k}" data-pick="${k}">${ap ? '<span class="sr-only">AP\u00ae </span>' : ''}<span>${esc(name.replace(/^AP\u00ae /, ''))}</span></a></li>`;
+  }).join('')}</ul></div>`).join('\n');
+}
 
 const PRICES = SALE.flatMap((k) => COURSES[k].passes.map((x) => x.price));
 const LOW = Math.min(...PRICES), HIGH = Math.max(...PRICES);
@@ -240,18 +260,44 @@ function premiumPage() {
   .pm-offer{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--panel);color:#fff;font:800 14px var(--font-ui)}
   .pm-top .pm-offer{margin:0;color:#fff;font:800 14px/1.4 var(--font-ui);max-width:none}
   .pm-offer b{color:#FFD23F}
-  .pm-pick{display:flex;flex-direction:column;gap:10px}
-  .pm-pick-k{margin:0;font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .pm-chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-  .pm-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 14px 6px 6px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;white-space:nowrap}
-  .pm-chip img{width:44px;height:28px;border-radius:999px;object-fit:cover;background:var(--panel)}
-  .pm-chip[aria-current="true"]{background:var(--panel);color:#fff;box-shadow:none}
-  .pm-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .pm-sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+  /* One course showing, every other one behind "Change course" (owner 2027-01-02): a search box and the courses by
+     subject, names only. Without JavaScript the list and every card show. */
+  .pm-box{--pm-soft:#EEF3F9;--pm-hover:#E6EDF5;--pm-edge:#D3DCE9;display:grid;gap:24px;scroll-margin-top:calc(var(--chrome-row1-h) + 16px)}
+  html[data-theme="dark"] .pm-box{--pm-soft:rgba(255,255,255,.1);--pm-hover:rgba(255,255,255,.1);--pm-edge:rgba(255,255,255,.26)}
+  .pm-js .pm-box{display:block;background:var(--white);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(11,26,51,.06);overflow:hidden}
+  .pm-head,.pm-find{display:none}
+  .pm-js .pm-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 32px;border-bottom:1px solid var(--line)}
+  .pm-chg{display:flex;align-items:center;gap:10px;flex:none;min-height:46px;padding:0 18px;border:0;border-radius:14px;background:var(--pm-soft);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer}
+  .pm-chg svg{flex:none}
+  .pm-chg[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .pm-chg:focus-visible,.pm-find input:focus-visible,.pm-names a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .pm-list{padding:22px 32px 28px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .pm-list[hidden],.pm-list [hidden]{display:none}
+  .pm-js .pm-find{display:block;position:relative;width:300px;max-width:100%;margin:0 0 16px}
+  .pm-find svg{position:absolute;left:14px;top:14px;color:var(--muted);pointer-events:none}
+  .pm-find input[type="text"]{width:100%;height:46px;box-sizing:border-box;margin:0;padding:0 14px 0 40px;border:1.5px solid var(--pm-edge);border-radius:14px;background:var(--white);color:var(--ink);font:700 16px var(--font-ui)}
+  .pm-groups{display:flex;gap:18px;align-items:flex-start}
+  .pm-group{flex:1.1;min-width:0}
+  .pm-group.s{flex:1}
+  .pm-group.two{flex:1.75}
+  .pm-group p{margin:0 0 4px;padding:0 10px;font:900 13px/1.4 var(--font-ui);color:var(--muted);white-space:nowrap}
+  .pm-names{list-style:none;margin:0;padding:0}
+  .pm-group.two .pm-names{columns:2;column-gap:0}
+  .pm-names li{break-inside:avoid}
+  .pm-names a{display:flex;align-items:center;min-height:34px;box-sizing:border-box;padding:7px 10px;border-radius:10px;font:800 14px/1.3 var(--font-ui);color:var(--ink);text-decoration:none}
+  .pm-names a:hover{background:var(--pm-hover)}
+  .pm-names a[aria-current="true"]{background:var(--panel);color:#fff}
+  html[data-theme="dark"] .pm-names a[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+  .pm-js .pm-t tbody th{width:42%}.pm-js .pm-t td.f{width:27%}
+  .pm-none{margin:0;padding:8px 10px;font:700 15px var(--font-ui);color:var(--muted)}
   .pm-cards{display:grid;gap:24px}
   .pm-js .pm-card:not(.on){display:none}
+  .pm-js .pm-card .pm-cmp-h{display:none}
   .pm-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);background:var(--white);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(11,26,51,.06);overflow:hidden;scroll-margin-top:calc(var(--chrome-row1-h) + 16px)}
   .pm-cmp{padding:30px 32px;display:flex;flex-direction:column;gap:14px}
+  /* A #key link lands on the card; its name and button sit above it in .pm-head (97px, 116px on a phone). */
+  .pm-js .pm-card{border-radius:0;box-shadow:none;scroll-margin-top:calc(var(--chrome-row1-h) + 113px)}
+  .pm-js .pm-cmp{padding:18px 32px 28px}
   .pm-cmp-h{display:flex;align-items:center;gap:14px}
   .pm-cmp-h img{width:96px;height:48px;border-radius:12px;object-fit:cover;background:var(--panel)}
   .pm-cmp-h h2{margin:0;font:900 28px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink)}
@@ -307,16 +353,31 @@ function premiumPage() {
   .pm-teach a{font-weight:900;color:var(--accent-text)}
   .pm-mob{display:none}
   @media (max-width:860px){.pp-faq .sp-qa{columns:1}}
+  @media (min-width:761px) and (max-width:1080px){
+    .pm-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+    .pm-group.two{grid-column:1/-1}
+    .pm-group.two .pm-names{columns:4;column-gap:12px}
+  }
   @media (max-width:760px){
     .pm{gap:28px;padding-top:16px}
     .pm-offer{display:block;border-radius:16px;line-height:1.5}
-    .pm-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
+    .pm-js .pm-head{flex-direction:column;align-items:stretch;gap:14px;padding:20px 18px 0;border-bottom:0}
+    .pm-chg{justify-content:space-between}
+    .pm-list{padding:14px 18px 22px;background:none;border-bottom:0}
+    .pm-js .pm-find{width:auto}
+    .pm-groups{flex-direction:column;align-items:stretch;gap:16px}
+    .pm-group,.pm-group.s,.pm-group.two{flex:none}
+    .pm-names,.pm-group.two .pm-names{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;columns:auto}
+    .pm-names a{min-height:44px;height:100%;font-size:15px}
+    .pm-js .pm-box.open .pm-cards{display:none}
     .pm-card{grid-template-columns:minmax(0,1fr)}
     .pm-cmp{padding:22px 18px}
+    .pm-js .pm-cmp{padding:12px 18px 22px}
+    .pm-js .pm-card{scroll-margin-top:calc(var(--chrome-row1-h) + 132px)}
     .pm-cmp-h img{width:72px;height:36px}
     .pm-cmp-h h2{font-size:22px}
     .pm-t .f{display:none}
-    .pm-t tbody th{width:auto}
+    .pm-t tbody th,.pm-js .pm-t tbody th{width:auto}
     .pm-buy{padding:22px 18px}
     .pm-price{font-size:44px}
     .pm-teach{flex-direction:column;align-items:flex-start}
@@ -345,10 +406,18 @@ ${JSON.stringify(ld, null, 2).replace(/<\//g, '<\\/')}
   <section class="pm-top" aria-labelledby="ppTitle"><div><h1 id="ppTitle">Free to learn. <span>Pay once</span> for more.</h1><p>Every note stays free in every course. Premium is one payment for one course, and it never renews.</p></div>
     ${founding ? `<p class="pm-offer" data-founding-until="${founding.until}">Founding price: <b>${FOUNDING.off}% off every pass</b> until ${esc(dayMonthUS(founding.until))}</p>` : ''}</section>
 
-  <nav class="pm-pick" aria-labelledby="pmPickK"><p class="pm-pick-k" id="pmPickK">Pick your course</p><ul class="pm-chips">${SALE.map((k, i) => `${i > 0 && /^ap/.test(k) && !/^ap/.test(SALE[i - 1]) ? '<li class="pm-sep" aria-hidden="true"></li>' : ''}<li><a class="pm-chip" href="#${k}" data-pick="${k}"><img src="assets/covers/thumb/${k}.svg" alt="" width="640" height="320" loading="lazy" decoding="async">${esc(shortName(k))}</a></li>`).join('')}</ul></nav>
-
-  <div class="pm-cards" id="courses">
+  <div class="pm-box" id="pmBox">
+    <div class="pm-head"><div class="pm-cmp-h"><img id="pmHeadI" src="assets/covers/thumb/${SALE[0]}.svg" alt="" width="640" height="320" decoding="async"><h2 id="pmHeadN" aria-live="polite">${esc(COURSES[SALE[0]].name)}</h2></div><button type="button" class="pm-chg" id="pmChg" aria-expanded="false" aria-controls="pmList"><span>Change course</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <nav class="pm-list" id="pmList" aria-label="Courses">
+      <div class="pm-find"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input type="text" id="pmFind" aria-label="Find a course" placeholder="Find a course" autocomplete="off" spellcheck="false"></div>
+      <div class="pm-groups">
+${pickGroups()}
+      </div>
+      <p class="pm-none" id="pmNone" role="status" hidden>No course by that name.</p>
+    </nav>
+    <div class="pm-cards" id="courses">
 ${SALE.map((k) => cardSection(k)).join('\n')}
+    </div>
   </div>
 
   <section class="sp-faq pp-faq" aria-labelledby="ppRules">
@@ -377,16 +446,33 @@ ${MARK ? `    ${TM_HTML}
 
 <script>
 // One course at a time (owner 2026-12-12): ?course= (a key or its folder), a #key link, the course page that
-// linked here, else the course with the most XP on this device, else the first. The chips switch it.
+// linked here, else the course with the most XP on this device, else the first with the course list open.
 (function(){
   var cards = [].slice.call(document.querySelectorAll('.pm-card')), chips = [].slice.call(document.querySelectorAll('[data-pick]'));
   if(!cards.length) return;
   document.documentElement.classList.add('pm-js');
   function byKey(k){ return k && document.getElementById(k); }
-  function pick(card, scroll){
+  var box = document.getElementById('pmBox'), chg = document.getElementById('pmChg'), list = document.getElementById('pmList'), find = document.getElementById('pmFind');
+  function filter(){
+    var v = find.value.trim().toLowerCase(), any = false;
+    [].forEach.call(list.querySelectorAll('.pm-group'), function(g){
+      var n = 0;
+      [].forEach.call(g.querySelectorAll('li'), function(li){ li.hidden = !!v && li.getAttribute('data-find').indexOf(v) < 0; if(!li.hidden) n++; });
+      g.hidden = !n; if(n) any = true;
+    });
+    document.getElementById('pmNone').hidden = any;
+  }
+  function open(yes){
+    list.hidden = !yes; box.classList.toggle('open', yes);
+    chg.setAttribute('aria-expanded', yes ? 'true' : 'false');
+    chg.querySelector('span').textContent = yes ? 'Close' : 'Change course';
+    find.value = ''; filter(); mob();
+  }
+  function pick(card){
     cards.forEach(function(c){ c.classList.toggle('on', c === card); });
     chips.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('data-pick') === card.id ? 'true' : 'false'); });
-    if(scroll) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    document.getElementById('pmHeadN').textContent = card.querySelector('h2').textContent;
+    document.getElementById('pmHeadI').src = card.querySelector('.pm-cmp-h img').getAttribute('src');
     mob();
   }
   var want = null, q = null, ref = '', h = location.hash.replace('#', '');
@@ -395,9 +481,17 @@ ${MARK ? `    ${TM_HTML}
   cards.forEach(function(c){ var folder = c.getAttribute('data-path').split('/').join(''); if(!want && q && (q === c.id || q === folder)) want = c; });
   if(!want && h && byKey(h) && byKey(h).classList.contains('pm-card')) want = byKey(h);
   if(!want && ref) cards.forEach(function(c){ if(!want && ref.indexOf(c.getAttribute('data-path')) === 0) want = c; });
-  if(!want){ try { var xp = JSON.parse(localStorage.getItem('hub_xp_v1') || 'null'), best = 0; if(xp && xp.subjects) cards.forEach(function(c){ var n = +xp.subjects[c.id] || 0; if(n > best){ best = n; want = c; } }); if(want) document.getElementById('pmPickK').textContent = 'Your course \u00b7 the one you study most'; } catch(e){} }
-  pick(want || cards[0], false);
-  chips.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var c = byKey(a.getAttribute('data-pick')); if(c){ pick(c, false); try { history.replaceState(null, '', '#' + c.id); } catch(x){} } }); });
+  if(!want){ try { var xp = JSON.parse(localStorage.getItem('hub_xp_v1') || 'null'), best = 0; if(xp && xp.subjects) cards.forEach(function(c){ var n = +xp.subjects[c.id] || 0; if(n > best){ best = n; want = c; } }); } catch(e){} }
+  pick(want || cards[0]);
+  chips.forEach(function(a){ a.addEventListener('click', function(e){
+    e.preventDefault(); var c = byKey(a.getAttribute('data-pick')); if(!c) return;
+    pick(c); open(false); chg.focus({ preventScroll: true });
+    if(box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
+    try { history.replaceState(null, '', '#' + c.id); } catch(x){}
+  }); });
+  chg.addEventListener('click', function(){ open(list.hidden); });
+  find.addEventListener('input', filter);
+  list.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ open(false); chg.focus(); } });
   // Phone: the price and Unlock stay at the bottom until the buy column is on screen.
   var bar = document.getElementById('pmMob'), seen = false;
   function on(){ return cards.filter(function(c){ return c.classList.contains('on'); })[0]; }
@@ -406,8 +500,9 @@ ${MARK ? `    ${TM_HTML}
     var price = c.querySelector('.pm-opt input:checked'), pr = price ? price.closest('.pm-opt').querySelector('.pm-op') : c.querySelector('.pm-price');
     document.getElementById('pmMobP').textContent = pr ? [].filter.call(pr.querySelectorAll('span'), function(s){ return !s.hidden; }).map(function(s){ return s.textContent; })[0] || pr.textContent : '';
     document.getElementById('pmMobS').textContent = c.querySelector('h2').textContent + ' \u00b7 never renews';
-    bar.classList.toggle('on', !seen);
+    bar.classList.toggle('on', !seen && list.hidden);
   }
+  open(!want);
   document.getElementById('pmMobGo').addEventListener('click', function(){ var c = on(); var b = c && c.querySelector('[data-premium-buy]'); if(b) b.click(); });
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){ seen = es.some(function(e){ return e.isIntersecting && e.target.closest('.pm-card').classList.contains('on'); }); mob(); });
