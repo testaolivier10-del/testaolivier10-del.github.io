@@ -531,7 +531,9 @@ const SHELL_BUDGETS = [
   /* 69 -> 70 (new user audit fixes 2026-12, docs/tools-v2-audit-2026-12.md sections 1, 11, 13, 17): sure finger taps
      on the pathway and lab figures (AnpToolKit.tapPick; the loupe itself is tools/loupe.js, loaded on first use), Test
      yourself opening on its test, plain words for the blank label boxes. Lab practical measured 69.9 KB. */
-  ['anatomy-physiology', 70.3], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom
+  /* 70.3 -> 71.8 (picture questions side by side, owner 2027-01-02, spec decision 110): the layout in anp.css and the
+     enlarged picture in anp-questions.js. Lab practical measured 71.6 KB. */
+  ['anatomy-physiology', 71.8], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom
   /* AP® Biology (bio/, a fork of the A&P runtime): bio-core, questions, nav,
      glossary tooltips, bio.css, the generated curriculum, plus the app script
      a page loads (exams.js, the largest, with pages.css and frq-kit.js).

@@ -614,3 +614,13 @@ Site audit follow-up (2026-10-02, workstream W6):
     cx-clearance-knobs (fixed), wr-terms-on-body, wr-synonyms.
     Recheck (2026-12-23): more synonym groups for the part questions (the whole distractor pools are now tested, not
     seeds), subcutaneous/hypodermic kept apart, and a resting or monitored heart pumps at most 8 L/min in problems.
+110. (2027-01-02) **Picture questions side by side** (owner approved the mockup). A student with a 551 px tall window never
+    found Check under a tall picture. Any question with a figure (337 image, 122 graph) now shows the picture beside the
+    answers, Check and the explanation once its card is 640 px wide (a container query, so practice, review and exams
+    each follow their own column); in a narrower card the picture sits above them, sized to the window's height. Enlarge, or a
+    tap on the picture, opens it over the page at the pin (a native dialog; at least 620 px wide, then it scrolls). The
+    pin is centered on its label box with a minimum size, so its "?" stays readable when the picture is small. The credit line
+    moved to the end of the card. Measured on all 459 questions: at 1440 by 800 and 768 by 1024 Check fits on the screen with
+    the question for every one; at 1280 by 551 for 329 of the 337 image questions; on a 390 by 844 phone for 319 of them.
+    On small phones (390 by 664 and under) long answers can still push Check down; the picture stops at 160 px. Presentation only: questions, pins,
+    scoring and ids are unchanged. The exam's review list keeps its own layout.

@@ -26,7 +26,33 @@
     return (fig.covers || []).map(function(b){ return '<span class="anp-cover" aria-hidden="true" style="' + at(b) + '"></span>'; }).join('') +
       // A label printed with a typo, with the right spelling drawn over it.
       (fig.fixes || '') +   // generator-built SVG (scripts/lib/anp-build.mjs fixSvg)
-      (fig.pin ? '<span class="anp-pin" role="img" aria-label="The label in question" style="' + at(fig.pin) + '"><span aria-hidden="true">?</span></span>' : '');
+      (fig.pin ? '<span class="anp-pin" role="img" aria-label="The label in question" style="' + at([fig.pin[0] + fig.pin[2] / 2, fig.pin[1] + fig.pin[3] / 2, fig.pin[2], fig.pin[3]]) + '"><span aria-hidden="true">?</span></span>' : '');
+  }
+  /* The picture at full size over the page, opened at the pin. Escape, Close
+     or a click closes it; the browser's dialog returns the focus. */
+  var ZOOM = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>';
+  function enlarge(fig, q){
+    var d = document.createElement('dialog');
+    if(!d.showModal) return;
+    d.className = 'anp-big';
+    d.setAttribute('aria-label', 'Enlarged picture');
+    d.innerHTML = '<p class="anp-big-bar"><span>' + html(q.q) + '</span><button type="button">Close</button></p><div class="anp-big-view" tabindex="0"></div>';
+    var view = d.lastChild, c = fig.cloneNode(true);
+    var img = c.querySelector('img'); img.loading = 'eager';
+    [].forEach.call(c.querySelectorAll('source'), function(x){ x.sizes = '1100px'; });
+    view.appendChild(c);
+    document.body.appendChild(d);
+    d.addEventListener('click', function(){ d.close(); });
+    d.addEventListener('close', function(){ d.remove(); });
+    d.showModal();
+    // Fit the screen, but never under 620 px wide: past that it scrolls.
+    var k = Math.max(Math.min(view.clientWidth / q.fig.w, view.clientHeight / q.fig.h), Math.min(1, 620 / q.fig.w));
+    c.style.width = Math.round(q.fig.w * k) + 'px';
+    if(q.fig.pin){
+      var p = q.fig.pin;
+      view.scrollLeft = c.offsetWidth * (p[0] + p[2] / 2) / 100 - view.clientWidth / 2;
+      view.scrollTop = c.offsetHeight * (p[1] + p[3] / 2) / 100 - view.clientHeight / 2;
+    }
   }
   function report(q){ return window.LevlReport ? window.LevlReport.button('anp', q.id) : ''; }
   var DIR = [{ v: 'up', label: 'Increases' }, { v: 'down', label: 'Decreases' }, { v: 'none', label: 'No change' }];
@@ -73,12 +99,19 @@
       return '<picture><source type="image/avif" srcset="' + esc(set.join(', ')) + '" sizes="(max-width: 760px) 100vw, 720px">' + img + '</picture>';
     }
     var wrap = document.createElement('div');
-    wrap.className = 'anp-q' + (studyPage() ? ' cx-q' : '');
+    wrap.className = 'anp-q' + (studyPage() ? ' cx-q' : '') + (q.fig ? ' has-fig' + (q.fig.w / q.fig.h > 1.3 ? ' wide-fig' : '') : '');
+    if(q.fig) host.classList.add('anp-q-host');   // the layout follows the card's own width (anp.css)
     wrap.setAttribute('data-qid', q.id);
     var stem = '<p class="anp-q-stem cx-q-stem">' + (opts.n ? '<span class="anp-q-n">' + opts.n + '.</span> ' : '') + html(q.q) + '</p>';
-    var fig = q.fig ? '<div class="anp-q-fig anp-figimg">' + figPicture(q.fig) +
-      figMarks(q.fig) + '</div>' + (q.fig.credit ? '<p class="anp-credit anp-q-credit">' + esc(q.fig.credit) + '</p>' : '') : '';
-    wrap.innerHTML = stem + fig + '<div class="anp-q-body"></div><div class="anp-q-feedback cx-fb" aria-live="polite"></div><div class="anp-q-actions"></div>';
+    var fig = q.fig ? '<div class="anp-q-fig anp-figimg" style="--w:' + q.fig.w + 'px;--r:' + (q.fig.w / q.fig.h).toFixed(4) + '">' + figPicture(q.fig) +
+      figMarks(q.fig) + '</div><button type="button" class="anp-zoom" aria-label="Enlarge picture">' + ZOOM + '<span>Enlarge</span></button>' : '';
+    var credit = q.fig && q.fig.credit ? '<p class="anp-credit anp-q-credit">' + esc(q.fig.credit) + '</p>' : '';
+    wrap.innerHTML = stem + fig + '<div class="anp-q-body"></div><div class="anp-q-feedback cx-fb" aria-live="polite"></div><div class="anp-q-actions"></div>' + credit;
+    if(q.fig){
+      var zoom = function(){ enlarge(wrap.querySelector('.anp-q-fig'), q); };
+      wrap.querySelector('.anp-q-fig').addEventListener('click', zoom);
+      wrap.querySelector('.anp-zoom').addEventListener('click', zoom);
+    }
     var body = wrap.querySelector('.anp-q-body');
     var fb = wrap.querySelector('.anp-q-feedback');
     var actions = wrap.querySelector('.anp-q-actions');
