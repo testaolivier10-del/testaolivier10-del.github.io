@@ -69,7 +69,7 @@ test('the same seed gives the same problem, planted mistakes are caught, and pro
     const all = Array.from({ length: 300 }, (_, i) => arr(X.generate(M.rng(seedOf(i + 1)), t.value))), n = new Set(all.map(p => p.text + JSON.stringify([p.strands, p.map, p.table, p.options]))).size; assert.ok(n >= 200, `${t.value}: ${n}`); }
 });
 
-test('the page script parses, and the tool is registered, Premium, on its topic', () => {
+test('the page script parses, and the tool is registered, free, on its topic', () => {
   assert.doesNotThrow(() => new Function(readFileSync(join(ROOT, 'cellbiology', 'assets', 'tools', 'gene-to-protein-lab.js'), 'utf8')));
-  const t = JSON.parse(readFileSync(join(ROOT, 'cellbiology', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'gene-to-protein-lab'); assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools');
+  const t = JSON.parse(readFileSync(join(ROOT, 'cellbiology', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'gene-to-protein-lab'); assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && !t.premium);
 });

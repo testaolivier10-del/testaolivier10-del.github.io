@@ -54,5 +54,5 @@ test('no blame, no fear, no advice in any text of the tool', () => {
 
 test('the page script parses, and the tool is registered on its three topics', () => {
   assert.doesNotThrow(() => new Function(read('assets', 'tools', 'outbreak-lab.js'))); const t = JSON.parse(read('data', 'pages.json')).tools.find(x => x.slug === 'outbreak-lab');
-  assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools'); assert.deepEqual(t.also.map(a => a.topic), ['transmission', 'vaccines']);
+  assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && !t.premium); assert.deepEqual(t.also.map(a => a.topic), ['transmission', 'vaccines']);
 });
