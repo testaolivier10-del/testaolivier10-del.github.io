@@ -7,7 +7,7 @@
    event removes the same fraction at any N; above K, dN/dt is negative; a
    smaller Δt approaches the smooth curve. Every number in the stimulus tables
    and the numeric answer is recomputed from the model. */
-import { runtime, base, question, frq } from './_shared.mjs';
+import { runtime, base, question, frq, topicOk } from './_shared.mjs';
 
 const SLUG = 'population-growth';
 
@@ -20,6 +20,35 @@ export function expectedRows(ck, M) {
     if (Math.abs(p.t - t) > 1e-9) throw new Error(`time ${t} is not a step of the run`);
     return [String(t), ...ck.cols.map(c => M.fixed(p[c.f], c.d))];
   });
+}
+
+/* The practice problems (kind pop): n draws of each context, every key worked out here by hand from the formula sheet,
+   never through the solver. Returns { errs, count } with the number of different problems seen per ask. */
+export function checkPractice(data, n, map) {
+  const { M, P } = runtime(), errs = [], seen = {}, near = (a, b, t) => Math.abs(a - b) <= t, ids = new Set();
+  for (const c of (data.practice && data.practice.contexts) || []) {
+    if (!c.id || ids.has(c.id)) errs.push(`practice ${c.id}: missing or duplicate id`); ids.add(c.id);
+    if (map !== undefined && !topicOk(c.topic, map)) errs.push(`practice ${c.id}: unknown topic`);
+    for (let s = 1; s <= n; s++) {
+      const x = P.generate.pop(M.rng(s * 7919 + c.id.length), c), pt = P.solve.pop(x).parts, w = `practice ${c.id} draw ${s}`;
+      const bad = (i, v, t) => { if (!near(pt[i].answer, v, t)) errs.push(`${w}: ${pt[i].label} ${pt[i].answer}, by hand ${v}`); };
+      if (/undefined|NaN|\{\w+\}/.test(x.text + JSON.stringify(P.solve.pop(x)))) errs.push(`${w}: an unfilled value`);
+      for (const q of pt) for (const z of q.slips || []) if (q.type === 'num' && near(z.value, q.answer, q.tol)) errs.push(`${w}: a slip equals the answer`);
+      const g = x.r * x.N * (1 - x.N / x.K);
+      if (x.ask === 'rate') { bad(0, x.r * (1 - x.N / x.K), 1e-6); bad(1, g, 1e-6); if (pt[2].correct !== (x.N > x.K ? 2 : 2 * x.N < x.K ? 0 : 1) || 2 * x.N === x.K || x.N === x.K) errs.push(`${w}: what the population does`); }
+      else if (x.ask === 'bd') { bad(0, x.B - x.D, 0); bad(1, (x.B - x.D) / x.N, 1e-9); bad(2, x.N + x.B - x.D, 0); if (x.B === x.D || x.D > x.N) errs.push(`${w}: births and deaths`); }
+      else if (x.ask === 'peak') { bad(0, x.K / 2, 0); bad(1, x.r * x.K / 4, 1e-6); if (pt[2].correct !== (2 * x.N < x.K ? 0 : 1) || 2 * x.N === x.K) errs.push(`${w}: which way to move`); }
+      else if (x.ask === 'findk') { bad(0, x.g / x.N, 1e-9); bad(1, x.N / (1 - x.g / x.N / x.r), pt[1].tol / 2); if (!near(x.g, g, 0.0051)) errs.push(`${w}: the measured growth`); }
+      else if (x.ask === 'factor') {
+        const rise = x.S[2] - x.S[0], flat = Math.max(...x.S) - Math.min(...x.S);
+        if (x.dep ? !(x.S[0] < x.S[1] && x.S[1] < x.S[2] && rise >= 30) : flat > 4) errs.push(`${w}: the data do not settle the factor`);
+        if (pt[0].correct !== (x.v.dep ? 0 : 1)) errs.push(`${w}: the kind of factor`);
+        bad(1, x.N[x.i] * x.S[x.i] / 100, 1e-9);
+      } else errs.push(`${w}: unknown ask ${x.ask}`);
+      (seen[x.ask] = seen[x.ask] || new Set()).add(x.text);
+    }
+  }
+  return { errs, count: Object.fromEntries(Object.entries(seen).map(([k, v]) => [k, v.size])) };
 }
 
 export function check(data, map) {
@@ -70,6 +99,12 @@ export function check(data, map) {
     const a = q1.args || {}, want = M.round(P.rate('log', a.r, a.K, a.N), q1.numeric.decimals || 0);
     if (Math.abs(q1.numeric.answer - want) > 1e-9) errs.push(`${SLUG}:growth:1: answer ${q1.numeric.answer}, the logistic equation gives ${want}`);
   } else errs.push(`${SLUG}:growth:1 (the numeric item) is missing`);
+  // the practice: every key by hand, and no kind runs out (docs/tools-v2-bio-population-growth-brief.md)
+  if (!data.practice) errs.push('"practice" is missing');
+  else {
+    const pr = checkPractice(data, 400, map); errs.push(...pr.errs.slice(0, 20));
+    for (const k of ['rate', 'bd', 'peak', 'findk', 'factor']) if (!((pr.count[k] || 0) >= 300)) errs.push(`practice ${k}: only ${pr.count[k] || 0} different problems in 400 draws`);
+  }
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
   return errs;
 }

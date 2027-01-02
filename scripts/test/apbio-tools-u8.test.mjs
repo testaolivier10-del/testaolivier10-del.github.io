@@ -80,3 +80,12 @@ test('Unit 8 validators catch planted mistakes', async () => {
   const g = data('energy-flow'); g.questions[3].topic = 'not-a-topic';
   assert.ok(ef(g, null).some(e2 => /unknown topic/.test(e2)));
 });
+
+test('population growth practice (tools v2): every key by hand, planted mistakes caught', async () => {
+  const { check, checkPractice } = await import('../lib/apbio-tool-checks/population-growth.mjs');
+  const d = data('population-growth'), r = checkPractice(d, 600);
+  assert.deepEqual(r.errs, []);
+  for (const k of ['rate', 'bd', 'peak', 'findk', 'factor']) assert.ok(r.count[k] > 350, k + ': ' + r.count[k]);
+  const y = data('population-growth'); delete y.practice;
+  assert.ok(check(y, null).some(e => /practice/.test(e)));
+});

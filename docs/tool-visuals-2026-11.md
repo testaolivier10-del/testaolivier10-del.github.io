@@ -75,7 +75,7 @@ the borders lab's three scenes.
 ## Shared drawn town (2026-12-24)
 
 `docs/econ-art.md`: one art library for all sixteen economics tools and five Environmental Science and Human
-Geography tools. Two tools were never rebuilt to tools v2: AP Biology Population growth and AP Precalculus Regression lab.
+Geography tools. The last two tools on the old layout (AP Biology Population growth, AP Precalculus Regression lab) were rebuilt the same day.
 
 ## How to look at every tool
 

@@ -485,6 +485,8 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
    `checkPractice`, with depth floors); Explore words in an `explore` block and practice contexts in a `practice` block.
    Every old record id (`cell-cycle-checkpoints:find-<case>:a`, the questions), `#find`, `#questions` and `#frq` kept.
    Contested points: `docs/apbio-needs-author.md`, heading bio-lean4-v2.
+45. (2026-12-24, tools v2) **Population growth rebuilt** (`docs/tools-v2-bio-population-growth-brief.md`), with practice kind `pop`. No tool
+   of the course is on the old layout now.
 
 ## 4. Map format (Phase 0)
 

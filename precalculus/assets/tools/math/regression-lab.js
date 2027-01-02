@@ -29,7 +29,7 @@
   }
   function n(x, d){
     if(Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x));
-    var s = M.fixed(x, d == null ? 3 : d).replace(/0+$/, '').replace(/\.$/, '');
+    var s = M.fixed(x, d == null ? 3 : d); if(s.indexOf('.') > -1) s = s.replace(/0+$/, '').replace(/\.$/, '');   // never the zeros of 170
     return s === '-0' ? '0' : s;
   }
   function f3(x){ return M.fixed(x, 3); }
@@ -168,6 +168,24 @@
   };
   var DORDER = ['crickets', 'stopping', 'box', 'caffeine', 'practice', 'daylight'];
   function data(id){ var D = DATASETS[id]; return { xs: D.xs.slice(), ys: noisy(D.seed, D.xs, D.make, D.amp) }; }
+
+  /* The simplest model with no residual pattern: the fewest constants, then the data set's own model, then the usual order. */
+  function simplest(id, xs, ys){
+    var ok = MORDER.filter(function(k){ var F = fit(k, xs, ys); return F && !pattern(xs, F.res).pattern; });
+    ok.sort(function(a, b){ return MODELS[a].letters.length - MODELS[b].letters.length || (b === DATASETS[id].best) - (a === DATASETS[id].best); });
+    return ok[0] || null;
+  }
+  /* New measurements of the same thing (Explore's "New data"): the same situation, other noise. Only draws whose
+     residual plots tell the truth are used: the situation's own model is the simplest one with no pattern, and every
+     model that misses the built-in data misses these too (a lucky draw could let a wave through a box's volumes pass). */
+  function verdicts(id, xs, ys){ return MORDER.map(function(k){ var F = fit(k, xs, ys); return F ? pattern(xs, F.res).pattern : null; }); }
+  /* one fit at a time, the slow sinusoid last, stopping at the first that disagrees */
+  function honest(want, best, xs, ys){ return [best].concat(MORDER).every(function(k, i){ if(i && !want[i - 1]) return true; var F = fit(k, xs, ys); return !F || pattern(xs, F.res).pattern === (i > 0); }); }
+  function fresh(id, seed){
+    var D = DATASETS[id], d0 = data(id), want = verdicts(id, d0.xs, d0.ys);
+    for(var s = seed, n0 = 0; n0 < 400; n0++, s++){ var ys = noisy(s, D.xs, D.make, D.amp); if(D.xs.every(function(x, i){ return id === 'daylight' || ys[i] > 0; }) && honest(want, D.best, D.xs, ys) && simplest(id, D.xs, ys) === D.best) return { xs: D.xs.slice(), ys: ys, seed: s }; }
+    return data(id);
+  }
 
   /* ------------------------------------------------------- the drill */
   function choice(key, label, list, practice){
@@ -327,6 +345,6 @@
 
   M.register('regressionLab', {
     MODELS: MODELS, MORDER: MORDER, DATASETS: DATASETS, DORDER: DORDER, KINDS: KINDS, TITLE: TITLE,
-    fit: fit, fnOf: fnOf, allowed: allowed, pattern: pattern, eqTex: eqTex, data: data, peval: peval, n: n, f3: f3, generate: generate
+    fit: fit, fnOf: fnOf, allowed: allowed, pattern: pattern, eqTex: eqTex, data: data, fresh: fresh, simplest: simplest, peval: peval, n: n, f3: f3, generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);

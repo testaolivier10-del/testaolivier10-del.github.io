@@ -1697,6 +1697,8 @@ in each tool's brief.
 | 2026-12-23 | Micro Game lab (recheck fixes) | Cartel drill: a breakdown problem always has a fine below both gains (the no-fine breakdown stays in Explore); no verdict slip reorders the key's own numbers |
 | 2026-12-24 | All economics tools, five Env Sci and Human Geography tools | Redrawn with one shared art library (`docs/econ-art.md`); economics, numbers and grading unchanged |
 | 2026-12-24 | Reagent roadmap | The last band is titled "Aromatic" on the map, because "On a benzene ring" was cut off |
+| 2026-12-24 | AP Biology Population growth | Rebuilt: a meadow of rabbits, three tabs; event years, run length and time step sliders removed from Explore; five kinds of endless practice added |
+| 2026-12-24 | AP Precalculus Regression lab | Rebuilt: seven model cards as the main control, New data button added, prediction slider replaced by a knob on the axis |
 | 2026-12-27 | All tools, look and motion | The drawn people he called goofy are gone: rendered people (MakeHuman, CC0) in EMT, Psychology, Physics, economics, Env Sci, Statistics; scenes and motion per `docs/scene-fx.md`; numbers, controls and grading unchanged |
 | 2026-12-27 | EMT Reference cards, Scenario simulator | Burns shade on the back view of the adult; the not-feeding baby lies on a blanket on his mother's lap instead of between drawn arms |
 | 2026-12-27 | Cell Biology Membrane Potential Lab (new) | Two tabs (Open channels, Change a gradient) instead of every slider on one screen; rest is 80 K⁺ and 3 Na⁺ channels so it reads the notes' −72 mV; free, as the course's first tool | One idea per screen; same numbers as Chapter 9 | `docs/tools-v2-membrane-potential-lab-brief.md` |
