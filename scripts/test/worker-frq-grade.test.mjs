@@ -4,7 +4,7 @@
    grader. Model replies are mocked: no test reaches a real API. */
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import worker from '../../worker/src/index.js';
 import {
   gradeRoute, validateGrade, quoteFound, neutralize, claudeRequest, callClaude, gradeWithClaude, gradeWithBackup,
@@ -514,8 +514,35 @@ test('question text: MathML becomes TeX, figures their alt text, tables rows', (
   assert.equal(htmlText('5 &lt; 6 &amp; 7&nbsp;m&sup2;'), '5 < 6 & 7 m&sup2;');
 });
 
+test('question text carries everything the student reads before the parts, in every course', () => {
+  const dirs = { 'macroeconomics': 1, 'microeconomics': 1, 'human-geography': 1, 'psychology': 1, 'precalculus': 1, 'calculus-bc': 1 };
+  for (const d of Object.keys(dirs)) {
+    for (const n of readdirSync(`${d}/assets/frq`).filter((x) => x !== 'index.json')) {
+      const f = JSON.parse(readFileSync(`${d}/assets/frq/${n}`, 'utf8'));
+      const q = questionText(f);
+      for (const h of [f.intro, f.scenario, f.stimulus && f.stimulus.html, ...(f.readings || []).map((r) => r.html)].filter(Boolean)) {
+        assert.ok(q.includes(htmlText(h)), `${d}/${n} is missing or cut`);
+      }
+      for (const t of f.restricted || []) assert.ok(q.includes(t), `${d}/${n} restricted term ${t}`);
+    }
+  }
+  // A question with only a stimulus keeps the exact text its cached grades were made from.
+  const bio = questionText({ title: 'T', points: 1, stimulus: { title: 'S', html: '<p>x</p>' }, parts: [{ label: 'a', points: 1, prompt: 'p' }] });
+  assert.equal(bio, 'Question: T (1 points)\nStimulus title: S\nStimulus:\nx\n\nPart (a), 1 point: p');
+});
+
+test('validateGrade: parts labelled "B(i)" pass, with or without the brackets; a wrong label still fails', () => {
+  const f = { parts: [{ label: 'A', rubric: [{ point: 'x' }] }, { label: 'B(ii)', rubric: [{ point: 'y' }] }] };
+  const a = { A: 'the first answer', 'B(ii)': 'the second answer' };
+  const g = (l) => ({ parts: [{ label: 'A', points: [{ quote: 'the first answer', reason: 'r', earned: true }] },
+    { label: l, points: [{ quote: 'the second answer', reason: 'r', earned: true }] }], summary: 's' });
+  for (const l of ['B(ii)', '(B(ii))', 'Bii', 'b(ii)', 'Part B(ii)']) assert.equal(validateGrade(g(l), f, a)?.got, 2, l);
+  for (const l of ['B(i)', 'B', 'C(ii)', '']) assert.equal(validateGrade(g(l), f, a), null, l);
+});
+
 test('calibration: one per course, each a real question whose rubric it copies, full / partial / none', () => {
-  const dir = { apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apstat: 'statistics', apenv: 'environmental-science', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography' };
+  const dir = { apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apstat: 'statistics', apenv: 'environmental-science', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography',
+    appsych: 'psychology', apprecalc: 'precalculus', apcalcbc: 'calculus-bc' };
   for (const c of FRQ_COURSES) {
     const cal = CALIBRATION[c];
     assert.ok(cal, c);
