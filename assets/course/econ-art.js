@@ -14,7 +14,7 @@
   function C(c, x, y, r){ return '<circle class="' + c + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '"/>'; }
   function hash(i){ return ((i * 2654435761) >>> 0) % 997; }
 
-  /* the same person as one of the rendered people (assets/course/people/, scripts/people/). A state person wears the white
+  /* the same person as one of the drawn people (assets/course/people/, scripts/people/). A state person wears the white
      shirt picture with the group's fill multiplied through the shirt's own mask, so the folds stay and the color still
      carries the state; a hat or an apron is drawn on. */
   var FOLK = ['adult-cA', 'female2-cG', 'adult3-cE', 'female-cF', 'adult2-cC', 'adultold-cE', 'female2-cF', 'adult3-cD', 'femaleold-cH', 'adult-cB', 'female-cH', 'adult2-cJ'],

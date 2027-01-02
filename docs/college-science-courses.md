@@ -32,7 +32,7 @@ Study path: `parts` in `assets/path/<key>.json` (from the map) gives "Part 2" as
   place; compared with `2026-12i-college-science.sql` by md5 (two functions differ in one comment each, as at the last launch).
 - Premium: $29 a semester (150 days), $49 a year (365), on sale since 2026-12-28 (evening). Six Polar products; their ids are in
   `LIVE_PRODUCTS` (`worker/src/premium.js`). The founding 30% off covers every product until January 31, 2027.
-- Free: Chapters 1 and 2, all notes, 15 questions a day, one exam, one tool. He was asked if the first chapter of Part 2 should be
+- Free: Chapters 1 and 2, all notes, 15 questions a day, one exam, three tools (Evolution, which has four, two; owner 2027-01-01). He was asked if the first chapter of Part 2 should be
   free too and did not say; it is not.
 - Held back: the sitemap and the ChatGPT app. Still open: the points for a person (`docs/college-science-needs-author.md`).
 

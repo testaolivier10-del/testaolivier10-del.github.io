@@ -1,11 +1,11 @@
 /* Risk Lab (nutrition/tools/risk-lab.html): docs/tools-v2-risk-lab-brief.md. OWNED BY THIS TOOL ONLY.
-   One idea: a percent in a headline means little until you know the risk it starts from. Two crowds of 1,000 rendered people stand in
+   One idea: a percent in a headline means little until you know the risk it starts from. Two crowds of 1,000 drawn people stand in
    a park, without and with a food. Whoever gets the disease steps to the front. Move the starting risk: the newspaper above stays the
    same, and the number of people behind it changes.
 
    Every person is really there: 1,000 on each side, and the shirts are counted, never estimated. All bodies have one height.
    cur() is the setting that the picture shows at this moment (it runs after the knob); people, labels and the sentence all read it.
-   Model: NtrMath.riskLab. People: assets/course/people/ (MakeHuman, CC0), white shirts dyed through their own mask. Kit: LevlKit2. */
+   Model: NtrMath.riskLab. People: assets/course/people/ (drawn: scripts/people/drawn), white shirts dyed through their own mask. Kit: LevlKit2. */
 (function(){
   'use strict';
   var T = window.NtrTools, M = window.NtrMath, K = window.LevlKit2, X = M && M.riskLab;
@@ -17,7 +17,7 @@
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   var INK = '#22303A', ANY = '#A63C00', EXT = '#B3124A', SPA = '#0A6E7D'; // one color per idea: gets it anyway, extra, spared. The picture keeps them in dark mode
 
-  /* ---- the people: four rendered adults of one height; shirts in pale colors, or dyed */
+  /* ---- the people: four drawn adults of one height; shirts in pale colors, or dyed */
   var WHO = ['female', 'adult2', 'female2', 'adult'], FILE = { adult: 'adult-cW', adult2: 'adult2-cW', female: 'female-cX', female2: 'female2-cX' }, IMG = {}, SP = {}, SH = {}, waiting = [];
   var DYE = { any: '#F58A3C', ext: '#E3215F', spa: '#1FB2C4', p0: '#FFFFFF', p1: '#D5E2EE', p2: '#F1E6CC', p3: '#D8E6D2', p4: '#E8DCE8' }, MIP = [10, 14, 19, 26, 36, 50, 70, 98, 137, 192, 268];
   Object.keys(FILE).forEach(function(w){ [FILE[w], w + '-shirt'].forEach(function(f){ var i = new Image(); IMG[f] = i; i.onload = function(){ i.ok = true; waiting.forEach(function(g){ g(); }); }; i.src = BASE + f + '.webp'; }); });

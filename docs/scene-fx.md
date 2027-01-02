@@ -10,7 +10,11 @@ move in the picture, calmly, all the time; nothing moves that would be read as d
 - `live(host)`: the CSS motion classes (`fx-drift`, `fx-sway`, `fx-swim`, `fx-float`, `fx-wave` ...) inside host share one
   clock, so redrawing the SVG on a drag never makes a cloud or a fish jump back. Call it once per scene box.
 - `canvas(host, { draw, step, before })`: smoke, haze, rain. Stops off screen; with motion off it draws one still frame.
-- `art.person`, `art.cast`, `art.act`: rendered people standing, in a pose (psychology) or doing something (strips);
+- People (2027-01-01): the owner found the rendered 3D people "goofy" and wanted them to "fit the rest of the style". He chose flat drawn
+  people with faces. All 41 pictures in `assets/course/people/` are now drawn by `scripts/people/drawn/build.mjs` (same names, frames and
+  places, so no tool changed). The EMT patients (`nremt/`) stay rendered ("the emt people can stay"). Where a row below says rendered
+  people outside EMT, they are drawn now.
+- `art.person`, `art.cast`, `art.act`: drawn people standing, in a pose (psychology) or doing something (strips);
   `art.animal`: rendered animals, some grazing or walking; `art.lab`: a quiet classroom behind an experiment. How they are
   made: `scripts/people/README.md`. `EconArt` (docs/econ-art.md) uses the same people, trees and sky.
 - `art.*`: clouds, ridges, trees (with health), fish, water plants, waves, sun, stars, grass, molecules, as SVG strings.

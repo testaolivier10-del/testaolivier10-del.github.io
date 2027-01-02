@@ -4,7 +4,7 @@
 
    Every person walks to where the model puts them (SgyMath.jobChairsLab.place), so the picture is the model's answer. The sign
    by the bench counts the people whose place is the bench. People differ in look; certificates are never tied to look.
-   People: the rendered cast (assets/course/people/, MakeHuman, CC0), shirts recolored here. Kit: LevlKit2 on the Tool Studio. */
+   People: the drawn cast (assets/course/people/, scripts/people/drawn), shirts recolored here. Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';
   var T = window.SgyTools, M = window.SgyMath, K = window.LevlKit2, X = M && M.jobChairsLab, CAST = window.LevlCast;
@@ -19,7 +19,7 @@
   function rr(c, x, y, w, h, r){ c.beginPath(); if(c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
   function lg(c, x0, y0, x1, y1, s){ var g = c.createLinearGradient(x0, y0, x1, y1); s.forEach(function(v, i){ g.addColorStop(s.length < 2 ? 0 : i / (s.length - 1), v); }); return g; }
 
-  /* ================================================================ the people: six rendered adults, each with other shirts */
+  /* ================================================================ the people: six drawn adults, each with other shirts */
   var WHO = ['adult', 'female2', 'adult3', 'female', 'adult2', 'adultold'], ORDER = [[0, 1, 2, 3, 4, 5], [3, 4, 5, 1, 0, 2], [1, 5, 3, 0, 2, 4], [5, 1, 0, 3, 4, 2]]; // every six in line hold all six looks
   var SHIRT = { adult: [217, 0.5, 26, 0.7], female2: [44, 0.5, 13, 0.62], female: [338, 0.3, 24, 0.5], adult2: [157, 0.25, 32, 0.3], adultold: [212, 0.2, 26, 0.36], adult3: [46, 0, 40, 0.16] }; // hue of the shirt, least saturation, width, its usual saturation
   var DYE = [null, ['#C8553D', '#4C7A3D', '#7A5AA8'], ['#2E7D8C', '#B5487A', '#C7962B'], ['#6B7A89', '#3E6FB0', '#A0522D']];

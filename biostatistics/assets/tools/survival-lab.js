@@ -4,7 +4,7 @@
    Ten people walk along the months on a path by a river, a lane each. An event is a stone they sit down on, leaving is a gate into the mist.
    Above them, on the same scale, a stone wall is the curve: each event cuts it down. S.L holds the people, S.now the month that has been
    reached. The wall, the chips, the lanes and the sentence all read these two; A holds only what is still moving toward them.
-   Model: BstMath.survivalLab. People: assets/course/people/cast-*.webp (MakeHuman, CC0). Kit: LevlKit2 on the Tool Studio. */
+   Model: BstMath.survivalLab. People: assets/course/people/cast-*.webp (drawn: scripts/people/drawn). Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';
   var T = window.BstTools, M = window.BstMath, K = window.LevlKit2, X = M && M.survivalLab;
@@ -30,7 +30,7 @@
   function gate(c, x, y, h, open){ // leaving: two posts and a gate that swings open
     c.lineCap = 'round'; box(c, x - h * 0.34, y - h * 0.86, h * 0.1, h * 0.88, '#6B4526'); box(c, x + h * 0.3, y - h * 0.86, h * 0.1, h * 0.88, '#6B4526'); var w = h * 0.6 * mix(1, 0.34, open), x0 = x - h * 0.24, d = h * 0.14 * open; [0.7, 0.42, 0.16].forEach(function(q){ poly(c, [x0, y - h * q, x0 + w, y - h * q + d, x0 + w, y - h * q + d + h * 0.09, x0, y - h * q + h * 0.09], '#9A6A3C'); }); poly(c, [x0 + w - h * 0.07, y - h * 0.78 + d, x0 + w, y - h * 0.78 + d, x0 + w, y - h * 0.04 + d, x0 + w - h * 0.07, y - h * 0.04 + d], '#80552E');
   }
-  // rendered people: standing (their legs are swung for a walk), sitting, and seen from behind
+  // drawn people: standing (their legs are swung for a walk), sitting, and seen from behind
   var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), PIC = {}, LOADED = null;
   var WHO = [['female2', 219, 74], ['adult', 240, 81], ['adult3', 243, 82], ['female', 220, 75], ['adult2', 245, 82]], POSE = { stand: 0, sit: 9, away: 11 };
   function pic(n){ var p = PIC[n]; if(!p){ p = PIC[n] = new Image(); p.onload = function(){ if(LOADED) LOADED(); }; p.src = BASE + 'cast-' + n + '.webp'; } return p.complete && p.naturalWidth ? p : null; }

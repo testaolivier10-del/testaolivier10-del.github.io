@@ -6,7 +6,7 @@
 
    The flags on the poles climb only when everybody has arrived, so picture and numbers cannot disagree. Looks are never tied to a
    crowd, a ticket or a flag. Model: SgyMath.thirdVariableLab (80 whole people). People: the rendered cast (assets/course/people/,
-   MakeHuman, CC0), shirts recolored here as in crime-count-lab.js. Kit: LevlKit2 on the Tool Studio. */
+   scripts/people/drawn), shirts recolored here as in crime-count-lab.js. Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';
   var T = window.SgyTools, M = window.SgyMath, K = window.LevlKit2, X = M && M.thirdVariableLab, CAST = window.LevlCast;

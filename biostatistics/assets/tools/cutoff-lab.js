@@ -5,7 +5,7 @@
    both lanes: whoever stands past it holds up a card, called positive. A plum edge marks a mistake. On the wall a screen draws the ROC curve while the rope
    moves. Tab 2 keeps rope and test and changes who comes in: the screen shows 100 positive results, and how many of them are really ill.
    S.ill and S.well hold the people, S.c the rope; A holds what is still moving toward them. Heads, screen and sentence all read S.
-   Model: BstMath.cutoffLab. People: assets/course/people (MakeHuman, CC0). Kit: LevlKit2 on the Tool Studio. */
+   Model: BstMath.cutoffLab. People: assets/course/people (drawn: scripts/people/drawn). Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';
   var T = window.BstTools, M = window.BstMath, K = window.LevlKit2, X = M && M.cutoffLab;
@@ -24,7 +24,7 @@
   function rr(c, x, y, w, h, r, col){ c.beginPath(); c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); c.fillStyle = col; c.fill(); }
   function lin(c, y0, y1, st){ var g = c.createLinearGradient(0, y0, 0, y1); st.forEach(function(q){ g.addColorStop(q[0], q[1]); }); return g; }
   function across(c, x0, x1, st){ var g = c.createLinearGradient(x0, 0, x1, 0); st.forEach(function(q){ g.addColorStop(q[0], q[1]); }); return g; }
-  // rendered people in white shirts, and the outline of each shirt, which is dyed: rust for the ill, teal for the healthy
+  // drawn people in white shirts, and the outline of each shirt, which is dyed: rust for the ill, teal for the healthy
   var BASE = (function(){ var s = document.querySelector('script[src*="scene-fx"]'); return (s ? s.src : '../../assets/course/').replace(/scene-fx.*$/, '') + 'people/'; })(), PIC = {}, LOADED = null, WHO = [['adult', 'cW'], ['female2', 'cX'], ['adult2', 'cW'], ['female', 'cX']];
   function pic(n){ var p = PIC[n]; if(!p){ p = PIC[n] = new Image(); p.onload = function(){ if(LOADED) LOADED(); }; p.src = BASE + n + '.webp'; } return p.complete && p.naturalWidth ? p : null; }
   WHO.forEach(function(w){ pic(w[0] + '-' + w[1]); pic(w[0] + '-shirt'); });

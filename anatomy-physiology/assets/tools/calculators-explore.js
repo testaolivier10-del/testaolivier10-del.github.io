@@ -626,7 +626,7 @@
     function hy(cm){ return 400 - cm * 1.82; }            // the height rule: floor at y 400
     function kgX(kg){ return 196 + (kg - 40) / 110 * 236; }
     function cat(b){ return b < 18.5 ? 'Underweight' : b < 25 ? 'Healthy weight' : b < 30 ? 'Overweight' : 'Obesity'; }
-    /* The man on the scale: one rendered figure at five weights (assets/course/people/act-bmi.webp, scripts/people/acts.py), drawn to the
+    /* The man on the scale: one drawn figure at five weights (assets/course/people/act-bmi.webp, scripts/people/acts.py), drawn to the
        height on the rule. The frame nearest the BMI is stretched a little to its exact width (mass grows with height × width²). */
     var MAN = [156, 420, 0.9937, 0.9116, 0.5], MBMI = [15.5, 19, 23.5, 30, 38], MCUT = [17, 21.2, 26.6, 34];
     function manAt(R, cm, kg){

@@ -5,7 +5,7 @@
    the people, the gardens, the two likeness numbers and the split bar all move with it.
 
    The model is in DvpMath.twinLab and names nothing of this scene, so Introductory Psychology can put its own picture on
-   it. Everything drawn here is read from V (the shown settings), which runs to S.st. Kit: LevlKit2. People: MakeHuman, CC0. */
+   it. Everything drawn here is read from V (the shown settings), which runs to S.st. Kit: LevlKit2. People: scripts/people/drawn. */
 (function(){
   'use strict';
   var T = window.DvpTools, M = window.DvpMath, K = window.LevlKit2, X = M && M.twinLab;

@@ -6,7 +6,7 @@
    Tab 2: a low ground of manual jobs and a hill of office jobs, each as wide as its number of jobs, and the same hundred families.
 
    Every number on the picture is worked out from D (what is drawn), also in the middle of a change. Model: SgyMath.mobilityLadderLab.
-   US moves are sourced, all incomes are invented. People: the rendered cast (assets/course/people/, MakeHuman, CC0), shirts recolored
+   US moves are sourced, all incomes are invented. People: the drawn cast (assets/course/people/, scripts/people/drawn), shirts recolored
    here as in job-chairs-lab.js; who is born where is chance. Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';

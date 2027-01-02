@@ -4,7 +4,7 @@
    all balloons is the snapshot of this year. The colored trail is one group, followed. Second tab: twelve people, some leave, and the mean lies.
 
    What is drawn is read from V (the year, the world, the ages), which runs to the setting in S.st, and the numbers on the balloons and in
-   the sentence come from the same score(). Model: DvpMath.cohortLab. Kit: LevlKit2 on the Tool Studio. People: MakeHuman, CC0. */
+   the sentence come from the same score(). Model: DvpMath.cohortLab. Kit: LevlKit2 on the Tool Studio. People: scripts/people/drawn. */
 (function(){
   'use strict';
   var T = window.DvpTools, M = window.DvpMath, K = window.LevlKit2, X = M && M.cohortLab;
@@ -21,7 +21,7 @@
   var INK = '#2A2233', SLATE = '#33475B', RAMP = ['#5B2A62', '#7A2F6B', '#96355F', '#AE4450', '#BF5A3E', '#C67A2C', '#B8921F', '#8E9A2B', '#5C9440', '#33895C', '#1C7E78', '#1F6C94', '#3557A3'];
   function tone(b){ return RAMP[clamp(Math.round((b - 1885) / 10), 0, 12)]; }
 
-  /* ================================================================ people: a rendered figure, the shirt in the color of the birth year, older from 60 on */
+  /* ================================================================ people: a drawn figure, the shirt in the color of the birth year, older from 60 on */
   var BODY = [['female-cF', 'femaleold-cH', 1, 0.94], ['adult-cA', 'adultold-cE', 1, 1], ['female2-cG', 'femaleold-cH', 0.52, 0.94], ['adult2-cC', 'adultold-cE', 0.52, 1], ['adult3-cD', 'adultold-cE', 0.92, 1], ['girl-cL', 'child-cK', 1, 0.8], ['toddler-cK', 'toddler-cK', 1, 0.62]], IMG = {}, SPR = {}, onArt = function(){};
   function img(n){ if(!IMG[n]){ var i = new Image(), sc = document.querySelector('script[src*="scene-fx"]'); i.src = (sc ? sc.src.replace(/scene-fx\.js.*$/, '') : '../../assets/course/') + 'people/' + n + '.webp'; i.onload = function(){ onArt(); }; IMG[n] = i; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; }
   function figure(kind, old, col, px){

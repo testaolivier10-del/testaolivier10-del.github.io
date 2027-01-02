@@ -47,7 +47,7 @@ test('every kind goes on and on', () => {
   for (const t of X.TYPES) { const S = new Set(), k = new Set(); for (let i = 1; i <= 1000; i++) { const p = arr(X.generate(M.rng(seedOf(i)), t.value)); S.add(JSON.stringify([p.st, p.after, p.text])); if (p.kind) k.add(p.kind); } assert.ok(S.size >= 200, `${t.value}: ${S.size}`); if (t.value === 'cover') assert.equal(k.size, 13); }
 });
 
-test('the page script parses, and the tool is registered as Premium on its topic', () => {
+test('the page script parses, and the tool is registered as free on its topic', () => {
   assert.doesNotThrow(() => new Function(readFileSync(join(ROOT, 'collegephysics', 'assets', 'tools', 'lens-lab.js'), 'utf8')));
-  const t = JSON.parse(readFileSync(join(ROOT, 'collegephysics', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'lens-lab'); assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools');
+  const t = JSON.parse(readFileSync(join(ROOT, 'collegephysics', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'lens-lab'); assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && !t.premium);
 });

@@ -289,7 +289,7 @@ the concept; no blocks or bare charts), what is done (Country A drawn as a count
 ## The look of the tools (2026-12-27)
 
 `docs/scene-fx.md` is the status file: the owner's ask (better visuals and motion, same tools), `assets/course/scene-fx.js`,
-the rendered people and animals (`scripts/people/README.md`, `scripts/scene-art/`) and which tools are redrawn.
+the people (drawn flat since 2027-01-01, `scripts/people/drawn/`; only the EMT patients are rendered), the rendered animals (`scripts/scene-art/`) and which tools are redrawn.
 
 ## Database backups
 

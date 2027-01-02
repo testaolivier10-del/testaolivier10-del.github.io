@@ -61,6 +61,6 @@ test('the problems vary, and every answer and every change is used', () => {
 test('the page script parses, and the tool is registered on its topic', () => {
   assert.doesNotThrow(() => new Function(readFileSync(join(ROOT, 'biochemistry', 'assets', 'tools', 'oxygen-binding-lab.js'), 'utf8')));
   const t = JSON.parse(readFileSync(join(ROOT, 'biochemistry', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'oxygen-binding-lab');
-  assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools');
+  assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && !t.premium);
 });
 pctFull(26, 26, 1);

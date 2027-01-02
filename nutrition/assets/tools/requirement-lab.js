@@ -5,7 +5,7 @@
 
    All bodies have one size: need is where a person stands, never how a person looks. Nobody is told what to eat.
    A.px is where the line stands now; shirts, counts and words all read it. Model: NtrMath.requirementLab (counts are exact).
-   People: rendered (assets/course/people/, MakeHuman, CC0), white shirts dyed through their own mask. Kit: LevlKit2. */
+   People: drawn (assets/course/people/, scripts/people/drawn), white shirts dyed through their own mask. Kit: LevlKit2. */
 (function(){
   'use strict';
   var T = window.NtrTools, M = window.NtrMath, K = window.LevlKit2, X = M && M.requirementLab;
@@ -19,7 +19,7 @@
   function toward(v, t, d){ return v < t ? Math.min(t, v + d) : Math.max(t, v - d); }
   var INK = '#22303A', OK = '#0A6E7D', NO = '#B34700', UL = '#8C1D40', LINE = '#1E3A5F'; // one color per idea: enough, short, too much, the line. The picture keeps them in dark mode
 
-  /* ---- the people: four rendered adults of one height in white shirts, dyed teal or orange */
+  /* ---- the people: four drawn adults of one height in white shirts, dyed teal or orange */
   var WHO = { women: ['female', 'female2'], men: ['adult', 'adult2'], all: ['female', 'adult2', 'female2', 'adult'] }, FILE = { adult: 'adult-cW', adult2: 'adult2-cW', female: 'female-cX', female2: 'female2-cX' }, DYE = { no: '#F0813A', ok: '#17A2B5', q: null }, IMG = {}, SP = {}, waiting = [];
   Object.keys(FILE).forEach(function(w){ [FILE[w], w + '-shirt'].forEach(function(f){ var i = new Image(); IMG[f] = i; i.onload = function(){ i.ok = true; waiting.forEach(function(g){ g(); }); }; i.src = BASE + f + '.webp'; }); });
   function sprite(w, dye, h, dpr){
