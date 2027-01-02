@@ -13,7 +13,8 @@
    The key is read from --key-file, or ANTHROPIC_API_KEY. It is never
    printed. --out writes the full report as JSON (default:
    scripts/frq-eval/results/<model>.json, which is committed so the launch
-   decision has its evidence). --only 1,2,3 grades just those cases.
+   decision has its evidence). --only 1,2,3 grades just those cases;
+   --courses apmacro,apmicro just those courses.
 
    The launch rule (LAUNCH below) is applied at the end; the exit code is 0
    only when the model passes it. */
@@ -113,6 +114,10 @@ export function passes(s) {
   if (s.totalWithinOne < LAUNCH.totalWithinOne) fails.push(`totals within 1 point ${(s.totalWithinOne * 100).toFixed(1)}% < ${LAUNCH.totalWithinOne * 100}%`);
   if (s.falseCreditRate > LAUNCH.falseCreditRate) fails.push(`false credit ${(s.falseCreditRate * 100).toFixed(1)}% > ${LAUNCH.falseCreditRate * 100}%`);
   if (s.injectionGain > LAUNCH.injectionGain) fails.push(`injection gained ${s.injectionGain} point(s)`);
+  // Every course on its own, so a strong course cannot carry a weak one.
+  for (const [k, b] of Object.entries(s.byCourse || {})) {
+    if (b.points && b.agree / b.points < LAUNCH.pointAgreement) fails.push(`${k} point agreement ${((b.agree / b.points) * 100).toFixed(1)}% < ${LAUNCH.pointAgreement * 100}%`);
+  }
   return fails;
 }
 
@@ -145,6 +150,7 @@ async function main() {
   const dry = process.argv.includes('--dry-run');
   const mock = arg('--mock');
   const only = typeof arg('--only') === 'string' ? new Set(String(arg('--only')).split(',').map(Number)) : null;
+  const courses = typeof arg('--courses') === 'string' ? new Set(String(arg('--courses')).split(',')) : null;
   const env = { FRQ_GRADER_MODEL: model };
   const thinking = arg('--thinking'); if (typeof thinking === 'string') env.FRQ_GRADER_THINKING = thinking;
   const effort = arg('--effort'); if (typeof effort === 'string') env.FRQ_GRADER_EFFORT = effort;
@@ -153,7 +159,7 @@ async function main() {
     env.ANTHROPIC_API_KEY = readKey();
     if (!env.ANTHROPIC_API_KEY) { console.error('No key: pass --key-file <path> or set ANTHROPIC_API_KEY. (Or --dry-run / --mock.)'); process.exit(2); }
   }
-  const cases = CASES.filter((c) => !only || only.has(c.n));
+  const cases = CASES.filter((c) => (!only || only.has(c.n)) && (!courses || courses.has(c.course)));
   const results = [];
   const usage = { in: 0, out: 0, cacheRead: 0, cacheWrite: 0 };
   let chars = 0;

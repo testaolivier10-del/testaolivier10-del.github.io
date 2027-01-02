@@ -30,7 +30,7 @@ export const THUMB_WIDTHS = [480, 960];
 export const COURSE_DIRS = {
   nremt: 'nremt', ochem: 'ochem', anp: 'anatomy-physiology', apbio: 'bio', apchem: 'chem',
   apphys: 'physics', apcalc: 'calculus', apcalcbc: 'calculus-bc', apstat: 'statistics', apenv: 'environmental-science',
-  appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography', genetics: 'genetics', nutrition: 'nutrition', developmentalpsychology: 'developmentalpsychology', sociology: 'sociology', intropsychology: 'intropsychology', collegecalculus: 'collegecalculus', generalbiology: 'generalbiology', immunology: 'immunology', biostatistics: 'biostatistics', humanphysiology: 'humanphysiology', ecology: 'ecology', evolution: 'evolution', collegephysics: 'collegephysics', generalchemistry: 'generalchemistry', cellbiology: 'cellbiology', microbiology: 'microbiology', biochemistry: 'biochemistry',
+  appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography', genetics: 'genetics',
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -67,7 +67,7 @@ export function validate(data, root = ROOT) {
       const dir = COURSE_DIRS[v.course];
       if (!new RegExp(`^${dir}/(notes|lessons)/[a-z0-9-]+\\.html$`).test(p)) errs.push(`${where}: page ${p} is not a ${dir}/notes or ${dir}/lessons page`);
       else if (!existsSync(join(root, p))) errs.push(`${where}: page ${p} does not exist`);
-      if (seenPage.has(p)) errs.push(`${where}: page ${p} already shows ${seenPage.get(p)} (one video per page)`);
+      if (seenPage.get(p) === v.id) errs.push(`${where}: page ${p} listed twice`);
       seenPage.set(p, v.id);
     }
     const ch = v.chapters || [];
@@ -90,7 +90,8 @@ export function loadVideos(root = ROOT) {
   if (cached && root === ROOT) return cached;
   const data = JSON.parse(readFileSync(join(root, DATA_FILE), 'utf8'));
   const byPage = new Map();
-  for (const v of data.videos || []) for (const p of v.pages || []) byPage.set(p, v);
+  // A page can show several videos (owner, 2026-12-24): stacked in the data file's order, which is posting order.
+  for (const v of data.videos || []) for (const p of v.pages || []) byPage.set(p, [...(byPage.get(p) || []), v]);
   const out = { data, byPage };
   if (root === ROOT) cached = out;
   return out;
@@ -111,7 +112,7 @@ export function displayTitle(v) {
    not teach, so a chapter called "Next: the elements of life" is not a use
    of a later topic's term. NREMT and ochem have no such check. */
 const NAV_REF = { anp: 'anp-nav-ref', apbio: 'bio-nav-ref', apchem: 'chem-nav-ref', apphys: 'phys-nav-ref',
-  apcalc: 'calc-nav-ref', apcalcbc: 'calc-nav-ref', apstat: 'stat-nav-ref', apenv: 'env-nav-ref', appsych: 'psy-nav-ref', apprecalc: 'pcalc-nav-ref', apmacro: 'mac-nav-ref', apmicro: 'mic-nav-ref', aphug: 'hug-nav-ref', genetics: 'gen-nav-ref', nutrition: 'ntr-nav-ref', developmentalpsychology: 'dvp-nav-ref', sociology: 'sgy-nav-ref', intropsychology: 'ips-nav-ref', collegecalculus: 'ccl-nav-ref', generalbiology: 'gbi-nav-ref', immunology: 'imm-nav-ref', biostatistics: 'bst-nav-ref', humanphysiology: 'hph-nav-ref', ecology: 'eco-nav-ref', evolution: 'evo-nav-ref', collegephysics: 'cph-nav-ref', generalchemistry: 'gch-nav-ref', cellbiology: 'cel-nav-ref', microbiology: 'mbi-nav-ref', biochemistry: 'bch-nav-ref' };
+  apcalc: 'calc-nav-ref', apcalcbc: 'calc-nav-ref', apstat: 'stat-nav-ref', apenv: 'env-nav-ref', appsych: 'psy-nav-ref', apprecalc: 'pcalc-nav-ref', apmacro: 'mac-nav-ref', apmicro: 'mic-nav-ref', aphug: 'hug-nav-ref', genetics: 'gen-nav-ref' };
 
 /* `strip` is the form at the top of a topic (notes pages and the textbooks; course redesign r4, decision 4): a
    small preview strip (thumbnail with play button and length, title, "Watch it here, or keep reading") that
@@ -244,14 +245,15 @@ function placeReader(rel, html, videos) {
 
 function placeVideo(rel, html, videos) {
   const stripped = html.replace(BLOCK_RE, '');
-  const v = videos.byPage.get(rel);
-  if (!v) return stripped;
+  const got = videos.byPage.get(rel);
+  const list = !got ? [] : Array.isArray(got) ? got : [got];
+  if (!list.length) return stripped;
   const spot = SPOTS.find((s) => s.test.test(rel));
   if (!spot) throw new Error(`${rel}: ${DATA_FILE} lists a video for a page that has no video spot`);
   const m = stripped.match(spot.re);
   if (!m) throw new Error(`${rel}: the page has no place for its video (scripts/lib/videos.mjs SPOTS)`);
   const at = m.index + m[0].length;
-  return stripped.slice(0, at) + videoBlock(v, { compact: spot.compact, strip: !!spot.strip, kind: spot.kind }) + stripped.slice(at);
+  return stripped.slice(0, at) + list.map((v) => videoBlock(v, { compact: spot.compact, strip: !!spot.strip, kind: spot.kind })).join('') + stripped.slice(at);
 }
 
 /* Chapters from a YouTube description: lines that start with m:ss or h:mm:ss. */

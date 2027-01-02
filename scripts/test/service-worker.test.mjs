@@ -15,7 +15,7 @@ import vm from 'node:vm';
 const SRC = readFileSync('sw.js', 'utf8');
 const ORIGIN = 'https://levlprep.com';
 
-function boot({ fetchImpl, tabs = [] } = {}) {
+function boot({ fetchImpl, tabs = [], timer = setTimeout } = {}) {
   const handlers = {};
   const stores = new Map();
   const opened = [];
@@ -58,7 +58,7 @@ function boot({ fetchImpl, tabs = [] } = {}) {
   class Req {
     constructor(url, init = {}) { if (url && typeof url === 'object' && url.url) { init = { mode: url.mode, ...init }; url = url.url; } this.url = new URL(url, ORIGIN + '/').href; this.cache = init.cache; this.method = 'GET'; this.mode = init.mode || 'cors'; this.headers = new Headers(init.headers || {}); }
   }
-  const sandbox = { self, caches, fetch: fetchImpl || (async () => new Response('x', { status: 200 })), Request: Req, Response, Headers, URL, Promise, setTimeout, clearTimeout, console };
+  const sandbox = { self, caches, fetch: fetchImpl || (async () => new Response('x', { status: 200 })), Request: Req, Response, Headers, URL, Promise, setTimeout: timer, clearTimeout, console };
   vm.createContext(sandbox);
   vm.runInContext(SRC, sandbox, { filename: 'sw.js' });
   return { handlers, stores, clients, opened, Req };
@@ -172,4 +172,34 @@ test('network-first pages fall back to the cache after a few seconds, not never'
   const m = SRC.match(/const NETWORK_TIMEOUT_MS = (\d+);/);
   assert.ok(m, 'no network timeout');
   assert.ok(Number(m[1]) >= 3000 && Number(m[1]) <= 4000);
+});
+
+/* A slow connection once put an eight week old home page on screen (2027-01-02). */
+async function openSlowly(ageDays, { fails = false, date = true } = {}) {
+  let answer;
+  const net = new Promise((ok, no) => { answer = () => (fails ? no(new TypeError('offline')) : ok(resp(200))); });
+  const { handlers, stores, Req } = boot({ fetchImpl: () => net, timer: (fn) => setTimeout(fn, 1) });
+  const old = resp(200);
+  if (date) old.headers.set('date', new Date(Date.now() - ageDays * 864e5).toUTCString());
+  old.saved = true;
+  stores.set('levlprep-v-test', new Map([[ORIGIN + '/', old]]));
+  let out;
+  handlers.fetch({ request: new Req('/', { mode: 'navigate' }), waitUntil: () => {}, respondWith: (p) => { out = p; } });
+  const early = await Promise.race([out, new Promise((r) => setTimeout(() => r('waiting'), 60))]);
+  answer();
+  return { early, final: await out };
+}
+
+test('a slow network shows a saved page only when it is under a day old', async () => {
+  assert.equal((await openSlowly(0.5)).early.saved, true, 'a recent copy stands in');
+  for (const o of [[56], [2], [0, { date: false }]]) {
+    const got = await openSlowly(...o);
+    assert.equal(got.early, 'waiting', 'an old copy waits for the network');
+    assert.ok(!got.final.saved, 'and the new page is shown');
+  }
+});
+
+test('offline, a saved page of any age still opens', async () => {
+  const got = await openSlowly(56, { fails: true });
+  assert.equal(got.final.saved, true);
 });

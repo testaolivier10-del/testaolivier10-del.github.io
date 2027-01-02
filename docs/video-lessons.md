@@ -70,7 +70,7 @@ each the same-origin thumbnail linking to its notes page (never an iframe), plus
    by `build-videos.mjs` from `docs/videos.json` (newest first, the same click-to-load card, a link to each notes
    page). It is built from the course's glossary page (head, header, tabs, footer, scripts), so run it after the
    glossary builders. A course with no video gets a short note (no "coming soon") and `noindex`.
-5. **One video per page.** A newer video for the same page takes it over (`add-video.mjs`).
+5. **Videos on a shared page stack.** A page can show several videos, one block each, in posting order (owner, 2026-12-24: the three EMT chapter 1 videos). `add-video.mjs` still stops when a page already has a video: pass `--stack` to show both, or `--replace` to hand the page over. The course reader (`assets/video/reader-video.js`) keeps stacked cards in the same order under their chapter header.
 6. **Titles** are YouTube's, with two display changes: a trailing "| NREMT" (or "| EMT", "| LevlPrep") search suffix is dropped, and "AP"
    gains its ® on AP® course pages (the trademark rules).
 
@@ -104,3 +104,7 @@ thumbnail once, at build time.
   notes keep their outline; postMessage targets the player origin). The ops doc `claude/levlprep-ops-daily.md`
   (claude.ai Project) still describes the old iframe step: replace its step 5d with the section above (this
   session had no Projects tool).
+- 2027-01-02: one release put the 14 waiting videos on their pages (pull requests #148, #235, #238, #243, #303 to #305, #307 to
+  #309 and #316 are replaced by it; #122 and #125 were already in). All 22 public videos are listed. `add-video.mjs` now knows
+  the media branch's course names `phys` and `stats`. Before adding a video to the hybridization page (part 2) or NREMT
+  chapter 2, pass `--stack` when the page already shows one.

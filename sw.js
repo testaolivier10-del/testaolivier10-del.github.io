@@ -15,10 +15,12 @@
 // Pages/CSS/JS use network-first: when online, always fetch the latest
 // version and update the cache, so a site update reaches every open tab on
 // its next load instead of being stuck behind a stale cache indefinitely.
-// The cached copy is served when the network fails, or when it has not
-// answered in NETWORK_TIMEOUT_MS (weak campus wifi used to leave a blank page
-// for as long as the browser cared to wait); the network answer still lands
-// in the cache for next time.
+// The cached copy is served when the network fails (whatever its age), or
+// when the network has not answered in NETWORK_TIMEOUT_MS (weak campus wifi
+// used to leave a blank page for as long as the browser cared to wait) and
+// the copy is under a day old. An older copy waits for the network: a slow
+// moment once showed the owner a home page from eight weeks before (2027-01-02).
+// The network answer still lands in the cache for next time.
 // Bump CACHE_NAME whenever this file changes, so old cached entries are
 // dropped instead of lingering forever.
 //
@@ -29,7 +31,7 @@
 // They are served stale-while-revalidate: the cached copy at once, and a
 // fresh fetch behind it replaces the copy, so a replaced image or figure
 // (same path, new bytes) shows up on the next view instead of never.
-const CACHE_NAME = 'levlprep-v136';
+const CACHE_NAME = 'levlprep-v137';
 const STATIC_CACHE = 'levlprep-static';
 /* Precached per course (site audit 2026-10, performance: about 110 URLs
    across all three courses were fetched on a first visit to any page). Install
@@ -792,6 +794,15 @@ function warmCourse(course) {
 }
 
 const NETWORK_TIMEOUT_MS = 3500;
+const SLOW_COPY_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+/* Young enough to stand in for a slow network. The age comes from the
+   server's Date header, which every stored answer carries (a 304 renews it);
+   a copy without one counts as old. */
+function recent(res) {
+  const sent = Date.parse((res && res.headers.get('date')) || '');
+  return !isNaN(sent) && Math.abs(Date.now() - sent) < SLOW_COPY_MAX_AGE_MS;
+}
 
 /* Fetched past the browser's HTTP cache (cache: 'reload'), so a new worker
    never precaches a stale copy the HTTP cache still held from the old site.
@@ -886,10 +897,11 @@ self.addEventListener('fetch', event => {
       return response;
     });
     // Whichever comes first: the network, or (after NETWORK_TIMEOUT_MS) a
-    // cached copy. With nothing cached, keep waiting for the network.
+    // recent cached copy. With none, keep waiting for the network; if that
+    // fails, the catch below serves a copy of any age.
     const slow = new Promise(resolve => setTimeout(resolve, NETWORK_TIMEOUT_MS))
       .then(() => caches.match(event.request))
-      .then(cached => cached || network);
+      .then(cached => (recent(cached) ? cached : network));
     event.waitUntil(network.catch(() => {}));
     event.respondWith(
       Promise.race([network, slow]).catch(() =>

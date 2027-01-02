@@ -64,7 +64,7 @@ manifests, and a trial build of every page with `scripts/trial-college-3.sh` (th
 nothing, and about 1,400 pages at phone width and 670 at laptop width opened without an error.
 - Wrong keys found and fixed: 9 (General Biology 2; Immunology 7, all `fold(a, b)` written upside down, four of them missed by the chapter's
   reader and found by comparing every calculated key with its explanation; that sweep is now clean in all five courses).
-- Percent answers: a key with no unit takes 16% for 0.16 in these five graders. The six live college courses and Genetics still refuse it.
+- Percent answers: a key with no unit takes 16% for 0.16 in these five graders. Since 2027-01-02 every college course takes it (`scripts/test/college-percent-grade.test.mjs`).
 - Sets too close to our own other courses were the readers' most common find; rewritten. The rewritten sets had no third reader.
 
 **Sources and lookalikes (2026-12-31):** done as far as page reading allowed. Every chapter had a source check, health facts and numbers a key

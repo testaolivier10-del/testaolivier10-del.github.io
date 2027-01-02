@@ -25,7 +25,8 @@
 
    Safety: it stops (exit 1, nothing written) when a topic page cannot be
    placed (--allow-partial places the rest) or when a page already shows
-   another video (--replace hands it over). Chapters already listed are kept
+   another video (--replace hands it over; --stack shows both, in posting
+   order). Chapters already listed are kept
    when the description has none. Without the mp4 the length comes from the
    captions file.
 
@@ -43,8 +44,8 @@ const die = (msg) => { console.error(`add-video: ${msg}`); process.exit(1); };
 
 // The media branch's course names, and the registry's own keys.
 const COURSE_ALIASES = { orgo: 'ochem', ochem: 'ochem', ap: 'anp', anp: 'anp', nremt: 'nremt', apbio: 'apbio', bio: 'apbio',
-  apchem: 'apchem', chem: 'apchem', apphys: 'apphys', physics: 'apphys', apcalc: 'apcalc', calc: 'apcalc',
-  apstat: 'apstat', stat: 'apstat', apenv: 'apenv', env: 'apenv', apcalcbc: 'apcalcbc', 'calculus-bc': 'apcalcbc', calcbc: 'apcalcbc', appsych: 'appsych', psy: 'appsych', psych: 'appsych', psychology: 'appsych', apprecalc: 'apprecalc', precalc: 'apprecalc', pcalc: 'apprecalc', precalculus: 'apprecalc', apmacro: 'apmacro', macro: 'apmacro', macroeconomics: 'apmacro', apmicro: 'apmicro', micro: 'apmicro', microeconomics: 'apmicro', aphug: 'aphug', hug: 'aphug', 'human-geography': 'aphug', humangeo: 'aphug', genetics: 'genetics', gen: 'genetics' };
+  apchem: 'apchem', chem: 'apchem', apphys: 'apphys', physics: 'apphys', phys: 'apphys', apcalc: 'apcalc', calc: 'apcalc',
+  apstat: 'apstat', stats: 'apstat', statistics: 'apstat', stat: 'apstat', apenv: 'apenv', env: 'apenv', apcalcbc: 'apcalcbc', 'calculus-bc': 'apcalcbc', calcbc: 'apcalcbc', appsych: 'appsych', psy: 'appsych', psych: 'appsych', psychology: 'appsych', apprecalc: 'apprecalc', precalc: 'apprecalc', pcalc: 'apprecalc', precalculus: 'apprecalc', apmacro: 'apmacro', macro: 'apmacro', macroeconomics: 'apmacro', apmicro: 'apmicro', micro: 'apmicro', microeconomics: 'apmicro', aphug: 'aphug', hug: 'aphug', 'human-geography': 'aphug', humangeo: 'aphug', genetics: 'genetics', gen: 'genetics' };
 
 function fromQueue(queuePath, itemId) {
   const q = JSON.parse(readFileSync(queuePath, 'utf8'));
@@ -160,13 +161,15 @@ if (!chapters.length) {
   if (old && old.chapters) chapters = old.chapters.filter(([t]) => t < src.seconds);
 }
 
-// A page shows one video. Another video already on one of these pages is
-// replaced only when asked, so a wrong topic_pages can never swap one silently.
+// Another video already on one of these pages is replaced (--replace) or
+// joined (--stack: both show, in posting order) only when asked, so a wrong
+// topic_pages can never swap or add one silently.
+const stack = args.includes('--stack');
 const taken = data.videos.filter((v) => v.id !== src.id && v.pages.some((p) => pages.includes(p)));
-if (taken.length && !args.includes('--replace')) {
-  die(`these pages already show another video: ${taken.map((v) => `${v.id} "${v.title}" on ${v.pages.filter((p) => pages.includes(p)).join(', ')}`).join('; ')}. Pass --replace if the new video should take them over.`);
+if (taken.length && !stack && !args.includes('--replace')) {
+  die(`these pages already show another video: ${taken.map((v) => `${v.id} "${v.title}" on ${v.pages.filter((p) => pages.includes(p)).join(', ')}`).join('; ')}. Pass --replace if the new video should take them over, or --stack to show both.`);
 }
-for (const v of taken) {
+for (const v of stack ? [] : taken) {
   console.warn(`add-video: ${v.id} loses ${v.pages.filter((p) => pages.includes(p)).join(', ')}`);
   v.pages = v.pages.filter((p) => !pages.includes(p));
 }

@@ -121,3 +121,9 @@ This supersedes the 2026-11-11 "nothing hidden" rule for these pages only.
 4. Teachers: see the Project doc, section 4 (a real class trial, Google consent screen out of Testing, privacy
    agreement, Class Premium price).
 Not done on purpose: long caching of CSS and scripts (file names carry no version, so a deploy would show late).
+
+## A page weeks old on a slow connection (2027-01-02)
+
+The owner once saw a home page from eight weeks before. `sw.js` answered from its cache after 3.5 seconds of waiting, whatever
+the copy's age. Now only a copy under a day old (by its Date header) stands in for a slow network; an older one waits. With no
+connection at all, a copy of any age still opens. Tests: `scripts/test/service-worker.test.mjs`.

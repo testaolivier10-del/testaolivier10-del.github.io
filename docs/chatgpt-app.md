@@ -59,12 +59,12 @@ Status file. Read this, not the chat history.
       test cases and a new demo video (unlisted: https://youtu.be/wgjgMac-Fjk).
 - [x] OpenAI approved 1.3.0 (seen 2026-12-25: "Version 1.3.0, Ready to publish"). Approval does not publish: someone
       presses Publish in the portal. Publish 1.3.0 BEFORE merging 1.4.0, so what goes live is what was reviewed.
-- [ ] 1.4.0 (branch `claude/app-1.4`): `CHATGPT_APP_V2 = "on"` (difficulty, question_ids, More questions), Genetics
+- [x] 1.4.0 (live 2026-12-25, #306): `CHATGPT_APP_V2 = "on"` (difficulty, question_ids, More questions), Genetics
       (1,205 questions), 696 questions with italics or subscripts that the data build used to drop (495 Genetics, 139
       AP Chem, 47 AP Bio and others), pedigrees and lined-up DNA sequences drawn right, the picture pin hides the
       label under it. The card has a new address (`...-v2.html`); the approved one is still served.
-- [ ] After OpenAI's daily scan has taken the 1.4.0 tools and card (portal, MCP tab: nothing held): set
-      `CHATGPT_APP_PICS = "on"` for the 337 A&P picture questions. Not before: the approved card may not load images.
+- [x] 1.3.0 published, and OpenAI's scan took the 1.4.0 tools on 2026-12-26 with 0 findings (portal, MCP tab, seen
+      2027-01-02). `CHATGPT_APP_PICS = "on"` since 2027-01-02: the 337 A&P picture questions show in the card.
 - [ ] Later (docs/chatgpt-app-gaps.md): picture questions, typed expressions, ordering items, sign-in, teacher
       "Assign this set", Claude directory listing (needs carousel screenshots).
 - [x] Privacy page: the app paragraph covers ChatGPT and Claude, the hashed id, the seen list and the counts.

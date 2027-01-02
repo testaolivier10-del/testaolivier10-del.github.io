@@ -45,12 +45,28 @@ export function htmlText(html) {
   return h.split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n');
 }
 
-/* The question, laid out the way the grader's prompt quotes it. */
-export function questionText(f, maxStimulus = 7000) {
+/* The question, laid out the way the grader's prompt quotes it. Everything the
+   student reads before the parts must be here, and courses keep it in
+   different fields: `scenario` (AP® Macro, Micro), `readings` (AP® Human
+   Geography, Psychology: studies, maps, tables), `intro` (AP® Precalculus) and
+   `stimulus` (the rest). `restricted` is Psychology's list of terms an EBQ
+   answer may not use as its concept. A question with only a stimulus gives the
+   same text as before those fields were read, so its cached grades stand. */
+export function questionText(f, maxStimulus = 7000, maxReadings = 14000) {
   const stim = htmlText(f.stimulus && f.stimulus.html).slice(0, maxStimulus);
   const lines = [`Question: ${htmlText(f.title)} (${f.points} points)`];
+  if (f.intro) lines.push(`Directions: ${htmlText(f.intro)}`);
+  if (f.scenario) lines.push('Scenario:', htmlText(f.scenario));
+  if (Array.isArray(f.readings) && f.readings.length) {
+    const each = Math.floor(maxReadings / f.readings.length);
+    for (const r of f.readings) lines.push(`Source shown to the student: ${htmlText(r.title)}`, htmlText(r.html).slice(0, each));
+  }
+  if (Array.isArray(f.restricted) && f.restricted.length) {
+    lines.push(`Restricted terms (naming one of these does not count as applying a psychology concept): ${f.restricted.map(htmlText).join('; ')}`);
+  }
   if (f.stimulus && f.stimulus.title) lines.push(`Stimulus title: ${htmlText(f.stimulus.title)}`);
-  lines.push('Stimulus:', stim, '');
+  if (f.stimulus || !(f.intro || f.scenario || f.readings)) lines.push('Stimulus:', stim);
+  lines.push('');
   for (const p of f.parts) {
     lines.push(`Part (${p.label}), ${p.points} point${p.points === 1 ? '' : 's'}: ${htmlText(p.prompt)}`);
   }
