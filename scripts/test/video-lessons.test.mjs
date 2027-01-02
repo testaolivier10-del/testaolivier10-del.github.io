@@ -14,7 +14,7 @@ test('the data file is valid and every listed page shows its video', () => {
   assert.deepEqual(validate(videos.data), []);
   for (const v of videos.data.videos) for (const p of v.pages) {
     const html = readFileSync(join(ROOT, p), 'utf8');
-    assert.equal(html.split(START).length, 2, `${p}: one block`);
+    assert.equal(html.split(START).length, 1 + videos.byPage.get(p).length, `${p}: one block per video it shows`);
     assert.ok(html.includes(`data-video="${v.id}"`), `${p}: shows ${v.id}`);
   }
 });
@@ -29,7 +29,9 @@ test('validate catches the mistakes a daily run could make', () => {
   assert.match(bad({ chapters: [[0, 'a'], [0, 'b']] }).join(), /does not start after/);
   assert.match(bad({ chapters: [[0, 'a'], [99999, 'b']] }).join(), /after the video ends/);
   assert.match(bad({ posted: '7 Oct' }).join(), /YYYY-MM-DD/);
-  assert.match(validate({ videos: [SAMPLE, { ...SAMPLE, id: 'abcdefghijk' }] }).join(), /one video per page/);
+  assert.match(validate({ videos: [{ ...SAMPLE, pages: [SAMPLE.pages[0], SAMPLE.pages[0]] }] }).join(), /listed twice/);
+  // Two videos may share a page (they stack).
+  assert.ok(!/listed twice/.test(validate({ videos: [SAMPLE, { ...SAMPLE, id: 'abcdefghijk' }] }).join()));
 });
 
 test('the block loads nothing from YouTube before play', () => {
@@ -58,11 +60,11 @@ test('every kind of lesson and notes page has exactly one place for a video', ()
       const rel = `${dir}/${sub}/${f}`;
       const html = readFileSync(join(ROOT, rel), 'utf8');
       if (/http-equiv="refresh"/i.test(html)) continue;
-      const one = { byPage: new Map([[rel, SAMPLE]]) };
+      const one = { byPage: new Map([[rel, [SAMPLE]]]) };
       const out = applyVideo(rel, html, one);
       assert.equal(out.split(START).length, 2, `${rel}: block placed once`);
       assert.equal(applyVideo(rel, out, one), out, `${rel}: placing it again changes nothing`);
-      assert.equal(applyVideo(rel, out, { byPage: new Map() }), html.replace(new RegExp(`[ \\t]*${START}[\\s\\S]*?${END}\\n?`), ''), `${rel}: removing it restores the page`);
+      assert.equal(applyVideo(rel, out, { byPage: new Map() }), html.replace(new RegExp(`[ \\t]*${START}[\\s\\S]*?${END}\\n?`, 'g'), ''), `${rel}: removing it restores the page`);
     }
   }
   assert.ok(kinds.length >= 17, `found ${kinds.length} page kinds`);
@@ -196,6 +198,25 @@ test('add-video refuses to take a page another video shows, without --replace', 
   assert.equal(r.ok, false);
   assert.match(r.msg, /already show another video: 1p-L3_POFL0/);
   assert.equal(r.after, readFileSync(join(ROOT, 'docs', 'videos.json'), 'utf8'), 'nothing written');
+});
+
+test('stacked videos on one page each get a block, in order, and stay idempotent', () => {
+  const rel = 'ochem/notes/atomic-structure.html';
+  const html = readFileSync(join(ROOT, rel), 'utf8');
+  const two = { byPage: new Map([[rel, [SAMPLE, { ...SAMPLE, id: 'abcdefghijk' }]]]) };
+  const out = applyVideo(rel, html, two);
+  assert.equal(out.split(START).length, 3, 'two blocks');
+  assert.ok(out.indexOf(`data-video="${SAMPLE.id}"`) < out.indexOf('data-video="abcdefghijk"'), 'in data order');
+  assert.equal(applyVideo(rel, out, two), out, 'placing again changes nothing');
+});
+
+test('add-video --stack keeps the other video on the page', () => {
+  const r = addVideo([...base, '--pages', 'ochem/notes/atomic-structure.html', '--stack']);
+  if (!r.ok) assert.doesNotMatch(r.msg, /already show another video/);
+  else {
+    const d = JSON.parse(r.after);
+    assert.ok(d.videos.find((v) => v.id === '1p-L3_POFL0').pages.includes('ochem/notes/atomic-structure.html'));
+  }
 });
 
 test('add-video refuses a topic page it cannot place, without --allow-partial', () => {
